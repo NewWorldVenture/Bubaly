@@ -1,0 +1,325 @@
+{
+ "file": "components/modules/school-module.tsx",
+ "test": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+ "tests_passed": 54,
+ "zones_ok": true,
+ "commit": "0d19ee9db",
+ "controls": [
+  {
+   "id": "CONTROL-9E45FCCE39F1",
+   "status": "covered",
+   "it": "CONTROL-9E45FCCE39F1 Add Item opens a menu of the three things a family can add, and closes it again",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-74498E183183",
+   "status": "covered",
+   "it": "CONTROL-74498E183183 the menu's School Event opens the Add School Event dialog and closes the menu",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-B6306BE1F66C",
+   "status": "covered",
+   "it": "CONTROL-B6306BE1F66C the menu's Class opens the Add Class dialog and closes the menu",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-11A88E565959",
+   "status": "covered",
+   "it": "CONTROL-11A88E565959 the menu's Grade opens the Add Grade dialog and closes the menu",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-0F2507D17E46",
+   "status": "covered",
+   "it": "CONTROL-0F2507D17E46 each tab shows its own part of the page and is marked as the open one",
+   "note": "All four tabs driven; each shows only its own sections and carries the active class. The open tab is exposed by class only (defects[4])."
+  },
+  {
+   "id": "CONTROL-AC5127A2E276",
+   "status": "covered",
+   "it": "CONTROL-AC5127A2E276 Open inbox is a link to the household inbox",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-34345B47DCF1",
+   "status": "covered",
+   "it": "CONTROL-34345B47DCF1 a failed desk read says so, and Try again re-reads the desk",
+   "note": "Fault on family_inbox_messages shows the desk's error (never the empty state); Try again re-reads and the message appears."
+  },
+  {
+   "id": "CONTROL-989831B58E43",
+   "status": "covered",
+   "it": "CONTROL-989831B58E43 Propose sends that message to the desk action, holds every Propose while it runs, and shows Handled once the row says so",
+   "note": "Server action mocked. First it: called with the message id, pending state holds both buttons and reads 'Proposing…', Handled appears after the re-read. Second it ('CONTROL-989831B58E43 Propose reports approval, refusal and a dropped call in the words the family reads, and frees the buttons'): pending_approval with and without an approval id, ok:false, rejected call."
+  },
+  {
+   "id": "CONTROL-3135CE3E0E9B",
+   "status": "covered",
+   "it": "CONTROL-3135CE3E0E9B View all assignments opens the Assignments tab with every assignment, not the first five",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-0CE1E3187CD9",
+   "status": "defect",
+   "it": "CONTROL-0CE1E3187CD9 Add Assignment, shown when there are none, opens the event dialog set to an assignment",
+   "note": "The named it drives the button from a fresh page (dialog opens with Type = assignment) and passes. Defect not encoded: the button only opens the dialog and never sets the type, so after Add Announcement is opened and closed it opens preselected to 'announcement' (see defects[0])."
+  },
+  {
+   "id": "CONTROL-DD7E2FC72A92",
+   "status": "covered",
+   "it": "CONTROL-DD7E2FC72A92 the row's button deletes that assignment once confirmed, and the row leaves the list",
+   "note": "The handler-less 'More options' button is now the row's delete button (aria-label 'Delete “<title>”?'). Confirm declined, confirmed delete + row leaves the list, refused delete and zero-rows delete are covered (second it: 'CONTROL-DD7E2FC72A92 a delete the database refuses, or that removes nothing, is reported and the row stays'). After a zero-row delete the stale row stays on screen because no re-read is asked for."
+  },
+  {
+   "id": "CONTROL-CD0FBC2F268B",
+   "status": "covered",
+   "it": "CONTROL-CD0FBC2F268B the \"View all 6 assignments\" footer opens the Assignments tab with every assignment",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-29B166DA6731",
+   "status": "covered",
+   "it": "CONTROL-29B166DA6731 the tab's Add Class button opens the Add Class dialog",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-19AC1EBF58B6",
+   "status": "covered",
+   "it": "CONTROL-19AC1EBF58B6 with no classes, the empty list's own Add Class button opens the Add Class dialog",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-B37B3EFAAC6D",
+   "status": "covered",
+   "it": "CONTROL-B37B3EFAAC6D the tab's Add Grade button opens the Add Grade dialog",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-805EB3D0A350",
+   "status": "covered",
+   "it": "CONTROL-805EB3D0A350 with no grades, the empty list's own Add Grade button opens the Add Grade dialog",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-958DCAF6FB34",
+   "status": "covered",
+   "it": "CONTROL-958DCAF6FB34 View full schedule opens the Classes tab",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-265AF525D1F6",
+   "status": "covered",
+   "it": "CONTROL-265AF525D1F6 a member's pill shows that member's classes for the family's today",
+   "note": "Three members, two with different classes today; each pill lands on a different list, and a Wednesday class is excluded on the family's Tuesday. Only the first four members get a pill (defects[3])."
+  },
+  {
+   "id": "CONTROL-1EC32566B851",
+   "status": "covered",
+   "it": "CONTROL-1EC32566B851 Add Class under \"No classes today\" opens the Add Class dialog",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-7ADF6991EF79",
+   "status": "covered",
+   "it": "CONTROL-7ADF6991EF79 Add Announcement opens the event dialog set to an announcement, and the saved one is listed",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-528A42E231E0",
+   "status": "covered",
+   "it": "CONTROL-528A42E231E0 View grade details opens the Grades tab",
+   "note": "Clicked; the resulting screen state is asserted."
+  },
+  {
+   "id": "CONTROL-B6CA5438271C",
+   "status": "covered",
+   "it": "CONTROL-B6CA5438271C Ask AI opens the school coach, which asks the insights route about school and shows the answer",
+   "note": "The dead Button is now the real AiInsight (not mocked): opens the AI School Coach dialog, Generate POSTs /api/ai/insights {kind:'school'} (fetch mocked) and the answer is shown; the dialog's onClose closes it. Its accessible name is 'AI school coach', not the visible 'Ask AI' (defects[2])."
+  },
+  {
+   "id": "CONTROL-B1C6B024C439",
+   "status": "covered",
+   "it": "CONTROL-B1C6B024C439 the dialog closes from its own close control without saving, and is titled Add School Event",
+   "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+  },
+  {
+   "id": "CONTROL-0C847E30D3F0",
+   "status": "covered",
+   "it": "CONTROL-0C847E30D3F0 Title is a text field whose words become the event's title on the list",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-00A9D70B64D9",
+   "status": "covered",
+   "it": "CONTROL-00A9D70B64D9 Type offers every kind of school event, and the chosen kind is saved and shown",
+   "note": "All ten option values asserted; 'exam' saved and shown. Option labels are the raw ids with '_' replaced, untranslated (defects[1])."
+  },
+  {
+   "id": "CONTROL-CE922733647B",
+   "status": "covered",
+   "it": "CONTROL-CE922733647B Student offers All and each member, and the chosen child is saved and shown on the row",
+   "note": "Options and a non-default member asserted on the row and the list. The 'All' option is hardcoded English (defects[1])."
+  },
+  {
+   "id": "CONTROL-21574AFBA7AF",
+   "status": "covered",
+   "it": "CONTROL-21574AFBA7AF Date & Time is a date-time field read on the family's clock, and a date that does not exist is refused",
+   "note": "23:30 New York saved as 03:30Z next day and listed as Oct 20; 30 February refused with an error toast and no write."
+  },
+  {
+   "id": "CONTROL-119542F8850E",
+   "status": "covered",
+   "it": "CONTROL-119542F8850E School is an optional text field saved as the event's school",
+   "note": "Located by label, typed, saved; asserted on the school_events row. No screen in this module shows an event's school_name, so there is nothing on screen to assert."
+  },
+  {
+   "id": "CONTROL-594FA78BFFF4",
+   "status": "covered",
+   "it": "CONTROL-594FA78BFFF4 Notes is a text field whose words are saved and shown under the assignment",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-33AD8D11B2C6",
+   "status": "covered",
+   "it": "CONTROL-33AD8D11B2C6 Add Event waits for a title and a date, saves the event for the family, lists it and clears the form",
+   "note": "Not a form submit: the dialog has no <form>, the button is type=button with onClick (asserted). Disabled until title+date, 'Saving...' while in flight, row written, toast, dialog closes, list shows it, form cleared; refused insert covered by 'CONTROL-33AD8D11B2C6 a save the database refuses is reported, and the dialog keeps what was typed'. Label text is hardcoded English (defects[1])."
+  },
+  {
+   "id": "CONTROL-34E62778AD47",
+   "status": "covered",
+   "it": "CONTROL-34E62778AD47 the dialog closes from its own close control without saving, and is titled Add Class",
+   "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+  },
+  {
+   "id": "CONTROL-E5E9B9F6506F",
+   "status": "covered",
+   "it": "CONTROL-E5E9B9F6506F Student offers each member after a \"Select student\" prompt, and the class is saved for the chosen child",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-1C155AEA7087",
+   "status": "covered",
+   "it": "CONTROL-1C155AEA7087 Subject is a text field whose words become the class's name on the list",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-379D6D69CDFE",
+   "status": "covered",
+   "it": "CONTROL-379D6D69CDFE Teacher is an optional text field saved and shown on the class",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-F2F88634D290",
+   "status": "covered",
+   "it": "CONTROL-F2F88634D290 Room is a text field saved and shown on the class",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-EC807F2246E1",
+   "status": "covered",
+   "it": "CONTROL-EC807F2246E1 Time is a text field saved as the class's time slot and shown on the class",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-E8E2BBCD0CC8",
+   "status": "covered",
+   "it": "CONTROL-E8E2BBCD0CC8 Day of Week offers Sunday to Saturday, and the chosen day is saved and shown",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-2DA935F382AB",
+   "status": "covered",
+   "it": "CONTROL-2DA935F382AB School is an optional text field saved as the class's school",
+   "note": "Located by label, typed, saved; asserted on the school_classes row. No screen in this module shows a class's school_name, so there is nothing on screen to assert."
+  },
+  {
+   "id": "CONTROL-E70C02B62E48",
+   "status": "covered",
+   "it": "CONTROL-E70C02B62E48 Add Class waits for a student and a subject, saves the class for the family, lists it and clears the form",
+   "note": "Not a form submit (no <form>; type=button with onClick, asserted). Disabled until student+subject, pending state, row, toast, close, list, form cleared; refused insert covered by 'CONTROL-E70C02B62E48 a save the database refuses is reported, and the dialog keeps what was typed'. Label hardcoded English (defects[1])."
+  },
+  {
+   "id": "CONTROL-373BD0A36BE5",
+   "status": "covered",
+   "it": "CONTROL-373BD0A36BE5 the dialog closes from its own close control without saving, and is titled Add Grade",
+   "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+  },
+  {
+   "id": "CONTROL-DDFEF6820B85",
+   "status": "covered",
+   "it": "CONTROL-DDFEF6820B85 Student offers each member after a \"Select student\" prompt, and the grade is saved for the chosen child",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-B56B97C9C227",
+   "status": "covered",
+   "it": "CONTROL-B56B97C9C227 Subject is a text field saved and shown as the grade's subject",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-F579705620A5",
+   "status": "covered",
+   "it": "CONTROL-F579705620A5 Title is a text field saved and shown as the name of the graded work",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-E314C16FE695",
+   "status": "covered",
+   "it": "CONTROL-E314C16FE695 Type offers every kind of graded work, and the chosen kind is saved and shown",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-4834EA2CAC08",
+   "status": "covered",
+   "it": "CONTROL-4834EA2CAC08 Score is a number field saved as the points earned and shown against the maximum",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-F67CA8C6FA19",
+   "status": "covered",
+   "it": "CONTROL-F67CA8C6FA19 Max Score is a number field starting at 100, saved as the points possible and used for the percentage",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-A1491B2190B8",
+   "status": "covered",
+   "it": "CONTROL-A1491B2190B8 Letter Grade is an optional text field saved and shown when there is no score",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-5E6FCE6AE567",
+   "status": "covered",
+   "it": "CONTROL-5E6FCE6AE567 Date is a date field saved as the day of the grade and shown on its row",
+   "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+  },
+  {
+   "id": "CONTROL-5D6D1CAEA107",
+   "status": "covered",
+   "it": "CONTROL-5D6D1CAEA107 Add Grade waits for a student and a subject, saves the grade dated the family's today, lists it and clears the form",
+   "note": "Not a form submit (no <form>; type=button with onClick, asserted). Disabled until student+subject, pending state, row dated the family's today (13th in New York while UTC is the 14th), toast, close, list, form cleared; refused insert covered by 'CONTROL-5D6D1CAEA107 a save the database refuses is reported, and the dialog keeps what was typed'. Label hardcoded English (defects[1])."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Add Assignment (and the menu's School Event) can open the event dialog preselected to 'announcement': the event form's type is never reset when the dialog is closed.",
+   "evidence": "components/modules/school-module.tsx:755 Add Announcement does setEventForm(f => ({...f, event_type:'announcement'})) then opens; the Modal's onClose (line 865) only setEventOpen(false); Add Assignment (line 589) and the menu item (line 485) only setEventOpen(true). Sequence: Add Announcement -> close -> Add Assignment -> Type shows 'announcement'; saving creates an announcement that never appears under Upcoming Assignments. Typed title/notes also survive a close. Only a successful save resets the form."
+  },
+  {
+   "summary": "Untranslated UI text in the three dialogs and lists: save buttons, the 'All' student option, and type labels are hardcoded English.",
+   "evidence": "school-module.tsx:873/886/902 {saving ? 'Saving...' : 'Add Event' | 'Add Class' | 'Add Grade'}; :869 <option value=\"\">All</option> and the 'All' cell in the assignments table; event-type options render t.replace('_',' ') of the raw id and grade-type options capitalise the raw id; sidebar 'GPA' and the 'A (90-100%)' distribution labels are constants. Everything else on the page goes through tr()."
+  },
+  {
+   "summary": "The sidebar 'Ask AI' button's accessible name is the English constant 'AI school coach', not its visible label.",
+   "evidence": "components/ai/ai-insight.tsx:76 aria-label={meta.label} is set even when a visible label is passed (school-module passes label={tr('school.askAi')}); the name does not contain the visible text (WCAG 2.5.3) and is not translated. The test finds the button by its visible text for this reason."
+  },
+  {
+   "summary": "Today's Classes offers a pill for only the first four family members; a fifth or later child's classes for today cannot be shown on the overview.",
+   "evidence": "school-module.tsx:726 members.slice(0, 4).map(...) with scheduleIdx indexing members; there is no 'more' control. Low severity; the Classes tab still lists every class."
+  },
+  {
+   "summary": "The open tab is conveyed by a CSS class only: the tab buttons carry no role=tab / aria-selected / aria-current.",
+   "evidence": "school-module.tsx:497 <button onClick={() => setTab(t)} className={cn('tab-item', tab === t ? 'tab-item-active' : 'tab-item-inactive')}>. Low severity, accessibility."
+  }
+ ]
+}

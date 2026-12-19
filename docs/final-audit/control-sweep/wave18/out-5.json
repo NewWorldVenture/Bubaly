@@ -1,0 +1,13 @@
+{"file":"components/marketing/contact-form.tsx","test":"tests/the-contact-form-sends-a-visitors-name-email-topic-and-message-to-the-team.test.ts","tests_passed":6,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-FDD03B5608B7","status":"covered","it":"CONTROL-FDD03B5608B7 submitting the form posts the four fields to /api/contact and replaces the form with \"Message sent\"","note":"form at current line 65; asserts noValidate, POST /api/contact JSON body, form replaced by the Message sent card, no error toast"},
+{"id":"CONTROL-54D369D30C07","status":"covered","it":"CONTROL-54D369D30C07 the \"Your name\" input is a labelled, required name field whose typed value is sent trimmed, and a too-short name is refused in place","note":"Input at current line 67; located via its label (htmlFor === id), name='name'; too-short refused with field error + aria-invalid and no request; padded non-default value sent trimmed"},
+{"id":"CONTROL-F84A9402A3BC","status":"covered","it":"CONTROL-F84A9402A3BC the \"Email\" input is a labelled email field whose value is sent normalised, and a malformed address is refused in place","note":"Input at current line 70; name='email', type=email; malformed refused in place; mixed-case value sent lowercased/trimmed"},
+{"id":"CONTROL-DFAFF172BD75","status":"covered","it":"CONTROL-DFAFF172BD75 the \"What's this about?\" select offers every topic by its translated label, defaults to General question, and sends the picked topic","note":"select at current line 74; all 8 translated options, default 'general' sent when untouched, 'bug' sent when picked"},
+{"id":"CONTROL-A75B466F524F","status":"covered","it":"CONTROL-A75B466F524F the \"Message\" textarea is labelled and required, its text is sent, and a too-short message is refused in place","note":"Textarea at current line 87; name='message'; short message refused in place; typed text sent"},
+{"id":"CONTROL-1055610CEC99","status":"covered","it":"CONTROL-1055610CEC99 the \"Send message\" button submits the form, is disabled while sending, and a refused send shows the server reason and keeps the form","note":"Button at current line 89; type=submit, named 'Send message'; disabled/loading while fetch pending; 429 reason toasted and form kept; 422 field errors shown beside the field; non-JSON 500 shows fallback"}
+],
+"defects":[
+{"summary":"Client-side field errors are hard-coded English (minor i18n, not fixed)","evidence":"contactSchema/emailSchema in lib/validation.ts carry 'Please enter your name', 'Enter a valid email address', 'Please add a little more detail'; ContactForm shows them via Field, whose localizeDbErrorText only translates the five dbError sentences, so a de-DE/fr-FR visitor sees English field errors."}
+],
+"fixed":[]}

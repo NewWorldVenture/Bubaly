@@ -1,0 +1,44 @@
+{
+ "file": "app/(app)/admin/wallet/admin-wallet-client.tsx",
+ "test": "tests/the-admin-wallet-overview-shows-platform-wallet-figures-and-switches-feature-flags-on-and-off.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-66F7797A4B5A",
+   "status": "defect",
+   "it": "CONTROL-66F7797A4B5A pressing a switch that is off turns that flag on: saved, audited, announced, and the switch follows the page",
+   "note": "Mapped to the feature-flag switch at lines 110-115 of the current source (button role=switch, aria-checked, aria-label = flag key). Driven through the REAL page, client and adminToggleFeatureFlagAction on an in-memory database: name/role/state/look per flag, off->on and on->off->on (action args, row saved, audit row, revalidatePath, toast, switch after the page re-reads), Stripe flag amber track, disabled while in flight, refusals (no two-step code, not a super-admin), database refusal, flag row gone. Two real defects found on the control (see defects 1 and 2). A toggle is reversible, so no confirmation was added."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A press whose call never answers is lost and locks the whole flag list: no message, the pressed switch stays disabled and every other switch ignores its press until a reload.",
+   "evidence": "admin-wallet-client.tsx toggle() lines 42-50: `const res = await adminToggleFeatureFlagAction(flag.key, !flag.enabled); setBusyKey(null);` with no try/catch. A rejected call (connection dropped, session gone) rejects out of the onClick, so no toast is shown, and setBusyKey(null) never runs: `disabled={busyKey === flag.key}` keeps that switch disabled and `if (busyKey) return;` drops every later press on any flag. A write that landed before its answer was lost is also never re-read, so the switch shows off while the platform flag is on. Reproduced: the two 'never reaches the server' / 'answer was lost' tests reject with TypeError: Failed to fetch against the unfixed component (scratchpad wave33/prefix-7.log)."
+  },
+  {
+   "summary": "While one flag is saving, the other switches look pressable but their press is silently dropped.",
+   "evidence": "admin-wallet-client.tsx line 43 `if (busyKey) return;` refuses a press on ANY flag while one is in flight, but line 111 `disabled={busyKey === flag.key}` disables only the pressed switch. An admin flipping two flags in a row gets no call, no toast and no disabled state for the second. Reproduced: with the server's answer held, the other two switches report disabled=false and a press on one sends nothing (wave33/prefix-7.log)."
+  },
+  {
+   "summary": "Hard-coded English beside translated labels (not fixed: English-only).",
+   "evidence": "admin-wallet-client.tsx line 48 success toast `${flag.key} enabled|disabled`, line 47 fallback 'Could not update flag', lines 53-56 stat labels 'Active Wallets', 'Child Wallets', 'Pending Gifts', 'Pending Approvals', lines 88-89 the 'Net outstanding = ...' note. The same component translates 'Total Credits', 'Feature Flags' and the rest through t(), so a German admin reads both languages on one screen. formatCents(cents) is also called without the reader's locale (always en-US USD)."
+  },
+  {
+   "summary": "The audit activity time is drawn in the runtime's zone on the server and again in the browser's, so a super-admin outside UTC gets a hydration mismatch (not fixed: no change to what is finally shown, and it needs the TIME-003 exemption list changed).",
+   "evidence": "admin-wallet-client.tsx line 140 `new Date(a.createdAt).toLocaleString(locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })` in a 'use client' component that is server-rendered. 2026-10-20T10:07:00Z is 'Oct 20, 10:07 AM' under TZ=UTC and 'Oct 20, 12:07 PM' under TZ=Europe/Amsterdam. The repo's own rule for this is useHydrationSafeFormat() (tests/a-date-renders-the-same-on-the-server-and-at-hydration.test.ts, React #418); the file is listed in EXEMPT of tests/a-client-clock-reads-the-familys-zone.test.ts as reading the device clock on purpose, which covers the zone choice but not the server/hydration disagreement."
+  }
+ ],
+ "test_commit": "d74bade300fe55f92aa2ae4ad6ae0058ee375221",
+ "fixed": [
+  {
+   "summary": "A press whose call never answers is now caught: a toast says no answer came back (usersToolbar.noAnswer, already in all 7 catalogues), the flags are read again so the switch shows what is saved, and the busy marker is cleared in a finally, so no switch is left dead. Two tests added that rejected with 'Failed to fetch' before the fix.",
+   "commit": "a5dfedbfa1f1d2255877ea43a97da20ffe19ebd2"
+  },
+  {
+   "summary": "While one flag is saving every switch is disabled (disabled={busyKey !== null}), so a press on another flag is no longer dropped without a call, a toast or a disabled state. One test added that failed before the fix.",
+   "commit": "a5dfedbfa1f1d2255877ea43a97da20ffe19ebd2"
+  }
+ ],
+ "notes": "tests_passed is the count after the fix commit (12 in the test-only commit, 15 after). tests/mobile-assistant-i18n.test.ts fails on this branch before and after this work (de-DE mobileAssistant.timedOut differs from mobile/src/lib/assistant-messages.json); no catalogue or mobile file was touched here."
+}

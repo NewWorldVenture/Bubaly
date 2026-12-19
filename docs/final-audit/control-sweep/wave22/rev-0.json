@@ -1,0 +1,70 @@
+[
+ {
+  "component": "components/modules/calm-module.tsx",
+  "test": "tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7D5305685812",
+    "it": "CONTROL-7D5305685812 an item with an href is one link to that href carrying its title, and an item without one is not a link",
+    "note": "Row's <Link href={item.href}> (now line 42); asserts href, title/detail/source in the link, href-less item unlinked."
+   },
+   {
+    "id": "CONTROL-0D7B0F500ED2",
+    "it": "CONTROL-0D7B0F500ED2 the quieter-items button shows the count and toggles the explanation open and closed",
+    "note": "Button at line 103; clicked twice, asserts the explanation and its two links appear then disappear. Lacks aria-expanded and its sentence is partly hard-coded English (recorded as defects, not fixed: minor a11y / hard-coded English)."
+   },
+   {
+    "id": "CONTROL-FB4D0AC3315F",
+    "it": "CONTROL-FB4D0AC3315F the revealed Operating Index link goes to the family operating index page",
+    "note": "Line 114; revealed via the toggle, href /dashboard/family-operating-index and route file exists."
+   },
+   {
+    "id": "CONTROL-ECF4AFEB5D64",
+    "it": "CONTROL-ECF4AFEB5D64 the revealed Family Assistant link goes to the agents page",
+    "note": "Line 115; revealed via the toggle, href /dashboard/agents and route file exists."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/user-security-actions.tsx",
+  "test": "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E371EF15DAB4",
+    "it": "CONTROL-E371EF15DAB4 the \"Account actions\" button opens the menu, closes it again, and Escape closes it too",
+    "note": "Now line 104. Asserts aria-label 'Account actions', toggle open/closed, and Escape (real useDismissOnEscape) closes the menu."
+   },
+   {
+    "id": "CONTROL-C5AD7C8E20C1",
+    "it": "CONTROL-C5AD7C8E20C1 a click on the backdrop outside the menu closes it without acting",
+    "note": "Now line 112, aria-hidden click-away backdrop; click closes the menu and calls no action."
+   },
+   {
+    "id": "CONTROL-53FEF886BC16",
+    "it": "CONTROL-53FEF886BC16 \"Send password reset\" sends the reset to the account email, holds the button while pending, then reports acceptance and stays disabled",
+    "note": "Now line 114. Also covered by failure, uncertain (thrown) and no-email its."
+   }
+  ]
+ },
+ {
+  "component": "components/assistant/context-rail.tsx",
+  "test": "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E34E9D2D3B69",
+    "it": "CONTROL-E34E9D2D3B69 a failed load shows its message with a named Try again that calls the retry once",
+    "note": "Real ErrorState: message shown, Try again button clicked, onRetry called once; absent when no error."
+   },
+   {
+    "id": "CONTROL-D9A0FB19A33C",
+    "it": "CONTROL-D9A0FB19A33C the Calendar link in Coming up is named and goes to the calendar route",
+    "note": "Link named 'Calendar' (translated), href /dashboard/calendar, route exists."
+   },
+   {
+    "id": "CONTROL-8FA8ED6C88B1",
+    "it": "CONTROL-8FA8ED6C88B1 each Try asking prompt is a named button that asks the assistant its own text",
+    "note": "Two prompts clicked in turn; onAsk receives each one's own text; type=button."
+   }
+  ]
+ }
+]

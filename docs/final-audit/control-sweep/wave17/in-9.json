@@ -1,0 +1,35 @@
+{
+ "file": "components/auth/step-up-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4992C5647183",
+   "desc": "OtpInput at line 92",
+   "then": "          <>\n            <p className=\"mb-2 text-xs font-medium\">{t('stepUp.codeLabel')}</p>\n            <OtpInput value={code} onChange={setCode} autoFocus disabled={busy} onComplete={(c) => submit(c)} ariaLabel={t('stepUp.codeLabel')} />\n          </>\n        )}\n      </div>"
+  },
+  {
+   "id": "CONTROL-7753B9C32536",
+   "desc": "MfaErrorNotice at line 99",
+   "then": "      {showError && (\n        <div className=\"mt-4\">\n          <MfaErrorNotice error={showError} onRetry={loadError ? () => setReloadKey((k) => k + 1) : undefined} />\n        </div>\n      )}\n"
+  },
+  {
+   "id": "CONTROL-CAA82B27525A",
+   "desc": "Button at line 105",
+   "then": "      <div className=\"mt-6 flex flex-wrap items-center gap-2\">\n        {factor && (\n          <Button onClick={() => submit()} loading={busy} disabled={busy || !isValidTotpCode(code)}>{t('stepUp.continue')}</Button>\n        )}\n        <Button variant=\"ghost\" onClick={() => router.push('/dashboard')} disabled={busy}>{t('stepUp.back')}</Button>\n        <form action=\"/auth/signout\" method=\"post\" className=\"ml-auto\">"
+  },
+  {
+   "id": "CONTROL-59A8DC696E91",
+   "desc": "Button at line 107",
+   "then": "          <Button onClick={() => submit()} loading={busy} disabled={busy || !isValidTotpCode(code)}>{t('stepUp.continue')}</Button>\n        )}\n        <Button variant=\"ghost\" onClick={() => router.push('/dashboard')} disabled={busy}>{t('stepUp.back')}</Button>\n        <form action=\"/auth/signout\" method=\"post\" className=\"ml-auto\">\n          <button type=\"submit\" className=\"text-xs text-muted hover:text-fg\">{t('stepUp.signOut')}</button>\n        </form>"
+  },
+  {
+   "id": "CONTROL-105422D391EC",
+   "desc": "form at line 108",
+   "then": "        )}\n        <Button variant=\"ghost\" onClick={() => router.push('/dashboard')} disabled={busy}>{t('stepUp.back')}</Button>\n        <form action=\"/auth/signout\" method=\"post\" className=\"ml-auto\">\n          <button type=\"submit\" className=\"text-xs text-muted hover:text-fg\">{t('stepUp.signOut')}</button>\n        </form>\n      </div>"
+  },
+  {
+   "id": "CONTROL-0BC8A1F9359D",
+   "desc": "button at line 109",
+   "then": "        <Button variant=\"ghost\" onClick={() => router.push('/dashboard')} disabled={busy}>{t('stepUp.back')}</Button>\n        <form action=\"/auth/signout\" method=\"post\" className=\"ml-auto\">\n          <button type=\"submit\" className=\"text-xs text-muted hover:text-fg\">{t('stepUp.signOut')}</button>\n        </form>\n      </div>\n    </div>"
+  }
+ ]
+}

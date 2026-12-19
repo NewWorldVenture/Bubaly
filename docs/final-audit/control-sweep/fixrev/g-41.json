@@ -1,0 +1,78 @@
+[
+ {
+  "file": "components/modules/immunizations-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D6C2CB8C985E",
+    "file": "components/modules/immunizations-module.tsx",
+    "control": "button at line 142",
+    "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+    "defect": "The row is deleted and \"Deleted\" is toasted, but the record stays on screen: immunizations is not in the realtime publication and the handler never re-reads. Asks through the browser confirm() with a question that does not name the record."
+   },
+   {
+    "id": "CONTROL-E1887E20BE75",
+    "file": "components/modules/immunizations-module.tsx",
+    "control": "form at line 153",
+    "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+    "defect": "The insert/update lands and is toasted, but the list does not show the new or changed record until a reload (no re-read, table not published). A whitespace-only vaccine name is dropped with no message."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/inbox-queue.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-99159BA972FD",
+    "file": "components/modules/inbox-queue.tsx",
+    "control": "button at line 196",
+    "test": "tests/the-household-queue-ranks-what-arrived-and-files-a-message-with-bubaly.test.ts",
+    "defect": "Success, refusal, pending/disabled state and stable submission id are covered. Defect: if the server action rejects (transport failure), handleIt has no try/finally, so busyId never clears: every Handle it button stays disabled with a spinner and no error is shown."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/independence-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-12D1A6E664E8",
+    "file": "components/modules/independence-module.tsx",
+    "control": "button at line 128",
+    "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+    "defect": "Achieved! (now line 141) is driven for success (action args, pending spinner + disabled siblings, toast, refresh, screen moves rung to Achieved) and refusal. Defect: it is offered to a child/teen viewer, who can reach this page from Behavior, and every tap is refused by the server ('Only a parent can move the ladder'). Also every row's button is named just 'Achieved!' (no skill in the accessible name)."
+   },
+   {
+    "id": "CONTROL-0A1A60FC21C0",
+    "file": "components/modules/independence-module.tsx",
+    "control": "button at line 134",
+    "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+    "defect": "Skip (now line 147) named 'Skip <title>'; driven for success and refusal. Defects: one tap, no confirmation, and a skipped rung disappears from the page permanently (no list or undo); also offered to child/teen viewers whom the server refuses."
+   },
+   {
+    "id": "CONTROL-C281AA79D7F8",
+    "file": "components/modules/independence-module.tsx",
+    "control": "button at line 167",
+    "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+    "defect": "Start (now line 180) driven for success (startMilestoneAction(kid.id, title), pending, toast, refresh, screen shows rung in progress and drops the suggestion) and refusal. Defect: offered to child/teen viewers whom the server always refuses. Every suggestion's button is named only 'Start'."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/insurance-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-4AEF5AF07847",
+    "file": "components/modules/insurance-module.tsx",
+    "control": "PolicyForm at line 182",
+    "test": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+    "defect": "The mount closes the dialog and toasts Policy added, but onSaved never re-reads the list: family_insurance_policies is not in the realtime publication, so the new policy does not appear on the page until a reload. The it covers the close, the toast and the row; the screen update is the defect."
+   },
+   {
+    "id": "CONTROL-FFC3271E5D41",
+    "file": "components/modules/insurance-module.tsx",
+    "control": "Button at line 341",
+    "test": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+    "defect": "Remove asks (native confirm with a translated question), retires the row and closes the dialog, but the list is not re-read and the table is unpublished, so the removed policy card and its premium stay on the page. The it covers the confirm, the write, the toast and the close; the stale card is the defect."
+   }
+  ]
+ }
+]

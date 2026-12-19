@@ -1,0 +1,12 @@
+{"file":"components/modules/calm-module.tsx","test":"tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts","tests_passed":5,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-7D5305685812","status":"covered","it":"CONTROL-7D5305685812 an item with an href is one link to that href carrying its title, and an item without one is not a link","note":"Row's <Link href={item.href}> (now line 42); asserts href, title/detail/source in the link, href-less item unlinked."},
+{"id":"CONTROL-0D7B0F500ED2","status":"covered","it":"CONTROL-0D7B0F500ED2 the quieter-items button shows the count and toggles the explanation open and closed","note":"Button at line 103; clicked twice, asserts the explanation and its two links appear then disappear. Lacks aria-expanded and its sentence is partly hard-coded English (recorded as defects, not fixed: minor a11y / hard-coded English)."},
+{"id":"CONTROL-FB4D0AC3315F","status":"covered","it":"CONTROL-FB4D0AC3315F the revealed Operating Index link goes to the family operating index page","note":"Line 114; revealed via the toggle, href /dashboard/family-operating-index and route file exists."},
+{"id":"CONTROL-ECF4AFEB5D64","status":"covered","it":"CONTROL-ECF4AFEB5D64 the revealed Family Assistant link goes to the agents page","note":"Line 115; revealed via the toggle, href /dashboard/agents and route file exists."}
+],
+"defects":[
+{"summary":"The quieted-items button and the explanation sentence contain untranslated English: 'quieter item is' / 'quieter items are' and the connector 'or' are hard-coded, so non-English locales see mixed-language text.","evidence":"components/modules/calm-module.tsx:108 `{inbox.quieted} quieter {inbox.quieted === 1 ? 'item is' : 'items are'} {t('calm.handledInTheBackground')}` and :115 `or <Link ...>`"},
+{"summary":"The quieted-items disclosure button does not expose its state: no aria-expanded / aria-controls, so screen readers cannot tell whether the explanation is open.","evidence":"components/modules/calm-module.tsx:103-106 <button onClick={() => setShowQuiet((v) => !v)} ...> with no aria-expanded"}
+],
+"fixed":[]}

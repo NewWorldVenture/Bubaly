@@ -1,0 +1,20 @@
+{
+ "file": "components/native/enable-push-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-49CD654D7C8A",
+   "desc": "button at line 99",
+   "then": "      <div className=\"flex flex-col items-end gap-1\">\n        <div className=\"flex items-center gap-2\">\n          <button onClick={sendTest} disabled={testing} className=\"inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60\">\n            {testing ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Send className=\"h-4 w-4\" />} {t('enablePushButton.sendTestPush')}\n          </button>\n          <button onClick={disable} className=\"inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg\">"
+  },
+  {
+   "id": "CONTROL-9A485787E4EC",
+   "desc": "button at line 102",
+   "then": "            {testing ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Send className=\"h-4 w-4\" />} {t('enablePushButton.sendTestPush')}\n          </button>\n          <button onClick={disable} className=\"inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg\">\n            <BellRing className=\"h-4 w-4 text-success\" /> {t('enablePushButton.onTurnOff')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-8280158875F6",
+   "desc": "button at line 111",
+   "then": "  }\n  return (\n    <button onClick={enable} disabled={state === 'busy'} className=\"inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60\">\n      {state === 'busy' ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Bell className=\"h-4 w-4\" />} {t('enablePushButton.enablePushNotifications')}\n    </button>\n  );"
+  }
+ ]
+}

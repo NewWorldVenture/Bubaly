@@ -1,0 +1,55 @@
+{
+ "file": "components/capture/document-capture.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-77364917B44E",
+   "desc": "input at line 47",
+   "then": "    <h2 className=\"text-sm font-semibold\">{t('documentCapture.title')}</h2>\n    <p className=\"text-xs text-muted\">{t('documentCapture.description')}</p>\n    <input ref={fileInput} type=\"file\" accept=\"application/pdf,image/jpeg,image/png,image/gif,image/webp,text/plain\"\n      capture={photo ? 'environment' : undefined} className=\"sr-only\" aria-label={t('documentCapture.choose')}\n      onChange={(event) => { choose(event.target.files?.[0]); event.target.value = ''; }} />\n    <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-9D2B4CE0DFC4",
+   "desc": "button at line 51",
+   "then": "      onChange={(event) => { choose(event.target.files?.[0]); event.target.value = ''; }} />\n    <div className=\"flex flex-wrap gap-2\">\n      <button type=\"button\" disabled={busy} onClick={() => fileInput.current?.click()} className=\"inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold disabled:opacity-50\">\n        <Upload className=\"h-4 w-4\" />{t('documentCapture.choose')}\n      </button>\n      <button type=\"button\" disabled={busy} onClick={() => setCamera(true)} className=\"inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-5E765400FCCC",
+   "desc": "Upload at line 52",
+   "then": "    <div className=\"flex flex-wrap gap-2\">\n      <button type=\"button\" disabled={busy} onClick={() => fileInput.current?.click()} className=\"inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold disabled:opacity-50\">\n        <Upload className=\"h-4 w-4\" />{t('documentCapture.choose')}\n      </button>\n      <button type=\"button\" disabled={busy} onClick={() => setCamera(true)} className=\"inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold disabled:opacity-50\">\n        <Camera className=\"h-4 w-4\" />{t('cameraCapture.takeAPhoto')}"
+  },
+  {
+   "id": "CONTROL-4189C021AE83",
+   "desc": "button at line 54",
+   "then": "        <Upload className=\"h-4 w-4\" />{t('documentCapture.choose')}\n      </button>\n      <button type=\"button\" disabled={busy} onClick={() => setCamera(true)} className=\"inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold disabled:opacity-50\">\n        <Camera className=\"h-4 w-4\" />{t('cameraCapture.takeAPhoto')}\n      </button>\n    </div>"
+  },
+  {
+   "id": "CONTROL-70BD50A1D148",
+   "desc": "CameraCapture at line 58",
+   "then": "      </button>\n    </div>\n    {camera && <CameraCapture onClose={() => setCamera(false)} onCapture={(file) => { choose(file); setCamera(false); }} />}\n    {ownSelection && <>\n      <p className=\"break-all text-sm\">{ownSelection.file.name}</p>\n      {!ownResult?.ok && <>"
+  },
+  {
+   "id": "CONTROL-7A272B66456B",
+   "desc": "label at line 62",
+   "then": "      <p className=\"break-all text-sm\">{ownSelection.file.name}</p>\n      {!ownResult?.ok && <>\n        <label className=\"block text-xs text-muted\">{t('paperwork.fromSchoolCoachClinicOptional')}\n          <input value={sender} maxLength={200} disabled={busy || failed?.saved === true} onChange={(event) => setSender(event.target.value)} className=\"mt-1 block w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm\" />\n        </label>\n        <button type=\"button\" disabled={busy || !!(failed && !failed.retryable)} onClick={() => void save()}"
+  },
+  {
+   "id": "CONTROL-5669AB2E9AEE",
+   "desc": "input at line 63",
+   "then": "      {!ownResult?.ok && <>\n        <label className=\"block text-xs text-muted\">{t('paperwork.fromSchoolCoachClinicOptional')}\n          <input value={sender} maxLength={200} disabled={busy || failed?.saved === true} onChange={(event) => setSender(event.target.value)} className=\"mt-1 block w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm\" />\n        </label>\n        <button type=\"button\" disabled={busy || !!(failed && !failed.retryable)} onClick={() => void save()}\n          className=\"inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-brand-fg disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-8509C87D6BAA",
+   "desc": "button at line 65",
+   "then": "          <input value={sender} maxLength={200} disabled={busy || failed?.saved === true} onChange={(event) => setSender(event.target.value)} className=\"mt-1 block w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm\" />\n        </label>\n        <button type=\"button\" disabled={busy || !!(failed && !failed.retryable)} onClick={() => void save()}\n          className=\"inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-brand-fg disabled:opacity-50\">\n          {busy && <Loader2 className=\"h-4 w-4 animate-spin\" />}\n          {busy ? t('documentCapture.reading') : failed ? t('timeSaved.tryAgain') : t('documentCapture.save')}"
+  },
+  {
+   "id": "CONTROL-8DF45487A644",
+   "desc": "a at line 73",
+   "then": "    </>}\n    {failed && <p role=\"alert\" className=\"text-sm text-danger\">{t(failed.saved ? 'documentCapture.savedRetry' : `documentCapture.${failed.reason}`)}</p>}\n    {failed?.reason === 'step_up' && failed.stepUp && <a href={failed.stepUp} className=\"inline-block text-sm font-semibold underline\">{t('stepUp.title')}</a>}\n    {ownResult?.ok && <div role=\"status\" className=\"space-y-2 text-sm\">\n      <p>{t('documentCapture.saved')}</p>\n      {ownResult.data.partial && <p className=\"text-amber-700 dark:text-amber-300\">{t('paperwork.partialExtractionWarning')}</p>}"
+  },
+  {
+   "id": "CONTROL-72F3597C83AE",
+   "desc": "a at line 77",
+   "then": "      <p>{t('documentCapture.saved')}</p>\n      {ownResult.data.partial && <p className=\"text-amber-700 dark:text-amber-300\">{t('paperwork.partialExtractionWarning')}</p>}\n      <a href={`/dashboard/paperwork#paperwork-${ownResult.data.id}`} className=\"inline-block font-semibold underline\">{t('documentCapture.review')}</a>\n    </div>}\n  </section>;\n}"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "file": "components/home/maintenance-client.tsx",
+ "test": "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AE2149913E9E",
+   "status": "covered",
+   "it": "CONTROL-AE2149913E9E the Forecast my home button posts every asset to the forecast route and shows the outlook it returns",
+   "note": "Now line 77. Also driven by the busy/disabled, refusal, network-error and no-assets its."
+  },
+  {
+   "id": "CONTROL-CC3EFA1EA6E6",
+   "status": "defect",
+   "it": "CONTROL-CC3EFA1EA6E6 the Schedule recommended maintenance button shows the action's refusal",
+   "note": "Now line 131, gated by canSchedule. Happy path covered by 'schedules that asset's tasks and says how many it added'. A refused schedule is shown in the success (green) style, so a failure reads as a success. Pending state not observable (harness useTransition is always idle)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A failed 'Schedule recommended maintenance' shows its error in the success style (text-success), so a refusal looks like it worked.",
+   "evidence": "components/home/maintenance-client.tsx: setMsg(r.error ?? 'Could not schedule.') renders in `<span className=\"text-xs text-success\">{msg}</span>` with no ok/err distinction."
+  },
+  {
+   "summary": "Hard-coded English on the page: 'Forecast failed.', 'Network error.', 'Could not schedule.', 'Scheduled N task(s).', 'Already scheduled.', '~N yr old', 'Age unknown', ' \u00b7 last serviced'.",
+   "evidence": "components/home/maintenance-client.tsx lines 49, 51, 110, 111, 120 bypass tr()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A refused 'Schedule recommended maintenance' now renders as an error (text-danger, role=alert) instead of in the success style.",
+   "commit": "c0185f9f746a74d699d2fdeab15589d21ac31661"
+  }
+ ]
+}

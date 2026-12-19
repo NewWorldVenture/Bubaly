@@ -1,0 +1,75 @@
+{
+ "file": "components/modules/care-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-404044249A1B",
+   "desc": "Button at line 153",
+   "then": "        title={tr('care.careLog')}\n        description={tr('careModule.coordinateCareForALoved')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"care\" iconOnly /><Button onClick={() => openNew()} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {tr('care.logCare')}</Button></div>}\n      />\n\n      {/* Recipient selector */}"
+  },
+  {
+   "id": "CONTROL-5D81438C7A36",
+   "desc": "button at line 160",
+   "then": "        <span className=\"text-sm text-muted\">{tr('care.caringFor')}</span>\n        {members.map((m) => (\n          <button key={m.id} onClick={() => setRecipientId(m.id)}\n            className={cn('inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition',\n              recipientId === m.id ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>\n            <Avatar name={m.display_name} size={18} />{m.display_name}"
+  },
+  {
+   "id": "CONTROL-7CED5432EE73",
+   "desc": "button at line 202",
+   "then": "              const Icon = TYPE_ICON[type];\n              return (\n                <button key={type} onClick={() => quickLog(type)}\n                  className=\"inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-surface/50 border border-border text-fg/80 hover:text-fg hover:border-brand/40 transition\">\n                  <Icon className={cn('h-4 w-4', TYPE_ACCENT[type])} /> {CARE_LOG_TYPE_LABELS[type]}\n                </button>"
+  },
+  {
+   "id": "CONTROL-111C7536044B",
+   "desc": "Button at line 214",
+   "then": "            <EmptyState icon={HeartHandshake} title={`No care logged for ${memberName(recipientId)}`}\n              description={tr('careModule.useTheQuickLogButtons')}\n              action={<Button onClick={() => openNew()} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {tr('care.logCare')}</Button>} />\n          ) : (\n            <div className=\"space-y-6\">\n              {grouped.map(([day, dayEntries]) => ("
+  },
+  {
+   "id": "CONTROL-3D22034ABA27",
+   "desc": "button at line 248",
+   "then": "                              </div>\n                              <div className=\"flex items-center gap-1 flex-shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\">\n                                <button onClick={() => openEdit(e)} aria-label={tr('care.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                                <button onClick={() => remove(e)} aria-label={tr('care.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                              </div>\n                            </div>"
+  },
+  {
+   "id": "CONTROL-64940AFCCEA1",
+   "desc": "button at line 249",
+   "then": "                              <div className=\"flex items-center gap-1 flex-shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\">\n                                <button onClick={() => openEdit(e)} aria-label={tr('care.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                                <button onClick={() => remove(e)} aria-label={tr('care.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                              </div>\n                            </div>\n                          </div>"
+  },
+  {
+   "id": "CONTROL-3A1DE723488B",
+   "desc": "Modal at line 265",
+   "then": "\n      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit care entry' : `Log care${recipientId ? ` \u00b7 ${memberName(recipientId)}` : ''}`}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('care.type')}>"
+  },
+  {
+   "id": "CONTROL-548FEBCE19B6",
+   "desc": "form at line 266",
+   "then": "      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit care entry' : `Log care${recipientId ? ` \u00b7 ${memberName(recipientId)}` : ''}`}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('care.type')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-2B543F08637F",
+   "desc": "Select at line 270",
+   "then": "            <Field label={tr('care.type')}>\n              {(id) => (\n                <Select id={id} value={form.log_type} onChange={(e) => setForm((f) => ({ ...f, log_type: e.target.value as CareLogType }))}>\n                  {(Object.keys(CARE_LOG_TYPE_LABELS) as CareLogType[]).map((t) => <option key={t} value={t}>{CARE_LOG_TYPE_LABELS[t]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-FD792E86C7BE",
+   "desc": "Input at line 276",
+   "then": "            </Field>\n            <Field label={tr('care.when')}>\n              {(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm((f) => ({ ...f, occurred_at: e.target.value }))} />}\n            </Field>\n          </div>\n          <Field label={tr('care.wellBeing15')} hint={tr('careModule.optionalHowWereTheyDoing')}>"
+  },
+  {
+   "id": "CONTROL-62F36BEE4074",
+   "desc": "Select at line 281",
+   "then": "          <Field label={tr('care.wellBeing15')} hint={tr('careModule.optionalHowWereTheyDoing')}>\n            {(id) => (\n              <Select id={id} value={form.wellbeing} onChange={(e) => setForm((f) => ({ ...f, wellbeing: e.target.value }))}>\n                <option value=\"\">{tr('care.notRated')}</option>\n                <option value=\"5\">{tr('care.5Great')}</option>\n                <option value=\"4\">{tr('care.4Good')}</option>"
+  },
+  {
+   "id": "CONTROL-D4943DDD0ADF",
+   "desc": "Textarea at line 292",
+   "then": "          </Field>\n          <Field label={tr('care.notes')}>\n            {(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} placeholder={tr('care.howAreTheyAnythingToFollow')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{tr('care.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-9759D24B3BA2",
+   "desc": "Button at line 295",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{tr('care.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Log care'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-EE77C37AD9AD",
+   "desc": "Button at line 296",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{tr('care.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Log care'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

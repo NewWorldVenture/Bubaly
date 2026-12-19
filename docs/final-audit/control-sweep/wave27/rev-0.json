@@ -1,0 +1,29 @@
+[
+ {
+  "component": "components/assistant/result-pane.tsx",
+  "test": "tests/the-assistant-result-pane-shows-each-turns-cards-newest-first-and-lets-a-member-act-on-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-44F4EFDCF57C",
+    "it": "CONTROL-44F4EFDCF57C when the conversation could not load it shows the error in place of the cards, and Try again calls onRetry",
+    "note": "Now line 81. Renders the real ErrorState with error+onRetry, asserts the message replaces the card sections, locates the single 'Try again' button and clicks it (onRetry called once); without onRetry no button is offered. Note: assistant-module.tsx mounts ResultPane without error/onRetry (it shows threadError itself above the panes), so this branch is only reachable via props."
+   },
+   {
+    "id": "CONTROL-878B640375A5",
+    "it": "CONTROL-878B640375A5 each turn's cards render newest first under the request that produced them, and a meal plan card's Swap asks Bubaly to swap that day",
+    "note": "Now line 109. Real ResultCardView per card: Swap on different days calls onAsk with day-specific text; further its exercise compact pass-through, canDecide pass-through (Approve calls decideApproval({id:'appr-9',decision:'approved'}) and the screen then shows the outcome; canDecide=false hides buttons), and highlight ring + scrollIntoView for highlightId."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/marketplace-nav.tsx",
+  "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-00E65114B76D",
+    "it": "CONTROL-00E65114B76D the Post an Item link opens the post modal on the browse page",
+    "note": "Named link to /marketplace/browse?post=1, outside the section nav; browse page reads ?post to auto-open the post modal."
+   }
+  ]
+ }
+]

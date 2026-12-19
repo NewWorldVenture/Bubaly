@@ -1,0 +1,295 @@
+{
+ "CONTROL-AA276B618426": {
+  "verdict": "sound",
+  "reason": "Sound: ErrorState is a test-local stand-in, but its button calls the component's own refresh and all four re-reads plus the healed screen are asserted."
+ },
+ "CONTROL-25F249C66E17": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB8B6255C834": {
+  "verdict": "sound"
+ },
+ "CONTROL-53853AA77E01": {
+  "verdict": "sound"
+ },
+ "CONTROL-C065736B54C7": {
+  "verdict": "sound"
+ },
+ "CONTROL-CFE66F5DDBCF": {
+  "verdict": "sound"
+ },
+ "CONTROL-FF8EC5131ED5": {
+  "verdict": "sound"
+ },
+ "CONTROL-72D153AF17EB": {
+  "verdict": "sound"
+ },
+ "CONTROL-948705EC4092": {
+  "verdict": "sound"
+ },
+ "CONTROL-C225D11932DE": {
+  "verdict": "sound"
+ },
+ "CONTROL-2CC6460FE386": {
+  "verdict": "sound"
+ },
+ "CONTROL-F953C5D50DFA": {
+  "verdict": "sound"
+ },
+ "CONTROL-D8590EC182B7": {
+  "verdict": "sound"
+ },
+ "CONTROL-CD33210EE933": {
+  "verdict": "sound"
+ },
+ "CONTROL-A5F160F98A31": {
+  "verdict": "sound"
+ },
+ "CONTROL-47974E9F3C30": {
+  "verdict": "sound"
+ },
+ "CONTROL-F99FFEBED7BB": {
+  "verdict": "sound"
+ },
+ "CONTROL-84589A2DB680": {
+  "verdict": "sound"
+ },
+ "CONTROL-D7192ACB7B20": {
+  "verdict": "sound"
+ },
+ "CONTROL-7BFC5A97CAAC": {
+  "verdict": "sound"
+ },
+ "CONTROL-1480E128B644": {
+  "verdict": "sound"
+ },
+ "CONTROL-D936A605BE5B": {
+  "verdict": "sound",
+  "reason": "Sound: Modal is a stub, but the onClose invoked is the component's own abandon handler and the dialog is asserted gone with no write."
+ },
+ "CONTROL-C73A757F18CA": {
+  "verdict": "sound"
+ },
+ "CONTROL-917F840CFFC4": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-450202B3D614": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-A10E74F63EF1": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-B9C46839DB47": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-8EC8C13C4F66": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-33AA0198FA78": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-9F25A8E5BCCC": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-EA3068D0BC0A": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-EA3D9F6F1EB6": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-B3DDD68B0933": {
+  "verdict": "sound"
+ },
+ "CONTROL-66AAF2549BDB": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-71D9323C4F28": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-8D31057C8E97": {
+  "verdict": "sound"
+ },
+ "CONTROL-B4350A0158AC": {
+  "verdict": "sound"
+ },
+ "CONTROL-2CA5BEDAEAB3": {
+  "verdict": "sound"
+ },
+ "CONTROL-1E5E4792AB3A": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-731CB9089394": {
+  "verdict": "sound"
+ },
+ "CONTROL-73FE5DE56581": {
+  "verdict": "sound",
+  "reason": "Sound: the button is never clicked (no DOM), but it must be the single type=submit inside the form whose onSubmit is driven, and its busy state is read mid-write (a null mid-tree would throw)."
+ },
+ "CONTROL-46FC3D16F596": {
+  "verdict": "sound",
+  "reason": "Sound: stubbed Modal, component's own onClose invoked, dialog gone and no write asserted."
+ },
+ "CONTROL-7EB72E02EE2E": {
+  "verdict": "sound"
+ },
+ "CONTROL-203FEFBB9AB5": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-867BF72A1BBD": {
+  "verdict": "sound",
+  "reason": "Sound: the value reaches the handler through the fake FormData override rather than the element, but the field must exist under its label and carry the exact name the handler reads, and the saved row and screen are asserted."
+ },
+ "CONTROL-4EC6C6F7D3E3": {
+  "verdict": "sound"
+ },
+ "CONTROL-A3968F6E9A91": {
+  "verdict": "sound"
+ },
+ "CONTROL-5A17D5D73D5D": {
+  "verdict": "sound",
+  "reason": "Sound: same shape as the item form submit; type=submit inside the driven form, busy state read mid-insert."
+ },
+ "CONTROL-07EBA84DA361": {
+  "verdict": "sound"
+ },
+ "CONTROL-B82FB0148768": {
+  "verdict": "sound"
+ },
+ "CONTROL-C031415A4CD0": {
+  "verdict": "sound"
+ },
+ "CONTROL-72F1158F5E70": {
+  "verdict": "sound"
+ },
+ "CONTROL-8AEE49307992": {
+  "verdict": "sound"
+ },
+ "CONTROL-81AE8B475E2C": {
+  "verdict": "sound"
+ },
+ "CONTROL-38E8FDA5AB43": {
+  "verdict": "sound"
+ },
+ "CONTROL-728CD9E325AF": {
+  "verdict": "sound"
+ },
+ "CONTROL-ECA753E2EE09": {
+  "verdict": "sound"
+ },
+ "CONTROL-D89B027D08DD": {
+  "verdict": "sound"
+ },
+ "CONTROL-512C363C4463": {
+  "verdict": "sound"
+ },
+ "CONTROL-EF5ED3935314": {
+  "verdict": "sound"
+ },
+ "CONTROL-4493E7B119A2": {
+  "verdict": "sound",
+  "reason": "Sound on the write and screen; the \"viewer did not open\" line is vacuous here because the harness has no event bubbling."
+ },
+ "CONTROL-E481EEEF6FBD": {
+  "verdict": "sound"
+ },
+ "CONTROL-FE04BE40A47F": {
+  "verdict": "sound"
+ },
+ "CONTROL-64E59F6B7FF3": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC74B3B14E54": {
+  "verdict": "sound"
+ },
+ "CONTROL-DF3EE849BFEE": {
+  "verdict": "sound"
+ },
+ "CONTROL-CCA39FEE0225": {
+  "verdict": "sound"
+ },
+ "CONTROL-46E9F216076D": {
+  "verdict": "sound"
+ },
+ "CONTROL-5A0F8ACB571B": {
+  "verdict": "sound"
+ },
+ "CONTROL-6F675CC021E1": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB1E0FA75ECB": {
+  "verdict": "sound"
+ },
+ "CONTROL-40CBFBE0ECE1": {
+  "verdict": "sound"
+ },
+ "CONTROL-30DEA6A822EB": {
+  "verdict": "sound"
+ },
+ "CONTROL-5B718E51FFA4": {
+  "verdict": "sound"
+ },
+ "CONTROL-D93F0BE90CA7": {
+  "verdict": "sound"
+ },
+ "CONTROL-62179EEDDA00": {
+  "verdict": "sound"
+ },
+ "CONTROL-D6408102DF0D": {
+  "verdict": "sound"
+ },
+ "CONTROL-27B1D2B797E8": {
+  "verdict": "sound"
+ },
+ "CONTROL-5D77FC05BB2C": {
+  "verdict": "sound"
+ },
+ "CONTROL-887AA3DA1789": {
+  "verdict": "sound"
+ },
+ "CONTROL-82AB9A1EF5D5": {
+  "verdict": "sound",
+  "reason": "Sound: located inside the form, type=submit, disabled/loading read while the component's own onSubmit is in flight."
+ },
+ "CONTROL-C7DD30825169": {
+  "verdict": "sound",
+  "reason": "Sound: removing the busy guard would close the dialog and must() would throw."
+ },
+ "CONTROL-4D1A5E35D230": {
+  "verdict": "sound",
+  "reason": "Sound for click, dragover, dragleave and drop; its Enter/Space onKeyDown is not driven at all."
+ },
+ "CONTROL-7D8C9CEA04AC": {
+  "verdict": "sound"
+ },
+ "CONTROL-832447FDF05E": {
+  "verdict": "sound"
+ },
+ "CONTROL-3EBB90C55EF5": {
+  "verdict": "sound"
+ },
+ "CONTROL-BCF017543B1E": {
+  "verdict": "sound"
+ },
+ "CONTROL-3D9C482C09B7": {
+  "verdict": "sound"
+ },
+ "CONTROL-949CBF2F5EA2": {
+  "verdict": "sound"
+ },
+ "CONTROL-5BBC621D6C87": {
+  "verdict": "sound"
+ }
+}

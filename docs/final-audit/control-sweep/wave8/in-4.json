@@ -1,0 +1,100 @@
+{
+ "file": "components/meals/nutrition-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7493F1865E5E",
+   "desc": "ErrorState at line 49",
+   "then": "  // A genuine read failure must surface + be retryable, not silently render as an\n  // empty tracker. (Missing-table/offline are already degraded to empty by the hook.)\n  if (error) return <ErrorState message={t('nutritionView.couldNotLoadNutritionLogs')} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-BADD497F00D8",
+   "desc": "Button at line 54",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('nutrition.nutritionTracker')} description={t('nutritionView.logMealsAndTrackCalories')}\n        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('nutrition.logFood')}</Button>} />\n\n      {/* Member tabs */}\n      <div className=\"flex gap-2 overflow-x-auto pb-1\">"
+  },
+  {
+   "id": "CONTROL-FB2B11901AAD",
+   "desc": "button at line 59",
+   "then": "      <div className=\"flex gap-2 overflow-x-auto pb-1\">\n        {members.filter((m) => m.is_active).map((m) => (\n          <button key={m.id} onClick={() => setMember(m.id)}\n            className={cn('flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm whitespace-nowrap transition', member === m.id ? 'bg-brand text-brand-fg' : 'bg-surface/60 hover:bg-surface')}>\n            <Avatar name={m.display_name} color={m.color} size={20} /> {m.display_name}\n          </button>"
+  },
+  {
+   "id": "CONTROL-33C3C0C08B72",
+   "desc": "Button at line 76",
+   "then": "      {loading ? <SkeletonList /> : todayLogs.length === 0 ? (\n        <EmptyState icon={Apple} title={t('nutrition.nothingLoggedToday')} description={t('nutritionView.logAMealOrSnack')}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('nutrition.logFood')}</Button>} />\n      ) : (\n        <div className=\"space-y-4\">\n          {byMeal.map(({ meal, items }) => ("
+  },
+  {
+   "id": "CONTROL-A6048CEC2A40",
+   "desc": "button at line 89",
+   "then": "                      <p className=\"truncate text-xs text-muted\">{l.calories} cal \u00b7 P {Number(l.protein_g)}g \u00b7 C {Number(l.carbs_g)}g \u00b7 F {Number(l.fat_g)}g{l.water_ml ? ` \u00b7 \ud83d\udca7 ${l.water_ml}ml` : ''}</p>\n                    </div>\n                    <button onClick={() => remove(l.id)} className=\"rounded-lg p-1.5 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('nutritionView.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                ))}\n              </div>"
+  },
+  {
+   "id": "CONTROL-C0144BC78BE7",
+   "desc": "LogModal at line 98",
+   "then": "      )}\n\n      {form && <LogModal members={members} defaultMember={member} familyId={familyId} userId={userId} onClose={() => setForm(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-E10ED02250FC",
+   "desc": "Modal at line 136",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('nutrition.logFood')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('nutrition.foodItem')}>{(id) => <Input id={id} value={v.item} onChange={(e) => setV({ ...v, item: e.target.value })} placeholder={t('nutritionView.oatmealWithBerries')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-10BF7181A67A",
+   "desc": "form at line 137",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('nutrition.logFood')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('nutrition.foodItem')}>{(id) => <Input id={id} value={v.item} onChange={(e) => setV({ ...v, item: e.target.value })} placeholder={t('nutritionView.oatmealWithBerries')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-277E2FB4BD62",
+   "desc": "Input at line 138",
+   "then": "    <Modal open onClose={onClose} title={t('nutrition.logFood')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('nutrition.foodItem')}>{(id) => <Input id={id} value={v.item} onChange={(e) => setV({ ...v, item: e.target.value })} placeholder={t('nutritionView.oatmealWithBerries')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.meal')}>{(id) => <Select id={id} value={v.meal} onChange={(e) => setV({ ...v, meal: e.target.value })}>{MEALS.map((m) => <option key={m} value={m}>{MEAL_META[m].label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-D2A4A3539B47",
+   "desc": "Select at line 140",
+   "then": "        <Field label={t('nutrition.foodItem')}>{(id) => <Input id={id} value={v.item} onChange={(e) => setV({ ...v, item: e.target.value })} placeholder={t('nutritionView.oatmealWithBerries')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.meal')}>{(id) => <Select id={id} value={v.meal} onChange={(e) => setV({ ...v, meal: e.target.value })}>{MEALS.map((m) => <option key={m} value={m}>{MEAL_META[m].label}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.date')}>{(id) => <Input id={id} type=\"date\" value={v.logged_on} onChange={(e) => setV({ ...v, logged_on: e.target.value })} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-D4C1D9D9FFF5",
+   "desc": "Select at line 141",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.meal')}>{(id) => <Select id={id} value={v.meal} onChange={(e) => setV({ ...v, meal: e.target.value })}>{MEALS.map((m) => <option key={m} value={m}>{MEAL_META[m].label}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.date')}>{(id) => <Input id={id} type=\"date\" value={v.logged_on} onChange={(e) => setV({ ...v, logged_on: e.target.value })} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-4 gap-3\">"
+  },
+  {
+   "id": "CONTROL-1F48B5D4CD7A",
+   "desc": "Input at line 142",
+   "then": "          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.meal')}>{(id) => <Select id={id} value={v.meal} onChange={(e) => setV({ ...v, meal: e.target.value })}>{MEALS.map((m) => <option key={m} value={m}>{MEAL_META[m].label}</option>)}</Select>}</Field>\n          <Field label={t('nutrition.date')}>{(id) => <Input id={id} type=\"date\" value={v.logged_on} onChange={(e) => setV({ ...v, logged_on: e.target.value })} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-4 gap-3\">\n          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type=\"number\" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder=\"320\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-8D409330F4EF",
+   "desc": "Input at line 145",
+   "then": "        </div>\n        <div className=\"grid grid-cols-4 gap-3\">\n          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type=\"number\" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder=\"320\" />}</Field>\n          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder=\"12\" />}</Field>\n          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder=\"45\" />}</Field>\n          <Field label=\"Fat\">{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder=\"8\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-520D1E02243E",
+   "desc": "Input at line 146",
+   "then": "        <div className=\"grid grid-cols-4 gap-3\">\n          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type=\"number\" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder=\"320\" />}</Field>\n          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder=\"12\" />}</Field>\n          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder=\"45\" />}</Field>\n          <Field label=\"Fat\">{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder=\"8\" />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-B2C7C3262F82",
+   "desc": "Input at line 147",
+   "then": "          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type=\"number\" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder=\"320\" />}</Field>\n          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder=\"12\" />}</Field>\n          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder=\"45\" />}</Field>\n          <Field label=\"Fat\">{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder=\"8\" />}</Field>\n        </div>\n        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type=\"number\" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder=\"250\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-735A5EBA2C16",
+   "desc": "Input at line 148",
+   "then": "          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder=\"12\" />}</Field>\n          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder=\"45\" />}</Field>\n          <Field label=\"Fat\">{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder=\"8\" />}</Field>\n        </div>\n        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type=\"number\" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder=\"250\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-477DD4F5D2B3",
+   "desc": "Input at line 150",
+   "then": "          <Field label=\"Fat\">{(id) => <Input id={id} type=\"number\" step=\"0.1\" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder=\"8\" />}</Field>\n        </div>\n        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type=\"number\" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder=\"250\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('nutrition.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.item.trim()}>Log</Button>"
+  },
+  {
+   "id": "CONTROL-B96C35711AFC",
+   "desc": "Button at line 152",
+   "then": "        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type=\"number\" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder=\"250\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('nutrition.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.item.trim()}>Log</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-7FA808F9DB49",
+   "desc": "Button at line 153",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('nutrition.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.item.trim()}>Log</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

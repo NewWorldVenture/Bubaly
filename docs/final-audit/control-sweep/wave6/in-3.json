@@ -1,0 +1,130 @@
+{
+ "file": "components/guardian/rules-editor.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-670B006360F0",
+   "desc": "button at line 105",
+   "then": "          {tr('rulesEditor.rulesAreEvaluatedInPriorityOrder')}\n        </p>\n        <button\n          onClick={() => setCreating(true)}\n          className=\"flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-semibold text-white hover:bg-brand/90 transition shrink-0\"\n        >"
+  },
+  {
+   "id": "CONTROL-E5BF55C63723",
+   "desc": "button at line 148",
+   "then": "                </p>\n              </div>\n              <button\n                onClick={() => setExpanded(expanded === rule.id ? null : rule.id)}\n                className=\"rounded-lg p-1.5 text-muted hover:bg-surface transition\"\n              >"
+  },
+  {
+   "id": "CONTROL-480651290836",
+   "desc": "button at line 154",
+   "then": "                {expanded === rule.id ? <ChevronUp className=\"h-4 w-4\" /> : <ChevronDown className=\"h-4 w-4\" />}\n              </button>\n              <button\n                onClick={() => handleToggle(rule.id, rule.is_active)}\n                className=\"text-muted hover:text-fg transition\"\n              >"
+  },
+  {
+   "id": "CONTROL-90B978B38F68",
+   "desc": "button at line 163",
+   "then": "                }\n              </button>\n              <button\n                onClick={() => handleDelete(rule.id)}\n                className=\"rounded-lg p-1.5 text-muted hover:bg-red-500/10 hover:text-red-400 transition\"\n              >"
+  },
+  {
+   "id": "CONTROL-6B536A624668",
+   "desc": "NewRuleModal at line 196",
+   "then": "\n      {creating && (\n        <NewRuleModal\n          onSave={handleCreate}\n          onClose={() => setCreating(false)}\n        />"
+  },
+  {
+   "id": "CONTROL-07B7E2E3AA6B",
+   "desc": "div at line 252",
+   "then": "  return (\n    <div className=\"fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center\">\n      <div className=\"fixed inset-0 bg-black/60 backdrop-blur-sm\" onClick={onClose} />\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\""
+  },
+  {
+   "id": "CONTROL-71CDAC140EA8",
+   "desc": "input at line 264",
+   "then": "        </div>\n        <div className=\"p-5 space-y-4\">\n          <input\n            value={form.name}\n            onChange={e => setForm(p => ({ ...p, name: e.target.value }))}\n            placeholder={tr('rulesEditor.ruleNameEGQuietHours')}"
+  },
+  {
+   "id": "CONTROL-6BD93A737826",
+   "desc": "textarea at line 270",
+   "then": "            className=\"h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm\"\n          />\n          <textarea\n            value={form.description}\n            onChange={e => setForm(p => ({ ...p, description: e.target.value }))}\n            placeholder={tr('rulesEditor.descriptionOptional')}"
+  },
+  {
+   "id": "CONTROL-E9D2869847F1",
+   "desc": "label at line 277",
+   "then": "          />\n          <div>\n            <label className=\"mb-2 block text-xs font-semibold text-muted uppercase tracking-wide\">{tr('rulesEditor.trustLevelsAnyOfThese')}</label>\n            <div className=\"flex flex-wrap gap-1.5\">\n              {TRUST_LEVELS.map((t) => (\n                <button key={t} type=\"button\" onClick={() => toggleTrust(t)}"
+  },
+  {
+   "id": "CONTROL-8AB290A54478",
+   "desc": "button at line 280",
+   "then": "            <div className=\"flex flex-wrap gap-1.5\">\n              {TRUST_LEVELS.map((t) => (\n                <button key={t} type=\"button\" onClick={() => toggleTrust(t)}\n                  className={cn('rounded-full border px-2.5 py-1 text-xs font-medium transition',\n                    form.trust_levels.includes(t) ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40'\n                  )}>"
+  },
+  {
+   "id": "CONTROL-D3D65A231E7C",
+   "desc": "label at line 291",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <div>\n              <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.timeStart')}</label>\n              <input type=\"time\" value={form.time_start} onChange={e => setForm(p => ({ ...p, time_start: e.target.value }))}\n                className=\"h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm\" />\n            </div>"
+  },
+  {
+   "id": "CONTROL-1EAAAC2B32E7",
+   "desc": "input at line 292",
+   "then": "            <div>\n              <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.timeStart')}</label>\n              <input type=\"time\" value={form.time_start} onChange={e => setForm(p => ({ ...p, time_start: e.target.value }))}\n                className=\"h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm\" />\n            </div>\n            <div>"
+  },
+  {
+   "id": "CONTROL-277D91B8B9F8",
+   "desc": "label at line 296",
+   "then": "            </div>\n            <div>\n              <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.timeEnd')}</label>\n              <input type=\"time\" value={form.time_end} onChange={e => setForm(p => ({ ...p, time_end: e.target.value }))}\n                className=\"h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm\" />\n            </div>"
+  },
+  {
+   "id": "CONTROL-C22682C22628",
+   "desc": "input at line 297",
+   "then": "            <div>\n              <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.timeEnd')}</label>\n              <input type=\"time\" value={form.time_end} onChange={e => setForm(p => ({ ...p, time_end: e.target.value }))}\n                className=\"h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm\" />\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-2127C0E73DD3",
+   "desc": "label at line 302",
+   "then": "          </div>\n          <div>\n            <label className=\"mb-2 block text-xs font-semibold text-muted uppercase tracking-wide\">{tr('rulesEditor.daysOfWeek')}</label>\n            <div className=\"flex gap-1.5\">\n              {DAYS.map((d, i) => (\n                <button key={d} type=\"button\" onClick={() => toggleDay(i)}"
+  },
+  {
+   "id": "CONTROL-F5FFD6AD7B58",
+   "desc": "button at line 305",
+   "then": "            <div className=\"flex gap-1.5\">\n              {DAYS.map((d, i) => (\n                <button key={d} type=\"button\" onClick={() => toggleDay(i)}\n                  className={cn('flex-1 rounded-lg border py-2 text-xs font-medium transition',\n                    form.days.includes(i) ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40'\n                  )}>{d[0]}</button>"
+  },
+  {
+   "id": "CONTROL-760B44D22729",
+   "desc": "label at line 313",
+   "then": "          </div>\n          <div>\n            <label className=\"mb-2 block text-xs font-semibold text-muted uppercase tracking-wide\">{tr('rulesEditor.context')}</label>\n            <div className=\"flex flex-wrap gap-1.5\">\n              {CONTEXTS.map((c) => (\n                <button key={c.value} type=\"button\" onClick={() => toggleCtx(c.value)}"
+  },
+  {
+   "id": "CONTROL-25300473B893",
+   "desc": "button at line 316",
+   "then": "            <div className=\"flex flex-wrap gap-1.5\">\n              {CONTEXTS.map((c) => (\n                <button key={c.value} type=\"button\" onClick={() => toggleCtx(c.value)}\n                  className={cn('rounded-full border px-2.5 py-1 text-xs font-medium transition',\n                    form.contexts.includes(c.value) ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40'\n                  )}>{c.label}</button>"
+  },
+  {
+   "id": "CONTROL-E37BF9CBF666",
+   "desc": "input at line 323",
+   "then": "            </div>\n          </div>\n          <input\n            value={form.caller_pattern}\n            onChange={e => setForm(p => ({ ...p, caller_pattern: e.target.value }))}\n            placeholder={tr('rulesEditor.callerNumberNamePatternRegexOptional')}"
+  },
+  {
+   "id": "CONTROL-0CD64B4AA0CD",
+   "desc": "label at line 330",
+   "then": "          />\n          <div>\n            <label className=\"mb-2 block text-xs font-semibold text-muted uppercase tracking-wide\">{tr('rulesEditor.action')}</label>\n            <div className=\"grid grid-cols-2 gap-1.5\">\n              {ROUTING_MODES.map((mode) => (\n                <button key={mode} type=\"button\" onClick={() => setForm(p => ({ ...p, routing_mode: mode }))}"
+  },
+  {
+   "id": "CONTROL-A727D19C803D",
+   "desc": "button at line 333",
+   "then": "            <div className=\"grid grid-cols-2 gap-1.5\">\n              {ROUTING_MODES.map((mode) => (\n                <button key={mode} type=\"button\" onClick={() => setForm(p => ({ ...p, routing_mode: mode }))}\n                  className={cn('rounded-xl border px-3 py-2 text-xs font-medium text-left transition',\n                    form.routing_mode === mode ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40'\n                  )}>"
+  },
+  {
+   "id": "CONTROL-BD64E8CB44D3",
+   "desc": "label at line 343",
+   "then": "          </div>\n          <div>\n            <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.priorityLowerHigherPriority')}</label>\n            <input type=\"number\" min=\"1\" max=\"999\" value={form.priority} onChange={e => setForm(p => ({ ...p, priority: e.target.value }))}\n              className=\"h-10 w-32 rounded-lg border border-border bg-elevated px-3 text-sm\" />\n          </div>"
+  },
+  {
+   "id": "CONTROL-62EC22717E0D",
+   "desc": "input at line 344",
+   "then": "          <div>\n            <label className=\"mb-1 block text-xs font-medium text-muted\">{tr('rulesEditor.priorityLowerHigherPriority')}</label>\n            <input type=\"number\" min=\"1\" max=\"999\" value={form.priority} onChange={e => setForm(p => ({ ...p, priority: e.target.value }))}\n              className=\"h-10 w-32 rounded-lg border border-border bg-elevated px-3 text-sm\" />\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-88A33411E9CA",
+   "desc": "button at line 349",
+   "then": "        </div>\n        <div className=\"sticky bottom-0 border-t border-border bg-bg px-5 py-4 flex gap-2\">\n          <button onClick={onClose} className=\"flex-1 rounded-xl border border-border py-2.5 text-sm font-medium hover:bg-surface transition\">{tr('rulesEditor.cancel')}</button>\n          <button\n            onClick={async () => { if (!form.name.trim()) return; setSaving(true); await onSave(form); setSaving(false); }}\n            disabled={saving || !form.name.trim()}"
+  },
+  {
+   "id": "CONTROL-D06AF7AF0A61",
+   "desc": "button at line 350",
+   "then": "        <div className=\"sticky bottom-0 border-t border-border bg-bg px-5 py-4 flex gap-2\">\n          <button onClick={onClose} className=\"flex-1 rounded-xl border border-border py-2.5 text-sm font-medium hover:bg-surface transition\">{tr('rulesEditor.cancel')}</button>\n          <button\n            onClick={async () => { if (!form.name.trim()) return; setSaving(true); await onSave(form); setSaving(false); }}\n            disabled={saving || !form.name.trim()}\n            className=\"flex-1 rounded-xl bg-brand py-2.5 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-50 transition\""
+  }
+ ]
+}

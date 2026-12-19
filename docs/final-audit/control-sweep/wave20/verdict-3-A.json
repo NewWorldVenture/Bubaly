@@ -1,0 +1,13 @@
+{
+ "CONTROL-CEB01E3ABEA7": {"verdict":"sound","reason":"Toggling is browser-native with no handler, and the test pins the parts that make it work: summary is the details' first child, details starts collapsed and lg:hidden, the label is translated (en and de), the chevron is aria-hidden, and the menu is absent for one section."},
+ "CONTROL-2AEB8B9EE5A0": {"verdict":"sound","reason":"Each phone link is found by its translated heading, its href matches a rendered section id whose h2 is that heading, and the order is asserted, so a wrong or missing href fails."},
+ "CONTROL-7D74515F888B": {"verdict":"sound","reason":"Sidebar links rendered in fr-FR are found by translated name with exact hrefs in order and a matching target section, so a broken href or untranslated name fails."},
+ "CONTROL-3668C5A799EC": {"verdict":"sound","reason":"The mail link is found by name, its href is exactly mailto:support@bubaly.com, and it is asserted to sit inside the exact translated question sentence."},
+ "CONTROL-A96A6A5D4A6D": {"verdict":"sound","reason":"In all 7 locales the link is found by its translated name with href /contact, no placeholder is left in the line, and the /contact page file is asserted to exist."},
+ "CONTROL-9C4F0B3D2C16": {"verdict":"sound","reason":"Clicking the real onClick from draft and from closed calls setSurveyStatusAction(id,'active') exactly, with visibility per status checked and sibling its covering the pending disabled state, the spinner and refusal propagation."},
+ "CONTROL-A82CBEC8FD3E": {"verdict":"sound","reason":"Close appears only for active, its click calls setSurveyStatusAction(id,'closed') once, and it is disabled while pending."},
+ "CONTROL-9A4A7BD1B2D0": {"verdict":"sound","reason":"Back to draft is absent on draft, clicking it from active and from closed calls setSurveyStatusAction(id,'draft') each time (count 2), and it is disabled while pending."},
+ "CONTROL-90179AA3E3E3": {"verdict":"sound","reason":"The real handler asks confirm with the exact translated text, deletes nothing on cancel, calls deleteSurveyAction(id) exactly once on agree without any status call, and is disabled while pending."},
+ "CONTROL-5F7FAE2F4DD8": {"verdict":"sound","reason":"The button is found by its translated aria-label, clicking the real handler makes the card render null, and no save, skip or re-read action is called."},
+ "CONTROL-2D6C4CA5D871": {"verdict":"sound","reason":"With role skipped and priority answered, the household question shows with its five exact option buttons, Skip only and 20%; the kids question shows its help text and 60%, which matches nextQuestion/profileCompleteness, and the failed-read case is now covered and hides the card."}
+}

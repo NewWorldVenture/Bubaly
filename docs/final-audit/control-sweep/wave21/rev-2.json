@@ -1,0 +1,65 @@
+[
+ {
+  "component": "components/wallet/wallet-settings-view.tsx",
+  "test": "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-670D6BAFB4B2",
+    "it": "CONTROL-670D6BAFB4B2 typing in a bucket percentage changes that bucket, clamps to 0-100, and saves the new split",
+    "note": "Bucket inputs located by aria-labelledby label; 150 clamps to 100 with the must-total-100 warning and Save disabled; blank becomes 0; re-split 40/40/10/10 is sent to saveWalletRuleAction for Ava only."
+   },
+   {
+    "id": "CONTROL-32569F087401",
+    "it": "CONTROL-32569F087401 the Auto-accept gifts switch flips its checked state and saves the new choice",
+    "note": "role=switch aria-checked flips false->true, save sends autoAcceptGifts:true; flipping back makes Save disabled again."
+   },
+   {
+    "id": "CONTROL-DBF68F93A1CE",
+    "it": "CONTROL-DBF68F93A1CE the approval threshold input saves the amount in cents and refuses a negative one",
+    "note": "Located by aria-label; -5 toasts enterAValidApprovalThreshold with no action call; 12.34 saves requireApprovalOverCents:1234."
+   },
+   {
+    "id": "CONTROL-510358EAA10D",
+    "it": "CONTROL-510358EAA10D the Save button shows its pending state, toasts success, refreshes, and settles once the page re-reads",
+    "note": "Pending: data-loading and disabled; success toast and router.refresh; re-render with saved row shows new values and Save disabled. Failure path covered by 'CONTROL-510358EAA10D a refused save shows the server error and keeps the edits on screen'. Label 'Save'/'Saving\u2026' is hard-coded English (recorded)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/subscription-price-history-review.tsx",
+  "test": "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DB2DB10557D8",
+    "it": "CONTROL-DB2DB10557D8 the Review recorded charges button reads this subscription's charges, shows the pending state, then the history, and refreshes",
+    "note": "Now line 64. Asserts aria-label, type=button, the fetch URL/credentials/cache/signal, disabled + 'Reading charges...' + status while pending, no second request, the history on screen, Refresh re-reads and the screen updates. Role gating and server-error/mismatch paths are asserted in two more its with the same id. The visible labels are hard-coded English and the aria-label does not follow them (see defects)."
+   },
+   {
+    "id": "CONTROL-486EFB2C29F4",
+    "it": "CONTROL-486EFB2C29F4 each charge group's summary names the group, its charge count and cadence, and a unique match starts expanded while ambiguous groups start collapsed",
+    "note": "Now line 79. Native <details>/<summary> with no handler; the DOM-less harness cannot toggle it, so the it asserts the summary is the details' first child (its toggle), its text, the focus outline, and the open state (open for a unique match, collapsed for ambiguous groups)."
+   },
+   {
+    "id": "CONTROL-71F658B1DDF4",
+    "it": "CONTROL-71F658B1DDF4 each charge's source link is named by its record and jumps to that charge's recorded source on the page",
+    "note": "Now line 93. In-page anchor; asserts its name and that its href fragment resolves to exactly one element on the page holding that charge's recorded source."
+   },
+   {
+    "id": "CONTROL-661B524714EC",
+    "it": "CONTROL-661B524714EC the Use amount button hands that exact recorded charge to the edit form, and only a unique complete match offers it",
+    "note": "Now line 95. Clicking calls onPrefill with that exact charge (two different charges checked); ambiguous groups offer none. A second it shows a press after a refresh started does not prefill from the stale answer."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/missions/new/plan-generator.tsx",
+  "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1B642D20AB76",
+    "it": "CONTROL-1B642D20AB76 Generate is named, stays off until there is a request, and shows the drafted plan or the refusal",
+    "note": "Located by name 'Generate'; disabled for blank and whitespace-only input, enabled after typing; click calls generatePlanAction(typed text, []); screen shows drafted items; a refusal is shown in role=alert and the old draft is cleared. The pending (spinner/disabled) state is not observable in the harness, whose useTransition is synchronous."
+   }
+  ]
+ }
+]

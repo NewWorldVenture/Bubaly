@@ -1,0 +1,75 @@
+[
+ {
+  "file": "components/marketplace/community-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FC9FD8C79417",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "form at line 95",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Submits createCircleAction(name), success toast, blank ignored, error toast on refusal. Defect: the handler empties the name box before the action answers, so a refused create loses what was typed."
+   },
+   {
+    "id": "CONTROL-7ABDD501A496",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "input at line 99",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Located by placeholder inside the form, typed a non-default name, asserted it reached createCircleAction. Defect (minor a11y, not fixed): the input has no label or aria-label, only a placeholder."
+   },
+   {
+    "id": "CONTROL-D227A23C6562",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "form at line 111",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Submits joinCircleAction(code), success toast, error toast for an unknown code. Defect: the code box is emptied before the action answers, so a mistyped or unknown code is lost and must be retyped."
+   },
+   {
+    "id": "CONTROL-38943D64F67D",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "input at line 115",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Located by placeholder, typed a code, asserted it reached joinCircleAction. Defect (minor a11y, not fixed): no label or aria-label."
+   },
+   {
+    "id": "CONTROL-A67A0B5AFDD0",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "button at line 165",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Cancel does nothing; confirm calls leaveCircleAction(circle id), toasts; Dissolve offered only to the founding family's manager (second it). Defects: asks through window.confirm with hard-coded English and the Leave/Dissolve labels and toasts are English (not fixed); the selection is cleared before the action answers, so a failed leave hides the circle the family is still in (fixed)."
+   },
+   {
+    "id": "CONTROL-BB792F502756",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "button at line 197",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Disabled until a listing is picked; calls shareListingAction(listing, circle) for the selected circle (second it uses the other circle). Defect: the pick is cleared before the action answers, so a refused share loses it."
+   },
+   {
+    "id": "CONTROL-B6502DD0D6F2",
+    "file": "components/marketplace/community-module.tsx",
+    "control": "button at line 238",
+    "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+    "defect": "Only on my own shares; calls unshareListingAction(listing, circle) with toast; error toast on failure. Defect: pulls the listing out of the circle on one tap with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/handoff-panel.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E25A4F6540D6",
+    "file": "components/marketplace/handoff-panel.tsx",
+    "control": "button at line 104",
+    "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+    "defect": "Cancel works (action, toast, refresh, error) but cancels on one tap with no confirmation."
+   },
+   {
+    "id": "CONTROL-1BB239EFC340",
+    "file": "components/marketplace/handoff-panel.tsx",
+    "control": "button at line 123",
+    "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+    "defect": "Works, but cancels a confirmed pickup (voids the hand-off code, removes the calendar event) on one tap with no confirmation."
+   }
+  ]
+ }
+]

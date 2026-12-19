@@ -1,0 +1,282 @@
+{
+ "CONTROL-BA695CB782F8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A8D3ECC80CEC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0A2283461B2A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-237759632979": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2AF24E74971F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DC3F83C7945": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F76FC82DB25B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-95501386A166": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DD3C501E4147": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1F58DA74A48F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DBE1834B48F4": {
+  "verdict": "concern",
+  "reason": "The success toast is asserted only by count (toHaveLength(1)), so the 'Marked eaten' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+ },
+ "CONTROL-D3035C5F9AD4": {
+  "verdict": "concern",
+  "reason": "The success toast is asserted only by count (toHaveLength(1)), so the 'Frozen' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+ },
+ "CONTROL-97CEB015E872": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C5BB0E6F3842": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-50AA461AF759": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1FFD5A5D1017": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-475AD56F01A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA57FF9FCE8C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F9706C206C6B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2A4BE8622E6F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-263FCEA73EAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1BD2DF3C9808": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6E463FC45A21": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1576898DB6A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C53C2364F928": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0E1B00E6EFFD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7500B98872B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A85EA7D8C8CE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FFAD08D59849": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FC609ACC3535": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E735BA292DA3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-351293689102": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-13D9CFA2FF7D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EF0E1F8CC0CB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DF2156CEF90": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CA65DC462712": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C5A30A290F7A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BF45E4B07E83": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-805D6C9F189B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7F93B113BFB1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DE60C04AF6F8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E59BB86B370": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3273121FBDA1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C9284ACA02FE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FFE0DD415E63": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-60744ECA6251": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E0F7D9A28D8E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-500510754A03": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FE54036931E1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9AF19BD78568": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8CFC789C308A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-096AE2AA4D60": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2607011E8E5E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9147F4CB5D7C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D4EE3630E105": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8E6CD9D1E775": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E94AD5D6AED5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1E67AE5F720B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2E6D31A91510": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A62B2D5041FB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5E7FDAA6FAE9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-80629AA474C2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E7B13EBDF361": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EBAE0B23793E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4844D7F7E526": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F555BCA7C25F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2F54ACF43A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5280456B7544": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D0F4F3FBF880": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-86E5435C2F6D": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

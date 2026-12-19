@@ -1,0 +1,10 @@
+{
+ "file": "components/wallet/card-reveal-modal.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-77CF45C5D937",
+   "desc": "Modal at line 64",
+   "then": "\n  return (\n    <Modal open title={`${childName}'s card details`} onClose={onClose}>\n      <div className=\"space-y-4\">\n        {state === 'loading' && (\n          <div className=\"flex items-center justify-center gap-2 py-10 text-sm text-muted\">"
+  }
+ ]
+}

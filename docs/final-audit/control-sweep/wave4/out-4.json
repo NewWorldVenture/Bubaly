@@ -1,0 +1,221 @@
+{
+ "file": "components/wallet/wallet-dashboard.tsx",
+ "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+ "tests_passed": 39,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2CD7E70ED422",
+   "status": "covered",
+   "it": "CONTROL-2CD7E70ED422 Money Coach asks the coach route, is busy while it answers, and shows the coaching it gets",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-8D231D95F2ED",
+   "status": "covered",
+   "it": "CONTROL-8D231D95F2ED the Close button on the coaching card puts the card away",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-FEFF6AE0E46B",
+   "status": "covered",
+   "it": "CONTROL-FEFF6AE0E46B Send money opens the Send money dialog, and is offered only to a manager with two wallets to move between",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-8D006A398515",
+   "status": "covered",
+   "it": "CONTROL-8D006A398515 Request to spend opens the request dialog for the first child, for a member who is not a manager too",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-EC20109295F8",
+   "status": "covered",
+   "it": "CONTROL-EC20109295F8 Add funds opens the Add funds dialog for the first child, and only a manager is offered it",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-09F76C0B8304",
+   "status": "covered",
+   "it": "CONTROL-09F76C0B8304 Spend on a child's card opens the request dialog for THAT child",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-FBBC8ADD8F0C",
+   "status": "covered",
+   "it": "CONTROL-FBBC8ADD8F0C Add on a child's card opens Add funds for THAT child, and only a manager is offered it",
+   "note": "Label \"Add\" is hard-coded English (see defects). The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-FF04EC8C57B9",
+   "status": "covered",
+   "it": "CONTROL-FF04EC8C57B9 each child's card links to that child's details and history",
+   "note": "Link text is hard-coded English (see defects). The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-4B546ABBB599",
+   "status": "covered",
+   "it": "CONTROL-4B546ABBB599 CONTROL-E19BFF4006C4 the Add funds dialog is named for the child and closes from its own close",
+   "note": "Mount of AddFundsModal; covered with its Modal. The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-66204E6F6556",
+   "status": "covered",
+   "it": "CONTROL-66204E6F6556 CONTROL-BB0E606D8FF9 the Request to spend dialog is named for the child and closes from its own close",
+   "note": "Mount of RequestSpendModal; covered with its Modal. The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-9C3A8B54741B",
+   "status": "covered",
+   "it": "CONTROL-9C3A8B54741B CONTROL-39A7E42A7BD9 the Send money dialog lists the family's wallets and closes from its own close",
+   "note": "Mount of SendMoneyModal; the wallets it is handed are read from the To options. The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-F0C07856C556",
+   "status": "covered",
+   "it": "CONTROL-F0C07856C556 Approve on a spend request approves that request, is busy meanwhile, and says so",
+   "note": "Success toasts are hard-coded English; a thrown action leaves both buttons disabled (see defects). The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-6BA7D6F2201F",
+   "status": "covered",
+   "it": "CONTROL-6BA7D6F2201F Reject declines that request through the action for its kind",
+   "note": "Success toast is hard-coded English; a thrown action leaves both buttons disabled (see defects). The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-BB0E606D8FF9",
+   "status": "covered",
+   "it": "CONTROL-66204E6F6556 CONTROL-BB0E606D8FF9 the Request to spend dialog is named for the child and closes from its own close",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-3425D74508E6",
+   "status": "covered",
+   "it": "CONTROL-3425D74508E6 submitting the request sends it for that child; one a parent must approve is said to be waiting, and the dialog closes",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-6EE85B515D93",
+   "status": "covered",
+   "it": "CONTROL-6EE85B515D93 \"What for?\" takes what the child types, and a request without it is refused before the server",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-364532BA2C71",
+   "status": "covered",
+   "it": "CONTROL-364532BA2C71 the amount takes dollars and cents, and nothing or zero is refused before the server",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-3F09ABED64F7",
+   "status": "covered",
+   "it": "CONTROL-3F09ABED64F7 Cancel in the Request to spend dialog closes it without asking for anything",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-7AF2CE706DD3",
+   "status": "covered",
+   "it": "CONTROL-7AF2CE706DD3 Request is the form's submit button, is busy while the request is sent, and one under the limit is approved on the spot",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-39A7E42A7BD9",
+   "status": "covered",
+   "it": "CONTROL-9C3A8B54741B CONTROL-39A7E42A7BD9 the Send money dialog lists the family's wallets and closes from its own close",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-0B0F4DD33234",
+   "status": "covered",
+   "it": "CONTROL-0B0F4DD33234 submitting Send money moves the amount between the two picked wallets, says so, and closes the dialog",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-AD15E8A064D8",
+   "status": "covered",
+   "it": "CONTROL-AD15E8A064D8 From starts on the first wallet, names what each has in Spend, and picking another changes what is said to be available",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-34552350AA19",
+   "status": "covered",
+   "it": "CONTROL-34552350AA19 To starts on the second wallet, takes another, and the same wallet on both sides is refused before the server",
+   "note": "Field label \"To\" is hard-coded English (see defects). The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-60FDF28A42CE",
+   "status": "covered",
+   "it": "CONTROL-60FDF28A42CE the amount to send takes dollars and cents, and nothing or zero is refused before the server",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-C7E6BF00C9BA",
+   "status": "covered",
+   "it": "CONTROL-C7E6BF00C9BA the optional note is sent trimmed with the transfer",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-CC12FA6D5992",
+   "status": "covered",
+   "it": "CONTROL-CC12FA6D5992 Cancel in the Send money dialog closes it without moving anything",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-8EB4C1B937AE",
+   "status": "covered",
+   "it": "CONTROL-8EB4C1B937AE Send is the form's submit button and is busy while the transfer is made",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-E19BFF4006C4",
+   "status": "covered",
+   "it": "CONTROL-4B546ABBB599 CONTROL-E19BFF4006C4 the Add funds dialog is named for the child and closes from its own close",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-28F6D79E72C6",
+   "status": "covered",
+   "it": "CONTROL-28F6D79E72C6 submitting Add funds tops up that child, says how much went to whom, and closes the dialog",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-7CE05618D8CD",
+   "status": "covered",
+   "it": "CONTROL-7CE05618D8CD the amount to add takes dollars and cents, and nothing or zero is refused before the server",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-7ED7C8CB0EFC",
+   "status": "covered",
+   "it": "CONTROL-7ED7C8CB0EFC each quick amount fills the amount with that many dollars, and the last one picked is what is added",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-EE34665929EB",
+   "status": "covered",
+   "it": "CONTROL-EE34665929EB Cancel in the Add funds dialog closes it without adding anything",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  },
+  {
+   "id": "CONTROL-5A8D4F37638F",
+   "status": "covered",
+   "it": "CONTROL-5A8D4F37638F Add funds is the form's submit button and is busy while the top-up is made",
+   "note": "The component is not mounted by any route (see defects); driven here by rendering it directly."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "components/wallet/wallet-dashboard.tsx is dead code: no route or component mounts WalletDashboard, so none of its 33 controls can be reached by a user.",
+   "evidence": "git grep -n \"wallet-dashboard\\|WalletDashboard\" finds only the file itself, audit/docs markdown and a comment in supabase/migrations/0333; app/(app)/wallet/page.tsx renders <WalletHub /> from components/wallet/wallet-hub.tsx."
+  },
+  {
+   "summary": "A server action that rejects (network drop, server 500) leaves the pending state stuck and says nothing: Approve/Reject stay disabled, and the Request / Send / Add funds submit buttons stay loading.",
+   "evidence": "ApprovalRow.decide (setBusy(decision); await action; setBusy(null)) and the submit handlers of RequestSpendModal, SendMoneyModal and AddFundsModal (setLoading(true); await action; setLoading(false)) have no try/catch/finally. The sibling components/dashboard/home-approval-actions.tsx wraps the same actions in try/catch/finally. Not fixed: the component is unmounted, so no user is affected."
+  },
+  {
+   "summary": "Hard-coded English in every locale: the per-child \"Add\" button, the \"To\" field label, \"View details & history →\", \"in Spend\" in the From options, the mode line (\"Stripe Treasury account\" / \"Virtual ledger · parent-managed\"), \"plan\", \"processing\" / \"+ fee\" / \"no Bubaly fee\", \"Net\" / \"In\" / \"Out\", the credit-type labels, \"Allowance request\" / \"Spend request\", the toasts \"Approved\", \"Declined\", \"Funds added\", \"Sent to a parent for approval\", \"Approved — enjoy!\", the fallback errors \"Could not update request\", \"Could not submit request\", \"Could not send money\", \"Could not add funds\", \"Could not get coaching\", and the ledger description \"Parent top-up\". The amount label and its error also fix the currency as USD / $0.",
+   "evidence": "String literals in components/wallet/wallet-dashboard.tsx beside tr() calls; walletDashboard.amountUsd = \"Amount (USD)\", walletDashboard.enterAnAmountGreaterThan = \"Enter an amount greater than $0.\". Pure i18n; not fixed."
+  }
+ ],
+ "fixed": []
+}

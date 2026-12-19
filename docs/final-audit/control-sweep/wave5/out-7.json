@@ -1,0 +1,214 @@
+{
+ "file": "components/home/warranties-client.tsx",
+ "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+ "tests_passed": 38,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4DB4B2EC8A2D",
+   "status": "covered",
+   "it": "CONTROL-4DB4B2EC8A2D the header's Add warranty button opens an empty Add warranty dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-65EA02466BE8",
+   "status": "covered",
+   "it": "CONTROL-65EA02466BE8 with no warranties, the empty state says so and its own Add warranty button opens the Add warranty dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DA52EEF9198A",
+   "status": "covered",
+   "it": "CONTROL-DA52EEF9198A Call to claim dials the warranty's claim phone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-474401B8525A",
+   "status": "covered",
+   "it": "CONTROL-474401B8525A File claim opens the warranty's claim page in a new tab without handing it the opener",
+   "note": "Safe https link covered. A stored non-web address rendered a File claim anchor with no href (recorded as a defect, fixed)."
+  },
+  {
+   "id": "CONTROL-46F0A9A917F6",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the File claim link; the link itself is CONTROL-474401B8525A."
+  },
+  {
+   "id": "CONTROL-19A4E398B872",
+   "status": "covered",
+   "it": "CONTROL-19A4E398B872 Email starts a message to the warranty's claim address",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-63B1F6FF9DF3",
+   "status": "covered",
+   "it": "CONTROL-63B1F6FF9DF3 Edit opens the Edit warranty dialog filled with that card's warranty, not another's",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DA211F29204A",
+   "status": "defect",
+   "it": "CONTROL-DA211F29204A Delete asks first, naming the warranty; confirmed, the warranty leaves the page and its policy number is scrubbed",
+   "note": "As first found, Delete soft-deleted the warranty (and scrubbed its policy number) on one tap with no confirmation. Fixed in the second commit; the named it was added with the fix. The refused-delete it existed from the first commit."
+  },
+  {
+   "id": "CONTROL-D96B4CB35967",
+   "status": "covered",
+   "it": "CONTROL-D96B4CB35967 the dialog is titled for what it does and its own close puts it away without saving",
+   "note": "The Modal's own onClose is invoked for both Add and Edit and the dialog is asserted gone."
+  },
+  {
+   "id": "CONTROL-6BD5C18DA86A",
+   "status": "covered",
+   "it": "CONTROL-6BD5C18DA86A submitting the form saves a new warranty for the family, re-reads the page and closes the dialog",
+   "note": "Also driven by the refused-save it. As first found the refusal was rendered on the page behind the dialog (recorded as a defect, fixed)."
+  },
+  {
+   "id": "CONTROL-C06ADE769E08",
+   "status": "covered",
+   "it": "CONTROL-C06ADE769E08 the hidden id makes an edit change that warranty in place instead of adding another",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11B31538279A",
+   "status": "covered",
+   "it": "CONTROL-11B31538279A the Name field is required, and what is typed there is the name the card carries",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ACA14435276E",
+   "status": "covered",
+   "it": "CONTROL-ACA14435276E the Provider field saves who backs the warranty, and the card names them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E2A9294890AC",
+   "status": "covered",
+   "it": "CONTROL-E2A9294890AC the Type select saves the kind of warranty, and the card is badged with it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-87B10481DE80",
+   "status": "covered",
+   "it": "CONTROL-87B10481DE80 the Linked asset select ties the warranty to one of the home's assets, and the card names it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CDC6266B8BE8",
+   "status": "covered",
+   "it": "CONTROL-CDC6266B8BE8 the Policy number field saves the number, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C3FA51CA8318",
+   "status": "defect",
+   "it": "CONTROL-C3FA51CA8318 the Status select saves the warranty's status, and the card and the counts show it",
+   "note": "As first found, the status was saved but shown nowhere except the Edit dialog, and a cancelled warranty still counted as Active. Fixed in the second commit; the it was extended to assert the card and the counts."
+  },
+  {
+   "id": "CONTROL-DD23D5F0C503",
+   "status": "covered",
+   "it": "CONTROL-DD23D5F0C503 the Starts date saves when cover begins, and the Edit dialog shows it as saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F7865CCE167",
+   "status": "covered",
+   "it": "CONTROL-8F7865CCE167 the Expires date saves when cover ends, and the card counts down to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-158A0ABB10E5",
+   "status": "covered",
+   "it": "CONTROL-158A0ABB10E5 the Cost field saves what the warranty cost as a number, and the card shows it as money",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0DABF58DAFC9",
+   "status": "covered",
+   "it": "CONTROL-0DABF58DAFC9 the Billing select saves how often the cost recurs, and the Edit dialog shows it as saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FE12C1735BB",
+   "status": "covered",
+   "it": "CONTROL-1FE12C1735BB the Coverage box saves what is covered, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-45C0FB022FA4",
+   "status": "covered",
+   "it": "CONTROL-45C0FB022FA4 the Claim phone field saves the number, and the card gains a Call to claim link that dials it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CD87F45E572B",
+   "status": "covered",
+   "it": "CONTROL-CD87F45E572B the Claim URL field saves the address, and the card gains a File claim link that opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F8F8DA5B17FD",
+   "status": "covered",
+   "it": "CONTROL-F8F8DA5B17FD the Claim email field saves the address, and the card gains an Email link that writes to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F1935BA1DD0",
+   "status": "covered",
+   "it": "CONTROL-4F1935BA1DD0 Cancel closes the dialog without saving, and is not a submit button",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FB6A211874B7",
+   "status": "covered",
+   "it": "CONTROL-FB6A211874B7 the last button is the form's submit, named for adding or saving, and submitting an edit saves it",
+   "note": "Located and asserted type=submit; its pending/loading state cannot be exercised because the harness useTransition never reports pending. Its labels are hard-coded English (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Delete removed a warranty on one tap with no confirmation.",
+   "evidence": "components/home/warranties-client.tsx (before): <button onClick={() => start(async () => { await run(() => deleteWarrantyAction(w.id)); })}> - no useConfirm; the action soft-deletes and nulls policy_number and notes."
+  },
+  {
+   "summary": "A refused save was reported on the page behind the open dialog, where the member cannot see it, and the complaint stayed after the dialog was left or reopened.",
+   "evidence": "<ActionError message={actionError} /> was rendered only at the top of the page while the Modal (full-screen scrim, z-90) stayed open; nothing called clear()."
+  },
+  {
+   "summary": "The Status a member saves (expired / claimed / cancelled) was shown nowhere on the page, and the counts ignored it: a cancelled warranty counted as Active.",
+   "evidence": "Cards and stat counts were derived only from warrantyStatus(w.expires_on); w.status was read only as the Edit dialog default."
+  },
+  {
+   "summary": "A stored claim address that is not an http(s) URL (e.g. \"roofers.example.com/claims\" or a javascript: URL) rendered a \"File claim\" link with no href: a dead control opening nothing.",
+   "evidence": "{w.claim_url && <a href={safeWebLink(w.claim_url) ?? undefined} target=\"_blank\" ...>}"
+  },
+  {
+   "summary": "Hard-coded English on a translated page (not fixed): the card type badge (TYPE_LABELS), the \"One-time\" billing option, the submit button (\"Save\" / \"Add warranty\"), the expiry badge text from lib/home/maintenance.ts warrantyStatus (\"No end date\", \"Expires in 20d\", \"Expired 365d ago\", \"365d left\"), and the raw enum after the cost (\"$129.50/annual\").",
+   "evidence": "components/home/warranties-client.tsx TYPE_LABELS, <option value=\"one_time\">One-time</option>, {editing ? 'Save' : 'Add warranty'}, `/${w.premium_period}`; lib/home/maintenance.ts warrantyStatus labels."
+  },
+  {
+   "summary": "Minor (not fixed): the Delete and Edit buttons have no pending/disabled state, so a second tap during a delete reports \"Could not delete that warranty\" for a delete that succeeded.",
+   "evidence": "The card buttons never read `pending`; deleteWarrantyAction throws when the second update matches zero rows... (the confirm added in the fix makes a double tap unlikely)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a warranty now asks first (useConfirm, confirm.deleteNamed / confirm.cannotBeUndone); backing out deletes nothing.",
+   "commit": "306a5a0f2"
+  },
+  {
+   "summary": "A refused save is shown inside the dialog on the form; opening or leaving the dialog clears the complaint, and a delete complaint is not carried into the dialog.",
+   "commit": "306a5a0f2"
+  },
+  {
+   "summary": "A saved status of expired / claimed / cancelled is badged on the card; a cancelled or expired-status warranty no longer counts as Active, and an expired-status one counts as Expired.",
+   "commit": "306a5a0f2"
+  },
+  {
+   "summary": "A claim address that is not a web link is shown as plain text instead of a File claim link with no href.",
+   "commit": "306a5a0f2"
+  }
+ ]
+}

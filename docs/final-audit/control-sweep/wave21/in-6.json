@@ -1,0 +1,25 @@
+{
+ "file": "app/(app)/missions/new/plan-generator.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3FE56D83165C",
+   "desc": "input at line 53",
+   "then": "      <p className=\"mb-3 text-xs text-muted\">{t('missionsNewPlanGenerator.describeYourFamilyAndLetAi')}{members.length > 0 ? ` Kids: ${members.map((m) => m.name).join(', ')}.` : ''}</p>\n      <div className=\"flex flex-col gap-2 sm:flex-row\">\n        <input\n          value={prompt} onChange={(e) => setPrompt(e.target.value)}\n          placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')}\n          className=\"h-10 flex-1 rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\""
+  },
+  {
+   "id": "CONTROL-1B642D20AB76",
+   "desc": "button at line 58",
+   "then": "          className=\"h-10 flex-1 rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\"\n        />\n        <button onClick={generate} disabled={pending || !prompt.trim()} className=\"inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-60\">\n          {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Wand2 className=\"h-4 w-4\" />} {t('missionsNewPlanGenerator.generate')}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-B1E04ADBCE6C",
+   "desc": "button at line 78",
+   "then": "                <p className=\"mt-0.5 text-[11px] text-muted\">{item.recurrence} \u00b7 {item.est_minutes} min \u00b7 proof: {item.proof_required}{item.assignee_age != null ? ` \u00b7 age ~${item.assignee_age}` : ''}</p>\n              </div>\n              <button onClick={() => add(item, idx)} disabled={pending || added.has(idx)} className=\"inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium text-muted hover:text-fg disabled:opacity-60\">\n                {added.has(idx) ? 'Added \u2713' : <><Plus className=\"h-3.5 w-3.5\" /> Add</>}\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-9C02DE13EDE5",
+   "desc": "input at line 53",
+   "then": "      <p className=\"mb-3 text-xs text-muted\">{t('missionsNewPlanGenerator.describeYourFamilyAndLetAi')}{members.length > 0 ? ` Kids: ${members.map((m) => m.name).join(', ')}.` : ''}</p>\n      <div className=\"flex flex-col gap-2 sm:flex-row\">\n        <input\n          value={prompt} onChange={(e) => setPrompt(e.target.value)}\n          placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')}\n          className=\"h-10 flex-1 rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\""
+  }
+ ]
+}

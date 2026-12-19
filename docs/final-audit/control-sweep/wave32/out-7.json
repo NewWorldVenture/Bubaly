@@ -1,0 +1,20 @@
+{
+ "file": "components/home/time-of-day-focus.tsx",
+ "test": "tests/the-home-focus-strip-offers-the-shortcuts-that-fit-the-familys-time-of-day.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CFB8E9DC0349",
+   "status": "defect",
+   "it": "CONTROL-CFB8E9DC0349 each focus chip is a link named for its shortcut that opens that shortcut’s page",
+   "note": "The chip <Link> in the items map (now line 48). Driven for all four phases: each chip is found by its accessible name, its href is asserted, the nine destination pages exist and none is guest-withheld, each carries its own icon. Defect: the chip is still offered when the site has switched its feature Off in Tier & Features, and the page it opens then answers 404."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Home focus strip offers a chip to a feature the site has switched Off, which opens a 404 page",
+   "evidence": "components/home/time-of-day-focus.tsx:32 maps focusForPhase(...) straight to links and never reads the feature tiers. The sidebar drops an Off feature (components/app/nav-shared.tsx resolveItems: `if (access === 'hidden') continue`) and the page refuses it (lib/supabase/auth.ts requireFeature: `if (entitlement.reason === 'off') notFound()`, called by app/(app)/dashboard/journal/page.tsx:12, school/page.tsx:13, grocery/page.tsx:17, meals/page.tsx:13). With app_settings.feature_tiers = {journal:'off'} the night strip still shows 'Reflect' -> /dashboard/journal, a 404. Same class as the Services hub Quick Actions fixed in e081fd5b1."
+  }
+ ]
+}

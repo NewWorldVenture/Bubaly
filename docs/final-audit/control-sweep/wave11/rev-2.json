@@ -1,0 +1,170 @@
+[
+ {
+  "component": "components/marketing/consent-manager.tsx",
+  "test": "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6ED4FAE5757F",
+    "it": "CONTROL-6ED4FAE5757F the Cookie Policy link in the banner goes to the cookie policy page",
+    "note": "Link now at line 147; asserts accessible name, href /cookies and that the page exists."
+   },
+   {
+    "id": "CONTROL-80EB2FBE32DF",
+    "it": "CONTROL-80EB2FBE32DF the Privacy Policy link in the banner goes to the privacy policy page",
+    "note": "Link now at line 149; asserts name, href /privacy and the page exists."
+   },
+   {
+    "id": "CONTROL-FD01E125563B",
+    "it": "CONTROL-FD01E125563B Accept all in the banner records every category granted, closes the banner and keeps it closed",
+    "note": "Asserts POST /api/mkt/consent body (all true, source banner_accept_all), local cache decided, banner gone, reopened centre shows switches on, no banner after reload."
+   },
+   {
+    "id": "CONTROL-F48A3961F47A",
+    "it": "CONTROL-F48A3961F47A Reject non-essential in the banner records only the necessary category, closes the banner and keeps it closed",
+    "note": "Asserts POST body (only necessary, source banner_reject), banner gone, reopened centre shows Analytics off (default is on), no banner after reload."
+   },
+   {
+    "id": "CONTROL-452DC0CC7C22",
+    "it": "CONTROL-452DC0CC7C22 Manage preferences swaps the banner for the preference centre without recording anything",
+    "note": "Dialog appears, banner hidden, nothing posted or stored."
+   },
+   {
+    "id": "CONTROL-0D1748A7D681",
+    "it": "CONTROL-0D1748A7D681 CONTROL-6C705F27E360 closing the preference centre before any choice takes the dialog away and brings the banner back",
+    "note": "PreferenceCenter onClose invoked through the Modal's own onClose; second it covers the decided branch (banner stays gone)."
+   },
+   {
+    "id": "CONTROL-6C705F27E360",
+    "it": "CONTROL-0D1748A7D681 CONTROL-6C705F27E360 closing the preference centre before any choice takes the dialog away and brings the banner back",
+    "note": "The hand-rolled dialog div/backdrop is now the shared <Modal open onClose={onClose} title='Privacy preferences'>; asserts the dialog's accessible name and that the Modal's own onClose removes it."
+   },
+   {
+    "id": "CONTROL-56F143ED4CE2",
+    "it": "CONTROL-56F143ED4CE2 the category switches flip on click, the necessary one is locked on, and Save choices records exactly what they show",
+    "note": "role=switch buttons: necessary disabled and stays checked when clicked; Analytics and Email updates flip aria-checked; Save posts exactly the switch states; reopen shows them."
+   },
+   {
+    "id": "CONTROL-4D92877D2B51",
+    "it": "CONTROL-4D92877D2B51 Reject non-essential in the preference centre turns off what the switches had on and records only necessary",
+    "note": "Personalization toggled on first so the rejection is observable; source prefs_reject; dialog closes; reopen shows off."
+   },
+   {
+    "id": "CONTROL-788E8A9E6781",
+    "it": "CONTROL-788E8A9E6781 Accept all in the preference centre grants every category, including ones left off, and closes it",
+    "note": "Text updates off before, all true posted with source prefs_accept_all, reopen shows Text updates on."
+   },
+   {
+    "id": "CONTROL-04679FA124D4",
+    "it": "CONTROL-04679FA124D4 Save choices records the switches as they stand and closes the preference centre",
+    "note": "Not inside a form (plain onClick button); Personalization on posted with source prefs_save; dialog closes; reopen shows it on."
+   },
+   {
+    "id": "CONTROL-E52476240BB7",
+    "it": "CONTROL-E52476240BB7 Privacy choices reopens the preference centre showing the saved choice",
+    "note": "ConsentReopenLink: type=button, named 'Privacy choices', dispatches the open event to the mounted ConsentManager; a second it covers a GPC visitor (no banner, GPC notice, saving posts gpc:true)."
+   }
+  ]
+ },
+ {
+  "component": "components/dashboard/ai-home-dashboard.tsx",
+  "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2C356F2B2F90",
+    "it": "the Try again link in each calendar notice reloads the Home page",
+    "note": "calendar_events reads faulted: three role=status notices (today, upcoming, conflicts), each carrying its own Try again link to /dashboard; control case shows none when the calendar is read."
+   },
+   {
+    "id": "CONTROL-CCDE57DEA7F0",
+    "it": "the Ask AI pill in the greeting header opens the assistant",
+    "note": "Located by its name 'Ask AI'; href /dashboard/assistant; route exists; greeting uses the first name only."
+   },
+   {
+    "id": "CONTROL-C38AEA8AC9F1",
+    "it": "the relationship reminder opens the relationship page when a date is inside its reminder window, and is absent otherwise",
+    "note": "Absent with no date; with an anniversary 3 days out it is named 'Wedding anniversary in 3 days ... 10th anniversary \u00b7 tap for gift ideas' and opens /dashboard/relationship. Fallback copy 'Plan something special' and formatCountdown/milestoneLabel are hard-coded English."
+   },
+   {
+    "id": "CONTROL-A6569DD83125",
+    "it": "the Family Autopilot summary opens the autopilot page and counts what Bubaly handled",
+    "note": "Absent with no cards; with two handled cards opens /dashboard/autopilot and shows 2 handled. The word 'handled' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-E0E852ECD799",
+    "it": "the Front Desk tile opens the front desk with the unread call count, and a guest is not offered it",
+    "note": "Opens /dashboard/front-desk with '2 new calls'; withheld from a guest. Subtitles ('N new calls', 'All calls handled') are hard-coded English."
+   },
+   {
+    "id": "CONTROL-176B99C68FD0",
+    "it": "the Inbox tile opens the inbox with the unread message count, and a guest is not offered it",
+    "note": "Opens /dashboard/inbox with '1 unread'; withheld from a guest. Subtitles ('N unread', 'No new messages') are hard-coded English."
+   },
+   {
+    "id": "CONTROL-5ABA3961DB3E",
+    "it": "the Concierge tile opens the concierge and names the newest active plan",
+    "note": "Opens /dashboard/concierge and names the newest plan; still offered to a guest. Fallback 'Plan something fun' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-C1B3AB19266E",
+    "it": "the Today section View all link opens the calendar",
+    "note": "Located by name 'View all'; href /dashboard/calendar; route exists."
+   },
+   {
+    "id": "CONTROL-3C76776D1A83",
+    "it": "each task owed by today opens the page it lives on and says why it is listed",
+    "note": "Overdue todo -> /dashboard/todos listed first, chore due today -> /dashboard/chores with its chore title."
+   },
+   {
+    "id": "CONTROL-8B4CDEEF30FC",
+    "it": "the Coming Up Calendar link opens the calendar, and the section is absent with nothing coming up",
+    "note": "Absent with nothing upcoming; with an event Friday the 'Calendar' link opens /dashboard/calendar."
+   },
+   {
+    "id": "CONTROL-6F905089AE8D",
+    "it": "the Ask your AI Chief of Staff card at the foot of the page opens the assistant",
+    "note": "Last link on the page, named 'Ask your AI Chief of Staff ...', href /dashboard/assistant, distinct from the header pill."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/allowance-view.tsx",
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6CFF46E48C7E",
+    "it": "CONTROL-6CFF46E48C7E a Free family sees the Upgrade link to pricing in place of the allowance controls",
+    "note": "Now line 88. Named link to /pricing, only when the plan lacks allowances."
+   },
+   {
+    "id": "CONTROL-79D2536DBA0C",
+    "it": "CONTROL-9370DF77A384 CONTROL-79D2536DBA0C Set opens an empty allowance dialog for a child with none, and the edit button opens the rule as it stands",
+    "note": "Now line 128. The dialog mounts for the row being edited, titled for that child."
+   },
+   {
+    "id": "CONTROL-02E8F1644213",
+    "it": "CONTROL-02E8F1644213 the dialog closes through its own onClose without saving",
+    "note": "Now line 156; title is now t('allowance.allowanceFor')."
+   },
+   {
+    "id": "CONTROL-5A88B63F96B1",
+    "it": "CONTROL-5A88B63F96B1 the Amount (USD) field takes a decimal amount and that amount, in cents, is what is saved",
+    "note": "Now line 158. Located by its label; it has no name attribute (controlled input). 7.25 typed is saved as 725 cents."
+   },
+   {
+    "id": "CONTROL-BAEE2291092E",
+    "it": "CONTROL-BAEE2291092E the How often? caption names the group of cadence choices",
+    "note": "Now line 160: the label became a span whose id names role=group via aria-labelledby."
+   },
+   {
+    "id": "CONTROL-AF21244756E8",
+    "it": "CONTROL-AF21244756E8 Cancel closes the dialog and saves nothing",
+    "note": "Now line 173. type=button; closes without saving even after typing."
+   },
+   {
+    "id": "CONTROL-BBAFA36FB442",
+    "it": "CONTROL-EF8B8A4F9F53 CONTROL-BBAFA36FB442 Save allowance submits a new rule for the child, shows its pending state, closes, toasts and the row shows it",
+    "note": "Now line 174. type=submit inside the form, disabled with data-loading while the save is out."
+   }
+  ]
+ }
+]

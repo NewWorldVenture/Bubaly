@@ -1,0 +1,6 @@
+{
+  "CONTROL-F02984FDBAD7": {"verdict": "sound", "reason": "The named it exists and renders the real CTASection, ButtonLink and next/link with only the translator swapped, asserting exactly one anchor (toHaveLength(1) blocks a zero-match pass), its href /signup and its translated name, with no skip or vacuous check."},
+  "CONTROL-2530E41400C6": {"verdict": "sound", "reason": "The same real render asserts no nested <button> plus the anchor's own h-[3.25rem], bg-brand and focus-ring classes taken from the unstubbed ButtonLink, and the German it checks the label is translated, against a de-DE string that differs from the English."},
+  "CONTROL-B71EBBD54320": {"verdict": "sound", "reason": "Only react-native primitives and useTheme are stubbed, so the real ListRow Pressable is found (toHaveLength(1)), and the test calls its own onPress and style callbacks, asserting one call, opacity 0.7/1 and minHeight 44, a real token value and not undefined."},
+  "CONTROL-16E157E2BC45": {"verdict": "sound", "reason": "Only Tabs, Ionicons and the theme are mocked, and the real layout's five Tabs.Screen children are checked by exact arrays of type, name, title and key, then matched against the (tabs) route files read from disk, so nothing can pass on an empty list (native presses can't be driven, as the note says)."}
+}

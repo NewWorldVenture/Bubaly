@@ -1,0 +1,40 @@
+{
+ "file": "components/concierge/needs-attention.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-57400A8246EC",
+   "desc": "Link at line 94",
+   "then": "        <h2 id=\"needs-you-heading\" className=\"text-sm font-semibold uppercase tracking-wide text-muted\">{t('needsAttention.needsYourAttention')}</h2>\n        {seeAllHref && (\n          <Link href={seeAllHref} className=\"ml-auto flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline focus-ring\">\n            {t('needsAttention.seeAll')} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />\n          </Link>\n        )}"
+  },
+  {
+   "id": "CONTROL-7BB66E55FA48",
+   "desc": "Link at line 144",
+   "then": "                return (\n                  <li key={item.id} className={cardClass}>\n                    <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                    <HomeApprovalActions approvalId={rawId} kind={moneyKind} />\n                  </li>\n                );"
+  },
+  {
+   "id": "CONTROL-7B8A7C88CAF5",
+   "desc": "Link at line 152",
+   "then": "                return (\n                  <li key={item.id} className={cn(cardClass, 'flex-col items-stretch gap-3 sm:flex-row sm:items-center')}>\n                    <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                    <div className=\"flex justify-end\"><RecommendationActions id={rawId} /></div>\n                  </li>\n                );"
+  },
+  {
+   "id": "CONTROL-58CE4059C47E",
+   "desc": "Link at line 160",
+   "then": "                return (\n                  <li key={item.id} className={cn(cardClass, 'flex-col items-stretch gap-3 sm:flex-row sm:items-center')}>\n                    <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                    <div className=\"flex justify-end\"><FactSuggestionActions id={rawId} /></div>\n                  </li>\n                );"
+  },
+  {
+   "id": "CONTROL-B4F59D050D61",
+   "desc": "Link at line 168",
+   "then": "                return (\n                  <li key={item.id} className={cn(cardClass, 'flex-col items-stretch gap-3 sm:flex-row sm:items-center')}>\n                    <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                    <div className=\"flex justify-end\"><InboxMessageActions id={rawId} href={item.href} /></div>\n                  </li>\n                );"
+  },
+  {
+   "id": "CONTROL-259265B0ED71",
+   "desc": "Link at line 175",
+   "then": "              return (\n                <li key={item.id}>\n                  <Link href={item.href} className={cn(cardClass, 'min-h-[44px] hover:bg-elevated focus-ring')}>\n                    {body}\n                    <div className=\"flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-text\">\n                      {t(meta.ctaKey)} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />"
+  },
+  {
+   "id": "CONTROL-BAEAAEFFD3A1",
+   "desc": "Link at line 187",
+   "then": "          {more > 0 && (\n            seeAllHref ? (\n              <Link href={seeAllHref} className=\"inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline focus-ring\">\n                {moreLine} {t('needsAttention.seeAll')} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />\n              </Link>\n            ) : ("
+  }
+ ]
+}

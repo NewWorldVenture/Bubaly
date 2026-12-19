@@ -1,0 +1,130 @@
+{
+ "file": "components/modules/timetable-module.tsx",
+ "test": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+ "tests_passed": 33,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EE2C839F1B02",
+   "status": "covered",
+   "it": "the Add class button in the header opens a blank Add class form, also after a class was open for editing",
+   "note": "header Add class button; opens a blank form even after an edit form was open"
+  },
+  {
+   "id": "CONTROL-2DE8BDD26AF5",
+   "status": "covered",
+   "it": "the student filter narrows the grid to one student's classes and back to everyone's",
+   "note": "located by aria-label Student; options, three students and back to all asserted on the grid"
+  },
+  {
+   "id": "CONTROL-EC4619BC1BF8",
+   "status": "covered",
+   "it": "the A weeks and B weeks buttons switch the grid between the two weeks, opening on the family's current one",
+   "note": "A and B land on different classes (Swimming vs Chess); the (now) marker is read on the family's clock"
+  },
+  {
+   "id": "CONTROL-F14191C660C8",
+   "status": "covered",
+   "it": "the empty state's Add class button opens a blank Add class form",
+   "note": "second of two Add buttons on an empty timetable"
+  },
+  {
+   "id": "CONTROL-4DF7DBA55AEE",
+   "status": "covered",
+   "it": "the pencil on a class opens the Edit class form filled in with that class",
+   "note": "two different classes open with their own values"
+  },
+  {
+   "id": "CONTROL-08011A1A6FAD",
+   "status": "covered",
+   "it": "asks by the class's name, then removes it from the family's timetable and from the grid",
+   "note": "confirm text, database row, toast and grid asserted; no / database failure / zero-row cases in sibling its"
+  },
+  {
+   "id": "CONTROL-0D6998B6CFD6",
+   "status": "covered",
+   "it": "closes from the dialog's own close without saving what was typed",
+   "note": "Modal onClose invoked; dialog gone, nothing written"
+  },
+  {
+   "id": "CONTROL-EE2C54F11564",
+   "status": "covered",
+   "it": "submitting the form adds the class for this family and shows it on the grid",
+   "note": "onSubmit driven; inserted row, toast, closed dialog and new card asserted"
+  },
+  {
+   "id": "CONTROL-5D72B7FDF5A6",
+   "status": "covered",
+   "it": "the Student picker lists the family and decides whose class it is",
+   "note": "controlled field with no name attribute, located by its label; non-default student saved and shown"
+  },
+  {
+   "id": "CONTROL-0C9D39D2B860",
+   "status": "covered",
+   "it": "the Subject box names the class, without the spaces typed around it",
+   "note": "located by label; blank-subject refusal in a sibling it"
+  },
+  {
+   "id": "CONTROL-6A12124E2E5D",
+   "status": "covered",
+   "it": "the Day picker puts the class under the chosen weekday, or under every day",
+   "note": "Thursday and Every day both saved and shown in the right columns"
+  },
+  {
+   "id": "CONTROL-BCBFCEB6D218",
+   "status": "covered",
+   "it": "the Time box sets when the class starts, which is where it sits in its day",
+   "note": "saved trimmed; card sorts between two existing classes"
+  },
+  {
+   "id": "CONTROL-72F451C2091C",
+   "status": "covered",
+   "it": "the Teacher box records who teaches the class",
+   "note": "saved trimmed and read back in the edit form (the card does not show the teacher)"
+  },
+  {
+   "id": "CONTROL-CAD5E90FFD53",
+   "status": "covered",
+   "it": "the Room box records where the class is, shown on its card",
+   "note": "saved trimmed and shown on the card"
+  },
+  {
+   "id": "CONTROL-FCD29F568B9D",
+   "status": "covered",
+   "it": "the Repeats picker makes a class every week, A weeks only or B weeks only",
+   "note": "B weeks saved; class absent from the A week and present in the B week"
+  },
+  {
+   "id": "CONTROL-700FA36A1BF1",
+   "status": "covered",
+   "it": "the Cancel button closes the form without saving what was typed",
+   "note": "type=button asserted; dialog gone, nothing written"
+  },
+  {
+   "id": "CONTROL-4D1DCE8F4109",
+   "status": "covered",
+   "it": "reads Add class, and is switched off and reads Saving… while the class is being added",
+   "note": "type=submit asserted; pending state with a held insert; Save changes / failures / zero-row cases in sibling its"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A class on a Saturday or Sunday never appears on the Timetable; a family whose only classes are at the weekend is told 'No classes scheduled'.",
+   "evidence": "components/modules/school-module.tsx:884 offers all seven weekdays for a class (day_of_week 0-6); timetable-module.tsx renders only WEEKDAYS (1-5) via buildWeekGrid and counts totalShown over those, so a day 6 / day 0 row is read but never shown and cannot be edited or removed here."
+  },
+  {
+   "summary": "Hard-coded English in the timetable: the 'Day' field label, 'Select…', 'Saving…', 'Save changes', the submit 'Add class', the toasts 'Class updated' / 'Class added', '(now)', the weekday column names and day options (Mon…Fri), the week pattern names (Every week / A weeks / B weeks) and the 'Someone' fallback.",
+   "evidence": "timetable-module.tsx lines 72, 114, 158, 217, 227, 256; WEEKDAY_LABELS and WEEK_PATTERN_LABELS in lib/school/timetable.ts. Not fixed (hard-coded English only)."
+  },
+  {
+   "summary": "Minor accessibility: every class card's icon buttons are named just 'Edit' and 'Remove' (not which class), and the A/B week buttons do not expose which one is selected (no aria-pressed).",
+   "evidence": "timetable-module.tsx lines 154-159 and 185-186. Not fixed (minor a11y)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A Saturday or Sunday class (the School page offers all seven days) now gets its own column after Friday, counts against the empty state, and opens in the edit form with its own day offered in the Day picker; five new tests fail before the fix.",
+   "commit": "598e88dfadf5e48c700633b4517dc4d559e9f680"
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "file": "components/modules/recipes-module.tsx",
+ "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+ "tests_passed": 67,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3A7E2D9BAB80",
+   "status": "covered",
+   "it": "CONTROL-3A7E2D9BAB80 a failed read shows the load error, and its retry reads the recipes again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C6B72D6F4C09",
+   "status": "covered",
+   "it": "CONTROL-C6B72D6F4C09 the search box narrows the list by name, description, cuisine or tag",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D7B40D873503",
+   "status": "covered",
+   "it": "CONTROL-D7B40D873503 the named Clear search button empties the search and brings every recipe back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62EBF681785D",
+   "status": "covered",
+   "it": "CONTROL-62EBF681785D the Tonight? button opens the what-can-we-make-tonight dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E84B387FEA0B",
+   "status": "covered",
+   "it": "CONTROL-E84B387FEA0B the Vote link goes to the meal vote page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7C4C86D67BF0",
+   "status": "covered",
+   "it": "CONTROL-7C4C86D67BF0 the Discover link goes to the recipe discovery page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0F5026952AEF",
+   "status": "covered",
+   "it": "CONTROL-0F5026952AEF the Add Recipe button opens an empty new-recipe form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C4FAEAD2732D",
+   "status": "covered",
+   "it": "CONTROL-C4FAEAD2732D the tabs show all recipes, only favourites, or the recently made newest first",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D02C2FE8DE42",
+   "status": "covered",
+   "it": "CONTROL-D02C2FE8DE42 the named category filter shows only the chosen category",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43BAF8529275",
+   "status": "covered",
+   "it": "CONTROL-43BAF8529275 a family with no recipes is offered Add First Recipe, which opens the new-recipe form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B3616AAE845A",
+   "status": "covered",
+   "it": "CONTROL-B3616AAE845A clicking a recipe card, or its title button, opens that recipe",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6D870B5EBC5F",
+   "status": "covered",
+   "it": "CONTROL-6D870B5EBC5F the card heart is a named toggle that saves the favourite without opening the recipe",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E6BA1B93603C",
+   "status": "defect",
+   "it": "CONTROL-E6BA1B93603C closing the detail dialog closes it and forgets the servings it was scaled to",
+   "note": "Close resets servings correctly (asserted). Defects: the dialog is titled \"\" so the real Modal labels it with an empty h2 and it has no accessible name (defect 4), and leaving it any way other than onClose keeps the servings override (defect 2)."
+  },
+  {
+   "id": "CONTROL-D4083E75C000",
+   "status": "defect",
+   "it": "CONTROL-D4083E75C000 the dialog heart is a named toggle that saves the recipe as a favourite",
+   "note": "Saves the favourite, but the dialog keeps the stale snapshot: aria-pressed stays false and a second press writes true again, so a recipe cannot be unfavourited from the dialog (defect 1). The it asserts only the correct first write."
+  },
+  {
+   "id": "CONTROL-CFDE0EF2FB0C",
+   "status": "covered",
+   "it": "CONTROL-CFDE0EF2FB0C the named Edit button swaps the detail dialog for the recipe filled into the edit form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CFFEC35313B1",
+   "status": "covered",
+   "it": "CONTROL-CFFEC35313B1 the named Delete button asks first, then deletes the recipe and closes the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2CCCA180B5CA",
+   "status": "covered",
+   "it": "CONTROL-2CCCA180B5CA the minus button lowers the servings and scales the ingredients, never below one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-615391F72BC8",
+   "status": "covered",
+   "it": "CONTROL-615391F72BC8 the plus button raises the servings and scales the ingredients",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FF8329575011",
+   "status": "covered",
+   "it": "CONTROL-FF8329575011 Add to Grocery List sends the scaled ingredients to the family list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8130EBF7A6B6",
+   "status": "covered",
+   "it": "CONTROL-8130EBF7A6B6 each AI remix button saves a variant, closes the dialog and re-reads the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-712F7C79BCBA",
+   "status": "covered",
+   "it": "CONTROL-712F7C79BCBA CONTROL-AEE115ADC5A8 View original opens the recipe source in a new tab, and only a web address",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AEE115ADC5A8",
+   "status": "covered",
+   "it": "CONTROL-712F7C79BCBA CONTROL-AEE115ADC5A8 View original opens the recipe source in a new tab, and only a web address",
+   "note": "The ExternalLink icon inside the View original link; covered with that link."
+  },
+  {
+   "id": "CONTROL-9A162F80500F",
+   "status": "covered",
+   "it": "CONTROL-9A162F80500F Made it today adds one cook to the live count and says so",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D9CCB2702839",
+   "status": "covered",
+   "it": "CONTROL-ED74434909C4 CONTROL-D9CCB2702839 the form dialog is titled New recipe or Edit recipe, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-34D2CCCA6D38",
+   "status": "covered",
+   "it": "CONTROL-34D2CCCA6D38 a family with no list is asked to name one, and closing the prompt creates nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-59D5A8943D3F",
+   "status": "defect",
+   "it": "CONTROL-59D5A8943D3F submitting the prompt creates the list and adds the ingredients to it",
+   "note": "Create-and-add works and a failed create is reported (asserted). If the item add fails after the list was created, the prompt stays open and a retry inserts a second list (defect 3)."
+  },
+  {
+   "id": "CONTROL-E5E983178F3E",
+   "status": "covered",
+   "it": "CONTROL-E5E983178F3E the list name field names the new list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6AD69EA85D70",
+   "status": "covered",
+   "it": "CONTROL-6AD69EA85D70 Cancel closes the prompt without creating a list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-453EB2B68DAF",
+   "status": "covered",
+   "it": "CONTROL-453EB2B68DAF Create & add is a submit button, disabled for a blank name and busy while it adds",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6F05CEC91994",
+   "status": "covered",
+   "it": "CONTROL-6F05CEC91994 closing the tonight dialog closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2DDB25E1C5EE",
+   "status": "covered",
+   "it": "CONTROL-2DDB25E1C5EE the tonight field sends what the family has to the suggester",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FD90C09E5634",
+   "status": "covered",
+   "it": "CONTROL-FD90C09E5634 Suggest dinner is busy while it thinks, then lists the picks with their reasons",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DE2341830C20",
+   "status": "covered",
+   "it": "CONTROL-DE2341830C20 choosing a pick closes the tonight dialog and opens that recipe",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ED74434909C4",
+   "status": "covered",
+   "it": "CONTROL-ED74434909C4 CONTROL-D9CCB2702839 the form dialog is titled New recipe or Edit recipe, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-503D99A5DCD1",
+   "status": "covered",
+   "it": "CONTROL-503D99A5DCD1 CONTROL-D9CCB2702839 submitting a new recipe saves it to the family, closes the form and lists it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AFF2C7388349",
+   "status": "covered",
+   "it": "CONTROL-AFF2C7388349 the required Recipe name field is the saved name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07803EC2444C",
+   "status": "covered",
+   "it": "CONTROL-07803EC2444C the Description field is saved as the description",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FBDFF942361D",
+   "status": "covered",
+   "it": "CONTROL-FBDFF942361D the Category select defaults to dinner and saves the chosen category",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2C926B77B72D",
+   "status": "covered",
+   "it": "CONTROL-2C926B77B72D the Difficulty select defaults to medium and saves the chosen difficulty",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8C37153431F0",
+   "status": "covered",
+   "it": "CONTROL-8C37153431F0 the Servings field is a number of at least one, saved as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-952A4B2B9EE0",
+   "status": "covered",
+   "it": "CONTROL-952A4B2B9EE0 the Prep time field saves minutes, or nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-043C612D4B04",
+   "status": "covered",
+   "it": "CONTROL-043C612D4B04 the Cook time field saves minutes, or nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4E55F33F0393",
+   "status": "covered",
+   "it": "CONTROL-4E55F33F0393 the Cuisine field is saved as the cuisine",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7F9B275E79C6",
+   "status": "covered",
+   "it": "CONTROL-7F9B275E79C6 the Photo URL field is a URL field saved as the photo",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2EC1C988D54F",
+   "status": "covered",
+   "it": "CONTROL-2EC1C988D54F the Ingredients heading names the group of ingredient rows",
+   "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+  },
+  {
+   "id": "CONTROL-341F9F14819E",
+   "status": "covered",
+   "it": "CONTROL-341F9F14819E Add ingredient adds another empty ingredient row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-401FAC6F466D",
+   "status": "covered",
+   "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-77CCA63C9796",
+   "status": "covered",
+   "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-35B683DE5FEC",
+   "status": "covered",
+   "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D87DBBFCEB54",
+   "status": "covered",
+   "it": "CONTROL-D87DBBFCEB54 the named Remove button takes out that ingredient row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-97E4C2189790",
+   "status": "covered",
+   "it": "CONTROL-97E4C2189790 the Instructions heading names the group of steps",
+   "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+  },
+  {
+   "id": "CONTROL-9E4E9F57E7EF",
+   "status": "covered",
+   "it": "CONTROL-9E4E9F57E7EF Add step adds the next numbered step",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FEBBD38BF539",
+   "status": "covered",
+   "it": "CONTROL-FEBBD38BF539 a step field is saved as that step, and an empty step is dropped",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DF746F946A07",
+   "status": "covered",
+   "it": "CONTROL-DF746F946A07 the named Remove button takes out a step and renumbers the rest",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41A38AA30EE6",
+   "status": "covered",
+   "it": "CONTROL-41A38AA30EE6 the Dietary flags heading names the group of flag buttons",
+   "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+  },
+  {
+   "id": "CONTROL-D8063A193788",
+   "status": "defect",
+   "it": "CONTROL-D8063A193788 a dietary flag button toggles that flag on the saved recipe",
+   "note": "Toggling works and is saved (asserted). The toggle buttons have no aria-pressed, so the selected state is shown only by colour and a check icon (defect 5)."
+  },
+  {
+   "id": "CONTROL-E5FF4C394762",
+   "status": "covered",
+   "it": "CONTROL-E5FF4C394762 the Notes field is saved as the notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0B565BDDBF84",
+   "status": "covered",
+   "it": "CONTROL-0B565BDDBF84 the Source URL field is a URL field saved as the source",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE1B75468ACE",
+   "status": "covered",
+   "it": "CONTROL-FE1B75468ACE Cancel closes the form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-71FD1FF30CCF",
+   "status": "covered",
+   "it": "CONTROL-71FD1FF30CCF the submit button reads Add Recipe for a new recipe and Save Recipe for an edit, and submits",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The detail dialog favourite toggle never updates the open dialog, so it cannot unfavourite",
+   "evidence": "components/modules/recipes-module.tsx:163-170 and 441-444: toggleFavorite(viewing) writes !r.is_favorite and refreshes the list, but `viewing` is never updated. Rendered result: after one press, aria-pressed is still false, and a second press leaves is_favorite=true in the database (it writes true again)."
+  },
+  {
+   "summary": "The servings override carries over to the next recipe opened",
+   "evidence": "servingsOverride is reset only by the detail Modal onClose (line 427). Edit (445), delete (221), remix (187) and the tonight pick (616) clear `viewing` but not the override, and opening a card (371, 403) does not reset it. Rendered result: Spaghetti (4 servings) +1 -> Edit -> Cancel -> open Pancakes (2 servings) shows 5 servings and \"2.5 cup flour\". The grocery add would scale by 2.5x too (line 230)."
+  },
+  {
+   "summary": "Retrying Create & add after a failed item add creates a second grocery list",
+   "evidence": "createListAndAdd (lines 270-283) inserts a grocery_lists row and then calls addItemsToList. On failure it keeps the prompt open (`if (ok) setGroceryPrompt(null)`) but forgets the created list, so the next submit inserts another. Rendered result: addGroceryItemsAction answers {ok:false}, submit again, and grocery_lists has 2 rows. This is the list-fork the code comments elsewhere guard against."
+  },
+  {
+   "summary": "The recipe detail dialog has no accessible name",
+   "evidence": "Line 427: <Modal ... title=\"\">. components/ui/modal.tsx labels the dialog with aria-labelledby pointing at an <h2>{title}</h2>, which is empty. The recipe name is in a separate h2 (437) that is not referenced."
+  },
+  {
+   "summary": "The dietary flag toggle buttons do not expose their pressed state",
+   "evidence": "Lines 794-799: the flag <button>s toggle selection but carry no aria-pressed. The state is conveyed only by a success colour class and a Check icon, unlike the favourite toggles in the same file, which set aria-pressed."
+  },
+  {
+   "summary": "Several control labels and toasts are hard-coded English instead of using tr()",
+   "evidence": "\"Tonight?\" (308), the tab labels \"All Recipes\"/\"⭐ Favorites\"/\"🍳 Recently Made\" (341), \"Thinking…\"/\"Suggest dinner\" (601), the form submit \"Save Recipe\"/\"Add Recipe\" (815), and the toasts \"Recipe updated\"/\"Recipe added\" (697) render in English in every locale."
+  }
+ ]
+}

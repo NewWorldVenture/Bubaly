@@ -1,0 +1,13 @@
+[
+ {
+  "component": "components/modules/experience-scorecard-module.tsx",
+  "test": "tests/the-experience-scorecard-grades-each-audited-surface-worst-first-and-retries-a-failed-read.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FA7CFA4A805F",
+    "it": "CONTROL-FA7CFA4A805F the error says the scorecard could not load and its Try again button re-reads the audits and shows the scorecard",
+    "note": "Now line 76, unchanged. Rendered with the REAL shared ErrorState (components/ui/states is not mocked). A faulted experience_audits read shows the translated could-not-load sentence (not the database message) with exactly one control, a type=button named Try again. Nothing is re-read until it is pressed; pressing it makes one more read with the component own fetcher (select *, eq family_id, gte audited_on one year back, order desc, limit 1000, asserted from the builder calls) and the screen becomes the scorecard with no error and no button left. Two more its drive the same button: a retry that fails again keeps the message and the button and the next retry works, and a family with no audits recovers to the empty state. Mutation-checked: dropping onRetry, or replacing it with a no-op, fails all three."
+   }
+  ]
+ }
+]

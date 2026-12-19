@@ -1,0 +1,95 @@
+{
+ "file": "components/twin/activity-projection.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1E475E14458D",
+   "desc": "select at line 111",
+   "then": "\n      <div className=\"grid gap-2 sm:grid-cols-2\">\n        <select value={memberId} onChange={(e) => setMemberId(e.target.value)} className={inputCls} aria-label={t('activityProjection.member')}>\n          {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n        </select>\n        <input value={activityName} onChange={(e) => setActivityName(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />"
+  },
+  {
+   "id": "CONTROL-A745113170BE",
+   "desc": "input at line 114",
+   "then": "          {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n        </select>\n        <input value={activityName} onChange={(e) => setActivityName(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />\n        <label className=\"text-xs text-muted\">{t('activityProjection.firstSession')}\n          <input type=\"datetime-local\" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />\n        </label>"
+  },
+  {
+   "id": "CONTROL-0A9146579B3F",
+   "desc": "label at line 115",
+   "then": "        </select>\n        <input value={activityName} onChange={(e) => setActivityName(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />\n        <label className=\"text-xs text-muted\">{t('activityProjection.firstSession')}\n          <input type=\"datetime-local\" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.minutesSession')}"
+  },
+  {
+   "id": "CONTROL-73B26F32CD59",
+   "desc": "input at line 116",
+   "then": "        <input value={activityName} onChange={(e) => setActivityName(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />\n        <label className=\"text-xs text-muted\">{t('activityProjection.firstSession')}\n          <input type=\"datetime-local\" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.minutesSession')}\n          <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(+e.target.value)} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-F49FD002679B",
+   "desc": "label at line 118",
+   "then": "          <input type=\"datetime-local\" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.minutesSession')}\n          <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.sessionsWeek')}"
+  },
+  {
+   "id": "CONTROL-4430E074D71A",
+   "desc": "input at line 119",
+   "then": "        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.minutesSession')}\n          <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.sessionsWeek')}\n          <input type=\"number\" min={1} max={7} value={sessionsPerWeek} onChange={(e) => setSessionsPerWeek(+e.target.value)} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-801BE755AA42",
+   "desc": "label at line 121",
+   "then": "          <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.sessionsWeek')}\n          <input type=\"number\" min={1} max={7} value={sessionsPerWeek} onChange={(e) => setSessionsPerWeek(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.weeks')}"
+  },
+  {
+   "id": "CONTROL-75C84CF0F4D9",
+   "desc": "input at line 122",
+   "then": "        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.sessionsWeek')}\n          <input type=\"number\" min={1} max={7} value={sessionsPerWeek} onChange={(e) => setSessionsPerWeek(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.weeks')}\n          <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(+e.target.value)} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-44D03998AE42",
+   "desc": "label at line 124",
+   "then": "          <input type=\"number\" min={1} max={7} value={sessionsPerWeek} onChange={(e) => setSessionsPerWeek(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.weeks')}\n          <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.travelEachWayMin')}"
+  },
+  {
+   "id": "CONTROL-38C1FA34D10F",
+   "desc": "input at line 125",
+   "then": "        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.weeks')}\n          <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.travelEachWayMin')}\n          <input type=\"number\" min={0} step={5} value={travelMinEach} onChange={(e) => setTravelMinEach(+e.target.value)} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-9D436BFAB40E",
+   "desc": "label at line 127",
+   "then": "          <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.travelEachWayMin')}\n          <input type=\"number\" min={0} step={5} value={travelMinEach} onChange={(e) => setTravelMinEach(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.cost')}"
+  },
+  {
+   "id": "CONTROL-5C47265DEC1B",
+   "desc": "input at line 128",
+   "then": "        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.travelEachWayMin')}\n          <input type=\"number\" min={0} step={5} value={travelMinEach} onChange={(e) => setTravelMinEach(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.cost')}\n          <input type=\"number\" min={0} value={costDollars} onChange={(e) => setCostDollars(+e.target.value)} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-C181E7B9CDBF",
+   "desc": "label at line 130",
+   "then": "          <input type=\"number\" min={0} step={5} value={travelMinEach} onChange={(e) => setTravelMinEach(+e.target.value)} className={inputCls} />\n        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.cost')}\n          <input type=\"number\" min={0} value={costDollars} onChange={(e) => setCostDollars(+e.target.value)} className={inputCls} />\n        </label>\n        {budgetCategories.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-BB90681B004B",
+   "desc": "input at line 131",
+   "then": "        </label>\n        <label className=\"text-xs text-muted\">{t('activityProjection.cost')}\n          <input type=\"number\" min={0} value={costDollars} onChange={(e) => setCostDollars(+e.target.value)} className={inputCls} />\n        </label>\n        {budgetCategories.length > 0 && (\n          <select value={costCategory} onChange={(e) => setCostCategory(e.target.value)} className={inputCls} aria-label={t('activityProjection.budgetCategory')}>"
+  },
+  {
+   "id": "CONTROL-3BE3B9AC81C5",
+   "desc": "select at line 134",
+   "then": "        </label>\n        {budgetCategories.length > 0 && (\n          <select value={costCategory} onChange={(e) => setCostCategory(e.target.value)} className={inputCls} aria-label={t('activityProjection.budgetCategory')}>\n            <option value=\"\">{t('activityProjection.noBudgetCheck')}</option>\n            {budgetCategories.map((c) => <option key={c} value={c}>{c}</option>)}\n          </select>"
+  },
+  {
+   "id": "CONTROL-D450819053BB",
+   "desc": "Button at line 141",
+   "then": "      </div>\n\n      <Button className=\"mt-3 w-full\" onClick={project} disabled={pending || !activityName.trim() || !startsAt}>\n        {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Sparkles className=\"h-4 w-4\" />} {t('activityProjection.projectTheRipple')}\n      </Button>\n"
+  },
+  {
+   "id": "CONTROL-7BAEE9F2A7DC",
+   "desc": "Button at line 167",
+   "then": "            })}\n          </div>\n          <Button variant=\"secondary\" className=\"w-full\" onClick={save} disabled={pending}>\n            <Save className=\"h-4 w-4\" /> {t('activityProjection.saveThisScenario')}\n          </Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-A350220C76EA",
+   "desc": "button at line 183",
+   "then": "                <span className=\"min-w-0 flex-1 truncate\">{s.activityName}</span>\n                <span className=\"shrink-0 text-xs text-muted\">{s.weeklyHours}h/wk</span>\n                <button type=\"button\" onClick={() => remove(s.id)} disabled={pending} aria-label={t('activityProjection.deleteScenario')}\n                  className=\"shrink-0 rounded-lg p-1 text-muted transition hover:bg-elevated hover:text-rose-400 disabled:opacity-50\">\n                  <Trash2 className=\"h-3.5 w-3.5\" />\n                </button>"
+  }
+ ]
+}

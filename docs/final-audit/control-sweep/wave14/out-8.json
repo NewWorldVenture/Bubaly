@@ -1,0 +1,74 @@
+{
+ "file": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx",
+ "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-66360399F6E8",
+   "status": "covered",
+   "it": "CONTROL-66360399F6E8 a failed booking read shows the error with a Try again that re-reads and then shows the form",
+   "note": "Real ErrorState rendered; its Try again button re-calls listDisruptableBookingsAction(tripId) and the form appears. A second it covers the thrown-read fallback message."
+  },
+  {
+   "id": "CONTROL-5D7BF8479EC0",
+   "status": "covered",
+   "it": "CONTROL-5D7BF8479EC0 CONTROL-F12CFC5984DC submitting the form with the Re-flow button reports the picked flight delay and shows the receipt",
+   "note": "Form onSubmit sends {vacationId, kind, bookingId, outcome, delayMinutes} from the chosen controls; the receipt (moved items, still-needs-a-person, recorded, notified) renders on screen."
+  },
+  {
+   "id": "CONTROL-06BEEAD23739",
+   "status": "covered",
+   "it": "CONTROL-06BEEAD23739 CONTROL-7ABDA0C5B0A3 the Which booking select lists flights and stays in their groups and picking a stay reports that stay",
+   "note": "Label located by its caption 'Which booking'; it wraps exactly one select (accessible name by containment)."
+  },
+  {
+   "id": "CONTROL-7ABDA0C5B0A3",
+   "status": "covered",
+   "it": "CONTROL-06BEEAD23739 CONTROL-7ABDA0C5B0A3 the Which booking select lists flights and stays in their groups and picking a stay reports that stay",
+   "note": "Required select with Flights/Lodging optgroups and label \u00b7 detail option text; picking lodging:lo-1 (non-default) submits kind 'lodging', bookingId 'lo-1'. Field is state-controlled, no name attribute needed."
+  },
+  {
+   "id": "CONTROL-938EB28644F9",
+   "status": "covered",
+   "it": "CONTROL-938EB28644F9 CONTROL-3030774A223C the What happened select switches to Cancelled, hides the minutes and reports a cancellation",
+   "note": "Label located by caption 'What happened' wrapping exactly one select."
+  },
+  {
+   "id": "CONTROL-3030774A223C",
+   "status": "covered",
+   "it": "CONTROL-938EB28644F9 CONTROL-3030774A223C the What happened select switches to Cancelled, hides the minutes and reports a cancellation",
+   "note": "Changing to the non-default 'cancelled' hides the minutes field and submits outcome 'cancelled', delayMinutes 0; switching back restores the minutes field."
+  },
+  {
+   "id": "CONTROL-F88179FAB1A0",
+   "status": "defect",
+   "it": "CONTROL-F88179FAB1A0 CONTROL-8C4A25D415D1 the How late in minutes field is a number field whose typed value is what gets reported",
+   "note": "Label located by caption 'How late, in minutes' wrapping one number input. See defect: the input's min/step make its own default unsubmittable in a browser."
+  },
+  {
+   "id": "CONTROL-8C4A25D415D1",
+   "status": "defect",
+   "it": "CONTROL-F88179FAB1A0 CONTROL-8C4A25D415D1 the How late in minutes field is a number field whose typed value is what gets reported",
+   "note": "Typed 135 (non-default) is reported as delayMinutes 135 in the harness, but in a real browser min={1} step={5} makes the step base 1, so 60, 90, 135 and every other round value fail constraint validation and the form will not submit."
+  },
+  {
+   "id": "CONTROL-F12CFC5984DC",
+   "status": "covered",
+   "it": "CONTROL-F12CFC5984DC while the report is in flight the button says Working, is disabled, and a second submit sends nothing",
+   "note": "Located inside the form and asserted type=submit; disabled until a booking is picked; Working\u2026 and disabled while pending; a re-submit while busy sends nothing; server refusal and thrown errors shown (separate its)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The delay-minutes input rejects its own default (60) and every round number in a real browser, so the form cannot be submitted for a delayed booking unless the user types 1, 6, 11, ... 56, 61 ...",
+   "evidence": "disruption-form.tsx line 124: <input type=\"number\" min={1} step={5} value={delay} ...> with useState('60'). Per HTML, the step base is min, so valid values are 1+5k; 60 has a step mismatch and native constraint validation blocks the submit with 'The two nearest valid values are 56 and 61'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delay-minutes input min={1} step={5} made the 60-minute default and every round delay fail browser validation; now min={5} step={5}",
+   "commit": "49d7c46529d9f7d45e8e153a20b918eb34d1bfd1"
+  }
+ ]
+}

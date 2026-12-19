@@ -1,0 +1,415 @@
+{
+ "file": "components/modules/billing-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9A89563084C4",
+   "desc": "button at line 141",
+   "then": "      <div className=\"flex items-center gap-2\">\n        <div className=\"inline-flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1 text-xs\">\n          <button onClick={() => setInterval('monthly')} className={cn('rounded-full px-3 py-1 font-semibold transition', !annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.monthly')}</button>\n          <button onClick={() => setInterval('annual')} className={cn('rounded-full px-3 py-1 font-semibold transition', annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.yearly')}</button>\n        </div>\n        {annual && <Badge tone=\"success\">{tr('billing.saveUpTo')} {Math.max(annualSavingsPct(1), annualSavingsPct(2))}%</Badge>}"
+  },
+  {
+   "id": "CONTROL-DC8023D43954",
+   "desc": "button at line 142",
+   "then": "        <div className=\"inline-flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1 text-xs\">\n          <button onClick={() => setInterval('monthly')} className={cn('rounded-full px-3 py-1 font-semibold transition', !annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.monthly')}</button>\n          <button onClick={() => setInterval('annual')} className={cn('rounded-full px-3 py-1 font-semibold transition', annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.yearly')}</button>\n        </div>\n        {annual && <Badge tone=\"success\">{tr('billing.saveUpTo')} {Math.max(annualSavingsPct(1), annualSavingsPct(2))}%</Badge>}\n      </div>"
+  },
+  {
+   "id": "CONTROL-3EEDCE9496CF",
+   "desc": "Button at line 161",
+   "then": "              <p className=\"mt-1 text-2xl font-bold\">{fmtUsd(perMonth)}<span className=\"text-sm font-normal text-muted\">/mo</span></p>\n              <p className=\"text-xs text-muted\">{sub}</p>\n              <Button\n                className=\"mt-3 w-full\"\n                variant={change === 'downgrade' ? 'secondary' : 'primary'}\n                loading={pending}"
+  },
+  {
+   "id": "CONTROL-9F23E6F916BB",
+   "desc": "Modal at line 272",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addAccount')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.accountName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGChaseChecking')} required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-9CFAEE583A05",
+   "desc": "form at line 273",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addAccount')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.accountName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGChaseChecking')} required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as AccountType)}>"
+  },
+  {
+   "id": "CONTROL-5D25AC77DAB2",
+   "desc": "Input at line 274",
+   "then": "    <Modal open={open} onClose={onClose} title={tr('billing.addAccount')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.accountName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGChaseChecking')} required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as AccountType)}>\n            <option value=\"checking\">{tr('billing.checking')}</option>"
+  },
+  {
+   "id": "CONTROL-80CA8F37E856",
+   "desc": "Select at line 276",
+   "then": "        <Field label={tr('billing.accountName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGChaseChecking')} required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as AccountType)}>\n            <option value=\"checking\">{tr('billing.checking')}</option>\n            <option value=\"savings\">{tr('billing.savings')}</option>\n            <option value=\"credit\">{tr('billing.creditCard')}</option>"
+  },
+  {
+   "id": "CONTROL-9B82C88038E0",
+   "desc": "Input at line 284",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={tr('billing.institution')}>{(id) => <Input id={id} value={institution} onChange={(e) => setInstitution(e.target.value)} placeholder={tr('billing.eGChaseAllyFidelity')} />}</Field>\n        <Field label={tr('billing.last4Digits')}>{(id) => <Input id={id} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\\D/g, '').slice(0, 4))} placeholder=\"4823\" maxLength={4} />}</Field>\n        <Field label={tr('billing.currentBalance')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={balance} onChange={(e) => setBalance(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addAccount')}</Button>"
+  },
+  {
+   "id": "CONTROL-D986A4490304",
+   "desc": "Input at line 285",
+   "then": "        )}</Field>\n        <Field label={tr('billing.institution')}>{(id) => <Input id={id} value={institution} onChange={(e) => setInstitution(e.target.value)} placeholder={tr('billing.eGChaseAllyFidelity')} />}</Field>\n        <Field label={tr('billing.last4Digits')}>{(id) => <Input id={id} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\\D/g, '').slice(0, 4))} placeholder=\"4823\" maxLength={4} />}</Field>\n        <Field label={tr('billing.currentBalance')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={balance} onChange={(e) => setBalance(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addAccount')}</Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-AC4A74229742",
+   "desc": "Input at line 286",
+   "then": "        <Field label={tr('billing.institution')}>{(id) => <Input id={id} value={institution} onChange={(e) => setInstitution(e.target.value)} placeholder={tr('billing.eGChaseAllyFidelity')} />}</Field>\n        <Field label={tr('billing.last4Digits')}>{(id) => <Input id={id} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\\D/g, '').slice(0, 4))} placeholder=\"4823\" maxLength={4} />}</Field>\n        <Field label={tr('billing.currentBalance')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={balance} onChange={(e) => setBalance(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addAccount')}</Button>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-50B8BF35CDCF",
+   "desc": "Button at line 287",
+   "then": "        <Field label={tr('billing.last4Digits')}>{(id) => <Input id={id} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\\D/g, '').slice(0, 4))} placeholder=\"4823\" maxLength={4} />}</Field>\n        <Field label={tr('billing.currentBalance')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={balance} onChange={(e) => setBalance(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addAccount')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-40DC5E9DD35B",
+   "desc": "Modal at line 326",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addTransaction')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGWholeFoodsMarket')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-27D6D3F33A4E",
+   "desc": "form at line 327",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addTransaction')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGWholeFoodsMarket')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-3DDAB8395776",
+   "desc": "Input at line 328",
+   "then": "    <Modal open={open} onClose={onClose} title={tr('billing.addTransaction')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGWholeFoodsMarket')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as 'expense' | 'income' | 'transfer')}>"
+  },
+  {
+   "id": "CONTROL-7937A8155A19",
+   "desc": "Input at line 329",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGWholeFoodsMarket')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as 'expense' | 'income' | 'transfer')}>\n            <option value=\"expense\">{tr('billing.expense')}</option>"
+  },
+  {
+   "id": "CONTROL-1EE2AEFF4A5F",
+   "desc": "Select at line 331",
+   "then": "        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.type')}>{(id) => (\n          <Select id={id} value={type} onChange={(e) => setType(e.target.value as 'expense' | 'income' | 'transfer')}>\n            <option value=\"expense\">{tr('billing.expense')}</option>\n            <option value=\"income\">{tr('billing.income')}</option>\n            <option value=\"transfer\">{tr('billing.transfer')}</option>"
+  },
+  {
+   "id": "CONTROL-D2207A99107C",
+   "desc": "Select at line 338",
+   "then": "        )}</Field>\n        <Field label={tr('billing.category')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n          </Select>\n        )}</Field>"
+  },
+  {
+   "id": "CONTROL-0A87F07FAA59",
+   "desc": "Input at line 342",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={tr('billing.date')} required>{(id) => <Input id={id} type=\"date\" value={date} onChange={(e) => setDate(e.target.value)} required />}</Field>\n        {accounts.length > 0 && (\n          <Field label={tr('billing.account')}>{(id) => (\n            <Select id={id} value={accountId} onChange={(e) => setAccountId(e.target.value)}>"
+  },
+  {
+   "id": "CONTROL-86619C0D1140",
+   "desc": "Select at line 345",
+   "then": "        {accounts.length > 0 && (\n          <Field label={tr('billing.account')}>{(id) => (\n            <Select id={id} value={accountId} onChange={(e) => setAccountId(e.target.value)}>\n              <option value=\"\">{tr('billing.none')}</option>\n              {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-18BC73BEC7D7",
+   "desc": "Button at line 351",
+   "then": "          )}</Field>\n        )}\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addTransaction')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-149E14090D5D",
+   "desc": "Modal at line 382",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addBudget')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.category')} required>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>"
+  },
+  {
+   "id": "CONTROL-C89CE736EB3D",
+   "desc": "form at line 383",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addBudget')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.category')} required>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}"
+  },
+  {
+   "id": "CONTROL-C61EB46279A4",
+   "desc": "Select at line 385",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.category')} required>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n          </Select>\n        )}</Field>"
+  },
+  {
+   "id": "CONTROL-1F1F653663DB",
+   "desc": "Input at line 389",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={tr('billing.budgetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"500.00\" required />}</Field>\n        <Field label={tr('billing.period')}>{(id) => (\n          <Select id={id} value={period} onChange={(e) => setPeriod(e.target.value as BudgetPeriod)}>\n            <option value=\"weekly\">{tr('billing.weekly')}</option>"
+  },
+  {
+   "id": "CONTROL-D9506AB25B86",
+   "desc": "Select at line 391",
+   "then": "        <Field label={tr('billing.budgetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"500.00\" required />}</Field>\n        <Field label={tr('billing.period')}>{(id) => (\n          <Select id={id} value={period} onChange={(e) => setPeriod(e.target.value as BudgetPeriod)}>\n            <option value=\"weekly\">{tr('billing.weekly')}</option>\n            <option value=\"monthly\">{tr('billing.monthly')}</option>\n            <option value=\"yearly\">{tr('billing.yearly')}</option>"
+  },
+  {
+   "id": "CONTROL-65B8F3104283",
+   "desc": "Button at line 397",
+   "then": "          </Select>\n        )}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addBudget')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-27BDDE5226FE",
+   "desc": "Modal at line 436",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.billName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGMortgage')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-A6B82EB2E52D",
+   "desc": "form at line 437",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.billName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGMortgage')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.dueDate')} required>{(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />}</Field>"
+  },
+  {
+   "id": "CONTROL-B6B31CE0A7D9",
+   "desc": "Input at line 438",
+   "then": "    <Modal open={open} onClose={onClose} title={tr('billing.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.billName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGMortgage')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.dueDate')} required>{(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />}</Field>\n        <Field label={tr('billing.category')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-8E2DC6A3B7F9",
+   "desc": "Input at line 439",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.billName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGMortgage')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.dueDate')} required>{(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />}</Field>\n        <Field label={tr('billing.category')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>"
+  },
+  {
+   "id": "CONTROL-49C18E1DA2C4",
+   "desc": "Input at line 440",
+   "then": "        <Field label={tr('billing.billName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGMortgage')} required />}</Field>\n        <Field label={tr('billing.amount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"0.00\" required />}</Field>\n        <Field label={tr('billing.dueDate')} required>{(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />}</Field>\n        <Field label={tr('billing.category')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}"
+  },
+  {
+   "id": "CONTROL-D18E93DDC3A0",
+   "desc": "Select at line 442",
+   "then": "        <Field label={tr('billing.dueDate')} required>{(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />}</Field>\n        <Field label={tr('billing.category')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n          </Select>\n        )}</Field>"
+  },
+  {
+   "id": "CONTROL-8B49987D7E50",
+   "desc": "input at line 447",
+   "then": "        )}</Field>\n        <div className=\"flex items-center gap-3\">\n          <input type=\"checkbox\" id=\"recurring\" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          <label htmlFor=\"recurring\" className=\"text-sm font-medium\">{tr('billing.recurring')}</label>\n        </div>\n        {isRecurring && ("
+  },
+  {
+   "id": "CONTROL-0BC15F716F26",
+   "desc": "label at line 448",
+   "then": "        <div className=\"flex items-center gap-3\">\n          <input type=\"checkbox\" id=\"recurring\" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          <label htmlFor=\"recurring\" className=\"text-sm font-medium\">{tr('billing.recurring')}</label>\n        </div>\n        {isRecurring && (\n          <Field label={tr('billing.recurrence')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-BEC9CD8126A7",
+   "desc": "Select at line 452",
+   "then": "        {isRecurring && (\n          <Field label={tr('billing.recurrence')}>{(id) => (\n            <Select id={id} value={recurrence} onChange={(e) => setRecurrence(e.target.value)}>\n              <option value=\"weekly\">{tr('billing.weekly')}</option>\n              <option value=\"biweekly\">{tr('billing.biweekly')}</option>\n              <option value=\"monthly\">{tr('billing.monthly')}</option>"
+  },
+  {
+   "id": "CONTROL-7B755492449E",
+   "desc": "Button at line 461",
+   "then": "          )}</Field>\n        )}\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addBill')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-535E53F2E4E7",
+   "desc": "Modal at line 498",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.goalName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGFamilyVacation')} required />}</Field>\n        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-38BECCEF0414",
+   "desc": "form at line 499",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={tr('billing.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.goalName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGFamilyVacation')} required />}</Field>\n        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>\n        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-1A7E3442B4A9",
+   "desc": "Input at line 500",
+   "then": "    <Modal open={open} onClose={onClose} title={tr('billing.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.goalName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGFamilyVacation')} required />}</Field>\n        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>\n        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>\n        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-9C9B8650696A",
+   "desc": "Input at line 501",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('billing.goalName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGFamilyVacation')} required />}</Field>\n        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>\n        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>\n        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>\n        <Field label={tr('billing.targetDate')}>{(id) => <Input id={id} type=\"date\" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C70953EABB2B",
+   "desc": "Input at line 502",
+   "then": "        <Field label={tr('billing.goalName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('billing.eGFamilyVacation')} required />}</Field>\n        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>\n        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>\n        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>\n        <Field label={tr('billing.targetDate')}>{(id) => <Input id={id} type=\"date\" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addGoal')}</Button>"
+  },
+  {
+   "id": "CONTROL-43AE65B30D18",
+   "desc": "Input at line 503",
+   "then": "        <Field label={tr('billing.emoji')}>{(id) => <Input id={id} value={emoji} onChange={(e) => setEmoji(e.target.value)} placeholder=\"\ud83c\udfaf\" />}</Field>\n        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>\n        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>\n        <Field label={tr('billing.targetDate')}>{(id) => <Input id={id} type=\"date\" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addGoal')}</Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-0158F5A24D4E",
+   "desc": "Input at line 504",
+   "then": "        <Field label={tr('billing.targetAmount')} required>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0.01\" value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder=\"5000.00\" required />}</Field>\n        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>\n        <Field label={tr('billing.targetDate')}>{(id) => <Input id={id} type=\"date\" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addGoal')}</Button>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-4DABC031AB39",
+   "desc": "Button at line 505",
+   "then": "        <Field label={tr('billing.savedSoFar')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value)} placeholder=\"0.00\" />}</Field>\n        <Field label={tr('billing.targetDate')}>{(id) => <Input id={id} type=\"date\" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving}>{tr('billing.addGoal')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-00AF9D98BD0C",
+   "desc": "ErrorState at line 945",
+   "then": "\n  if (anyLoading) return <SkeletonList />;\n  if (anyError) return <ErrorState message={anyError} onRetry={refreshAll} />;\n\n  // \u2500\u2500 Render helpers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  const renderOverview = () => ("
+  },
+  {
+   "id": "CONTROL-0AAF3017D095",
+   "desc": "button at line 954",
+   "then": "        <div className=\"mb-4 flex items-center justify-between\">\n          <h2 className=\"font-semibold\">{tr('billing.overview')}</h2>\n          <button onClick={() => setTab('Reports')} className=\"flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline\">{tr('billing.viewFullReport')} <ChevronRight className=\"h-3.5 w-3.5\" /></button>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3 lg:grid-cols-4\">\n          {["
+  },
+  {
+   "id": "CONTROL-F5274435DA2E",
+   "desc": "button at line 1032",
+   "then": "              </>\n            ) : (\n              <button onClick={() => setTab('Budgets')} className=\"text-xs font-semibold text-brand-text hover:underline\">{tr('billing.setAMonthlyBudget')}</button>\n            )}\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-DA6F0EEB3902",
+   "desc": "button at line 1041",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('billing.recentTransactions')}</h2>\n            <button onClick={() => setTab('Transactions')} className=\"flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline\">{tr('billing.viewAll')} <ChevronRight className=\"h-3.5 w-3.5\" /></button>\n          </div>\n          {transactions.length === 0 ? (\n            <p className=\"py-6 text-center text-sm text-muted\">{tr('billing.noTransactionsYet')}</p>"
+  },
+  {
+   "id": "CONTROL-69E31E186F21",
+   "desc": "button at line 1078",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('billing.billsAmpReminders')}</h2>\n            <button onClick={() => setTab('Bills')} className=\"flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline\">{tr('billing.viewCalendar')} <ChevronRight className=\"h-3.5 w-3.5\" /></button>\n          </div>\n          <div className=\"grid gap-5 sm:grid-cols-2\">\n            {/* Mini calendar */}"
+  },
+  {
+   "id": "CONTROL-F992EC860890",
+   "desc": "button at line 1162",
+   "then": "                </div>\n              ))}\n              <button onClick={() => setTab('Reports')} className=\"flex w-full items-center justify-center gap-0.5 pt-1 text-sm font-semibold text-brand-text hover:underline\">\n                {tr('billing.viewFullBreakdown')} <ChevronRight className=\"h-3.5 w-3.5\" />\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-6DCA69D7CDB2",
+   "desc": "Button at line 1196",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h2 className=\"font-semibold\">{tr('billing.allTransactions')}</h2>\n        <Button size=\"sm\" onClick={() => setShowAddTransaction(true)}><Plus className=\"h-4 w-4\" /> Add</Button>\n      </div>\n      {transactions.length === 0 ? (\n        <EmptyState icon={Receipt} title={tr('billing.noTransactions')} description={tr('billingModule.addYourFirstTransactionTo')}"
+  },
+  {
+   "id": "CONTROL-23A5E82017DB",
+   "desc": "Button at line 1200",
+   "then": "      {transactions.length === 0 ? (\n        <EmptyState icon={Receipt} title={tr('billing.noTransactions')} description={tr('billingModule.addYourFirstTransactionTo')}\n          action={<Button onClick={() => setShowAddTransaction(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addTransaction')}</Button>} />\n      ) : (\n        <div className=\"rounded-2xl border border-border bg-surface/40 divide-y divide-border\">\n          {transactions.map((tx) => ("
+  },
+  {
+   "id": "CONTROL-6CF148A5A567",
+   "desc": "button at line 1215",
+   "then": "                {tx.type === 'income' ? '+' : '-'}{fmtCurrency(Math.abs(tx.amount))}\n              </p>\n              <button onClick={() => deleteTransaction(tx.id)} className=\"p-1.5 rounded-lg text-muted hover:text-red-400 hover:bg-surface/40\">\n                <Trash2 className=\"h-4 w-4\" />\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-927EA1F838F9",
+   "desc": "Button at line 1229",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h2 className=\"font-semibold\">{tr('billing.budgets')}</h2>\n        <Button size=\"sm\" onClick={() => setShowAddBudget(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addBudget')}</Button>\n      </div>\n      {budgetProgress.length === 0 ? (\n        <EmptyState icon={Wallet} title={tr('billing.noBudgets')} description={tr('billingModule.setSpendingLimitsByCategory')}"
+  },
+  {
+   "id": "CONTROL-3BE17F5DCAB0",
+   "desc": "Button at line 1233",
+   "then": "      {budgetProgress.length === 0 ? (\n        <EmptyState icon={Wallet} title={tr('billing.noBudgets')} description={tr('billingModule.setSpendingLimitsByCategory')}\n          action={<Button onClick={() => setShowAddBudget(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addBudget')}</Button>} />\n      ) : (\n        <div className=\"space-y-4\">\n          {budgetProgress.map((b) => {"
+  },
+  {
+   "id": "CONTROL-B9A8D5723481",
+   "desc": "button at line 1251",
+   "then": "                      {fmtCurrency(b.spent)} / {fmtCurrency(b.amount)}\n                    </span>\n                    <button onClick={() => deleteBudget(b.id)} className=\"p-1.5 rounded-lg text-muted hover:text-red-400 hover:bg-surface/40\">\n                      <Trash2 className=\"h-4 w-4\" />\n                    </button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-7A84B3F70B5D",
+   "desc": "Button at line 1274",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h2 className=\"font-semibold\">{tr('billing.bills')}</h2>\n        <Button size=\"sm\" onClick={() => setShowAddBill(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addBill')}</Button>\n      </div>\n      {bills.length === 0 ? (\n        <EmptyState icon={Receipt} title={tr('billing.noBills')} description={tr('billingModule.trackYourRecurringBillsAnd')}"
+  },
+  {
+   "id": "CONTROL-FFB3AA248A2B",
+   "desc": "Button at line 1278",
+   "then": "      {bills.length === 0 ? (\n        <EmptyState icon={Receipt} title={tr('billing.noBills')} description={tr('billingModule.trackYourRecurringBillsAnd')}\n          action={<Button onClick={() => setShowAddBill(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addBill')}</Button>} />\n      ) : (\n        <div className=\"space-y-3\">\n          {bills.map((b) => ("
+  },
+  {
+   "id": "CONTROL-B504B813CC70",
+   "desc": "button at line 1300",
+   "then": "              <div className=\"flex gap-1\">\n                {b.status !== 'paid' && (\n                  <button onClick={() => markBillPaid(b.id)} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-surface/40\" title={tr('billing.markPaid')}>\n                    <CheckCircle2 className=\"h-4 w-4\" />\n                  </button>\n                )}"
+  },
+  {
+   "id": "CONTROL-E24541AF78D6",
+   "desc": "button at line 1304",
+   "then": "                  </button>\n                )}\n                <button onClick={() => deleteBill(b.id)} className=\"p-1.5 rounded-lg text-muted hover:text-red-400 hover:bg-surface/40\">\n                  <Trash2 className=\"h-4 w-4\" />\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-1DF9F1D8ECA9",
+   "desc": "Button at line 1319",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h2 className=\"font-semibold\">{tr('billing.savingsGoals')}</h2>\n        <Button size=\"sm\" onClick={() => setShowAddGoal(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addGoal')}</Button>\n      </div>\n      {savingsGoals.length === 0 ? (\n        <EmptyState icon={PiggyBank} title={tr('billing.noSavingsGoals')} description={tr('billingModule.setASavingsGoalTo')}"
+  },
+  {
+   "id": "CONTROL-4D075E920602",
+   "desc": "Button at line 1323",
+   "then": "      {savingsGoals.length === 0 ? (\n        <EmptyState icon={PiggyBank} title={tr('billing.noSavingsGoals')} description={tr('billingModule.setASavingsGoalTo')}\n          action={<Button onClick={() => setShowAddGoal(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addGoal')}</Button>} />\n      ) : (\n        <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n          {savingsGoals.map((g) => {"
+  },
+  {
+   "id": "CONTROL-5FC9DC614D3B",
+   "desc": "button at line 1338",
+   "then": "                    </div>\n                  </div>\n                  <button onClick={() => deleteGoal(g.id)} className=\"p-1.5 rounded-lg text-muted hover:text-red-400 hover:bg-surface/40\">\n                    <Trash2 className=\"h-4 w-4\" />\n                  </button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-229762A5B1E6",
+   "desc": "Button at line 1442",
+   "then": "          action={\n            <div className=\"flex items-center gap-2\">\n              <Button onClick={() => setShowAddTransaction(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addTransaction')}</Button>\n              <Button variant=\"secondary\" onClick={() => setShowAddAccount(true)}><Link2 className=\"h-4 w-4\" /> {tr('billing.linkAccount')}</Button>\n              <AiInsight kind=\"billing\" iconOnly />\n            </div>"
+  },
+  {
+   "id": "CONTROL-6C7EB69ACD42",
+   "desc": "Button at line 1443",
+   "then": "            <div className=\"flex items-center gap-2\">\n              <Button onClick={() => setShowAddTransaction(true)}><Plus className=\"h-4 w-4\" /> {tr('billing.addTransaction')}</Button>\n              <Button variant=\"secondary\" onClick={() => setShowAddAccount(true)}><Link2 className=\"h-4 w-4\" /> {tr('billing.linkAccount')}</Button>\n              <AiInsight kind=\"billing\" iconOnly />\n            </div>\n          }"
+  },
+  {
+   "id": "CONTROL-3F8B0C00346C",
+   "desc": "button at line 1452",
+   "then": "          <div className=\"tab-bar\">\n            {TABS.map((t) => (\n              <button key={t} onClick={() => setTab(t)} className={cn('tab-item', tab === t ? 'tab-item-active' : 'tab-item-inactive')}>\n                {t}\n              </button>\n            ))}"
+  },
+  {
+   "id": "CONTROL-1F4D5BC5A7C3",
+   "desc": "ErrorState at line 1475",
+   "then": "              FAILED subscription lookup stops looking like \"no plan\". */}\n          {subReadStatus === 'loading' ? <SkeletonList /> : subReadStatus === 'unavailable' ? (\n            <ErrorState message={tr('changePlan.subscriptionStatusIsTemporarilyUnavailable')} onRetry={() => void loadSub()} />\n          ) : (\n            <>\n              <div className=\"mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between\">"
+  },
+  {
+   "id": "CONTROL-A3A4DC5EAC9B",
+   "desc": "Button at line 1495",
+   "then": "                  </Badge>\n                  {admin && subscription && (\n                    <Button size=\"sm\" variant=\"ghost\" loading={pending} disabled={reviewBusy || reviewNeedsReadback} onClick={() => {\n                      if (admin && isCurrentReady() && reviewInFlight.current !== reviewAccount && waitingReadback.current?.account !== reviewAccount) startTransition(() => void openPortal());\n                    }}>{tr('billing.paymentAmpInvoices')}</Button>\n                  )}"
+  },
+  {
+   "id": "CONTROL-118B90E147D7",
+   "desc": "Button at line 1506",
+   "then": "                <div className=\"mb-4 flex flex-col gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between\">\n                  <span>{tr('billing.yourPlanEndsOn')} {subscription?.current_period_end ? fmtDate(subscription.current_period_end) : 'the period end'} {tr('billing.andDropsToFree')}</span>\n                  <Button size=\"sm\" loading={pending} disabled={reviewBusy || reviewNeedsReadback} onClick={() => setCancel(true)}>{tr('billing.resumePlan')}</Button>\n                </div>\n              )}\n"
+  },
+  {
+   "id": "CONTROL-9941D3D82CA2",
+   "desc": "PlanManager at line 1513",
+   "then": "                  downgrade, or switch billing interval at any time. */}\n              {admin && !hasReviewHint && !reviewNeedsReadback && (\n                <PlanManager currentSlug={subscription?.plan ?? null} highlight={needLevel} pending={pending || reviewBusy} onChoose={changePlan} />\n              )}\n              {admin && effectiveReviewPlan && (\n                <SelectedPlanReview key={JSON.stringify([familyId, userId, role, reviewQuery, reviewNeedsReadback])}"
+  },
+  {
+   "id": "CONTROL-1986DD0AC3A1",
+   "desc": "SelectedPlanReview at line 1516",
+   "then": "              )}\n              {admin && effectiveReviewPlan && (\n                <SelectedPlanReview key={JSON.stringify([familyId, userId, role, reviewQuery, reviewNeedsReadback])}\n                  initialPlan={effectiveReviewPlan} familyName={family.name} currentSlug={subscription?.plan ?? null}\n                  hasLiveSubscription={canChangeSubscriptionInPlace(subscription)} canceling={!!subscription?.cancel_at_period_end}\n                  pending={reviewBusy} syncPending={reviewNeedsReadback} onRefresh={refreshReviewStatus} onConfirm={confirmReview} />"
+  },
+  {
+   "id": "CONTROL-C309D50062BA",
+   "desc": "Link at line 1524",
+   "then": "                <div className=\"rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm\" role=\"status\">\n                  <p>{tr('billingReview.invalid')}</p>\n                  <Link href=\"/pricing\" className=\"mt-2 inline-block font-semibold underline underline-offset-2\">{tr('billingReview.chooseAgain')}</Link>\n                </div>\n              )}\n              {admin && !hasReviewHint && !reviewNeedsReadback && serviceFeeNotice && ("
+  },
+  {
+   "id": "CONTROL-A087FEE3A07A",
+   "desc": "button at line 1534",
+   "then": "              {admin && hasPaidPlan && !subCanceling && (\n                <div className=\"mt-3 text-right\">\n                  <button onClick={() => setCancel(false)} disabled={pending || reviewBusy || reviewNeedsReadback} className=\"text-xs text-muted underline underline-offset-2 hover:text-danger disabled:opacity-50\">\n                    {tr('billing.cancelAmpDowngradeToFree')}\n                  </button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-80BD1324BD0B",
+   "desc": "button at line 1575",
+   "then": "                    </div>\n                    <p className=\"text-sm font-bold shrink-0\">{fmtCurrency(a.balance ?? 0)}</p>\n                    <button onClick={() => deleteAccount(a.id)} className=\"p-1 rounded text-muted opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 hover:text-red-400\">\n                      <Trash2 className=\"h-3.5 w-3.5\" />\n                    </button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-FCC1FC1B5671",
+   "desc": "button at line 1589",
+   "then": "            </div>\n          )}\n          <button onClick={() => setShowAddAccount(true)} className=\"mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2.5 text-xs font-semibold text-muted hover:text-fg\">\n            <Plus className=\"h-3.5 w-3.5\" /> {tr('billing.addAccount')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-5C3160C01C9E",
+   "desc": "button at line 1598",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('billing.savingsGoals')}</h2>\n            <button onClick={() => setTab('Savings Goals')} className=\"flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline\">{tr('billing.viewAll')} <ChevronRight className=\"h-3.5 w-3.5\" /></button>\n          </div>\n          {savingsGoals.length === 0 ? (\n            <div className=\"py-2 text-center\">"
+  },
+  {
+   "id": "CONTROL-5F5EAC1D5277",
+   "desc": "button at line 1603",
+   "then": "            <div className=\"py-2 text-center\">\n              <p className=\"text-sm text-muted\">{tr('billing.noSavingsGoalsYet')}</p>\n              <button onClick={() => setShowAddGoal(true)} className=\"mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2.5 text-xs font-semibold text-muted hover:text-fg\">\n                <Plus className=\"h-3.5 w-3.5\" /> {tr('billing.addGoal')}\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-D81D32DC69E4",
+   "desc": "AddAccountModal at line 1633",
+   "then": "\n      {/* Modals */}\n      <AddAccountModal open={showAddAccount} onClose={() => setShowAddAccount(false)} familyId={familyId} userId={userId} onDone={() => void refreshAccounts()} />\n      <AddTransactionModal open={showAddTransaction} onClose={() => setShowAddTransaction(false)} familyId={familyId} userId={userId} accounts={accounts} onDone={() => void refreshTransactions()} />\n      <AddBudgetModal open={showAddBudget} onClose={() => setShowAddBudget(false)} familyId={familyId} userId={userId} onDone={() => void refreshBudgets()} />\n      <AddBillModal open={showAddBill} onClose={() => setShowAddBill(false)} familyId={familyId} userId={userId} onDone={() => void refreshBills()} />"
+  },
+  {
+   "id": "CONTROL-CED9F1364B1F",
+   "desc": "AddTransactionModal at line 1634",
+   "then": "      {/* Modals */}\n      <AddAccountModal open={showAddAccount} onClose={() => setShowAddAccount(false)} familyId={familyId} userId={userId} onDone={() => void refreshAccounts()} />\n      <AddTransactionModal open={showAddTransaction} onClose={() => setShowAddTransaction(false)} familyId={familyId} userId={userId} accounts={accounts} onDone={() => void refreshTransactions()} />\n      <AddBudgetModal open={showAddBudget} onClose={() => setShowAddBudget(false)} familyId={familyId} userId={userId} onDone={() => void refreshBudgets()} />\n      <AddBillModal open={showAddBill} onClose={() => setShowAddBill(false)} familyId={familyId} userId={userId} onDone={() => void refreshBills()} />\n      <AddSavingsGoalModal open={showAddGoal} onClose={() => setShowAddGoal(false)} familyId={familyId} userId={userId} onDone={() => void refreshGoals()} />"
+  },
+  {
+   "id": "CONTROL-A6DD0C70F963",
+   "desc": "AddBudgetModal at line 1635",
+   "then": "      <AddAccountModal open={showAddAccount} onClose={() => setShowAddAccount(false)} familyId={familyId} userId={userId} onDone={() => void refreshAccounts()} />\n      <AddTransactionModal open={showAddTransaction} onClose={() => setShowAddTransaction(false)} familyId={familyId} userId={userId} accounts={accounts} onDone={() => void refreshTransactions()} />\n      <AddBudgetModal open={showAddBudget} onClose={() => setShowAddBudget(false)} familyId={familyId} userId={userId} onDone={() => void refreshBudgets()} />\n      <AddBillModal open={showAddBill} onClose={() => setShowAddBill(false)} familyId={familyId} userId={userId} onDone={() => void refreshBills()} />\n      <AddSavingsGoalModal open={showAddGoal} onClose={() => setShowAddGoal(false)} familyId={familyId} userId={userId} onDone={() => void refreshGoals()} />\n    </div>"
+  },
+  {
+   "id": "CONTROL-094C5C8B91F0",
+   "desc": "AddBillModal at line 1636",
+   "then": "      <AddTransactionModal open={showAddTransaction} onClose={() => setShowAddTransaction(false)} familyId={familyId} userId={userId} accounts={accounts} onDone={() => void refreshTransactions()} />\n      <AddBudgetModal open={showAddBudget} onClose={() => setShowAddBudget(false)} familyId={familyId} userId={userId} onDone={() => void refreshBudgets()} />\n      <AddBillModal open={showAddBill} onClose={() => setShowAddBill(false)} familyId={familyId} userId={userId} onDone={() => void refreshBills()} />\n      <AddSavingsGoalModal open={showAddGoal} onClose={() => setShowAddGoal(false)} familyId={familyId} userId={userId} onDone={() => void refreshGoals()} />\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-631AE440E484",
+   "desc": "AddSavingsGoalModal at line 1637",
+   "then": "      <AddBudgetModal open={showAddBudget} onClose={() => setShowAddBudget(false)} familyId={familyId} userId={userId} onDone={() => void refreshBudgets()} />\n      <AddBillModal open={showAddBill} onClose={() => setShowAddBill(false)} familyId={familyId} userId={userId} onDone={() => void refreshBills()} />\n      <AddSavingsGoalModal open={showAddGoal} onClose={() => setShowAddGoal(false)} familyId={familyId} userId={userId} onDone={() => void refreshGoals()} />\n    </div>\n  );\n}"
+  }
+ ]
+}

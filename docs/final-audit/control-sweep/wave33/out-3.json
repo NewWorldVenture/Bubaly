@@ -1,0 +1,16 @@
+{
+  "file": "components/marketing/handled-ledger.tsx",
+  "test": null,
+  "tests_passed": 0,
+  "zones_ok": false,
+  "dead_code": true,
+  "controls": [
+    {
+      "id": "CONTROL-60CDB8742698",
+      "status": "not_exercisable",
+      "it": "",
+      "note": "component is not mounted anywhere. The Link still exists in the source (components/marketing/handled-ledger.tsx:79, href=\"/security#ai-trust\", text handledProof.readTrustCenter), but HandledLedger is imported by nothing in app/, components/ or lib/: the only references outside its own file are tests (marketing-aggregate-render, marketing-claims-contract, marketing-handled-honesty) and audit docs, and tests/marketing-family-office-home.test.ts:42 asserts the homepage source does NOT contain 'HandledLedger'. No user can reach this link."
+    }
+  ],
+  "defects": []
+}

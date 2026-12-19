@@ -1,0 +1,45 @@
+[
+ {
+  "file": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-699D8A885113",
+    "file": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx",
+    "control": "button at line 36",
+    "test": "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts",
+    "defect": "Copies publicUrl and shows Copied for 1.5s, but a clipboard failure is swallowed silently and both labels are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/settings/social-links/social-links-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2EE7D91111F5",
+    "file": "app/(app)/admin/settings/social-links/social-links-form.tsx",
+    "control": "form at line 69",
+    "test": "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts",
+    "defect": "Form action driven with the FormData of its own named fields; asserts posted fields+revision, success toast, screen re-seeded, second save uses new revision. Also covered: stale refusal (alert + reload link + Save disabled), transient failure, and server-rejected field. Defect: the partial-rejection toast names the field by its raw key ('facebook', 'x') instead of the platform label."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/tier-features/tier-features-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-EE23D0871AEC",
+    "file": "app/(app)/admin/tier-features/tier-features-client.tsx",
+    "control": "button at line 57",
+    "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+    "defect": "Reset button (line 57). Confirm, decline, success+reload and failure are covered. Defect: a failed reset discards the action's error and always shows 'Could not reset'. The pending-disabled state cannot be driven (the harness useTransition never reports pending)."
+   },
+   {
+    "id": "CONTROL-209B9B8433CD",
+    "file": "app/(app)/admin/tier-features/tier-features-client.tsx",
+    "control": "button at line 80",
+    "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+    "defect": "Per-row tier buttons (line 80). Save, highlight, no-op on the current tier and rollback on refusal are covered. Defect: a refused change discards the action's error (step-up needed, conflict, save failure) and always says 'Could not update \u2014 admin only'. Minor a11y: the selected tier has no aria-pressed, so it shows only by colour."
+   }
+  ]
+ }
+]

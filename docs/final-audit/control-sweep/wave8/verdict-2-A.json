@@ -1,0 +1,194 @@
+{
+ "CONTROL-EEDD6A475D13": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6E8DC2BC303D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1083F8EADA11": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5238359AA215": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-75D0039250A7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FFE949726AEE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-76AF64B4F4D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8E6C3B750F29": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6348D20FC4BA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8BCE1EC0CE88": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E13F1A719B97": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-024C7EDE6977": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E620BD5B4B1D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2C67E90059E1": {
+  "verdict": "concern",
+  "reason": "The title says the Title field 'is labelled', but the label comes from the harness Field stub and the test never asserts the Input carries the id the Field hands it (id={id}), so dropping that wiring - which breaks the real htmlFor label association - would stay green."
+ },
+ "CONTROL-06712DB42177": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-483327DBD9DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A06E8A8E18F2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0DDE2C70CBF1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B9F21BEDE828": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8D8187D70068": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-297487CE2EB3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DF5B9FDABC7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8BC2A7AAA16A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CC0672346CF4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A08547C85842": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-519EEB14B54B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-77F662B8CC02": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-96D74AAC0CC9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B873CE115697": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-856CE0279577": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0AC454B6C36F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-89B10668537F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7B063518B5B5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-71DD0BD86B8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F0F0B870B656": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B309BF7F6244": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9BDFD9D90F4C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CE966423DE47": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-748C7B9C2999": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9CE6607F6C2E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C49F1E85CCE2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E12155D54FEC": {
+  "verdict": "concern",
+  "reason": "The title claims the new favorite is 'shown first', but the test only asserts shown(tree) contains 'Pho night' and 'Luigi's' (toContain), never their order, so the newest-first claim is unasserted."
+ },
+ "CONTROL-9675AA4F02D2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A17605EBE270": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-32BA23AC0709": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0B9B5E927391": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5BB4BB6C3503": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6B7C78E27BB1": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

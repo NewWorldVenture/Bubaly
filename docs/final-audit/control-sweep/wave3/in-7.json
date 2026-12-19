@@ -1,0 +1,190 @@
+{
+ "file": "components/modules/pets-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-60995AFCEEF4",
+   "desc": "ErrorState at line 94",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('petsModule.couldNotLoadPetCare')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-E01262F87412",
+   "desc": "Button at line 101",
+   "then": "        title={t('pets.pets')}\n        description={t('petsModule.profilesAndCompleteCareOperations')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"pets\" iconOnly /><Button onClick={() => setAddPetOpen(true)}><Plus className=\"h-4 w-4\" /> {t('pets.addPet')}</Button></div>}\n      />\n\n      {/* Care summary + AI recommendations */}"
+  },
+  {
+   "id": "CONTROL-8E9E636D932B",
+   "desc": "button at line 156",
+   "then": "            const nextDue = upcomingCare(petRecords)[0];\n            return (\n              <button\n                key={pet.id}\n                onClick={() => setSelected(pet)}\n                className=\"flex items-center gap-4 rounded-2xl border border-border bg-surface/40 p-4 text-left transition hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-F68F1D8F4FAB",
+   "desc": "PetForm at line 207",
+   "then": "\n      {addPetOpen && (\n        <PetForm familyId={familyId} userId={userId} onClose={() => setAddPetOpen(false)} onSaved={() => { setAddPetOpen(false); success(t('petsModule.petAdded')); }} />\n      )}\n\n      {selected && ("
+  },
+  {
+   "id": "CONTROL-8820E1E84CBD",
+   "desc": "PetDetail at line 211",
+   "then": "\n      {selected && (\n        <PetDetail\n          pet={selected}\n          records={records.data.filter((r) => r.pet_id === selected.id)}\n          onClose={() => setSelected(null)}"
+  },
+  {
+   "id": "CONTROL-F01487B24763",
+   "desc": "CareForm at line 221",
+   "then": "\n      {careForPet && (\n        <CareForm\n          familyId={familyId} userId={userId} pet={careForPet}\n          onClose={() => setCareForPet(null)}\n          onSaved={() => { setCareForPet(null); success(t('petsModule.careRecordAdded')); }}"
+  },
+  {
+   "id": "CONTROL-3C57DD3A7EDB",
+   "desc": "Modal at line 262",
+   "then": "\n  return (\n    <Modal open title={t('pets.addAPet')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={t('pets.buddy')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-17EFB35F0764",
+   "desc": "form at line 263",
+   "then": "  return (\n    <Modal open title={t('pets.addAPet')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={t('pets.buddy')} />}</Field>\n          <Field label={t('pets.species')}>{(id) => <Select id={id} name=\"species\" defaultValue=\"dog\">{PET_SPECIES.map((s) => <option key={s.value} value={s.value}>{s.emoji} {s.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-8CB576594922",
+   "desc": "Input at line 265",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={t('pets.buddy')} />}</Field>\n          <Field label={t('pets.species')}>{(id) => <Select id={id} name=\"species\" defaultValue=\"dog\">{PET_SPECIES.map((s) => <option key={s.value} value={s.value}>{s.emoji} {s.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-FEF68D05EDFC",
+   "desc": "Select at line 266",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={t('pets.buddy')} />}</Field>\n          <Field label={t('pets.species')}>{(id) => <Select id={id} name=\"species\" defaultValue=\"dog\">{PET_SPECIES.map((s) => <option key={s.value} value={s.value}>{s.emoji} {s.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.breed')}>{(id) => <Input id={id} name=\"breed\" placeholder={t('pets.labrador')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-117B242FC638",
+   "desc": "Input at line 269",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.breed')}>{(id) => <Input id={id} name=\"breed\" placeholder={t('pets.labrador')} />}</Field>\n          <Field label={t('pets.birthday')}>{(id) => <Input id={id} name=\"birthday\" type=\"date\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D39F8BD3FB57",
+   "desc": "Input at line 270",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.breed')}>{(id) => <Input id={id} name=\"breed\" placeholder={t('pets.labrador')} />}</Field>\n          <Field label={t('pets.birthday')}>{(id) => <Input id={id} name=\"birthday\" type=\"date\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.weightKg')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" placeholder=\"12.5\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-6A2808CF128D",
+   "desc": "Input at line 273",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.weightKg')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" placeholder=\"12.5\" />}</Field>\n          <Field label={t('pets.color')}>{(id) => <Input id={id} name=\"color\" placeholder={t('pets.golden')} />}</Field>\n        </div>\n        <Field label={t('pets.microchipId')}>{(id) => <Input id={id} name=\"microchip_id\" placeholder={t('pets.optional')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-9D9C7D28AF15",
+   "desc": "Input at line 274",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.weightKg')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" placeholder=\"12.5\" />}</Field>\n          <Field label={t('pets.color')}>{(id) => <Input id={id} name=\"color\" placeholder={t('pets.golden')} />}</Field>\n        </div>\n        <Field label={t('pets.microchipId')}>{(id) => <Input id={id} name=\"microchip_id\" placeholder={t('pets.optional')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8AC73BDFC3AA",
+   "desc": "Input at line 276",
+   "then": "          <Field label={t('pets.color')}>{(id) => <Input id={id} name=\"color\" placeholder={t('pets.golden')} />}</Field>\n        </div>\n        <Field label={t('pets.microchipId')}>{(id) => <Input id={id} name=\"microchip_id\" placeholder={t('pets.optional')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.vetName')}>{(id) => <Input id={id} name=\"vet_name\" placeholder={t('pets.drSmith')} />}</Field>\n          <Field label={t('pets.vetPhone')}>{(id) => <Input id={id} name=\"vet_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-8526BAB3467A",
+   "desc": "Input at line 278",
+   "then": "        <Field label={t('pets.microchipId')}>{(id) => <Input id={id} name=\"microchip_id\" placeholder={t('pets.optional')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.vetName')}>{(id) => <Input id={id} name=\"vet_name\" placeholder={t('pets.drSmith')} />}</Field>\n          <Field label={t('pets.vetPhone')}>{(id) => <Input id={id} name=\"vet_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.allergiesBehaviorDiet')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-27EF30A15808",
+   "desc": "Input at line 279",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.vetName')}>{(id) => <Input id={id} name=\"vet_name\" placeholder={t('pets.drSmith')} />}</Field>\n          <Field label={t('pets.vetPhone')}>{(id) => <Input id={id} name=\"vet_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.allergiesBehaviorDiet')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-B5FB52629500",
+   "desc": "Textarea at line 281",
+   "then": "          <Field label={t('pets.vetPhone')}>{(id) => <Input id={id} name=\"vet_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.allergiesBehaviorDiet')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.addPet')}</Button>"
+  },
+  {
+   "id": "CONTROL-030FA736D2EC",
+   "desc": "Button at line 283",
+   "then": "        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.allergiesBehaviorDiet')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.addPet')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-957C46108932",
+   "desc": "Button at line 284",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.addPet')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-C4F87345C97A",
+   "desc": "Modal at line 320",
+   "then": "\n  return (\n    <Modal open title={`Add care \u00b7 ${pet.name}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.type')}>{(id) => <Select id={id} name=\"kind\" defaultValue=\"vet_visit\">{CARE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E78E1908F7C1",
+   "desc": "form at line 321",
+   "then": "  return (\n    <Modal open title={`Add care \u00b7 ${pet.name}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.type')}>{(id) => <Select id={id} name=\"kind\" defaultValue=\"vet_visit\">{CARE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={t('pets.date')}>{(id) => <Input id={id} name=\"record_date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-58EDF1EFCE36",
+   "desc": "Select at line 323",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.type')}>{(id) => <Select id={id} name=\"kind\" defaultValue=\"vet_visit\">{CARE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={t('pets.date')}>{(id) => <Input id={id} name=\"record_date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>\n        </div>\n        <Field label={t('pets.title')} required>{(id) => <Input id={id} name=\"title\" autoFocus placeholder={t('pets.rabiesBooster')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-666E110A7AE6",
+   "desc": "Input at line 324",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.type')}>{(id) => <Select id={id} name=\"kind\" defaultValue=\"vet_visit\">{CARE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={t('pets.date')}>{(id) => <Input id={id} name=\"record_date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>\n        </div>\n        <Field label={t('pets.title')} required>{(id) => <Input id={id} name=\"title\" autoFocus placeholder={t('pets.rabiesBooster')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C120125650A6",
+   "desc": "Input at line 326",
+   "then": "          <Field label={t('pets.date')}>{(id) => <Input id={id} name=\"record_date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>\n        </div>\n        <Field label={t('pets.title')} required>{(id) => <Input id={id} name=\"title\" autoFocus placeholder={t('pets.rabiesBooster')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.nextDue')} hint={t('petsModule.powersCareReminders')}>{(id) => <Input id={id} name=\"next_due\" type=\"date\" />}</Field>\n          <Field label={t('pets.doseAmount')}>{(id) => <Input id={id} name=\"dose\" placeholder={t('pets.1Tablet')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-7174BC613627",
+   "desc": "Input at line 328",
+   "then": "        <Field label={t('pets.title')} required>{(id) => <Input id={id} name=\"title\" autoFocus placeholder={t('pets.rabiesBooster')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.nextDue')} hint={t('petsModule.powersCareReminders')}>{(id) => <Input id={id} name=\"next_due\" type=\"date\" />}</Field>\n          <Field label={t('pets.doseAmount')}>{(id) => <Input id={id} name=\"dose\" placeholder={t('pets.1Tablet')} />}</Field>\n        </div>\n        <Field label={t('pets.weightKg')} hint={t('petsModule.optionalForWeightCheckIns')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-6DE310AF7217",
+   "desc": "Input at line 329",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pets.nextDue')} hint={t('petsModule.powersCareReminders')}>{(id) => <Input id={id} name=\"next_due\" type=\"date\" />}</Field>\n          <Field label={t('pets.doseAmount')}>{(id) => <Input id={id} name=\"dose\" placeholder={t('pets.1Tablet')} />}</Field>\n        </div>\n        <Field label={t('pets.weightKg')} hint={t('petsModule.optionalForWeightCheckIns')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" />}</Field>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.vetRemarksReactions')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D61C9F7D9CA0",
+   "desc": "Input at line 331",
+   "then": "          <Field label={t('pets.doseAmount')}>{(id) => <Input id={id} name=\"dose\" placeholder={t('pets.1Tablet')} />}</Field>\n        </div>\n        <Field label={t('pets.weightKg')} hint={t('petsModule.optionalForWeightCheckIns')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" />}</Field>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.vetRemarksReactions')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-741E8E2809BF",
+   "desc": "Textarea at line 332",
+   "then": "        </div>\n        <Field label={t('pets.weightKg')} hint={t('petsModule.optionalForWeightCheckIns')}>{(id) => <Input id={id} name=\"weight_kg\" type=\"number\" inputMode=\"decimal\" step=\"0.1\" min=\"0\" />}</Field>\n        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.vetRemarksReactions')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.saveRecord')}</Button>"
+  },
+  {
+   "id": "CONTROL-356B03B78015",
+   "desc": "Button at line 334",
+   "then": "        <Field label={t('pets.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={t('pets.vetRemarksReactions')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.saveRecord')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-FD43BEF85A00",
+   "desc": "Button at line 335",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pets.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('pets.saveRecord')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-05940263575B",
+   "desc": "Modal at line 357",
+   "then": "\n  return (\n    <Modal open title={pet.name} onClose={onClose}>\n      <div className=\"space-y-5\">\n        <div className=\"flex items-center gap-4\">\n          <span className=\"grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-brand/10 text-4xl\">{meta.emoji}</span>"
+  },
+  {
+   "id": "CONTROL-A6FA4F926E9D",
+   "desc": "a at line 376",
+   "then": "            <Stethoscope className=\"h-4 w-4 text-brand-text\" />\n            <span>{pet.vet_name || 'Veterinarian'}</span>\n            {pet.vet_phone && <a href={`tel:${pet.vet_phone}`} className=\"ml-auto inline-flex items-center gap-1 text-brand-text\"><Phone className=\"h-3.5 w-3.5\" /> {pet.vet_phone}</a>}\n          </div>\n        )}\n"
+  },
+  {
+   "id": "CONTROL-D68D372046FE",
+   "desc": "Button at line 385",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <h3 className=\"text-sm font-semibold\">{t('pets.careHistory')}</h3>\n            <Button size=\"sm\" variant=\"secondary\" onClick={onAddCare}><Plus className=\"h-3.5 w-3.5\" /> {t('pets.addCare')}</Button>\n          </div>\n          {sorted.length === 0 ? (\n            <p className=\"rounded-xl border border-dashed border-border py-6 text-center text-sm text-muted\">{t('pets.noCareRecordsYet')}</p>"
+  },
+  {
+   "id": "CONTROL-948C3DE476FC",
+   "desc": "button at line 404",
+   "then": "                      </p>\n                    </div>\n                    <button onClick={() => deleteRecord(r.id)} aria-label={t('pets.deleteRecord')} className=\"shrink-0 p-1 text-muted/50 opacity-0 transition hover:text-rose-400 group-hover:opacity-100\">\n                      <Trash2 className=\"h-3.5 w-3.5\" />\n                    </button>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-C79292DA31C2",
+   "desc": "Button at line 415",
+   "then": "\n        <div className=\"flex justify-between border-t border-border pt-3\">\n          <Button variant=\"ghost\" onClick={onRemove} className=\"text-rose-400 hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /> {t('pets.removePet')}</Button>\n          <Button variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('pets.close')}</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-072E1E123281",
+   "desc": "Button at line 416",
+   "then": "        <div className=\"flex justify-between border-t border-border pt-3\">\n          <Button variant=\"ghost\" onClick={onRemove} className=\"text-rose-400 hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /> {t('pets.removePet')}</Button>\n          <Button variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('pets.close')}</Button>\n        </div>\n      </div>\n    </Modal>"
+  }
+ ]
+}

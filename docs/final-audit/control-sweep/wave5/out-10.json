@@ -1,0 +1,181 @@
+{
+ "file": "components/modules/pantry-module.tsx",
+ "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+ "tests_passed": 26,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2607011E8E5E",
+   "status": "covered",
+   "it": "CONTROL-2607011E8E5E a failed read shows the error with a retry that re-reads the pantry",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9147F4CB5D7C",
+   "status": "covered",
+   "it": "CONTROL-9147F4CB5D7C the header Add item button opens a blank Add pantry item editor, even after an edit",
+   "note": "The page description beside it is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-CB0DCDDE19CD",
+   "status": "defect",
+   "it": "CONTROL-CB0DCDDE19CD Restock all sends the expiring items to the grocery list and says what was added, already there, or refused",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled. The grocery summary toast is hard-coded English (lib/groceries/add-summary.ts)."
+  },
+  {
+   "id": "CONTROL-CF5FC204A43B",
+   "status": "defect",
+   "it": "CONTROL-CF5FC204A43B Used it up takes an expiring item out of the pantry and off the screen, and reports a failed removal",
+   "note": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. The button's only name is a title attribute (no aria-label)."
+  },
+  {
+   "id": "CONTROL-EA90FABB7A6E",
+   "status": "defect",
+   "it": "CONTROL-EA90FABB7A6E Add all to grocery list sends the low items at their restock amount and reports a refusal",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  {
+   "id": "CONTROL-D4EE3630E105",
+   "status": "covered",
+   "it": "CONTROL-D4EE3630E105 an empty pantry offers Add your first item, which opens the editor",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4FA60B97BC72",
+   "status": "defect",
+   "it": "CONTROL-4FA60B97BC72 the − button takes one off that item only, on the screen and in the database",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  {
+   "id": "CONTROL-091613672840",
+   "status": "defect",
+   "it": "CONTROL-091613672840 the + button adds one to that item only, and a failed change is reported and not shown",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  {
+   "id": "CONTROL-8E6CD9D1E775",
+   "status": "covered",
+   "it": "CONTROL-8E6CD9D1E775 the Edit button opens the editor on that item with what it holds",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EFA655EA382D",
+   "status": "defect",
+   "it": "CONTROL-EFA655EA382D the Remove button deletes that item only, clears it from the screen, and reports a failed removal",
+   "note": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. Its aria-label is a bare 'Remove' that does not name the item."
+  },
+  {
+   "id": "CONTROL-E94AD5D6AED5",
+   "status": "covered",
+   "it": "CONTROL-E94AD5D6AED5 the dialog is titled for adding or editing and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1E67AE5F720B",
+   "status": "covered",
+   "it": "CONTROL-1E67AE5F720B submitting the form adds the item, shows it, and closes; a blank name or a failed save keeps the editor open with the reason",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E6D31A91510",
+   "status": "covered",
+   "it": "CONTROL-2E6D31A91510 the Item name field renames the item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A62B2D5041FB",
+   "status": "covered",
+   "it": "CONTROL-A62B2D5041FB the Location select offers the six places and moves the item to the one picked",
+   "note": "Location option labels come from PANTRY_LOCATIONS in English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-5E7FDAA6FAE9",
+   "status": "covered",
+   "it": "CONTROL-5E7FDAA6FAE9 the Category select offers the eight categories and files the item under the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80629AA474C2",
+   "status": "covered",
+   "it": "CONTROL-80629AA474C2 the Quantity field sets the count",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7B13EBDF361",
+   "status": "covered",
+   "it": "CONTROL-E7B13EBDF361 the Unit field sets the unit shown beside the count",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EBAE0B23793E",
+   "status": "covered",
+   "it": "CONTROL-EBAE0B23793E the Low at field sets the restock threshold, which marks the item as running low",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4844D7F7E526",
+   "status": "covered",
+   "it": "CONTROL-4844D7F7E526 the Expiration date field sets the best-by date the item is judged by",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F555BCA7C25F",
+   "status": "covered",
+   "it": "CONTROL-F555BCA7C25F the staple label names its checkbox, and unticking it saves the item as no longer a staple",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F2F54ACF43A3",
+   "status": "covered",
+   "it": "CONTROL-F2F54ACF43A3 ticking the staple checkbox saves a new item as a staple",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5280456B7544",
+   "status": "covered",
+   "it": "CONTROL-5280456B7544 the Notes field saves a note, which the editor shows the next time it opens",
+   "note": "Notes are not shown in the list; the saved note is read back by reopening the editor."
+  },
+  {
+   "id": "CONTROL-D0F4F3FBF880",
+   "status": "covered",
+   "it": "CONTROL-D0F4F3FBF880 the Cancel button closes the editor without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-86E5435C2F6D",
+   "status": "covered",
+   "it": "CONTROL-86E5435C2F6D the submit button is named for adding or saving, and is disabled while a save is on its way",
+   "note": "Submit labels 'Save' / 'Add item' and the 'Updated' / 'Item added' toasts are hard-coded English (recorded, not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Remove (trash) and Used it up delete a pantry item on a single tap with no confirmation.",
+   "evidence": "components/modules/pantry-module.tsx removeItem(id) calls removePantryItemAction straight from onClick (lines 74-80, 153, 222); no useConfirm."
+  },
+  {
+   "summary": "A rejected server action on −/+, Remove, Used it up, Restock all or Add all to grocery list is lost: no toast, unhandled promise rejection.",
+   "evidence": "adjustQty, removeItem and addToGrocery await their actions with no try/catch (lines 65-101), unlike the editor's onSubmit which catches and toasts. A server action rejects when the request cannot be made (offline) or the session redirect throws."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed: text only).",
+   "evidence": "PageHeader description (line 110); 'staple' (208); 'Low' badge (213); submit labels 'Save'/'Add item' (353); toasts 'Updated'/'Item added' (303); location labels from PANTRY_LOCATIONS and expiry labels from expiryStatus in lib/pantry/logic.ts; describeGroceryAdd in lib/groceries/add-summary.ts; service error fallbacks in lib/services/groceries ('Could not remove that pantry item.' etc.)."
+  },
+  {
+   "summary": "Icon-only row buttons have weak accessible names (not fixed: minor a11y).",
+   "evidence": "Used it up has title only, no aria-label (line 153); Decrease/Increase/Edit/Remove aria-labels do not name the item (217-222)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Remove and Used it up now ask for confirmation (confirm.removeNamed / confirm.cannotBeUndone) before deleting a pantry item.",
+   "commit": "ba3e8d5ce"
+  },
+  {
+   "summary": "−/+, Remove, Used it up, Restock all and Add all to grocery list now show an error toast when the server action rejects instead of failing silently.",
+   "commit": "ba3e8d5ce"
+  }
+ ],
+ "tests_passed_after_fix": 31
+}

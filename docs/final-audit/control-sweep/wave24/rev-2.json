@@ -1,0 +1,50 @@
+[
+ {
+  "component": "components/app/ai-orb.tsx",
+  "test": "tests/the-ai-orb-opens-the-assistant-as-a-page-on-desktop-and-as-a-closable-sheet-on-mobile.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FA80466161D6",
+    "it": "CONTROL-FA80466161D6 the orb button is named, advertises a dialog, routes to the assistant page on desktop and opens the sheet on mobile",
+    "note": "Now at line 52. Asserts aria-label, aria-haspopup, aria-expanded false/true, router.push('/dashboard/assistant') on desktop, sheet with AI assistant dialog + assistant module on mobile."
+   },
+   {
+    "id": "CONTROL-544E73099B15",
+    "it": "CONTROL-544E73099B15 tapping the dimmed backdrop (Close assistant) closes the sheet",
+    "note": "Now at line 68. Backdrop button inside the dialog; clicking it removes the dialog and resets aria-expanded."
+   },
+   {
+    "id": "CONTROL-329F0677061C",
+    "it": "CONTROL-329F0677061C the sheet's own Close button closes the sheet",
+    "note": "Now at line 78. Distinct from the backdrop; clicking it removes the dialog."
+   }
+  ]
+ },
+ {
+  "component": "components/moments/home-moment-card.tsx",
+  "test": "tests/the-home-moment-card-shows-the-next-moment-to-get-ready-for-and-sets-its-reminder-in-one-tap.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5E9329F535A5",
+    "it": "CONTROL-5E9329F535A5 the banner is one link to Moments named for the moment, showing its title, when and leave-by time",
+    "note": "Now line 123; aria-label moved to t('moments.getReadyFor'). Asserts href /dashboard/moments (route exists), accessible name, title, 'Get ready' and the leave-by time."
+   },
+   {
+    "id": "CONTROL-B0C8CDB3DB53",
+    "it": "CONTROL-B0C8CDB3DB53 the chevron is a named link to Moments when the moment has no step that can become a reminder",
+    "note": "Now line 177. Asserts the 'Open Moments' accessible name and href, and that no button is offered."
+   }
+  ]
+ },
+ {
+  "component": "components/ai/why-this.tsx",
+  "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EF093A1543AB",
+    "it": "CONTROL-EF093A1543AB the Why this? toggle is named, opens the reason, factors and tip, and closes again",
+    "note": "Now at line 53. Clicks it open and closed, asserting aria-expanded and the reason/factors/tip on screen. The compact variant (icon only) has no accessible name, recorded as a defect; no caller passes compact today."
+   }
+  ]
+ }
+]

@@ -1,0 +1,134 @@
+{
+ "file": "components/modules/binder-module.tsx",
+ "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+ "tests_passed": 20,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C7399DA5866F",
+   "status": "covered",
+   "it": "CONTROL-C7399DA5866F a failed read shows the error with a retry that re-reads the binder",
+   "note": "ErrorState renders on a failed read; its retry re-reads household_info and the entries appear."
+  },
+  {
+   "id": "CONTROL-0C147C1EA017",
+   "status": "covered",
+   "it": "CONTROL-0C147C1EA017 the Add entry button opens a blank Add entry dialog",
+   "note": "Opens a blank Add entry dialog (category wifi, empty fields, unticked)."
+  },
+  {
+   "id": "CONTROL-8731AB0F4805",
+   "status": "covered",
+   "it": "CONTROL-8731AB0F4805 the reveal button shows a sensitive value and masks it again, one entry at a time",
+   "note": "Reveal toggles one entry's mask on and off; only sensitive entries with a value get it. Minor: its accessible name stays 'Reveal' while the value is shown (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-CEF72F9B2681",
+   "status": "defect",
+   "it": "CONTROL-CEF72F9B2681 the edit button opens the entry in an Edit entry dialog, and saving updates that entry only",
+   "note": "Edit opens the entry pre-filled and the update lands on that row only, but the card keeps showing the old value: household_info is not in the realtime publication and save() never re-reads."
+  },
+  {
+   "id": "CONTROL-5E1C4503E1BE",
+   "status": "defect",
+   "it": "CONTROL-5E1C4503E1BE the delete button asks first, deletes only when confirmed, and says when the delete fails or did nothing",
+   "note": "Asks via confirm(), declined/failed/zero-row paths handled; but the deleted entry stays on screen (no realtime on household_info, no re-read)."
+  },
+  {
+   "id": "CONTROL-443323990C45",
+   "status": "covered",
+   "it": "CONTROL-443323990C45 closing the dialog dismisses it without saving",
+   "note": "Modal onClose dismisses the dialog with no write; reopening starts blank."
+  },
+  {
+   "id": "CONTROL-00031900EA73",
+   "status": "defect",
+   "it": "CONTROL-00031900EA73 submitting the form files the entry for this family with everything typed, trimmed, and closes the dialog",
+   "note": "Submit inserts the trimmed entry for this family and closes; but the new entry never appears on screen (no re-read), and a blank label is dropped silently with no message."
+  },
+  {
+   "id": "CONTROL-A5FC52901D91",
+   "status": "covered",
+   "it": "CONTROL-A5FC52901D91 the category select offers every binder category by name and files the one picked",
+   "note": "Offers every BINDER_CATEGORIES option by name; the picked non-default category is filed."
+  },
+  {
+   "id": "CONTROL-953121F70F46",
+   "status": "covered",
+   "it": "CONTROL-953121F70F46 the Label field is a labelled text box with a hint, and what is typed is the entry's label",
+   "note": "Located by its label 'Label', placeholder asserted, typed value filed."
+  },
+  {
+   "id": "CONTROL-86E3F94F4EC0",
+   "status": "covered",
+   "it": "CONTROL-86E3F94F4EC0 the Value field is a labelled text box, and what is typed is the entry's value",
+   "note": "Located by its label 'Value', typed value filed."
+  },
+  {
+   "id": "CONTROL-435A70456048",
+   "status": "covered",
+   "it": "CONTROL-435A70456048 the Note field is a labelled text area with a hint, and what is typed is the entry's note",
+   "note": "Located by its label 'Note' (textarea), placeholder asserted, typed note filed."
+  },
+  {
+   "id": "CONTROL-93D0461D8854",
+   "status": "covered",
+   "it": "CONTROL-93D0461D8854 CONTROL-EC0BDFCB5CD0 the Sensitive checkbox is named by its label and files the entry masked",
+   "note": "The label names the checkbox 'Sensitive — mask by default'."
+  },
+  {
+   "id": "CONTROL-EC0BDFCB5CD0",
+   "status": "defect",
+   "it": "CONTROL-93D0461D8854 CONTROL-EC0BDFCB5CD0 the Sensitive checkbox is named by its label and files the entry masked",
+   "note": "Ticking files is_sensitive true, unticking files false; but it is offered to children/teens, whose sensitive write RLS (0408) always refuses."
+  },
+  {
+   "id": "CONTROL-6C42BEFFC3B1",
+   "status": "covered",
+   "it": "CONTROL-6C42BEFFC3B1 the Cancel button closes the dialog without saving",
+   "note": "type=button; closes the dialog with no write and the row unchanged."
+  },
+  {
+   "id": "CONTROL-15F8272E4D19",
+   "status": "covered",
+   "it": "CONTROL-15F8272E4D19 the submit button is the form's submit, is named for adding or saving, and is pending (one write) while a save is in flight",
+   "note": "type=submit, pending/disabled while saving, Enter during flight makes no second insert. Minor: its text 'Add'/'Save' and the 'Saved'/'Updated' toasts are hard-coded English (recorded, not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "An added, edited or deleted binder entry does not show on screen until reload",
+   "evidence": "household_info is not in REALTIME_TABLES (lib/realtime/published-tables.ts) and save()/remove() never call refresh(); the harness screen keeps the old list after a successful insert/update/delete."
+  },
+  {
+   "summary": "Add/Save with a blank label does nothing and says nothing",
+   "evidence": "save(): `if (!form || !form.label.trim()) return;` with no message; the dialog just sits there."
+  },
+  {
+   "summary": "The Sensitive checkbox is offered to non-managers, whose sensitive write is always refused",
+   "evidence": "0408 household_info_insert/update require `not is_sensitive or can_manage_family(family_id)`; the checkbox renders for every role."
+  },
+  {
+   "summary": "Hard-coded English in the dialog's submit button ('Add'/'Save') and save toasts ('Saved'/'Updated')",
+   "evidence": "binder-module.tsx: `{form.id ? 'Save' : 'Add'}` and `success(form.id ? 'Updated' : 'Saved')`."
+  },
+  {
+   "summary": "The reveal button keeps the name 'Reveal' while the value is shown",
+   "evidence": "aria-label={t('binder.reveal')} regardless of `show`."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "An added, edited or deleted binder entry does not show on screen until reload",
+   "commit": "cef1c7c17"
+  },
+  {
+   "summary": "Add/Save with a blank label does nothing and says nothing",
+   "commit": "cef1c7c17"
+  },
+  {
+   "summary": "The Sensitive checkbox is offered to non-managers, whose sensitive write is always refused",
+   "commit": "cef1c7c17"
+  }
+ ]
+}

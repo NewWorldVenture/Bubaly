@@ -1,0 +1,55 @@
+{
+ "file": "components/guardian/routing-settings.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E6CDF60C67CB",
+   "desc": "button at line 136",
+   "then": "      <div className=\"flex gap-1 rounded-xl border border-border bg-surface/40 p-1\">\n        {(['routing', 'persona', 'context'] as const).map((tab) => (\n          <button\n            key={tab}\n            onClick={() => setActiveTab(tab)}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-B00978CF8C1A",
+   "desc": "button at line 164",
+   "then": "                <div className=\"grid grid-cols-2 gap-1.5 sm:grid-cols-3\">\n                  {ALL_MODES.map((mode) => (\n                    <button\n                      key={mode}\n                      onClick={() => setMode(trust, mode)}\n                      className={cn("
+  },
+  {
+   "id": "CONTROL-0BE3BD685A2A",
+   "desc": "label at line 191",
+   "then": "          <div className=\"rounded-2xl border border-border bg-surface/40 p-4 space-y-4\">\n            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.aiAssistantName')}</label>\n              <input\n                value={form.ai_persona_name}\n                onChange={e => setForm(p => ({ ...p, ai_persona_name: e.target.value }))}"
+  },
+  {
+   "id": "CONTROL-8288234E361B",
+   "desc": "input at line 192",
+   "then": "            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.aiAssistantName')}</label>\n              <input\n                value={form.ai_persona_name}\n                onChange={e => setForm(p => ({ ...p, ai_persona_name: e.target.value }))}\n                placeholder={tr('routingSettings.bubaly')}"
+  },
+  {
+   "id": "CONTROL-04E5115F7CC2",
+   "desc": "label at line 201",
+   "then": "            </div>\n            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.customGreeting')}</label>\n              <textarea\n                value={form.ai_greeting_template ?? ''}\n                onChange={e => setForm(p => ({ ...p, ai_greeting_template: e.target.value }))}"
+  },
+  {
+   "id": "CONTROL-CA06C68FC4FB",
+   "desc": "textarea at line 202",
+   "then": "            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.customGreeting')}</label>\n              <textarea\n                value={form.ai_greeting_template ?? ''}\n                onChange={e => setForm(p => ({ ...p, ai_greeting_template: e.target.value }))}\n                placeholder={`Hello! You've reached the [Family] family. I'm ${form.ai_persona_name}, the AI assistant for ${member.display_name}. How can I help?`}"
+  },
+  {
+   "id": "CONTROL-E19DEEAAD3EF",
+   "desc": "label at line 210",
+   "then": "            </div>\n            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.voicemailGreeting')}</label>\n              <textarea\n                value={form.voicemail_greeting ?? ''}\n                onChange={e => setForm(p => ({ ...p, voicemail_greeting: e.target.value }))}"
+  },
+  {
+   "id": "CONTROL-EB37B43E64B3",
+   "desc": "textarea at line 211",
+   "then": "            <div>\n              <label className=\"mb-1.5 block text-sm font-medium\">{tr('routingSettings.voicemailGreeting')}</label>\n              <textarea\n                value={form.voicemail_greeting ?? ''}\n                onChange={e => setForm(p => ({ ...p, voicemail_greeting: e.target.value }))}\n                placeholder={`You've reached ${member.display_name}. Please leave a message.`}"
+  },
+  {
+   "id": "CONTROL-F59001FE4A0F",
+   "desc": "button at line 240",
+   "then": "                <div className=\"grid grid-cols-2 gap-1.5 sm:grid-cols-3\">\n                  {ALL_MODES.map((mode) => (\n                    <button\n                      key={mode}\n                      onClick={() => setContextMode(opt.value, mode)}\n                      className={cn("
+  },
+  {
+   "id": "CONTROL-8EF9E13CD282",
+   "desc": "button at line 259",
+   "then": "      )}\n\n      <button\n        onClick={save}\n        disabled={saving}\n        className=\"w-full rounded-2xl bg-brand py-3 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-50 transition\""
+  }
+ ]
+}

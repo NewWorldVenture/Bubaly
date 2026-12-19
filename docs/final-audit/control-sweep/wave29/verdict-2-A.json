@@ -1,0 +1,4 @@
+{
+  "CONTROL-0586505756C3": {"verdict": "sound", "reason": "The named it finds the real host button by its translated accessible name, invokes the component's own onClick through the real useTheme, and asserts the saved 'bubaly-theme' value, the <html> class and color-scheme, the renamed label and the Moon/Sun icon after each of two taps, so a removed or broken toggle fails it and the asserted dark/light flip is the correct behaviour."},
+  "CONTROL-CA0B18ED2985": {"verdict": "sound", "reason": "The named it awaits the real server component with four findings over two distinct hrefs and asserts each anchor's accessible name (title plus detail), its own href, its kind icon and that both target routes exist, so a dropped link or a wrong href fails it and href navigation is the only observable effect a link has."}
+}

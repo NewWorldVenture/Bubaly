@@ -1,0 +1,27 @@
+{
+ "file": "components/auto/auto-subnav.tsx",
+ "test": "tests/the-auto-sub-menu-links-to-each-auto-section-and-marks-the-one-you-are-on.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3F1B0B8F8E01",
+   "status": "covered",
+   "it": "CONTROL-3F1B0B8F8E01 each section link is named for its section and goes to that section's page, in menu order",
+   "note": "The Link is rendered once per section (8). It has no click handler (plain next/link), so the test asserts each link's name, href and that the route's page.tsx exists; further its (same id prefix) drive usePathname through all 8 sections plus a nested path and assert exactly one link carries aria-current=page and the active style, and that Overview does not light up on sub-pages. The nav landmark's own label is mistranslated in 6 catalogues (see defects); the Link itself is sound."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Auto sub-menu's landmark name (autoSubnav.autoSections, English 'Auto sections') is translated as 'automatic sections' in de-DE, es-ES, fr-FR, it-IT, nl-NL and pt-PT, so a screen-reader user hears e.g. 'Sections automatiques' / 'Secciones automaticas' instead of a name for the car section.",
+   "evidence": "lib/i18n/messages/de-DE.json 'Automatische Abschnitte', es-ES 'Secciones automáticas', fr-FR 'Sections automatiques', it-IT 'Sezioni automatiche', nl-NL 'Automatische secties', pt-PT 'Secções automáticas'; the same catalogues call the module 'Auto & Fahrzeuge', 'Coche y vehículos', 'Auto et véhicules', 'Auto e veicoli', 'Auto en voertuigen', 'Automóvel e veículos' (navLabel.autoVehicles). Used at components/auto/auto-subnav.tsx:24 as the nav aria-label."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "autoSubnav.autoSections retranslated in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT from 'automatic sections' to the vehicle sections (Fahrzeugbereiche, Secciones de vehículos, Sections des véhicules, Sezioni dei veicoli, Voertuigsecties, Secções de veículos); 6 new tests fail before, pass after (17 total).",
+   "commit": "2cf11b8c5"
+  }
+ ],
+ "notes": "tests/mobile-assistant-i18n.test.ts 'is reproducibly generated' fails on this branch before and after the fix: it depends only on mobileAssistant.* keys, which this work did not touch."
+}

@@ -1,0 +1,225 @@
+{
+ "file": "components/modules/contacts-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6C5AE4EF1A90",
+   "desc": "ErrorState at line 118",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-6E6060A0F6B0",
+   "desc": "input at line 130",
+   "then": "            <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n              <Search className=\"h-4 w-4 text-muted\" />\n              <input value={search} onChange={(e) => setSearch(e.target.value)}\n                placeholder={t('contacts.searchContacts')}\n                className=\"w-36 bg-transparent text-sm placeholder:text-muted outline-none sm:w-48\" />\n              {search && <button onClick={() => setSearch('')} aria-label={t('reminders.clearSearch')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}"
+  },
+  {
+   "id": "CONTROL-995B55B52D7C",
+   "desc": "button at line 133",
+   "then": "                placeholder={t('contacts.searchContacts')}\n                className=\"w-36 bg-transparent text-sm placeholder:text-muted outline-none sm:w-48\" />\n              {search && <button onClick={() => setSearch('')} aria-label={t('reminders.clearSearch')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('contacts.addContact')}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-07E5A7E662E7",
+   "desc": "Button at line 135",
+   "then": "              {search && <button onClick={() => setSearch('')} aria-label={t('reminders.clearSearch')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('contacts.addContact')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-2F28CAAC34EC",
+   "desc": "button at line 148",
+   "then": "          <div className=\"flex flex-wrap gap-3\">\n            {emergencyContacts.map((c) => (\n              <button key={c.id} onClick={() => setSelected(c)}\n                className=\"flex items-center gap-3 rounded-xl border border-danger/20 bg-danger/5 px-3 py-2 text-left hover:bg-danger/10 transition\">\n                <div className=\"flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-fg\"\n                  style={{ background: avatarColor(c.name) }}>"
+  },
+  {
+   "id": "CONTROL-EF1D48EB0214",
+   "desc": "button at line 169",
+   "then": "          {/* Category filter tabs */}\n          <div className=\"tab-bar mb-4\">\n            <button onClick={() => setActiveCategory('all')}\n              className={cn('tab-item', activeCategory === 'all' ? 'tab-item-active' : 'tab-item-inactive')}>\n              {t('contacts.all')}{contacts.length})\n            </button>"
+  },
+  {
+   "id": "CONTROL-0FF5F973EEA1",
+   "desc": "button at line 174",
+   "then": "            </button>\n            {CATEGORIES.filter((c) => contacts.some((contact) => contact.category === c.id)).map((cat) => (\n              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}\n                className={cn('tab-item', activeCategory === cat.id ? 'tab-item-active' : 'tab-item-inactive')}>\n                <cat.icon className=\"h-3.5 w-3.5\" /> {t(cat.labelKey)}\n              </button>"
+  },
+  {
+   "id": "CONTROL-D16371B4697D",
+   "desc": "Button at line 184",
+   "then": "            <EmptyState icon={Users} title={t('contacts.noContactsFound')}\n              description={t(search ? 'contactsModule.emptySearch' : 'contactsModule.emptyContacts')}\n              action={<Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('contacts.addFirstContact')}</Button>} />\n          ) : (\n            <div className=\"overflow-hidden rounded-2xl border border-border\">\n              {filtered.map((contact, idx) => {"
+  },
+  {
+   "id": "CONTROL-1EF4540715C4",
+   "desc": "div at line 191",
+   "then": "                const isSelected = selected?.id === contact.id;\n                return (\n                  <div key={contact.id}\n                    onClick={() => setSelected(isSelected ? null : contact)}\n                    className={cn(\n                      'flex cursor-pointer items-center gap-4 border-b border-border/50 px-4 py-3 transition last:border-0',"
+  },
+  {
+   "id": "CONTROL-9676622FDF87",
+   "desc": "button at line 224",
+   "then": "                    <div className=\"flex items-center gap-1.5\">\n                      {contact.phone && (\n                        <button onClick={(e) => { e.stopPropagation(); callPhone(contact.phone!); }}\n                          aria-label={t('contactsModule.callContact', { name: contact.name })}\n                          className=\"hidden rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-success sm:flex\">\n                          <Phone className=\"h-4 w-4\" />"
+  },
+  {
+   "id": "CONTROL-FAE16F4288BF",
+   "desc": "a at line 231",
+   "then": "                      )}\n                      {contact.email && (\n                        <a href={`mailto:${contact.email}`} onClick={(e) => e.stopPropagation()}\n                          aria-label={t('contactsModule.emailContact', { name: contact.name })}\n                          className=\"hidden rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-brand-text sm:flex\">\n                          <Mail className=\"h-4 w-4\" />"
+  },
+  {
+   "id": "CONTROL-1714E8BE85AB",
+   "desc": "button at line 264",
+   "then": "                </div>\n                <div className=\"flex gap-1\">\n                  <button onClick={() => setEditing(selected)} aria-label={t('contacts.edit')} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg transition\">\n                    <Edit2 className=\"h-4 w-4\" />\n                  </button>\n                  <button onClick={() => setSelected(null)} aria-label={t('home.close')} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg transition\">"
+  },
+  {
+   "id": "CONTROL-A70970970E0B",
+   "desc": "button at line 267",
+   "then": "                    <Edit2 className=\"h-4 w-4\" />\n                  </button>\n                  <button onClick={() => setSelected(null)} aria-label={t('home.close')} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg transition\">\n                    <X className=\"h-4 w-4\" />\n                  </button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-DD5BF3BE1DAD",
+   "desc": "Link at line 280",
+   "then": "                  </span>\n                ); })()}\n                <Link href={`/dashboard/contacts/${selected.id}`}\n                  className=\"flex items-center gap-1 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand-text hover:bg-brand/20 transition\">\n                  {t('contacts.relationshipTimeline')}\n                </Link>"
+  },
+  {
+   "id": "CONTROL-C2499179A8FC",
+   "desc": "button at line 300",
+   "then": "                    </div>\n                    <div className=\"flex gap-1\">\n                      <button onClick={() => navigator.clipboard.writeText(selected.phone!)} aria-label={t('family.copy')}\n                        className=\"rounded p-1 text-muted hover:text-fg\"><Copy className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => callPhone(selected.phone!)} aria-label={t('contactsModule.callContact', { name: selected.name })}\n                        className=\"rounded p-1 text-muted hover:text-success\"><Phone className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-91A3A30DF6D9",
+   "desc": "button at line 302",
+   "then": "                      <button onClick={() => navigator.clipboard.writeText(selected.phone!)} aria-label={t('family.copy')}\n                        className=\"rounded p-1 text-muted hover:text-fg\"><Copy className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => callPhone(selected.phone!)} aria-label={t('contactsModule.callContact', { name: selected.name })}\n                        className=\"rounded p-1 text-muted hover:text-success\"><Phone className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-FE57F52E85A0",
+   "desc": "a at line 319",
+   "then": "                      <span className=\"truncate\">{selected.email}</span>\n                    </div>\n                    <a href={`mailto:${selected.email}`} aria-label={t('contactsModule.emailContact', { name: selected.name })}\n                      className=\"rounded p-1 text-muted hover:text-brand-text\"><ExternalLink className=\"h-3.5 w-3.5\" /></a>\n                  </div>\n                )}"
+  },
+  {
+   "id": "CONTROL-865F9AF16AAF",
+   "desc": "ExternalLink at line 320",
+   "then": "                    </div>\n                    <a href={`mailto:${selected.email}`} aria-label={t('contactsModule.emailContact', { name: selected.name })}\n                      className=\"rounded p-1 text-muted hover:text-brand-text\"><ExternalLink className=\"h-3.5 w-3.5\" /></a>\n                  </div>\n                )}\n                {selected.address && ("
+  },
+  {
+   "id": "CONTROL-3548A0B44CCB",
+   "desc": "button at line 329",
+   "then": "                      <span className=\"text-muted\">{selected.address}</span>\n                    </div>\n                    <button onClick={() => openMaps(selected.address!)} aria-label={t('findPhoneView.openInMaps')}\n                      className=\"rounded p-1 text-muted hover:text-accent\"><ExternalLink className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                )}"
+  },
+  {
+   "id": "CONTROL-78866478B839",
+   "desc": "ExternalLink at line 330",
+   "then": "                    </div>\n                    <button onClick={() => openMaps(selected.address!)} aria-label={t('findPhoneView.openInMaps')}\n                      className=\"rounded p-1 text-muted hover:text-accent\"><ExternalLink className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                )}\n                {selected.specialty && ("
+  },
+  {
+   "id": "CONTROL-11B4A33EB569",
+   "desc": "Button at line 356",
+   "then": "              <div className=\"mt-5 grid grid-cols-2 gap-2\">\n                {selected.phone && (\n                  <Button variant=\"outline\" size=\"sm\" onClick={() => callPhone(selected.phone!)}>\n                    <Phone className=\"h-4 w-4\" /> {t('contacts.call')}\n                  </Button>\n                )}"
+  },
+  {
+   "id": "CONTROL-76A9FB7AF64D",
+   "desc": "a at line 361",
+   "then": "                )}\n                {selected.email && (\n                  <a href={`mailto:${selected.email}`}\n                    className=\"inline-flex items-center justify-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">\n                    <Mail className=\"h-4 w-4\" /> {t('contacts.email')}\n                  </a>"
+  },
+  {
+   "id": "CONTROL-C3450BBA51B8",
+   "desc": "Button at line 366",
+   "then": "                  </a>\n                )}\n                <Button variant=\"ghost\" size=\"sm\" onClick={() => setEditing(selected)}>\n                  <Edit2 className=\"h-4 w-4\" /> {t('contacts.edit')}\n                </Button>\n                <Button variant=\"ghost\" size=\"sm\" disabled={isPending(`delete:${selected.id}`)} onClick={() => { if (confirm(t('contactsModule.deleteThisContact'))) deleteContact(selected.id); }}>"
+  },
+  {
+   "id": "CONTROL-40DFE117987F",
+   "desc": "Button at line 369",
+   "then": "                  <Edit2 className=\"h-4 w-4\" /> {t('contacts.edit')}\n                </Button>\n                <Button variant=\"ghost\" size=\"sm\" disabled={isPending(`delete:${selected.id}`)} onClick={() => { if (confirm(t('contactsModule.deleteThisContact'))) deleteContact(selected.id); }}>\n                  <Trash2 className=\"h-4 w-4 text-danger\" />\n                  <span className=\"text-danger\">{t(isPending(`delete:${selected.id}`) ? 'vacationDisruption.working' : 'crm.delete')}</span>\n                </Button>"
+  },
+  {
+   "id": "CONTROL-AB22303CBDB7",
+   "desc": "ContactModal at line 380",
+   "then": "\n      {(addOpen || editing) && (\n        <ContactModal\n          contact={editing}\n          familyId={familyId}\n          userId={userId}"
+  },
+  {
+   "id": "CONTROL-AE6DAB20AA3D",
+   "desc": "Modal at line 449",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t(contact ? 'contactsModule.editContact' : 'contactsModule.newContact')}>\n      <form onSubmit={onSubmit} className=\"space-y-4 max-h-[70vh] overflow-y-auto pr-1\">\n        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('contacts.fullName')} required>"
+  },
+  {
+   "id": "CONTROL-B93900DB9052",
+   "desc": "form at line 450",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t(contact ? 'contactsModule.editContact' : 'contactsModule.newContact')}>\n      <form onSubmit={onSubmit} className=\"space-y-4 max-h-[70vh] overflow-y-auto pr-1\">\n        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('contacts.fullName')} required>\n            {(id) => <Input id={id} name=\"name\" defaultValue={contact?.name ?? ''} placeholder={t('contacts.janeSmith')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-441FB11D8839",
+   "desc": "Input at line 453",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('contacts.fullName')} required>\n            {(id) => <Input id={id} name=\"name\" defaultValue={contact?.name ?? ''} placeholder={t('contacts.janeSmith')} autoFocus />}\n          </Field>\n          <Field label={t('contacts.relationship')}>\n            {(id) => <Input id={id} name=\"relationship\" defaultValue={contact?.relationship ?? ''} placeholder={t('contactsModule.momSDoctorEmmaS')} />}"
+  },
+  {
+   "id": "CONTROL-29076BCE56C9",
+   "desc": "Input at line 456",
+   "then": "          </Field>\n          <Field label={t('contacts.relationship')}>\n            {(id) => <Input id={id} name=\"relationship\" defaultValue={contact?.relationship ?? ''} placeholder={t('contactsModule.momSDoctorEmmaS')} />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-BAE7563FA626",
+   "desc": "label at line 464",
+   "then": "            <div className=\"grid grid-cols-3 gap-2 sm:grid-cols-4\">\n              {CATEGORIES.map((cat) => (\n                <label key={cat.id} className=\"relative cursor-pointer\">\n                  <input type=\"radio\" name=\"category\" value={cat.id} defaultChecked={contact ? contact.category === cat.id : cat.id === 'other'}\n                    className=\"peer sr-only\" />\n                  <div className={cn("
+  },
+  {
+   "id": "CONTROL-43477B7A682B",
+   "desc": "input at line 465",
+   "then": "              {CATEGORIES.map((cat) => (\n                <label key={cat.id} className=\"relative cursor-pointer\">\n                  <input type=\"radio\" name=\"category\" value={cat.id} defaultChecked={contact ? contact.category === cat.id : cat.id === 'other'}\n                    className=\"peer sr-only\" />\n                  <div className={cn(\n                    'flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-medium transition',"
+  },
+  {
+   "id": "CONTROL-37426330E919",
+   "desc": "Input at line 481",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('contacts.phone')}>\n            {(id) => <Input id={id} name=\"phone\" type=\"tel\" defaultValue={contact?.phone ?? ''} placeholder=\"+1 (555) 000-0000\" />}\n          </Field>\n          <Field label={t('contacts.alternatePhone')}>\n            {(id) => <Input id={id} name=\"phone_alt\" type=\"tel\" defaultValue={contact?.phone_alt ?? ''} placeholder=\"+1 (555) 000-0001\" />}"
+  },
+  {
+   "id": "CONTROL-3A796F99E4B3",
+   "desc": "Input at line 484",
+   "then": "          </Field>\n          <Field label={t('contacts.alternatePhone')}>\n            {(id) => <Input id={id} name=\"phone_alt\" type=\"tel\" defaultValue={contact?.phone_alt ?? ''} placeholder=\"+1 (555) 000-0001\" />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-74B83A177D94",
+   "desc": "Input at line 490",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('contacts.email')}>\n            {(id) => <Input id={id} name=\"email\" type=\"email\" defaultValue={contact?.email ?? ''} placeholder=\"jane@example.com\" />}\n          </Field>\n          <Field label={t('contacts.organization')}>\n            {(id) => <Input id={id} name=\"organization\" defaultValue={contact?.organization ?? ''} placeholder={t('contacts.riversideElementaryKaiser')} />}"
+  },
+  {
+   "id": "CONTROL-1F1803342968",
+   "desc": "Input at line 493",
+   "then": "          </Field>\n          <Field label={t('contacts.organization')}>\n            {(id) => <Input id={id} name=\"organization\" defaultValue={contact?.organization ?? ''} placeholder={t('contacts.riversideElementaryKaiser')} />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-4C5C9A6EF853",
+   "desc": "Input at line 498",
+   "then": "\n        <Field label={t('contacts.specialtyRole')}>\n          {(id) => <Input id={id} name=\"specialty\" defaultValue={contact?.specialty ?? ''} placeholder={t('contacts.pediatricianMathTeacherSoccerCoach')} />}\n        </Field>\n\n        <Field label={t('contacts.address')}>"
+  },
+  {
+   "id": "CONTROL-3C187B096EFF",
+   "desc": "Input at line 502",
+   "then": "\n        <Field label={t('contacts.address')}>\n          {(id) => <Input id={id} name=\"address\" defaultValue={contact?.address ?? ''} placeholder={t('contacts.123MainStSpringfieldCa')} />}\n        </Field>\n\n        <div className=\"grid gap-4 sm:grid-cols-2\">"
+  },
+  {
+   "id": "CONTROL-D9DDF5748299",
+   "desc": "select at line 508",
+   "then": "          <Field label={t('contacts.birthdayMonth')}>\n            {(id) => (\n              <select id={id} name=\"birthday_month\" defaultValue={contact?.birthday_month ?? ''}\n                className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2.5 text-sm focus:border-brand/50 focus:outline-none\">\n                <option value=\"\">{t('contacts.month')}</option>\n                {months.map((month, i) => ("
+  },
+  {
+   "id": "CONTROL-722462EE074A",
+   "desc": "Input at line 518",
+   "then": "          </Field>\n          <Field label={t('contacts.birthdayDay')}>\n            {(id) => <Input id={id} name=\"birthday_day\" type=\"number\" min={1} max={31} defaultValue={contact?.birthday_day ?? ''} placeholder={t('contactsModule.day')} />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-D4DA31C90365",
+   "desc": "Textarea at line 523",
+   "then": "\n        <Field label={t('contacts.notes')}>\n          {(id) => <Textarea id={id} name=\"notes\" defaultValue={contact?.notes ?? ''} placeholder={t('contacts.insuranceInfoPickupPersonSpecialInstructions')} className=\"min-h-[80px]\" />}\n        </Field>\n\n        <label className=\"flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 hover:bg-elevated/30 transition\">"
+  },
+  {
+   "id": "CONTROL-5C743FBBFB66",
+   "desc": "label at line 526",
+   "then": "        </Field>\n\n        <label className=\"flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 hover:bg-elevated/30 transition\">\n          <input type=\"checkbox\" name=\"is_emergency\" defaultChecked={contact?.is_emergency ?? false} className=\"h-4 w-4 accent-danger\" />\n          <div>\n            <p className=\"text-sm font-medium\">{t('contacts.emergencyContact')}</p>"
+  },
+  {
+   "id": "CONTROL-1B2C1C06BB72",
+   "desc": "input at line 527",
+   "then": "\n        <label className=\"flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 hover:bg-elevated/30 transition\">\n          <input type=\"checkbox\" name=\"is_emergency\" defaultChecked={contact?.is_emergency ?? false} className=\"h-4 w-4 accent-danger\" />\n          <div>\n            <p className=\"text-sm font-medium\">{t('contacts.emergencyContact')}</p>\n            <p className=\"text-xs text-muted\">{t('contacts.appearsInTheEmergencyContactsStrip')}</p>"
+  },
+  {
+   "id": "CONTROL-5DD9503B1A85",
+   "desc": "Button at line 535",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('contacts.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t(contact ? 'family.saveChanges' : 'contacts.addContact')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-36E4A7E004C8",
+   "desc": "Button at line 536",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('contacts.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t(contact ? 'family.saveChanges' : 'contacts.addContact')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

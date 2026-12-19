@@ -1,0 +1,44 @@
+[
+ {
+  "component": "components/assistant/workspace.tsx",
+  "test": "tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E83F6F1990BD",
+    "it": "CONTROL-E83F6F1990BD the phone tab switcher swaps which pane is on screen: the saved chats and hero first, then the plan, then the context",
+    "note": "SegmentedControl mounted in AssistantWorkspace (current line 120, inside lg:hidden). Clicking Plan / Context / Chat calls onPaneChange, and on re-render the matching tabpanel is un-hidden, the others hidden, aria-selected moves; first-visit Chat panel shows savedChats above hero; desktop columns asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/alert-actions.tsx",
+  "test": "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-ACB84FF39899",
+    "it": "CONTROL-ACB84FF39899 Mark seen is shown only while there are new matches, marks this alert seen and refreshes the page",
+    "note": "Also covered: error toast without refresh on failure, and disabled while in flight."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/offer-inbox.tsx",
+  "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/marketplace/matches-strip.tsx",
+  "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/home/front-door-hero.tsx",
+  "test": null,
+  "controls": []
+ },
+ {
+  "component": "components/home/pending-approvals.tsx",
+  "test": null,
+  "controls": []
+ }
+]

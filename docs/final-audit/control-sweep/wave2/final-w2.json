@@ -1,0 +1,701 @@
+{
+ "close": {
+  "CONTROL-3800BD4264D6": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-6CD62A26773F": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-14CA85D17F2F": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-3D6C317477D0": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-8A11D9BF643D": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-9F80664C2FC9": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-DCF79C078B16": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-828181E1D651": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-E84AA7086EBA": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-C0FA5413682A": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-286A651BF9DA": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-FA7659791F52": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-34E59B3C5B66": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-A8870E7D80BE": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-1CB0FA9E9D31": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-002DAA28D845": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-FDDF9823F66C": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-A39215E40A8B": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-756560B9ADAA": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-ABFA24F9F3D1": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-AAFB9174BB7D": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-5AEC66FAF285": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-B27EFC28CACC": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-EFADFCD77E1A": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-A92D1411B4D6": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-A1F9517A114F": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-010FF78B3568": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-D8FD3FAB13B4": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-2F158E9CBEC8": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-31B89A574783": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-9497AD78C8B1": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-B281B53F8CA5": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-0C000EFE7843": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-F93F767189B0": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-E4B4CAE54736": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-6A02272FB052": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-F270257ACFDD": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-00BEEA16D76B": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-56FE64A4C4D9": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-0146238CDE24": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-097A34AE6321": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-31F96F362A68": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-ADD56CC31171": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-7B6DD8B1378B": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "CONTROL-E5BF794958A0": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-932D2D2815DF": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-F8CDFBBEB332": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-3166E0721659": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-08D9E9B16F9A": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-D8CE663304C8": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-2A31F5BAE647": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-87A1304C1C65": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-D43825A918BE": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-A6BC93D33532": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-31848134482B": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-6828B9E3AD3F": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-516ED2240B27": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-F40BA04ED950": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-9116FA59F1A3": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-974244544C37": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-4F31443D234A": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-8F2FDF2CF2BA": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-EC32E69105A9": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-EC5F848A2855": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-57141E1394E8": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-0C7719F6FF25": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-E9BD7DDD690F": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-36A5734039E3": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-891E9F464511": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-358677E0D370": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-B685DEE28665": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-DF8FCA4B690E": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-33F631C8A240": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-79FC25783765": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-4C62F1C902EB": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-18D494CE61C0": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-0C938DEC75F3": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-16A321351D6E": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-5A58A16322EE": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-AC003A8C0B5B": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-D90652B65F32": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-D29D80AF27E1": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-3B352524ACC2": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-66974F779A5F": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-A168AED83376": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-AC1D156B0A7B": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-DEA6A8CE3B58": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-C8F78F6A4877": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-98A926F4729D": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-97AD0A2DE8F4": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-87B6EF294288": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-26C0EF50D3EF": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "CONTROL-D464CA682485": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-7B61693E3397": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-2EC1F9785B8E": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-71BBEEB796C7": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-1292EDB821A6": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-9B9005CDE107": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-E0AA949A7AFD": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-CF53AC8088A5": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-5E1688204A8B": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-72A01EFAD5D0": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-E8416717E977": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-B4D355581E6F": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-D2DEAACA904F": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-1AE1CF5E2533": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-C7CA4EBF1D03": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-149587AA0127": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-D7CC06764FBE": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-E5539D5FBEAA": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-A6FC1A211CD7": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-30B14F38E5C5": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-D525B0679E14": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-8BFD1C22C904": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-9E6F3459BFAE": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-D95314F6C141": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-04E96E8BB351": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-451DEAA15FED": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-017E9E6C38BD": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-4968FB0A171B": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-0A96DCECA287": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-1DF3ADC50414": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-90A299E1A612": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-8B7B99F24F87": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-3E8CC9293022": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-97FFC5BFF3C0": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-22685339A9AE": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-2B59C2E2388D": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-2879BF7D74D5": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-246181907C29": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-DBA525218212": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-26CC1A10AF3D": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-EEAF54B5328E": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-E94C4BD07A83": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-968529FC5EED": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-43D764CEE4FD": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-5B6BCF972077": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "CONTROL-D356524D08E9": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-DFEC28F14AF5": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-373079EFB1D0": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-B2D3C82E3628": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-F69A9CB8F8EE": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-76F452130AC9": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-1690F646FE83": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-614575982C97": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-BD9A2FA57393": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-E1A70C2845CD": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-7C34AEC6B435": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-7AAB0CA1F0DA": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-94D49A1B7139": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-863E3065FAE2": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-9D5BBFBE0531": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-5BA555080737": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-D06CEB6E3499": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-E0A124771658": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-8F73B85351E1": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-187685F7094D": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-F7C684C377B0": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-A6BF4A45FCFA": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-B0A1C0A74453": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-5A3F2E48BEBF": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-14CD9322A16B": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-DB5222B8A80B": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-43C02E5F02A8": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-F49D70916EC0": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-CF90CB8FB008": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-3DA2D9DDF28F": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-D4393D3BA6C4": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-CE5B6BECEE42": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-81004D39D779": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-0B338E5D7039": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-6DB233A6FD3E": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-C20AFD2B846E": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-0B158B2E21A6": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-3768D0F05F14": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-CF7649F18211": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-32E74456D820": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "CONTROL-2A126763B74A": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-D8A23714FAFF": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-7DA42C700806": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-4711A6E11643": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-D863D70001A9": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-A8B1EC0C05F5": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-4932750D2DBA": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-16C2B6F2145C": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-FB2B12FE107C": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-9A133A49CD8E": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-DE56B0603CB9": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-25E9856C0392": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-7278A583C7C9": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-F73DAF284684": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-EEB731B82BE3": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-4D518CCA6E60": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-310EB4309229": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-600F7A44CF1F": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-43B3A0EADD75": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-719171619AB9": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-37007AF70961": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-48C7C7226F84": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-DF4D54437E85": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-B8B868A3C545": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-19C3285E5C3D": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-792580D95134": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-89A08AE6A0F4": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-5512E67CF4DD": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-281B4E2C7553": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-0D0492727D53": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-EC653CDCC03F": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-C90A58CB67E8": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-BE4E1A6D7389": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-80B3062B9E5A": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-BA5AAB941479": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-C95A00B633D1": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-CDEA8C1A6B03": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-12F658D6C812": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-843B42F138CD": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-2D148D090D60": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "CONTROL-9E45FCCE39F1": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-74498E183183": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-B6306BE1F66C": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-11A88E565959": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-0F2507D17E46": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-AC5127A2E276": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-34345B47DCF1": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-989831B58E43": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-3135CE3E0E9B": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-DD7E2FC72A92": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-CD0FBC2F268B": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-29B166DA6731": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-19AC1EBF58B6": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-B37B3EFAAC6D": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-805EB3D0A350": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-958DCAF6FB34": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-265AF525D1F6": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-1EC32566B851": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-7ADF6991EF79": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-528A42E231E0": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-B6CA5438271C": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-B1C6B024C439": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-0C847E30D3F0": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-00A9D70B64D9": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-CE922733647B": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-21574AFBA7AF": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-119542F8850E": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-594FA78BFFF4": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-33AD8D11B2C6": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-34E62778AD47": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-E5E9B9F6506F": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-1C155AEA7087": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-379D6D69CDFE": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-F2F88634D290": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-EC807F2246E1": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-E8E2BBCD0CC8": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-2DA935F382AB": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-E70C02B62E48": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-373BD0A36BE5": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-DDFEF6820B85": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-B56B97C9C227": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-F579705620A5": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-E314C16FE695": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-4834EA2CAC08": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-F67CA8C6FA19": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-A1491B2190B8": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-5E6FCE6AE567": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-5D6D1CAEA107": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "CONTROL-AA276B618426": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-25F249C66E17": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-BB8B6255C834": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-53853AA77E01": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-C065736B54C7": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-CFE66F5DDBCF": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-FF8EC5131ED5": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-72D153AF17EB": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-948705EC4092": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-C225D11932DE": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-2CC6460FE386": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-F953C5D50DFA": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-D8590EC182B7": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-CD33210EE933": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-A5F160F98A31": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-47974E9F3C30": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-F99FFEBED7BB": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-84589A2DB680": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-D7192ACB7B20": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-7BFC5A97CAAC": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-1480E128B644": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-D936A605BE5B": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-C73A757F18CA": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-917F840CFFC4": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-450202B3D614": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-A10E74F63EF1": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-B9C46839DB47": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-8EC8C13C4F66": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-33AA0198FA78": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-9F25A8E5BCCC": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-EA3068D0BC0A": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-EA3D9F6F1EB6": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-B3DDD68B0933": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-66AAF2549BDB": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-71D9323C4F28": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-8D31057C8E97": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-B4350A0158AC": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-2CA5BEDAEAB3": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-1E5E4792AB3A": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-731CB9089394": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-73FE5DE56581": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-46FC3D16F596": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-7EB72E02EE2E": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-203FEFBB9AB5": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-867BF72A1BBD": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-4EC6C6F7D3E3": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-A3968F6E9A91": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-5A17D5D73D5D": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "CONTROL-07EBA84DA361": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-B82FB0148768": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-C031415A4CD0": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-72F1158F5E70": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-8AEE49307992": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-81AE8B475E2C": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-38E8FDA5AB43": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-728CD9E325AF": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-ECA753E2EE09": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-D89B027D08DD": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-512C363C4463": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-EF5ED3935314": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-4493E7B119A2": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-E481EEEF6FBD": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-64E59F6B7FF3": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-AC74B3B14E54": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-DF3EE849BFEE": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-CCA39FEE0225": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-46E9F216076D": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-5A0F8ACB571B": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-6F675CC021E1": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-BB1E0FA75ECB": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-40CBFBE0ECE1": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-30DEA6A822EB": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-5B718E51FFA4": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-D93F0BE90CA7": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-62179EEDDA00": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-D6408102DF0D": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-27B1D2B797E8": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-5D77FC05BB2C": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-887AA3DA1789": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-82AB9A1EF5D5": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-C7DD30825169": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-7D8C9CEA04AC": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-832447FDF05E": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-3EBB90C55EF5": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-BCF017543B1E": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-3D9C482C09B7": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-949CBF2F5EA2": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-5BBC621D6C87": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "CONTROL-E92EFE0F8834": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-96AC5F116E42": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-98CC87D918A9": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-AC1B1BE2127B": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-07190BBBB946": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-90E6CAB91836": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-87135D764F36": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-48313A022999": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-1FBBB16C883E": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-685504D86F7C": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-F78A260C12EC": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-8F2AB71B7ACB": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-FAD83D55C02D": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-093EF944EFD8": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-3422C57AB47C": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-094C913F075F": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-11E862BAC3FE": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-7FD905A0C125": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-0E0F716C1D56": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-193CF9EDA2B7": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-2868216474D3": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-1DD02C08530A": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-DFAE8A68436E": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-3375E8FBF2B0": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-ACAB411556B7": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-AB871AA90852": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-C6B06C769F3A": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-50F481A9219E": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-384022FB2DEB": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-91F2FE79D500": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-E392528F586F": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-5DB92444CB08": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-9CF3B5E0179A": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-9E2B6A592002": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-917AB1A07577": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-87F0F4333C09": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-56657E612FCE": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-6F54206C3704": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-BA38E096D9C0": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-34BB55BEA75F": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-9B6B5993E7EA": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-E1FD68549876": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-050305A2B84D": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-09B61547C846": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "CONTROL-8C39C09F9DA7": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts"
+ },
+ "hold": {
+  "CONTROL-4BC216F2E7A1": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named test checks the End button exists with a handler but does not press it."
+   }
+  },
+  "CONTROL-17BE4FEED361": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it pins the condition summary '$26' for a 2550-cent ceiling (amountIn rounds to whole dollars), so it asserts a display that overstates the policy's $25.50 cap as correct rather than exposing it."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-39915E5B4D5D": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it never picks 'member', so the 'or member picker' half of its title is unasserted here (only role shown / ai hidden); a broken member branch would pass this it."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for the control (real onChange, picker and saved subjectKind asserted); note the member picker half of the title is never shown in this it, only role and ai are picked."
+   }
+  },
+  "CONTROL-54DAEDEBBF1D": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title's second half ('blank leaves no ceiling') is never driven in this it: only a 19.99 submit is asserted, so a regression that wrote a ceiling for a blank field would not fail here."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for the control (field located by label, name checked, value read by the real handler); note the title clause \"blank leaves no ceiling\" is not submitted in this it, only the default value is read."
+   }
+  },
+  "CONTROL-D14190EE4116": {
+   "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title says the Title field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for the control (typed through its own onChange, row and card asserted); note \"is required\" in the title is not asserted in this it (the empty-title refusal is asserted in the CONTROL-4F31443D234A it)."
+   }
+  },
+  "CONTROL-7FBD3142B1AD": {
+   "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title says the Gift field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for the control (typed through its own onChange, row and card asserted); note \"is required\" in the title is not asserted in this it (the empty-title refusal is asserted in the CONTROL-33F631C8A240 it)."
+   }
+  },
+  "CONTROL-5AE7593F8273": {
+   "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The non-manager check counts zero buttons without first confirming the hub loaded, and the blank-after-dismiss check cannot tell the button reset from the dialog reset."
+   }
+  },
+  "CONTROL-E429F4A67DE9": {
+   "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The non-manager check counts zero buttons without first confirming the hub loaded."
+   }
+  },
+  "CONTROL-05703FFE79AE": {
+   "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The non-manager check counts zero buttons without first confirming the hub loaded."
+   }
+  },
+  "CONTROL-24C7EA92E552": {
+   "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The blank-after-dismiss check cannot tell the button reset from the dialog reset."
+   }
+  },
+  "CONTROL-A9CEAD58FE0A": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "onRetry re-reads three lists (assignments, rewards, member spending) but the test only proves the first two; dropping refreshSpending() would stay green although a failed spending read would then never recover from the error screen."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-2A2958FC1DE1": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The header button's setPrefill(null) half is unproven: the form is only opened with no template ever picked, so removing the reset (a stale template then prefilling the header's Add Chore form) would not fail this test; only the empty-state button's reset is proven."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-ED1970A15B18": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test asserts that after Dismiss no \"AI Money Coach\" text remains at all, which pins the Ask AI Money Coach entry button vanishing too (dismissed returns null for the whole card, and load()'s setDismissed(false) is unreachable), so the coach cannot be asked again until the page remounts; that is a likely product defect blessed as correct and not recorded in the note."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-A9F136BDD9EF": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+   }
+  },
+  "CONTROL-8441E4D5A72C": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+   }
+  },
+  "CONTROL-CC5064DD2746": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+   }
+  },
+  "CONTROL-B8A4D47AE656": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+   }
+  },
+  "CONTROL-FE04BE40A47F": {
+   "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test calls the row div's onClick, but a user's click on the thumbnail/caption (and any keyboard activation) lands on the nested button, which stops propagation and has its own handler that is never driven; breaking that button leaves the test green."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-4D1A5E35D230": {
+   "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The drop zone is a role=button with tabIndex 0, but its Enter/Space onKeyDown is never driven, and neither is the busy guard on click/drop, so breaking keyboard activation or the guard leaves the test green."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for click, dragover, dragleave and drop; its Enter/Space onKeyDown is not driven at all."
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-9DEE3E715FCC": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "Create/refusal paths are driven and pass. DEFECT (not encoded): saving the form rebuilds `conditions` from its four inputs only, so editing an Autopilot-accepted policy drops `source` and `tags` and widens it from one tool to its whole domain; and a window with only one of Time from/Time to is dropped with no error."
+  },
+  "CONTROL-ADB2C03AB740": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "The allow -> deny -> clear cycle, pending lock, busy guard, failure toasts and refresh are driven. DEFECT: the cell has no accessible name saying what it changes \u2014 only a `title` with the state; a needs-approval cell's content is the text '~', so its name is '~'. All 32 cells are otherwise named identically."
+  },
+  "CONTROL-6AF2D3AB3042": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "Revoke call, pending lock, toasts and refresh are driven (located by row). DEFECT: its text is the hardcoded English literal 'Revoke'."
+  },
+  "CONTROL-62D6F20B9CA6": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "Default, options and the saved toMemberId are driven (located by position/name). DEFECT: its label is the hardcoded English literal \"To\", not a catalogue key."
+  },
+  "CONTROL-5292FC7F33B4": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "Input type, name and that an instant is sent are driven. DEFECT (not encoded): its label is the catalogue's list fragment `trust.expires` = \"\u00b7 expires\"; and the box is resolved in the device's zone (new Date(value)) while the console prints expiries in the family's zone, so the exact instant is not asserted."
+  },
+  "CONTROL-6B036B86079D": {
+   "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+   "note": "End call, pending lock, toasts and refresh are driven (located by banner). DEFECT: its text is the hardcoded English literal 'End'."
+  },
+  "CONTROL-32B388119576": {
+   "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+   "note": "Driven: confirm declined makes no call; confirmed calls removeRelationshipDateAction(id); a refusal is toasted. Defect: after a successful removal the card stays on screen (see defects[0]); the test asserts no screen outcome for it."
+  },
+  "CONTROL-719F631CC6BD": {
+   "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+   "note": "Driven: the row is deleted, a failed and a zero-row delete are toasted. Defect: after \"Removed\" the card stays on screen (see defects[0]); the test asserts no screen outcome for it. Also deletes with no confirm (already listed in STILL_UNCONFIRMED of tests/a-destructive-click-asks-first.test.ts)."
+  },
+  "CONTROL-9A6F21976AF5": {
+   "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+   "note": "The field itself works (validated, trimmed, written, shown in Family Info) and that is what the it asserts. Defect recorded: after saving a new zone the hub only calls setFamily(); the FamilyTimeZoneProvider/app context keep the old zone, so Today/Tomorrow, event times and birthdays on this screen and the rest of the app stay on the old zone until a reload. Not asserted either way."
+  },
+  "CONTROL-CD4BCBA1F923": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "Defect: the button is enabled/disabled from the points earned in the side rail's selected period, not the member's spendable balance (see defects). The paths that are right either way are tested: the action arguments, both toasts, the Redeemed state, busy state and a refusal (also \"Redeem by a parent is taken at once, shows it is busy meanwhile, and a refusal is shown as the error\"). No test encodes the affordability gate."
+  },
+  "CONTROL-75BFC2864801": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "\"View Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested, so the wrong destination is not encoded."
+  },
+  "CONTROL-433A3F1D9893": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "\"View Full Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested."
+  },
+  "CONTROL-DAE888E7A763": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "\"View All Streaks\" only switches to the Completed tab, which shows no streaks. Not tested."
+  },
+  "CONTROL-099F166BD387": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "The rail button is labelled \"Review\" but approves the chore and awards its points on one click, with no confirmation. Not tested."
+  },
+  "CONTROL-6133549B53CD": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "Reopen is unreachable: it renders only for a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+  },
+  "CONTROL-5BF0FE55BA4E": {
+   "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+   "note": "Pay is unreachable for the same reason: canPay needs a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+  },
+  "CONTROL-AF0C9E134306": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "note": "Download is driven and passes (aria-label, blob type, filename, anchor click/append/remove, URL revoked, header and every row with the child name and running balance). Defect: the CSV Date/Time are the device zone while the screen lists the same rows in the family zone. The test asserts only the zone-independent columns."
+  },
+  "CONTROL-483FD24B8040": {
+   "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+   "note": "Expanding and folding are driven and pass (5 days: \"Show 2 more days\" / \"Show less\"; absent at 3 days). Defect: with exactly four days the label reads \"Show 1 more days\". The test does not encode that label."
+  },
+  "CONTROL-0CE1E3187CD9": {
+   "test": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+   "note": "The named it drives the button from a fresh page (dialog opens with Type = assignment) and passes. Defect not encoded: the button only opens the dialog and never sets the type, so after Add Announcement is opened and closed it opens preselected to 'announcement' (see defects[0])."
+  },
+  "CONTROL-FC003AF9EB59": {
+   "test": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+   "note": "The it proves the note is saved trimmed on the outfits row; but nothing in the module ever shows or edits outfits.notes, so the screen cannot confirm it. See defects[0]."
+  },
+  "CONTROL-7B8A13A54057": {
+   "test": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+   "note": "Skip on calendar/about/PIN steps, householdAnswered:false, absence on profile/family, and a half-typed PIN being dropped are driven and asserted. DEFECT: 'Skip \u2014 I'll add a PIN later' pressed with a valid, confirmed PIN in the fields still saves that PIN; not encoded in the test."
+  },
+  "CONTROL-450202D84579": {
+   "test": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+   "note": "Selection, aria-pressed, the family tile colour and the saved colour are driven and asserted (swatches located by their background colour). DEFECT: each swatch's accessible name is the raw hex code, e.g. 'Colour #7c6dff'; the test deliberately does not assert the name."
+  }
+ }
+}

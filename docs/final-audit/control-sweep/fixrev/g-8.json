@@ -1,0 +1,95 @@
+[
+ {
+  "file": "components/app/account-closed-gate.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8B2791C0CF81",
+    "file": "components/app/account-closed-gate.tsx",
+    "control": "Button at line 41",
+    "test": "tests/the-closed-account-gate-lets-a-parent-reopen-and-anyone-log-out.test.ts",
+    "defect": "Now at line 109 (guarded by canReopen). Also driven by the pending/notice/refusal/step-up its. Defect: a reopenAccountAction that rejects (network/server failure) is not caught, so the button stays 'Reopening\u2026' and disabled forever with no error shown."
+   }
+  ]
+ },
+ {
+  "file": "components/app/app-not-found.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D50F095C0D30",
+    "file": "components/app/app-not-found.tsx",
+    "control": "Link at line 31",
+    "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+    "defect": "The Link+Button pair is now one ButtonLink to backHref. Works with backHref=/dashboard or an explicit backLabel, but the default label is always 'Go to dashboard' whatever backHref is, so ~20 callers (/kids, /admin/marketing/campaigns, /dashboard/contacts, /marketplace ...) show 'Go to dashboard' on a link that goes elsewhere."
+   },
+   {
+    "id": "CONTROL-EBF33496C87F",
+    "file": "components/app/app-not-found.tsx",
+    "control": "Button at line 31",
+    "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+    "defect": "The Button inside the back Link is gone; the ButtonLink carries its look (one tab stop, no nested button). Same mislabel defect as the back link."
+   }
+  ]
+ },
+ {
+  "file": "components/app/app-shell.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-70C7F8A102A5",
+    "file": "components/app/app-shell.tsx",
+    "control": "button at line 201",
+    "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+    "defect": "Happy path and the current-family no-op are driven and pass. Defect: a refused switch ({ok:false}) is treated as success, and a thrown one puts its message inside the menu the click just closed. The pending disabled state cannot be observed (the harness runs transitions synchronously)."
+   },
+   {
+    "id": "CONTROL-EFFCB77BFAC4",
+    "file": "components/app/app-shell.tsx",
+    "control": "Link at line 445",
+    "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+    "defect": "With all five tabs present the FAB is driven and passes. Defect: the FAB is chosen by position, so when a tab before it is switched Off the wrong tab becomes 'Capture'."
+   }
+  ]
+ },
+ {
+  "file": "components/app/close-account-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-7ED9762A6797",
+    "file": "components/app/close-account-card.tsx",
+    "control": "Button at line 40",
+    "test": "tests/the-close-account-card-lets-a-parent-close-the-family-account-after-asking-first.test.ts",
+    "defect": "Now at line 43. Driven by click: confirm sentence, closeAccountAction called once with no arguments, success toast, reload; sibling its cover the declined confirm, the busy/disabled/aria-busy state, a server refusal, and the step-up redirect back to /dashboard/billing?view=manage. Held as defect because a rejected action (network failure) leaves the button disabled for good with no message; also its label is hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/app/nav-shared.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0CBB50BE147D",
+    "file": "components/app/nav-shared.tsx",
+    "control": "Link at line 110",
+    "test": "tests/the-sidebar-nav-links-each-destination-and-expands-sections.test.ts",
+    "defect": "Link (now line 114) navigates, highlights and shows the 99+ badge, but sets no aria-current when active, unlike the assistant link and the sub-destination links."
+   },
+   {
+    "id": "CONTROL-972C8766D8DE",
+    "file": "components/app/nav-shared.tsx",
+    "control": "Link at line 139",
+    "test": "tests/the-sidebar-nav-links-each-destination-and-expands-sections.test.ts",
+    "defect": "Section link (now line 145) navigates and its row highlights, but it sets no aria-current when you are on the section page."
+   }
+  ]
+ },
+ {
+  "file": "components/app/notification-bell.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1123DB6C29D2",
+    "file": "components/app/notification-bell.tsx",
+    "control": "Link at line 58",
+    "test": "tests/the-notification-bell-links-to-the-notification-list-and-badges-the-unread-notices-that-are-due.test.ts",
+    "defect": "The Link is now an IntentLink (same href, class, aria-label). Driven as the real component with the real IntentLink: href /dashboard/notifications (route exists), accessible name and title from the count, badge text, 9+ cap, prefetch off until hover, live re-read on the realtime change, failed read keeps the badge, unmount removes the channel and drops a late read. Held as defect because for a member who is not a manager the badge counts shared family-wide notices they cannot mark read (see defects). The name and title are also hard-coded English."
+   }
+  ]
+ }
+]

@@ -1,0 +1,105 @@
+{
+ "file": "components/modules/routines-panel.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4A90DC7327A3",
+   "desc": "ErrorState at line 126",
+   "then": "\n  if (loading) return <div className=\"rounded-xl border border-border bg-card p-4 text-sm text-muted\">{tr('routines.loadingRoutines')}</div>;\n  if (error) return <ErrorState message={tr('routinesPanel.couldNotLoadRoutinesRefresh')} onRetry={refreshAll} />;\n\n  function applyTemplate(t: Template) {\n    const its = itemsByTemplate.get(t.id) ?? [];"
+  },
+  {
+   "id": "CONTROL-0C1E12C8CB4D",
+   "desc": "button at line 186",
+   "then": "      <div className=\"mb-3 flex items-center justify-between\">\n        <h3 className=\"flex items-center gap-1.5 text-sm font-bold\"><Repeat className=\"h-4 w-4 text-brand-text\" /> {tr('routines.routines')}</h3>\n        <button onClick={() => setCreating(true)} className=\"flex items-center gap-1 text-[11px] font-medium text-brand-text hover:underline\">\n          <Plus className=\"h-3.5 w-3.5\" /> New\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-472A1AB748AC",
+   "desc": "button at line 205",
+   "then": "                </div>\n              </div>\n              <button\n                onClick={() => saveSuggestion(s.signature)}\n                disabled={isPending(`save:${s.signature}`)}\n                className=\"mt-1.5 flex w-full items-center justify-center gap-1 rounded-lg bg-brand py-1.5 text-[11px] font-semibold text-brand-fg transition hover:opacity-90 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-614864FFD749",
+   "desc": "button at line 234",
+   "then": "                    <p className=\"text-[10px] text-muted\">{weekdayMaskLabel(t.weekday_mask)} \u00b7 {its.length} step{its.length === 1 ? '' : 's'}</p>\n                  </div>\n                  <button onClick={() => setEditing({ template: t, items: its })} aria-label={tr('routines.editRoutine')}\n                    className=\"rounded p-1 text-muted opacity-0 transition hover:text-fg group-hover:opacity-100\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                  <button onClick={() => deleteTemplate(t)} disabled={isPending(`del:${t.id}`)} aria-label={tr('routines.deleteRoutine')}\n                    className=\"rounded p-1 text-muted opacity-0 transition hover:text-danger group-hover:opacity-100\">"
+  },
+  {
+   "id": "CONTROL-1300E4684B1A",
+   "desc": "button at line 236",
+   "then": "                  <button onClick={() => setEditing({ template: t, items: its })} aria-label={tr('routines.editRoutine')}\n                    className=\"rounded p-1 text-muted opacity-0 transition hover:text-fg group-hover:opacity-100\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                  <button onClick={() => deleteTemplate(t)} disabled={isPending(`del:${t.id}`)} aria-label={tr('routines.deleteRoutine')}\n                    className=\"rounded p-1 text-muted opacity-0 transition hover:text-danger group-hover:opacity-100\">\n                    {isPending(`del:${t.id}`) ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Trash2 className=\"h-3.5 w-3.5\" />}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-237AB73D9B69",
+   "desc": "button at line 241",
+   "then": "                  </button>\n                </div>\n                <button\n                  onClick={() => applyTemplate(t)}\n                  disabled={isPending(`apply:${t.id}`) || its.length === 0}\n                  className=\"mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-border py-1.5 text-[11px] font-semibold transition hover:bg-elevated disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-8C1691D6BD5C",
+   "desc": "RoutineEditor at line 255",
+   "then": "\n      {(creating || editing) && (\n        <RoutineEditor\n          familyId={familyId} userId={userId} members={members} memberById={memberById}\n          template={editing?.template} initialItems={editing?.items}\n          onClose={() => { setCreating(false); setEditing(null); }}"
+  },
+  {
+   "id": "CONTROL-1520BD58DBB8",
+   "desc": "Modal at line 331",
+   "then": "\n  return (\n    <Modal open title={template ? 'Edit routine' : 'New routine'} onClose={onClose}>\n      <div className=\"space-y-4\">\n        <Field label={tr('routines.name')}>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('routines.schoolMorning')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-370775AEE6DB",
+   "desc": "Input at line 334",
+   "then": "      <div className=\"space-y-4\">\n        <Field label={tr('routines.name')}>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('routines.schoolMorning')} autoFocus />}\n        </Field>\n\n        <div>"
+  },
+  {
+   "id": "CONTROL-2D99AE6CEE0D",
+   "desc": "button at line 341",
+   "then": "          <div className=\"flex flex-wrap gap-1.5\">\n            {ROUTINE_ICONS.map((e) => (\n              <button key={e} type=\"button\" onClick={() => setIcon(e)}\n                className={cn('rounded-lg p-1.5 text-lg transition hover:bg-elevated', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>{e}</button>\n            ))}\n          </div>"
+  },
+  {
+   "id": "CONTROL-B48D9EA63E2F",
+   "desc": "button at line 351",
+   "then": "          <div className=\"flex gap-1\">\n            {WEEKDAY_INITIALS.map((d, w) => (\n              <button key={w} type=\"button\" onClick={() => setMask((m) => toggleWeekday(m, w))}\n                className={cn('h-8 w-8 rounded-full text-xs font-semibold transition',\n                  hasWeekday(mask, w) ? 'bg-brand text-brand-fg' : 'bg-elevated text-muted hover:text-fg')}>{d}</button>\n            ))}"
+  },
+  {
+   "id": "CONTROL-18D0F728CDF8",
+   "desc": "button at line 362",
+   "then": "          <div className=\"mb-1 flex items-center justify-between\">\n            <p className=\"text-sm font-medium\">{tr('routines.steps')}</p>\n            <button type=\"button\" onClick={addRow} className=\"flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\"><Plus className=\"h-3.5 w-3.5\" /> {tr('routines.addStep')}</button>\n          </div>\n          <div className=\"space-y-2\">\n            {rows.map((r, i) => ("
+  },
+  {
+   "id": "CONTROL-180576B0BB9C",
+   "desc": "Input at line 368",
+   "then": "              <div key={i} className=\"rounded-xl border border-border bg-surface/40 p-2\">\n                <div className=\"flex items-center gap-2\">\n                  <Input value={r.title} onChange={(e) => patchRow(i, { title: e.target.value })} placeholder={tr('routines.eGBreakfast')} className=\"flex-1\" />\n                  {rows.length > 1 && (\n                    <button type=\"button\" onClick={() => removeRow(i)} aria-label={tr('routines.removeStep')} className=\"rounded p-1 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n                  )}"
+  },
+  {
+   "id": "CONTROL-766029DB207C",
+   "desc": "button at line 370",
+   "then": "                  <Input value={r.title} onChange={(e) => patchRow(i, { title: e.target.value })} placeholder={tr('routines.eGBreakfast')} className=\"flex-1\" />\n                  {rows.length > 1 && (\n                    <button type=\"button\" onClick={() => removeRow(i)} aria-label={tr('routines.removeStep')} className=\"rounded p-1 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n                  )}\n                </div>\n                <div className=\"mt-2 grid grid-cols-3 gap-2\">"
+  },
+  {
+   "id": "CONTROL-ADB590C26D06",
+   "desc": "Input at line 374",
+   "then": "                </div>\n                <div className=\"mt-2 grid grid-cols-3 gap-2\">\n                  <Input type=\"time\" value={r.start} onChange={(e) => patchRow(i, { start: e.target.value })} aria-label={tr('routines.startTime')} />\n                  <Input type=\"number\" min={5} step={5} value={r.duration} onChange={(e) => patchRow(i, { duration: Number(e.target.value) })} aria-label={tr('routines.minutes')} />\n                  <Select value={r.category} onChange={(e) => patchRow(i, { category: e.target.value as EventCategory })} aria-label={tr('routines.category')}>\n                    {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_EMOJI[c]} {c[0].toUpperCase() + c.slice(1)}</option>)}"
+  },
+  {
+   "id": "CONTROL-5890685F4013",
+   "desc": "Input at line 375",
+   "then": "                <div className=\"mt-2 grid grid-cols-3 gap-2\">\n                  <Input type=\"time\" value={r.start} onChange={(e) => patchRow(i, { start: e.target.value })} aria-label={tr('routines.startTime')} />\n                  <Input type=\"number\" min={5} step={5} value={r.duration} onChange={(e) => patchRow(i, { duration: Number(e.target.value) })} aria-label={tr('routines.minutes')} />\n                  <Select value={r.category} onChange={(e) => patchRow(i, { category: e.target.value as EventCategory })} aria-label={tr('routines.category')}>\n                    {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_EMOJI[c]} {c[0].toUpperCase() + c.slice(1)}</option>)}\n                  </Select>"
+  },
+  {
+   "id": "CONTROL-1D8F92AFF7AC",
+   "desc": "Select at line 376",
+   "then": "                  <Input type=\"time\" value={r.start} onChange={(e) => patchRow(i, { start: e.target.value })} aria-label={tr('routines.startTime')} />\n                  <Input type=\"number\" min={5} step={5} value={r.duration} onChange={(e) => patchRow(i, { duration: Number(e.target.value) })} aria-label={tr('routines.minutes')} />\n                  <Select value={r.category} onChange={(e) => patchRow(i, { category: e.target.value as EventCategory })} aria-label={tr('routines.category')}>\n                    {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_EMOJI[c]} {c[0].toUpperCase() + c.slice(1)}</option>)}\n                  </Select>\n                </div>"
+  },
+  {
+   "id": "CONTROL-B93304BE56C1",
+   "desc": "Select at line 380",
+   "then": "                  </Select>\n                </div>\n                <Select value={r.assignee_id} onChange={(e) => patchRow(i, { assignee_id: e.target.value })} aria-label={tr('routines.assignTo')} className=\"mt-2\">\n                  <option value=\"\">{tr('routines.wholeFamily')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-927E02B0F737",
+   "desc": "Button at line 390",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('routines.cancel')}</Button>\n          <Button type=\"button\" loading={saving} onClick={save}>{template ? 'Save routine' : 'Create routine'}</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-EBAF67DACF02",
+   "desc": "Button at line 391",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('routines.cancel')}</Button>\n          <Button type=\"button\" loading={saving} onClick={save}>{template ? 'Save routine' : 'Create routine'}</Button>\n        </div>\n      </div>\n    </Modal>"
+  }
+ ]
+}

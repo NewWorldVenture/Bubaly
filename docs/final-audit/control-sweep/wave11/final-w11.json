@@ -1,0 +1,813 @@
+{
+ "close": [
+  [
+   "CONTROL-EC34EE357A76",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-A323FCED80A7",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-C3C4F31C02C9",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-AE4C9282FA83",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-45AAC68988F9",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-ABBB5619BEC5",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-ED5D9D734540",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-A1030E8F809C",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-D3FAD7F7EEE2",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-213B61563231",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-D4B0C553C4F4",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-6C5BB4902BD3",
+   "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts"
+  ],
+  [
+   "CONTROL-5FA3FE7EB277",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-C2D0CB60C3EA",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-BC3235E79002",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-62089641522A",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-ABE9D22FB2D6",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-9FC67104E332",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-FF7806662FF6",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-000F85EB3379",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-BDAB1136A39F",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-84068094B85F",
+   "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts"
+  ],
+  [
+   "CONTROL-404044249A1B",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-5D81438C7A36",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-111C7536044B",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-3A1DE723488B",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-2B543F08637F",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-FD792E86C7BE",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-62F36BEE4074",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-D4943DDD0ADF",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-9759D24B3BA2",
+   "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts"
+  ],
+  [
+   "CONTROL-668EAB5D1784",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-C324B58B0A81",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-3A5D31A1E276",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-B7D679B39445",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-0BE2AD9AFA65",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-4715F034E342",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-0F83A18546AF",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-7128B8B4D687",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-CCF9FFD748A7",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-FDD86CADA315",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-C9A49990710B",
+   "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts"
+  ],
+  [
+   "CONTROL-9190BDF107F4",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-8FFE8A1440D5",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-E646272FF758",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-C6D755C15CF7",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-130E0DC68E49",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-AD20D1A30BD3",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-B20686BCECCA",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-5272E86F5E4F",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-01A672CE372B",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-52CD1EE30E60",
+   "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts"
+  ],
+  [
+   "CONTROL-DB24F477BC16",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-E5135A5A175E",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-0FE2E4600446",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-FB811CE69A98",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-050032156E76",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-FA0079330784",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-A5F6F56DA0C3",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-BDDAF245715E",
+   "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts"
+  ],
+  [
+   "CONTROL-6ED4FAE5757F",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-80EB2FBE32DF",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-FD01E125563B",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-F48A3961F47A",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-452DC0CC7C22",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-0D1748A7D681",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-6C705F27E360",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-56F143ED4CE2",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-4D92877D2B51",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-788E8A9E6781",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-04679FA124D4",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-E52476240BB7",
+   "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts"
+  ],
+  [
+   "CONTROL-2C356F2B2F90",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-CCDE57DEA7F0",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-C38AEA8AC9F1",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-A6569DD83125",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-E0E852ECD799",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-176B99C68FD0",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-5ABA3961DB3E",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-C1B3AB19266E",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-8B4CDEEF30FC",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-6F905089AE8D",
+   "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-6CFF46E48C7E",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-79D2536DBA0C",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-02E8F1644213",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-5A88B63F96B1",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-BAEE2291092E",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-BBAFA36FB442",
+   "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts"
+  ],
+  [
+   "CONTROL-AA4D2897AF3D",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-6AF2031D90B0",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-87265832EBEA",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-BF777A058287",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-B387F82E6F33",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-2020D6774266",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-774EF764C2DA",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-81FDF65F47C3",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-2F7D84F5B9E0",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-59718E16D462",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-9CB75041D0EC",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-22D8D0D4ED06",
+   "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts"
+  ],
+  [
+   "CONTROL-CC07AA9DE051",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-9995E83BB743",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-5BEEFDC1BE86",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-5541DA97FF28",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-57D35557232E",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-CF072B1DDA15",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-281D57454725",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-91F6F870C96A",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-5FC5FE256968",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-C4D93D403E23",
+   "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts"
+  ],
+  [
+   "CONTROL-BC2C968AA8BB",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ],
+  [
+   "CONTROL-9AFFCFDA016B",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ],
+  [
+   "CONTROL-B022B0D3DA14",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ],
+  [
+   "CONTROL-7B2727799908",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ],
+  [
+   "CONTROL-FBFCD40E18AF",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ],
+  [
+   "CONTROL-1B5827B47392",
+   "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-C93169AB440B",
+   {
+    "test": "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test only clicks Verify while it is disabled and busy (something a user cannot do) and never shows that Verify sends challengeAndVerify, so replacing its onClick with a no-op would still pass; only the disabled state is really tested."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The button's onClick is only invoked while busy, where verifyEnrolment's own guard returns early, and the in-flight disabled assertion is guaranteed by the harness Button stub (disabled = disabled || loading); replacing onClick={() => verifyEnrolment(code)} with a no-op would stay green, so the button's verify action is never exercised."
+    }
+   }
+  ],
+  [
+   "CONTROL-47C265DE3C89",
+   {
+    "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The 'is not a submit' assertion (type === 'button') is satisfied by the harness Button stub's own type:'button' default, while the real Button has no default type, so deleting type=\"button\" from the component (making Cancel submit and save the form) would still pass."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The 'is not a submit' half is vacuous: the harness Button stub defaults type to 'button' while the real Button sets no type (so a typeless button in the form would submit), and click() only calls onClick, so dropping type=\"button\" from Cancel would leave the test green while Cancel submitted the form in a browser."
+    }
+   }
+  ],
+  [
+   "CONTROL-1A5B83A0F8D7",
+   {
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The success toast is asserted only by count, so its hard-coded untranslated English text (a defect) is accepted, and the disabled-while-pending guard against a double offer is never observed because the harness useTransition never reports pending."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-55562BEA75A7",
+   {
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "Ben's 'now' status is checked only with has(tree,'School run'), which an upcoming row would also satisfy, and nothing asserts that started events are left out of Coming Up, so a broken now status or a started event leaking into the upcoming list would still pass."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-3C76776D1A83",
+   {
+    "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The it claims each task 'says why it is listed', but nothing asserts the reason badge (item.reason, e.g. overdue vs due today); only hrefs, the chore title and the ordering are checked, so a wrong or missing reason would still pass."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-AF21244756E8",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The expect(cancel.props.type).toBe('button') check is vacuous because the harness Button stub defaults type to 'button', while the real components/ui/button.tsx sets no default; if the component dropped type=\"button\", Cancel inside the form would submit and save in production, and this test would still pass."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-B2061B3EDF4F",
+   {
+    "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+    "A": {
+     "verdict": "sound"
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The test's type==='button' check is satisfied by the harness Button stub's own default type 'button' (the real Button has no default and would submit inside the form), and the click calls onClick directly, so removing type=\"button\" from Cancel would leave the test green while in a browser Cancel would submit the add form."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-7CED5432EE73",
+   {
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "status": "defect",
+    "note": "Row inserted with the right member/type/author and a translated toast; refusal case covered too. Defect: the new entry never appears on the screen (no re-read; care_log is not in the realtime publication)."
+   }
+  ],
+  [
+   "CONTROL-3D22034ABA27",
+   {
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "status": "defect",
+    "note": "Edit opens 'Edit care entry' prefilled; changed note is saved and the dialog closes. Defect: the timeline keeps showing the old note (no re-read after the update)."
+   }
+  ],
+  [
+   "CONTROL-64940AFCCEA1",
+   {
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "status": "defect",
+    "note": "Asks the translated question via window.confirm; decline keeps the row, yes deletes it with a toast. Defect: the deleted entry stays on the screen."
+   }
+  ],
+  [
+   "CONTROL-548FEBCE19B6",
+   {
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "status": "defect",
+    "note": "Insert with member, type, author; toast; dialog closes. Failure case: error toast, dialog stays with the typed note. Defect: the saved entry does not appear on the screen."
+   }
+  ],
+  [
+   "CONTROL-EE77C37AD9AD",
+   {
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "status": "defect",
+    "note": "type=submit, disabled while saving, label switches for edit. Defect (minor i18n, not fixed): labels 'Saving\u2026', 'Save changes', 'Log care' are hard-coded English literals instead of tr() keys."
+   }
+  ],
+  [
+   "CONTROL-D284CFA39A40",
+   {
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "status": "defect",
+    "note": "Now line 161; works (typed note is sent) but has no accessible name, only a placeholder. Minor a11y defect, not fixed."
+   }
+  ],
+  [
+   "CONTROL-38D428D0CA6D",
+   {
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "status": "defect",
+    "note": "Now line 246; ends the buyer's thread on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-23C9AF29D2D4",
+   {
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "status": "defect",
+    "note": "Now line 252; withdraws the offer on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-746A6A2FD33F",
+   {
+    "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+    "status": "defect",
+    "note": "now line 72; named Delete, sends the row id, failure reported; but deletes on one tap with no confirmation"
+   }
+  ],
+  [
+   "CONTROL-E89BCCAFBD53",
+   {
+    "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+    "status": "defect",
+    "note": "now line 80; onClose closes it. Defect: a failed save's error renders on the page behind the dialog (ActionError is outside the Modal), and a stale error is not cleared on open/close"
+   }
+  ],
+  [
+   "CONTROL-14A8B30FDC3A",
+   {
+    "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+    "status": "defect",
+    "note": "Links are right (event -> /dashboard/calendar, reminder -> /dashboard/reminders) and the event time is in the family zone, but a reminder's time is printed with the en-US fmtTime in the SERVER's zone: a 6:30 PM New York reminder reads 10:30 PM on a UTC host."
+   }
+  ],
+  [
+   "CONTROL-0394C1888999",
+   {
+    "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+    "status": "defect",
+    "note": "Event -> /dashboard/calendar, reminder -> /dashboard/reminders, in time order; but a reminder's date/time uses toLocaleDateString with no timeZone, so a Thu Sep 10 9:15 PM New York reminder reads 'Sep 11, 1:15 AM' on a UTC host."
+   }
+  ],
+  [
+   "CONTROL-C364790F68C2",
+   {
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "status": "defect",
+    "note": "Generate, pending/disabled state, failure reason and retry are driven (also in 'CONTROL-C364790F68C2 a refused generate shows the route's own reason and the Generate button tries again'). Defect: in preview mode the button is stuck on 'Generating\u2026', disabled, though nothing runs."
+   }
+  ],
+  [
+   "CONTROL-31BEC792E150",
+   {
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "status": "defect",
+    "note": "Retry drives refresh of both reads (fail-again and success paths). Defect: the error state replaces the whole module with no Exit Kitchen Mode and no tab bar, so the reader cannot get back to the brief without reloading."
+   }
+  ],
+  [
+   "CONTROL-9D58500DA514",
+   {
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "status": "defect",
+    "note": "Switching and one-generate-per-tab are driven and asserted. Defect (a11y, not fixed): the selected tab is shown only by colour; no aria-pressed / aria-selected / role=tab."
+   }
+  ],
+  [
+   "CONTROL-66D767C983D2",
+   {
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "status": "defect",
+    "note": "The call-to-action renders with the tab's title and drives generate. Defect: it is handed loading=true in preview mode before any attempt (same defect as CONTROL-C364790F68C2)."
+   }
+  ],
+  [
+   "CONTROL-56F78D9A9362",
+   {
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "status": "defect",
+    "note": "Input now at line 176; typed into and its value drives the draft. Defect (minor, not fixed): it has no label or aria-label, only a hard-coded English placeholder, so its accessible name is untranslated placeholder text."
+   }
+  ],
+  [
+   "CONTROL-2A8A914C8C6F",
+   {
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "status": "defect",
+    "note": "good -> fair saved; empty choice saves null. Defect (minor, not fixed): the empty option's text 'Condition\u2026' is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-B2ACAFF06B06",
+   {
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "status": "defect",
+    "note": "Insert with every field, pending disables both buttons, 'Posted in 12s' toast, box resets; failure toast keeps the draft (second it: 'CONTROL-B2ACAFF06B06 Post now says what went wrong when the save fails, and keeps the draft to try again'). Defects: the page is not refreshed after a post, and a failed post deletes the uploaded photo but keeps it on screen and saves its dead URL on retry."
+   }
+  ],
+  [
+   "CONTROL-AB9F4556E830",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "Approve (now aria-label a11y.approve) drives decideInvestOrderAction({orderId, approve:true}), busy-disables only that order, success toast + router.refresh; refusal toasted in 'an Approve the server refuses shows its reason...'. Defect: run() has no try/catch, so a thrown action (network drop) leaves the order's buttons disabled forever and shows no error. Also hard-coded English toasts ('Approved', 'Something went wrong') and row sentence ('wants to', raw side)."
+   }
+  ],
+  [
+   "CONTROL-BDC580B81A4F",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "Reject drives decideInvestOrderAction({orderId, approve:false}); refusal toasted in 'a Reject the server refuses shows its reason'. Same run() defect as Approve (thrown action leaves buttons stuck disabled, error lost). Reject of a pending request is not treated as destructive (child can re-request)."
+   }
+  ],
+  [
+   "CONTROL-479811C3AF3B",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "onTrade -> placeInvestOrderAction({childWalletId, assetId, side, shares}) asserted with non-default asset/side/shares; sibling card (canTrade false) offers no trade. Defect: trade() clears the typed shares before the order answers, so a refused order (e.g. not enough money) loses the input; a thrown action leaves Request stuck loading with no error. 'Sent for parent approval' toast is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-7140AE267191",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "Both directions exercised and the request carries side sell then buy. Defect: the selected side is conveyed only by colour (no aria-pressed), so a screen-reader user cannot tell whether they are about to request a buy or a sell. Labels 'Buy'/'Sell' are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-C080E00093BE",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "Select located by aria-label 'Investment'; picking Rocket changes value, description, estimate and the request's assetId. Defect: an explanation fetched for the previous investment stays on screen under the newly picked investment's description."
+   }
+  ],
+  [
+   "CONTROL-C6B03CEC13E7",
+   {
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "status": "defect",
+    "note": "Typing 2.5 shows the estimate ($31.25) and enables Request; 0 disables it. Defect: the shares input has no accessible name (placeholder only, no label/aria-label)."
+   }
+  ],
+  [
+   "CONTROL-3AF056CE6382",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "status": "defect",
+    "note": "Now line 77. Driven: pending/disabled state, action call, success toast, refresh, banner gone on the server's next render; refusal and manager/plan gating in sibling its. Defects: a run that paid some rules then failed (ok:false with ranCount>0) toasts only the error and never refreshes, so paid allowances keep showing as due; a rejected action (offline) leaves the button spinning forever with no message."
+   }
+  ],
+  [
+   "CONTROL-09CAFD15AC89",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "status": "defect",
+    "note": "Now line 114 (aria-label translated via uiText.pause/resume). Pause and Resume each call the action for their own row and the row reads the other way after refresh; refusal in a sibling it. Defect: a rejected action is an unhandled rejection with no message. Minor: the label does not name the child, so every row's button reads the same."
+   }
+  ],
+  [
+   "CONTROL-9370DF77A384",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "status": "defect",
+    "note": "Now line 118. 'Set' opens an empty dialog; the edit button opens the rule's amount and cadence. Defect: the edit (pencil-only) button has no accessible name. 'Set' is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-EF8B8A4F9F53",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "status": "defect",
+    "note": "Now line 157. Submit sends id/childWalletId/amountCents/cadence, closes, toasts, refreshes; zero/blank and refused saves in a sibling it. The fields are controlled state (no name attributes), so the submit does not read FormData. Defect: a rejected save leaves Save spinning forever with no message."
+   }
+  ],
+  [
+   "CONTROL-73FFF69C3434",
+   {
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "status": "defect",
+    "note": "Now line 163. Picking biweekly (non-default) highlights it, does not submit, and is what is saved. Defect: the picked cadence is shown by colour only (no aria-pressed). Cadence words are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-A2E321186407",
+   {
+    "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+    "status": "defect",
+    "note": "delete button (line 230): deletes on one tap with no confirmation, and is display:none until hovered (unreachable on touch and by keyboard)"
+   }
+  ]
+ ]
+}

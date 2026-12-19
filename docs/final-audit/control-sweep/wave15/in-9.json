@@ -1,0 +1,40 @@
+{
+ "file": "components/modules/trust-sharing-section.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-112F500F5F11",
+   "desc": "button at line 83",
+   "then": "        <div className=\"grid gap-2 sm:grid-cols-2\">\n          {SHARING_PRESETS.map((p) => (\n            <button\n              key={p.key}\n              type=\"button\"\n              onClick={() => setPreset(p)}"
+  },
+  {
+   "id": "CONTROL-B4C4904B5C6A",
+   "desc": "SharePresetModal at line 172",
+   "then": "\n      {preset && (\n        <SharePresetModal\n          preset={preset}\n          members={members}\n          onClose={() => setPreset(null)}"
+  },
+  {
+   "id": "CONTROL-5469673ABC1D",
+   "desc": "Modal at line 229",
+   "then": "\n  return (\n    <Modal open title={tr(preset.labelKey)} description={tr(preset.descriptionKey)} onClose={onClose}>\n      <div className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('trustSharing.handingOver')}>"
+  },
+  {
+   "id": "CONTROL-10E4967474FF",
+   "desc": "Select at line 234",
+   "then": "          <Field label={tr('trustSharing.handingOver')}>\n            {(id) => (\n              <Select id={id} value={fromMemberId} onChange={(e) => setFrom(e.target.value)}>\n                {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-D05BB7B2251A",
+   "desc": "Select at line 241",
+   "then": "          <Field label={tr('trustSharing.sharingWith')}>\n            {(id) => (\n              <Select id={id} value={toMember} onChange={(e) => setTo(e.target.value)}>\n                {recipients.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-6732C30AF870",
+   "desc": "Button at line 259",
+   "then": "\n        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('trustSharing.cancel')}</Button>\n          <Button type=\"button\" onClick={share} disabled={loading || !toMember}>\n            {loading ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />}\n            {tr('trustSharing.shareAccess')}"
+  },
+  {
+   "id": "CONTROL-DDC814A4FF8B",
+   "desc": "Button at line 260",
+   "then": "        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('trustSharing.cancel')}</Button>\n          <Button type=\"button\" onClick={share} disabled={loading || !toMember}>\n            {loading ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />}\n            {tr('trustSharing.shareAccess')}\n          </Button>"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "file": "components/family/quick-add.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-706012FBF45D",
+   "desc": "button at line 79",
+   "then": "  if (!open) {\n    return (\n      <button\n        type=\"button\"\n        onClick={openForm}\n        className={cn("
+  },
+  {
+   "id": "CONTROL-1E19A9892C53",
+   "desc": "form at line 93",
+   "then": "\n  return (\n    <form\n      action={submit}\n      className=\"rounded-2xl border border-border bg-surface/60 p-4 space-y-3\"\n    >"
+  },
+  {
+   "id": "CONTROL-880B53C05559",
+   "desc": "button at line 99",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h3 className=\"text-sm font-semibold\">{title}</h3>\n        <button type=\"button\" onClick={cancelForm} aria-label={t('quickAdd.cancel')} className=\"text-muted hover:text-fg\">\n          <X className=\"h-4 w-4\" />\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-271FE57EA44A",
+   "desc": "label at line 108",
+   "then": "          const base = 'w-full rounded-2xl border border-border bg-bg px-3.5 py-2.5 text-sm outline-none transition focus:border-brand/60';\n          return (\n            <label key={f.name} htmlFor={id} className={cn('flex flex-col gap-1 text-xs text-muted', f.type === 'textarea' && 'sm:col-span-2')}>\n              <span>{f.label}{f.required && <span className=\"text-danger\"> *</span>}</span>\n              {f.type === 'textarea' ? (\n                <textarea id={id} name={f.name} required={f.required} placeholder={f.placeholder} rows={3} className={base} />"
+  },
+  {
+   "id": "CONTROL-27B376B8CD9B",
+   "desc": "textarea at line 111",
+   "then": "              <span>{f.label}{f.required && <span className=\"text-danger\"> *</span>}</span>\n              {f.type === 'textarea' ? (\n                <textarea id={id} name={f.name} required={f.required} placeholder={f.placeholder} rows={3} className={base} />\n              ) : f.type === 'select' ? (\n                <select id={id} name={f.name} required={f.required} defaultValue={f.defaultValue ?? ''} className={base}>\n                  <option value=\"\">Select\u2026</option>"
+  },
+  {
+   "id": "CONTROL-9D7634683456",
+   "desc": "select at line 113",
+   "then": "                <textarea id={id} name={f.name} required={f.required} placeholder={f.placeholder} rows={3} className={base} />\n              ) : f.type === 'select' ? (\n                <select id={id} name={f.name} required={f.required} defaultValue={f.defaultValue ?? ''} className={base}>\n                  <option value=\"\">Select\u2026</option>\n                  {(f.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}\n                </select>"
+  },
+  {
+   "id": "CONTROL-38206F3EBB3A",
+   "desc": "select at line 118",
+   "then": "                </select>\n              ) : f.type === 'member' ? (\n                <select id={id} name={f.name} required={f.required} defaultValue=\"\" className={base}>\n                  <option value=\"\">{t('quickAdd.wholeFamily')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </select>"
+  },
+  {
+   "id": "CONTROL-478608C66CEE",
+   "desc": "input at line 123",
+   "then": "                </select>\n              ) : f.type === 'checkbox' ? (\n                <input id={id} name={f.name} type=\"checkbox\" className=\"h-4 w-4 accent-brand\" />\n              ) : (\n                <input id={id} name={f.name} type={f.type ?? 'text'} required={f.required} placeholder={f.placeholder} defaultValue={f.defaultValue} className={base} />\n              )}"
+  },
+  {
+   "id": "CONTROL-E8BC2B687D98",
+   "desc": "input at line 125",
+   "then": "                <input id={id} name={f.name} type=\"checkbox\" className=\"h-4 w-4 accent-brand\" />\n              ) : (\n                <input id={id} name={f.name} type={f.type ?? 'text'} required={f.required} placeholder={f.placeholder} defaultValue={f.defaultValue} className={base} />\n              )}\n            </label>\n          );"
+  },
+  {
+   "id": "CONTROL-4C43B88FF598",
+   "desc": "button at line 133",
+   "then": "      {error && <p className=\"text-xs text-danger\" role=\"alert\">{error}</p>}\n      <div className=\"flex items-center gap-2\">\n        <button\n          type=\"submit\"\n          disabled={pending || done}\n          className=\"inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-60\""
+  }
+ ]
+}

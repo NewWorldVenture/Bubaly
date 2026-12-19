@@ -1,0 +1,65 @@
+[
+ {
+  "component": "components/marketing/exit-intent.tsx",
+  "test": "tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DC7BB45BD812",
+    "it": "CONTROL-DC7BB45BD812 a click on the scrim behind the offer dismisses it",
+    "note": "The click-to-dismiss wrapper is now a sibling aria-hidden scrim (line 187); clicking it removes the dialog and releases the scroll lock and dialog behaviour, with no conversion counted."
+   },
+   {
+    "id": "CONTROL-DA4FE7535EC0",
+    "it": "CONTROL-DA4FE7535EC0 shows once as a named modal dialog on leaving through the top, counting one impression",
+    "note": "The dialog (line 188) no longer needs stopPropagation: it has no onClick and is not inside the scrim. The test asserts aria-modal, aria-labelledby pointing to the headline h2, the body text, one impression beacon, the seen marker, and no second show on a second exit gesture."
+   },
+   {
+    "id": "CONTROL-56ACF45AF388",
+    "it": "CONTROL-56ACF45AF388 the close button is named Close and dismisses the offer without counting a conversion",
+    "note": "Line 196, located by its translated aria-label."
+   },
+   {
+    "id": "CONTROL-80486B058F29",
+    "it": "CONTROL-80486B058F29 the call-to-action link goes to the offer and counts one conversion for it",
+    "note": "Line 202: href is the offer's cta_href, and a click posts a keepalive conversion beacon for that offer id. A second test covers the translated fallback label."
+   }
+  ]
+ },
+ {
+  "component": "components/ai/ai-insight.tsx",
+  "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-3A173916550F",
+    "it": "CONTROL-3A173916550F the sparkle button is named for its kind, shows the label override, and opens the modal with a cleared slate",
+    "note": "Also driven in the icon-only and auto-generate its. Minor a11y: aria-label is always meta.label, so a label override (e.g. billing 'View insights') gives an accessible name that does not contain the visible text."
+   },
+   {
+    "id": "CONTROL-7410A6BA6156",
+    "it": "CONTROL-7410A6BA6156 the modal closes through its own onClose and reopens without the last answer",
+    "note": "Modal's own onClose invoked; dialog gone; reopen clears the answer. Closing mid-request let the old reply land after reopening (recorded defect)."
+   },
+   {
+    "id": "CONTROL-5F2CD79E7A14",
+    "it": "CONTROL-5F2CD79E7A14 the Focus field is labelled, takes a typed question, and sends it trimmed",
+    "note": "Located by its 'Focus (optional)' label; the textarea has no name (not a form field), so id/placeholder/value asserted and the typed non-default value checked in the POST body."
+   }
+  ]
+ },
+ {
+  "component": "components/family/conflict-resolver.tsx",
+  "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D64A096A1720",
+    "it": "CONTROL-D64A096A1720 shows one card per double-booking with both events, and drops a card once it is resolved or dismissed",
+    "note": "Renders two conflicts as two cards with both events, overlap, location, assignee and the quick-fix line; resolving one via Apply (onResolved) and dismissing the other (onDismiss) leaves 'All conflicts handled'."
+   },
+   {
+    "id": "CONTROL-55FDEFF95C64",
+    "it": "CONTROL-55FDEFF95C64 Dismiss hides only that card and writes nothing",
+    "note": "Named Dismiss button hides only its own card; no action or fetch call."
+   }
+  ]
+ }
+]

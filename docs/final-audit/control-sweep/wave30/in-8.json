@@ -1,0 +1,10 @@
+{
+ "file": "components/app/notification-bell.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1123DB6C29D2",
+   "desc": "Link at line 58",
+   "then": "\n  return (\n    <Link\n      href=\"/dashboard/notifications\"\n      className=\"relative inline-flex h-10 w-10 items-center justify-center rounded-full glass hover:bg-elevated focus-ring\"\n      aria-label={bellLabel(count)}"
+  }
+ ]
+}

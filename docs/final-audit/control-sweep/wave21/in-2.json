@@ -1,0 +1,25 @@
+{
+ "file": "components/wishlists/before-you-buy.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DE08C237B0F4",
+   "desc": "Button at line 119",
+   "then": "  return (\n    <>\n      <Button\n        type=\"button\"\n        variant=\"outline\"\n        size=\"sm\""
+  },
+  {
+   "id": "CONTROL-59BFC1C5C0C7",
+   "desc": "Modal at line 129",
+   "then": "      </Button>\n\n      <Modal\n        open={open}\n        onClose={() => setOpen(false)}\n        title={t('beforeYouBuy.beforeYouBuy')}"
+  },
+  {
+   "id": "CONTROL-625CDDDFB71E",
+   "desc": "ErrorState at line 145",
+   "then": "\n          {!loading && result && !result.ok && (\n            <ErrorState message={result.error} onRetry={() => void run()} />\n          )}\n\n          {!loading && advice && ("
+  },
+  {
+   "id": "CONTROL-2FF3D898B9C1",
+   "desc": "Button at line 237",
+   "then": "                  params={{ item: text, priceCents: advice.priceCents ?? null, wishId: wishId ?? null }}\n                />\n                <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={() => void run()}>\n                  {t('beforeYouBuy.checkAgain')}\n                </Button>\n              </div>"
+  }
+ ]
+}

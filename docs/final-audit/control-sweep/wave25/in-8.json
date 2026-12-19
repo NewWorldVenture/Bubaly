@@ -1,0 +1,15 @@
+{
+ "file": "components/twin/graph-completeness-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DF7E61153736",
+   "desc": "a at line 29",
+   "then": "        <div role=\"alert\" className=\"rounded-2xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm\">\n          <p className=\"text-danger\">{t('graphCompleteness.couldNotScoreWhatBubalyKnows')}</p>\n          <a href={retryHref} className=\"mt-2 inline-block font-medium text-danger underline\">\n            {t('graphCompleteness.tryAgain')}\n          </a>\n        </div>"
+  },
+  {
+   "id": "CONTROL-6DFE662D3060",
+   "desc": "a at line 66",
+   "then": "              {prompts.map((slot) => (\n                <li key={slot.key}>\n                  <a\n                    href={slot.href}\n                    className=\"inline-flex items-center rounded-full border border-border bg-surface/60 px-2.5 py-1 text-xs text-muted transition hover:bg-elevated hover:text-fg\"\n                  >"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "file": "components/concierge/autopilot-panel.tsx",
+  "test": "tests/the-autopilot-panel-sets-how-accepted-plans-run-and-approves-or-dismisses-queued-ones.test.ts",
+  "tests_passed": 8,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-D5E0F900B702", "status": "covered", "it": "CONTROL-D5E0F900B702 the header button opens and closes the panel and shows the level, the waiting count and the weekly total", "note": "Header toggle (current line 166). Opens and closes the body; header shows level badge, N waiting and the weekly completed-plan count."},
+    {"id": "CONTROL-0AF0950A8E46", "status": "covered", "it": "CONTROL-0AF0950A8E46 Try again re-reads a queue that failed to load and then shows it", "note": "Try again in the read-failure alert (current line 203). Faulted run feed read shows the alert and no queue; Try again re-reads and the queue appears."},
+    {"id": "CONTROL-2E5FD7016186", "status": "defect", "it": "CONTROL-2E5FD7016186 the dial buttons set the level through the action, show it, and roll back with the error on failure", "note": "Dial buttons (current line 216). Covered for set/rollback/no-op and non-manager disabled state ('... a member who is not a parent or guardian sees the dial disabled ...'). Defect: when the trust_policies read failed the dial showed the default 'Ask first' as in force and swallowed a tap on Ask first. Fixed in the second commit."},
+    {"id": "CONTROL-C3B0FFF33BE3", "status": "covered", "it": "CONTROL-C3B0FFF33BE3 Do it approves that queued run, toasts the outcome and re-reads the queue", "note": "Do it (current line 247). Calls executeQueuedRunAction with that row's id, toasts the summary, re-read removes it from the queue and shows it as done; refusal path in 'Do it shows the server refusal and leaves the run queued'. One-tap approve is the documented design."},
+    {"id": "CONTROL-74DA02EE0705", "status": "covered", "it": "CONTROL-74DA02EE0705 Dismiss is named, declines that queued run and removes it from the screen", "note": "Dismiss (current line 253), aria-label/title 'Dismiss'. Calls dismissQueuedRunAction with the row's id and the row leaves the screen; refusal toasted. One tap with no confirm matches the documented one-tap Approve/Dismiss queue and the approval card's Decline, so not recorded as a destructive-click defect."}
+  ],
+  "defects": [
+    {"summary": "When the Autopilot policy read fails, the panel shows the default 'Ask first' as the level in force and treats a tap on 'Ask first' as a no-op.", "evidence": "components/concierge/autopilot-panel.tsx load(): on policy.error it only logged and then setLevel(dialLevel(policy.data?.effect)) -> 'ask'; changeLevel returns early when next === level. With the live policy effect 'allow' and a refused read, the header badge and the dial both said 'Ask first' and no alert was shown."}
+  ],
+  "fixed": [
+    {"summary": "Show the Autopilot setting as unread when its read fails (no level marked, no header badge, alert 'We could not read the Autopilot setting.' with Try again; any dial level can be chosen). New key autopilotPanel.couldNotReadTheAutopilotSetting in all 7 catalogues; two tests added that failed before the fix.", "commit": "43f90731e48881b920706de30877f2003fcf4afe"}
+  ]
+}

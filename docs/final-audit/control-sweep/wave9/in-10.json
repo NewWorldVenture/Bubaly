@@ -1,0 +1,85 @@
+{
+ "file": "components/modules/tax-vault-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-30BC92731C14",
+   "desc": "ErrorState at line 91",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('taxVaultModule.couldNotLoadTaxDocuments')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-9CE701C636CF",
+   "desc": "Button at line 99",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"tax\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {t('taxVault.addDocument')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-0BB03AA31B5F",
+   "desc": "button at line 125",
+   "then": "                      </p>\n                    </div>\n                    {d.storage_path && <button onClick={() => download(d.storage_path!)} className=\"text-muted hover:text-brand-text\" aria-label={t('taxVault.download')}><Download className=\"h-4 w-4\" /></button>}\n                    <button onClick={() => remove(d)} className=\"text-muted hover:text-danger\" aria-label={t('taxVault.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                );"
+  },
+  {
+   "id": "CONTROL-88FCF02392F7",
+   "desc": "Download at line 125",
+   "then": "                      </p>\n                    </div>\n                    {d.storage_path && <button onClick={() => download(d.storage_path!)} className=\"text-muted hover:text-brand-text\" aria-label={t('taxVault.download')}><Download className=\"h-4 w-4\" /></button>}\n                    <button onClick={() => remove(d)} className=\"text-muted hover:text-danger\" aria-label={t('taxVault.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                );"
+  },
+  {
+   "id": "CONTROL-81FB8EECBBCD",
+   "desc": "button at line 126",
+   "then": "                    </div>\n                    {d.storage_path && <button onClick={() => download(d.storage_path!)} className=\"text-muted hover:text-brand-text\" aria-label={t('taxVault.download')}><Download className=\"h-4 w-4\" /></button>}\n                    <button onClick={() => remove(d)} className=\"text-muted hover:text-danger\" aria-label={t('taxVault.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                );\n              })}"
+  },
+  {
+   "id": "CONTROL-E5AD5953DE8D",
+   "desc": "Modal at line 136",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('taxVault.addTaxDocument')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('taxVault.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('taxVault.2025W2AcmeCorp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-DBD4E750C6D3",
+   "desc": "form at line 137",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('taxVault.addTaxDocument')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('taxVault.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('taxVault.2025W2AcmeCorp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.taxYear')}>{(id) => <Input id={id} type=\"number\" value={form.tax_year} onChange={(e) => setForm({ ...form, tax_year: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5154689EE678",
+   "desc": "Input at line 138",
+   "then": "        <Modal open onClose={() => setForm(null)} title={t('taxVault.addTaxDocument')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('taxVault.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('taxVault.2025W2AcmeCorp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.taxYear')}>{(id) => <Input id={id} type=\"number\" value={form.tax_year} onChange={(e) => setForm({ ...form, tax_year: e.target.value })} />}</Field>\n              <Field label={t('taxVault.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{TAX_CATEGORIES.map((c) => <option key={c} value={c}>{taxCategoryLabel(c)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E3B9B92A3C70",
+   "desc": "Input at line 140",
+   "then": "            <Field label={t('taxVault.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('taxVault.2025W2AcmeCorp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.taxYear')}>{(id) => <Input id={id} type=\"number\" value={form.tax_year} onChange={(e) => setForm({ ...form, tax_year: e.target.value })} />}</Field>\n              <Field label={t('taxVault.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{TAX_CATEGORIES.map((c) => <option key={c} value={c}>{taxCategoryLabel(c)}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-010133B579E6",
+   "desc": "Select at line 141",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.taxYear')}>{(id) => <Input id={id} type=\"number\" value={form.tax_year} onChange={(e) => setForm({ ...form, tax_year: e.target.value })} />}</Field>\n              <Field label={t('taxVault.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{TAX_CATEGORIES.map((c) => <option key={c} value={c}>{taxCategoryLabel(c)}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.amountOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-6B032350D8CB",
+   "desc": "Input at line 144",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.amountOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={t('taxVault.memberOptional')}>{(id) => <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}><option value=\"\">{t('taxVault.none')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={t('taxVault.fileOptionalStoredPrivately')}>"
+  },
+  {
+   "id": "CONTROL-C0F469F69DAD",
+   "desc": "Select at line 145",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('taxVault.amountOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={t('taxVault.memberOptional')}>{(id) => <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}><option value=\"\">{t('taxVault.none')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={t('taxVault.fileOptionalStoredPrivately')}>\n              {(id) => <input id={id} type=\"file\" onChange={(e) => setForm({ ...form, file: e.target.files?.[0] ?? null })} className=\"block w-full text-sm text-muted file:mr-2 file:rounded-lg file:border-0 file:bg-elevated file:px-3 file:py-1.5 file:text-sm\" />}"
+  },
+  {
+   "id": "CONTROL-D238CFACFA6A",
+   "desc": "input at line 148",
+   "then": "            </div>\n            <Field label={t('taxVault.fileOptionalStoredPrivately')}>\n              {(id) => <input id={id} type=\"file\" onChange={(e) => setForm({ ...form, file: e.target.files?.[0] ?? null })} className=\"block w-full text-sm text-muted file:mr-2 file:rounded-lg file:border-0 file:bg-elevated file:px-3 file:py-1.5 file:text-sm\" />}\n            </Field>\n            <Field label={t('taxVault.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-03EE24129EED",
+   "desc": "Textarea at line 150",
+   "then": "              {(id) => <input id={id} type=\"file\" onChange={(e) => setForm({ ...form, file: e.target.files?.[0] ?? null })} className=\"block w-full text-sm text-muted file:mr-2 file:rounded-lg file:border-0 file:bg-elevated file:px-3 file:py-1.5 file:text-sm\" />}\n            </Field>\n            <Field label={t('taxVault.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('taxVault.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{t('taxVault.save')}</Button>"
+  },
+  {
+   "id": "CONTROL-1646B781B184",
+   "desc": "Button at line 152",
+   "then": "            <Field label={t('taxVault.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('taxVault.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{t('taxVault.save')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-81972A770DD3",
+   "desc": "Button at line 153",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('taxVault.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{t('taxVault.save')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

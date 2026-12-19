@@ -1,0 +1,76 @@
+{
+ "file": "components/dashboard/personal-dashboard.tsx",
+ "test": "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-34AAF42E9380",
+   "status": "covered",
+   "it": "CONTROL-34AAF42E9380 each stat tile is one link, named by its value and label, to the page that count comes from, for every role",
+   "note": "StatCard Link; kid, parent and caregiver tile sets each asserted with href and value"
+  },
+  {
+   "id": "CONTROL-3E77F068D4F6",
+   "status": "covered",
+   "it": "CONTROL-3E77F068D4F6 the header Family Dashboard link switches to the family view of the same route",
+   "note": "located inside the header block, href /dashboard?view=family"
+  },
+  {
+   "id": "CONTROL-C0E086F017F0",
+   "status": "covered",
+   "it": "CONTROL-C0E086F017F0 the My Day Calendar link opens the calendar",
+   "note": "only link in the My Day panel, href /dashboard/calendar"
+  },
+  {
+   "id": "CONTROL-C91FB3371722",
+   "status": "covered",
+   "it": "CONTROL-C91FB3371722 the My Tasks View all link opens the chores page that lists the open tasks shown",
+   "note": "heading 'My Tasks'/'My Chores' is hard-coded English (recorded)"
+  },
+  {
+   "id": "CONTROL-03195DDF3757",
+   "status": "covered",
+   "it": "CONTROL-03195DDF3757 a manager's Review link opens the chores page where the submitted chore is approved",
+   "note": "manager-only panel; absent for caregiver"
+  },
+  {
+   "id": "CONTROL-9C8BEC4C9D06",
+   "status": "covered",
+   "it": "CONTROL-9C8BEC4C9D06 a kid's My Rewards Chores link opens the chores page, beside the points they can spend",
+   "note": "kid-only panel; balance 35 earned - 10 spent = 25"
+  },
+  {
+   "id": "CONTROL-4A7B1A123C00",
+   "status": "covered",
+   "it": "CONTROL-4A7B1A123C00 the Coming Up View all link opens the calendar for a member who is neither a manager nor a kid",
+   "note": "absent for a parent"
+  },
+  {
+   "id": "CONTROL-932952F9E04B",
+   "status": "covered",
+   "it": "CONTROL-932952F9E04B the quick actions are four named links to chores, calendar, assistant and the family view",
+   "note": "labels are hard-coded English (recorded)"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A chore's 'Due today' badge in My Tasks compares the UTC date of due_at with the UTC date of the family's midnight, so outside UTC a chore due later today is not marked and one due yesterday evening is",
+   "evidence": "components/dashboard/personal-dashboard.tsx: `const isToday = t.due_at ? t.due_at.slice(0, 10) === start.toISOString().slice(0, 10) : false;` For a Tokyo family at 12:00 on 13 Oct, start is 2026-10-12T15:00Z; a chore due 18:00 that day (2026-10-13T09:00Z) slices to 2026-10-13 and is not 'Due today', while one due 18:00 on 12 Oct (2026-10-12T09:00Z) is. The family dashboard already uses dayKeyInTz(new Date(t.due_at), timezone)."
+  },
+  {
+   "summary": "Hard-coded English on the personal dashboard: the 'My Tasks'/'My Chores' heading, status labels (To do / In progress / Awaiting approval / Due today), 'All caught up!', 'No chores \u2014 nice work!', 'All Day', 'Task', 'Member submitted', 'pts' and the four quick-action link names",
+   "evidence": "components/dashboard/personal-dashboard.tsx statusLabel map, My Tasks h2, approvals list item, rewards cost badge and the quick-actions array literal; a de-DE reader sees these in English"
+  },
+  {
+   "summary": "Two links with the same name 'View all' go to different pages for a caregiver/guest (My Tasks -> /dashboard/chores, Coming Up -> /dashboard/calendar), so a screen-reader link list cannot tell them apart",
+   "evidence": "both Links render tr('personalDashboard.viewAll') with no aria-label or context"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A chore's 'Due today' badge in My Tasks now compares the family-zone day of due_at with the family's today (dayKeyInTz), instead of UTC dates",
+   "commit": "8cabba3fa73f0adbd4be8f1055711be918bd8589"
+  }
+ ]
+}

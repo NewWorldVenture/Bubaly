@@ -1,0 +1,301 @@
+{
+ "CONTROL-4BC216F2E7A1": {
+  "verdict": "sound",
+  "reason": "Sound: one button per banner is enforced by only() and none for a non-manager; the press itself is driven in the sibling CONTROL-6B036B86079D it, this it only checks an onClick is present."
+ },
+ "CONTROL-3800BD4264D6": {
+  "verdict": "sound"
+ },
+ "CONTROL-6CD62A26773F": {
+  "verdict": "sound"
+ },
+ "CONTROL-14CA85D17F2F": {
+  "verdict": "sound"
+ },
+ "CONTROL-17BE4FEED361": {
+  "verdict": "sound"
+ },
+ "CONTROL-3D6C317477D0": {
+  "verdict": "sound"
+ },
+ "CONTROL-8A11D9BF643D": {
+  "verdict": "sound"
+ },
+ "CONTROL-9F80664C2FC9": {
+  "verdict": "sound"
+ },
+ "CONTROL-DCF79C078B16": {
+  "verdict": "sound"
+ },
+ "CONTROL-828181E1D651": {
+  "verdict": "sound"
+ },
+ "CONTROL-E84AA7086EBA": {
+  "verdict": "sound"
+ },
+ "CONTROL-C0FA5413682A": {
+  "verdict": "sound"
+ },
+ "CONTROL-286A651BF9DA": {
+  "verdict": "sound"
+ },
+ "CONTROL-FA7659791F52": {
+  "verdict": "sound"
+ },
+ "CONTROL-34E59B3C5B66": {
+  "verdict": "sound"
+ },
+ "CONTROL-A8870E7D80BE": {
+  "verdict": "sound"
+ },
+ "CONTROL-1CB0FA9E9D31": {
+  "verdict": "sound"
+ },
+ "CONTROL-002DAA28D845": {
+  "verdict": "sound"
+ },
+ "CONTROL-FDDF9823F66C": {
+  "verdict": "sound"
+ },
+ "CONTROL-A39215E40A8B": {
+  "verdict": "sound"
+ },
+ "CONTROL-756560B9ADAA": {
+  "verdict": "sound"
+ },
+ "CONTROL-39915E5B4D5D": {
+  "verdict": "sound",
+  "reason": "Sound for the control (real onChange, picker and saved subjectKind asserted); note the member picker half of the title is never shown in this it, only role and ai are picked."
+ },
+ "CONTROL-ABFA24F9F3D1": {
+  "verdict": "sound"
+ },
+ "CONTROL-AAFB9174BB7D": {
+  "verdict": "sound"
+ },
+ "CONTROL-5AEC66FAF285": {
+  "verdict": "sound"
+ },
+ "CONTROL-B27EFC28CACC": {
+  "verdict": "sound"
+ },
+ "CONTROL-EFADFCD77E1A": {
+  "verdict": "sound"
+ },
+ "CONTROL-54DAEDEBBF1D": {
+  "verdict": "sound",
+  "reason": "Sound for the control (field located by label, name checked, value read by the real handler); note the title clause \"blank leaves no ceiling\" is not submitted in this it, only the default value is read."
+ },
+ "CONTROL-A92D1411B4D6": {
+  "verdict": "sound"
+ },
+ "CONTROL-A1F9517A114F": {
+  "verdict": "sound"
+ },
+ "CONTROL-010FF78B3568": {
+  "verdict": "sound"
+ },
+ "CONTROL-D8FD3FAB13B4": {
+  "verdict": "sound"
+ },
+ "CONTROL-2F158E9CBEC8": {
+  "verdict": "sound"
+ },
+ "CONTROL-31B89A574783": {
+  "verdict": "sound"
+ },
+ "CONTROL-9497AD78C8B1": {
+  "verdict": "sound"
+ },
+ "CONTROL-B281B53F8CA5": {
+  "verdict": "sound"
+ },
+ "CONTROL-0C000EFE7843": {
+  "verdict": "sound"
+ },
+ "CONTROL-F93F767189B0": {
+  "verdict": "sound"
+ },
+ "CONTROL-E4B4CAE54736": {
+  "verdict": "sound"
+ },
+ "CONTROL-6A02272FB052": {
+  "verdict": "sound"
+ },
+ "CONTROL-F270257ACFDD": {
+  "verdict": "sound"
+ },
+ "CONTROL-00BEEA16D76B": {
+  "verdict": "sound"
+ },
+ "CONTROL-56FE64A4C4D9": {
+  "verdict": "sound"
+ },
+ "CONTROL-0146238CDE24": {
+  "verdict": "sound"
+ },
+ "CONTROL-097A34AE6321": {
+  "verdict": "sound"
+ },
+ "CONTROL-31F96F362A68": {
+  "verdict": "sound"
+ },
+ "CONTROL-ADD56CC31171": {
+  "verdict": "sound"
+ },
+ "CONTROL-7B6DD8B1378B": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5BF794958A0": {
+  "verdict": "sound"
+ },
+ "CONTROL-932D2D2815DF": {
+  "verdict": "sound"
+ },
+ "CONTROL-F8CDFBBEB332": {
+  "verdict": "sound"
+ },
+ "CONTROL-3166E0721659": {
+  "verdict": "sound"
+ },
+ "CONTROL-08D9E9B16F9A": {
+  "verdict": "sound"
+ },
+ "CONTROL-D8CE663304C8": {
+  "verdict": "sound"
+ },
+ "CONTROL-2A31F5BAE647": {
+  "verdict": "sound"
+ },
+ "CONTROL-87A1304C1C65": {
+  "verdict": "sound"
+ },
+ "CONTROL-D43825A918BE": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6BC93D33532": {
+  "verdict": "sound"
+ },
+ "CONTROL-31848134482B": {
+  "verdict": "sound"
+ },
+ "CONTROL-6828B9E3AD3F": {
+  "verdict": "sound"
+ },
+ "CONTROL-516ED2240B27": {
+  "verdict": "sound"
+ },
+ "CONTROL-F40BA04ED950": {
+  "verdict": "sound"
+ },
+ "CONTROL-9116FA59F1A3": {
+  "verdict": "sound"
+ },
+ "CONTROL-974244544C37": {
+  "verdict": "sound"
+ },
+ "CONTROL-4F31443D234A": {
+  "verdict": "sound"
+ },
+ "CONTROL-8F2FDF2CF2BA": {
+  "verdict": "sound"
+ },
+ "CONTROL-D14190EE4116": {
+  "verdict": "sound",
+  "reason": "Sound for the control (typed through its own onChange, row and card asserted); note \"is required\" in the title is not asserted in this it (the empty-title refusal is asserted in the CONTROL-4F31443D234A it)."
+ },
+ "CONTROL-EC32E69105A9": {
+  "verdict": "sound"
+ },
+ "CONTROL-EC5F848A2855": {
+  "verdict": "sound"
+ },
+ "CONTROL-57141E1394E8": {
+  "verdict": "sound"
+ },
+ "CONTROL-0C7719F6FF25": {
+  "verdict": "sound"
+ },
+ "CONTROL-E9BD7DDD690F": {
+  "verdict": "sound"
+ },
+ "CONTROL-36A5734039E3": {
+  "verdict": "sound"
+ },
+ "CONTROL-891E9F464511": {
+  "verdict": "sound"
+ },
+ "CONTROL-358677E0D370": {
+  "verdict": "sound"
+ },
+ "CONTROL-B685DEE28665": {
+  "verdict": "sound"
+ },
+ "CONTROL-DF8FCA4B690E": {
+  "verdict": "sound"
+ },
+ "CONTROL-33F631C8A240": {
+  "verdict": "sound"
+ },
+ "CONTROL-7FBD3142B1AD": {
+  "verdict": "sound",
+  "reason": "Sound for the control (typed through its own onChange, row and card asserted); note \"is required\" in the title is not asserted in this it (the empty-title refusal is asserted in the CONTROL-33F631C8A240 it)."
+ },
+ "CONTROL-79FC25783765": {
+  "verdict": "sound"
+ },
+ "CONTROL-4C62F1C902EB": {
+  "verdict": "sound"
+ },
+ "CONTROL-18D494CE61C0": {
+  "verdict": "sound"
+ },
+ "CONTROL-0C938DEC75F3": {
+  "verdict": "sound"
+ },
+ "CONTROL-16A321351D6E": {
+  "verdict": "sound"
+ },
+ "CONTROL-5A58A16322EE": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC003A8C0B5B": {
+  "verdict": "sound"
+ },
+ "CONTROL-D90652B65F32": {
+  "verdict": "sound"
+ },
+ "CONTROL-D29D80AF27E1": {
+  "verdict": "sound"
+ },
+ "CONTROL-3B352524ACC2": {
+  "verdict": "sound"
+ },
+ "CONTROL-66974F779A5F": {
+  "verdict": "sound"
+ },
+ "CONTROL-A168AED83376": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC1D156B0A7B": {
+  "verdict": "sound"
+ },
+ "CONTROL-DEA6A8CE3B58": {
+  "verdict": "sound"
+ },
+ "CONTROL-C8F78F6A4877": {
+  "verdict": "sound"
+ },
+ "CONTROL-98A926F4729D": {
+  "verdict": "sound"
+ },
+ "CONTROL-97AD0A2DE8F4": {
+  "verdict": "sound"
+ },
+ "CONTROL-87B6EF294288": {
+  "verdict": "sound"
+ },
+ "CONTROL-26C0EF50D3EF": {
+  "verdict": "sound"
+ }
+}

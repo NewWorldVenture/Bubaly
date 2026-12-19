@@ -1,0 +1,62 @@
+{
+ "CONTROL-2E5FD7016186": {
+  "test": "tests/the-autopilot-panel-sets-how-accepted-plans-run-and-approves-or-dismisses-queued-ones.test.ts",
+  "status": "defect",
+  "note": "Dial buttons (current line 216). Covered for set/rollback/no-op and non-manager disabled state ('... a member who is not a parent or guardian sees the dial disabled ...'). Defect: when the trust_policies read failed the dial showed the default 'Ask first' as in force and swallowed a tap on Ask first. Fixed in the second commit."
+ },
+ "CONTROL-C2199F7AD72D": {
+  "test": "tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts",
+  "status": "defect",
+  "note": "Tier buttons covered (aria-pressed, data-review-plan, price text, onConfirm with switched plan; fieldset locked while pending/syncPending). Defect: in one-plan mode the picker still offers a 'Family Basic' button that is not sold and is a dead no-op (stripePlanFor(1) maps to plus), names the plan 'Family+' instead of 'Bubaly', and a basic_* URL hint is confirmed as Basic."
+ },
+ "CONTROL-C444524F5FFA": {
+  "test": "tests/the-value-comparison-card-weighs-a-households-completed-plans-against-its-plan-price.test.ts",
+  "status": "not_exercisable",
+  "note": "Native <details>/<summary> disclosure with no handler; the DOM-less harness cannot toggle it. The named it asserts the summary is the details' first child, its translated title, focus-ring, and the method, price-method and undated(0) notes it discloses."
+ },
+ "CONTROL-AA569E839DF0": {
+  "test": "tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts",
+  "status": "defect",
+  "note": "Result button (now line 270): hover highlight, navigate, Ask Bubaly (request body with page module, busy disable, redirect, refusal toast, short answer toast) and capture (row saved, Undo deletes, failure toast) all covered across six its. Defects in what the row/answer shows: a record's timestamp date is shown as its UTC day, and a long inline answer is cut to 160 chars in a toast with no way to read the rest."
+ },
+ "CONTROL-64C5B194FCCE": {
+  "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+  "status": "defect",
+  "note": "Row's Link branch (now line 61). Every row link is named and points at an existing route; the AI Engine row, however, links every member to /admin/ai, the site-admin console, which redirects non-super-admins to /dashboard."
+ },
+ "CONTROL-66F2FC3B4F17": {
+  "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+  "status": "defect",
+  "note": "Switch (now line 154) toggles and saves; but its state is seeded once from useTheme's pre-load default ('dark'), so a saved 'light' (or 'system' on a light OS) shows the switch on/'Dark Mode' while the app is light, and the first tap does nothing visible. Its 'Dark Mode'/'Light Mode' text is hard-coded English."
+ },
+ "CONTROL-421B30E9C497": {
+  "test": "tests/the-outcomes-launcher-picks-a-goal-shows-its-steps-and-hands-it-to-bubaly.test.ts",
+  "status": "defect",
+  "note": "Covered for the single-launch path (POST body text/context/idempotency key, disabled+loading while filing, result line). Defect: one shared launch state for all outcomes, so a second outcome's in-flight launch is overwritten when the first one answers (button re-enabled mid-flight, duplicate request possible, first outcome's result lost later)."
+ },
+ "CONTROL-CDF47709DF1A": {
+  "test": "tests/the-financial-copilot-lets-a-parent-clear-its-money-insights-and-open-each-week-of-the-forecast.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted (action args, card removed, restored with alert on transport failure, all-caught-up line). Defect: one tap permanently clears a household-wide advisory with no confirmation."
+ },
+ "CONTROL-12D1A6E664E8": {
+  "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+  "status": "defect",
+  "note": "Achieved! (now line 141) is driven for success (action args, pending spinner + disabled siblings, toast, refresh, screen moves rung to Achieved) and refusal. Defect: it is offered to a child/teen viewer, who can reach this page from Behavior, and every tap is refused by the server ('Only a parent can move the ladder'). Also every row's button is named just 'Achieved!' (no skill in the accessible name)."
+ },
+ "CONTROL-0A1A60FC21C0": {
+  "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+  "status": "defect",
+  "note": "Skip (now line 147) named 'Skip <title>'; driven for success and refusal. Defects: one tap, no confirmation, and a skipped rung disappears from the page permanently (no list or undo); also offered to child/teen viewers whom the server refuses."
+ },
+ "CONTROL-C281AA79D7F8": {
+  "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+  "status": "defect",
+  "note": "Start (now line 180) driven for success (startMilestoneAction(kid.id, title), pending, toast, refresh, screen shows rung in progress and drops the suggestion) and refusal. Defect: offered to child/teen viewers whom the server always refuses. Every suggestion's button is named only 'Start'."
+ },
+ "CONTROL-99159BA972FD": {
+  "test": "tests/the-household-queue-ranks-what-arrived-and-files-a-message-with-bubaly.test.ts",
+  "status": "defect",
+  "note": "Success, refusal, pending/disabled state and stable submission id are covered. Defect: if the server action rejects (transport failure), handleIt has no try/finally, so busyId never clears: every Handle it button stays disabled with a spinner and no error is shown."
+ }
+}

@@ -1,0 +1,180 @@
+[
+ {
+  "component": "components/settings/security-panel.tsx",
+  "test": "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EC34EE357A76",
+    "it": "CONTROL-EC34EE357A76 a failed read shows Supabase's refusal with a Try again that re-reads and then shows the real state",
+    "note": "Now line 181. Failed listFactors shows the alert with Supabase's message and couldNotLoad, no fake 'Not set up'; its Try again re-reads and the card then shows Not set up."
+   },
+   {
+    "id": "CONTROL-A323FCED80A7",
+    "it": "CONTROL-A323FCED80A7 each Remove opens the removal dialog for its own authenticator",
+    "note": "Now line 216. Two verified factors; the second row's Remove opens the dialog and its confirm unenrols factor-tablet, not the first."
+   },
+   {
+    "id": "CONTROL-C3C4F31C02C9",
+    "it": "CONTROL-C3C4F31C02C9 a refused enrolment shows Supabase's words and its Try again enrols again",
+    "note": "Now line 223. mfa_totp_enroll_not_enabled shows errorNotEnabled + Supabase's words, no QR; the notice's Try again calls enroll again and the QR appears."
+   },
+   {
+    "id": "CONTROL-AE4C9282FA83",
+    "it": "CONTROL-AE4C9282FA83 Set up authenticator enrols a TOTP factor named for today and shows its QR code and key",
+    "note": "Now line 228. Asserts enroll args (friendlyName 'Bubaly 2026-12-18' at 23:30 UTC), spinner/disabled while in flight, QR src/alt and key. Second it covers the 'Start again' label for a pending factor, which unenrols the stale factor before enrolling."
+   },
+   {
+    "id": "CONTROL-45AAC68988F9",
+    "it": "CONTROL-45AAC68988F9 Copy key puts the setup key on the clipboard and says so",
+    "note": "Now line 254. aria-label 'Copy key'; clipboard.writeText(secret) and 'Key copied' toast."
+   },
+   {
+    "id": "CONTROL-ABBB5619BEC5",
+    "it": "CONTROL-ABBB5619BEC5 typing the six-digit code verifies the new factor and the card then reads enrolled",
+    "note": "Now line 261. Real OtpInput typed digit by digit; auto-verify calls challengeAndVerify(factorId, code), toast, card reads enrolled + stepped up and lists the factor. Wrong-code case in a second it: alert, boxes cleared, factor still unverified."
+   },
+   {
+    "id": "CONTROL-C93169AB440B",
+    "it": "CONTROL-C93169AB440B Verify and turn on stays off until six digits are in and cannot send a second verification while one is in flight",
+    "note": "Now line 265. Disabled with 0 and 5 digits; spins while the auto-verify runs, and a click then sends no second challengeAndVerify. OtpInput's onComplete always verifies as the 6th digit lands, so the enabled-and-idle click path is not reachable by typing."
+   },
+   {
+    "id": "CONTROL-ED5D9D734540",
+    "it": "CONTROL-ED5D9D734540 Cancel during setup discards the unfinished factor and returns to Set up",
+    "note": "Now line 266. unenroll(new factor id); QR gone; card re-reads Not set up with no pending notice; Set up is back."
+   },
+   {
+    "id": "CONTROL-A1030E8F809C",
+    "it": "CONTROL-A1030E8F809C the removal dialog asks for a code only when the session has not stepped up",
+    "note": "Now line 278. aal1 with a verified factor: code group present, confirm disabled; aal2: no code group, confirm enabled. The aal2 dialog still tells the user to enter a code: recorded as a defect."
+   },
+   {
+    "id": "CONTROL-D3FAD7F7EEE2",
+    "it": "CONTROL-D3FAD7F7EEE2 closing the removal dialog dismisses it and removes nothing",
+    "note": "Now line 324. Invokes the Modal's own onClose; dialog gone, no unenroll. Its onClose is not blocked while a removal is in flight: recorded as a defect."
+   },
+   {
+    "id": "CONTROL-213B61563231",
+    "it": "CONTROL-213B61563231 typing a current code in the dialog steps up, removes that authenticator and the list drops it",
+    "note": "Now line 329. challengeAndVerify then unenroll for factor-tablet, toast, dialog gone, list keeps only Work phone. Wrong-code case in a second it: alert, boxes cleared, nothing removed."
+   },
+   {
+    "id": "CONTROL-D4B0C553C4F4",
+    "it": "CONTROL-D4B0C553C4F4 Cancel in the dialog closes it and removes nothing",
+    "note": "Now line 334. type=button, enabled; click closes the dialog, no unenroll, both factors still listed."
+   },
+   {
+    "id": "CONTROL-6C5BB4902BD3",
+    "it": "CONTROL-6C5BB4902BD3 Remove authenticator in a stepped-up session removes that factor, spins while it runs and the list drops it",
+    "note": "Now line 335. type=button; spinner and Cancel disabled in flight; unenroll(factor-phone) once, no challenge; toast; list drops Work phone. Refusal case in a second it: dialog stays with Supabase's words, factor still listed."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/quick-post.tsx",
+  "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5FA3FE7EB277",
+    "it": "CONTROL-5FA3FE7EB277 CONTROL-56F78D9A9362 CONTROL-C2D0CB60C3EA typing one sentence and pressing Draft it fills the whole listing",
+    "note": "Form now at line 172. Submitted empty and whitespace-only (refused with the describe-it-first toast, no draft) and with a sentence (draft opens with title, kind, category, condition, price, description, chips, stopwatch)."
+   },
+   {
+    "id": "CONTROL-C2D0CB60C3EA",
+    "it": "CONTROL-5FA3FE7EB277 CONTROL-56F78D9A9362 CONTROL-C2D0CB60C3EA typing one sentence and pressing Draft it fills the whole listing",
+    "note": "Draft it button now at line 183; asserted type=submit, inside the form, named 'Draft it'."
+   },
+   {
+    "id": "CONTROL-BC3235E79002",
+    "it": "CONTROL-BC3235E79002 the Title box renames the listing, and a blank title is refused",
+    "note": "Located by aria-label Title; blank refused with toast, typed title saved trimmed."
+   },
+   {
+    "id": "CONTROL-62089641522A",
+    "it": "CONTROL-62089641522A the photo picker uploads a picture, shows it, and the listing is posted with it",
+    "note": "Real PhotoUpload: file picked, object stored under the user's folder, preview shown, photo_url saved with the listing."
+   },
+   {
+    "id": "CONTROL-ABE9D22FB2D6",
+    "it": "CONTROL-ABE9D22FB2D6 the Listing type picker turns a sale into a free listing with no price",
+    "note": "sell -> free hides the Price box, shows No price, hides the suggestion, saves kind free with price_cents 0."
+   },
+   {
+    "id": "CONTROL-9FC67104E332",
+    "it": "CONTROL-9FC67104E332 the Category picker files the listing under another category",
+    "note": "toys -> sports saved; suggestion follows the category."
+   },
+   {
+    "id": "CONTROL-FF7806662FF6",
+    "it": "CONTROL-FF7806662FF6 the Price box takes a typed price and the listing is posted at it",
+    "note": "inputMode decimal; 55.25 saved as 5525 cents."
+   },
+   {
+    "id": "CONTROL-000F85EB3379",
+    "it": "CONTROL-000F85EB3379 the price suggestion puts the family's comparable price in the Price box",
+    "note": "Comparables from this family only ($40 median; another family's $5 rows ignored); click puts 40 in the box, hides the suggestion, saves 4000."
+   },
+   {
+    "id": "CONTROL-BDAB1136A39F",
+    "it": "CONTROL-BDAB1136A39F the Description box rewrites the description, and an empty one posts none",
+    "note": "Typed description saved; whitespace saves null."
+   },
+   {
+    "id": "CONTROL-84068094B85F",
+    "it": "CONTROL-84068094B85F Start over throws the draft away, deletes the uploaded photo and posts nothing",
+    "note": "Draft cleared, composer empty, stopwatch gone, uploaded object deleted, nothing inserted. Discards only an unsaved draft, so no confirm is required."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/care-module.tsx",
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-404044249A1B",
+    "it": "CONTROL-404044249A1B the header \"Log care\" button opens a new entry for the selected member",
+    "note": "Header button opens the dialog titled 'Log care \u00b7 Ada' with type check_in and the When box prefilled."
+   },
+   {
+    "id": "CONTROL-5D81438C7A36",
+    "it": "CONTROL-5D81438C7A36 a recipient chip switches whose care the log shows",
+    "note": "Two members with different entries; clicking Ben's chip swaps the timeline and the new-entry title."
+   },
+   {
+    "id": "CONTROL-111C7536044B",
+    "it": "CONTROL-111C7536044B the empty log's \"Log care\" button opens a new entry for that member",
+    "note": "Empty state for Ben carries its own Log care button, distinct from the header's; it opens 'Log care \u00b7 Ben'."
+   },
+   {
+    "id": "CONTROL-3A1DE723488B",
+    "it": "CONTROL-3A1DE723488B closing the entry dialog dismisses it without saving",
+    "note": "Invokes the Modal's own onClose; dialog gone, nothing written."
+   },
+   {
+    "id": "CONTROL-2B543F08637F",
+    "it": "CONTROL-2B543F08637F the Type select sets what kind of care is saved",
+    "note": "Located by label; non-default 'appointment' saved. Fields are controlled (no name attribute; save() reads state, not FormData)."
+   },
+   {
+    "id": "CONTROL-FD792E86C7BE",
+    "it": "CONTROL-FD792E86C7BE the When box saves the reading on the family's clock",
+    "note": "datetime-local 15:00 for a New York family saved as 19:00Z in all three device zones."
+   },
+   {
+    "id": "CONTROL-62F36BEE4074",
+    "it": "CONTROL-62F36BEE4074 the Well-being select saves the rating as a number",
+    "note": "Default is '' (not rated); '2' saved as the number 2."
+   },
+   {
+    "id": "CONTROL-D4943DDD0ADF",
+    "it": "CONTROL-D4943DDD0ADF the Notes box saves the note, trimmed",
+    "note": "Padded note saved trimmed."
+   },
+   {
+    "id": "CONTROL-9759D24B3BA2",
+    "it": "CONTROL-9759D24B3BA2 Cancel closes the dialog and saves nothing",
+    "note": "Cancel is type=button; closes the dialog with no write."
+   }
+  ]
+ }
+]

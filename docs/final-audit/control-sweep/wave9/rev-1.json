@@ -1,0 +1,230 @@
+[
+ {
+  "component": "components/modules/assistant-module.tsx",
+  "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DC7016178372",
+    "it": "CONTROL-DC7016178372 a suggestion chip above the thread sends its own sentence, each chip a different one",
+    "note": "Two different chips are tapped and each posts its own sentence to /api/ai; the member bubble is on screen. Note: unlike the popular cards, chips are not disabled while a reply is pending (the tap is silently ignored)."
+   },
+   {
+    "id": "CONTROL-46597CC81E90",
+    "it": "CONTROL-46597CC81E90 on a phone, a result chip in the thread opens the Plan tab with its own card highlighted",
+    "note": "Two chips, two cards: each chip switches the phone to Plan and rings its own card. A second it covers the desktop (highlight, no pane change)."
+   },
+   {
+    "id": "CONTROL-344F7CC5EC3F",
+    "it": "CONTROL-344F7CC5EC3F a popular-request card sends its own prompt as the member\u2019s message",
+    "note": "All five cards located by title; the grocery card posts its own prompt, which differs from the first card\u2019s."
+   },
+   {
+    "id": "CONTROL-6219ED1C910B",
+    "it": "CONTROL-6219ED1C910B the Voice settings button opens the voice menu and closes it again, and Escape closes it too",
+    "note": "aria-label, aria-expanded and the menu toggled open/closed; Escape closes it."
+   },
+   {
+    "id": "CONTROL-C8EFDF97AB9D",
+    "it": "CONTROL-C8EFDF97AB9D a click away from the voice menu closes it and leaves the voice mode as it was",
+    "note": "The click-away layer closes the menu and the stored mode is untouched."
+   },
+   {
+    "id": "CONTROL-4B5300875AC0",
+    "it": "CONTROL-4B5300875AC0 a voice mode is kept on this device, closes the menu, and decides whether the next reply is spoken",
+    "note": "Each of the three modes is picked: localStorage value, menu closed, next reply spoken or not, Text only stops speech. Note: labels and hints come from VOICE_MODES in lib/ai/voice.ts in hard-coded English, and the current mode is not exposed to assistive tech (no aria-pressed/checked)."
+   },
+   {
+    "id": "CONTROL-1854A93B6668",
+    "it": "CONTROL-1854A93B6668 New chat, named for what it does, leaves the thread for a fresh conversation with an empty box",
+    "note": "Accessible name, thread replaced by the welcome, draft cleared, a new conversation id stored and used by the next request."
+   },
+   {
+    "id": "CONTROL-66736E4FB505",
+    "it": "CONTROL-66736E4FB505 on a phone, Chat | Plan | Context show one pane at a time and Plan counts the cards not yet looked at",
+    "note": "All three tabs clicked; exactly one panel shown each time; the Plan badge counts unseen cards and clears once Plan is opened. See defects: on a phone the Chat tab shows the welcome INSTEAD of the conversation pane, so saved chats cannot be reached before a message is sent."
+   },
+   {
+    "id": "CONTROL-DD5FD52FF750",
+    "it": "CONTROL-DD5FD52FF750 the conversation pane lists only this member\u2019s saved chats, and opening one shows that chat\u2019s own messages and results",
+    "note": "Driven on the desktop column: list disclosure, open one of two chats (different messages each), plus four more its with the same id: resume on reload, rename (cancel / refused / saved and shown), delete (declined / refused / deleted and removed from the list / deleting the open chat), New chat, More chats and list retry. Notes: delete asks through native window.confirm with a generic sentence and rename through window.prompt, not the shared useConfirm; \"N saved\" and \"New\" are hard-coded English."
+   },
+   {
+    "id": "CONTROL-FB8E1F3A3D37",
+    "it": "CONTROL-FB8E1F3A3D37 the result pane shows each turn\u2019s cards under the request that made them, and a card\u2019s follow-up is sent as a new message",
+    "note": "Empty state, cards grouped under their request, the second of three Swap buttons posts its own day. A second it checks canDecide reaches the approval card for a parent and not for a child (the shared ApprovalCard itself is stubbed: it calls server actions)."
+   },
+   {
+    "id": "CONTROL-97FFB8A0591A",
+    "it": "CONTROL-97FFB8A0591A the context rail counts the family\u2019s day, lists what is coming up, and a Try asking prompt is sent from the Chat tab",
+    "note": "Counts from the database (family-scoped), upcoming events in the family zone, a Try asking prompt sent and the phone returned to Chat. A second it covers the failed read and its retry. The calendar read (lib/calendar/assistant-rail) is mocked as a data boundary."
+   },
+   {
+    "id": "CONTROL-5C10D96ECC62",
+    "it": "CONTROL-5C10D96ECC62 the microphone records on one tap, and on the next sends what was said as the member\u2019s message",
+    "note": "Real MicButton and useVoice over a fake MediaRecorder and transcribe route: tap, listening banner, tap, transcript posted as the message. A second it checks it is disabled while a reply is pending."
+   },
+   {
+    "id": "CONTROL-B0D48572DA2E",
+    "it": "CONTROL-B0D48572DA2E a microphone problem is said beside the composer, and its Dismiss button clears it",
+    "note": "A denied microphone produces the banner; Dismiss (aria-label) removes it."
+   },
+   {
+    "id": "CONTROL-027100B9B141",
+    "it": "CONTROL-027100B9B141 Stop speaking appears while a reply is read aloud and silences it",
+    "note": "Appears while the reply is spoken, cancels speech, disappears."
+   },
+   {
+    "id": "CONTROL-66D22605D694",
+    "it": "CONTROL-66D22605D694 the welcome Send button stays off until there is something to send, then posts it and the saved chat appears in the list",
+    "note": "type=button, disabled for empty and whitespace-only drafts, posts the trimmed text, and the saved chat appears in the list."
+   },
+   {
+    "id": "CONTROL-BFCE616AF1FE",
+    "it": "CONTROL-BFCE616AF1FE the docked Send button posts the message, locks the composer while Bubaly answers, and Stop ends the wait",
+    "note": "Disabled when empty, posts, composer locked and thinking shown while pending, Stop aborts the request and unlocks."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/gift-view.tsx",
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7C0036E7B918",
+    "it": "CONTROL-7C0036E7B918 the header New Gift Link button opens the New Gift Link dialog",
+    "note": "Now at line 56. Hidden when canManage is false (separate it)."
+   },
+   {
+    "id": "CONTROL-160E18D4AB99",
+    "it": "CONTROL-160E18D4AB99 with no links yet, the empty state explains and its own New Gift Link button opens the dialog",
+    "note": "Now at line 88."
+   },
+   {
+    "id": "CONTROL-5CF84CF3FBA0",
+    "it": "CONTROL-5CF84CF3FBA0 the New Gift Link dialog closes by its own close and leaves the page as it was",
+    "note": "Now at line 95. Modal onClose invoked, dialog gone, reopens."
+   },
+   {
+    "id": "CONTROL-3B9A5F62FEA3",
+    "it": "CONTROL-3B9A5F62FEA3 Show QR code opens that link\u2019s QR, encoding its full address",
+    "note": "Now at line 123. Two links, each button opens its own link."
+   },
+   {
+    "id": "CONTROL-5D8F97CA39B4",
+    "it": "CONTROL-5D8F97CA39B4 the QR dialog closes by its own close",
+    "note": "Now at line 132."
+   },
+   {
+    "id": "CONTROL-4C7AD3B5A8DD",
+    "it": "CONTROL-4C7AD3B5A8DD the New Gift Link dialog is titled, holds the four fields, and closes itself once the link is created",
+    "note": "Now at line 177. Modal onClose invoked, dialog gone."
+   },
+   {
+    "id": "CONTROL-BF00D40B99CD",
+    "it": "CONTROL-BF00D40B99CD submitting the form creates the link for the first child with the default amounts, says so, closes and refreshes",
+    "note": "Now at line 178. Refusal path in a second it."
+   },
+   {
+    "id": "CONTROL-2ED740D2E82B",
+    "it": "CONTROL-2ED740D2E82B For which child? offers every child wallet and the link is created for the one picked",
+    "note": "Now at line 184. Controlled select (no name); second child picked via onChange."
+   },
+   {
+    "id": "CONTROL-1E30F6EF6969",
+    "it": "CONTROL-1E30F6EF6969 Occasion offers None and the four occasions, and the one picked is saved with the link",
+    "note": "Now at line 189. Located by label, name asserted, non-default value."
+   },
+   {
+    "id": "CONTROL-81251A7FCBA1",
+    "it": "CONTROL-81251A7FCBA1 Suggested amounts starts at 25, 50, 100 and the dollars typed are saved as sorted cents",
+    "note": "Now at line 194."
+   },
+   {
+    "id": "CONTROL-B508EC695749",
+    "it": "CONTROL-B508EC695749 Message to share is optional, and what is typed is saved trimmed",
+    "note": "Now at line 195."
+   },
+   {
+    "id": "CONTROL-6A390D0A2438",
+    "it": "CONTROL-6A390D0A2438 Cancel closes the dialog without creating a link",
+    "note": "Now at line 199."
+   },
+   {
+    "id": "CONTROL-DC4E48FB7319",
+    "it": "CONTROL-DC4E48FB7319 Create Link is the form\u2019s submit, and is busy while the link is being created",
+    "note": "Now at line 200. type=submit asserted; disabled with no child wallets in a second it."
+   }
+  ]
+ },
+ {
+  "component": "components/auto/service-client.tsx",
+  "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D775717F1D70",
+    "it": "CONTROL-D775717F1D70 the Log service button in the header opens a blank Log a service dialog",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-CF41C1C3A101",
+    "it": "CONTROL-CF41C1C3A101 the Log service button in the empty state opens the Log a service dialog when nothing is logged yet",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-1EC42943CFE6",
+    "it": "CONTROL-1EC42943CFE6 the dialog closes through its own close control without saving anything",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-F87C7E538483",
+    "it": "CONTROL-F87C7E538483 the What was done field is required and is saved as the service title",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-45D6B57A1898",
+    "it": "CONTROL-45D6B57A1898 the Vehicle picker offers each of the family\u2019s vehicles and saves the one picked",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-945341176E78",
+    "it": "CONTROL-945341176E78 the Date field starts on the family\u2019s today and saves the date picked",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-A02DFD09DD77",
+    "it": "CONTROL-A02DFD09DD77 the Provider field is saved as the provider",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-337100CB8DD6",
+    "it": "CONTROL-337100CB8DD6 the Mileage field is a number that cannot go below zero, saved as the odometer reading",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-50C9550E2CA1",
+    "it": "CONTROL-50C9550E2CA1 the Next due (date) field is saved as the next due date",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-F6B1AADDC8FE",
+    "it": "CONTROL-F6B1AADDC8FE the Next due (mileage) field is a number that cannot go below zero, saved as the next due mileage",
+    "note": "Located by label, name asserted, non-default value saved. Minor: no min, a negative next-due mileage is accepted by the field."
+   },
+   {
+    "id": "CONTROL-09D5E6D1F699",
+    "it": "CONTROL-09D5E6D1F699 the Notes box is saved as the description",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-0F8EBFDF130D",
+    "it": "CONTROL-0F8EBFDF130D the Cancel button closes the dialog without saving",
+    "note": "Driven through the real component; outcome asserted."
+   },
+   {
+    "id": "CONTROL-2755E4AA05C3",
+    "it": "CONTROL-2755E4AA05C3 the Save button is the form\u2019s submit, and is busy and disabled while a save is in flight",
+    "note": "Driven through the real component; outcome asserted."
+   }
+  ]
+ }
+]

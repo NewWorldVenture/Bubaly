@@ -1,0 +1,76 @@
+{
+ "file": "components/auth/signup-form.tsx",
+ "test": "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EA8C05AD98B0",
+   "status": "covered",
+   "it": "CONTROL-EA8C05AD98B0 Back to sign in on the check-your-email screen keeps the invitation destination",
+   "note": "Now a plain <a> (was Link); href keeps the redirect."
+  },
+  {
+   "id": "CONTROL-E16A93B038A0",
+   "status": "covered",
+   "it": "CONTROL-E16A93B038A0 the phone sign-up form opens in place of the choices and its Back control brings the choices back",
+   "note": "Real PhoneAuth rendered; its Back button invokes the form's onBack."
+  },
+  {
+   "id": "CONTROL-64F6D0A181CB",
+   "status": "covered",
+   "it": "CONTROL-64F6D0A181CB Continue with phone opens the phone sign-up, and its Back returns focus to that button",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-86A8B5905D82",
+   "status": "covered",
+   "it": "CONTROL-86A8B5905D82 Continue with email swaps the choices for the name, email and password form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0EBAC7C4D62C",
+   "status": "covered",
+   "it": "CONTROL-0EBAC7C4D62C Continue without email opens the phone sign-up and Back returns focus to it, not the phone button",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6A16625C3448",
+   "status": "covered",
+   "it": "CONTROL-6A16625C3448 CONTROL-0B2F397BA1FE Create account submits the form, shows the pending state, and sends the new family to onboarding",
+   "note": "Also: validation errors shown per field, and a refused signup toasts and stays usable (separate its)."
+  },
+  {
+   "id": "CONTROL-95558D9B7672",
+   "status": "covered",
+   "it": "CONTROL-95558D9B7672 the Your name field is what becomes the account full name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AF52E1DE7367",
+   "status": "covered",
+   "it": "CONTROL-AF52E1DE7367 the Email field is the sign-in address, normalised before it is sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5AD3B5FC5D7C",
+   "status": "covered",
+   "it": "CONTROL-5AD3B5FC5D7C the Password field is a new-password input whose value is sent untrimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0B2F397BA1FE",
+   "status": "covered",
+   "it": "CONTROL-6A16625C3448 CONTROL-0B2F397BA1FE Create account submits the form, shows the pending state, and sends the new family to onboarding",
+   "note": "Asserted type=submit, inside the form, loading/disabled while pending."
+  },
+  {
+   "id": "CONTROL-2632817B34FE",
+   "status": "covered",
+   "it": "CONTROL-2632817B34FE the Sign in link under the form leads to login and keeps the selected plan",
+   "note": "Now a plain <a> (was Link)."
+  }
+ ],
+ "defects": [],
+ "fixed": []
+}

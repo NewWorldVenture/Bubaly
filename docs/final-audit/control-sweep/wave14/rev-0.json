@@ -1,0 +1,135 @@
+[
+ {
+  "component": "components/family/quick-add.tsx",
+  "test": "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-706012FBF45D",
+    "it": "CONTROL-706012FBF45D the closed quick add is one button named by its title that opens the form and starts the journey",
+    "note": "Opener button (now line 79): clicked, form appears with the title heading, journey_events gets 'started'."
+   },
+   {
+    "id": "CONTROL-880B53C05559",
+    "it": "CONTROL-880B53C05559 the X button is named Cancel, closes the form without saving and records the journey as abandoned",
+    "note": "Line 99."
+   },
+   {
+    "id": "CONTROL-271FE57EA44A",
+    "it": "CONTROL-271FE57EA44A each label names its own field, marks a required one with an asterisk and makes the field required",
+    "note": "Line 108: htmlFor matches the nested field id, required asterisk, unique ids."
+   },
+   {
+    "id": "CONTROL-27B376B8CD9B",
+    "it": "CONTROL-27B376B8CD9B the notes textarea saves what was written in it",
+    "note": "Line 111."
+   },
+   {
+    "id": "CONTROL-9D7634683456",
+    "it": "CONTROL-9D7634683456 the option select offers its options after an empty choice and saves the one picked",
+    "note": "Line 113. Its empty option 'Select\u2026' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-38206F3EBB3A",
+    "it": "CONTROL-38206F3EBB3A the member select offers the whole family or one member and saves the member picked",
+    "note": "Line 118."
+   },
+   {
+    "id": "CONTROL-478608C66CEE",
+    "it": "CONTROL-478608C66CEE the checkbox saves true when ticked and false when left clear",
+    "note": "Line 123."
+   },
+   {
+    "id": "CONTROL-E8BC2B687D98",
+    "it": "CONTROL-E8BC2B687D98 a typed text, date and number field are saved as typed",
+    "note": "Line 125; default and blank handling in 'CONTROL-E8BC2B687D98 an untouched number field sends its default and a blank optional field is left out'."
+   },
+   {
+    "id": "CONTROL-4C43B88FF598",
+    "it": "CONTROL-1E19A9892C53 CONTROL-4C43B88FF598 Save is the form submit: pending while the server works, then Saved, the page refreshes and the form closes",
+    "note": "Line 133: type=submit, disabled while pending and while Saved, router.refresh, form closes after 800ms. Labels 'Save'/'Saved' are hard-coded English (recorded)."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-overview.tsx",
+  "test": "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0A962D025F24",
+    "it": "CONTROL-0A962D025F24 a failed read shows the error with a Try again that re-reads every trip table and then shows the overview",
+    "note": "Now line 189. Real ErrorState rendered; its Try again button clicked; all 16 trip tables re-read and the overview replaces the error."
+   },
+   {
+    "id": "CONTROL-A10B70A9CF95",
+    "it": "CONTROL-A10B70A9CF95 the Lodging card links to the trip\u2019s Lodging tab and shows its lodging count",
+    "note": "Now line 235. href /dashboard/vacations/trip-1/lodging, name 'Lodging 2', route exists."
+   },
+   {
+    "id": "CONTROL-9A369C444B42",
+    "it": "CONTROL-9A369C444B42 the Travel card links to the trip\u2019s Travel tab and counts flights plus ground transport",
+    "note": "Now line 236. href .../travel, 'Travel 3' (1 flight + 2 transport)."
+   },
+   {
+    "id": "CONTROL-4C9E5F67BF7D",
+    "it": "CONTROL-4C9E5F67BF7D the Activities card links to the trip\u2019s Activities tab and shows its activity count",
+    "note": "Now line 237. href .../activities, 'Activities 1'."
+   },
+   {
+    "id": "CONTROL-13C4CF6F6FC1",
+    "it": "CONTROL-13C4CF6F6FC1 the Documents card links to the trip\u2019s Documents tab and shows its document count",
+    "note": "Now line 238. href .../documents, 'Documents 5'."
+   },
+   {
+    "id": "CONTROL-8CCD966C777F",
+    "it": "CONTROL-8CCD966C777F Dismiss on a recommendation marks that one dismissed and takes it off the screen",
+    "note": "Now line 257. Row status -> dismissed, other row untouched, screen updates; DB error and RLS zero-row refusal toasts covered in sibling its. Dismissing a recommendation is a reversible status change, not a delete, so no confirm required."
+   },
+   {
+    "id": "CONTROL-DB368405069E",
+    "it": "CONTROL-DB368405069E the Budget card links to the trip\u2019s Budget tab with spent over planned and the over-budget note",
+    "note": "Now line 267. href .../budget, '$1,450 / $1,300', 'Over budget in 1 category', rose progress tone."
+   },
+   {
+    "id": "CONTROL-DFFAF79F16A5",
+    "it": "CONTROL-DFFAF79F16A5 the Weather card links to the trip\u2019s Weather tab and gives advice from the trip\u2019s own days only",
+    "note": "Now line 273. href .../weather; in-trip rain advice shown, out-of-trip heat not shown."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/ai/ai-engine-form.tsx",
+  "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9505362F4861",
+    "it": "CONTROL-9505362F4861 the hidden provider field always sends openai",
+    "note": "Located as the only hidden input, name=provider value=openai, and the posted FormData carries provider=openai."
+   },
+   {
+    "id": "CONTROL-638E2B2ABA85",
+    "it": "CONTROL-638E2B2ABA85 CONTROL-3B535A442522 the Model select is labelled, offers every OpenAI model and saves the one picked",
+    "note": "Label text 'Model' wraps exactly one select named model; fallback to first model also covered."
+   },
+   {
+    "id": "CONTROL-3B535A442522",
+    "it": "CONTROL-638E2B2ABA85 CONTROL-3B535A442522 the Model select is labelled, offers every OpenAI model and saves the one picked",
+    "note": "Changed from stored gpt-4o-mini to gpt-4.1; screen shows gpt-4.1 and the save action receives model=gpt-4.1."
+   },
+   {
+    "id": "CONTROL-05CBE94E0CB9",
+    "it": "CONTROL-05CBE94E0CB9 CONTROL-9F7E7B297626 the API key field is a labelled password input whose typed key is saved",
+    "note": "Label 'OpenAI API key (sk-\u2026)' wraps exactly one input named openaiKey."
+   },
+   {
+    "id": "CONTROL-9F7E7B297626",
+    "it": "CONTROL-05CBE94E0CB9 CONTROL-9F7E7B297626 the API key field is a labelled password input whose typed key is saved",
+    "note": "type=password, autoComplete=off, placeholder by key state; typed sk-live-new-key-123 reaches the save action. No-key placeholder covered in a second it."
+   },
+   {
+    "id": "CONTROL-8CBE65AB9D27",
+    "it": "CONTROL-8CBE65AB9D27 the Save AI engine button submits the form, shows Saving while it runs and shows a refused save",
+    "note": "type=submit inside the form; Saving\u2026 and disabled while in flight; refused save shows the action's error toast and re-enables. Thrown save is recorded under the form defect."
+   }
+  ]
+ }
+]

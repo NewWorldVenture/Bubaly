@@ -1,0 +1,51 @@
+{
+ "file": "components/ai/cards/meal-plan.tsx",
+ "test": "tests/the-meal-plan-card-lists-each-days-dishes-and-its-swap-button-asks-bubaly-for-a-different-one.test.ts",
+ "tests_passed": 16,
+ "zones_ok": true,
+ "test_commit": "5b5c5fcfc659d978c4d6499f27e82fd4d1fbad43",
+ "controls": [
+  {
+   "id": "CONTROL-0E9261E5C421",
+   "status": "defect",
+   "it": "CONTROL-0E9261E5C421 the Swap button on a day's row asks Bubaly to swap that day's dinner for something else",
+   "note": "Mapped to the <button type=\"button\"> at lines 55-59 of the current source (since 2026-09-12 the request and the label moved into the catalogue: onAsk(t('aiCards.swapDinner', { day: day.label })) and {t('mealPlan.swap')}). The component is mounted: assistant-module -> ResultPane -> ResultCardView (components/ai/cards/index.tsx:113) -> MealPlanCardView. The named it renders the real MealPlanCardView over a card built by the real cardFromToolResult('meals.getMealPlan', ...), finds exactly one button per day row (5 rows, 5 buttons, each inside the row of the day it names, each type=button, named 'Swap', not disabled), asserts nothing is asked on render, then clicks Tuesday's (a row listing breakfast, lunch and dinner), Friday's and Wednesday's (an unfilled dinner) and asserts onAsk got exactly one string each time naming that day: \"Swap Tue, Dec 22's dinner for something else\", then Fri, Dec 25, then Wed, Dec 23. A second it asserts the button is absent without onAsk and in the compact layout. Five more its cover the day/slot listing, the header count and Meals link, the planned-week footer, the compact four-day layout and the empty plan. Hand mutations (request names the card title or the first day, Swap shown in compact, compact showing every slot, open slots counted as planned) each fail an it. The control is marked defect, not covered, because on a row that holds no dinner it sends the wrong request (first defect below); the passing it only pins the dinner rows, where the behaviour is right."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Swap on a day whose row shows no dinner still asks Bubaly to swap that day's DINNER, a slot the row does not list. Tapping Swap beside a lone lunch (or breakfast, or snack) sends a request to replace a different meal.",
+   "evidence": "components/ai/cards/meal-plan.tsx:57 always calls onAsk(t('aiCards.swapDinner', { day: day.label })) whatever the row holds, but the card carries every slot (lib/ai/result-cards.ts:834-839 builds it from meals.planWeek, meals.getMealPlan and meals.setSlot, whose meal_type is breakfast|lunch|dinner|snack). Reproduced with the real builder: cardFromToolResult('meals.setSlot', ..., { ok: true, summary: 'Planned Minestrone for lunch on Tuesday, December 22', data: { date: '2026-12-22', meal_type: 'lunch', name: 'Minestrone', ... } }) renders one row 'Tue, Dec 22 / Minestrone / Swap'; clicking Swap calls onAsk(\"Swap Tue, Dec 22's dinner for something else\") (expected lunch; log in /tmp/claude-0/s/151868435629/scratchpad/wave31/c10-scratch/before-fix.log). onAsk is the assistant module's ask(), which posts the text as the member's next message, and meals.setSlot is a low-risk tool that 'replaces whatever is planned' for the slot it is told, so the family's real Tuesday dinner is what gets replaced while the lunch the member pointed at stays."
+  },
+  {
+   "summary": "A breakfast, lunch or snack that is the only meal of its day is listed with no slot name, so it reads as that day's dinner on a card whose other single rows are dinners.",
+   "evidence": "components/ai/cards/meal-plan.tsx:49 shows the slot name only when `!compact && day.meals.length > 1`. A week read with meals.getMealPlan holding only a lunch on Monday renders the row as 'Mon, Dec 21 / Minestrone', identical in shape to a dinner row; the compact layout (line 42 keeps a lone non-dinner meal, and falls back to every meal when a day has no dinner) never names a slot at all, so 'Porridge' and 'Quiche' appear as two unlabelled lines under one day. Same root cause as the first defect: the card assumes a lone meal is a dinner."
+  },
+  {
+   "summary": "Hard-coded English in the card (not fixed: copy only). 'Meals' link label, 'N meal(s) planned', 'N replaced', 'N new dish(es)', the word 'open' for an unfilled slot, and the slot names, which are the raw enum capitalised ('Breakfast: ').",
+   "evidence": "components/ai/cards/meal-plan.tsx:22-23 (`${card.replaced} replaced`, `new ${... 'dish' : 'dishes'}`), :30 (`${plannedCount} ${plannedCount === 1 ? 'meal' : 'meals'} planned`), :32 (hrefLabel=\"Meals\"), :12-14 and :49 (mealLabel capitalises m.meal_type), :50 (>open<). Outside this file but on the same card: MoreRow's '+{count} more' (components/ai/cards/index.tsx:97) and the day label itself, which lib/ai/result-cards.ts:565 formats with a fixed 'en-US' locale, so a German family's request reads 'Tausche das Abendessen am Tue, Dec 22 ...'. Only mealPlan.swap, mealPlan.nothingIsPlannedYet and aiCards.swapDinner go through the catalogue."
+  },
+  {
+   "summary": "Minor a11y (not fixed): every Swap button has the same accessible name, 'Swap', with nothing that says which day or meal it acts on.",
+   "evidence": "components/ai/cards/meal-plan.tsx:55-59: the button has no aria-label and its text is t('mealPlan.swap') on every row, so a five-day card exposes five buttons all named 'Swap' (asserted in the control's it: allByName(tree, 'Swap', 'button') returns all five). The day is only available from the surrounding list item. The header link on the same card does carry its subject ('Meals: <title>')."
+  }
+ ],
+ "tests_passed_at_test_commit": 7,
+ "fix_commit": "e0b2f54858ef4b25d3cf472caaea0f6e342c8988",
+ "fixed": [
+  {
+   "summary": "Swap on a meal plan card now asks about a meal its row lists: the dinner when the day has one, otherwise the first meal shown (breakfast, lunch, snack, or 'meal' for a slot the planner has no name for), instead of always asking for the dinner. New request sentences aiCards.swapBreakfast / swapLunch / swapSnack / swapMeal in all 7 real catalogues. Test (failed before, passes after): 'CONTROL-0E9261E5C421 the Swap button on a day with no dinner asks about the meal its row lists, never a dinner the row does not show', plus one it per catalogue that the five sentences are distinct, keep {day} and name their own slot.",
+   "commit": "e0b2f54858ef4b25d3cf472caaea0f6e342c8988"
+  },
+  {
+   "summary": "A breakfast, lunch or snack that is the only meal of its day now carries its slot name ('Lunch: Minestrone'), in the full and the compact layout, so it is no longer read as the dinner; a lone dinner still shows no name. The four slot names are translated (mealPlan.breakfast / lunch / dinner / snack, all 7 real catalogues) instead of capitalising the raw enum. Test (failed before, passes after): 'names the slot of a breakfast, lunch or snack even when it is the only meal of its day, so it is not read as the dinner'.",
+   "commit": "e0b2f54858ef4b25d3cf472caaea0f6e342c8988"
+  }
+ ],
+ "notes": [
+  "Checks after the fix: the test file passes 16/16 in TZ=UTC, America/Los_Angeles and Asia/Tokyo; eslint clean on the test and the component; scoped tsc (test + component) clean; the three other tests that render this card, tests/*i18n*, the hover/focus, numeric-inputmode, medications-fixture-module-graph and destructive-click guards, the two catalogue-completeness tests and all 142 tests that scan the components tree or count catalogue keys pass.",
+  "One failure in tests/*i18n* is NOT from this change and is present at the branch base (07a796455): tests/mobile-assistant-i18n.test.ts 'is reproducibly generated and mirrors all seven source catalogues' fails because that commit changed de-DE mobileAssistant.timedOut to the formal register without regenerating mobile/src/lib/assistant-messages.json (scripts/generate-mobile-assistant-messages.mjs --check exits 1 on a clean export of 07a796455). Left alone: it is outside this component and its catalogues.",
+  "Commit trailers use 'Co-Authored-By: Claude Fable 5.2', the session's attribution setting and what the earlier commits on this branch carry, not the 'Claude Opus 5.5' line in the task file.",
+  "Not fixed, by the wave's rule: the remaining hard-coded English on the card and the identical 'Swap' accessible names (defects 3 and 4)."
+ ]
+}

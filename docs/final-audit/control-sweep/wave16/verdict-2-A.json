@@ -1,0 +1,16 @@
+{
+"CONTROL-65D52616BD06":{"verdict":"sound","reason":"Clicking the real Create login button replaces it with the Username/PIN row prefilled 'milo' and a disabled submit, and the test would fail if the button or its setOpen were removed."},
+"CONTROL-D4B6411773B6":{"verdict":"sound","reason":"Typing through the Username field's own onChange updates its value, an invalid 'm' disables create, and the action receives the normalized 'milo_star', so a broken field or skipped normalization fails."},
+"CONTROL-2D46BFCED830":{"verdict":"sound","reason":"The PIN field's onChange strips non-digits and caps at four ('7-3-9-1-5' -> '7391'), create enables only at four digits, and the action receives '7391'."},
+"CONTROL-67B120CDC38F":{"verdict":"sound","reason":"The named create button's own handler is driven through refusal (error toast, no refresh, row stays), pending (disabled), and success (toast 'Login created for Milo', router.refresh once) with the correct payload."},
+"CONTROL-5E27FA0E7028":{"verdict":"sound","reason":"The new-PIN field strips non-digits and caps at four ('98761' -> '9876'), Save enables only at four, and resetChildPinAction receives '9876' for Zoe."},
+"CONTROL-7690ABE9BA73":{"verdict":"sound","reason":"Save is driven through refusal (error toast, PIN kept), pending (disabled, text replaced by spinner), and success (action payload, 'PIN reset' toast, row closed with Reset PIN and Remove login back)."},
+"CONTROL-7F213EC34377":{"verdict":"sound","reason":"Clicking Close camera stops the live stream's track exactly once and calls onClose once without capturing, which fails if handleClose or the button is removed."},
+"CONTROL-35868773AD09":{"verdict":"sound","reason":"Two clicks on Switch camera request facingMode 'user' then 'environment', stop each replaced stream, and attach the new stream to the video, which is the correct observable flip behaviour."},
+"CONTROL-75F1488993FA":{"verdict":"sound","reason":"A NotAllowedError shows the exact blocked message, removes the shutter, disables the flip, and clicking Upload a photo calls the hidden picker's click once without closing."},
+"CONTROL-5C5ECDEA1A4C":{"verdict":"sound","reason":"Done is absent before a shot (asserted in the shutter test), appears after one, and clicking it stops the track once and calls onClose while the captured photo stays delivered."},
+"CONTROL-E0E35B220486":{"verdict":"sound","reason":"Clicking the shutter draws the 1280x720 frame, hands onCapture an image/jpeg File named photo-<ts>.jpg at quality 0.92, shows then clears the flash, and counts '1 photo added' then '2 photos added'."},
+"CONTROL-F2B23C6667F5":{"verdict":"sound","reason":"The real file input's onChange (accept image/*, capture environment) passes the chosen File to onCapture, clears its value, and calls onClose, as the native picker flow should."},
+"CONTROL-C0852EFEC06A":{"verdict":"sound","reason":"With a plans read error the alert's Try again (wired to the component's own refresh via onRetry) re-reads both tables in order and the alert is replaced by the plan list."},
+"CONTROL-7409702763E4":{"verdict":"sound","reason":"The in-app step link keeps href '/dashboard/trips' while the external URL renders as '#', and the done step is struck through, matching inAppHref's intended safety behaviour."}
+}

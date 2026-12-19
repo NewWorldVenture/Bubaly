@@ -1,0 +1,30 @@
+{
+ "file": "app/(app)/dashboard/recipes/discover/discover-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-197B29594C26",
+   "desc": "Link at line 61",
+   "then": "    <div className=\"space-y-5\">\n      <div className=\"flex items-center gap-3\">\n        <Link href=\"/dashboard/recipes\" className=\"text-muted hover:text-fg\"><ArrowLeft className=\"h-5 w-5\" /></Link>\n        <div>\n          <h1 className=\"flex items-center gap-2 text-xl font-bold\"><ChefHat className=\"h-5 w-5 text-brand-text\" /> {t('dashboardRecipesDiscoverDiscoverClient.discoverRecipes')}</h1>\n          <p className=\"text-sm text-muted\">{t('dashboardRecipesDiscoverDiscoverClient.searchFreeRecipeLibrariesAndSave')}</p>"
+  },
+  {
+   "id": "CONTROL-678BCE2F302D",
+   "desc": "form at line 68",
+   "then": "      </div>\n\n      <form onSubmit={run} className=\"flex gap-2\">\n        <div className=\"relative flex-1\">\n          <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input"
+  },
+  {
+   "id": "CONTROL-9C35AD363EEA",
+   "desc": "input at line 71",
+   "then": "        <div className=\"relative flex-1\">\n          <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input\n            value={q} onChange={(e) => setQ(e.target.value)} autoFocus\n            placeholder={t('dashboardRecipesDiscoverDiscoverClient.tryChickenTacosPasta')}\n            className=\"h-11 w-full rounded-xl border border-border bg-bg pl-10 pr-3 text-sm outline-none focus:border-brand\""
+  },
+  {
+   "id": "CONTROL-BCB140F1826E",
+   "desc": "button at line 77",
+   "then": "          />\n        </div>\n        <button type=\"submit\" disabled={searching} className=\"rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-60\">\n          {searching ? 'Searching\u2026' : 'Search'}\n        </button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-8C827580F0BE",
+   "desc": "button at line 110",
+   "then": "                  <p className=\"mt-1 text-[11px] text-muted\">{r.ingredients.length} ingredients \u00b7 {r.instructions.length} steps</p>\n                  <div className=\"mt-auto pt-2\">\n                    <button\n                      onClick={() => save(r)} disabled={isSaved || savingId === key}\n                      className={`flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${isSaved ? 'bg-emerald-500/15 text-emerald-300' : 'bg-brand text-white hover:bg-brand/90'} disabled:opacity-70`}\n                    >"
+  }
+ ]
+}

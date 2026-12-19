@@ -1,0 +1,90 @@
+{
+  "file": "app/(app)/missions/review-card.tsx",
+  "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+  "tests_passed": 13,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-75E558167364",
+      "status": "covered",
+      "it": "CONTROL-75E558167364 each proof photo is a link that opens that photo in a new tab, named \"Proof\"",
+      "note": "Now at line 89. Asserts one link per proof URL with that href, target=_blank, rel=noreferrer, and the img alt 'Proof' as its name; none when there are no photos."
+    },
+    {
+      "id": "CONTROL-D73699F03F39",
+      "status": "covered",
+      "it": "CONTROL-D73699F03F39 CONTROL-B7C184BB6633 the Approve button submits the approve form and calls the approve action with this submission",
+      "note": "Approve form now at line 120 (routes through review()). Also driven by the pending and refusal its: buttons disabled + spinner while in flight; refusal shown in role=alert and cleared on the next attempt."
+    },
+    {
+      "id": "CONTROL-241F2DA70B14",
+      "status": "covered",
+      "it": "CONTROL-241F2DA70B14 the hidden submission_id field carries this card's submission, not another's",
+      "note": "Hidden submission_id at line 121; a non-default id reaches approveSubmissionAction."
+    },
+    {
+      "id": "CONTROL-CD5C65952734",
+      "status": "covered",
+      "it": "CONTROL-CD5C65952734 the hidden score field sends the AI score, and is left out when there is none",
+      "note": "Hidden score at line 122; score 41 is sent, and the field is absent when aiScore is null (server then falls back)."
+    },
+    {
+      "id": "CONTROL-F9824AA4C6A7",
+      "status": "defect",
+      "it": "CONTROL-F9824AA4C6A7 the adjusted amount is sent as points for a points chore",
+      "note": "Override number input at line 124. Covered for points (37) and cash cents (325, see the cash it). Defect: no lower bound, so a negative amount is submitted and saved as the awarded reward."
+    },
+    {
+      "id": "CONTROL-B7C184BB6633",
+      "status": "covered",
+      "it": "CONTROL-D73699F03F39 CONTROL-B7C184BB6633 the Approve button submits the approve form and calls the approve action with this submission",
+      "note": "Approve button at line 126: inside the approve form only, effective type submit, enabled, calls approve with submission_id and score."
+    },
+    {
+      "id": "CONTROL-6E8E72471E1C",
+      "status": "defect",
+      "it": "CONTROL-6E8E72471E1C Adjust amount reveals a reward field and Use AI amount hides it again, without submitting anything",
+      "note": "Toggle at line 130, outside both forms; toggles the override field and its label. Defect (not fixed, hard-coded English): its labels 'Adjust amount' / 'Use AI amount' are English literals in every locale."
+    },
+    {
+      "id": "CONTROL-7D25DE399D30",
+      "status": "covered",
+      "it": "CONTROL-7D25DE399D30 CONTROL-5A8B185FD808 Ask to redo submits the reject form with redo=1",
+      "note": "Reject form at line 132; also its pending it shows all decision buttons disabled while a rejection is in flight."
+    },
+    {
+      "id": "CONTROL-E7690CFBB180",
+      "status": "covered",
+      "it": "CONTROL-E7690CFBB180 the reject form's hidden submission_id carries this card's submission",
+      "note": "Hidden submission_id at line 133; a non-default id reaches rejectSubmissionAction."
+    },
+    {
+      "id": "CONTROL-5A8B185FD808",
+      "status": "covered",
+      "it": "CONTROL-7D25DE399D30 CONTROL-5A8B185FD808 Ask to redo submits the reject form with redo=1",
+      "note": "Button at line 134; submitter name/value redo=1 reaches rejectSubmissionAction."
+    },
+    {
+      "id": "CONTROL-0F55CEF57314",
+      "status": "covered",
+      "it": "CONTROL-0F55CEF57314 Reject submits the reject form with redo=0, and a refusal is shown on the card",
+      "note": "Button at line 137; redo=0 reaches rejectSubmissionAction; a refusal is shown in role=alert. Rejection is reversible by the child's dispute and is not on the destructive-click list, so no confirm is required."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The Adjust amount field accepts a negative reward, which is saved as the awarded points or cash",
+      "evidence": "review-card.tsx line 124: <input type=\"number\" name={isCash ? 'cash_cents' : 'points'} ...> has no min; actions.ts intVal() accepts any finite number and finalizeApproval writes args.pointsOverride / args.cashOverride straight to chore_assignments.points_awarded / cash_awarded_cents."
+    },
+    {
+      "summary": "The Adjust amount / Use AI amount toggle and the 'Reviewed.' verdict fallback are hard-coded English",
+      "evidence": "review-card.tsx line 130: {override ? 'Use AI amount' : 'Adjust amount'}; line 108: ?? 'Reviewed.' -- shown untranslated in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The Adjust amount field accepts a negative reward, which is saved as the awarded points or cash",
+      "commit": "7d095183393e40b66eee67fe4bdf6b889cb4f267"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+ "CONTROL-EE2C839F1B02": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2DE8BDD26AF5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC4619BC1BF8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F14191C660C8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DF7DBA55AEE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-08011A1A6FAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D6998B6CFD6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EE2C54F11564": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5D72B7FDF5A6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C9D39D2B860": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6A12124E2E5D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BCBFCEB6D218": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-72F451C2091C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CAD5E90FFD53": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FCD29F568B9D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-700FA36A1BF1": {
+  "verdict": "concern",
+  "reason": "The click-closes-without-saving part is real, but the `type` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (which would make Cancel submit and save the form in a browser) leaves the test green."
+ },
+ "CONTROL-4D1DCE8F4109": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CDAB36DC8242": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1DAD80A5DB4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31E9D046744C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-30F2935BAC46": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1172C03522D7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4719CB32924A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-80DE4282BEEC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8E5296E2388": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F5B8B80B6FBE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DADDEAB82F5F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-94BE41886F94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AADFE7449658": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DC5E195C849": {
+  "verdict": "concern",
+  "reason": "The click-closes-without-saving part is real, but `toMatchObject({type:'button'})` cannot fail: the harness Button stub defaults type to 'button' and the real Button does not, so a Cancel that lost type=\"button\" (and would submit the edit in a browser) still passes."
+ },
+ "CONTROL-DDE736C56022": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EBC8401E9456": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D9B6E844A92A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-24162064B701": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-96D4BFDCF495": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-60E6362B3B51": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E118478BCFDE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DC5382867AA4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-876BC98A1C59": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D1338537652": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-108EDB22405B": {
+  "verdict": "concern",
+  "reason": "The title claims 'Cancel is a plain button' but the type assertion is vacuous: the harness Button stub supplies type='button' by default, the real Button does not, so removing type=\"button\" (Cancel would then submit and log the trip) is not detected; only the onClick close is really tested."
+ },
+ "CONTROL-A30AA804C330": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

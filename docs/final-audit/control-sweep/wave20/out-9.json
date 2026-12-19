@@ -1,0 +1,66 @@
+{
+  "file": "components/marketing/profile-nudge.tsx",
+  "test": "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts",
+  "tests_passed": 5,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-5F7FAE2F4DD8",
+      "status": "covered",
+      "it": "CONTROL-5F7FAE2F4DD8 the Dismiss for now button hides the card without saving or skipping anything",
+      "note": "Located by its aria-label (translated 'Dismiss for now'); click hides the card and calls no write action. The X icon is decorative."
+    },
+    {
+      "id": "CONTROL-2D6C4CA5D871",
+      "status": "covered",
+      "it": "CONTROL-2D6C4CA5D871 the question shows the next question that is neither answered nor skipped, with its help and its options",
+      "note": "Real Question subcomponent: fixture with role skipped and priority answered shows the household question and its five options, no Save for single choice, 20% progress; kids question shows its help text and 60%. Related defect: a failed initial state read renders the first question as if nothing were answered or skipped."
+    },
+    {
+      "id": "CONTROL-CA3A7386735B",
+      "status": "defect",
+      "it": "CONTROL-CA3A7386735B an option chip saves a single-choice answer on tap and advances, and toggles a multi-select choice without saving",
+      "note": "Tap on Grandparent calls saveProfileAnswerAction('role','grandparent'), every chip and Skip disabled while pending, screen advances to the priority question at 20%. Multi chips toggle locally without saving. Defects: a failed save is swallowed with no message; multi-select chips expose their selected state only visually (no aria-pressed)."
+    },
+    {
+      "id": "CONTROL-97BCECFA04C8",
+      "status": "defect",
+      "it": "CONTROL-97BCECFA04C8 the Save button saves the chosen interests and the card goes away once every question is answered",
+      "note": "Disabled with nothing selected; after choosing Health and Activities saves ['health','activities'], Save and Skip disabled while pending, card disappears when the returned state is complete. Defect: a failed save is swallowed with no message."
+    },
+    {
+      "id": "CONTROL-77E7322296D2",
+      "status": "defect",
+      "it": "CONTROL-77E7322296D2 the Skip button records the skip and moves on to the next question",
+      "note": "Calls skipProfileFieldAction('role'), disabled while pending, screen moves to the priority question. Defect: a failed skip is swallowed with no message."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A failed save or skip is silent: the nudge swallows the rejection and shows nothing, so the person taps an answer (or Skip / Save), the buttons re-enable and nothing happens, with no hint that it did not save.",
+      "evidence": "components/marketing/profile-nudge.tsx save() and skip(): `try { ... } catch { /* best-effort */ }` with no error state rendered; profile-actions.ts deliberately rejects on failed reads/writes so the nudge can keep the question."
+    },
+    {
+      "summary": "A failed initial state read renders the first question as if nothing had been answered or skipped, re-asking questions the person already answered or dismissed.",
+      "evidence": "components/marketing/profile-nudge.tsx useEffect: getProfileStateAction().catch(() => {}).finally(() => setLoaded(true)) leaves known={} skipped=[], so nextQuestion returns the role question; profile-actions.ts loadState comments that a failed read is not 'nothing answered yet'."
+    },
+    {
+      "summary": "Multi-select interest chips do not expose their selected state to assistive technology (no aria-pressed); selection is conveyed only by colour and a check icon.",
+      "evidence": "components/marketing/profile-nudge.tsx Question option <button> sets only className/Check icon from `active`."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A failed save or skip now shows a translated alert ('Could not save your answer. Please try again.') and keeps the question and chosen options to retry.",
+      "commit": "974a3b9a1"
+    },
+    {
+      "summary": "A failed initial profile read now hides the nudge instead of re-asking questions already answered or skipped.",
+      "commit": "974a3b9a1"
+    },
+    {
+      "summary": "Multi-select interest chips now expose aria-pressed.",
+      "commit": "974a3b9a1"
+    }
+  ]
+}

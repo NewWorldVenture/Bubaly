@@ -1,0 +1,218 @@
+{
+ "file": "components/modules/graph-module.tsx",
+ "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+ "tests_passed": 38,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-10A39FE2AF5F",
+   "status": "covered",
+   "it": "CONTROL-10A39FE2AF5F \"Rebuild from data\" runs the twin projection, stays on \"Syncing…\" until the new graph is read back, then shows it and says how much was synced",
+   "note": "Also covered: server refusal, zero-entity result and failed read-back (three more its with this id). Label is hard-coded English."
+  },
+  {
+   "id": "CONTROL-BB394A2DEE9C",
+   "status": "covered",
+   "it": "CONTROL-BB394A2DEE9C the header \"Entity\" button opens the \"Add entity\" dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9DCDD628E698",
+   "status": "covered",
+   "it": "CONTROL-9DCDD628E698 the header \"Link\" button opens the \"Link two entities\" dialog, and is disabled until there are two entities to link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-53C345587701",
+   "status": "covered",
+   "it": "CONTROL-53C345587701 a failed read shows the error with a retry that re-reads entities and links and brings the graph back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-13F05F85B862",
+   "status": "covered",
+   "it": "CONTROL-13F05F85B862 a household with no entities sees the empty state with its two ways to start, and no entity list",
+   "note": "EmptyState is a container; its two buttons are driven under their own ids."
+  },
+  {
+   "id": "CONTROL-FABF204EC18B",
+   "status": "covered",
+   "it": "CONTROL-FABF204EC18B clicking an entity in the list selects it: the row is highlighted and its card shows its kind, connections and ripple",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-34F7C6F4C90C",
+   "status": "covered",
+   "it": "CONTROL-34F7C6F4C90C clicking a household hub selects that entity",
+   "note": "Button works. The count beside it read \"1 links\" (recorded as a defect and fixed)."
+  },
+  {
+   "id": "CONTROL-A5C7B94A2912",
+   "status": "covered",
+   "it": "CONTROL-A5C7B94A2912 the \"Relationship from entity\" select offers every entity and picks where the traced path starts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-913BCA7CB2E8",
+   "status": "covered",
+   "it": "CONTROL-913BCA7CB2E8 the \"Relationship to entity\" select offers every entity and picks where the traced path ends, saying so when there is no path",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-85859FBA2A18",
+   "status": "covered",
+   "it": "CONTROL-85859FBA2A18 clicking a directly connected entity moves the selection to it, in either direction of the link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D38330D1B479",
+   "status": "covered",
+   "it": "CONTROL-D38330D1B479 the ripple list shows how strongly a change reaches each downstream entity, and clicking one selects it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41B72872318C",
+   "status": "covered",
+   "it": "CONTROL-41B72872318C a saved entity is read back onto the screen before the dialog closes and the toast names it",
+   "note": "AddEntityModal mount: onSaved read-back path and failed read-back path both asserted."
+  },
+  {
+   "id": "CONTROL-1001FA0B2281",
+   "status": "covered",
+   "it": "CONTROL-1001FA0B2281 a saved link is read back onto the screen before the dialog closes and the toast says \"Linked\"",
+   "note": "AddEdgeModal mount: onSaved read-back path and failed read-back path both asserted."
+  },
+  {
+   "id": "CONTROL-9DF5AAE953E8",
+   "status": "covered",
+   "it": "CONTROL-9DF5AAE953E8 the empty state's \"Build from my family data\" runs the twin projection, shows \"Syncing…\" meanwhile, and replaces the empty state with the built graph",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E40452E623D9",
+   "status": "covered",
+   "it": "CONTROL-E40452E623D9 the empty state's \"Add manually\" opens the \"Add entity\" dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-071EE843A270",
+   "status": "covered",
+   "it": "CONTROL-071EE843A270 the \"Add entity\" dialog closes through the modal's own close (X / Escape) without saving",
+   "note": "Modal's own onClose invoked; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-37A611DDC902",
+   "status": "covered",
+   "it": "CONTROL-37A611DDC902 submitting the \"Add entity\" form saves the trimmed name and chosen kind for this family and user",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80609A3DBEDE",
+   "status": "covered",
+   "it": "CONTROL-80609A3DBEDE the Name field takes what is typed, and a blank name is refused with \"Name is required\" and no write",
+   "note": "Controlled input with no name attribute; located by its label and driven through onChange."
+  },
+  {
+   "id": "CONTROL-EB8F79B0E874",
+   "status": "covered",
+   "it": "CONTROL-EB8F79B0E874 the Kind select offers the nine kinds the table accepts, starts on person and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C3DA66AB33AE",
+   "status": "covered",
+   "it": "CONTROL-C3DA66AB33AE Cancel in the \"Add entity\" dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-24322D1C91C4",
+   "status": "covered",
+   "it": "CONTROL-24322D1C91C4 Add is the entity form's submit button, and reads \"Adding…\" and is disabled while the save and its read-back run",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D83578FCF2E2",
+   "status": "covered",
+   "it": "CONTROL-D83578FCF2E2 the \"Link two entities\" dialog closes through the modal's own close (X / Escape) without saving",
+   "note": "Modal's own onClose invoked; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-D08DE5FAC586",
+   "status": "covered",
+   "it": "CONTROL-D08DE5FAC586 submitting the link form saves source, target, trimmed relationship and strength for this family and user",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-948FAB4BEF8C",
+   "status": "covered",
+   "it": "CONTROL-948FAB4BEF8C the From select offers every entity after a blank choice, and the one picked is saved as the link's source",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FC79FD1B200D",
+   "status": "covered",
+   "it": "CONTROL-FC79FD1B200D the Relationship field takes what is typed and names the saved link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2DC00A9C62CD",
+   "status": "covered",
+   "it": "CONTROL-2DC00A9C62CD the To select offers every entity after a blank choice, and the one picked is saved as the link's target",
+   "note": "Field label \"To\" is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-23E65A6D3AC7",
+   "status": "defect",
+   "it": "CONTROL-23E65A6D3AC7 the Strength field is a 0–1 number starting at 0.8; the typed strength is saved, and one above the range is held to 1",
+   "note": "Defect: a typed strength of 0 was saved as 0.8. Typed value and clamp are covered by this it; the zero case by the second it with this id (added with the fix)."
+  },
+  {
+   "id": "CONTROL-A8EC2365A6A5",
+   "status": "covered",
+   "it": "CONTROL-A8EC2365A6A5 Cancel in the link dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E037234E0F52",
+   "status": "covered",
+   "it": "CONTROL-E037234E0F52 Link is the link form's submit button, and reads \"Linking…\" and is disabled while the save and its read-back run",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A link strength of 0 is saved as 0.8.",
+   "evidence": "AddEdgeModal.submit: weight: Math.min(1, Math.max(0, Number(weight) || 0.8)). The field allows min=\"0\" and the label says 0–1, but Number('0') is falsy so the default replaces it; the saved link then ripples at 80%."
+  },
+  {
+   "summary": "The hub list says \"1 links\" for a hub with one link, in hard-coded English with an unformatted count.",
+   "evidence": "graph-module.tsx hub list: <span>{h.degree} links</span>. Any entity with a single link shows it."
+  },
+  {
+   "summary": "Hard-coded English that never reaches the catalogue (not fixed).",
+   "evidence": "'Syncing…', 'Rebuild from data', 'Build from my family data', 'Adding…'/'Add', 'Linking…'/'Link', Field label \"To\", options 'From…', 'To…', 'Choose…', fallback toast 'Could not rebuild the twin', and the raw kind names (person, org, pet…) in the Kind select and badges. 'graph.entities' is a split fragment \"Entities (\" + count + \")\"."
+  },
+  {
+   "summary": "The sync toast reads \"1 entities\" / \"1 links\" for a count of one (not fixed).",
+   "evidence": "modules.twinSynced is a single template 'Twin synced — {entities} entities, {edges} links from your data' with two counts and no plural forms; it is a shared catalogue key."
+  },
+  {
+   "summary": "The selected entity in the list is marked by colour only (minor a11y, not fixed).",
+   "evidence": "Entity list buttons toggle 'border-brand bg-brand/10' but carry no aria-pressed / aria-current."
+  },
+  {
+   "summary": "Outside the component: a path traced against an edge's direction prints the arrow the wrong way (not fixed).",
+   "evidence": "lib/graph/reason.ts describePath always writes '—relation→' in walking order, so From=Riverside Field, To=Emma renders 'Riverside Field —at→ Soccer —plays→ Emma' although the edges are Emma plays Soccer, Soccer at Riverside Field."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A link strength of 0 is now saved as 0; only an empty or non-numeric field falls back to 0.8.",
+   "commit": "9825c227b"
+  },
+  {
+   "summary": "Hub counts go through the plural catalogue (new graphModule.linkCount.one/other in all 7 catalogues): \"1 link\", \"3 links\". Two older graph tests that asserted the old text were updated.",
+   "commit": "9825c227b"
+  }
+ ]
+}

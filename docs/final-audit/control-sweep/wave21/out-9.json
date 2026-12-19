@@ -1,0 +1,44 @@
+{
+ "file": "components/app/app-not-found.tsx",
+ "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+ "tests_passed": 2,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D50F095C0D30",
+   "status": "defect",
+   "it": "CONTROL-D50F095C0D30 CONTROL-EBF33496C87F the primary back control is one named link to the section the caller names, not a button inside a link",
+   "note": "The Link+Button pair is now one ButtonLink to backHref. Works with backHref=/dashboard or an explicit backLabel, but the default label is always 'Go to dashboard' whatever backHref is, so ~20 callers (/kids, /admin/marketing/campaigns, /dashboard/contacts, /marketplace ...) show 'Go to dashboard' on a link that goes elsewhere."
+  },
+  {
+   "id": "CONTROL-EBF33496C87F",
+   "status": "defect",
+   "it": "CONTROL-D50F095C0D30 CONTROL-EBF33496C87F the primary back control is one named link to the section the caller names, not a button inside a link",
+   "note": "The Button inside the back Link is gone; the ButtonLink carries its look (one tab stop, no nested button). Same mislabel defect as the back link."
+  },
+  {
+   "id": "CONTROL-E691C671657B",
+   "status": "covered",
+   "it": "CONTROL-E691C671657B CONTROL-18BC3A8BCCE5 the Home control is one named outline link to the home page",
+   "note": "Outline ButtonLink named 'Home' to /home; app/(app)/home/page.tsx exists."
+  },
+  {
+   "id": "CONTROL-18BC3A8BCCE5",
+   "status": "covered",
+   "it": "CONTROL-E691C671657B CONTROL-18BC3A8BCCE5 the Home control is one named outline link to the home page",
+   "note": "The nested Button is merged into the Home ButtonLink; asserted no button inside and outline styling."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "AppNotFound's default back label says 'Go to dashboard' even when backHref points elsewhere, so the primary link is mislabelled on most not-found pages.",
+   "evidence": "components/app/app-not-found.tsx: `backLabel ??= t('notFound.goToDashboard')` regardless of backHref; callers such as app/(app)/kids/submit/[assignmentId]/page.tsx (`<AppNotFound backHref=\"/kids\" />`), app/(app)/admin/marketing/campaigns/[id]/page.tsx (backHref=/admin/marketing/campaigns), app/(app)/dashboard/contacts/[id]/page.tsx (backHref=/dashboard/contacts) pass no backLabel, so a link to /kids reads 'Go to dashboard'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "AppNotFound's default back label now reads 'Go back' (translated in 7 catalogues, key appNotFound.goBack) unless backHref is /dashboard, so links to /kids, the campaigns list etc. no longer say 'Go to dashboard'.",
+   "commit": "f8a04524334c3b7fa34490bad7efe627155930b9"
+  }
+ ]
+}

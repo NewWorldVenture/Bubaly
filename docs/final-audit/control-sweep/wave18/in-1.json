@@ -1,0 +1,35 @@
+{
+ "file": "components/marketplace/report-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F21A13D20AA1",
+   "desc": "button at line 29",
+   "then": "  if (!open) {\n    return (\n      <button onClick={() => setOpen(true)}\n        className=\"inline-flex items-center gap-1 text-xs text-muted transition hover:text-rose-500\">\n        <Flag className=\"h-3.5 w-3.5\" /> {t('reportButton.report')}\n      </button>"
+  },
+  {
+   "id": "CONTROL-9605561B2287",
+   "desc": "label at line 50",
+   "then": "      <div className=\"space-y-1\" role=\"radiogroup\" aria-label={t('reportButton.reason')}>\n        {REPORT_REASONS.map((r) => (\n          <label key={r.value} className={cn('flex cursor-pointer items-start gap-2 rounded-lg border p-2 text-xs transition',\n            reason === r.value ? 'border-brand bg-brand/5' : 'border-border hover:bg-elevated')}>\n            <input type=\"radio\" name=\"report-reason\" value={r.value} checked={reason === r.value}\n              onChange={() => setReason(r.value)} className=\"mt-0.5\" />"
+  },
+  {
+   "id": "CONTROL-6185F5CACD04",
+   "desc": "input at line 52",
+   "then": "          <label key={r.value} className={cn('flex cursor-pointer items-start gap-2 rounded-lg border p-2 text-xs transition',\n            reason === r.value ? 'border-brand bg-brand/5' : 'border-border hover:bg-elevated')}>\n            <input type=\"radio\" name=\"report-reason\" value={r.value} checked={reason === r.value}\n              onChange={() => setReason(r.value)} className=\"mt-0.5\" />\n            <span><span className=\"font-medium\">{r.label}</span> <span className=\"text-muted\">\u2014 {r.hint}</span></span>\n          </label>"
+  },
+  {
+   "id": "CONTROL-A55C2F1441C5",
+   "desc": "textarea at line 58",
+   "then": "        ))}\n      </div>\n      <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={2} maxLength={1000}\n        placeholder={t('reportButton.anythingElseWeShouldKnowOptional')}\n        className=\"mt-2 w-full rounded-lg border border-border bg-bg px-3 py-2 text-xs outline-none focus:border-brand\" />\n      <div className=\"mt-2 flex gap-2\">"
+  },
+  {
+   "id": "CONTROL-165E8225C517",
+   "desc": "button at line 62",
+   "then": "        className=\"mt-2 w-full rounded-lg border border-border bg-bg px-3 py-2 text-xs outline-none focus:border-brand\" />\n      <div className=\"mt-2 flex gap-2\">\n        <button onClick={submit} disabled={pending}\n          className=\"inline-flex items-center gap-1 rounded-lg bg-rose-500/90 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-500 disabled:opacity-50\">\n          {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <Flag className=\"h-3 w-3\" />} {t('reportButton.submitReport')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-2E2ADC2D825C",
+   "desc": "button at line 66",
+   "then": "          {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <Flag className=\"h-3 w-3\" />} {t('reportButton.submitReport')}\n        </button>\n        <button onClick={() => setOpen(false)} className=\"text-xs text-muted hover:text-fg\">{t('reportButton.cancel')}</button>\n      </div>\n    </div>\n  );"
+  }
+ ]
+}

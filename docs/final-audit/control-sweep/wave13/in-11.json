@@ -1,0 +1,55 @@
+{
+ "file": "components/admin/member-row-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-676A3A125D62",
+   "desc": "button at line 51",
+   "then": "  return (\n    <div className=\"relative\">\n      <button onClick={() => setOpen((v) => !v)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated\" aria-label={t('memberRowActions.rowActions')}>\n        <MoreHorizontal className=\"h-4 w-4\" />\n      </button>\n      {open && ("
+  },
+  {
+   "id": "CONTROL-78109F6C667F",
+   "desc": "div at line 56",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-48 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            <button onClick={() => { setOpen(false); setEditing(true); }} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated\">\n              <Pencil className=\"h-4 w-4\" /> {t('memberRowActions.editMember')}"
+  },
+  {
+   "id": "CONTROL-EE8BEE933EA7",
+   "desc": "button at line 58",
+   "then": "          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-48 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            <button onClick={() => { setOpen(false); setEditing(true); }} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated\">\n              <Pencil className=\"h-4 w-4\" /> {t('memberRowActions.editMember')}\n            </button>\n            <button onClick={removeFromFamily} disabled={busy} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-elevated disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-1837407D5B9B",
+   "desc": "button at line 61",
+   "then": "              <Pencil className=\"h-4 w-4\" /> {t('memberRowActions.editMember')}\n            </button>\n            <button onClick={removeFromFamily} disabled={busy} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-elevated disabled:opacity-50\">\n              <UserMinus className=\"h-4 w-4\" /> {t('memberRowActions.removeFromFamily')}\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-56AA610E2884",
+   "desc": "Modal at line 69",
+   "then": "\n      {editing && (\n        <Modal open onClose={() => setEditing(false)} title={t('memberRowActions.editMember')}>\n          <form onSubmit={saveEdit} className=\"space-y-4\">\n            <Field label={t('memberRowActions.name')} required>\n              {(id) => <Input id={id} name=\"display_name\" defaultValue={displayName} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-DE27F7AAE1CF",
+   "desc": "form at line 70",
+   "then": "      {editing && (\n        <Modal open onClose={() => setEditing(false)} title={t('memberRowActions.editMember')}>\n          <form onSubmit={saveEdit} className=\"space-y-4\">\n            <Field label={t('memberRowActions.name')} required>\n              {(id) => <Input id={id} name=\"display_name\" defaultValue={displayName} autoFocus />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-69A31C3B1F08",
+   "desc": "Input at line 72",
+   "then": "          <form onSubmit={saveEdit} className=\"space-y-4\">\n            <Field label={t('memberRowActions.name')} required>\n              {(id) => <Input id={id} name=\"display_name\" defaultValue={displayName} autoFocus />}\n            </Field>\n            <Field label={t('memberRowActions.role')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-8FB91E20D924",
+   "desc": "Select at line 76",
+   "then": "            <Field label={t('memberRowActions.role')}>\n              {(id) => (\n                <Select id={id} name=\"role\" defaultValue={role}>\n                  {(Object.keys(ROLE_LABELS) as MemberRole[]).map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-258490F36582",
+   "desc": "Button at line 82",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"outline\" onClick={() => setEditing(false)}>{t('memberRowActions.cancel')}</Button>\n              <Button type=\"submit\" disabled={busy}>{busy ? 'Saving\u2026' : 'Save changes'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-4F0C40797800",
+   "desc": "Button at line 83",
+   "then": "            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"outline\" onClick={() => setEditing(false)}>{t('memberRowActions.cancel')}</Button>\n              <Button type=\"submit\" disabled={busy}>{busy ? 'Saving\u2026' : 'Save changes'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

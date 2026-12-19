@@ -1,0 +1,380 @@
+{
+ "file": "components/modules/language-module.tsx",
+ "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+ "tests_passed": 36,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1E672165F15E",
+   "status": "covered",
+   "it": "CONTROL-1E672165F15E the error state names the failure and its Try again re-reads goals, sessions and cards",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-C3D8A5C3F2B8",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-0D67AC3A50D9",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-45B4BAA1D837",
+   "status": "defect",
+   "it": "CONTROL-45B4BAA1D837 with a goal the header offers New goal, which opens a blank goal form",
+   "note": "Header button label is hard-coded English ('New goal' / 'Start a language') although language.startALanguage exists; behaviour (opens blank goal form) is tested in en-US."
+  },
+  {
+   "id": "CONTROL-D596D84DE29A",
+   "status": "covered",
+   "it": "CONTROL-D596D84DE29A with no goal the empty state offers Start a language, which opens the new-goal form",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-453707466767",
+   "status": "covered",
+   "it": "CONTROL-453707466767 a goal tab selects that learner's goal and its deck",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-345861313A6E",
+   "status": "defect",
+   "it": "CONTROL-345861313A6E Show archived reveals an archived goal and Hide archived hides it again",
+   "note": "Toggle label is hard-coded English ('Show'/'Hide' + ' archived'); behaviour tested in en-US."
+  },
+  {
+   "id": "CONTROL-CFA2B14DFE83",
+   "status": "covered",
+   "it": "CONTROL-CFA2B14DFE83 with cards due, today's Review button brings the review tab forward",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-1797920EC887",
+   "status": "defect",
+   "it": "CONTROL-1797920EC887 with nothing due, today's Log N min opens the practice form on the suggested skill and minutes",
+   "note": "Button label 'Log {n} min' is hard-coded English; behaviour tested in en-US."
+  },
+  {
+   "id": "CONTROL-0C14A48E8698",
+   "status": "covered",
+   "it": "CONTROL-0C14A48E8698 Edit goal opens the goal form filled in and saving updates that goal",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-789FF9A462D9",
+   "status": "covered",
+   "it": "CONTROL-789FF9A462D9 Archive goal archives it, and once the change arrives the same button reopens it",
+   "note": "aria-label now translated; success toast 'Goal archived'/'Goal reopened' still hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-95D2F59B8143",
+   "status": "covered",
+   "it": "CONTROL-95D2F59B8143 Delete goal asks first, and a confirmed delete removes the goal and its deck from the screen",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-6B96AFD66EB6",
+   "status": "covered",
+   "it": "CONTROL-6B96AFD66EB6 the Review, Cards and Practice log tabs switch what is shown and mark the selected tab",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-006EE12E3435",
+   "status": "covered",
+   "it": "CONTROL-006EE12E3435 the Cards tab's Starter deck adds only the starter words not already in the deck, then says it is all in",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-E7B6392DC63A",
+   "status": "covered",
+   "it": "CONTROL-E7B6392DC63A a grade schedules the card with SM-2 on the family's day and holds the buttons while it saves",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-D075DBB86226",
+   "status": "covered",
+   "it": "CONTROL-D075DBB86226 Show answer turns the card over to its translation and example",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-EC27137E2265",
+   "status": "covered",
+   "it": "CONTROL-EC27137E2265 log it as practice writes one vocabulary session for the sitting",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-734CFB85C7C6",
+   "status": "covered",
+   "it": "CONTROL-734CFB85C7C6 once the deck is clear, Log N reviews as practice logs the sitting",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-051C6D0D9AAD",
+   "status": "covered",
+   "it": "CONTROL-051C6D0D9AAD an empty deck offers the starter deck for the language and adds it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-256B95BA9640",
+   "status": "covered",
+   "it": "CONTROL-256B95BA9640 a goal with no cards offers Add a card, which opens the new-card form",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-4A7FBB8A4C95",
+   "status": "covered",
+   "it": "CONTROL-4A7FBB8A4C95 Suspend card suspends it, and once the change arrives Resume card resumes it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-C86CAEDBA7BB",
+   "status": "covered",
+   "it": "CONTROL-C86CAEDBA7BB Edit <term> opens that card filled in and saving updates it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-0EE9B4E8B00B",
+   "status": "covered",
+   "it": "CONTROL-0EE9B4E8B00B Delete <term> asks first, and a confirmed delete removes the card from the deck and the screen",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-4F5AD0EA4D6B",
+   "status": "covered",
+   "it": "CONTROL-4F5AD0EA4D6B a goal with nothing logged offers Log practice in the practice log, which opens the form",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-C57243CE75F3",
+   "status": "covered",
+   "it": "CONTROL-C57243CE75F3 Delete session asks first, and a confirmed delete removes it from the log",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-F9087F5CD784",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-BCBE70B26292",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-0E400BC06BE6",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-626403D5B502",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-B713511E2CA1",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "GoalForm form (line 429)."
+  },
+  {
+   "id": "CONTROL-DFBA66E62F15",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-9B6F26096E1C",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-8FA82C108197",
+   "status": "covered",
+   "it": "CONTROL-8FA82C108197 choosing Other asks for the language name and refuses a blank one",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-300F0E9CF145",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-7231248E822D",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-C3BF189EA188",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-D8B3BDB5765F",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-18473DC66E2B",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-A513B6913CA5",
+   "status": "covered",
+   "it": "CONTROL-A513B6913CA5 Cancel closes the goal form without writing",
+   "note": "GoalForm Cancel (current line 443)."
+  },
+  {
+   "id": "CONTROL-9E2397A5FA8D",
+   "status": "covered",
+   "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-5691405DB985",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-88E5A7DF31CD",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "CardForm form (line 477)."
+  },
+  {
+   "id": "CONTROL-BB7F3A629449",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-CBECC9572493",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-6EB7B70F9BC6",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-5DB38030912C",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-82DBB701C9D0",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-67E75D6C9CDB",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-6219FF1091CC",
+   "status": "covered",
+   "it": "CONTROL-6219FF1091CC Cancel closes the card form without writing",
+   "note": "CardForm Cancel (current line 489)."
+  },
+  {
+   "id": "CONTROL-41B59EA69E84",
+   "status": "covered",
+   "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-8F6B67A84725",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-C1380D9C55A1",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "SessionForm form (line 522)."
+  },
+  {
+   "id": "CONTROL-7759646F09B6",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-1AA5C85C05FB",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-AC8B2FF0A0CB",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Default date now clock.todayKey() (family day); asserted 2026-10-13 while a Tokyo device is on the 14th."
+  },
+  {
+   "id": "CONTROL-0135AE5EF242",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-39F061F9D971",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-8C037BFC4FD8",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-CA94E9A5B033",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  },
+  {
+   "id": "CONTROL-8A51F26EABEB",
+   "status": "covered",
+   "it": "CONTROL-8A51F26EABEB Cancel closes the practice form without logging",
+   "note": "SessionForm Cancel (current line 535)."
+  },
+  {
+   "id": "CONTROL-EF88C777DF0B",
+   "status": "covered",
+   "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+   "note": "Mapped by matching `then` to current source; driven and asserted."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Untranslated user-facing strings in LanguageModule: other locales see English for several controls and toasts.",
+   "evidence": "components/modules/language-module.tsx:232 label {goal ? 'New goal' : 'Start a language'} (catalogue has language.startALanguage); :248 '{showArchived ? 'Hide' : 'Show'} archived'; :284 'Log {suggestion.minutes} min'; :197 success(active ? 'Goal reopened' : 'Goal archived'); :328 'Log {n}'; :98 'Member' fallback; GoalForm field labels 'Who' (:431), 'Now' (:436), 'Why' (:440); :302/:343 'New card'/'Suspended'/'Due now'. Grade labels come from lib/language/practice.ts GRADES (English)."
+  }
+ ]
+}

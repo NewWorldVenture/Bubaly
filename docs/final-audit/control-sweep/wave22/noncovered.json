@@ -1,0 +1,62 @@
+{
+ "CONTROL-78AD273474FC": {
+  "test": "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts",
+  "status": "defect",
+  "note": "Now line 117. Ban/lift, decline, refusal and pending state covered; defects: a thrown ban action is lost and leaves the menu locked; the confirmation and success toasts are hard-coded English via window.confirm."
+ },
+ "CONTROL-11A87454046D": {
+  "test": "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts",
+  "status": "defect",
+  "note": "Reset button (now line 140). Behaviour covered (action called with '', screen shows default, badge and count update, failure restores the box). Defect: it deletes the custom description on one tap with no confirmation."
+ },
+ "CONTROL-3F1579B1B3E0": {
+  "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+  "status": "defect",
+  "note": "Pending/disabled, answer, Regenerate, route error and network error all covered. Defect: a non-JSON error reply (e.g. a 504 timeout page) is reported as 'Network error' instead of the unavailable message. 'Thinking\u2026', 'Generate', 'Regenerate' are hard-coded English."
+ },
+ "CONTROL-6BF202331D42": {
+  "test": "tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts",
+  "status": "not_exercisable",
+  "note": "CardError (line 149) is exported but nothing in app/ or components/ renders it, so no user can reach this button. The it still drives it directly: the click calls onRetry once, and no button renders without onRetry."
+ },
+ "CONTROL-A19ACF27310C": {
+  "test": "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts",
+  "status": "defect",
+  "note": "href /dashboard/activity verified and route exists; its label is hard-coded English 'All' (not translated, vague accessible name)."
+ },
+ "CONTROL-D3887FEBD84C": {
+  "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+  "status": "defect",
+  "note": "Success path and refusal path (server reason and fallback) covered. Defect: a thrown/rejected rescheduleEventAction (network drop, expired session) is not caught inside the transition, so no inline error is shown and the error escapes to the route error boundary. Pending state cannot be observed (harness useTransition is always idle)."
+ },
+ "CONTROL-87B7EC3BF5F9": {
+  "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+  "status": "defect",
+  "note": "POST body, busy/disabled state, ideas list, empty list and server-reason refusal covered. Defect: a non-JSON reply (proxy/gateway HTML page, empty 5xx) makes res.json() throw and the card blames the network ('Network error contacting AI.'); both fallback messages are hard-coded English."
+ },
+ "CONTROL-C656B234144C": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-A7A4CEB794BE": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-1E342D6E8533": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-24EF24248C6F": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-C64A43393399": {
+  "test": "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts",
+  "status": "defect",
+  "note": "Button named 'Buy it now for $50.00' calls buyNowAction(listingId) and toasts success; hidden once a bid lands. Defects: it buys on one tap with no confirmation, and after a successful purchase the panel keeps offering Buy it now and the bid controls (it never re-reads the listing)."
+ }
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/marketing/contact-form.tsx",
+  "test": "tests/the-contact-form-sends-a-visitors-name-email-topic-and-message-to-the-team.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FDD03B5608B7",
+    "it": "CONTROL-FDD03B5608B7 submitting the form posts the four fields to /api/contact and replaces the form with \"Message sent\"",
+    "note": "form at current line 65; asserts noValidate, POST /api/contact JSON body, form replaced by the Message sent card, no error toast"
+   },
+   {
+    "id": "CONTROL-54D369D30C07",
+    "it": "CONTROL-54D369D30C07 the \"Your name\" input is a labelled, required name field whose typed value is sent trimmed, and a too-short name is refused in place",
+    "note": "Input at current line 67; located via its label (htmlFor === id), name='name'; too-short refused with field error + aria-invalid and no request; padded non-default value sent trimmed"
+   },
+   {
+    "id": "CONTROL-F84A9402A3BC",
+    "it": "CONTROL-F84A9402A3BC the \"Email\" input is a labelled email field whose value is sent normalised, and a malformed address is refused in place",
+    "note": "Input at current line 70; name='email', type=email; malformed refused in place; mixed-case value sent lowercased/trimmed"
+   },
+   {
+    "id": "CONTROL-DFAFF172BD75",
+    "it": "CONTROL-DFAFF172BD75 the \"What's this about?\" select offers every topic by its translated label, defaults to General question, and sends the picked topic",
+    "note": "select at current line 74; all 8 translated options, default 'general' sent when untouched, 'bug' sent when picked"
+   },
+   {
+    "id": "CONTROL-A75B466F524F",
+    "it": "CONTROL-A75B466F524F the \"Message\" textarea is labelled and required, its text is sent, and a too-short message is refused in place",
+    "note": "Textarea at current line 87; name='message'; short message refused in place; typed text sent"
+   },
+   {
+    "id": "CONTROL-1055610CEC99",
+    "it": "CONTROL-1055610CEC99 the \"Send message\" button submits the form, is disabled while sending, and a refused send shows the server reason and keeps the form",
+    "note": "Button at current line 89; type=submit, named 'Send message'; disabled/loading while fetch pending; 429 reason toasted and form kept; 422 field errors shown beside the field; non-JSON 500 shows fallback"
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/report-button.tsx",
+  "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F21A13D20AA1",
+    "it": "CONTROL-F21A13D20AA1 the Report button opens the report panel with its reasons, details box and actions",
+    "note": "Now line 29; clicked, panel with radiogroup, details box, Submit/Cancel asserted."
+   },
+   {
+    "id": "CONTROL-6185F5CACD04",
+    "it": "CONTROL-6185F5CACD04 picking a reason radio checks it alone and files the report with that reason",
+    "note": "Now line 52; radio located in its label, name report-reason asserted, non-default 'scam' picked and sent to reportListingAction."
+   },
+   {
+    "id": "CONTROL-2E2ADC2D825C",
+    "it": "CONTROL-2E2ADC2D825C Cancel closes the panel without filing anything and Report reopens it",
+    "note": "Now line 66."
+   }
+  ]
+ },
+ {
+  "component": "app/(marketing)/pricing/pricing-content.tsx",
+  "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-08717F0BF671",
+    "it": "CONTROL-08717F0BF671 each plan card has one named call-to-action link to signup for that plan and the chosen period",
+    "note": "PlanCard <Link> (now line 263). Each of the three cards has exactly one named link; trial -> /signup, Basic/Plus -> /signup?plan=..&billing=<period>, following the toggle."
+   },
+   {
+    "id": "CONTROL-E92D03C9B176",
+    "it": "CONTROL-E92D03C9B176 the Help Center link in the footer opens the FAQ page",
+    "note": "Now line 683; named 'Help Center', href /faq, route exists."
+   },
+   {
+    "id": "CONTROL-8668BD5A255C",
+    "it": "CONTROL-8668BD5A255C the Contact Support link in the footer opens the contact page",
+    "note": "Now line 685; named 'Contact Support', href /contact, route exists."
+   }
+  ]
+ }
+]

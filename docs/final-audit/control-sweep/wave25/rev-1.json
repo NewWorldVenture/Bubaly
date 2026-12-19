@@ -1,0 +1,50 @@
+[
+ {
+  "component": "components/modules/connections-module.tsx",
+  "test": "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-30DC91A16CF2",
+    "it": "CONTROL-30DC91A16CF2 a failed read shows the could-not-load error, and Try again re-reads and shows the services",
+    "note": "Now at line 70. Also 'a retry that fails again keeps the error on screen'."
+   },
+   {
+    "id": "CONTROL-DB04DD9CB130",
+    "it": "CONTROL-DB04DD9CB130 Open secure setup routes to the provider's own secure setup page",
+    "note": "Now at line 111. Also covered per provider with nothing connected (google, microsoft)."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/vacations-reports.tsx",
+  "test": "tests/the-vacation-reports-page-totals-every-trip-and-links-each-to-its-budget.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F00E0481B0B6",
+    "it": "CONTROL-F00E0481B0B6 a failed read shows the error instead of partial totals, and Try again re-reads all four lists and shows the report",
+    "note": "Real ErrorState rendered; its single 'Try again' button is clicked; all four lists re-read and the report replaces the error. A second it covers a retry that fails again (error stays)."
+   },
+   {
+    "id": "CONTROL-AE2F8D1EECFE",
+    "it": "CONTROL-AE2F8D1EECFE each trip is a link to its own budget page showing spent against planned and its latest travel score",
+    "note": "Line moved to 111. Asserts one link per family trip, distinct hrefs /dashboard/vacations/<id>/budget, the route file exists, link text (title, spent/planned, latest score), and the progress bar width/over-budget tone."
+   }
+  ]
+ },
+ {
+  "component": "components/social/posts-list.tsx",
+  "test": "tests/the-social-posts-list-links-each-post-to-its-detail-and-tabs-between-post-states.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AE10930C7CDC",
+    "it": "CONTROL-AE10930C7CDC each post title is a link that opens that post's detail page, named by its title or the start of its body",
+    "note": "Now at line 46, behind linkToDetail. Asserts per-post href /dashboard/social/posts/<id>, accessible name from title or first 60 chars of body, and that the detail route exists; a second it covers linkToDetail=false (no link, title still shown)."
+   },
+   {
+    "id": "CONTROL-74ADC5EA0AC0",
+    "it": "CONTROL-74ADC5EA0AC0 each tab is a named link to its own post-state page, and only the current page's tab is highlighted",
+    "note": "Now at line 79. Asserts the four named links, their order and hrefs, that each target page exists, and that the highlight moves with the active prop (Scheduled vs Failed)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,120 @@
+[
+ {
+  "component": "components/auth/login-form.tsx",
+  "test": "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B6E76255EF1A",
+    "it": "CONTROL-B6E76255EF1A the phone sign-in form texts a code, signs in to the redirect it was given, and its Back returns to the email form with focus on the phone button",
+    "note": "Real PhoneAuth driven: number typed, code sent (+14155550134), OTP entered, router pushed to the ?redirect= passed as next; Back restores the email form and refocuses the phone button."
+   },
+   {
+    "id": "CONTROL-B97CA9E526C4",
+    "it": "CONTROL-B97CA9E526C4 the Continue with phone button swaps the email form for the phone sign-in form",
+    "note": "type=button, enabled after mount; click replaces the email form with the phone form."
+   },
+   {
+    "id": "CONTROL-3E520715382D",
+    "it": "CONTROL-3E520715382D the email form signs in, then goes to the landing path the server resolves",
+    "note": "Also covered by the blank-submit validation it and the failure-toast it."
+   },
+   {
+    "id": "CONTROL-851D916CBB9F",
+    "it": "CONTROL-851D916CBB9F the Email field is labelled, named email, and its typed address is trimmed and lower-cased before sign-in",
+    "note": "Located by its label; name=email, type=email; non-default mixed-case padded address arrives trimmed and lower-cased."
+   },
+   {
+    "id": "CONTROL-6A7EE432009B",
+    "it": "CONTROL-6A7EE432009B the Password field is labelled, a masked current-password field, and its value is sent as typed",
+    "note": "Located by its label; name=password, type=password; value passed through untrimmed."
+   },
+   {
+    "id": "CONTROL-B64B856F5CCA",
+    "it": "CONTROL-B64B856F5CCA the Sign in button submits the form and shows a pending, locked form until the attempt ends",
+    "note": "type=submit; loading + fieldset disabled while pending; duplicate submit ignored; re-enabled with error toast on failure."
+   },
+   {
+    "id": "CONTROL-4D7C78AB02FD",
+    "it": "CONTROL-4D7C78AB02FD the Create an account link goes to sign-up carrying the redirect, and following it drops a pending sign-in",
+    "note": "Now a plain <a> (was next/link); href /signup?redirect=...; click retires the pending password attempt (no navigation afterwards)."
+   },
+   {
+    "id": "CONTROL-6D6651CE3FBC",
+    "it": "CONTROL-6D6651CE3FBC the Use your username & PIN link goes to the kid login, and following it drops a pending sign-in",
+    "note": "Now a plain <a>; href /kid-login; click retires the pending password attempt."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/trust-sharing-section.tsx",
+  "test": "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-112F500F5F11",
+    "it": "CONTROL-112F500F5F11 a preset card opens that preset (and only a manager sees the cards)",
+    "note": "Preset card button (now line 85): asserts type=button, its label/description/duration, that clicking opens the dialog titled with that preset and its domains, and that canManage=false renders no cards."
+   },
+   {
+    "id": "CONTROL-B4C4904B5C6A",
+    "it": "CONTROL-B4C4904B5C6A CONTROL-5469673ABC1D the preset dialog shows the preview and its own close removes it without sharing",
+    "note": "SharePresetModal (now line 174): mounted with the chosen preset; its onClose (setPreset(null)) removes the dialog."
+   },
+   {
+    "id": "CONTROL-5469673ABC1D",
+    "it": "CONTROL-B4C4904B5C6A CONTROL-5469673ABC1D the preset dialog shows the preview and its own close removes it without sharing",
+    "note": "Modal (now line 231): title, domain preview and expiry in the family zone asserted; Modal's own onClose invoked and dialog gone, no share sent."
+   },
+   {
+    "id": "CONTROL-10E4967474FF",
+    "it": "CONTROL-10E4967474FF the Handing over select picks who hands authority over, and the recipients never include them",
+    "note": "Select located by its 'Handing over' label; default is first manager (Ada, not members[0]); changed to non-default Ben; recipients exclude Ben; Share sends fromMemberId 'ben'."
+   },
+   {
+    "id": "CONTROL-D05BB7B2251A",
+    "it": "CONTROL-D05BB7B2251A the Sharing with select picks the recipient, and a sender switched onto them moves the choice on",
+    "note": "Select located by its 'Sharing with' label; changed to non-default Sam; Share sends toMemberId 'sam'; switching the sender onto the chosen recipient moves the recipient on."
+   },
+   {
+    "id": "CONTROL-6732C30AF870",
+    "it": "CONTROL-6732C30AF870 Cancel closes the dialog and shares nothing",
+    "note": "Cancel button (now line 261): type=button, closes the dialog, no action call, no refresh."
+   },
+   {
+    "id": "CONTROL-DDC814A4FF8B",
+    "it": "CONTROL-DDC814A4FF8B Share access writes the preset delegation, closes, refreshes the page and shows the share on screen",
+    "note": "Share access button (now line 262): type=button, calls createSharingPresetAction with preset key and both ids, success toast, dialog closes, router.refresh, refreshed rows show 'Shared with them now'. Further its cover pending-disabled + double-tap guard + error toast keeping the dialog open, and disabled with no recipient."
+   }
+  ]
+ },
+ {
+  "component": "components/auto/accident-client.tsx",
+  "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A315CE61EA89",
+    "it": "CONTROL-A315CE61EA89 the Call 911 link is named and dials 911",
+    "note": "line 44 now; class text-white became text-danger-fg. The number is hard-coded 911 for every locale (de/fr/it/nl/pt/es catalogues also say 911); GSM phones route 911 to the local emergency number, so not recorded as a defect."
+   },
+   {
+    "id": "CONTROL-C995E2971173",
+    "it": "CONTROL-C995E2971173 the Call insurance claims link dials the policy claims line, and is absent without one",
+    "note": "line 45; rendered only when claimsPhone is set"
+   },
+   {
+    "id": "CONTROL-160502B47C1E",
+    "it": "CONTROL-160502B47C1E the Vehicle select lists each vehicle by its label and sends the picked one",
+    "note": "line 53; no form, so no name attribute; located by its wrapping Field label"
+   },
+   {
+    "id": "CONTROL-FFBF38CB830A",
+    "it": "CONTROL-FFBF38CB830A CONTROL-4D87B58999DE the Someone may be injured checkbox toggles and is sent as injuries",
+    "note": "line 54; the label wrapping the checkbox"
+   },
+   {
+    "id": "CONTROL-4D87B58999DE",
+    "it": "CONTROL-FFBF38CB830A CONTROL-4D87B58999DE the Someone may be injured checkbox toggles and is sent as injuries",
+    "note": "line 54; checkbox input"
+   }
+  ]
+ }
+]

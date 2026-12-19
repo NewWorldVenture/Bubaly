@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/twin/decision-simulator.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0DFC23149914",
+    "file": "components/twin/decision-simulator.tsx",
+    "control": "label at line 94",
+    "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+    "defect": "Label works as the select's name, but \"Who\" is hard-coded English (not in the catalogues)."
+   },
+   {
+    "id": "CONTROL-710A30BBE747",
+    "file": "components/twin/decision-simulator.tsx",
+    "control": "label at line 102",
+    "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+    "defect": "Label works as the input's name, but \"Day\" is hard-coded English."
+   },
+   {
+    "id": "CONTROL-543FD6C1B692",
+    "file": "components/twin/decision-simulator.tsx",
+    "control": "input at line 103",
+    "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+    "defect": "Day and time are resolved in the DEVICE zone (new Date(`${day}T${time}:00`)), not the family zone the server simulates in. The it asserts only the zone-free part (a 3-day move)."
+   },
+   {
+    "id": "CONTROL-078624866AA7",
+    "file": "components/twin/decision-simulator.tsx",
+    "control": "input at line 107",
+    "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+    "defect": "Same device-zone reading as Day; and clearing the time then pressing Simulate throws RangeError (Invalid Date.toISOString) in the click handler, so nothing happens and nothing is said."
+   },
+   {
+    "id": "CONTROL-485FE6B41299",
+    "file": "components/twin/decision-simulator.tsx",
+    "control": "a at line 165",
+    "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+    "defect": "The link works for a clashing commitment, but it is also shown for an over-budget SPEND and for a run that failed to reach the server, where the calendar is no help."
+   }
+  ]
+ },
+ {
+  "file": "components/ui/input.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-30F07B996D59",
+    "file": "components/ui/input.tsx",
+    "control": "select at line 26",
+    "test": "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts",
+    "defect": "Select (line 24-30) works (options, pick, submit) but its classes set appearance-none and pr-10 with no replacement arrow: the native dropdown arrow is removed and nothing is drawn in the reserved space, so every Select in the app (95 files) looks like a plain text box."
+   }
+  ]
+ },
+ {
+  "file": "components/ui/otp-input.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8B4C0C14B72F",
+    "file": "components/ui/otp-input.tsx",
+    "control": "input at line 90",
+    "test": "tests/the-one-time-code-boxes-take-one-digit-each-and-move-focus-as-you-type-paste-and-delete.test.ts",
+    "defect": "The repeated digit box (now line 92). Typing, replace, completion, non-digit rejection, autofill, paste, Backspace, arrows, focus-select, disabled, names and length are all driven and pass. Defect: typing into an empty box beyond the first empty one (e.g. box 5 when only 2 digits are entered) puts the digit in box 3 (the code has no holes) but moves focus to box 6, past the digit just typed."
+   }
+  ]
+ },
+ {
+  "file": "components/ui/phone-input.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E49835E0A8D1",
+    "file": "components/ui/phone-input.tsx",
+    "control": "input at line 123",
+    "test": "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts",
+    "defect": "local number field covered (type tel, label, placeholder, E.164 reporting, clearing). Defect: a full international number typed/pasted (+44 7911 123456) with US selected became +1447911123456"
+   }
+  ]
+ },
+ {
+  "file": "components/ui/states-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BC53B4862353",
+    "file": "components/ui/states-client.tsx",
+    "control": "button at line 92",
+    "test": "tests/the-shared-error-state-shows-the-failure-and-offers-a-try-again-that-reruns-the-load.test.ts",
+    "defect": "Now line 92 of ErrorState. Covered: accessible name 'Try again' from states.tryAgain, one button, onRetry called once per click, absent without onRetry, and on its real mount (DisruptionForm) a click re-runs listDisruptableBookingsAction('trip-9') and the screen then shows the bookings. Defect: the <button> has no type, so it defaults to type=submit and would submit any enclosing form instead of only retrying."
+   }
+  ]
+ }
+]

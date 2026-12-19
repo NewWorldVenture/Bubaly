@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/event-detail-modal.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-977FCA64C84F",
+   "desc": "Modal at line 103",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={event.title}>\n      <div className=\"space-y-4\">\n        <div className=\"space-y-1.5 text-sm text-muted\">\n          <p className=\"flex items-center gap-2\"><CalendarDays className=\"h-4 w-4\" />{fmtRange(event)}</p>"
+  },
+  {
+   "id": "CONTROL-A8D5A75F7FB7",
+   "desc": "button at line 126",
+   "then": "            <div className=\"grid grid-cols-3 gap-2\">\n              {OPTIONS.map((o) => (\n                <button\n                  key={o.value}\n                  onClick={() => respond(o.value)}\n                  disabled={saving}"
+  },
+  {
+   "id": "CONTROL-7B88BC6FF3C4",
+   "desc": "button at line 168",
+   "then": "                  {event.recurrence !== 'none' ? 'Delete the whole recurring series?' : 'Delete this event?'}\n                </span>\n                <button type=\"button\" onClick={() => setConfirmDelete(false)} disabled={deleting}\n                  className=\"rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-muted transition hover:bg-elevated\">\n                  {t('eventDetailModal.keep')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-85F902EFBB85",
+   "desc": "button at line 172",
+   "then": "                  {t('eventDetailModal.keep')}\n                </button>\n                <button type=\"button\" onClick={() => void deleteEvent()} disabled={deleting}\n                  className=\"rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-60\">\n                  {deleting ? 'Deleting\u2026' : 'Delete'}\n                </button>"
+  },
+  {
+   "id": "CONTROL-D5FC998AD9FB",
+   "desc": "button at line 180",
+   "then": "              <>\n                {onDeleted && (\n                  <button type=\"button\" onClick={() => setConfirmDelete(true)}\n                    className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-danger/50 hover:text-danger\">\n                    <Trash2 className=\"h-3.5 w-3.5\" /> {t('eventDetailModal.delete')}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-FE52D87F984D",
+   "desc": "button at line 186",
+   "then": "                )}\n                {onEdit && (\n                  <button type=\"button\" onClick={() => onEdit(event)}\n                    className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold transition hover:bg-elevated\">\n                    <Pencil className=\"h-3.5 w-3.5\" /> {t('eventDetailModal.edit')}\n                  </button>"
+  }
+ ]
+}

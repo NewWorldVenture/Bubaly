@@ -1,0 +1,68 @@
+[
+ {
+  "file": "components/modules/chores-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CD4BCBA1F923",
+    "file": "components/modules/chores-module.tsx",
+    "control": "Button at line 352",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "Defect: the button is enabled/disabled from the points earned in the side rail's selected period, not the member's spendable balance (see defects). The paths that are right either way are tested: the action arguments, both toasts, the Redeemed state, busy state and a refusal (also \"Redeem by a parent is taken at once, shows it is busy meanwhile, and a refusal is shown as the error\"). No test encodes the affordability gate."
+   },
+   {
+    "id": "CONTROL-75BFC2864801",
+    "file": "components/modules/chores-module.tsx",
+    "control": "button at line 387",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "\"View Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested, so the wrong destination is not encoded."
+   },
+   {
+    "id": "CONTROL-433A3F1D9893",
+    "file": "components/modules/chores-module.tsx",
+    "control": "button at line 404",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "\"View Full Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested."
+   },
+   {
+    "id": "CONTROL-DAE888E7A763",
+    "file": "components/modules/chores-module.tsx",
+    "control": "button at line 423",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "\"View All Streaks\" only switches to the Completed tab, which shows no streaks. Not tested."
+   },
+   {
+    "id": "CONTROL-099F166BD387",
+    "file": "components/modules/chores-module.tsx",
+    "control": "button at line 474",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "The rail button is labelled \"Review\" but approves the chore and awards its points on one click, with no confirmation. Not tested."
+   },
+   {
+    "id": "CONTROL-6133549B53CD",
+    "file": "components/modules/chores-module.tsx",
+    "control": "MenuItem at line 598",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "Reopen is unreachable: it renders only for a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+   },
+   {
+    "id": "CONTROL-5BF0FE55BA4E",
+    "file": "components/modules/chores-module.tsx",
+    "control": "MenuItem at line 599",
+    "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+    "defect": "Pay is unreachable for the same reason: canPay needs a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/closet-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FC003AF9EB59",
+    "file": "components/modules/closet-module.tsx",
+    "control": "Textarea at line 564",
+    "test": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+    "defect": "The it proves the note is saved trimmed on the outfits row; but nothing in the module ever shows or edits outfits.notes, so the screen cannot confirm it. See defects[0]."
+   }
+  ]
+ }
+]

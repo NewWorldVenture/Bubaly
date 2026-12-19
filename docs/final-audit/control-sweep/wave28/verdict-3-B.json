@@ -1,0 +1,5 @@
+{
+  "CONTROL-51B15E123BDF": {"verdict": "sound", "reason": "The named it exists and ran green, and it renders the real Screen with only the react-native host primitives mocked as strings; it asserts the RefreshControl is defined and is the ScrollView's refreshControl, then calls its onRefresh and checks the page's fn was called exactly once, so it cannot pass empty and would fail if the control were removed."},
+  "CONTROL-972904023FC3": {"verdict": "sound", "reason": "The named it exists and ran green, and the Button and AppText are real, not stubbed; signOutButton asserts exactly one role=button Pressable, and the test calls the component's own onPress and asserts signOut was called once, the busy/disabled state while pending and re-enabled after, with no skips, loops or vacuous checks."},
+  "CONTROL-77CF45C5D937": {"verdict": "sound", "reason": "The named it exists and ran green; the Modal stub only passes through the component's real onClose, which the test calls after asserting there is exactly one dialog, then asserts zero dialogs, and the reveal chain is checked with concrete call arguments and a three-Element kind list, so nothing can pass empty."}
+}

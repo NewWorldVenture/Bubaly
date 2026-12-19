@@ -1,0 +1,511 @@
+{
+ "close": {
+  "CONTROL-0F792801D138": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-FF906B7ACD79": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-C3140095C35E": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-0A38D7819F7F": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-CF58AE03C918": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-8887EE347EA8": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-4DEC164382B4": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-15EB70B496A2": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-5093E9CAEEA7": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-3353DDB94E40": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-5AD8271B973A": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-5785BADD521A": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-01958273FC01": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-61316EFFBED3": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-56B4427DF7DA": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-48E58F90F194": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-D88E95069A65": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-05E69D604F73": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "CONTROL-2433998DFA57": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-2CF408C50938": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-6A998D870847": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-443B9FBBEB17": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-BF40E93AE3A3": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-831E1154BFA8": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-F3BF684BE088": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-B99D7DB8D901": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-A43A58280DC1": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-DDDDBE531F8F": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-76384C3B52F6": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-A0874146FF8A": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-2057AEC8AE27": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-434682849514": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "CONTROL-5E8C63DE2516": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-CC723825C084": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-673DBC6DD2A5": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-2467CF1824EC": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-0A29A2AE57BD": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-318B29851546": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-9DE03851F864": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-C15A5746B9CA": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-141EE8076F9C": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-F4204E2D4513": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-401B81533DE2": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-370244CE0CDA": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "CONTROL-EC168645E267": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-A5880E9CF00C": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-EBE9F885309E": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-89269F27BB9A": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-A14B4F3C2CAC": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-CF5D448E9607": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-FA89879F62C2": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-1CD92FE0BD45": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-0302850372E0": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-EBE5753A7844": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-9A8894498FF5": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-CF102988DDE7": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-8D11916523E2": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-3A4B2725045B": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-AAF6682B1F8A": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-14680E4D1959": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-C2AE1D14A015": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "CONTROL-2F06DCBBEA0E": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-6DAB4E7B3642": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-0602CA305664": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-704CF741129E": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-5E748220390C": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-344D7EEF420F": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-3D3E32CC8F4E": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-8C451C8A922C": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-0D8E921B3024": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-D364497E33B9": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-7E052C169C46": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-0F523CBFF083": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-3395119DE89C": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-C6701D56FC3C": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-37DD4B085246": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-54399ECFE208": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "CONTROL-0C43281CF2AB": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-66EC6FF8DA1D": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-0CDF17CE9A76": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-0E8EF6E19A76": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-31E47D23FB07": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-E94A422D8107": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-94C154529CCC": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-7FE816F505E1": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-9C2AAD9F5A4C": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-A0E4ABF04E20": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-A1D272E97D1E": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-C1F16256E149": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-013A54E2CADC": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-E29B38087FE8": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "CONTROL-84E66CDBE051": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-295C84B725B2": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-D1E80A0715B8": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-18478E1C4FD0": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-F5B6D9C41D3C": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-995102A73125": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-9DC77C1E161D": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-8EEC29ACA9F2": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-15166C4CE874": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-07383B3EED66": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-8679766B9F0E": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-90540B5F32D4": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-596748D704C0": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-9FC86606748B": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-838326A8EE07": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-2691DD1DD2E5": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-ED344D4FD8A6": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "CONTROL-686298302EA6": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-C29EE00B3D12": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-39CE4D80E315": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-7EB0C4CB1890": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-B41BB91540F2": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-93D3F8E40777": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-6898910B64DC": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-BC7C9DEA20F7": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-0694EB152155": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-AABD2C4513B4": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-1E5F3F304A91": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-B47FF69CA049": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-6F7C8F66EF6C": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-C01DC527846C": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-EEE98F328600": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-6AA383D90ADC": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-FA84D75F910A": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "CONTROL-8186DF67DF4C": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-01198A008116": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-6E48B710E924": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-1B3A905D2E76": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-19F220251D9B": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-A0F3EFD2BA08": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-892D9BEF507D": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-977E5DB6C4F5": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-F0A236CF8495": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-F4DD5B03933E": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "CONTROL-91F3413C2F37": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-2977160124E7": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-3FA63A53ABBE": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-84F81A9BBE0D": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-1D9C64D228D1": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-1C3E8A67A52B": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-0E4634FCFF74": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-BAA3A4EBF334": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-45F3BBBD8B17": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-1F32499283DC": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-B2AE455070A3": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-A6313B18B4A6": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-657DDA2B4DEC": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-53E226358196": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-F12EC026F195": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-A270033E03DF": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-D0DF33D4D248": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-58D478B29193": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-EEE3B56E17B5": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-BF774EF349F1": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-01C9BCE2F140": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-6722760CB037": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-6FC5151F5F52": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-DD1B26460648": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-6E13D5FA69DD": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-161DEC9B2B2A": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-D9B2EC599A9C": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-67B9135DF687": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-A3CB1939A018": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-F6B871C78719": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-6D7095E476C5": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-4BDD1C919D98": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "CONTROL-4D1A8C26EC60": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-619C6C709DE3": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-03D75FD281B9": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-76C1AD3E7954": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-C17C8E1C1019": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-CA1A50366113": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-4793CFC20413": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-52EB6A4343D6": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-263DA967D23E": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-1675FBCFE545": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-260333221816": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-E0A9C8FFBDF3": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "CONTROL-1A24EFD5E7B6": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts"
+ },
+ "hold": {
+  "CONTROL-11FB7642D5D0": {
+   "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Minor: the it drives the field and proves the trimmed number is saved and linked, but it pins href \"tel:+44 20 7946 0958\" (spaces inside a tel: URI, not valid per RFC 3966) as the expected output, so it locks in an unnormalised dial link rather than checking a correct one."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-BA5FA88FE6BE": {
+   "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+   }
+  },
+  "CONTROL-83AEF90AD38A": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+   }
+  },
+  "CONTROL-883BBE004297": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+   }
+  },
+  "CONTROL-624212AFB84B": {
+   "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test pins that an unsafe address still renders a second 'Renew' anchor (target=_blank, no href), i.e. a dead link the user can see and click, where safe-link.ts's own contract says to render no anchor; the asserted behaviour is safe but not the correct one."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-A00CDB8C7B3A": {
+   "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The five tallies are 1,2,3,1,2 (events=notes, tasks=contacts), not five distinct values as the note claims, so a count wired to the wrong card (e.g. counts.notes shown on Calendar events) would still pass; hrefs and labels are asserted soundly."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-4D48F91436F3": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Enter calls discover() directly, not through a form, so the disabled Find button does not stop it and discover has no re-entrance guard: Enter during an in-flight search sends a second POST, and the test never drives Enter while busy."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-4ED78D276748": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test pins the native window.confirm() with a generic unnamed question (asserted via stubGlobal('confirm')), which the repo treats as a defect elsewhere (trip-itinerary uses useConfirm naming the item; this module already has askConfirm), so a fix to the app dialog would fail this test."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-22D2163B9DAB": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The slowInsert gate stays armed when addFeed re-reads the list, so sb.from('weekend_feeds').select is not a function: an unhandled rejection that makes vitest exit 1 for this file (25 pass, 1 error), and the post-save re-read is never exercised here."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The it passes its assertions but leaves an unhandled rejection (TypeError: sb.from(...).select is not a function): the test-local slowInsert gate returns an insert-only builder that is still in place when addFeed re-reads weekend_feeds, so vitest reports Errors: 1 and the file run is not clean, and the post-save re-read of the list is never actually exercised in this it."
+   }
+  },
+  "CONTROL-002F00CC436F": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Only an https URL and a null URL are driven, so the safeWebLink guard on the Tickets href (event URLs come from external feeds) is unexercised: href={e.url} would pass, and a javascript: URL case like the feed-link test has is missing."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-6E7A808C6EE4": {
+   "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it pins ['', 'ada', 'kit', 'leo'] as correct, so a parent is asserted as a valid pick in a list labelled \"Child\" on a children's screen-time page; the picking and saving are driven properly, but the asserted option set is questionable behaviour locked in, and `required` is only checked in a separate unnumbered it."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-26FE91730827": {
+   "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": "Sound on the retry (all three refreshes recorded, alert gone, links back); note the closing toContain(' 1') traveller check is satisfied by 'Dec 19' and adds nothing."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The only on-screen proof that the travellers re-read landed is toContain(' 1') on a card whose date 'Sat, Dec 19' already contains ' 1', so it is vacuous; the retry itself is genuinely checked through h.refreshes and the healed trip links."
+   }
+  },
+  "CONTROL-BED2E049F82A": {
+   "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The second card's traveller count is asserted with toContain(' 1'), which the card's own date text 'Sat, Feb 13' already satisfies, so that check cannot fail; only the first card's count (' 3') is a real assertion, so 'each card shows its travellers' is proven for one card."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The second card's traveller count is asserted with toContain(' 1'), which 'Sat, Feb 13' already satisfies, so that check is vacuous; hrefs, status, readiness and the first card's count (' 3') are real."
+   }
+  },
+  "CONTROL-A46AEF356571": {
+   "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Drives and saves cents correctly, but the box has no min and the handler takes any parseFloat result, so a negative budget is saved as negative cents (vacations.budget_cents has no visible CHECK) and nothing here asserts or refuses it, unlike the rentals money boxes which assert min='0'."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-4F6373E2CAF2": {
+   "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. Also: a renewal that lapsed more than a year ago is rolled one year from its OLD date, so it stays under Expired while the toast says \"Renewed for another year\"."
+  },
+  "CONTROL-D644959289C0": {
+   "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The confirm question, decline, failure and refused-delete paths are asserted by the named it."
+  },
+  "CONTROL-D5DA17AC1B82": {
+   "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The insert/update arguments, toasts and dialog close are asserted by the named it."
+  },
+  "CONTROL-BBFE22447AFC": {
+   "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  "CONTROL-8BC9B1C20806": {
+   "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  "CONTROL-94CAD53AE386": {
+   "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  "CONTROL-3C780B06D7F2": {
+   "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+   "note": "Picking a day is covered; but the field marked required can be emptied and the blank date is sent to the database, which answers with a generic error instead of 'date is required'."
+  },
+  "CONTROL-29D6F5187853": {
+   "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+   "note": "'Another app?' opened the wizard as Cozi: Cozi's name and export steps, 'Imported from Cozi' on the summary, and source 'cozi' sent to prepareImport/commitImport (so the audit log and Recent imports say Cozi). No test encodes that; the test added with the fix is 'CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi\u2019s, and the import is recorded as coming from another app'."
+  },
+  "CONTROL-A75FA976D262": {
+   "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+   "note": "The answered paths are covered by the named it (payload, submission id, refusal shown in place, summary, router.refresh; disabled at 0 items in 'Import is disabled once every row is skipped\u2026'). Defect: a commitImport call that THROWS (connection lost) showed nothing in place and dropped the held submission id. The harness's useTransition never reports pending, so the spinner/disabled-while-sending state is not observable."
+  },
+  "CONTROL-CB1ACC9C49E8": {
+   "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+   "note": "The named it covers what the input does (multiple, accept, the three formats, per-file errors, adding to the list). Defect: the input kept its value, so choosing the same file again after removing it fired no change event and nothing happened."
+  },
+  "CONTROL-056864238947": {
+   "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+   "note": "The answered paths are covered by the named it (exact payload, refusal shown in place with files kept, review opens). Defect: a prepareImport call that THROWS showed nothing in place."
+  },
+  "CONTROL-2FA02176ED19": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. Not treated as destructive-without-confirm: a decision, not a delete."
+  },
+  "CONTROL-3F0483D7E2F5": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown."
+  },
+  "CONTROL-5ACDD3E8519F": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defect (fixed): a pick no longer in the re-read list kept being sent while the select showed another child."
+  },
+  "CONTROL-73D5D2429EBB": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. And a reward with stock 0 was still offered as Redeem. Label Redeem/Not enough is hard-coded English (recorded only)."
+  },
+  "CONTROL-AE74CBFC6276": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. Label \"Add\" and toast are hard-coded English (recorded only)."
+  },
+  "CONTROL-7A1344FC6B09": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defect (fixed): after the first currency was created the picker showed it but held \"\", so Award stayed disabled until the tab was left and reopened."
+  },
+  "CONTROL-F50D730427F6": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. (a second tap awarded the same tokens again)."
+  },
+  "CONTROL-FB0AE2A684EA": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defect (fixed): same stale \"\" pick as the award currency picker, so the first reward could not be added."
+  },
+  "CONTROL-1354EE23D1C0": {
+   "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write."
+  },
+  "CONTROL-ECA86176479F": {
+   "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "deleted on one tap with no confirmation; fixed in the second commit (now asks, naming the rental)"
+  },
+  "CONTROL-0071CFC4CAA8": {
+   "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "save path works, but a refused save printed its reason on the page behind the open dialog; fixed in the second commit (shown inside the dialog)"
+  },
+  "CONTROL-10ED4064A2A7": {
+   "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "number box had no step, so a browser refuses cents (45.99) on a new rental; fixed in the second commit (step 0.01, min 0)"
+  },
+  "CONTROL-E92C32B815D9": {
+   "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "same missing step as Daily rate; fixed in the second commit"
+  },
+  "CONTROL-2FA13722D792": {
+   "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+   "note": "Delete is confirmed (translated window.confirm) and manager-only, but the deleted row stayed on the screen until a reload. Fixed in the second commit."
+  },
+  "CONTROL-D265E2D90A4B": {
+   "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+   "note": "Row saved correctly, but (a) the new entry did not appear on the screen until a reload and (b) the form saved an entry for no one when Child was left blank. Both fixed in the second commit. Success toast \"Logged\" is hard-coded English (not fixed)."
+  },
+  "CONTROL-E992731DAA06": {
+   "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+   "note": "Upsert is correct, but the member card kept showing the old limit until a reload. Fixed in the second commit."
+  },
+  "CONTROL-61BAF77E8231": {
+   "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+   "note": "Search box. Name, email and stored-digit search are driven and asserted. Defect: a number typed the way the row prints it, e.g. (555) 123, finds nothing. Also placeholder-only name."
+  },
+  "CONTROL-F1E57215D4AE": {
+   "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+   "note": "Menu option: action args, group move, toast and refusal are asserted. Defect: a rejected server action (offline, deploy mid-tap) is uncaught, so the tap says nothing."
+  },
+  "CONTROL-AF900E0DF694": {
+   "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+   "note": "Row delete button. Defect: one tap deletes with no confirmation; and a rejected server action is uncaught. Name, action args, screen and refusal are asserted."
+  },
+  "CONTROL-63CFF04FF02B": {
+   "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+   "note": "Editor Save button (a click button; the editor has no <form>). Args, screen, disabled/pending state and refusal are asserted. Defect: a rejected server action leaves the button on 'Saving\u2026' and disabled for good, with no message. 'Save'/'Saving\u2026' and the two toasts are hard-coded English (recorded)."
+  },
+  "CONTROL-FF26AB3FF1B4": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "note": "The handler asks (native confirm, translated), calls deleteSavingsGoalAction(id) and toasts, all asserted. DEFECT: after a successful delete the goal stays on screen until a reload, because savings_goals is not in the realtime publication and remove() never re-reads. Minor: the aria-label is a bare \"Delete\" that does not name the goal."
+  },
+  "CONTROL-D2D64510BEC9": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "note": "Payload, toast and dialog close asserted. DEFECTS: (1) the created goal does not appear in the list until a reload (unpublished table, no re-read); (2) createSavingsGoalAction is awaited bare, so a lost request is an unhandled rejection: no message, and the Create button stays in its loading state for good."
+  },
+  "CONTROL-7DE416E39E5B": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "note": "The date input is driven (located by type=date inside the form) and its value reaches targetDate. DEFECT (label): the field label is the hard-coded English \"By\", not a catalogue key; recorded, not fixed (English-only)."
+  },
+  "CONTROL-3077C27FCAB9": {
+   "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+   "note": "Single send under a double submit, toast and close asserted. DEFECTS: (1) the card keeps the old saved amount and percentage until a reload (unpublished table, no re-read); (2) a refused contribution closes the dialog and discards the amount, although a lost one keeps it open."
+  },
+  "CONTROL-A2C6E3543BC8": {
+   "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+   "note": "The pick is saved (covered by the named it), but Type \"International\" saved is_international=false. Fixed in the second commit."
+  },
+  "CONTROL-2E720E1F0250": {
+   "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+   "note": "The day is saved (covered by the named it), but an end date before the start was accepted and stored. Fixed in the second commit."
+  },
+  "CONTROL-B319385D409C": {
+   "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+   "note": "The click path is driven by the named it and passes, but the button is unreachable without a mouse: Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted."
+  },
+  "CONTROL-EA7B0418D304": {
+   "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+   "note": "No it drives it in the test commit. Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted. It also asks through the raw browser confirm() with 'Delete this item?', which does not name the plan and bypasses the app's shared confirm dialog. The delete test is added with the fix commit. Fix-commit it: 'CONTROL-EA7B0418D304 the delete button, once confirmed, deletes that plan only and takes it off the screen'."
+  },
+  "CONTROL-B105A66F17D2": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Post-fix it: \"CONTROL-B105A66F17D2 a source just added is in the list and the active count, without a reload\"."
+  },
+  "CONTROL-65B7E7E07CA8": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The controlled select snapped back to the old status. Post-fix it: \"CONTROL-65B7E7E07CA8 a status just picked is what the shortlist and the event card show, without a reload\"."
+  },
+  "CONTROL-3E6EAD2FC59F": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The removed plan stayed on the shortlist. Post-fix it: \"CONTROL-3E6EAD2FC59F a plan just removed leaves the shortlist, and its event can be saved again, without a reload\"."
+  },
+  "CONTROL-066FA74C0B47": {
+   "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Save stayed live on the card, so a second tap wrote a second plan. Post-fix it: \"CONTROL-066FA74C0B47 an event just saved is on the shortlist and its card says Interested, without a reload\"."
+  }
+ }
+}

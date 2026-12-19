@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/health-visits-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2E3E9E393AA9",
+   "desc": "select at line 94",
+   "then": "        <div className=\"flex items-center gap-2\">\n          {members.length > 0 && (\n            <select value={memberFilter} onChange={(e) => setMemberFilter(e.target.value)} className=\"h-9 rounded-lg border border-border bg-surface px-2 text-sm\">\n              <option value=\"all\">{t('healthVisits.everyone')}</option>\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </select>"
+  },
+  {
+   "id": "CONTROL-BFE18889811A",
+   "desc": "Button at line 99",
+   "then": "            </select>\n          )}\n          <Button size=\"sm\" onClick={() => setForm(blank(defaultKind ?? 'medical'))}><Plus className=\"h-4 w-4\" /> {t('healthVisits.addVisit')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-B996B1C54A80",
+   "desc": "ErrorState at line 118",
+   "then": "        <SkeletonList />\n      ) : error ? (\n        <ErrorState message={t('healthVisitsModule.couldNotLoadHealthVisits')} onRetry={refresh} />\n      ) : scoped.length === 0 ? (\n        <EmptyState icon={Stethoscope} title={t('healthVisits.noVisitsLogged')} description={t('healthVisitsModule.addADoctorDentistOr')} />\n      ) : ("
+  },
+  {
+   "id": "CONTROL-0911064291D5",
+   "desc": "button at line 146",
+   "then": "                  {who && <Avatar name={who.display_name} color={who.color} size={28} />}\n                  <div className=\"flex shrink-0 gap-1\">\n                    <button onClick={() => edit(v)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(v.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-5E60B618DC16",
+   "desc": "button at line 147",
+   "then": "                  <div className=\"flex shrink-0 gap-1\">\n                    <button onClick={() => edit(v)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(v.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>\n              </li>"
+  },
+  {
+   "id": "CONTROL-F657C9C0687E",
+   "desc": "Modal at line 157",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit visit' : 'Add visit'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              {!lockKind && ("
+  },
+  {
+   "id": "CONTROL-7570C3E085B5",
+   "desc": "form at line 158",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit visit' : 'Add visit'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              {!lockKind && (\n                <Field label={t('healthVisits.type')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-081C4FC7EB7D",
+   "desc": "Select at line 162",
+   "then": "              {!lockKind && (\n                <Field label={t('healthVisits.type')}>{(id) => (\n                  <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as VisitKind })}>\n                    {VISIT_KINDS.map((k) => <option key={k.id} value={k.id}>{k.icon} {k.label}</option>)}\n                  </Select>\n                )}</Field>"
+  },
+  {
+   "id": "CONTROL-D7E562DB666B",
+   "desc": "Select at line 168",
+   "then": "              )}\n              <Field label={t('healthVisits.familyMember')}>{(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}>\n                  <option value=\"\">{t('healthVisits.select')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-C99FD5C8F10B",
+   "desc": "Input at line 174",
+   "then": "              )}</Field>\n            </div>\n            <Field label={t('healthVisits.title')} required>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('healthVisits.eGAnnualCheckupCleaningFlu')} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.date')}>{(id) => <Input id={id} type=\"date\" value={form.visit_date} onChange={(e) => setForm({ ...form, visit_date: e.target.value })} />}</Field>\n              <Field label={t('healthVisits.followUpDate')}>{(id) => <Input id={id} type=\"date\" value={form.follow_up_date} onChange={(e) => setForm({ ...form, follow_up_date: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-6BAA7374A89B",
+   "desc": "Input at line 176",
+   "then": "            <Field label={t('healthVisits.title')} required>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('healthVisits.eGAnnualCheckupCleaningFlu')} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.date')}>{(id) => <Input id={id} type=\"date\" value={form.visit_date} onChange={(e) => setForm({ ...form, visit_date: e.target.value })} />}</Field>\n              <Field label={t('healthVisits.followUpDate')}>{(id) => <Input id={id} type=\"date\" value={form.follow_up_date} onChange={(e) => setForm({ ...form, follow_up_date: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-F2360A8BDF0C",
+   "desc": "Input at line 177",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.date')}>{(id) => <Input id={id} type=\"date\" value={form.visit_date} onChange={(e) => setForm({ ...form, visit_date: e.target.value })} />}</Field>\n              <Field label={t('healthVisits.followUpDate')}>{(id) => <Input id={id} type=\"date\" value={form.follow_up_date} onChange={(e) => setForm({ ...form, follow_up_date: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.provider')}>{(id) => <Input id={id} value={form.provider_name} onChange={(e) => setForm({ ...form, provider_name: e.target.value })} placeholder={t('healthVisits.drClinic')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E8F493D32846",
+   "desc": "Input at line 180",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.provider')}>{(id) => <Input id={id} value={form.provider_name} onChange={(e) => setForm({ ...form, provider_name: e.target.value })} placeholder={t('healthVisits.drClinic')} />}</Field>\n              <Field label={t('healthVisits.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('healthVisits.reasonVisitFor')}>{(id) => <Input id={id} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-2894C54F92E5",
+   "desc": "Input at line 181",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('healthVisits.provider')}>{(id) => <Input id={id} value={form.provider_name} onChange={(e) => setForm({ ...form, provider_name: e.target.value })} placeholder={t('healthVisits.drClinic')} />}</Field>\n              <Field label={t('healthVisits.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('healthVisits.reasonVisitFor')}>{(id) => <Input id={id} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />}</Field>\n            <Field label={t('healthVisits.outcomeNotes')}>{(id) => <Textarea id={id} value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} rows={3} />}</Field>"
+  },
+  {
+   "id": "CONTROL-042006D29614",
+   "desc": "Input at line 183",
+   "then": "              <Field label={t('healthVisits.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('healthVisits.reasonVisitFor')}>{(id) => <Input id={id} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />}</Field>\n            <Field label={t('healthVisits.outcomeNotes')}>{(id) => <Textarea id={id} value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} rows={3} />}</Field>\n            <Field label={t('healthVisits.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-3E2C50D4BEE3",
+   "desc": "Textarea at line 184",
+   "then": "            </div>\n            <Field label={t('healthVisits.reasonVisitFor')}>{(id) => <Input id={id} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />}</Field>\n            <Field label={t('healthVisits.outcomeNotes')}>{(id) => <Textarea id={id} value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} rows={3} />}</Field>\n            <Field label={t('healthVisits.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('healthVisits.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-B1E7DE54945C",
+   "desc": "Input at line 185",
+   "then": "            <Field label={t('healthVisits.reasonVisitFor')}>{(id) => <Input id={id} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />}</Field>\n            <Field label={t('healthVisits.outcomeNotes')}>{(id) => <Textarea id={id} value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} rows={3} />}</Field>\n            <Field label={t('healthVisits.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('healthVisits.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add visit'}</Button>"
+  },
+  {
+   "id": "CONTROL-F6B901E56013",
+   "desc": "Button at line 187",
+   "then": "            <Field label={t('healthVisits.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('healthVisits.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add visit'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-64E2B2C81C6F",
+   "desc": "Button at line 188",
+   "then": "            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('healthVisits.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add visit'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

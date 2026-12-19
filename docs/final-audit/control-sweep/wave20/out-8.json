@@ -1,0 +1,66 @@
+{
+ "file": "components/guardian/guardian-number-form.tsx",
+ "test": "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C8126696E115",
+   "status": "covered",
+   "it": "CONTROL-C8126696E115 the Change button opens the editor on the current number, and Save sends the new one",
+   "note": "Change button (now line 44): clicked, editor opens prefilled with the saved number, Cancel/Remove appear, new number saved and shown formatted."
+  },
+  {
+   "id": "CONTROL-487F17464349",
+   "status": "covered",
+   "it": "CONTROL-487F17464349 CONTROL-43339906726C typing a number and pressing Save sends that number for this member and shows it formatted",
+   "note": "Phone input (now line 76): typed a non-default value, sent verbatim to assignGuardianPhoneAction. The field has no name and no label (placeholder only), so it is located as the card's single tel input; the missing accessible name is recorded as a minor a11y defect."
+  },
+  {
+   "id": "CONTROL-43339906726C",
+   "status": "covered",
+   "it": "CONTROL-487F17464349 CONTROL-43339906726C typing a number and pressing Save sends that number for this member and shows it formatted",
+   "note": "Save button (now line 84): accessible name 'Save Guardian number', action args, screen shows formatted number; pending-disabled and refused-save error toast covered by the two other CONTROL-43339906726C its. Not a form submit: there is no form, the button acts by onClick."
+  },
+  {
+   "id": "CONTROL-A43E8602D48C",
+   "status": "covered",
+   "it": "CONTROL-A43E8602D48C the Cancel button leaves the editor without saving and throws the typed number away",
+   "note": "Cancel button (now line 93): aria-label Cancel, no action call, display restored, draft discarded."
+  },
+  {
+   "id": "CONTROL-7EEF46974488",
+   "status": "defect",
+   "it": "",
+   "note": "Remove this number (now line 103): onClick runs setDraft('') then save(), but save() reads the render-time draft, so it re-sends the CURRENT number instead of '' and toasts 'Guardian number saved'; the number is never removed. It also removes with one tap and no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Remove this number does not remove the number: it re-saves the current one",
+   "evidence": "components/guardian/guardian-number-form.tsx:104 `onClick={() => { setDraft(''); save(); }}`; save() (line 28) sends `phone: draft`, the closure value from this render, which is the saved phone (setDraft('') only takes effect next render). assignGuardianPhoneAction receives the existing number, upserts it unchanged, and the UI toasts 'Guardian number saved' and shows the number again."
+  },
+  {
+   "summary": "Removing the Guardian number acts on one tap with no confirmation",
+   "evidence": "components/guardian/guardian-number-form.tsx:102-109: the Remove button calls the write directly; no useConfirm."
+  },
+  {
+   "summary": "The phone input has no accessible name",
+   "evidence": "components/guardian/guardian-number-form.tsx:76-82: no label, aria-label or name; only a placeholder '(555) 123-4567'."
+  },
+  {
+   "summary": "Hard-coded English user-facing text",
+   "evidence": "components/guardian/guardian-number-form.tsx:33 toasts 'Guardian number saved' / 'Guardian number cleared'; lines 54-57 Twilio warning paragraph."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Remove this number does not remove the number: it re-saves the current one",
+   "commit": "5969d955d"
+  },
+  {
+   "summary": "Removing the Guardian number acts on one tap with no confirmation",
+   "commit": "5969d955d"
+  }
+ ]
+}

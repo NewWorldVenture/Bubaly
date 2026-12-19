@@ -1,0 +1,260 @@
+[
+ {
+  "component": "components/modules/rides-module.tsx",
+  "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-84E66CDBE051",
+    "it": "CONTROL-84E66CDBE051 the header Add ride button opens a blank Add ride dialog dated the family's today, for a parent or adult only",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-295C84B725B2",
+    "it": "CONTROL-295C84B725B2 the Upcoming button goes back to today-and-later rides that are still on, and says so when there are none",
+    "note": "No aria-pressed: the selected view is shown by colour only (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-D1E80A0715B8",
+    "it": "CONTROL-D1E80A0715B8 the All rides button adds the past, completed and cancelled rides to the list and becomes the lit one",
+    "note": "No aria-pressed: the selected view is shown by colour only (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-18478E1C4FD0",
+    "it": "CONTROL-18478E1C4FD0 with no rides the empty state offers Add ride, which opens the blank dialog; a teen is told none are scheduled",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F5B6D9C41D3C",
+    "it": "CONTROL-F5B6D9C41D3C the Edit button opens that ride in the Edit ride dialog with its saved values",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-995102A73125",
+    "it": "CONTROL-995102A73125 the dialog is titled Add ride or Edit ride, and closing it puts it away without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9DC77C1E161D",
+    "it": "CONTROL-9DC77C1E161D the What's the ride for? field is the title: it is required, and what is typed is saved trimmed",
+    "note": "Controlled input with no name attribute; located by its label."
+   },
+   {
+    "id": "CONTROL-8EEC29ACA9F2",
+    "it": "CONTROL-8EEC29ACA9F2 the Status select offers the four statuses, and the one picked is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-15166C4CE874",
+    "it": "CONTROL-15166C4CE874 the Pickup time field is a time picker, saved as typed, and cleared on an edit it is saved as no time",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07383B3EED66",
+    "it": "CONTROL-07383B3EED66 the Drop-off time field is a time picker, saved as typed, and cleared on an edit it is saved as no time",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8679766B9F0E",
+    "it": "CONTROL-8679766B9F0E the Pickup location field is saved trimmed, and left blank it is saved as none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-90540B5F32D4",
+    "it": "CONTROL-90540B5F32D4 the Drop-off location field is saved trimmed, and left blank it is saved as none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-596748D704C0",
+    "it": "CONTROL-596748D704C0 the Driver select lists Needs a driver and each family member, saves the one picked, and saves no driver when put back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9FC86606748B",
+    "it": "CONTROL-9FC86606748B each rider button puts that member on the ride and lights up, a second press takes them off, and the riders chosen are saved",
+    "note": "No aria-pressed: who is on the ride is shown by colour only (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-838326A8EE07",
+    "it": "CONTROL-838326A8EE07 the Notes box is saved trimmed, and emptied on an edit it is saved as no notes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2691DD1DD2E5",
+    "it": "CONTROL-2691DD1DD2E5 the Cancel button closes the dialog without saving what was typed, and the next Add starts blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ED344D4FD8A6",
+    "it": "CONTROL-ED344D4FD8A6 the submit button reads Add ride or Save changes, and is disabled and reads Saving\u2026 while the save is in flight",
+    "note": "Type submit, labels and the in-flight disabled state asserted. Its three labels are hard-coded English (recorded)."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-itinerary.tsx",
+  "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-686298302EA6",
+    "it": "CONTROL-686298302EA6 a failed read shows the error with a retry that re-reads the trip, its days and its plans",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C29EE00B3D12",
+    "it": "CONTROL-C29EE00B3D12 adds a day for every date of the trip that has none yet, and shows them in order",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-39CE4D80E315",
+    "it": "CONTROL-39CE4D80E315 the add button opens the add dialog for that day and that time of day",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7EB0C4CB1890",
+    "it": "CONTROL-7EB0C4CB1890 the dialog closes through its own close, and nothing is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B41BB91540F2",
+    "it": "CONTROL-B41BB91540F2 the form saves a new plan with everything typed, files it under its day and closes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-93D3F8E40777",
+    "it": "CONTROL-93D3F8E40777 the Title field is required, takes what is typed, and a blank title is refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6898910B64DC",
+    "it": "CONTROL-6898910B64DC the Type select offers every kind of plan and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BC7C9DEA20F7",
+    "it": "CONTROL-BC7C9DEA20F7 the Time of day select moves the plan to another column of the same day",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0694EB152155",
+    "it": "CONTROL-0694EB152155 the Start time field is a time input whose value is saved and shown on the plan",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AABD2C4513B4",
+    "it": "CONTROL-AABD2C4513B4 the End time field is a time input whose value is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1E5F3F304A91",
+    "it": "CONTROL-1E5F3F304A91 the Location field is saved trimmed and shown on the plan",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B47FF69CA049",
+    "it": "CONTROL-B47FF69CA049 the Cost field takes dollars and cents, saves cents, and shows the cost on the plan",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6F7C8F66EF6C",
+    "it": "CONTROL-6F7C8F66EF6C the Booked label names the checkbox it wraps",
+    "note": "The label wraps its checkbox, which gives the checkbox its name."
+   },
+   {
+    "id": "CONTROL-C01DC527846C",
+    "it": "CONTROL-C01DC527846C the Booked checkbox starts unticked, and ticking it saves the plan as booked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EEE98F328600",
+    "it": "CONTROL-EEE98F328600 the Notes box is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6AA383D90ADC",
+    "it": "CONTROL-6AA383D90ADC Cancel closes the dialog without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FA84D75F910A",
+    "it": "CONTROL-FA84D75F910A the submit button is the form\u2019s submit, is busy while a save runs, and a second submit meanwhile adds nothing",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/weekend-module.tsx",
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4D48F91436F3",
+    "it": "CONTROL-4D48F91436F3 the ZIP box keeps only five digits, and Enter in it runs the search",
+    "note": "Has no accessible name beyond its placeholder (minor a11y, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-8186DF67DF4C",
+    "it": "CONTROL-8186DF67DF4C the radius picker offers each distance and the search goes that far",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-01198A008116",
+    "it": "CONTROL-01198A008116 the days picker widens the list on screen and the search looks that far ahead",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E48B710E924",
+    "it": "CONTROL-6E48B710E924 Find events refuses a short ZIP, and otherwise searches, waits, reports and lists what was found",
+    "note": "Pending state, request body, toasts, re-read and the screen are asserted."
+   },
+   {
+    "id": "CONTROL-1B3A905D2E76",
+    "it": "CONTROL-1B3A905D2E76 the Local sources toggle counts the active feeds and opens and closes the panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-19F220251D9B",
+    "it": "CONTROL-19F220251D9B a source's Active checkbox turns that feed off and on, and reports a refused or failed change",
+    "note": "Named only by title=\"Active\", the same for every row."
+   },
+   {
+    "id": "CONTROL-A0F3EFD2BA08",
+    "it": "CONTROL-A0F3EFD2BA08 a source's address opens that feed in a new tab, and a non-web address is not a link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4ED78D276748",
+    "it": "CONTROL-4ED78D276748 a source's Delete button asks first, removes only that feed from the list, and reports a failed or refused delete",
+    "note": "Asks through the browser confirm() with translated text, not the app useConfirm dialog; every row button is named just \"Delete\" (minor, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-892D9BEF507D",
+    "it": "CONTROL-892D9BEF507D the name box holds what is typed and is saved trimmed as the source's name",
+    "note": "Controlled input with no name attribute; located by its placeholder (its only label)."
+   },
+   {
+    "id": "CONTROL-977E5DB6C4F5",
+    "it": "CONTROL-977E5DB6C4F5 the link box holds what is typed and is saved trimmed as the source's address",
+    "note": "Controlled input with no name attribute; located by its placeholder (its only label)."
+   },
+   {
+    "id": "CONTROL-F0A236CF8495",
+    "it": "CONTROL-F0A236CF8495 the Type picker offers ICS and RSS and the feed is saved as the kind picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-22D2163B9DAB",
+    "it": "CONTROL-22D2163B9DAB the Add button submits the form, and while the save is in flight it is disabled and a second submit adds nothing",
+    "note": "type === submit asserted; label \"Add\" is hard-coded English."
+   },
+   {
+    "id": "CONTROL-F4DD5B03933E",
+    "it": "CONTROL-F4DD5B03933E a failed read shows the error with a retry that re-reads all four lists",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-002F00CC436F",
+    "it": "CONTROL-002F00CC436F an event's Tickets link opens the event's page in a new tab, and an event without a page has no link",
+    "note": ""
+   }
+  ]
+ }
+]

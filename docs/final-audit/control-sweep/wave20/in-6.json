@@ -1,0 +1,30 @@
+{
+ "file": "components/marketplace/market-assistant.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C8424E9F1624",
+   "desc": "button at line 69",
+   "then": "          <div className=\"mt-2 space-y-1.5\">\n            {SUGGESTIONS.map((s) => (\n              <button\n                key={s}\n                type=\"button\"\n                onClick={() => ask(s)}"
+  },
+  {
+   "id": "CONTROL-488AB6286C6F",
+   "desc": "Link at line 93",
+   "then": "                  <span className=\"mt-1.5 flex flex-wrap gap-1\">\n                    {t.links.map((l) => (\n                      <Link\n                        key={`${l.href}-${l.label}`}\n                        href={l.href}\n                        className=\"inline-flex items-center gap-0.5 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-bold text-brand-text transition hover:bg-brand/20\""
+  },
+  {
+   "id": "CONTROL-0C29A459C27B",
+   "desc": "form at line 114",
+   "then": "      )}\n\n      <form\n        className=\"mt-2.5 flex items-center gap-1.5\"\n        onSubmit={(e) => { e.preventDefault(); ask(input); }}\n      >"
+  },
+  {
+   "id": "CONTROL-997F6E6070AE",
+   "desc": "input at line 118",
+   "then": "        onSubmit={(e) => { e.preventDefault(); ask(input); }}\n      >\n        <input\n          value={input}\n          onChange={(e) => setInput(e.target.value)}\n          maxLength={500}"
+  },
+  {
+   "id": "CONTROL-2744DBFEDF1F",
+   "desc": "button at line 126",
+   "then": "          className=\"h-9 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 text-xs outline-none placeholder:text-muted/70 focus:border-brand\"\n        />\n        <button\n          type=\"submit\"\n          disabled={pending || !input.trim()}\n          aria-label={tr('marketAssistant.send')}"
+  }
+ ]
+}

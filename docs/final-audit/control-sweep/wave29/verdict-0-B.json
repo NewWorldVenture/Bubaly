@@ -1,0 +1,4 @@
+{
+  "CONTROL-CCE94DAF113A": {"verdict": "sound", "reason": "The named it exists and runs unskipped against the real TripTabs (only next/link and usePathname are stubbed at the module boundary), its loop runs over a 12-entry literal whose length is pinned by an exact ordered equality on the rendered links, byName throws on a miss, and href plus single-highlight assertions read values the component itself computes, so no path lets it pass empty."},
+  "CONTROL-30969B32C425": {"verdict": "sound", "reason": "The named it exists and runs unskipped against the real async AdminSocialSubnav (only next/link and the translator are stubbed), the loop is over a literal list asserted to have 4 entries, every iteration asserts href, the inactive look, the target page mounting the strip with that route, and exactly-one highlight after re-rendering with the followed href, so nothing in it can pass vacuously."}
+}

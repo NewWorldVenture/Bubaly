@@ -1,0 +1,314 @@
+{
+ "close": [
+  [
+   "CONTROL-C1C6F40845BD",
+   "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts"
+  ],
+  [
+   "CONTROL-5479DFE7DC5D",
+   "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts"
+  ],
+  [
+   "CONTROL-9DE98771795E",
+   "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts"
+  ],
+  [
+   "CONTROL-27791EA987B1",
+   "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts"
+  ],
+  [
+   "CONTROL-656B65EABAF3",
+   "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts"
+  ],
+  [
+   "CONTROL-F1407F69A784",
+   "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts"
+  ],
+  [
+   "CONTROL-2F617A096424",
+   "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts"
+  ],
+  [
+   "CONTROL-14C766909E10",
+   "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts"
+  ],
+  [
+   "CONTROL-ACC9705A9AAD",
+   "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts"
+  ],
+  [
+   "CONTROL-256A2E71EDDA",
+   "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts"
+  ],
+  [
+   "CONTROL-13BBE1B97A2C",
+   "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts"
+  ],
+  [
+   "CONTROL-01E465DF5F4A",
+   "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts"
+  ],
+  [
+   "CONTROL-8497005958E8",
+   "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts"
+  ],
+  [
+   "CONTROL-0BA69F2FF4D0",
+   "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts"
+  ],
+  [
+   "CONTROL-B875FDA0F066",
+   "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts"
+  ],
+  [
+   "CONTROL-84BB9724A095",
+   "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts"
+  ],
+  [
+   "CONTROL-D74708D1CDFD",
+   "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts"
+  ],
+  [
+   "CONTROL-7D4506D99287",
+   "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts"
+  ],
+  [
+   "CONTROL-76FAC6D29387",
+   "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts"
+  ],
+  [
+   "CONTROL-183C7EE97B77",
+   "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts"
+  ],
+  [
+   "CONTROL-DE7503C7839A",
+   "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts"
+  ],
+  [
+   "CONTROL-9FCD73291C05",
+   "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts"
+  ],
+  [
+   "CONTROL-1F72787D2865",
+   "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts"
+  ],
+  [
+   "CONTROL-C8424E9F1624",
+   "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts"
+  ],
+  [
+   "CONTROL-488AB6286C6F",
+   "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts"
+  ],
+  [
+   "CONTROL-0C29A459C27B",
+   "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts"
+  ],
+  [
+   "CONTROL-997F6E6070AE",
+   "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts"
+  ],
+  [
+   "CONTROL-2744DBFEDF1F",
+   "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts"
+  ],
+  [
+   "CONTROL-C8126696E115",
+   "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts"
+  ],
+  [
+   "CONTROL-487F17464349",
+   "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts"
+  ],
+  [
+   "CONTROL-43339906726C",
+   "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts"
+  ],
+  [
+   "CONTROL-A43E8602D48C",
+   "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts"
+  ],
+  [
+   "CONTROL-1CDA1725C09E",
+   "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts"
+  ],
+  [
+   "CONTROL-CB8447A76FE8",
+   "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts"
+  ],
+  [
+   "CONTROL-CEB01E3ABEA7",
+   "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts"
+  ],
+  [
+   "CONTROL-2AEB8B9EE5A0",
+   "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts"
+  ],
+  [
+   "CONTROL-7D74515F888B",
+   "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts"
+  ],
+  [
+   "CONTROL-3668C5A799EC",
+   "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts"
+  ],
+  [
+   "CONTROL-A96A6A5D4A6D",
+   "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts"
+  ],
+  [
+   "CONTROL-9C4F0B3D2C16",
+   "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts"
+  ],
+  [
+   "CONTROL-A82CBEC8FD3E",
+   "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts"
+  ],
+  [
+   "CONTROL-9A4A7BD1B2D0",
+   "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts"
+  ],
+  [
+   "CONTROL-90179AA3E3E3",
+   "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts"
+  ],
+  [
+   "CONTROL-5F7FAE2F4DD8",
+   "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts"
+  ],
+  [
+   "CONTROL-2D6C4CA5D871",
+   "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-52B8D7509A98",
+   {
+    "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test pins the accessible name to the hard-coded English 'Notifications (5 unread)', which is not translated and leaves out the pending invites that make the visible badge 6, so it locks in incorrect behaviour rather than checking the correct one."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The bell is a raw button in the component, the test checks its exact aria-label, badge text '6', aria-expanded and toggle, and it drives the installed mousedown listener with inside and outside targets, so the test is not vacuous; the hard-coded English label that leaves out invites is a correctness issue for lens A, not an empty green."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-6EA4BB6E9550",
+   {
+    "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+    "status": "defect",
+    "note": "Now line 126. Link href, count text, and close-on-click are covered in en-US. Its label builds the plural by adding a literal 's' to the translated singular, so every non-English locale gets a broken label."
+   }
+  ],
+  [
+   "CONTROL-87BD889BA707",
+   {
+    "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+    "status": "defect",
+    "note": "Now line 96. Driven: refreshSignalsAction called, every write control disabled while pending, success toast, router.refresh and the new pattern on screen; failure path covered by 'CONTROL-87BD889BA707 Refresh shows the server error and leaves the page as it was when the scan fails'. Defect: the success toast is hard-coded English (line 74), not translated; test asserts only that it carries the count."
+   }
+  ],
+  [
+   "CONTROL-3C45171AE018",
+   {
+    "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+    "status": "defect",
+    "note": "Now line 180. Opens and closes the handled list and shows the count. Defect: the disclosure button has no aria-expanded/aria-controls, so assistive tech cannot tell whether the list is open (minor a11y)."
+   }
+  ],
+  [
+   "CONTROL-B40BA5E4F3A0",
+   {
+    "test": "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts",
+    "status": "defect",
+    "note": "DeleteButton (line 19). Name, table/id passed, pending spinner/disabled and refresh covered. Defects: deletes on one tap with no confirmation; the action's {ok:false,error} (e.g. a child refused on family_routines, which family-coo draws without a manager gate) is discarded so nothing is shown; default aria-label 'Delete' is an English literal."
+   }
+  ],
+  [
+   "CONTROL-6AA6223923E2",
+   {
+    "test": "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts",
+    "status": "defect",
+    "note": "RecommendationActions Accept (line 39). Call, pending and refresh covered. Defect: a refused or failed accept ({ok:false,error}) is discarded; the card stays and nothing says why."
+   }
+  ],
+  [
+   "CONTROL-47CEF8F631CE",
+   {
+    "test": "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts",
+    "status": "defect",
+    "note": "RecommendationActions Dismiss (line 45). Call and refresh covered. Same discarded-error defect as Accept (shared act())."
+   }
+  ],
+  [
+   "CONTROL-8D4702589428",
+   {
+    "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+    "status": "defect",
+    "note": "Remove of an own upload, a refused delete and a pasted link are covered (3 its). Defects: on a listing being EDITED, Remove derives a path from the saved photo_url and deletes the live listing's stored photo at once, before Save, so Cancel leaves the listing pointing at a deleted image; and it deletes on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-9839E0D3BAB7",
+   {
+    "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+    "status": "defect",
+    "note": "Pasting a whole URL works. Defect: typing one character makes value non-empty, which unmounts the URL field and shows a broken preview of that character, so a URL cannot be typed. Field has only a placeholder, no label (minor)."
+   }
+  ],
+  [
+   "CONTROL-FF75432AD258",
+   {
+    "test": "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts",
+    "status": "defect",
+    "note": "Picker works for items whose category is a listed slug (covered). Defect: an item whose free-text category is not exactly a listed option value (e.g. 'Dishwasher', 'Sump pump') leaves the Category picker showing '\u2014' while the hidden category is sent, and the server maps it to General / Handyman."
+   }
+  ],
+  [
+   "CONTROL-7EEF46974488",
+   {
+    "test": "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts",
+    "status": "defect",
+    "note": "Remove this number (now line 103): onClick runs setDraft('') then save(), but save() reads the render-time draft, so it re-sends the CURRENT number instead of '' and toasts 'Guardian number saved'; the number is never removed. It also removes with one tap and no confirmation."
+   }
+  ],
+  [
+   "CONTROL-CA3A7386735B",
+   {
+    "test": "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts",
+    "status": "defect",
+    "note": "Tap on Grandparent calls saveProfileAnswerAction('role','grandparent'), every chip and Skip disabled while pending, screen advances to the priority question at 20%. Multi chips toggle locally without saving. Defects: a failed save is swallowed with no message; multi-select chips expose their selected state only visually (no aria-pressed)."
+   }
+  ],
+  [
+   "CONTROL-97BCECFA04C8",
+   {
+    "test": "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts",
+    "status": "defect",
+    "note": "Disabled with nothing selected; after choosing Health and Activities saves ['health','activities'], Save and Skip disabled while pending, card disappears when the returned state is complete. Defect: a failed save is swallowed with no message."
+   }
+  ],
+  [
+   "CONTROL-77E7322296D2",
+   {
+    "test": "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts",
+    "status": "defect",
+    "note": "Calls skipProfileFieldAction('role'), disabled while pending, screen moves to the priority question. Defect: a failed skip is swallowed with no message."
+   }
+  ],
+  [
+   "CONTROL-699D8A885113",
+   {
+    "test": "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts",
+    "status": "defect",
+    "note": "Copies publicUrl and shows Copied for 1.5s, but a clipboard failure is swallowed silently and both labels are hard-coded English."
+   }
+  ]
+ ]
+}

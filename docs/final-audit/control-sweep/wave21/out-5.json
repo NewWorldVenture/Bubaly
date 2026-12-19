@@ -1,0 +1,8 @@
+{"file":"components/display/setup-card.tsx","test":"tests/the-display-setup-card-explains-how-to-mount-the-tablet-and-can-be-dismissed.test.ts","tests_passed":6,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-369800E6C847","status":"covered","it":"CONTROL-369800E6C847 the corner X is a named button that dismisses the card once","note":"Located by aria-label 'Hide this card', type=button, enabled; click calls onDismiss once. Disabled + Loader2 spinner while dismissing asserted in 'CONTROL-369800E6C847 CONTROL-794141EA9A88 while the dismissal is saving both dismiss controls are disabled and the X spins'. The write/hide itself lives in DisplayGrid.dismissSetup (outside this file)."},
+{"id":"CONTROL-FB935CF713D9","status":"covered","it":"CONTROL-FB935CF713D9 Open the setup guide is one named link to the existing setup page","note":"Single <a> named 'Open the setup guide', href /display/setup, and app/(app)/display/setup/page.tsx exists."},
+{"id":"CONTROL-01AD12DFF86F","status":"not_exercisable","it":"","note":"Decorative ExternalLink icon (aria-hidden) inside the guide link; not a control."},
+{"id":"CONTROL-794141EA9A88","status":"covered","it":"CONTROL-794141EA9A88 Got it is a named button that dismisses the card once","note":"Located by text 'Got it', type=button, enabled; click calls onDismiss once. Disabled while dismissing asserted in the shared pending-state it."}
+],
+"defects":[]}

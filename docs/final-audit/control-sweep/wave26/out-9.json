@@ -1,0 +1,32 @@
+{
+ "file": "components/admin/invite-row-actions.tsx",
+ "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-189FCB2E5F0E",
+   "status": "defect",
+   "it": "CONTROL-189FCB2E5F0E the Resend invite button re-sends this invite, disables both buttons while it runs, and says so",
+   "note": "Covered for success, refusal and pending state (also 'CONTROL-189FCB2E5F0E the Resend invite button shows the server refusal and frees the row again'). Defect: a rejected call (offline, new deploy) leaves both buttons disabled forever and shows no error."
+  },
+  {
+   "id": "CONTROL-1425D26CE693",
+   "status": "defect",
+   "it": "CONTROL-1425D26CE693 the Revoke invite button asks in the reader's language, then revokes this invite and says so",
+   "note": "Covered for translated confirm, cancel, success, refusal and pending state. Defect: a rejected call leaves both buttons disabled forever and shows no error."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "InviteRowActions loses a thrown server-action call: resend() and revoke() await the action with no try/finally, so a call that never reaches the server (offline, a new deploy) leaves busy set, both buttons stay disabled until reload, and no toast says anything. Sibling admin row actions (member-row-actions.tsx) catch this and toast.",
+   "evidence": "components/admin/invite-row-actions.tsx:16-18 and :25-27: `setBusy(...); const res = await admin...InviteAction(inviteId); setBusy(null);` with no catch/finally"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Resend and Revoke now catch a call that never reaches the server: they toast actions.couldNotSendTheInvite / actions.couldNotRevokeThatInvite and re-enable both buttons (try/catch/finally, as member-row-actions does).",
+   "commit": "881e37d1c9f8c2196f78619af1b7bdfbc9ec1318"
+  }
+ ]
+}

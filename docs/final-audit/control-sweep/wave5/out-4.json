@@ -1,0 +1,221 @@
+{
+ "file": "components/modules/family-tree-module.tsx",
+ "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+ "tests_passed": 36,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-95B8475047E7",
+   "status": "covered",
+   "it": "a failed read shows the error with a retry that reads the tree again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DE285EBEDD10",
+   "status": "covered",
+   "it": "the Tree button goes back from the generations to the tree",
+   "note": "No aria-pressed on the two view buttons; the selected one is marked by colour only (minor a11y)."
+  },
+  {
+   "id": "CONTROL-0EC44F55F9E6",
+   "status": "covered",
+   "it": "the Generations button groups the people by generation",
+   "note": "Generation headings, 'person/people' and 'child/children' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-ABB8BC9707FB",
+   "status": "covered",
+   "it": "the Add person button opens an empty form to add someone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4E24ABB2EFBA",
+   "status": "covered",
+   "it": "an empty tree says so and its Add first person button opens the add form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-002E4679859D",
+   "status": "covered",
+   "it": "lists each root person with their relationship, years and number of children, branches closed",
+   "note": "Root TreeBranch."
+  },
+  {
+   "id": "CONTROL-C1F4F9CCDEA6",
+   "status": "covered",
+   "it": "the Edit button on a card opens the form filled with that person",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C4E4CD77F4EA",
+   "status": "defect",
+   "it": "the Delete button on a card asks first and then takes that person off the tree",
+   "note": "Asks with the browser's own confirm() and an unnamed question, not the app's confirm dialog. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect)."
+  },
+  {
+   "id": "CONTROL-21292D0819E0",
+   "status": "covered",
+   "it": "the details dialog names the linked family member and closes from its own close",
+   "note": "Modal onClose invoked. 'Relationship:', 'Born:', 'Died:' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-BCFAA4F9F270",
+   "status": "covered",
+   "it": "the Close button closes the details",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8E86A86340C0",
+   "status": "covered",
+   "it": "the Edit button in the details swaps them for the form filled with that person",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32C151B5B9F2",
+   "status": "covered",
+   "it": "closing the dialog drops the form and forgets who was being edited",
+   "note": "Modal onClose invoked."
+  },
+  {
+   "id": "CONTROL-268CD5FA4A07",
+   "status": "defect",
+   "it": "submitting the add form saves a new person for this family and closes the form",
+   "note": "Add and edit both write correctly (see also 'submitting the edit form saves the changes to that person only and closes the form'). The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Also, an edit with a whitespace-only name saves an empty name (add guards against it, edit does not)."
+  },
+  {
+   "id": "CONTROL-0BABD249FE4E",
+   "status": "covered",
+   "it": "the Name field is what the person is saved as, and an empty name saves nobody",
+   "note": "Fields carry no name attribute (controlled inputs); located by label."
+  },
+  {
+   "id": "CONTROL-77C5772CF155",
+   "status": "covered",
+   "it": "the Relationship picker offers every relationship and saves the one chosen",
+   "note": "Relationship labels are hard-coded English (lib/family-tree/tree.ts)."
+  },
+  {
+   "id": "CONTROL-5DCC0B54D7B7",
+   "status": "covered",
+   "it": "the Parent in tree picker offers everyone on the tree and saves the one chosen",
+   "note": "Edit-mode exclusions in 'the Parent in tree picker leaves out the person being edited and everyone below them, and moves them when changed'."
+  },
+  {
+   "id": "CONTROL-A29039CF1F47",
+   "status": "covered",
+   "it": "the Birth year field saves the year typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6813D51ACD67",
+   "status": "covered",
+   "it": "the Death year field saves the year typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A7B75F7CDBEB",
+   "status": "covered",
+   "it": "the Birthplace field saves the place typed, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-283B28C12E65",
+   "status": "covered",
+   "it": "the Link to family member picker offers the family’s members and saves the one chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8C61894E03CE",
+   "status": "covered",
+   "it": "the Bio / Notes box saves the story typed, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6847E9979327",
+   "status": "covered",
+   "it": "the Cancel button closes the form without saving and forgets who was being edited",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E19906A8B534",
+   "status": "covered",
+   "it": "the submit button is the form’s own, reads Add person or Save, and is busy while the save runs",
+   "note": "'Save' and 'Add person' on this button are hard-coded English."
+  },
+  {
+   "id": "CONTROL-73B3EE2B17BA",
+   "status": "covered",
+   "it": "the arrow beside a person opens their branch and closes it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE4D0BD70B86",
+   "status": "covered",
+   "it": "the View button on a line opens that person’s details",
+   "note": "The three line buttons sit in a display:none container shown only on hover (recorded as a defect)."
+  },
+  {
+   "id": "CONTROL-7951542A5F12",
+   "status": "covered",
+   "it": "the Edit button on a line opens the form filled with that person",
+   "note": "Hover-only container, as above."
+  },
+  {
+   "id": "CONTROL-3DCCD91565AD",
+   "status": "defect",
+   "it": "the Remove button on a line asks first and then takes that person off the tree",
+   "note": "Browser confirm() with an unnamed question. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Hover-only container, as above."
+  },
+  {
+   "id": "CONTROL-120A91FA2D64",
+   "status": "covered",
+   "it": "an opened branch shows the people below, each a step further in, with their own working buttons",
+   "note": "Nested TreeBranch."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing or removing a person the tree on screen does not change until the page is reloaded.",
+   "evidence": "save/update/remove in components/modules/family-tree-module.tsx never call refresh(), and family_tree_nodes is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery never re-reads. The toast says 'Added to family tree' / 'Updated' / 'Removed' while the list is unchanged."
+  },
+  {
+   "summary": "Removing a person asks with the browser's native confirm() and does not say who is being removed.",
+   "evidence": "remove(): if (!confirm(t('familyTreeModule.removeThisPersonFromThe'))) — the repo pattern is useConfirm with confirm.removeNamed / confirm.cannotBeUndone."
+  },
+  {
+   "summary": "Editing a person to a whitespace-only name saves an empty name.",
+   "evidence": "save() returns early on !form.name.trim(); update() has no such guard and writes name: f.name.trim(). The input's `required` accepts spaces."
+  },
+  {
+   "summary": "In the tree view the View, Edit and Remove buttons are display:none until the line is hovered, so they cannot be reached by keyboard or on a touch screen without hover; View exists nowhere else.",
+   "evidence": "TreeBranch: <div className=\"hidden shrink-0 gap-1 group-hover:flex\">. The buttons also have only a title, no aria-label."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed).",
+   "evidence": "'Relationship:', 'Born:', 'Died:' in the details dialog; 'Save' / 'Add person' on the submit button; 'person/people', 'child/children'; generation headings and relationship labels from lib/family-tree/tree.ts."
+  },
+  {
+   "summary": "The Tree / Generations switch has no aria-pressed; the selection is colour only (minor a11y, not fixed).",
+   "evidence": "Two plain <button>s whose only difference is the bg-brand class."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Add, edit and remove now re-read the tree, so the screen shows the change without a reload (also after a remove that removed nothing).",
+   "commit": "b3dd45e5b"
+  },
+  {
+   "summary": "Removing a person asks through the app's confirm dialog, naming the person (confirm.removeNamed + confirm.cannotBeUndone), instead of the browser's confirm().",
+   "commit": "b3dd45e5b"
+  },
+  {
+   "summary": "An edit with a blank or whitespace-only name is refused with 'Name is required.' instead of saving an empty name.",
+   "commit": "b3dd45e5b"
+  },
+  {
+   "summary": "The View, Edit and Remove buttons on a tree line have aria-labels and are faded rather than display:none, shown on hover, on focus and on devices without hover.",
+   "commit": "b3dd45e5b"
+  }
+ ],
+ "note": "tests_passed is 36 at the first (test-only) commit 6e1423b7d; 38 after the fix commit. The fix commit also adds the standard confirm mock line to tests/a-family-tree-loop-stays-on-the-tree.test.ts, which renders the same component and has no React context under the harness."
+}

@@ -1,0 +1,45 @@
+{
+ "file": "components/modules/event-detail-modal.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "controls": [
+  {
+   "id": "CONTROL-977FCA64C84F",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-A8D5A75F7FB7",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-7B88BC6FF3C4",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-85F902EFBB85",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-D5FC998AD9FB",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-FE52D87F984D",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  }
+ ],
+ "defects": []
+}

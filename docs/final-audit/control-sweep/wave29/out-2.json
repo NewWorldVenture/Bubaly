@@ -1,0 +1,26 @@
+{
+ "file": "components/vacations/trip-documents.tsx",
+ "test": "tests/the-trip-documents-tab-lists-a-familys-travel-documents-and-opens-each-stored-file.test.ts",
+ "tests_passed": 2,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3AE7F6A37F15",
+   "status": "defect",
+   "it": "opens a document's stored file from its Open file link, in a new tab with no opener",
+   "note": "The Open file anchor (now href={safeWebLink(d.file_url) ?? undefined}) is covered for a valid https file: href, target=_blank, rel noopener noreferrer, accessible name, absent for a document with no file. Defect: when file_url is not a safe web link (e.g. 'drive.example.com/x.pdf' or 'javascript:...'), the anchor still renders with no href, so the user sees an 'Open file' link that does nothing and the stored link text is hidden."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Trip documents show a dead 'Open file' link when the stored file link is not an http(s) URL",
+   "evidence": "components/vacations/trip-documents.tsx renders {d.file_url && <a href={safeWebLink(d.file_url) ?? undefined} ...>{t('tripDocuments.openFile')}</a>}: the guard tests the raw file_url, not the safe link, so a value safeWebLink rejects (the File link field is a plain text input, so 'drive.example.com/passport.pdf' is easy to save) yields an <a> with no href. lib/utils/safe-link.ts says callers should render the text without an anchor instead."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Trip documents show a dead 'Open file' link when the stored file link is not an http(s) URL; it now renders the stored text inert instead",
+   "commit": "b95f41cdfc80cd5cd78c4dac3c7e9e85de338b19"
+  }
+ ]
+}

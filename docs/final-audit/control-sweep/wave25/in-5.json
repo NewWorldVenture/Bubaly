@@ -1,0 +1,15 @@
+{
+ "file": "components/vacations/vacations-reports.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F00E0481B0B6",
+   "desc": "ErrorState at line 61",
+   "then": "  if (tripsLoading || expensesLoading || budgetsLoading || scoresLoading) return <LoadingBlock />;\n  if (tripsError || expensesError || budgetsError || scoresError) {\n    return <ErrorState message={tr('vacationsReports.couldNotLoadCompleteVacation')} onRetry={refreshAll} />;\n  }\n  if (trips.length === 0) return <EmptyState icon={BarChart3} title={tr('vacationsReports.noTripsToReportOnYet')} description={tr('vacationsReports.createAVacationToSee')} />;\n"
+  },
+  {
+   "id": "CONTROL-AE2F8D1EECFE",
+   "desc": "Link at line 96",
+   "then": "            const pct = planned > 0 ? Math.round((spent / planned) * 100) : (spent > 0 ? 100 : 0);\n            return (\n              <Link key={t.id} href={`/dashboard/vacations/${t.id}/budget`} className=\"block\">\n                <div className=\"flex items-center justify-between text-sm\"><span className=\"font-medium\">{t.title}</span>\n                  <span className=\"text-muted\">{dollars(spent)} / {dollars(planned)} {latestScore.has(t.id) && <span className=\"ml-2\"><Gauge className=\"inline h-3 w-3\" /> {latestScore.get(t.id)}%</span>}</span>\n                </div>"
+  }
+ ]
+}

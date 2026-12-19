@@ -1,0 +1,150 @@
+{
+ "file": "components/modules/screen-time-module.tsx",
+ "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-58D478B29193",
+   "status": "covered",
+   "it": "CONTROL-58D478B29193 a failed read shows the error with a retry that re-reads the entries and the limits",
+   "note": "Retry clicked; both tables re-read and the page heals."
+  },
+  {
+   "id": "CONTROL-EEE3B56E17B5",
+   "status": "covered",
+   "it": "CONTROL-EEE3B56E17B5 \"Log time\" opens the log dialog on the family's own today with the defaults filled in",
+   "note": "Now blank(clock.todayKey()); asserted in Pacific/Auckland."
+  },
+  {
+   "id": "CONTROL-BF774EF349F1",
+   "status": "covered",
+   "it": "CONTROL-BF774EF349F1 the gear on a member's card opens that member's limit, starting from the current one or two hours",
+   "note": "Manager-only now. Icon-only button named by title only (no aria-label): minor a11y, not fixed."
+  },
+  {
+   "id": "CONTROL-2FA13722D792",
+   "status": "defect",
+   "it": "CONTROL-2FA13722D792 Delete asks first, then removes that entry only; declining, a failure and a refusal each leave it and say so",
+   "note": "Delete is confirmed (translated window.confirm) and manager-only, but the deleted row stayed on the screen until a reload. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-01C9BCE2F140",
+   "status": "covered",
+   "it": "CONTROL-01C9BCE2F140 the log dialog closes through the Modal's own onClose without writing",
+   "note": "form.id is never set, so the \"Edit screen time\" title and \"Save\"/\"Updated\" branches are unreachable."
+  },
+  {
+   "id": "CONTROL-D265E2D90A4B",
+   "status": "defect",
+   "it": "CONTROL-D265E2D90A4B submitting the log form saves the entry for this family, stamped with who logged it, and closes the dialog",
+   "note": "Row saved correctly, but (a) the new entry did not appear on the screen until a reload and (b) the form saved an entry for no one when Child was left blank. Both fixed in the second commit. Success toast \"Logged\" is hard-coded English (not fixed)."
+  },
+  {
+   "id": "CONTROL-6E7A808C6EE4",
+   "status": "covered",
+   "it": "CONTROL-6E7A808C6EE4 the Child select offers every member and saves the one picked",
+   "note": "No name attribute (controlled field); located by label. Was not required: see form defect."
+  },
+  {
+   "id": "CONTROL-6722760CB037",
+   "status": "covered",
+   "it": "CONTROL-6722760CB037 the Date input saves the day picked",
+   "note": "No name attribute; located by label, type=date asserted. Future dates are accepted."
+  },
+  {
+   "id": "CONTROL-6FC5151F5F52",
+   "status": "covered",
+   "it": "CONTROL-6FC5151F5F52 the Minutes input saves the number typed, held to a day's 1,440 minutes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DD1B26460648",
+   "status": "covered",
+   "it": "CONTROL-DD1B26460648 the Category select offers the seven categories and saves the one picked",
+   "note": "Category option labels come from categoryMeta() and are English in every locale (not fixed)."
+  },
+  {
+   "id": "CONTROL-6E13D5FA69DD",
+   "status": "covered",
+   "it": "CONTROL-6E13D5FA69DD the Device input saves what was typed, trimmed, and nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-161DEC9B2B2A",
+   "status": "covered",
+   "it": "CONTROL-161DEC9B2B2A the Note textarea saves what was typed, trimmed, and nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D9B2EC599A9C",
+   "status": "covered",
+   "it": "CONTROL-D9B2EC599A9C Cancel closes the log dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-67B9135DF687",
+   "status": "covered",
+   "it": "CONTROL-67B9135DF687 \"Log it\" is the form's submit, goes pending while the save runs, and a second submit does not log twice",
+   "note": "Label \"Log it\" is hard-coded English (not fixed)."
+  },
+  {
+   "id": "CONTROL-A3CB1939A018",
+   "status": "covered",
+   "it": "CONTROL-A3CB1939A018 the limit dialog closes through the Modal's own onClose without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E992731DAA06",
+   "status": "defect",
+   "it": "CONTROL-E992731DAA06 submitting the limit form saves that member's limit, replacing the old one, and reports a failure",
+   "note": "Upsert is correct, but the member card kept showing the old limit until a reload. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-F6B871C78719",
+   "status": "covered",
+   "it": "CONTROL-F6B871C78719 the limit input saves the minutes typed, held to 1,440, and 0 to remove the limit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6D7095E476C5",
+   "status": "covered",
+   "it": "CONTROL-6D7095E476C5 Cancel closes the limit dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4BDD1C919D98",
+   "status": "covered",
+   "it": "CONTROL-4BDD1C919D98 \"Save limit\" is the form's submit, goes pending while the save runs, and a second submit does not save twice",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A logged entry, a deleted entry and a saved daily limit do not show on the page until a reload",
+   "evidence": "screen_time_entries and screen_time_limits are not in REALTIME_TABLES (lib/realtime/published-tables.ts) and save/remove/saveLimit never called refresh; the toast said Logged/Deleted/Daily limit saved while the list and cards stayed as they were."
+  },
+  {
+   "summary": "The log form saves screen time for no one when the Child select is left on its placeholder",
+   "evidence": "save() wrote member_id: form.member_id || null with no required attribute or guard; the entry is in no member card or total, yet toasted \"Logged\"."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed)",
+   "evidence": "Toasts 'Updated'/'Logged', submit label 'Save'/'Log it', card text 'today', '/100 balance', 'Member' fallback, and category labels from categoryMeta() are literals, not t() lookups."
+  },
+  {
+   "summary": "The set-daily-limit gear button is named by title only (minor a11y, not fixed)",
+   "evidence": "<button ... title={t('screenTime.setDailyLimit')}> with an icon child and no aria-label."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The page re-reads after a log, a delete and a limit save, so the list and the member cards show the change at once",
+   "commit": "12cec1121"
+  },
+  {
+   "summary": "The Child select is required and a blank one is refused with a translated reason (new key screenTimeModule.pickWhoItIsFor in all 7 catalogues)",
+   "commit": "12cec1121"
+  }
+ ]
+}

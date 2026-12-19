@@ -1,0 +1,227 @@
+{
+ "file": "components/modules/kitchen-dashboard.tsx",
+ "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+ "tests_passed": 39,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-BA695CB782F8",
+   "status": "covered",
+   "it": "CONTROL-BA695CB782F8 the Ask the Chef button in the header opens the AI Family Chef dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A8D3ECC80CEC",
+   "status": "covered",
+   "it": "CONTROL-A8D3ECC80CEC the Plan with AI Chef button is offered only on a night with no dinner planned, and opens the chef",
+   "note": "Shown only when tonight is null; opens the chef. The \"Nothing planned yet\" text beside it is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-0A2283461B2A",
+   "status": "covered",
+   "it": "CONTROL-0A2283461B2A the Meal plan link goes to the meal planner",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-237759632979",
+   "status": "covered",
+   "it": "CONTROL-237759632979 the Grocery link goes to the grocery list and carries the count of open items",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2AF24E74971F",
+   "status": "covered",
+   "it": "CONTROL-2AF24E74971F the Fridge Chef link goes to the fridge chef",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DC3F83C7945",
+   "status": "covered",
+   "it": "CONTROL-5DC3F83C7945 the Pantry link sits on the Use it up card, which dates each item against the family day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-67EF0C861C12",
+   "status": "defect",
+   "it": "CONTROL-67EF0C861C12 the leftovers card lists what is fresh with its eat-by urgency, and says so when there is nothing, no table, or a failed read",
+   "note": "The card is rendered and its four states asserted, but each row was titled `sourceMeal || name`, so the required name was hidden whenever a source meal was given. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-F76FC82DB25B",
+   "status": "covered",
+   "it": "CONTROL-F76FC82DB25B the Log a leftover dialog is on screen only after Log is pressed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-95501386A166",
+   "status": "covered",
+   "it": "CONTROL-95501386A166 the chef dialog opens empty: four suggestions, a blank request and no plan",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DD3C501E4147",
+   "status": "covered",
+   "it": "CONTROL-DD3C501E4147 the Save today's score button files the score on screen, says so, and re-reads the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F58DA74A48F",
+   "status": "covered",
+   "it": "CONTROL-1F58DA74A48F the Log button opens the Log a leftover dialog, and is disabled while leftover tracking is not installed",
+   "note": "Opens the dialog; disabled when leftoversMissing. Its label \"Log\" is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-DBE1834B48F4",
+   "status": "covered",
+   "it": "CONTROL-DBE1834B48F4 the Mark eaten button marks that leftover eaten, takes it off the card, and reports a refused change",
+   "note": "Action args, store, screen after refresh, refused case, per-row busy state. Named by title only; success toast is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-D3035C5F9AD4",
+   "status": "covered",
+   "it": "CONTROL-D3035C5F9AD4 the Freeze button marks that leftover frozen, takes it off the card, and reports a refused change",
+   "note": "Action args, store, screen after refresh, refused case. Success toast is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-AA9300F0B63F",
+   "status": "defect",
+   "it": "CONTROL-AA9300F0B63F the Remove button deletes that leftover, takes it off the card, and reports a refused delete",
+   "note": "Deleted on one tap with no confirmation. The first-commit it drives the delete, the screen and the refused case; the fix commit adds the ask-first assertions and a decline case."
+  },
+  {
+   "id": "CONTROL-97CEB015E872",
+   "status": "covered",
+   "it": "CONTROL-97CEB015E872 the dialog's own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C5BB0E6F3842",
+   "status": "covered",
+   "it": "CONTROL-C5BB0E6F3842 submitting the form saves the leftover with every field, says so, closes the dialog and shows it on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-50AA461AF759",
+   "status": "covered",
+   "it": "CONTROL-50AA461AF759 the What is it? field is the required name the leftover is saved and listed under",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FFD5A5D1017",
+   "status": "covered",
+   "it": "CONTROL-1FFD5A5D1017 the From which meal? field is saved as the leftover's source meal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-475AD56F01A3",
+   "status": "covered",
+   "it": "CONTROL-475AD56F01A3 the How much? field is saved as the leftover's quantity",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BA57FF9FCE8C",
+   "status": "covered",
+   "it": "CONTROL-BA57FF9FCE8C the Eat by date is saved as the use-by day and sets the urgency the card shows",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F9706C206C6B",
+   "status": "covered",
+   "it": "CONTROL-F9706C206C6B the Where select offers fridge, freezer, counter and other, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2A4BE8622E6F",
+   "status": "covered",
+   "it": "CONTROL-2A4BE8622E6F the Cancel button closes the dialog without submitting or saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-263FCEA73EAA",
+   "status": "covered",
+   "it": "CONTROL-263FCEA73EAA the Log leftover button is the form's submit, and is disabled while the save is out",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1BD2DF3C9808",
+   "status": "covered",
+   "it": "CONTROL-1BD2DF3C9808 the chef dialog's own close dismisses it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E463FC45A21",
+   "status": "covered",
+   "it": "CONTROL-6E463FC45A21 each suggestion chip sends its own sentence to the chef and shows the plan that comes back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DC0E52536A66",
+   "status": "defect",
+   "it": "CONTROL-DC0E52536A66 the request box holds what is typed, and Cmd+Enter or Ctrl+Enter sends it while a plain Enter does not",
+   "note": "Typing and Cmd/Ctrl+Enter are driven and asserted. Cmd/Ctrl+Enter while a request was out sent it again (ask() had no loading guard); fixed in the second commit. The textarea has only a placeholder for an accessible name (not fixed)."
+  },
+  {
+   "id": "CONTROL-1576898DB6A4",
+   "status": "covered",
+   "it": "CONTROL-1576898DB6A4 the Send button posts the typed request, trimmed, and shows the whole plan: meals, costs, tags, groceries and tips",
+   "note": "aria-label Send; posts trimmed request; blank not sent; plan, notices, refusal and network failure asserted."
+  },
+  {
+   "id": "CONTROL-C53C2364F928",
+   "status": "covered",
+   "it": "CONTROL-C53C2364F928 the Ask again button clears the plan and its notice and brings the suggestions back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0E1B00E6EFFD",
+   "status": "covered",
+   "it": "CONTROL-0E1B00E6EFFD the Open meal plan link appears with a plan, goes to the meal planner and closes the chef",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Removing a leftover deleted the row on one tap with no confirmation.",
+   "evidence": "components/modules/kitchen-dashboard.tsx LeftoverSection.remove called deleteLeftoverAction directly from onClick; tests/a-destructive-click-asks-first.test.ts listed it under STILL_UNCONFIRMED."
+  },
+  {
+   "summary": "A leftover logged with a source meal was listed under the source meal only; its own (required) name never appeared, so two leftovers from one dinner were indistinguishable.",
+   "evidence": "Row title was `{l.sourceMeal || l.name}`. Logging \"Gravy\" from \"Thursday roast\" showed a row reading \"Thursday roast\"."
+  },
+  {
+   "summary": "Cmd/Ctrl+Enter in the chef request box while a request was out sent the same request again (a second AI call).",
+   "evidence": "ChefModal.ask() returned only on a blank request; the buttons were disabled by `loading` but the onKeyDown path was not."
+  },
+  {
+   "summary": "Hard-coded English in the component (not fixed): \"Nothing planned yet\", the leftovers \"Log\" button label, the toasts \"Marked eaten 🎉\" / \"Frozen ❄️\" / \"Updated\", and the fallback \"The chef could not respond.\".",
+   "evidence": "String literals at the tonight card, LeftoverSection header button, setStatus success() and ChefModal.ask."
+  },
+  {
+   "summary": "Hard-coded English from lib helpers shown on this screen (not fixed, outside the component): leftover urgency labels (\"Eat today\", \"No date\"), expiry labels (\"Expires today\"), and the leftover nudge, which still names a leftover by its source meal first.",
+   "evidence": "lib/food/leftovers.ts leftoverUrgency / leftoverNudge; lib/pantry/logic.ts expiryStatus. The upcoming strip also prints the raw meal_type (\"dinner\")."
+  },
+  {
+   "summary": "Minor a11y (not fixed): the chef textarea has no label or aria-label, only a placeholder; the three leftover row buttons are named by `title` alone and are identical on every row.",
+   "evidence": "ChefModal <textarea placeholder=...>; LeftoverSection row buttons carry title= with icon-only content."
+  },
+  {
+   "summary": "The quantity typed in \"How much?\" is saved but shown nowhere on the kitchen screen (not fixed: KitchenData.leftovers carries no quantity; needs the page).",
+   "evidence": "app/(app)/dashboard/kitchen/page.tsx selects quantity but maps leftovers to {id,name,sourceMeal,useBy,location}."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Removing a leftover now asks first (confirm.removeNamed + confirm.cannotBeUndone); a No leaves the row. tests/a-destructive-click-asks-first.test.ts updated: struck off STILL_UNCONFIRMED, added to ADOPTED.",
+   "commit": "b6fbdff6b"
+  },
+  {
+   "summary": "Each leftover row leads with its own name, with the source meal on a second line.",
+   "commit": "b6fbdff6b"
+  },
+  {
+   "summary": "The chef ignores Cmd/Ctrl+Enter while a request is already out, so a request is not sent twice.",
+   "commit": "b6fbdff6b"
+  }
+ ],
+ "notes": "First commit e11020030 (36 tests, test file only). Second commit b6fbdff6b adds 3 its and strengthens 3; 5 fail without the fix. The fix also edits tests/a-destructive-click-asks-first.test.ts, a pinned inventory that fails unless the handler is moved from STILL_UNCONFIRMED to ADOPTED."
+}

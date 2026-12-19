@@ -1,0 +1,42 @@
+{
+ "file": "components/modules/connections-module.tsx",
+ "test": "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-30DC91A16CF2",
+   "status": "covered",
+   "it": "CONTROL-30DC91A16CF2 a failed read shows the could-not-load error, and Try again re-reads and shows the services",
+   "note": "Now at line 70. Also 'a retry that fails again keeps the error on screen'."
+  },
+  {
+   "id": "CONTROL-D85CAAC0666C",
+   "status": "defect",
+   "it": "CONTROL-D85CAAC0666C Disconnect asks first, then deletes only this family's row for that provider and says so",
+   "note": "Now at line 107. Confirm, family-scoped delete, failure and zero-row toasts all correct; but after a successful disconnect the card keeps showing Connected with a Disconnect button (family_connections is not in the realtime publication and the handler never refreshes)."
+  },
+  {
+   "id": "CONTROL-DB04DD9CB130",
+   "status": "covered",
+   "it": "CONTROL-DB04DD9CB130 Open secure setup routes to the provider's own secure setup page",
+   "note": "Now at line 111. Also covered per provider with nothing connected (google, microsoft)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After Disconnect succeeds the screen still shows the service as Connected, with its account and a Disconnect button, until the page is reloaded; a second tap then says the change was not saved.",
+   "evidence": "components/modules/connections-module.tsx disconnect() deletes the row and toasts success but never calls refresh()/setData; family_connections (supabase/migrations/0128_family_connections.sql) is not added to supabase_realtime, so no event re-reads the list."
+  },
+  {
+   "summary": "Hard-coded English on the hub: 'service'/'services' ... 'categories.', 'Account:', the footer paragraph about secure keys, and the category/status labels from lib/connections/providers.ts.",
+   "evidence": "components/modules/connections-module.tsx lines 82, 104, 129-130; CATEGORY_LABELS and CONNECTION_STATUS_LABELS in lib/connections/providers.ts."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "After Disconnect succeeds the card now drops the deleted row from the list, so it shows Not connected with Open secure setup instead of a stale Connected card.",
+   "commit": "f9f2ca48af023433f6fd0b6a4f66f4b3029c3bd2"
+  }
+ ]
+}

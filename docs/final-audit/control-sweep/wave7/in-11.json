@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/weekend-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4D48F91436F3",
+   "desc": "Input at line 145",
+   "then": "          <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3\">\n            <MapPin className=\"h-4 w-4 shrink-0 text-muted\" />\n            <Input value={zip} inputMode=\"numeric\" maxLength={5} placeholder={t('weekend.zipCodeEG90210')}\n              onChange={(e) => { setTouched(true); setZip(e.target.value.replace(/\\D/g, '').slice(0, 5)); }}\n              onKeyDown={(e) => e.key === 'Enter' && discover()}\n              className=\"h-11 border-0 bg-transparent px-1\" />"
+  },
+  {
+   "id": "CONTROL-8186DF67DF4C",
+   "desc": "Select at line 150",
+   "then": "              className=\"h-11 border-0 bg-transparent px-1\" />\n          </div>\n          <Select value={String(radius)} onChange={(e) => { setTouched(true); setRadius(Number(e.target.value)); }} className=\"h-11 sm:w-36\">\n            {RADIUS_OPTIONS.map((r) => <option key={r} value={r}>{t('weekend.within')} {r} mi</option>)}\n          </Select>\n          <Select value={String(days)} onChange={(e) => { setTouched(true); setDays(Number(e.target.value)); }} className=\"h-11 sm:w-36\">"
+  },
+  {
+   "id": "CONTROL-01198A008116",
+   "desc": "Select at line 153",
+   "then": "            {RADIUS_OPTIONS.map((r) => <option key={r} value={r}>{t('weekend.within')} {r} mi</option>)}\n          </Select>\n          <Select value={String(days)} onChange={(e) => { setTouched(true); setDays(Number(e.target.value)); }} className=\"h-11 sm:w-36\">\n            {[3, 6, 10, 14].map((d) => <option key={d} value={d}>{t('weekend.next')} {d} days</option>)}\n          </Select>\n          <Button onClick={discover} loading={busy} className=\"h-11\"><Search className=\"h-4 w-4\" /> {t('weekend.findEvents')}</Button>"
+  },
+  {
+   "id": "CONTROL-6E48B710E924",
+   "desc": "Button at line 156",
+   "then": "            {[3, 6, 10, 14].map((d) => <option key={d} value={d}>{t('weekend.next')} {d} days</option>)}\n          </Select>\n          <Button onClick={discover} loading={busy} className=\"h-11\"><Search className=\"h-4 w-4\" /> {t('weekend.findEvents')}</Button>\n        </div>\n        <button onClick={() => setShowSources((s) => !s)} className=\"mt-3 flex items-center gap-1 text-xs text-muted hover:text-fg\">\n          <Rss className=\"h-3.5 w-3.5\" /> {t('weekend.localSources')}{feeds.length ? ` (${feeds.filter((f) => f.is_active).length} active)` : ''}"
+  },
+  {
+   "id": "CONTROL-1B3A905D2E76",
+   "desc": "button at line 158",
+   "then": "          <Button onClick={discover} loading={busy} className=\"h-11\"><Search className=\"h-4 w-4\" /> {t('weekend.findEvents')}</Button>\n        </div>\n        <button onClick={() => setShowSources((s) => !s)} className=\"mt-3 flex items-center gap-1 text-xs text-muted hover:text-fg\">\n          <Rss className=\"h-3.5 w-3.5\" /> {t('weekend.localSources')}{feeds.length ? ` (${feeds.filter((f) => f.is_active).length} active)` : ''}\n          <ChevronDown className={`h-3.5 w-3.5 transition ${showSources ? 'rotate-180' : ''}`} />\n        </button>"
+  },
+  {
+   "id": "CONTROL-19F220251D9B",
+   "desc": "input at line 169",
+   "then": "                {feeds.map((f) => (\n                  <li key={f.id} className=\"flex flex-wrap items-center gap-2 rounded-lg bg-surface/60 p-2 text-sm\">\n                    <input type=\"checkbox\" checked={f.is_active} onChange={() => toggleFeed(f)} className=\"h-4 w-4 rounded border-border\" title={t('weekend.active')} />\n                    <span className=\"font-medium\">{f.label}</span>\n                    <span className=\"rounded bg-elevated px-1.5 py-0.5 text-[10px] uppercase text-muted\">{f.kind}</span>\n                    {f.last_status && <span className={`text-[11px] ${f.last_status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`}>{f.last_status === 'ok' ? `\u2713 ${f.last_count} found` : `\u26a0 ${f.last_status}`}</span>}"
+  },
+  {
+   "id": "CONTROL-A0F3EFD2BA08",
+   "desc": "a at line 173",
+   "then": "                    <span className=\"rounded bg-elevated px-1.5 py-0.5 text-[10px] uppercase text-muted\">{f.kind}</span>\n                    {f.last_status && <span className={`text-[11px] ${f.last_status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`}>{f.last_status === 'ok' ? `\u2713 ${f.last_count} found` : `\u26a0 ${f.last_status}`}</span>}\n                    <a href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"truncate text-xs text-muted hover:text-brand-text\">{f.url}</a>\n                    <button onClick={() => removeFeed(f.id)} className=\"ml-auto text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </li>\n                ))}"
+  },
+  {
+   "id": "CONTROL-4ED78D276748",
+   "desc": "button at line 174",
+   "then": "                    {f.last_status && <span className={`text-[11px] ${f.last_status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`}>{f.last_status === 'ok' ? `\u2713 ${f.last_count} found` : `\u26a0 ${f.last_status}`}</span>}\n                    <a href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"truncate text-xs text-muted hover:text-brand-text\">{f.url}</a>\n                    <button onClick={() => removeFeed(f.id)} className=\"ml-auto text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </li>\n                ))}\n              </ul>"
+  },
+  {
+   "id": "CONTROL-B105A66F17D2",
+   "desc": "form at line 179",
+   "then": "              </ul>\n            )}\n            <form onSubmit={addFeed} className=\"grid gap-2 sm:grid-cols-[1fr_2fr_auto_auto]\">\n              <Input value={feedForm.label} onChange={(e) => setFeedForm({ ...feedForm, label: e.target.value })} placeholder={t('weekend.nameEGCityCalendar')} className=\"h-9\" />\n              <Input value={feedForm.url} onChange={(e) => setFeedForm({ ...feedForm, url: e.target.value })} placeholder=\"https://\u2026/events.ics\" className=\"h-9\" />\n              <Select value={feedForm.kind} onChange={(e) => setFeedForm({ ...feedForm, kind: e.target.value as WeekendFeedKind })} className=\"h-9 sm:w-24\"><option value=\"ics\">ICS</option><option value=\"rss\">RSS</option></Select>"
+  },
+  {
+   "id": "CONTROL-892D9BEF507D",
+   "desc": "Input at line 180",
+   "then": "            )}\n            <form onSubmit={addFeed} className=\"grid gap-2 sm:grid-cols-[1fr_2fr_auto_auto]\">\n              <Input value={feedForm.label} onChange={(e) => setFeedForm({ ...feedForm, label: e.target.value })} placeholder={t('weekend.nameEGCityCalendar')} className=\"h-9\" />\n              <Input value={feedForm.url} onChange={(e) => setFeedForm({ ...feedForm, url: e.target.value })} placeholder=\"https://\u2026/events.ics\" className=\"h-9\" />\n              <Select value={feedForm.kind} onChange={(e) => setFeedForm({ ...feedForm, kind: e.target.value as WeekendFeedKind })} className=\"h-9 sm:w-24\"><option value=\"ics\">ICS</option><option value=\"rss\">RSS</option></Select>\n              <Button type=\"submit\" size=\"sm\" className=\"h-9\"><Plus className=\"h-4 w-4\" /> Add</Button>"
+  },
+  {
+   "id": "CONTROL-977E5DB6C4F5",
+   "desc": "Input at line 181",
+   "then": "            <form onSubmit={addFeed} className=\"grid gap-2 sm:grid-cols-[1fr_2fr_auto_auto]\">\n              <Input value={feedForm.label} onChange={(e) => setFeedForm({ ...feedForm, label: e.target.value })} placeholder={t('weekend.nameEGCityCalendar')} className=\"h-9\" />\n              <Input value={feedForm.url} onChange={(e) => setFeedForm({ ...feedForm, url: e.target.value })} placeholder=\"https://\u2026/events.ics\" className=\"h-9\" />\n              <Select value={feedForm.kind} onChange={(e) => setFeedForm({ ...feedForm, kind: e.target.value as WeekendFeedKind })} className=\"h-9 sm:w-24\"><option value=\"ics\">ICS</option><option value=\"rss\">RSS</option></Select>\n              <Button type=\"submit\" size=\"sm\" className=\"h-9\"><Plus className=\"h-4 w-4\" /> Add</Button>\n            </form>"
+  },
+  {
+   "id": "CONTROL-F0A236CF8495",
+   "desc": "Select at line 182",
+   "then": "              <Input value={feedForm.label} onChange={(e) => setFeedForm({ ...feedForm, label: e.target.value })} placeholder={t('weekend.nameEGCityCalendar')} className=\"h-9\" />\n              <Input value={feedForm.url} onChange={(e) => setFeedForm({ ...feedForm, url: e.target.value })} placeholder=\"https://\u2026/events.ics\" className=\"h-9\" />\n              <Select value={feedForm.kind} onChange={(e) => setFeedForm({ ...feedForm, kind: e.target.value as WeekendFeedKind })} className=\"h-9 sm:w-24\"><option value=\"ics\">ICS</option><option value=\"rss\">RSS</option></Select>\n              <Button type=\"submit\" size=\"sm\" className=\"h-9\"><Plus className=\"h-4 w-4\" /> Add</Button>\n            </form>\n          </div>"
+  },
+  {
+   "id": "CONTROL-22D2163B9DAB",
+   "desc": "Button at line 183",
+   "then": "              <Input value={feedForm.url} onChange={(e) => setFeedForm({ ...feedForm, url: e.target.value })} placeholder=\"https://\u2026/events.ics\" className=\"h-9\" />\n              <Select value={feedForm.kind} onChange={(e) => setFeedForm({ ...feedForm, kind: e.target.value as WeekendFeedKind })} className=\"h-9 sm:w-24\"><option value=\"ics\">ICS</option><option value=\"rss\">RSS</option></Select>\n              <Button type=\"submit\" size=\"sm\" className=\"h-9\"><Plus className=\"h-4 w-4\" /> Add</Button>\n            </form>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-65B7E7E07CA8",
+   "desc": "select at line 203",
+   "then": "                  </div>\n                  <div className=\"flex items-center gap-2\">\n                    <select value={plan.status} onChange={(e) => setStatus(event, e.target.value as WeekendPlanStatus)} className=\"h-8 rounded-lg border border-border bg-surface px-2 text-xs\">\n                      {PLAN_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}\n                    </select>\n                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${st.tone}`}>{st.label}</span>"
+  },
+  {
+   "id": "CONTROL-3E6EAD2FC59F",
+   "desc": "button at line 207",
+   "then": "                    </select>\n                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${st.tone}`}>{st.label}</span>\n                    <button onClick={() => removePlan(plan.id)} className=\"text-xs text-muted hover:text-danger\">{t('weekend.remove')}</button>\n                  </div>\n                </li>\n              );"
+  },
+  {
+   "id": "CONTROL-F4DD5B03933E",
+   "desc": "ErrorState at line 217",
+   "then": "\n      {/* discovered events grouped by day */}\n      {loading ? <SkeletonList /> : error ? <ErrorState message={t('weekendModule.couldNotLoadWeekendPlanner')} onRetry={refresh} /> : grouped.length === 0 ? (\n        <EmptyState icon={Sparkles} title={t('weekend.noUpcomingEventsYet')} description={t('weekendModule.enterYourZipCodeAnd')} />\n      ) : (\n        <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-066FA74C0B47",
+   "desc": "Button at line 252",
+   "then": "                            <span className=\"flex items-center gap-1 text-xs font-medium text-brand-text\"><Star className=\"h-3.5 w-3.5 fill-current\" /> {PLAN_STATUSES.find((s) => s.value === saved.status)!.label}</span>\n                          ) : (\n                            <Button size=\"sm\" variant=\"secondary\" onClick={() => setStatus(e, 'interested')}><Star className=\"h-3.5 w-3.5\" /> {t('weekend.save')}</Button>\n                          )}\n                          {e.url && <a href={e.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"ml-auto flex items-center gap-1 text-xs text-brand-text hover:underline\">{t('weekend.tickets')} <ExternalLink className=\"h-3 w-3\" /></a>}\n                        </div>"
+  },
+  {
+   "id": "CONTROL-002F00CC436F",
+   "desc": "a at line 254",
+   "then": "                            <Button size=\"sm\" variant=\"secondary\" onClick={() => setStatus(e, 'interested')}><Star className=\"h-3.5 w-3.5\" /> {t('weekend.save')}</Button>\n                          )}\n                          {e.url && <a href={e.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"ml-auto flex items-center gap-1 text-xs text-brand-text hover:underline\">{t('weekend.tickets')} <ExternalLink className=\"h-3 w-3\" /></a>}\n                        </div>\n                      </div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-D560DAF26A77",
+   "desc": "ExternalLink at line 254",
+   "then": "                            <Button size=\"sm\" variant=\"secondary\" onClick={() => setStatus(e, 'interested')}><Star className=\"h-3.5 w-3.5\" /> {t('weekend.save')}</Button>\n                          )}\n                          {e.url && <a href={e.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"ml-auto flex items-center gap-1 text-xs text-brand-text hover:underline\">{t('weekend.tickets')} <ExternalLink className=\"h-3 w-3\" /></a>}\n                        </div>\n                      </div>\n                    </div>"
+  }
+ ]
+}

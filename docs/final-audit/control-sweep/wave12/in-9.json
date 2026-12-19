@@ -1,0 +1,65 @@
+{
+ "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FF7F68CE1EEA",
+   "desc": "button at line 18",
+   "then": "    <div>\n      {!open ? (\n        <button onClick={() => setOpen(true)} className=\"inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white hover:bg-brand/90\">\n          <Plus className=\"h-4 w-4\" /> {t('adminMarketingExperimentsExperimentsClient.newExperiment')}\n        </button>\n      ) : ("
+  },
+  {
+   "id": "CONTROL-FA9DDE9A12C6",
+   "desc": "form at line 22",
+   "then": "        </button>\n      ) : (\n        <form\n          action={(fd) => start(async () => {\n            const res = await createExperiment(fd);\n            if (res?.ok) { success(t('experimentsClient.experimentCreated')); setOpen(false); }"
+  },
+  {
+   "id": "CONTROL-4EA263BE0FB0",
+   "desc": "input at line 30",
+   "then": "          className=\"space-y-3 rounded-2xl border border-border bg-surface/40 p-4\"\n        >\n          <input name=\"name\" required placeholder={t('adminMarketingExperimentsExperimentsClient.experimentNameEGHeroCta')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"hypothesis\" placeholder={t('adminMarketingExperimentsExperimentsClient.hypothesisOptional')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"metric\" defaultValue=\"signup\" placeholder={t('adminMarketingExperimentsExperimentsClient.conversionMetricLabel')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <label className=\"block text-xs text-muted\">{t('adminMarketingExperimentsExperimentsClient.variantsOnePerLineFirstIs')}"
+  },
+  {
+   "id": "CONTROL-CE8C83906D28",
+   "desc": "input at line 31",
+   "then": "        >\n          <input name=\"name\" required placeholder={t('adminMarketingExperimentsExperimentsClient.experimentNameEGHeroCta')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"hypothesis\" placeholder={t('adminMarketingExperimentsExperimentsClient.hypothesisOptional')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"metric\" defaultValue=\"signup\" placeholder={t('adminMarketingExperimentsExperimentsClient.conversionMetricLabel')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <label className=\"block text-xs text-muted\">{t('adminMarketingExperimentsExperimentsClient.variantsOnePerLineFirstIs')}\n            <textarea name=\"variants\" rows={3} defaultValue={'Control\\nVariant B'} className=\"mt-1 w-full rounded-lg border border-border bg-bg p-2 text-sm\" />"
+  },
+  {
+   "id": "CONTROL-2983E3024024",
+   "desc": "input at line 32",
+   "then": "          <input name=\"name\" required placeholder={t('adminMarketingExperimentsExperimentsClient.experimentNameEGHeroCta')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"hypothesis\" placeholder={t('adminMarketingExperimentsExperimentsClient.hypothesisOptional')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"metric\" defaultValue=\"signup\" placeholder={t('adminMarketingExperimentsExperimentsClient.conversionMetricLabel')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <label className=\"block text-xs text-muted\">{t('adminMarketingExperimentsExperimentsClient.variantsOnePerLineFirstIs')}\n            <textarea name=\"variants\" rows={3} defaultValue={'Control\\nVariant B'} className=\"mt-1 w-full rounded-lg border border-border bg-bg p-2 text-sm\" />\n          </label>"
+  },
+  {
+   "id": "CONTROL-3610CBAFB79B",
+   "desc": "label at line 33",
+   "then": "          <input name=\"hypothesis\" placeholder={t('adminMarketingExperimentsExperimentsClient.hypothesisOptional')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <input name=\"metric\" defaultValue=\"signup\" placeholder={t('adminMarketingExperimentsExperimentsClient.conversionMetricLabel')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <label className=\"block text-xs text-muted\">{t('adminMarketingExperimentsExperimentsClient.variantsOnePerLineFirstIs')}\n            <textarea name=\"variants\" rows={3} defaultValue={'Control\\nVariant B'} className=\"mt-1 w-full rounded-lg border border-border bg-bg p-2 text-sm\" />\n          </label>\n          <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-138E55133D13",
+   "desc": "textarea at line 34",
+   "then": "          <input name=\"metric\" defaultValue=\"signup\" placeholder={t('adminMarketingExperimentsExperimentsClient.conversionMetricLabel')} className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n          <label className=\"block text-xs text-muted\">{t('adminMarketingExperimentsExperimentsClient.variantsOnePerLineFirstIs')}\n            <textarea name=\"variants\" rows={3} defaultValue={'Control\\nVariant B'} className=\"mt-1 w-full rounded-lg border border-border bg-bg p-2 text-sm\" />\n          </label>\n          <div className=\"flex justify-end gap-2\">\n            <button type=\"button\" onClick={() => setOpen(false)} className=\"rounded-lg border border-border px-3 py-1.5 text-sm\">{t('adminMarketingExperimentsExperimentsClient.cancel')}</button>"
+  },
+  {
+   "id": "CONTROL-F6F00F233E54",
+   "desc": "button at line 37",
+   "then": "          </label>\n          <div className=\"flex justify-end gap-2\">\n            <button type=\"button\" onClick={() => setOpen(false)} className=\"rounded-lg border border-border px-3 py-1.5 text-sm\">{t('adminMarketingExperimentsExperimentsClient.cancel')}</button>\n            <button type=\"submit\" disabled={pending} className=\"rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60\">{pending ? 'Creating\u2026' : 'Create'}</button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-15699776F6DC",
+   "desc": "button at line 38",
+   "then": "          <div className=\"flex justify-end gap-2\">\n            <button type=\"button\" onClick={() => setOpen(false)} className=\"rounded-lg border border-border px-3 py-1.5 text-sm\">{t('adminMarketingExperimentsExperimentsClient.cancel')}</button>\n            <button type=\"submit\" disabled={pending} className=\"rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60\">{pending ? 'Creating\u2026' : 'Create'}</button>\n          </div>\n        </form>\n      )}"
+  },
+  {
+   "id": "CONTROL-B2C30CFBB5D2",
+   "desc": "button at line 62",
+   "then": "  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      {status !== 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'running'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.start')}</button>}\n      {status === 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'paused'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.pause')}</button>}\n      <select\n        disabled={pending}"
+  },
+  {
+   "id": "CONTROL-621B45A51854",
+   "desc": "button at line 63",
+   "then": "    <div className=\"flex flex-wrap items-center gap-2\">\n      {status !== 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'running'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.start')}</button>}\n      {status === 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'paused'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.pause')}</button>}\n      <select\n        disabled={pending}\n        defaultValue=\"\""
+  },
+  {
+   "id": "CONTROL-850AF813A022",
+   "desc": "select at line 64",
+   "then": "      {status !== 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'running'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.start')}</button>}\n      {status === 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'paused'))} className=\"rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated\">{t('adminMarketingExperimentsExperimentsClient.pause')}</button>}\n      <select\n        disabled={pending}\n        defaultValue=\"\"\n        onChange={(e) => { if (e.target.value) go(() => setExperimentWinner(id, e.target.value)); }}"
+  }
+ ]
+}

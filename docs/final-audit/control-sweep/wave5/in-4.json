@@ -1,0 +1,145 @@
+{
+ "file": "components/modules/family-tree-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-95B8475047E7",
+   "desc": "ErrorState at line 137",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('familyTreeModule.couldNotLoadTheFamily')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-DE285EBEDD10",
+   "desc": "button at line 148",
+   "then": "            {all.length > 0 && (\n              <div className=\"flex rounded-xl border border-border bg-surface/60 text-xs\">\n                <button onClick={() => setView('tree')} className={`px-3 py-1.5 rounded-l-xl transition ${view === 'tree' ? 'bg-brand text-white' : 'text-muted hover:text-fg'}`}>\n                  <TreePine className=\"inline h-3.5 w-3.5 mr-1\" />{t('familyTree.tree')}\n                </button>\n                <button onClick={() => setView('generations')} className={`px-3 py-1.5 rounded-r-xl transition ${view === 'generations' ? 'bg-brand text-white' : 'text-muted hover:text-fg'}`}>"
+  },
+  {
+   "id": "CONTROL-0EC44F55F9E6",
+   "desc": "button at line 151",
+   "then": "                  <TreePine className=\"inline h-3.5 w-3.5 mr-1\" />{t('familyTree.tree')}\n                </button>\n                <button onClick={() => setView('generations')} className={`px-3 py-1.5 rounded-r-xl transition ${view === 'generations' ? 'bg-brand text-white' : 'text-muted hover:text-fg'}`}>\n                  <Users className=\"inline h-3.5 w-3.5 mr-1\" />{t('familyTree.generations')}\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-ABB8BC9707FB",
+   "desc": "Button at line 156",
+   "then": "              </div>\n            )}\n            <Button onClick={() => { setEditNode(null); setForm(blank()); }}>\n              <Plus className=\"h-4 w-4\" /> {t('familyTree.addPerson')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-4E24ABB2EFBA",
+   "desc": "Button at line 190",
+   "then": "          title={t('familyTree.yourFamilyTreeIsEmpty')}\n          description={t('familyTreeModule.startByAddingTheOldest')}\n          action={<Button onClick={() => { setEditNode(null); setForm(blank()); }}><Plus className=\"h-4 w-4\" /> {t('familyTree.addFirstPerson')}</Button>}\n        />\n      ) : view === 'tree' ? (\n        /* Hierarchical tree view */"
+  },
+  {
+   "id": "CONTROL-002E4679859D",
+   "desc": "TreeBranch at line 196",
+   "then": "        <div className=\"space-y-1\">\n          {tree.map((root) => (\n            <TreeBranch\n              key={root.id}\n              node={root}\n              depth={0}"
+  },
+  {
+   "id": "CONTROL-C1F4F9CCDEA6",
+   "desc": "button at line 240",
+   "then": "                        </div>\n                        <div className=\"flex shrink-0 gap-1\">\n                          <button onClick={() => startEdit(raw)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\">\n                            <Edit2 className=\"h-3.5 w-3.5\" />\n                          </button>\n                          <button onClick={() => remove(n.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\">"
+  },
+  {
+   "id": "CONTROL-C4E4CD77F4EA",
+   "desc": "button at line 243",
+   "then": "                            <Edit2 className=\"h-3.5 w-3.5\" />\n                          </button>\n                          <button onClick={() => remove(n.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\">\n                            <Trash2 className=\"h-3.5 w-3.5\" />\n                          </button>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-21292D0819E0",
+   "desc": "Modal at line 263",
+   "then": "      {/* Detail modal */}\n      {detail && (\n        <Modal open onClose={() => setDetail(null)} title={detail.name}>\n          <div className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3 text-sm\">\n              <div><span className=\"text-muted\">Relationship:</span> {relationshipLabel(detail.relationship)}</div>"
+  },
+  {
+   "id": "CONTROL-BCFAA4F9F270",
+   "desc": "Button at line 275",
+   "then": "            {detail.bio && <p className=\"text-sm text-fg/90\">{detail.bio}</p>}\n            <div className=\"flex justify-end gap-2\">\n              <Button variant=\"ghost\" onClick={() => setDetail(null)}>{t('familyTree.close')}</Button>\n              <Button variant=\"secondary\" onClick={() => { setDetail(null); startEdit(detail); }}><Edit2 className=\"h-4 w-4\" /> {t('familyTree.edit')}</Button>\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-8E86A86340C0",
+   "desc": "Button at line 276",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button variant=\"ghost\" onClick={() => setDetail(null)}>{t('familyTree.close')}</Button>\n              <Button variant=\"secondary\" onClick={() => { setDetail(null); startEdit(detail); }}><Edit2 className=\"h-4 w-4\" /> {t('familyTree.edit')}</Button>\n            </div>\n          </div>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-32C151B5B9F2",
+   "desc": "Modal at line 284",
+   "then": "      {/* Add / Edit modal */}\n      {form && (\n        <Modal open onClose={() => { setForm(null); setEditNode(null); }} title={editNode ? 'Edit person' : 'Add to family tree'}>\n          <form onSubmit={editNode ? update : save} className=\"space-y-3\">\n            <Field label={t('familyTree.name')} required>\n              {(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('familyTree.eGGrandmaRose')} required />}"
+  },
+  {
+   "id": "CONTROL-268CD5FA4A07",
+   "desc": "form at line 285",
+   "then": "      {form && (\n        <Modal open onClose={() => { setForm(null); setEditNode(null); }} title={editNode ? 'Edit person' : 'Add to family tree'}>\n          <form onSubmit={editNode ? update : save} className=\"space-y-3\">\n            <Field label={t('familyTree.name')} required>\n              {(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('familyTree.eGGrandmaRose')} required />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-0BABD249FE4E",
+   "desc": "Input at line 287",
+   "then": "          <form onSubmit={editNode ? update : save} className=\"space-y-3\">\n            <Field label={t('familyTree.name')} required>\n              {(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('familyTree.eGGrandmaRose')} required />}\n            </Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('familyTree.relationship')}>"
+  },
+  {
+   "id": "CONTROL-77C5772CF155",
+   "desc": "Select at line 292",
+   "then": "              <Field label={t('familyTree.relationship')}>\n                {(id) => (\n                  <Select id={id} value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })}>\n                    {RELATIONSHIPS.map((r) => <option key={r} value={r}>{relationshipLabel(r)}</option>)}\n                  </Select>\n                )}"
+  },
+  {
+   "id": "CONTROL-5DCC0B54D7B7",
+   "desc": "Select at line 299",
+   "then": "              <Field label={t('familyTree.parentInTree')}>\n                {(id) => (\n                  <Select id={id} value={form.parent_node_id} onChange={(e) => setForm({ ...form, parent_node_id: e.target.value })}>\n                    <option value=\"\">{t('familyTree.rootNoParent')}</option>\n                    {all.filter((n) => editNode ? n.id !== editNode.id : true).map((n) => (\n                      <option key={n.id} value={n.id}>{n.name}</option>"
+  },
+  {
+   "id": "CONTROL-A29039CF1F47",
+   "desc": "Input at line 310",
+   "then": "            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('familyTree.birthYear')}>\n                {(id) => <Input id={id} type=\"number\" min=\"1800\" max=\"2030\" value={form.birth_year} onChange={(e) => setForm({ ...form, birth_year: e.target.value })} placeholder=\"1942\" />}\n              </Field>\n              <Field label={t('familyTree.deathYear')}>\n                {(id) => <Input id={id} type=\"number\" min=\"1800\" max=\"2030\" value={form.death_year} onChange={(e) => setForm({ ...form, death_year: e.target.value })} />}"
+  },
+  {
+   "id": "CONTROL-6813D51ACD67",
+   "desc": "Input at line 313",
+   "then": "              </Field>\n              <Field label={t('familyTree.deathYear')}>\n                {(id) => <Input id={id} type=\"number\" min=\"1800\" max=\"2030\" value={form.death_year} onChange={(e) => setForm({ ...form, death_year: e.target.value })} />}\n              </Field>\n              <Field label={t('familyTree.birthplace')}>\n                {(id) => <Input id={id} value={form.birth_place} onChange={(e) => setForm({ ...form, birth_place: e.target.value })} placeholder={t('familyTree.naplesItaly')} />}"
+  },
+  {
+   "id": "CONTROL-A7B75F7CDBEB",
+   "desc": "Input at line 316",
+   "then": "              </Field>\n              <Field label={t('familyTree.birthplace')}>\n                {(id) => <Input id={id} value={form.birth_place} onChange={(e) => setForm({ ...form, birth_place: e.target.value })} placeholder={t('familyTree.naplesItaly')} />}\n              </Field>\n            </div>\n            <Field label={t('familyTree.linkToFamilyMemberOptional')}>"
+  },
+  {
+   "id": "CONTROL-283B28C12E65",
+   "desc": "Select at line 321",
+   "then": "            <Field label={t('familyTree.linkToFamilyMemberOptional')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}>\n                  <option value=\"\">{t('familyTree.none')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-8C61894E03CE",
+   "desc": "Textarea at line 328",
+   "then": "            </Field>\n            <Field label={t('familyTree.bioNotes')}>\n              {(id) => <Textarea id={id} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} placeholder={t('familyTree.tellTheirStory')} rows={3} />}\n            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => { setForm(null); setEditNode(null); }}>{t('familyTree.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-6847E9979327",
+   "desc": "Button at line 331",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => { setForm(null); setEditNode(null); }}>{t('familyTree.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{editNode ? 'Save' : 'Add person'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-E19906A8B534",
+   "desc": "Button at line 332",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => { setForm(null); setEditNode(null); }}>{t('familyTree.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{editNode ? 'Save' : 'Add person'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-73B3EE2B17BA",
+   "desc": "button at line 362",
+   "then": "      <div className=\"group flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-surface/40\">\n        {hasChildren ? (\n          <button onClick={() => onToggle(node.id)} className=\"grid h-6 w-6 shrink-0 place-items-center rounded text-muted hover:bg-elevated\">\n            {isOpen ? <ChevronDown className=\"h-4 w-4\" /> : <ChevronRight className=\"h-4 w-4\" />}\n          </button>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-FE4D0BD70B86",
+   "desc": "button at line 389",
+   "then": "\n        <div className=\"hidden shrink-0 gap-1 group-hover:flex\">\n          <button onClick={() => onView(node)} className=\"rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg\" title={t('familyTree.view')}>\n            <Eye className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => onEdit(node)} className=\"rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg\" title={t('familyTree.edit')}>"
+  },
+  {
+   "id": "CONTROL-7951542A5F12",
+   "desc": "button at line 392",
+   "then": "            <Eye className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => onEdit(node)} className=\"rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg\" title={t('familyTree.edit')}>\n            <Edit2 className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => onDelete(node.id)} className=\"rounded-lg p-1 text-muted hover:bg-elevated hover:text-danger\" title={t('familyTree.remove')}>"
+  },
+  {
+   "id": "CONTROL-3DCCD91565AD",
+   "desc": "button at line 395",
+   "then": "            <Edit2 className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => onDelete(node.id)} className=\"rounded-lg p-1 text-muted hover:bg-elevated hover:text-danger\" title={t('familyTree.remove')}>\n            <Trash2 className=\"h-3.5 w-3.5\" />\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-120A91FA2D64",
+   "desc": "TreeBranch at line 402",
+   "then": "\n      {isOpen && hasChildren && node.children.map((child) => (\n        <TreeBranch\n          key={child.id}\n          node={child}\n          depth={depth + 1}"
+  }
+ ]
+}

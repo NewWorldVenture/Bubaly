@@ -1,0 +1,4 @@
+{"file":"components/home/pending-approvals.tsx","test":null,"tests_passed":0,"zones_ok":true,"dead_code":true,"controls":[
+{"id":"CONTROL-CAECC33D78E9","status":"not_exercisable","it":"","note":"component is not mounted anywhere: PendingApprovals is rendered only by FrontDoorHero (components/home/front-door-hero.tsx), and git grep finds no renderer of FrontDoorHero in app/ or components/ (buildFrontDoor in lib/home/front-door.ts is also unused)"},
+{"id":"CONTROL-A05C39AAB69F","status":"not_exercisable","it":"","note":"component is not mounted anywhere: PendingApprovals is rendered only by FrontDoorHero (components/home/front-door-hero.tsx), and git grep finds no renderer of FrontDoorHero in app/ or components/"}
+],"defects":[]}

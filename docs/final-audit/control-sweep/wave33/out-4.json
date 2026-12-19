@@ -1,0 +1,31 @@
+{
+ "file": "components/marketing/back-to-top.tsx",
+ "test": "tests/the-back-to-top-button-appears-after-a-scroll-and-returns-the-visitor-to-the-top-of-the-page.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4E76E41F23F7",
+   "status": "covered",
+   "it": "CONTROL-4E76E41F23F7 pressing Back to top scrolls the window to the top and puts focus on the main content",
+   "note": "Still at line 53 at the test commit (line 46 after the fix commit). Real BackToTop inside the real marketing layout; the button is located by its accessible name (aria-label 'Back to top', title the same, type=button, icon aria-hidden), clicked, and the test asserts window.scrollTo({top:0, behavior:'smooth'}), tabindex=-1 then focus({preventScroll:true}) on the layout's <main id=main-content>, and that once the page reports the scroll the button is hidden again (tabIndex -1, aria-hidden, pointer-events-none). Other its cover the 400px threshold and tab order, reduced motion ('auto'), a missing matchMedia, a page without <main>, the threshold prop, listener clean-up, placement over the cookie banner, and the name in all 7 catalogues through MARKETING_SCOPE. The control's action is correct; a separate placement defect is recorded under defects."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The button's lift above the cookie banner follows the saved cookie choice as last read on a scroll or resize, not the banner that is on screen. (1) After a visitor who has scrolled answers the banner, the button stays hanging 7rem above the corner until the next scroll. (2) When the choice was recorded in another tab, the next scroll drops the button to the corner while this tab's banner is still up, so the banner (z-50) covers the button (z-40).",
+   "evidence": "components/marketing/back-to-top.tsx:26-30 sets `raised` from readLocalConsent()/detectGPC() only inside onScroll (scroll and resize listeners, lines 31-33); line 73 applies bottom: var(--consent-banner-space, 7rem) only while `raised`. components/marketing/consent-manager.tsx:64 writes the choice and :121 removes --consent-banner-space when the banner closes, with no scroll event, so the var() falls back to 7rem. ConsentManager keeps its own banner state per tab (useState at :29), so a choice saved from another tab leaves this tab's banner up while BackToTop reads the shared localStorage as decided."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The back to top button now takes its place from the space the cookie banner publishes while it is on screen (--consent-banner-space, read in CSS) and rests 1.5rem from the corner otherwise, instead of re-reading the saved cookie choice on each scroll. It no longer hangs 7rem up after the banner is answered, and a choice saved from another tab no longer drops it under a banner still showing. Two new its fail before the fix ('7rem' vs '1.5rem'; '1.5rem' vs '164px') and pass after.",
+   "commit": "2b6f6c048"
+  }
+ ],
+ "notes": [
+  "Test commit b65189d66 (12 its); fix commit 2b6f6c048 adds 2 its (14 pass in UTC, America/Los_Angeles, Asia/Tokyo). eslint clean on both files; scoped tsc clean.",
+  "tests/mobile-assistant-i18n.test.ts > 'is reproducibly generated...' fails on this branch before and after these commits (mobile/src/lib/assistant-messages.json is stale against the catalogues at base e217484d9); neither commit touches lib/i18n/messages or mobile. The other 11 tests/*i18n* files pass.",
+  "Not run: tests/e2e/the-consent-banner-does-not-hide-focus.spec.ts (Playwright, needs a served app). Read: it checks no tab stop overlaps the banner; with the banner up the button's bottom is still the banner's published space, as before."
+ ]
+}

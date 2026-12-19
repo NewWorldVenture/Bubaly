@@ -1,0 +1,95 @@
+[
+ {
+  "component": "components/family/invite-form.tsx",
+  "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7CA37318B0DE",
+    "it": "CONTROL-7CA37318B0DE submitting the form writes one invite for this family from this sender, normalises the address, and mails it",
+    "note": "Form located (only form, holds tiles+fields+buttons); email field located by label and name; submit writes invites row {family_id, lower-cased trimmed email, role adult, invited_by} and POSTs {inviteId} to /api/email/invite; onSent(true)."
+   },
+   {
+    "id": "CONTROL-ED4ABBAC90ED",
+    "it": "CONTROL-ED4ABBAC90ED the email address field is a labelled, required email input; a blank address is refused and an entered one is what is invited",
+    "note": "Located via label htmlFor -> id; name=email, type=email, aria-required; blank refused with 'Email is required' and no write; entered address is what is stored."
+   },
+   {
+    "id": "CONTROL-6727E60D0675",
+    "it": "CONTROL-6727E60D0675 the role box offers the invitable roles by name, a pick by hand is what is invited, and the matching tile and note follow it",
+    "note": "Located via label; name=role; options = INVITABLE_ROLES with translated names; change to teen updates value, hint and pressed tile; invite carries role teen without a form override."
+   },
+   {
+    "id": "CONTROL-DE9196CF89F1",
+    "it": "CONTROL-DE9196CF89F1 the Access & Sharing link points at the trust page where time-limited access is granted",
+    "note": "Only link; named Access & Sharing; href /dashboard/trust and that route exists. ArrowRight icon inside is decorative."
+   },
+   {
+    "id": "CONTROL-17DC02BF9B18",
+    "it": "CONTROL-17DC02BF9B18 the Cancel button is a plain button that hands back to the host without writing an invite",
+    "note": "type=button, enabled; click calls onCancel once, no insert, no fetch, no onSent."
+   },
+   {
+    "id": "CONTROL-76C06B9C5B6F",
+    "it": "CONTROL-76C06B9C5B6F Send invite is the form submit; it shows pending and ignores a second press while the invite is sent, then reports a failed email as not emailed",
+    "note": "type=submit inside the form; pending disables and ignores a second submit; 502 -> onSent(false); further its cover network failure, refused insert (describeDbError toast, no email, button re-enabled) and a non-manager actor (refused, no write). Mail icon decorative."
+   }
+  ]
+ },
+ {
+  "component": "app/s/[slug]/survey-form.tsx",
+  "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-725C9A6519DD",
+    "it": "CONTROL-725C9A6519DD a rating button picks that score: it shows as pressed, the others do not, and Submit sends it",
+    "note": "Clicks 7 then 3 on a 0-10 scale; asserts aria-pressed moves and the action gets score 3. A second it checks the buttons follow scaleMin/scaleMax."
+   },
+   {
+    "id": "CONTROL-2846A93D129C",
+    "it": "CONTROL-2846A93D129C the comment label shows the survey's follow-up question and names the comment box",
+    "note": "Label text is the survey's followUp and its htmlFor is the textarea id. Its fallback text when followUp is empty is hard-coded English (recorded defect)."
+   },
+   {
+    "id": "CONTROL-DECCB33ABBB1",
+    "it": "CONTROL-DECCB33ABBB1 typing in the comment box sends that comment with the rating",
+    "note": "Located by its label; controlled state, no name attribute and no form, so the value is asserted in the action call."
+   },
+   {
+    "id": "CONTROL-A5DA8DD0B590",
+    "it": "CONTROL-A5DA8DD0B590 the email label names the email field, which is typed as an email address",
+    "note": "htmlFor matches the input id; input type=email."
+   },
+   {
+    "id": "CONTROL-30F50CA30EDE",
+    "it": "CONTROL-30F50CA30EDE typing an email sends it with the rating",
+    "note": "Located by its label; typed value reaches submitResponseAction."
+   }
+  ]
+ },
+ {
+  "component": "components/app/nav-shared.tsx",
+  "test": "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-91BB8620D6CA",
+    "it": "CONTROL-91BB8620D6CA links to the assistant, closes the drawer on tap and marks itself current only on assistant pages",
+    "note": "AiAssistantNavButton IntentLink (now line 33): href, onNavigate on click, aria-current on /dashboard/assistant/*, not on a lookalike prefix."
+   },
+   {
+    "id": "CONTROL-985A017AA8EF",
+    "it": "CONTROL-985A017AA8EF is a named lock button that opens the upgrade prompt for that item instead of navigating",
+    "note": "Locked NavEntry button (now line 100): type=button, translated title, onLocked(item), no link rendered."
+   },
+   {
+    "id": "CONTROL-C4685F252CFE",
+    "it": "CONTROL-C4685F252CFE the chevron is named for its section, reveals the sub-destinations and hides them again",
+    "note": "Chevron button (now line 149): Expand/Collapse {label}, aria-expanded toggles, child links appear and disappear."
+   },
+   {
+    "id": "CONTROL-11650BCAD480",
+    "it": "CONTROL-11650BCAD480 a sub-destination links to its page, and the one you are on opens the section and is marked current",
+    "note": "Child IntentLink (now line 165): href, aria-current=page only on the active child, section auto-opens on a child route."
+   }
+  ]
+ }
+]

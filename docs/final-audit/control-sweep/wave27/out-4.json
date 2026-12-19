@@ -1,0 +1,52 @@
+{
+ "file": "components/marketplace/offer-inbox.tsx",
+ "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-16C146860E01",
+   "status": "defect",
+   "it": "CONTROL-16C146860E01 the Accept button hands the item off to that offer through the accept RPC",
+   "note": "Accept (line 69) drives marketplace_accept_offer with the row's id, removes the row, toasts and refreshes; pending/busy and refused paths also covered. Defects: it hands the item off on one tap with no confirmation, and the other offers the RPC just declined stay on screen as live Accept/Decline rows."
+  },
+  {
+   "id": "CONTROL-65175BA20541",
+   "status": "defect",
+   "it": "CONTROL-65175BA20541 the X button is named for the offerer and declines only that offer",
+   "note": "Decline X (line 71) is named \"Decline {name}'s offer\", drives marketplace_decline_offer for that row only and removes it; refused path covered. Defect: an irreversible decline of someone's offer on one tap of a bare icon with no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Accept hands the listing off on a single tap with no confirmation",
+   "evidence": "offer-inbox.tsx act(): onClick={() => act(o.id, 'accept')} calls marketplace_accept_offer directly; the RPC (0315) claims the listing, records an order and declines every other open offer, irreversibly."
+  },
+  {
+   "summary": "Declining an offer acts on a single tap of a bare X with no confirmation",
+   "evidence": "offer-inbox.tsx line 73: onClick={() => act(o.id, 'decline')} calls marketplace_decline_offer immediately; the X sits right next to Accept."
+  },
+  {
+   "summary": "After Accept, the other offers (declined by the RPC) stay on screen as actionable rows",
+   "evidence": "act() only filters out the accepted id: setRows((r) => r.filter((x) => x.id !== id)); marketplace_accept_offer sets every other open offer to 'declined'. useState(offers) ignores refreshed props, so until the page re-renders the owner sees stale offers and a tap on one fails with 'Offer is no longer open'."
+  },
+  {
+   "summary": "Success toasts are hard-coded English",
+   "evidence": "offer-inbox.tsx line 44: success(action === 'accept' ? 'Accepted — handed off' : 'Offer declined') bypasses t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Accept hands the listing off on a single tap with no confirmation",
+   "commit": "02726628e"
+  },
+  {
+   "summary": "Declining an offer acts on a single tap of a bare X with no confirmation",
+   "commit": "02726628e"
+  },
+  {
+   "summary": "After Accept, the other offers (declined by the RPC) stay on screen as actionable rows",
+   "commit": "02726628e"
+  }
+ ]
+}

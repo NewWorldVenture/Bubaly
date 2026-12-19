@@ -1,0 +1,76 @@
+[
+ {
+  "file": "app/(marketing)/pricing/pricing-content.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D5B399C9B177",
+    "file": "app/(marketing)/pricing/pricing-content.tsx",
+    "control": "button at line 523",
+    "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+    "defect": "Now line 550. Click switches Basic to $12.04 and Plus to $30.11, 'billed monthly', removes the Save badge, highlights the segment and sets billing=monthly on the CTAs. Defect: the selected period is shown only by colour; the button exposes no pressed/selected state."
+   },
+   {
+    "id": "CONTROL-7CF42EEE4DDB",
+    "file": "app/(marketing)/pricing/pricing-content.tsx",
+    "control": "button at line 529",
+    "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+    "defect": "Now line 556. From monthly, click returns $9.99 / $24.99, 'billed $119.88/yr \u00b7 save 17%', the Save up to 17% badge and billing=yearly. Same missing pressed-state defect as Monthly."
+   }
+  ]
+ },
+ {
+  "file": "app/reviews/new/review-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D667F2FD7B12",
+    "file": "app/reviews/new/review-form.tsx",
+    "control": "button at line 90",
+    "test": "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts",
+    "defect": "Standalone button (no form; acts by onClick, so not type=submit by design). Covered: no-rating refusal, server refusal text, generic fallback, disabled+spinner while pending, low-rating thank-you. Defect: an action call that throws (offline, new deploy) escapes the transition to the error boundary instead of showing an error on the form."
+   }
+  ]
+ },
+ {
+  "file": "app/s/[slug]/survey-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C38050D8C8F7",
+    "file": "app/s/[slug]/survey-form.tsx",
+    "control": "button at line 92",
+    "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+    "defect": "Not inside a form (plain onClick button). Covered: no-rating prompt, pending disabled+spinner, thank-you screen, server refusal and fallback message. Defect: a rejected server action (offline, new deploy) escapes the transition to the route error page instead of showing an error in the form."
+   }
+  ]
+ },
+ {
+  "file": "components/admin/admin-notification-bell.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6EA4BB6E9550",
+    "file": "components/admin/admin-notification-bell.tsx",
+    "control": "Link at line 108",
+    "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+    "defect": "Now line 126. Link href, count text, and close-on-click are covered in en-US. Its label builds the plural by adding a literal 's' to the translated singular, so every non-English locale gets a broken label."
+   }
+  ]
+ },
+ {
+  "file": "components/admin/admin-notifications-list.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-A3109C5D3CCE",
+    "file": "components/admin/admin-notifications-list.tsx",
+    "control": "button at line 124",
+    "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+    "defect": "line 130: called with no ids, refresh on success, refusal shown in role=alert; covered, but an action that throws is not caught (see defects)"
+   },
+   {
+    "id": "CONTROL-AF1CD7464757",
+    "file": "components/admin/admin-notifications-list.tsx",
+    "control": "button at line 175",
+    "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+    "defect": "line 185: called with [id], only on unread rows, refusal shown; covered, but an action that throws is not caught (see defects)"
+   }
+  ]
+ }
+]

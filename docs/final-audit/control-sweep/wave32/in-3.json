@@ -1,0 +1,10 @@
+{
+ "file": "components/family/view-all-link.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-BBAB5BCF7B11",
+   "desc": "Link at line 17",
+   "then": "  const t = useTranslations();\n  return (\n    <Link href={href} className=\"inline-flex items-center gap-1 text-xs font-semibold text-brand-text\">\n      {t('shell.viewAll')}{' '}<ArrowRight className=\"h-3 w-3\" />\n    </Link>\n  );"
+  }
+ ]
+}

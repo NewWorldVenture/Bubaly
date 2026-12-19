@@ -1,0 +1,53 @@
+[
+ {
+  "component": "components/auto/auto-subnav.tsx",
+  "test": "tests/the-auto-sub-menu-links-to-each-auto-section-and-marks-the-one-you-are-on.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-3F1B0B8F8E01",
+    "it": "CONTROL-3F1B0B8F8E01 each section link is named for its section and goes to that section's page, in menu order",
+    "note": "The Link is rendered once per section (8). It has no click handler (plain next/link), so the test asserts each link's name, href and that the route's page.tsx exists; further its (same id prefix) drive usePathname through all 8 sections plus a nested path and assert exactly one link carries aria-current=page and the active style, and that Overview does not light up on sub-pages. The nav landmark's own label is mistranslated in 6 catalogues (see defects); the Link itself is sound."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/savings-coach-card.tsx",
+  "test": "tests/the-savings-coach-card-asks-for-savings-suggestions-and-shows-the-answer-or-why-there-is-none.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/admin/ticket-status-control.tsx",
+  "test": "tests/a-super-admin-moves-a-support-ticket-between-open-pending-resolved-and-closed-from-its-row.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/admin/super-admin-toggle.tsx",
+  "test": "tests/the-super-admin-toggle-grants-or-removes-a-users-site-admin-access-after-asking.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/admin/set-plan-control.tsx",
+  "test": "tests/a-super-admin-sets-a-familys-plan-from-the-admin-families-table-after-being-asked.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/admin/send-campaign-button.tsx",
+  "test": "tests/the-send-campaign-button-counts-who-an-email-campaign-reaches-asks-first-and-sends-it.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/modules/handle-it-button.tsx",
+  "test": "tests/the-let-bubaly-handle-it-button-files-its-sentence-with-bubaly-and-shows-what-came-back.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/ai/cards/meal-plan.tsx",
+  "test": "tests/the-meal-plan-card-lists-each-days-dishes-and-its-swap-button-asks-bubaly-for-a-different-one.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/appstore/install-button.tsx",
+  "test": "tests/the-app-store-install-button-installs-an-app-for-the-household-and-removes-it-again.test.ts",
+  "controls": []
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "file": "components/appstore/install-button.tsx",
+ "test": "tests/the-app-store-install-button-installs-an-app-for-the-household-and-removes-it-again.test.ts",
+ "tests_passed": 18,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-212E96896D37",
+   "status": "defect",
+   "it": "CONTROL-212E96896D37 the Install button installs this app for the household and then reads Installed",
+   "note": "The button now sits at line 38 (toggle at line 26). It is mounted by app/(app)/dashboard/app-store/page.tsx line 131 on every app card. Seven passing cases drive the real button against the real installAppAction/uninstallAppAction and an in-memory database: install (row written for this household only, revalidatePath, toast, label and aria-pressed flip), remove (only this household's row for this app goes), the disabled/aria-busy/spinner state while a write is in flight and a second press being ignored, a refused install and a refused removal (rolled back, the server's sentence toasted), the Unavailable label with nothing to press, and an installed-but-unavailable app keeping its button and leaving Unavailable once removed. Status is defect because the control itself has the defects listed below. Removal acts on one tap with no confirmation and that is NOT recorded as a defect: nothing in the repo writes family_app_installs.config or reads the row beyond this page, so one more tap restores exactly what was removed; the control is an aria-pressed toggle, the class tests/a-destructive-click-asks-first.test.ts deliberately leaves unconfirmed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The button keeps the installed/not-installed answer it mounted with and ignores what the page hands it afterwards, so two cards for the same app disagree and the stale one cannot be used.",
+   "evidence": "components/appstore/install-button.tsx line 14: useState(initial) is read once. The default App Store view draws an installed app twice (page.tsx line 90 under Installed, line 104 under Browse all apps) and every action revalidates the page. Probe against the unfixed component: after the app is removed (real uninstallAppAction, ok:true) the page hands the surviving card installed=false, yet it still renders 'Installed' with aria-pressed=true; pressing it calls uninstallAppAction again, toasts 'Could not remove that app. Please try again.' and stays on 'Installed', so the household cannot reinstall from that card until a full reload. The reverse (installed from the Recommended rail's card) leaves the browse card reading 'Install' over an installed app."
+  },
+  {
+   "summary": "An install or removal whose server call rejects (connection dropped, session gone) is lost: no message, and the button stays flipped over nothing saved.",
+   "evidence": "install-button.tsx lines 30-34 await the action inside the transition with no try/catch. Probe with installAppAction rejecting TypeError('Failed to fetch'): no toast at all, the rejection leaves the transition unhandled (React hands it to the route error boundary), no row is written, and the card renders 'Installed' with aria-pressed=true and enabled."
+  },
+  {
+   "summary": "A teen, child, caregiver or guest is offered a live Install/Installed button that the server always refuses.",
+   "evidence": "The component takes no role and page.tsx passes none; installAppAction and uninstallAppAction both return actions.onlyAParentOrAdultCanManageApps unless isManager(role) (actions.ts lines 24 and 62). Probe as a teen: an enabled 'Install' button; pressing it only toasts \"Only a parent or adult can manage the household's apps.\" and returns to 'Install'."
+  },
+  {
+   "summary": "The button's label and its success toasts are hard-coded English ('Install', 'Installed', 'Removed'), so a household reading another language gets English on every card.",
+   "evidence": "install-button.tsx line 32 success(next ? 'Installed' : 'Removed') and line 53 {installed ? 'Installed' : 'Install'} are string literals; only installButton.unavailable goes through the catalogue."
+  },
+  {
+   "summary": "Minor a11y, not fixed: every card's button has the same accessible name, with no app in it.",
+   "evidence": "The component receives appId only, so each button is named just 'Install' or 'Installed'; a screen-reader user moving by buttons hears the same name once per card. Naming the app needs the page (not this component) to pass the app's name."
+  }
+ ],
+ "tests_passed_before_fix": 7,
+ "fixed": [
+  {
+   "summary": "The card follows the page: it shows a press until the page answers, then whatever the page hands it, so an app removed (or installed) from its other card reads Install (or Installed) here and the press does what the label says; a press that fails falls back to what the page last said.",
+   "commit": "54546e88d"
+  },
+  {
+   "summary": "An install or removal whose server call rejects is caught: the card goes back, a translated toast says it could not be installed/removed, and nothing rejects out of the transition.",
+   "commit": "54546e88d"
+  },
+  {
+   "summary": "Only a parent or adult is offered the button (role read from the app context, the same isManager rule the actions use); a teen, child, caregiver or guest sees an Installed label on what the household has and nothing to press.",
+   "commit": "54546e88d"
+  },
+  {
+   "summary": "The Install/Installed label and the Installed/Removed toasts come from the catalogue (five new installButton.* keys, translated in all seven catalogues).",
+   "commit": "54546e88d"
+  }
+ ],
+ "notes": [
+  "Fix commit also adds the app-context mock line to tests/only-a-released-app-installs.test.ts, the one other test that renders InstallButton.",
+  "Not fixed: the button's accessible name carries no app name (minor a11y; needs page.tsx to pass the name).",
+  "Pre-existing on the branch base, not caused by this work: tests/mobile-assistant-i18n.test.ts 'is reproducibly generated...' fails because 07a796455 changed de-DE mobileAssistant.timedOut without regenerating mobile/src/lib/assistant-messages.json (node scripts/generate-mobile-assistant-messages.mjs). The other 11 tests/*i18n* files pass in all three zones."
+ ]
+}

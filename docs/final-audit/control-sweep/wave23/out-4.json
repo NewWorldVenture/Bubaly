@@ -1,0 +1,42 @@
+{
+  "file": "components/vacations/trip-weather.tsx",
+  "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+  "tests_passed": 6,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-8451F923F467",
+      "status": "covered",
+      "it": "CONTROL-8451F923F467 a failed read shows the error with a retry that re-reads the trip and its snapshots",
+      "note": "now line 59; read error renders the translated alert with no cards or fetch box; Try again re-reads vacations and vacation_weather_snapshots and the healed screen shows the forecast"
+    },
+    {
+      "id": "CONTROL-9866275D1929",
+      "status": "defect",
+      "it": "CONTROL-9866275D1929 the location box offers the trip destination and fetches the place the user types instead",
+      "note": "now line 68; typed non-default place is sent trimmed, blank box with no destination toasts and sends nothing (second it: 'CONTROL-9866275D1929 a blank location box on a trip with no destination asks for one and sends nothing'). Defect: fetching a second place leaves the first place's days on screen mixed with the new ones."
+    },
+    {
+      "id": "CONTROL-F3C85A9C10CB",
+      "status": "covered",
+      "it": "CONTROL-F3C85A9C10CB the Fetch button pulls the destination forecast, shows it pending, and puts the new days on screen",
+      "note": "now line 70; type=button named Fetch; busy/disabled while in flight; POST body with destination; success toast; re-read puts the cards on screen. Failure paths in 'CONTROL-F3C85A9C10CB a refused fetch shows the route error, a network failure says so, and the screen keeps its forecast'"
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Fetching the forecast for a different place leaves the previous place's snapshots on screen: the page lists every location's rows for the trip, so each day shows two cards, the advice mixes both places, and the footer can still name the old place.",
+      "evidence": "components/vacations/trip-weather.tsx:27,39 read and sort all vacation_weather_snapshots for the trip with no location filter; the table is UNIQUE (vacation_id, location_label, forecast_date) (supabase/migrations/0070_vacations.sql:423) and the route only deletes out-of-range days for the SAME label (app/api/vacations/weather/route.ts). Footer uses days[0].location_label."
+    },
+    {
+      "summary": "The location box has no accessible name (placeholder only, and the no-destination placeholder 'Destination' is hard-coded English); the API-error fallback 'Failed to fetch weather' is hard-coded English.",
+      "evidence": "components/vacations/trip-weather.tsx:49,68"
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Fetching a different place left the previous place's forecast on screen (two cards per day, mixed advice, footer naming the old place); the page now shows only the most recently fetched location's snapshots.",
+      "commit": "1cbfabb60856d7b6d4e2f03ec6feac3f900e08fd"
+    }
+  ]
+}

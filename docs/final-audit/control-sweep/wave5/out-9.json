@@ -1,0 +1,194 @@
+{
+ "file": "components/home/pros-client.tsx",
+ "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+ "tests_passed": 36,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-73D82E22610D",
+   "status": "covered",
+   "it": "CONTROL-73D82E22610D the Save a contractor button opens the Save a contractor dialog with a blank form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F2F3F69EAD9",
+   "status": "covered",
+   "it": "CONTROL-4F2F3F69EAD9 the Trade select offers every trade, starts on the trade the link asked for, and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-53096A330025",
+   "status": "covered",
+   "it": "CONTROL-53096A330025 the Job field shows what is typed and sends it with the request",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0DF6BC73A0B4",
+   "status": "covered",
+   "it": "CONTROL-0DF6BC73A0B4 the Area field shows what is typed and sends it with the request",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2A2F8F62BF76",
+   "status": "covered",
+   "it": "CONTROL-2A2F8F62BF76 Get guidance posts the request to the AI route and shows the guidance it answers",
+   "note": "Loading state, server refusal and network failure have their own its. The two fallback error strings and the disclaimer under the answer are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-C3D30C1BCBE0",
+   "status": "covered",
+   "it": "CONTROL-C3D30C1BCBE0 the Search local pros link opens the search the server built, in a new tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D3A26DA0480E",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the Search local pros link."
+  },
+  {
+   "id": "CONTROL-04472AA0778E",
+   "status": "covered",
+   "it": "CONTROL-04472AA0778E the Call link dials the contractor's phone, and a contractor with no phone has none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-88935765ED78",
+   "status": "covered",
+   "it": "CONTROL-88935765ED78 the Email link writes to the contractor's address, and a contractor with no email has none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E03EA8EC539",
+   "status": "defect",
+   "it": "CONTROL-6E03EA8EC539 a website saved without https:// still opens as a web page, and one that is not a web address gets no dead Site link",
+   "note": "Defect: a website typed without a scheme (or any non-web value) rendered a Site link with no href. Fixed in the second commit. The working case is covered by \"CONTROL-6E03EA8EC539 the Site link opens the contractor's website in a new tab, and a contractor with no website has none\"."
+  },
+  {
+   "id": "CONTROL-26605E1119AE",
+   "status": "defect",
+   "it": "CONTROL-26605E1119AE answering no to the Delete question keeps the contractor, its details and its card",
+   "note": "Defect: delete acted on one tap with no confirmation (it blanks phone, email and notes for good). Fixed in the second commit with useConfirm."
+  },
+  {
+   "id": "CONTROL-82217A9D54CC",
+   "status": "covered",
+   "it": "CONTROL-82217A9D54CC the dialog's own close puts it away without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2A67FE57F541",
+   "status": "defect",
+   "it": "CONTROL-2A67FE57F541 a save the database refuses keeps the dialog open, says why, and saves nothing",
+   "note": "Defect: a refused save's error was rendered on the page behind the open dialog, not in it. Fixed in the second commit. The success path is covered by \"CONTROL-2A67FE57F541 submitting the form saves the contractor for this family, re-reads the page and closes the dialog\"."
+  },
+  {
+   "id": "CONTROL-0B679838E6CA",
+   "status": "covered",
+   "it": "CONTROL-0B679838E6CA the Name field is required and names the saved contractor's card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2DB39BB12B73",
+   "status": "covered",
+   "it": "CONTROL-2DB39BB12B73 the dialog's Trade select starts on the trade picked for guidance and saves the one chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2653676D7689",
+   "status": "covered",
+   "it": "CONTROL-2653676D7689 the Company field is saved and shown beside the trade on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F89A1BA30AF",
+   "status": "covered",
+   "it": "CONTROL-1F89A1BA30AF the Phone field becomes the number the card's Call link dials",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0A8E54226D7D",
+   "status": "covered",
+   "it": "CONTROL-0A8E54226D7D the Email field becomes the address the card's Email link writes to",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2D9192D3BA24",
+   "status": "covered",
+   "it": "CONTROL-2D9192D3BA24 the Website field becomes the page the card's Site link opens",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B5F11336D0F",
+   "status": "covered",
+   "it": "CONTROL-9B5F11336D0F the Rating field takes 1 to 5 and the card shows the saved rating",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C4E1F8D61BBD",
+   "status": "covered",
+   "it": "CONTROL-C4E1F8D61BBD the Preferred pro label wraps its checkbox, and left alone the contractor is saved without a star",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E178CD189FD5",
+   "status": "covered",
+   "it": "CONTROL-E178CD189FD5 ticking the Preferred pro checkbox saves the contractor as preferred: starred and listed first",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F63D73FCF797",
+   "status": "covered",
+   "it": "CONTROL-F63D73FCF797 the Notes textarea is saved and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2D1195A7A14C",
+   "status": "covered",
+   "it": "CONTROL-2D1195A7A14C the Cancel button closes the dialog without submitting or saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-53D74D864F44",
+   "status": "covered",
+   "it": "CONTROL-53D74D864F44 the Save button is the form's submit, and submitting saves every field typed",
+   "note": "The pending/loading state of Save is not observable: the harness useTransition never reports pending."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a saved contractor acted on one tap with no confirmation.",
+   "evidence": "components/home/pros-client.tsx (before fix) line 108: the trash button called deleteContractorAction(c.id) directly; the action blanks phone, email and notes and soft-deletes, with no undo on the screen."
+  },
+  {
+   "summary": "A refused save showed its error on the page behind the open dialog, where it cannot be seen; and a stale delete error would stay on screen when the dialog opened.",
+   "evidence": "components/home/pros-client.tsx (before fix) line 55: the only <ActionError> sat at the top of the page while the Modal (z-90, blurred scrim) stayed open on failure. components/auto/insurance-client.tsx already uses the in-dialog pattern."
+  },
+  {
+   "summary": "A website saved without http(s):// (the field is plain text, e.g. \"www.acme.com\"), or any non-web value, rendered a Site link with no href: a button that does nothing.",
+   "evidence": "components/home/pros-client.tsx (before fix) line 107: {c.website && <a href={safeWebLink(c.website) ?? undefined} ...>} renders the anchor even when safeWebLink returns null."
+  },
+  {
+   "summary": "Hard-coded English on the AI card: the fallback errors \"Request failed.\" and \"Network error.\" and the disclaimer paragraph under the guidance are not translated; the AI error paragraph has no role=\"alert\". Not fixed (wording/a11y only).",
+   "evidence": "components/home/pros-client.tsx runFindPro() and the <p className=\"text-[11px] text-muted\">We don't have live local listings\u2026</p>."
+  },
+  {
+   "summary": "Minor a11y, not fixed: each card's delete button is named just \"Delete\" (no contractor name), the preferred star has no text alternative, and the delete button is not disabled while a delete is pending.",
+   "evidence": "components/home/pros-client.tsx card markup: aria-label={tr('a11y.delete')}, <Star className=... /> with no label."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delete now asks first (useConfirm with confirm.deleteNamed / confirm.cannotBeUndone); answering no changes nothing.",
+   "commit": "cee825902"
+  },
+  {
+   "summary": "A refused save is shown inside the dialog on the form; opening or leaving the dialog clears the message so a delete error and a save error never show for each other.",
+   "commit": "cee825902"
+  },
+  {
+   "summary": "A bare-host website (\"www.acme.com\") opens as https; a value that is still not a safe web link gets no Site link instead of a dead one.",
+   "commit": "cee825902"
+  }
+ ]
+}

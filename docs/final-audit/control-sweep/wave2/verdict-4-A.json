@@ -1,0 +1,350 @@
+{
+ "CONTROL-A9CEAD58FE0A": {
+  "verdict": "concern",
+  "reason": "onRetry re-reads three lists (assignments, rewards, member spending) but the test only proves the first two; dropping refreshSpending() would stay green although a failed spending read would then never recover from the error screen."
+ },
+ "CONTROL-2A2958FC1DE1": {
+  "verdict": "concern",
+  "reason": "The header button's setPrefill(null) half is unproven: the form is only opened with no template ever picked, so removing the reset (a stale template then prefilling the header's Add Chore form) would not fail this test; only the empty-state button's reset is proven."
+ },
+ "CONTROL-D356524D08E9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DFEC28F14AF5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-373079EFB1D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B2D3C82E3628": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F69A9CB8F8EE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-76F452130AC9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1690F646FE83": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-614575982C97": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BD9A2FA57393": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1A70C2845CD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7C34AEC6B435": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7AAB0CA1F0DA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-94D49A1B7139": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-863E3065FAE2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9D5BBFBE0531": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5BA555080737": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D06CEB6E3499": {
+  "verdict": "sound",
+  "reason": "Close is driven through the stubbed Modal's onClose prop (the component's own close handler); onSaved proven because the row can only appear via refresh."
+ },
+ "CONTROL-E0A124771658": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F73B85351E1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-187685F7094D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F7C684C377B0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A6BF4A45FCFA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B0A1C0A74453": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5A3F2E48BEBF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-14CD9322A16B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DB5222B8A80B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43C02E5F02A8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F49D70916EC0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CF90CB8FB008": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3DA2D9DDF28F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D4393D3BA6C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CE5B6BECEE42": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-81004D39D779": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0B338E5D7039": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6DB233A6FD3E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C20AFD2B846E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0B158B2E21A6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3768D0F05F14": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CF7649F18211": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-32E74456D820": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E92EFE0F8834": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-96AC5F116E42": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-98CC87D918A9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC1B1BE2127B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-07190BBBB946": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-90E6CAB91836": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-87135D764F36": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-48313A022999": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1FBBB16C883E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-685504D86F7C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F78A260C12EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F2AB71B7ACB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FAD83D55C02D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-093EF944EFD8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3422C57AB47C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-094C913F075F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11E862BAC3FE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7FD905A0C125": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0E0F716C1D56": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-193CF9EDA2B7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2868216474D3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1DD02C08530A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DFAE8A68436E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3375E8FBF2B0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ACAB411556B7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AB871AA90852": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C6B06C769F3A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-50F481A9219E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-384022FB2DEB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-91F2FE79D500": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E392528F586F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DB92444CB08": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9CF3B5E0179A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E2B6A592002": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-917AB1A07577": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-87F0F4333C09": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-56657E612FCE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6F54206C3704": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA38E096D9C0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34BB55BEA75F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9B6B5993E7EA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1FD68549876": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-050305A2B84D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-09B61547C846": {
+  "verdict": "sound",
+  "reason": "Click and router.push('/dashboard') + refresh asserted; title's 'with or without a plan' is only clicked with a plan (presence without a plan is asserted in a sibling it), handler is identical in both."
+ },
+ "CONTROL-8C39C09F9DA7": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

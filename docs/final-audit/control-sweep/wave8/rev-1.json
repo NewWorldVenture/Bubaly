@@ -1,0 +1,265 @@
+[
+ {
+  "component": "components/dashboard/family-dashboard.tsx",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5525E6D2B456",
+    "it": "CONTROL-5525E6D2B456 each stat card is one link carrying its count, its label and where it goes",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-E8A30DD6BFC1",
+    "it": "CONTROL-E8A30DD6BFC1 the five tool tiles are named links to import, scan, briefing, assistant and the kitchen display",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-CBC6F6B2B25F",
+    "it": "CONTROL-CBC6F6B2B25F Today\u2019s Schedule lists today\u2019s events in the family\u2019s clock, with a View Calendar link beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-ECA5E2927457",
+    "it": "CONTROL-ECA5E2927457 Today\u2019s Schedule ends with a View full calendar link, also when nothing is scheduled",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-AA4B6D02D8DF",
+    "it": "CONTROL-AA4B6D02D8DF Upcoming Events lists what comes after today with its date, with a View all link beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-0A13F3F51599",
+    "it": "CONTROL-0A13F3F51599 Upcoming Events ends with a View full calendar link, also when nothing is coming up",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-EC8392BC55F6",
+    "it": "CONTROL-EC8392BC55F6 the assistant card says what needs attention and its Ask Anything link opens the assistant",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-FEBD35759A01",
+    "it": "CONTROL-FEBD35759A01 Meals This Week has a View meal plan link beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-7A19F9E50DE1",
+    "it": "CONTROL-7A19F9E50DE1 Meals This Week ends with an Add to grocery list link",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-2862A0CA48CC",
+    "it": "CONTROL-2862A0CA48CC Chores Progress shows the share of chores done, with a View all link beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-D636F1FFDFF1",
+    "it": "CONTROL-D636F1FFDFF1 Chores Progress ends with a View chores link",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-632618BAE908",
+    "it": "CONTROL-632618BAE908 an empty grocery list offers an Add items link, and a list with items lists them instead",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-BA1035CCD962",
+    "it": "CONTROL-BA1035CCD962 the Grocery List card ends with a View full list link",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-EEFF04235D35",
+    "it": "CONTROL-EEFF04235D35 Tasks Due names each open chore and who has it, with a View all link beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-C6C7FFD80024",
+    "it": "CONTROL-C6C7FFD80024 Tasks Due ends with a View all tasks link, also when the family is caught up",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-30E2EC6060AF",
+    "it": "CONTROL-30E2EC6060AF the Recent Activity card has a View all link to the calendar beside the heading",
+    "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+   },
+   {
+    "id": "CONTROL-27BD105231FD",
+    "it": "CONTROL-27BD105231FD a %s sees a Manage link to the members settings beside the Family Members heading",
+    "note": "it.each over parent and adult (%s in the name); a second it.each proves teen, child, caregiver and guest do not get it."
+   },
+   {
+    "id": "CONTROL-8FFB97A8934A",
+    "it": "CONTROL-8FFB97A8934A a %s sees an Invite a family member link under the member list",
+    "note": "it.each over parent and adult (%s in the name); a second it.each proves teen, child, caregiver and guest do not get it."
+   }
+  ]
+ },
+ {
+  "component": "components/twin/activity-projection.tsx",
+  "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1E475E14458D",
+    "it": "the member select is named Member, lists the household, and sends the member picked with their name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A745113170BE",
+    "it": "the activity input is named Activity, holds what is typed, and is required before a projection",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0A9146579B3F",
+    "it": "the First session label names a date-and-time input that is required and is sent as an instant",
+    "note": "label wraps the input; the input is located through it"
+   },
+   {
+    "id": "CONTROL-F49FD002679B",
+    "it": "the Minutes / session label names a number input that starts at 90 and sends the minutes typed",
+    "note": "label wraps the input"
+   },
+   {
+    "id": "CONTROL-4430E074D71A",
+    "it": "the Minutes / session label names a number input that starts at 90 and sends the minutes typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-801BE755AA42",
+    "it": "the Sessions / week label names a number input that starts at 2 and sends the count typed",
+    "note": "label wraps the input"
+   },
+   {
+    "id": "CONTROL-75C84CF0F4D9",
+    "it": "the Sessions / week label names a number input that starts at 2 and sends the count typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-44D03998AE42",
+    "it": "the Weeks label names a number input that starts at 12 and sends the weeks typed",
+    "note": "label wraps the input"
+   },
+   {
+    "id": "CONTROL-38C1FA34D10F",
+    "it": "the Weeks label names a number input that starts at 12 and sends the weeks typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9D436BFAB40E",
+    "it": "the Travel each way label names a number input that starts at 20 and sends the minutes typed, or none for zero",
+    "note": "label wraps the input"
+   },
+   {
+    "id": "CONTROL-5C47265DEC1B",
+    "it": "the Travel each way label names a number input that starts at 20 and sends the minutes typed, or none for zero",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C181E7B9CDBF",
+    "it": "the Cost label names a number input that starts at 0, sends no cost until one is typed, then the dollars typed",
+    "note": "label wraps the input"
+   },
+   {
+    "id": "CONTROL-BB90681B004B",
+    "it": "the Cost label names a number input that starts at 0, sends no cost until one is typed, then the dollars typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3BE3B9AC81C5",
+    "it": "the budget category select is named, offers no check plus each category, and sends the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D450819053BB",
+    "it": "sends the whole form to the server and shows the verdict, the weekly hours and each dimension",
+    "note": "refusal and pending state in the two following its"
+   },
+   {
+    "id": "CONTROL-A350220C76EA",
+    "it": "the delete button asks first by the scenario's name, deletes that scenario and refreshes the list",
+    "note": "confirm already present (useConfirm); declined, refused and pending cases in the following its"
+   }
+  ]
+ },
+ {
+  "component": "components/modules/wishlists-module.tsx",
+  "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7B17330CC397",
+    "it": "opens a blank Add a wish dialog on my own list",
+    "note": "Header 'Add a wish' button (current line 146). Also asserted absent on another member's list."
+   },
+   {
+    "id": "CONTROL-51BD71C49719",
+    "it": "shows that member's list, marks mine \"(you)\" and counts each member's wishes",
+    "note": "Member tab (line 154). Three tabs land on three different lists (Ada 2 wishes, Bo 3, Cy empty state), active styling moves with the tab."
+   },
+   {
+    "id": "CONTROL-4B1EB900C1F4",
+    "it": "opens the Add a wish dialog from my empty list",
+    "note": "Empty-state 'Add a wish' button (line 173); the test clicks the second button of that name and asserts it is not the header's."
+   },
+   {
+    "id": "CONTROL-19F590468980",
+    "it": "is named Edit and opens the Edit wish dialog filled with that wish, not its neighbour",
+    "note": "Pencil (line 191). Two wishes, each opens with its own values; the following `it` saves the edit and checks the row and the card. Minor a11y: every card's pencil has the same accessible name 'Edit' with no wish title."
+   },
+   {
+    "id": "CONTROL-7A20BFE709B0",
+    "it": "removes that wish and no other once confirmed, and the card leaves the screen",
+    "note": "Bin (line 192). Asks first through useConfirm with 'Remove \u201cMug\u201d?' / 'This can\u2019t be undone.' (separate `it` for the no answer, the database refusal and the zero-row case). Minor a11y: accessible name is 'Remove' with no wish title."
+   },
+   {
+    "id": "CONTROL-D69231F17508",
+    "it": "opens the wish's shop page in a new tab, without handing the shop the opener",
+    "note": "View link (line 201): href, target=_blank, rel=noopener noreferrer; a javascript: link renders with no href; no link, no anchor."
+   },
+   {
+    "id": "CONTROL-E035C16A5AB3",
+    "it": "closes through the dialog's own close, writing nothing",
+    "note": "Modal (line 242): its own onClose is invoked and the dialog is gone; both titles (Add a wish / Edit wish) asserted."
+   },
+   {
+    "id": "CONTROL-2C2611A0F739",
+    "it": "adds the wish to my own list with every field as typed, closes, and the new card is on screen",
+    "note": "Form (line 243): insert carries family_id, member_id (self), created_by and all five fields; toast, dialog closed, card and tab count on screen. Blank title and zero-row edit covered by the next two `it`s."
+   },
+   {
+    "id": "CONTROL-B84B21AE96F7",
+    "it": "is a text box under that label; what is typed shows in it and is saved trimmed as the wish's title",
+    "note": "Title input (line 245). The fields are controlled and carry no `name`, so each is located by its visible label and driven through its own onChange; nothing is injected by name."
+   },
+   {
+    "id": "CONTROL-46B8E008998E",
+    "it": "is a URL box under that label; the address typed is saved trimmed as the wish's link and opens from the card",
+    "note": "Link input (line 249), type=url; emptying it on an edit clears the column (next `it`)."
+   },
+   {
+    "id": "CONTROL-EBCCA3DF9358",
+    "it": "is a number box in cents steps from zero; the amount typed is saved as a number and shown on the card",
+    "note": "Price input (line 252); emptying it on an edit saves null (next `it`)."
+   },
+   {
+    "id": "CONTROL-A322A209071B",
+    "it": "offers the three priorities under that label; the one picked is saved and badges the card",
+    "note": "Priority select (line 257): options low/medium/high, non-default 'low' picked, saved, badge and sort position on screen. The option labels are hard-coded English."
+   },
+   {
+    "id": "CONTROL-DEEE9A6D53B6",
+    "it": "is a text area under that label; what is typed is saved trimmed as the wish's notes and shown on the card",
+    "note": "Notes textarea (line 263)."
+   },
+   {
+    "id": "CONTROL-FA2F305AC354",
+    "it": "is a plain button that closes the dialog without saving, and the next Add starts blank",
+    "note": "Cancel (line 266), type=button."
+   },
+   {
+    "id": "CONTROL-2A1547B7782F",
+    "it": "is the form's submit, reads Add wish, and reads Saving\u2026 and is disabled while the write is in flight",
+    "note": "Submit (line 267): located inside the form, type=submit; pending label and disabled state read while the insert is in flight; the refusal `it` shows the error, keeps the dialog and re-enables. Labels 'Add wish' / 'Save changes' / 'Saving\u2026' are hard-coded English."
+   }
+  ]
+ }
+]

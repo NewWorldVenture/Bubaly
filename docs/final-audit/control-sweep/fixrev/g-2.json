@@ -1,0 +1,70 @@
+[
+ {
+  "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-50BAF0FD2DD4",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "Button at line 49",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Driven and asserted (opens the dialog named New meal vote). Defect: it is offered to a guest, whose create the meal_votes insert policy refuses (0481)."
+   },
+   {
+    "id": "CONTROL-F62472407C5F",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "button at line 71",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Now calls addToGrocery (describeGroceryAdd toast) instead of the old act(..., 'Added to grocery list'). Success, already-listed and refusal paths covered. Defect: offered to a guest, whose grocery write the 0464 trigger refuses."
+   },
+   {
+    "id": "CONTROL-EFEED10FD68C",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "button at line 72",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Calls reopenMealVote(voteId); refusal shown. Defect: offered to a guest, whose update the meal_votes update policy refuses."
+   },
+   {
+    "id": "CONTROL-B8A6255E1F97",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "button at line 75",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Calls closeMealVote(voteId), toasts 'Vote closed' (hard-coded English). Defect: offered to a guest, whose update the policy refuses."
+   },
+   {
+    "id": "CONTROL-E2D8EE88E3BF",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "button at line 94",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "castBallot({voteId, optionId, choice}) asserted for two different options/choices; held choice is marked. Defects: offered to a guest (ballot insert policy refuses a guest); labels 'yes'/'maybe'/'no' are untranslated, every option's buttons share the same names, and the held choice is colour only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-6BF344902109",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "Input at line 146",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Typed title reaches createMealVote; blank refused with 'Add a title.'. Defect (a11y): the field has no label or name, only a placeholder; located by placeholder."
+   },
+   {
+    "id": "CONTROL-57288B1D832E",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "Input at line 150",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Case-insensitive filter and empty message asserted. Defect (a11y): no label, placeholder only."
+   },
+   {
+    "id": "CONTROL-085301B2D7BF",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "textarea at line 163",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Trimmed non-blank lines become options; <2 refused. Defect (a11y/i18n): no label (the heading <p> is not associated) and the placeholder 'Pizza night\\nTacos' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-22EF72DD8334",
+    "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+    "control": "Button at line 167",
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "defect": "Not a form: a type=button with onClick. Loading/disabled while pending, refusal toast, dialog kept with input. Defects: more than 12 options are silently cut to 12 by createMealVote while the dialog says 'Vote created'; a rejected createMealVote leaves the button loading forever with no message."
+   }
+  ]
+ }
+]

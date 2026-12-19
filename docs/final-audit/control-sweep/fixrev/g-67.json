@@ -1,0 +1,54 @@
+[
+ {
+  "file": "components/wallet/gift-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1D06F0321836",
+    "file": "components/wallet/gift-view.tsx",
+    "control": "button at line 67",
+    "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+    "defect": "Now at line 73. Driven and asserted (action args, toast, router.refresh, refusal path). Defect: no in-flight guard, so a double tap sends two approvals and the second shows an 'already applied' error after the success."
+   },
+   {
+    "id": "CONTROL-61F917529F2A",
+    "file": "components/wallet/gift-view.tsx",
+    "control": "button at line 68",
+    "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+    "defect": "Now at line 74. Driven and asserted. Defect: declining a relative's gift is irreversible and happens on one tap of a small X with no confirmation."
+   },
+   {
+    "id": "CONTROL-7ED40012EE5E",
+    "file": "components/wallet/gift-view.tsx",
+    "control": "button at line 121",
+    "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+    "defect": "Now at line 127. Driven and asserted (clipboard text, toast, Copied state, 1.5 s revert). Defect: a clipboard failure is swallowed, the user is told nothing. Labels 'Copy'/'Copied' are hard-coded English."
+   },
+   {
+    "id": "CONTROL-D37CCC1E7D35",
+    "file": "components/wallet/gift-view.tsx",
+    "control": "button at line 135",
+    "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+    "defect": "Now at line 141. Same handler as the card's Copy: a clipboard failure is swallowed. Labels 'Copy link'/'Copied!' are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/goals-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-324D6AE57AEB",
+    "file": "components/wallet/goals-view.tsx",
+    "control": "GoalCard at line 75",
+    "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+    "defect": "Card content, progress bar and Fund wiring are covered for the correct cases. Defects: the deadline line reads 'Past target' on the target day itself and (west of UTC) the evening before; a child's goal whose child name is unknown is labelled 'Family'. Labels on the card are hard-coded English."
+   },
+   {
+    "id": "CONTROL-7DE77F8DEF3D",
+    "file": "components/wallet/goals-view.tsx",
+    "control": "Modal at line 279",
+    "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+    "defect": "Title, progress, source sentence and onClose covered. Defect: when the goal's child name is unknown the sentence reads \"Moves money from 's Save bucket into this goal.\""
+   }
+  ]
+ }
+]

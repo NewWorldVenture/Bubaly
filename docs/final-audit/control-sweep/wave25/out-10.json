@@ -1,0 +1,32 @@
+{
+ "file": "components/moments/moment-organizer.tsx",
+ "test": "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts",
+ "tests_passed": 4,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F8EC0212971E",
+   "status": "covered",
+   "it": "CONTROL-F8EC0212971E the X dismisses that moment for the day: it hides at once, every X waits while the server works, then the page refreshes",
+   "note": "Named 'Dismiss <label>' via itemAction.dismiss, type=button; click calls dismissMomentAction('bedtime'), hides the card optimistically, disables the other X while pending, refreshes on ok. Failure rollback + toast and last-card removal covered in the two following its. Not destructive (hides for today only), so no confirm needed."
+  },
+  {
+   "id": "CONTROL-14665134142E",
+   "status": "defect",
+   "it": "CONTROL-14665134142E each capability is a link, named by its label, to its page",
+   "note": "Links render with correct labels and hrefs, but are keyed by href alone; Bedtime's 'Routines' and 'Tomorrow's plan' both point to /dashboard/calendar, giving duplicate sibling React keys."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Capability links are keyed by href alone, so a moment with two capabilities that open the same page (Bedtime: Routines and Tomorrow's plan -> /dashboard/calendar in lib/moments/organizer.ts MOMENT_DEFS) renders sibling Links with duplicate React keys; React warns and may drop or duplicate one on re-render.",
+   "evidence": "components/moments/moment-organizer.tsx: `<Link key={c.href} href={c.href}`; a test asserting distinct keys for MOMENT_DEFS.bedtime fails (2 unique keys for 3 links)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Capability links keyed by href alone gave duplicate React keys when two capabilities open the same page (Bedtime -> /dashboard/calendar); now keyed by href and label. Test 'CONTROL-14665134142E two capabilities that open the same page still get distinct React keys' fails before, passes after.",
+   "commit": "7a7725221"
+  }
+ ]
+}

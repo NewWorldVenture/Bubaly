@@ -1,0 +1,4 @@
+{
+  "CONTROL-0586505756C3": {"verdict": "sound", "reason": "The named it exists and ran (no skip, loop or early return); it clicks the component's own native <button> (not a harness stub) through click(), which throws without an onClick, and the real useTheme/theme-core then change the stubbed localStorage, <html> class and color-scheme from their seeded values, with byName throwing if the translated name is missing, so removing or breaking the handler turns it red."},
+  "CONTROL-CA0B18ED2985": {"verdict": "sound", "reason": "The named it exists and ran against the real awaited server component; the only stub on the element is next/link rendered as an anchor passing through the component's own href, the link count is pinned at exactly 4 (so a null card or an empty map fails rather than passing vacuously), and the two distinct hrefs asserted in order would fail if a link ignored its own finding."}
+}

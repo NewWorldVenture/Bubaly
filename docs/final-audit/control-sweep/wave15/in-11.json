@@ -1,0 +1,40 @@
+{
+ "file": "components/auth/phone-auth.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F406CA0D30ED",
+   "desc": "PhoneInput at line 80",
+   "then": "          <p className=\"mt-0.5 text-sm text-muted\">{t('phoneAuth.weRsquoLlTextYouA')}</p>\n        </div>\n        <PhoneInput defaultCountryCode=\"US\" onChange={(e164) => setPhone(e164)} />\n        <Button className=\"w-full\" loading={sending} disabled={!isLikelyE164(phone)} onClick={() => send(false)}>\n          {t('phoneAuth.continue')}\n        </Button>"
+  },
+  {
+   "id": "CONTROL-B553AD993762",
+   "desc": "Button at line 81",
+   "then": "        </div>\n        <PhoneInput defaultCountryCode=\"US\" onChange={(e164) => setPhone(e164)} />\n        <Button className=\"w-full\" loading={sending} disabled={!isLikelyE164(phone)} onClick={() => send(false)}>\n          {t('phoneAuth.continue')}\n        </Button>\n        {onBack && ("
+  },
+  {
+   "id": "CONTROL-834B73948889",
+   "desc": "button at line 85",
+   "then": "        </Button>\n        {onBack && (\n          <button type=\"button\" onClick={onBack} className=\"flex w-full items-center justify-center gap-1 text-sm text-muted hover:text-fg\">\n            <ArrowLeft className=\"h-4 w-4\" /> {t('phoneAuth.back')}\n          </button>\n        )}"
+  },
+  {
+   "id": "CONTROL-6081DE964F0B",
+   "desc": "OtpInput at line 99",
+   "then": "        <p className=\"mt-0.5 text-sm text-muted\">{t('phoneAuth.weSentA6DigitCode')} {phone}.</p>\n      </div>\n      <OtpInput\n        value={code}\n        onChange={(next) => setCode(normalizeOtp(next))}\n        autoFocus"
+  },
+  {
+   "id": "CONTROL-C5EBCD7675F1",
+   "desc": "Button at line 105",
+   "then": "        onComplete={(full) => void verify(full)}\n      />\n      <Button className=\"w-full\" loading={verifying} disabled={!isValidOtp(code)} onClick={() => verify()}>\n        {t('phoneAuth.verifyAmpContinue')}\n      </Button>\n      <div className=\"text-center text-sm text-muted\">"
+  },
+  {
+   "id": "CONTROL-BD000A60CC96",
+   "desc": "button at line 112",
+   "then": "          <span>{t('phoneAuth.resendCodeIn')} {formatCountdown(resendIn)}</span>\n        ) : (\n          <button type=\"button\" onClick={() => send(true)} disabled={sending} className=\"font-medium text-brand-text hover:underline disabled:opacity-60\">\n            {sending ? <Loader2 className=\"inline h-4 w-4 animate-spin\" /> : 'Resend code'}\n          </button>\n        )}"
+  },
+  {
+   "id": "CONTROL-34851EBDED44",
+   "desc": "button at line 117",
+   "then": "        )}\n      </div>\n      <button type=\"button\" onClick={() => { setPhase('phone'); setCode(''); }}\n        className=\"flex w-full items-center justify-center gap-1 text-sm text-muted hover:text-fg\">\n        <ArrowLeft className=\"h-4 w-4\" /> {t('phoneAuth.useADifferentNumber')}\n      </button>"
+  }
+ ]
+}

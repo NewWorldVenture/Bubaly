@@ -1,0 +1,466 @@
+{
+ "CONTROL-3A7E2D9BAB80": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C6B72D6F4C09": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D7B40D873503": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-62EBF681785D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E84B387FEA0B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7C4C86D67BF0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0F5026952AEF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C4FAEAD2732D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D02C2FE8DE42": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43BAF8529275": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B3616AAE845A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6D870B5EBC5F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CFDE0EF2FB0C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CFFEC35313B1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2CCCA180B5CA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-615391F72BC8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FF8329575011": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8130EBF7A6B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-712F7C79BCBA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AEE115ADC5A8": {
+  "verdict": "concern",
+  "reason": "No assertion touches the ExternalLink icon (the test stays green if it is removed); it is a decorative icon with no behaviour, so 'covered' rests only on the link test and it should be reclassified rather than counted."
+ },
+ "CONTROL-9A162F80500F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D9CCB2702839": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34D2CCCA6D38": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5E983178F3E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6AD69EA85D70": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-453EB2B68DAF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6F05CEC91994": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2DDB25E1C5EE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FD90C09E5634": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DE2341830C20": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ED74434909C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-503D99A5DCD1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AFF2C7388349": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-07803EC2444C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FBDFF942361D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2C926B77B72D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8C37153431F0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-952A4B2B9EE0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-043C612D4B04": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4E55F33F0393": {
+  "verdict": "concern",
+  "reason": "The Cuisine input is never located or asserted in this it or anywhere in the file; 'cuisine' reaches the handler only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ "CONTROL-7F9B275E79C6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2EC1C988D54F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-341F9F14819E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-401FAC6F466D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-77CCA63C9796": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-35B683DE5FEC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D87DBBFCEB54": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-97E4C2189790": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E4E9F57E7EF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FEBBD38BF539": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DF746F946A07": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-41A38AA30EE6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5FF4C394762": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0B565BDDBF84": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FE1B75468ACE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-71FD1FF30CCF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5906DC1417A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4D7F65324E8E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F08ED53E3789": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5EE73F7CC308": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5B17D6741BE3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DC4D48D6FBC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC3C5184D344": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F14F4DB7D823": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0F1DE6210615": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43C5A3AB1026": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34C8F3CF0D02": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5EE1F1A3B879": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3A435347FBD4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C49E24E0DE74": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-178A7B9DF091": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7DC568B0D334": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37BAE2BA725C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AB8ECA7F473E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-59A73ADFEF44": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F196E58957F3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D573AA1F7EBF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E273AB32BBDE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8D39319835C3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-09185A0E0037": {
+  "verdict": "concern",
+  "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ "CONTROL-1BFD5F4C7FF3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8EC8B01419AD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6E30225C241E": {
+  "verdict": "concern",
+  "reason": "Room input: 'room' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (a different it, CONTROL-7DC568B0D334, does assert the field and saves its real default)."
+ },
+ "CONTROL-A5A3B9B4BCB4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-274B54BED6F1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F7C1E0E0FD40": {
+  "verdict": "concern",
+  "reason": "Target-state input: 'target_state' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (CONTROL-7DC568B0D334's it asserts the field exists, but not here)."
+ },
+ "CONTROL-9A824F5D2938": {
+  "verdict": "concern",
+  "reason": "Zone notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ "CONTROL-B9E0DA16338E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9F6521A3FCE5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-26FB9E7F3EC1": {
+  "verdict": "concern",
+  "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ "CONTROL-4B0CFFD4E184": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1547F7CA4E95": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-728AFA154F83": {
+  "verdict": "concern",
+  "reason": "Mission title input is not located in the named it; 'title' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (the edit and template-chip its do assert it)."
+ },
+ "CONTROL-0E8C6C6ED391": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2EF46683C217": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6D1145974258": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-510BBB00D77B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-693C3940452D": {
+  "verdict": "concern",
+  "reason": "Mission notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ "CONTROL-6B90FF596BAE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-70DB1454BFA0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-98DF5AFD9BE2": {
+  "verdict": "concern",
+  "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ "CONTROL-62796A88661F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1E9C8100202A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8E21F3170547": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-277FF84428E0": {
+  "verdict": "concern",
+  "reason": "Finish-form notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ "CONTROL-8CC25C084A64": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B7E9EF45A024": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4F426BEDCEF8": {
+  "verdict": "concern",
+  "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ "CONTROL-27B55EFB1CB8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC934243447D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6D5493D75FF9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C48B930491A1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6E65B3C84075": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A2F8C371DD6C": {
+  "verdict": "concern",
+  "reason": "Session notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ "CONTROL-B20DC72728A1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-17B91DDDC468": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

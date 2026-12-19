@@ -1,0 +1,75 @@
+[
+ {
+  "file": "components/modules/trip-intel-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1FAC285CC1FC",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "Button at line 300",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+   },
+   {
+    "id": "CONTROL-F00363857070",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "button at line 392",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Deletes on one tap with no confirmation; a rejected action leaves it spinning."
+   },
+   {
+    "id": "CONTROL-99D8FCE7F4CE",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "input at line 498",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Covered by the it; defect: editing the start after calculating keeps the old result, so the new text is saved with the old coordinates and drive time."
+   },
+   {
+    "id": "CONTROL-9A9250829D9C",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "Button at line 517",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Covered by the it; defect: a forecast fetch that throws leaves the button spinning forever with no error. Button text hard-coded English."
+   },
+   {
+    "id": "CONTROL-93329D9C8694",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "Button at line 546",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+   },
+   {
+    "id": "CONTROL-C9CD79339926",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "button at line 654",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Covered by the it; defect: a forecast fetch that throws, or a rejected action, abandons the refresh with no message."
+   },
+   {
+    "id": "CONTROL-A1884CB366C9",
+    "file": "components/modules/trip-intel-module.tsx",
+    "control": "button at line 657",
+    "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+    "defect": "Deletes the plan and its calendar reminder on one tap with no confirmation; a rejected action leaves it spinning."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/trip-memories-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D9DA10C89D94",
+    "file": "components/modules/trip-memories-module.tsx",
+    "control": "button at line 143",
+    "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Now line 163, manager-only, asks via translated window.confirm. Defect: the deleted memory stays on screen (trip_memories is not in the realtime publication and remove() never re-reads)."
+   },
+   {
+    "id": "CONTROL-C5ACE7C0F3BB",
+    "file": "components/modules/trip-memories-module.tsx",
+    "control": "form at line 159",
+    "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Defects: the saved memory does not appear on screen until reload (no re-read, table not realtime); a photo uploaded before a refused insert is left in the bucket with nothing pointing at it; a blank title makes Save do nothing, silently."
+   }
+  ]
+ }
+]

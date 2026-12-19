@@ -1,0 +1,84 @@
+{
+ "file": "components/modules/celebrations-module.tsx",
+ "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F5CA22355A0D",
+   "status": "defect",
+   "it": "CONTROL-F5CA22355A0D the header Add button opens the add dialog for a parent and is not offered to anyone else",
+   "note": "Opens the dialog for a parent, hidden for adult/teen/child/guest. Its label 'Add' is hard-coded English (also the dialog submit)."
+  },
+  {
+   "id": "CONTROL-024CE5BB686A",
+   "status": "covered",
+   "it": "CONTROL-024CE5BB686A a failed read shows the error with a retry that re-reads the dates",
+   "note": "Error message shown; retry re-reads family_dates and the list returns."
+  },
+  {
+   "id": "CONTROL-EE556B1FE718",
+   "status": "defect",
+   "it": "CONTROL-EE556B1FE718 the delete button on a family date removes it after a confirm, keeps it on a decline, and reports a failure",
+   "note": "Confirm, decline, failure and zero-row paths work (line 131 now). After a successful delete the row stays on screen: family_dates is not in the realtime publication and remove() never re-reads."
+  },
+  {
+   "id": "CONTROL-EB92A403C4A3",
+   "status": "covered",
+   "it": "CONTROL-EB92A403C4A3 the add dialog closes through its own onClose",
+   "note": "Modal onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-757920F1AEA9",
+   "status": "defect",
+   "it": "CONTROL-757920F1AEA9 submitting the form saves the date for this family, toasts, and closes the dialog",
+   "note": "Insert carries family_id, trimmed title, kind, event_date, created_by; toast; dialog closes and resets. The new date does not appear on screen: add() never re-reads and family_dates has no realtime events."
+  },
+  {
+   "id": "CONTROL-1FF84A0E1B2C",
+   "status": "covered",
+   "it": "CONTROL-1FF84A0E1B2C the title field is required: a blank title saves nothing",
+   "note": "Located by label; required; blank saves nothing; typed title saved. Controlled input with no name attribute (handler reads state, not FormData)."
+  },
+  {
+   "id": "CONTROL-CC47AB8FEC5A",
+   "status": "covered",
+   "it": "CONTROL-CC47AB8FEC5A the type select offers the four kinds and saves the one picked",
+   "note": "Non-default 'other' picked and saved."
+  },
+  {
+   "id": "CONTROL-14CADD39AB69",
+   "status": "covered",
+   "it": "CONTROL-14CADD39AB69 the date field is a required date input: no date saves nothing, a picked date is saved",
+   "note": "type=date, required; missing date blocks save; picked date saved."
+  },
+  {
+   "id": "CONTROL-8B23BF121CCD",
+   "status": "covered",
+   "it": "CONTROL-8B23BF121CCD the Cancel button closes the dialog without saving",
+   "note": "type=button; closes; no write."
+  },
+  {
+   "id": "CONTROL-6FCD16A326C3",
+   "status": "covered",
+   "it": "CONTROL-6FCD16A326C3 the dialog Add button is the form’s submit and is busy while the save runs",
+   "note": "type=submit; loading/disabled while saving; save lands and dialog closes. Label 'Add' hard-coded English (recorded under F5CA)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A celebration added or removed does not change the list on screen until the page is reloaded.",
+   "evidence": "components/modules/celebrations-module.tsx add() and remove() write family_dates but never call refresh(); family_dates is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery gets no event. Harness models the list as the screen, which only changes on refresh."
+  },
+  {
+   "summary": "The header Add button and the dialog submit button read a hard-coded English 'Add'.",
+   "evidence": "celebrations-module.tsx lines 104 and 153: <Plus/> Add, not t(...)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A celebration added or removed does not change the list on screen until the page is reloaded.",
+   "commit": "23c71270d"
+  }
+ ]
+}

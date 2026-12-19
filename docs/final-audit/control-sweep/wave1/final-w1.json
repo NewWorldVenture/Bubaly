@@ -1,0 +1,1910 @@
+{
+ "close": {
+  "CONTROL-C91DD4496281": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-8F4D5C2DE79D": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-FB3FA4522DB8": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-00472A014D64": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-C4F954944FD3": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-95CA0E8DDFFD": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-3F267AAECD8B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-8ECAD02C94D2": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-1A1B86C8508B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-551B65A897B8": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-369E0310689C": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-C9C768F181E3": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-20859B3AAA9B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-32D5F131E22B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-457EFE84916F": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-EC02B5D3D0DD": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-6AC24381C5C7": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-F4A647BDBCBF": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-41D556BE1FAD": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-DC32E9E209B4": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-2EF1F8333BC9": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-43CF758A5DD0": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-0BD474B8E9A7": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-569A5D53B041": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-D526D00A6844": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-9C5E055D1111": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-BB9B1984E56E": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-688428BC46D9": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-DF4CBA05D5F7": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-1B51B4EFA328": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-D628C8E76F20": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-455A08423305": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-E5F4FF20E435": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-23D29AF9093E": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-4AF7433E3049": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-1C07D7652350": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-C648DC21D044": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-BB29EC191489": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-1C0825CA644D": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-4F74B3B2A15C": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-EF9C1EF51DC2": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-94B33F373B1B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-EC3ADD3BE3D1": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-910E374D760E": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-E0409E1FA615": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-A5995E2E9EB8": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-0B4ADF1FA477": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-834769F6542D": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-51275A60CDB8": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-65CAFA4DF0E1": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-22CBF446EADA": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-59AD439CB2BB": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-9C016D4C4A32": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-C3E853C44B6F": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-B50C244EBB0D": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-37E2A8FA2B95": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-6A8365B77641": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-B2D475ACE7F1": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-6B214FD0C0EF": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-988C8FEBB11A": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-82709555AEA6": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-A72DE6DAC3AA": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-DCB8F5FA8D71": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-7D45524C3179": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-5548D4AD0BCA": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-9EF01B10AD6C": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-2802FEE3F4C1": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-B80BAD129B33": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-D45A96104A5C": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-C22B56539250": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-3B1D99C81DF2": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-A149BDF2FC85": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-EF1BA69E7A8E": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-E91A134690C2": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-2897FBC34B1F": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-5ADFBABC091C": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-03ED03B32AF1": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-378601726985": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-D6085EC45D70": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-4D562502D97A": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-F2584CE49F14": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-0E053B839EEA": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-45FC166FB8F5": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-7DEA6D5CB939": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-8615A073C76B": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "CONTROL-3EEDCE9496CF": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-9F23E6F916BB": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-9CFAEE583A05": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-5D25AC77DAB2": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-80CA8F37E856": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-9B82C88038E0": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-D986A4490304": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-AC4A74229742": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-50B8BF35CDCF": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-40DC5E9DD35B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-27D6D3F33A4E": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-3DDAB8395776": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-7937A8155A19": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1EE2AEFF4A5F": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-D2207A99107C": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-0A87F07FAA59": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-86619C0D1140": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-149E14090D5D": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-C89CE736EB3D": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-C61EB46279A4": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1F1F653663DB": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-D9506AB25B86": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-27BDDE5226FE": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-A6B82EB2E52D": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-B6B31CE0A7D9": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-8E2DC6A3B7F9": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-49C18E1DA2C4": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-D18E93DDC3A0": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-8B49987D7E50": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-0BC15F716F26": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-BEC9CD8126A7": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-7B755492449E": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-535E53F2E4E7": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-38BECCEF0414": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1A7E3442B4A9": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-9C9B8650696A": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-C70953EABB2B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-43AE65B30D18": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-0158F5A24D4E": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-0AAF3017D095": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-F5274435DA2E": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-DA6F0EEB3902": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-69E31E186F21": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-F992EC860890": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-23A5E82017DB": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-6CF148A5A567": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-927EA1F838F9": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-3BE17F5DCAB0": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-B9A8D5723481": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-7A84B3F70B5D": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-FFB3AA248A2B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-B504B813CC70": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-E24541AF78D6": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1DF9F1D8ECA9": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-4D075E920602": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-5FC9DC614D3B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-229762A5B1E6": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-6C7EB69ACD42": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-3F8B0C00346C": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1F4D5BC5A7C3": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-A3A4DC5EAC9B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-118B90E147D7": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-9941D3D82CA2": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1986DD0AC3A1": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-C309D50062BA": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-A087FEE3A07A": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-80BD1324BD0B": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-FCC1FC1B5671": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-5C3160C01C9E": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-5F5EAC1D5277": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-D81D32DC69E4": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-CED9F1364B1F": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-A6DD0C70F963": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-094C5C8B91F0": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-631AE440E484": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "CONTROL-1508B3966B23": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-BB9F3AB696FA": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-365822685745": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-E7809AB5C73D": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-863F3B326946": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-80B68C2D5A31": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-751192F696CF": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-96CFF2ADCD72": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-90B2B10F6AB5": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B90DFA5D013B": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-5F9762C733B6": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-A834DEDE2A3C": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-261424400154": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-41B4DA1ACF3B": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-E7DA8C02B696": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-C9E76FF8487C": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-9906E40BD8B3": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-DBD0C20FBB45": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-BFA9D222171E": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-C271DE470229": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-8D44071EEF30": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-3A451B0D7F1D": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-70637B72DDA9": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-800F3194418C": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-FB0F02A8CA18": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-4DE3F0921806": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-91C7EBCACF33": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-A84E711BF19F": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-A23AE1343B69": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-2676DE62ACAE": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-0D62A2FA24B0": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B5CE2DE20BE8": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B3945553AB95": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-EEFF99BF89D7": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-1603EB606D79": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-1C24BD79989E": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-C1DF95010129": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-36A9A0B4ED3E": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-4BC79C3D43F0": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B42643473764": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B1572F674876": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-C9DF0C3817D0": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-247C1CECDE50": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-76AED331A087": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-FB60886531AA": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-EE4F234B5C3A": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-984DB8528F54": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-19B4998C42FA": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-B079D7F1DF73": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-A48FA324910D": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-36007C255EF9": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-22519BB8C461": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-3FEAA8E37E30": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-D577C7CB8DE8": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-32FCEF2052C5": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-A5B5F31893FE": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-9F8FECC600E8": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "CONTROL-2EBF1AE3392D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-11F31B2A8FBE": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BA846844DFE6": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-62D2C199CE3D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-B5AA925A568B": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-FDDE8E5C626C": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-A8D30098F94A": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-2F3587DA1DA7": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-00F8888A8E11": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-8B6014D2E1BB": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BC728CB3539E": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-ACCE19A8C4C4": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-4EBE2E7A522E": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-FDFC65BE278A": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-4DE4039D1555": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-1489775B6348": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-034D3816B2F6": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-41505486771F": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-E71F8850436E": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-C523A584B7AB": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BC4591937035": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-A1370404E193": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-C137289506AA": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BC89709A9FAA": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-B7DCDCC970F2": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-F2AD30BB83F4": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-1EFCF34C95F5": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-45F365D6F722": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-CE54EB07556D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-6B524E55C5FF": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-DA4D3C051D4F": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-06C3650BDCEA": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-6607D5539AB7": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-7263AD0BA91E": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-EC5B8F29E268": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-FB754BA38769": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-27A4513D1FD2": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-2DF205C26AD7": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-851373210B0D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-6C0C488347A4": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-01082A3DF3DC": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-E26154D1DCCA": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-3D52FCE0A13D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-6C62CD7DAF8D": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BF333B1BC75E": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-2D19AD621544": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-0FE65B5FE2A3": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-3192645DAA09": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-BB34F846E14A": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-B3BCA794AA8C": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-495FAF26BD7F": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "CONTROL-695B3A089BB2": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-676B124B7BB9": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-D15B997313BB": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-F89C4581BBB6": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-CF33CBC55CF5": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-A99247676B4D": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-57D27C2E3D55": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-3C2AC13CE7BA": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-4EA3A28C309B": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-22A76700ABF0": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-18A8C37D1D8C": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-3130BB95E47C": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-31B0D5A12156": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-70EDB59DF91E": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-B28160B78594": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-B7BB6757FADE": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-6D374A839F89": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-B32DF267AA07": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-032E3B0B05DD": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-4B4CF196F565": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-EC1782CEC20C": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-5383D7D9E5E7": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-50F51D10E639": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-AF4881C84306": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-3EB6BF71C7F8": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-51067E6020F5": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-045A652C2C65": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-5E503AE8ADB5": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-40C1925876E4": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-3A2CD6A6443D": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-E71104A0CF09": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-E50A9ED4C7E9": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-E3B022A4D9E1": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-10317FE4A5DE": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-ADDB7FB46055": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-BA4ABD6FA717": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-1B816E28F5D0": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-4C7B491E56BA": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-85C63C2D5549": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-63D0E24D3D4A": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-15A56AC449D9": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-C22C256FFB38": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-2B2746D547F3": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-9F367A2AB018": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-4E20407AA8DB": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-BCC137D9D635": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-0D96E6C263F8": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-63A18A42D26D": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-C68028682260": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-D92CE88EF68A": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-01541481C2F1": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-2187B6ECC2EC": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-D42080BEEBC2": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-0DB4AA95B57C": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-690DFD71FC66": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-AF7E759D85CC": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-5AAD38D2C228": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-F50AF214E793": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-5D6ED02DDDF3": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-141D724AF7ED": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-622E29960983": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-65620A52561E": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-E54E1BF796FA": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-740AAFF3422B": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-B952A91CC1B4": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-F2B73240C7EB": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "CONTROL-0A12BE13FB72": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-E81704CB4087": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-A98C9EB844BF": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-CCA4E7145D78": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-A1EE8459C5D6": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-4B412EB9F6F2": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-85EE1AE6F165": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-A92C76D5B0DA": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-2080C4EA1977": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-0C19600EAE87": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-CC3EADD49A8D": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-1CC0EBEEB727": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-1D36748675C7": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-D967703ED2A7": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-B20DEF5BE9C4": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-03CE989DDCCC": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-AB5A04639892": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-AECD1F83F06A": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-0F97DF2EDD0A": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-73EBB8ADE16E": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-2D955FF9597A": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-2AE935FF7B16": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-F5B6CCF3016D": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-5366E042AF22": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-3504A74A2C20": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-53483890BEFC": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-BC77CC610ECE": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-66ED19C7E7A6": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-B943D57A4438": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-1DCB1A28AB74": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-08CFF266A493": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-2FC265FBFD7B": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-535321F2C387": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-20228AFFEA7C": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-33CFB92F8B10": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-7DA97630DEBE": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-64C413515F4E": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-5DA9A6217967": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-14C92A3A1FCB": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-B1D77A5FFDB6": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-51199FB1CE76": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-C1827D2979E2": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-49AA5680728D": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-2FA96FE32BD1": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-B3DB78BB09CE": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-A0AB657FE194": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-EAEE480968C3": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-36EC97CEA0EB": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "CONTROL-5F182E9C70AB": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-55C7D946F9D2": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-BB1F169F00D5": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-4E5750AD95B8": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-D5B4CAC57DEA": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-8B36C61BBEB0": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-E71E037A381C": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-393DBF32FB48": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-56B44B5422B1": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-626A19ECCE39": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-CF87F7843175": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-BD6857A7E44E": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-305499454DC4": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F1D6D1E1F034": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-923CBB319F56": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-425FBEAA3ABC": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-2CDC9BBFFF57": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-135561781119": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-5ADE96A62E99": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-CCBDF54C2151": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-1D31DCAFDC3A": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-81EE8D63BD5E": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F067E7D98ED0": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-8DA7DF35B5C7": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-FE0635D9C270": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-09DE0B84EB94": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-CB7028B7A365": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F22B4D3BFBEF": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-D1D1365EAE74": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-0793428E46ED": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-5AE6D3AE3240": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F6BD84A3D658": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-5F5047B6B677": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F61EFF03912E": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-712AD949D668": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-8012781C5831": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-5B73DE71B524": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-7DDF3A6CF503": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F2DFF0BEAF67": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-02F605DD90FA": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-1F4905B7D9DB": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-7E2B02BACC9A": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-15192B170454": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-5F20BB7AA8FF": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-3E076D2FE74F": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-BE573F83A6CB": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-293D7B49E566": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-DFA2C96922E5": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-F2EE818130BE": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-09CC791D2CA4": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-DD150F902435": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-0DA96258852A": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-692D6C648744": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-C5593D4DB6DB": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-9D084022CB3D": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-9D8C788706B5": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-42854FDAA630": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "CONTROL-1E672165F15E": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-C3D8A5C3F2B8": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-0D67AC3A50D9": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-D596D84DE29A": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-453707466767": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-CFA2B14DFE83": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-0C14A48E8698": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-789FF9A462D9": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-95D2F59B8143": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-6B96AFD66EB6": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-006EE12E3435": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-E7B6392DC63A": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-D075DBB86226": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-EC27137E2265": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-734CFB85C7C6": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-051C6D0D9AAD": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-256B95BA9640": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-4A7FBB8A4C95": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-C86CAEDBA7BB": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-0EE9B4E8B00B": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-4F5AD0EA4D6B": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-C57243CE75F3": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-F9087F5CD784": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-BCBE70B26292": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-0E400BC06BE6": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-B713511E2CA1": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-DFBA66E62F15": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-9B6F26096E1C": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-8FA82C108197": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-300F0E9CF145": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-7231248E822D": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-C3BF189EA188": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-D8B3BDB5765F": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-A513B6913CA5": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-9E2397A5FA8D": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-88E5A7DF31CD": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-BB7F3A629449": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-CBECC9572493": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-6EB7B70F9BC6": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-5DB38030912C": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-82DBB701C9D0": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-6219FF1091CC": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-41B59EA69E84": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-C1380D9C55A1": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-7759646F09B6": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-1AA5C85C05FB": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-0135AE5EF242": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-39F061F9D971": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-8C037BFC4FD8": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-CA94E9A5B033": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-8A51F26EABEB": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-EF88C777DF0B": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "CONTROL-3A7E2D9BAB80": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-C6B72D6F4C09": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-D7B40D873503": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-62EBF681785D": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-E84B387FEA0B": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-7C4C86D67BF0": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-0F5026952AEF": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-C4FAEAD2732D": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-D02C2FE8DE42": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-43BAF8529275": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-B3616AAE845A": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-CFDE0EF2FB0C": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-CFFEC35313B1": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-2CCCA180B5CA": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-615391F72BC8": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-FF8329575011": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-8130EBF7A6B6": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-9A162F80500F": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-D9CCB2702839": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-34D2CCCA6D38": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-E5E983178F3E": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-6AD69EA85D70": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-453EB2B68DAF": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-6F05CEC91994": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-2DDB25E1C5EE": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-FD90C09E5634": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-DE2341830C20": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-ED74434909C4": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-503D99A5DCD1": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-AFF2C7388349": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-07803EC2444C": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-FBDFF942361D": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-2C926B77B72D": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-8C37153431F0": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-952A4B2B9EE0": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-043C612D4B04": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-7F9B275E79C6": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-2EC1C988D54F": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-341F9F14819E": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-401FAC6F466D": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-77CCA63C9796": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-35B683DE5FEC": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-D87DBBFCEB54": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-97E4C2189790": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-9E4E9F57E7EF": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-FEBBD38BF539": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-DF746F946A07": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-41A38AA30EE6": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-E5FF4C394762": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-0B565BDDBF84": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-FE1B75468ACE": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-71FD1FF30CCF": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "CONTROL-5906DC1417A4": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-4D7F65324E8E": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-F08ED53E3789": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-5EE73F7CC308": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-5B17D6741BE3": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-5DC4D48D6FBC": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-EC3C5184D344": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-F14F4DB7D823": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-0F1DE6210615": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-43C5A3AB1026": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-34C8F3CF0D02": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-5EE1F1A3B879": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-3A435347FBD4": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-C49E24E0DE74": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-178A7B9DF091": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-7DC568B0D334": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-37BAE2BA725C": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-AB8ECA7F473E": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-59A73ADFEF44": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-F196E58957F3": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-D573AA1F7EBF": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-E273AB32BBDE": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-8D39319835C3": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-1BFD5F4C7FF3": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-8EC8B01419AD": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-A5A3B9B4BCB4": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-274B54BED6F1": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-B9E0DA16338E": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-9F6521A3FCE5": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-4B0CFFD4E184": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-1547F7CA4E95": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-0E8C6C6ED391": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-2EF46683C217": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-6D1145974258": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-510BBB00D77B": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-6B90FF596BAE": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-70DB1454BFA0": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-62796A88661F": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-1E9C8100202A": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-8E21F3170547": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-8CC25C084A64": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-B7E9EF45A024": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-27B55EFB1CB8": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-BC934243447D": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-6D5493D75FF9": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-C48B930491A1": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-6E65B3C84075": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-B20DC72728A1": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-17B91DDDC468": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "CONTROL-2CA903FE8939": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-0E03BA79C539": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5AA63295BBC1": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-D916D231A931": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-77247B7954A4": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-A0EE19D10EED": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-6ABC2AD78047": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-D1DB7A8C0489": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-9B1EB3052403": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-3660A3C18BA6": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-CFBA44EB6B79": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-88F211793DD2": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5EAC26510425": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-50AF24ED5C6A": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-73DAC3817052": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-77DC0B401EAD": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-55D39A8410D4": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-35EDBDAA0926": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-CBE6174E2327": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-BADEE02A3C4C": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-165385E6AB62": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-603A80B5183E": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-A40BDD43B594": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-12CE3EB2656A": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-1AB3AF7D0783": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-31C3F69E74D8": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-751E14B4D0A5": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-CABA46042EFB": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-B7731E4986C6": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-AA3572D12580": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-22814D075756": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-C634A3F98E21": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-4A9D524844BE": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-07EC2FDC4794": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-F13307B75465": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-50F4A2F3DD62": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-38D77A6B1C92": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-8F677069BF90": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-059581A8DC6A": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-92FAB6A6F409": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5534CD000D2C": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-21811049193F": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-7D3C24AFA88E": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-AA230502887C": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-ECE021F06051": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-9BC6A521D3FB": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-FAF0E6C7E860": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5C0C1F24A35A": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5DD81743BF54": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-5B98B92EDF1F": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "CONTROL-D48394F2C07F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-3AD5A45EB0A4": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-711DC8A602EE": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-91DECA9AE2E2": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-A182F2634D88": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-D7FEFCA74BF0": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-A2869237A980": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-35A11668C1AF": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-6522C4BF516F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-C8CF10FDDD56": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-DAF740DE09C4": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-67AE1FE16BFD": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-E5DBE4BB98A3": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-85D033CD5A51": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-DB22A8E520D4": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-37B09BCA7582": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-E10914998E4F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-F109473CA2B1": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-5EAE968B25A9": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-1E3F77CC4BAC": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-A3A001D59E8D": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-E422392CC18F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-3E3F223F950C": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-646615AA9900": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-4EC06DD857DD": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-D19357155CBE": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-233BF321961F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-ADCA727B6AE9": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-B4C0EC68A2A1": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-474D0BFE27B2": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-115F2F4A404C": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-030F8898AF41": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-A2867D367288": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-5114ED760698": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-E0786A449436": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-33A4371F9A65": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-702BEF1E5928": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-769D6BEF7C3F": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-D71A82A1B93D": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-CC73BEBACEED": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-35557398B64D": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-B68499029AC2": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-F34A3B995CAC": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-2E9EBB9804E0": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-3DAEF6BCC421": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-3EA14E8A0DE2": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-2458D82460F9": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "CONTROL-66AE26DA7C02": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts"
+ },
+ "hold": {
+  "CONTROL-09D6EC94B867": {
+   "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Modal is a harness stub and the named it never invokes its onClose (the dismiss wiring on the Add Card Modal is unexercised; only Cancel/save close the form), so removing onClose={onClose} from this Modal would stay green."
+   }
+  },
+  "CONTROL-732D43A550B7": {
+   "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Modal is a harness stub and the named it asserts neither its title nor its onClose; the only dialog assertion is dialogs()==0 after save, which passes vacuously if the Modal rendered no dialog at all."
+   }
+  },
+  "CONTROL-3A3CF8ED6D97": {
+   "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Modal is a harness stub and the named it asserts neither its title nor its onClose; the only dialog assertion is dialogs()==0 after save, which passes vacuously if the Modal rendered no dialog at all."
+   }
+  },
+  "CONTROL-4C0BEB84190B": {
+   "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Modal is a harness stub and the named it never invokes its onClose (the dismiss wiring on the Add Transaction Modal is unexercised; only save closes the form), so removing onClose={onClose} from this Modal would stay green."
+   }
+  },
+  "CONTROL-00AF9D98BD0C": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Retry is clicked and the error clears, but only savings_goals fails, so the title's 're-reads every list' is unproven: refreshAll could drop the accounts, transactions, budgets or bills re-read and the test would still pass (no per-list re-read assertion)."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-248EECD24F8E": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit project opens the form filled in')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit project opens the form filled in\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-C031F255A03E": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-ABB62AAAEF8E": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'labor' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-9DE7B11DF834": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'target_end' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-0CBD8B508D10": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-1A00868B6657": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it '+ Material opens the add-material form\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-98FF6E443FF9": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'quantity' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it '+ Material opens the add-material form\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-A4FD560C1FC7": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'unit' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-AAAB1296D481": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'est' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit on a material opens its form filled in')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit on a material opens its form filled in\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-E1F8C5462BB6": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'actual' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-040BC36A6474": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'store' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-9B74B3AF6969": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'url' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-3E7053BB2AA7": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-3961CFC48AF5": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'amount' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit quote opens the quote filled in\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-EBB4046C1B5E": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'lead_time_days' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit quote opens the quote filled in\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-E9FFAD810E9E": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'valid_until' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-1922FB2DF157": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-B1E72AB8F0AD": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'with no move, Plan a move opens the empty Plan a move form' asserts the field exists)"
+   }
+  },
+  "CONTROL-7FCA3D925260": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'move_date' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'with no move, Plan a move opens the empty Plan a move form' asserts the field exists)"
+   }
+  },
+  "CONTROL-7E7596159154": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'from_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit move opens the move form filled with the move\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-3A581EFE1DED": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'to_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-1C0FF0EF20BD": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit move opens the move form filled with the move\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-8623F45256AF": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'spent' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-874D5B439F12": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'mover_quote' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-677669E48282": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'mover_name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-97CD19C9C76D": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'mover_phone' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-949BC1F6086D": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-156F8340FE19": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it calls the form's onSubmit directly and never references the 'Save move' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+   }
+  },
+  "CONTROL-A5D5EBCE4982": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Task button opens the Add a task form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Task button opens the Add a task form\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-9E0916F0F409": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it finds the checkbox by type inside the dialog and never references the label or its 'Follow the move date' text, so it passes if the label is removed or mislabelled."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it finds any checkbox input in the dialog and never locates the label or its 'Follow the move date' text, so it stays green with the label wrapper removed or renamed"
+   }
+  },
+  "CONTROL-9A9028E96539": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-11A66AA80AD1": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it calls the form's onSubmit directly and never references the 'Save task' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+   }
+  },
+  "CONTROL-7775D50381E3": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'box_number' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Box button opens a new box form\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-76E70B365199": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'label' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit box opens the box form filled with the box' asserts the field exists)"
+   }
+  },
+  "CONTROL-9BDF64DE787C": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'from_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-7D5F66C838C7": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'to_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-1F9E75B5FFF0": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'contents' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit box opens the box form filled with the box' asserts the field exists)"
+   }
+  },
+  "CONTROL-E21D302729D0": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'packed_by' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form')."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Box button opens a new box form\u2026' asserts the field exists)"
+   }
+  },
+  "CONTROL-9A3E58706CB8": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+   }
+  },
+  "CONTROL-FD5149F0C6DD": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it calls the form's onSubmit directly and never references the 'Save box' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+   }
+  },
+  "CONTROL-6635FD9CEED6": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The ExternalLink icon is never asserted to exist: the only check touching it is text(safe).trim()==='' which passes equally with the icon removed."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "No assertion references the ExternalLink icon; the it only checks the link's text is empty, so it passes with the icon removed."
+   }
+  },
+  "CONTROL-EC7EEEB9CE94": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-34418AB10C91": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Only the insert branch of the form's onSubmit is driven; the edit (update) submit is never exercised and is known broken (disabled Who select drops member_id from FormData), and the harness submit() reads disabled fields so it could not reveal that defect anyway."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-9F64E6BA8E52": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-346DFF986AD9": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The applied-on date is only ever submitted as '' (fallback to today), so no test proves a date the user picks is stored; the handler could ignore the field's value and the test would still pass."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The it submits applied_on as '' and asserts the today fallback, so a typed date is never shown to reach the row (in this or any other it); only the field's name and type are checked."
+   }
+  },
+  "CONTROL-4AA381C0FE3F": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-325272243C60": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Purchased input leaves the test green; no test in the file locates purchased_on."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'purchased_on' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+   }
+  },
+  "CONTROL-AEB065AC3DCE": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Brand input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates brand)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'brand' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+   }
+  },
+  "CONTROL-58D11730ACF9": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Model input leaves the test green; no test in the file locates model."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'model' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+   }
+  },
+  "CONTROL-C954AD5689E4": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Serial input leaves the test green; no test in the file locates serial_number."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'serial_number' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+   }
+  },
+  "CONTROL-B171035CEE4D": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Warranty-until input leaves the test green; no test in the file locates warranty_until."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'warranty_until' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+   }
+  },
+  "CONTROL-B34A318C8A8A": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Tags input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates tags)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'tags' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+   }
+  },
+  "CONTROL-E06F9FD57586": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Notes textarea leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates notes)."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'notes' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+   }
+  },
+  "CONTROL-3D393B466725": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-476A762B7B31": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The it checks the select's options and default but submits its default '' and asserts parent_id null, which is what a handler ignoring the select would also write; a picked parent is never driven (only the container it's default flows through)."
+   }
+  },
+  "CONTROL-5F2C01C237D5": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the room form's Notes textarea leaves the test green; no room-form test locates notes."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it never looks up the 'notes' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references the room form's notes textarea)."
+   }
+  },
+  "CONTROL-335DFF90DA69": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-B41F7FECC997": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named `it` calls the form's onSubmit directly and never locates or asserts the Log move submit button (its existence, type or busy state), so removing it leaves this `it` green; only the separate refused-move test touches it."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it calls the form's onSubmit directly and never looks up the Log move submit button, so it passes with the button removed (only the separate refused-move it reads its disabled state)."
+   }
+  },
+  "CONTROL-12D031312F2C": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+   }
+  },
+  "CONTROL-0CAEAB2EA07F": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Only the default date flows through, which equals the handler's own todayKey() fallback, and the one user-picked lent_on is submitted against a missing row; nothing proves a date the user picks is stored."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The asserted lent_on equals both the input's default and the handler's todayKey() fallback, so the test cannot tell whether the field's value is used; the only it that types a date targets a deleted row and asserts no stored value."
+   }
+  },
+  "CONTROL-340BA15734E0": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "No test in the file locates the Mark as lent submit button: the form's onSubmit is invoked directly, so the button could be removed or made type=button with every test still green."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it calls the form's onSubmit directly and never looks up the Mark as lent submit button, and no other it references it, so it passes with the button removed."
+   }
+  },
+  "CONTROL-3A39B99760CB": {
+   "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Delete policy: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-2A3A6CE85432": {
+   "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Delete doctor: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-F92D54D6405E": {
+   "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Add Doctor / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-F62433AEA1E4": {
+   "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Add Insurance / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-B72E1EC9A0E2": {
+   "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Save Profile: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-626403D5B502": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The goal Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+   }
+  },
+  "CONTROL-18473DC66E2B": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Goal notes is only submitted blank and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank goal note."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The goal Notes field is only asserted to exist with name `notes`; submit overrides it with whitespace and the row is asserted `notes: null`, which is also what a handler ignoring the field would write, so the value path is vacuous."
+   }
+  },
+  "CONTROL-5691405DB985": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The card Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+   }
+  },
+  "CONTROL-67E75D6C9CDB": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Card notes is only submitted as '' and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank card note."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The card Notes field is only asserted to exist with name `notes`; submit passes `notes: ''` and asserts `notes: null`, identical to what a handler that ignored the field would write, so the value path is vacuous."
+   }
+  },
+  "CONTROL-8F6B67A84725": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The practice Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+   }
+  },
+  "CONTROL-AC8B2FF0A0CB": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Only the default date is checked; no test submits a picked date other than today, and the handler falls back to clock.todayKey(), so a handler that ignored practiced_on would still pass."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The When field is never given a date other than its default; the handler falls back to clock.todayKey() when the field is empty, so the `practiced_on: TODAY` row assertion passes whether or not the field's value is read (only its name/type/defaultValue props are checked)."
+   }
+  },
+  "CONTROL-6D870B5EBC5F": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "the toggle and its save are well asserted, but 'without opening the recipe' is vacuous: the harness click never bubbles to the card and passes a no-op stopPropagation, so removing e.stopPropagation() would stay green"
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-712F7C79BCBA": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "href/target/rel are asserted for a web address, but for a javascript: source the it pins a still-visible 'View original' anchor with no href (a dead control) as the correct behaviour rather than the link being hidden"
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-AEE115ADC5A8": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "the ExternalLink icon is never located or asserted; the it would pass unchanged if the icon were removed"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "No assertion touches the ExternalLink icon (the test stays green if it is removed); it is a decorative icon with no behaviour, so 'covered' rests only on the link test and it should be reclassified rather than counted."
+   }
+  },
+  "CONTROL-4E55F33F0393": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Cuisine input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks up the cuisine field)"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Cuisine input is never located or asserted in this it or anywhere in the file; 'cuisine' reaches the handler only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+   }
+  },
+  "CONTROL-09185A0E0037": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "zone-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+   }
+  },
+  "CONTROL-6E30225C241E": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "zone Room input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Room input: 'room' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (a different it, CONTROL-7DC568B0D334, does assert the field and saves its real default)."
+   }
+  },
+  "CONTROL-F7C1E0E0FD40": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "zone target_state input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Target-state input: 'target_state' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (CONTROL-7DC568B0D334's it asserts the field exists, but not here)."
+   }
+  },
+  "CONTROL-9A824F5D2938": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "zone-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Zone notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+   }
+  },
+  "CONTROL-26FB9E7F3EC1": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "mission-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+   }
+  },
+  "CONTROL-728AFA154F83": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "mission Title input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-mission and template-chip its bind the element"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Mission title input is not located in the named it; 'title' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (the edit and template-chip its do assert it)."
+   }
+  },
+  "CONTROL-693C3940452D": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "mission-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Mission notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+   }
+  },
+  "CONTROL-98DF5AFD9BE2": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "finish-mission Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+   }
+  },
+  "CONTROL-277FF84428E0": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "finish-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Finish-form notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+   }
+  },
+  "CONTROL-4F426BEDCEF8": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "log-a-session Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+   }
+  },
+  "CONTROL-A2F8C371DD6C": {
+   "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "session-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Session notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+   }
+  },
+  "CONTROL-89857CD42C9C": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named search it only checks which recipes the grid lists and never drives its onToggleFavorite; that half is exercised only by the sibling it 'CONTROL-C634A3F98E21 CONTROL-89857CD42C9C the heart on a recipe\u2026', so the claim points at the weaker test."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-F6CC8087FC8B": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The fixture has exactly two dinners, where stepping back and stepping forward land on the same dish, so the assertions cannot tell Previous dinner from Next dinner (swapped or wrong-direction handlers would pass)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-5942F1D8FAD8": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The fixture has exactly two dinners, where stepping forward and stepping back land on the same dish, so the assertions cannot tell Next dinner from Previous dinner (swapped or wrong-direction handlers would pass)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-B93534365D2E": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The named it never invokes the picker Modal's onClose (the dialog only closes through onSaved); the sibling it 'CONTROL-B93534365D2E the picker dialog closes from its own close and from Cancel\u2026' is the one that drives it, so the claim points at the wrong test."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "The named it only opens the picker and closes it by saving; the Modal's onClose is driven in the sibling it carrying the same id ('the picker dialog closes from its own close and from Cancel')."
+   }
+  },
+  "CONTROL-7FEDC9F4D5FD": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The auto-plan Modal's own onClose is never invoked in any test in the file (the named it closes via onPlanned, the Cancel it via the Cancel button), so removing onClose={close} from the Modal would leave every test green."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The auto-plan Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onPlanned or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+   }
+  },
+  "CONTROL-7A8D38D2432E": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The Add Meal Modal's own onClose is never invoked in any test in the file (the named it closes via onSaved, the Cancel it via the Cancel button), so removing onClose={close} from the Modal would leave every test green."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The Add Meal Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onSaved or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+   }
+  },
+  "CONTROL-F8C3FD810E10": {
+   "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The recipe-link input is only submitted empty (recipe_url: '' asserted as recipeUrl: null), so no test shows a typed link reaching createMealAction; a handler that always sent null would pass."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The recipe link value is supplied only as an empty submit override and asserted as recipeUrl null, so apart from the name='recipe_url' check nothing would fail if the component ignored this field; a non-empty link is never sent through."
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-9A89563084C4": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Toggle works, but the selected interval is shown by colour only: no aria-pressed (the sibling SelectedPlanReview toggle has it)."
+  },
+  "CONTROL-DC8023D43954": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Same as Monthly: selected state not exposed (no aria-pressed)."
+  },
+  "CONTROL-18BC73BEC7D7": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Submits correctly; but a rejected createTransactionAction is not caught: saving stays true and no error toast is shown."
+  },
+  "CONTROL-65B8F3104283": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Submits correctly; but a rejected setBudgetAction is not caught: saving stays true and no error toast is shown."
+  },
+  "CONTROL-4DABC031AB39": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Submits correctly; but a rejected createSavingsGoalAction is not caught: saving stays true and no error toast is shown."
+  },
+  "CONTROL-6DCA69D7CDB2": {
+   "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+   "note": "Opens the form, but its label is the hard-coded English \"Add\" rather than a catalogue string."
+  },
+  "CONTROL-C9004DA53152": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "note": "Tab's accessible name renders as 'materials \u00b7N)' (key projects.materials is 'materials \u00b7', and the code appends count + ')' with no opening paren). The test drives the tab switch but does not assert its name."
+  },
+  "CONTROL-B4550E8F0696": {
+   "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+   "note": "Tab's accessible name renders as 'QuotesN)' (projects.quotes is 'Quotes', followed by the count and a stray ')'). The test drives the tab switch but does not assert its name."
+  },
+  "CONTROL-0A356BF2454C": {
+   "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+   "note": "toggle behaviour (aria-pressed, is_fragile saved) works, but its visible/accessible name is 'fragile \u00b7' (see defects); test finds it by position, not by name"
+  },
+  "CONTROL-FD09E2C17A6F": {
+   "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+   "note": "Create path covered (options, default, empty refusal, chosen member saved). On edit the select is disabled, so the browser leaves member_id out of FormData and onSubmit refuses with 'whose profile is this': an existing search cannot be saved. Not encoded in a test (the harness submit ignores disabled)."
+  },
+  "CONTROL-6CD4B9B35800": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "Dialog title is hard-coded English ('Add an item' / 'Edit \u00b7 {name}'), so the dialog's accessible name is not translated. Opening, closing and saving through it is driven and passes."
+  },
+  "CONTROL-43CF0632D448": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "Photo label text is hard-coded English ('Add a photo' / 'Replace photo' / 'Uploading\u2026'). The upload is driven and passes."
+  },
+  "CONTROL-E008C58CA3BC": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "Submit label is hard-coded English ('Add item' / 'Save changes'). The save, its busy state and its errors are driven and pass."
+  },
+  "CONTROL-E7CA99FF4BB1": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "Submit label is hard-coded English ('Save' / 'Add'). Saving, the blank-name check and the refused write are driven and pass."
+  },
+  "CONTROL-B3C1BB0F509E": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "The field label is the hard-coded English string 'Why' instead of tr(...), so the input's accessible name is never translated. The reason is driven and saved."
+  },
+  "CONTROL-088C1BE5D6DF": {
+   "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+   "note": "The field label is the hard-coded English string 'To' instead of tr(...), so the input's accessible name is never translated. Lending is driven and passes."
+  },
+  "CONTROL-45B4BAA1D837": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "note": "Header button label is hard-coded English ('New goal' / 'Start a language') although language.startALanguage exists; behaviour (opens blank goal form) is tested in en-US."
+  },
+  "CONTROL-345861313A6E": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "note": "Toggle label is hard-coded English ('Show'/'Hide' + ' archived'); behaviour tested in en-US."
+  },
+  "CONTROL-1797920EC887": {
+   "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+   "note": "Button label 'Log {n} min' is hard-coded English; behaviour tested in en-US."
+  },
+  "CONTROL-E6BA1B93603C": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "note": "Close resets servings correctly (asserted). Defects: the dialog is titled \"\" so the real Modal labels it with an empty h2 and it has no accessible name (defect 4), and leaving it any way other than onClose keeps the servings override (defect 2)."
+  },
+  "CONTROL-D4083E75C000": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "note": "Saves the favourite, but the dialog keeps the stale snapshot: aria-pressed stays false and a second press writes true again, so a recipe cannot be unfavourited from the dialog (defect 1). The it asserts only the correct first write."
+  },
+  "CONTROL-59D5A8943D3F": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "note": "Create-and-add works and a failed create is reported (asserted). If the item add fails after the list was created, the prompt stays open and a retry inserts a second list (defect 3)."
+  },
+  "CONTROL-D8063A193788": {
+   "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+   "note": "Toggling works and is saved (asserted). The toggle buttons have no aria-pressed, so the selected state is shown only by colour and a check icon (defect 5)."
+  },
+  "CONTROL-D878F382B2BF": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The active styling moves (tested), but no tab changes what the page shows: see defect 2."
+  },
+  "CONTROL-D0F2E097A32B": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-0FFA587F2CA1": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-81586E68C8C6": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-8549ACD15891": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-4465890F6450": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-FFBF2A32A6E8": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  "CONTROL-87CB0014A34D": {
+   "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  }
+ }
+}

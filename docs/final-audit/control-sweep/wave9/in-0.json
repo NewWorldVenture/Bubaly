@@ -1,0 +1,95 @@
+{
+ "file": "components/modules/assistant-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DC7016178372",
+   "desc": "button at line 410",
+   "then": "      <div className=\"mt-4 flex gap-2.5 overflow-x-auto scrollbar-none\">\n        {CHIPS.map(([Icon, label]) => (\n          <button\n            key={label} type=\"button\" onClick={() => void send(label)}\n            className=\"focus-ring inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface/40 px-4 text-sm text-fg transition hover:border-brand/40 hover:bg-elevated\"\n          >"
+  },
+  {
+   "id": "CONTROL-46597CC81E90",
+   "desc": "button at line 460",
+   "then": "                      return (\n                        <li key={id}>\n                          <button\n                            type=\"button\"\n                            onClick={() => openCard(id)}\n                            className={cn("
+  },
+  {
+   "id": "CONTROL-344F7CC5EC3F",
+   "desc": "button at line 511",
+   "then": "        <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5\">\n          {POPULAR.map(({ icon: Icon, title, sub, prompt }) => (\n            <button\n              key={title}\n              type=\"button\"\n              onClick={() => void send(prompt)}"
+  },
+  {
+   "id": "CONTROL-6219ED1C910B",
+   "desc": "button at line 554",
+   "then": "        <div className=\"ml-auto flex items-center gap-2\">\n          <div className=\"relative\">\n            <button\n              type=\"button\"\n              onClick={() => setShowVoiceMenu((s) => !s)}\n              aria-label={t('assistant.voiceSettings')}"
+  },
+  {
+   "id": "CONTROL-C8EFDF97AB9D",
+   "desc": "div at line 571",
+   "then": "            {showVoiceMenu && (\n              <>\n                <div className=\"fixed inset-0 z-10\" onClick={() => setShowVoiceMenu(false)} />\n                <div className=\"popover-surface absolute right-0 z-20 mt-2 w-60 p-2\">\n                  <p className=\"px-2 py-1.5 text-xs font-semibold text-muted\">{t('assistant.assistantVoiceThisDevice')}</p>\n                  {VOICE_MODES.map((m) => ("
+  },
+  {
+   "id": "CONTROL-4B5300875AC0",
+   "desc": "button at line 575",
+   "then": "                  <p className=\"px-2 py-1.5 text-xs font-semibold text-muted\">{t('assistant.assistantVoiceThisDevice')}</p>\n                  {VOICE_MODES.map((m) => (\n                    <button\n                      key={m.value}\n                      type=\"button\"\n                      onClick={() => { voice.setMode(m.value); setShowVoiceMenu(false); if (m.value === 'text') voice.stopSpeaking(); }}"
+  },
+  {
+   "id": "CONTROL-1854A93B6668",
+   "desc": "button at line 592",
+   "then": "            )}\n          </div>\n          <button type=\"button\" onClick={newChat} className=\"focus-ring coarse:min-h-11 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/40 px-3 py-1.5 text-sm font-semibold text-fg transition hover:bg-elevated\">\n            <Plus className=\"h-4 w-4\" aria-hidden /> <span className=\"hidden sm:inline\">{t('assistant.newChat')}</span>\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-66736E4FB505",
+   "desc": "AssistantWorkspace at line 598",
+   "then": "      </div>\n\n      <AssistantWorkspace\n        pane={pane}\n        onPaneChange={setPane}\n        counts={{ plan: unseenCards }}"
+  },
+  {
+   "id": "CONTROL-DD5FD52FF750",
+   "desc": "ConversationPane at line 604",
+   "then": "        hero={hasConversation ? undefined : hero}\n        conversation={(\n          <ConversationPane\n            conversations={conversations}\n            activeId={convId}\n            error={conversationsError}"
+  },
+  {
+   "id": "CONTROL-FB8E1F3A3D37",
+   "desc": "ResultPane at line 622",
+   "then": "        )}\n        plan={(\n          <ResultPane\n            messages={messages}\n            streaming={loading}\n            compact={!desktop}"
+  },
+  {
+   "id": "CONTROL-97FFB8A0591A",
+   "desc": "ContextRail at line 632",
+   "then": "        )}\n        context={(\n          <ContextRail\n            glance={glance}\n            upcoming={upcoming}\n            activity={activity}"
+  },
+  {
+   "id": "CONTROL-5C10D96ECC62",
+   "desc": "MicButton at line 677",
+   "then": "  const capturing = micStatus === 'recording' || micStatus === 'listening';\n  const mic = (\n    <MicButton\n      size={isHero ? 'md' : 'sm'}\n      disabled={loading}\n      onTranscript={onTranscript}"
+  },
+  {
+   "id": "CONTROL-B0D48572DA2E",
+   "desc": "button at line 691",
+   "then": "        <div className=\"mb-2 flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300\">\n          <span>{voiceError}</span>\n          <button type=\"button\" onClick={dismissVoiceError} aria-label={t('assistant.dismiss')} className=\"ml-2 text-amber-300/70 hover:text-amber-200\">\u2715</button>\n        </div>\n      )}\n      {voice.status === 'speaking' && ("
+  },
+  {
+   "id": "CONTROL-027100B9B141",
+   "desc": "button at line 695",
+   "then": "      )}\n      {voice.status === 'speaking' && (\n        <button\n          type=\"button\"\n          onClick={voice.stopSpeaking}\n          className=\"mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-3 py-1.5 text-xs font-medium text-brand-text\""
+  },
+  {
+   "id": "CONTROL-81E22083517D",
+   "desc": "textarea at line 716",
+   "then": "        /* Hero: tall textarea with gradient send button */\n        <div className=\"ai-composer flex items-end gap-2 p-3 sm:gap-3 sm:p-4\">\n          <textarea\n            rows={2}\n            className=\"min-h-[3.5rem] w-full flex-1 resize-none bg-transparent text-base leading-7 outline-none placeholder:text-muted\"\n            placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.describeWhatYouNeed')}"
+  },
+  {
+   "id": "CONTROL-66D22605D694",
+   "desc": "button at line 728",
+   "then": "          />\n          {mic}\n          <button\n            type=\"button\"\n            onClick={onSend}\n            disabled={!canSend}"
+  },
+  {
+   "id": "CONTROL-078883D1A8F0",
+   "desc": "input at line 741",
+   "then": "        /* Bar: compact single-line input */\n        <div className=\"ai-composer flex items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4\">\n          <input\n            className=\"min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted\"\n            placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.askAnythingOrGiveA')}\n            value={input}"
+  },
+  {
+   "id": "CONTROL-BFCE616AF1FE",
+   "desc": "button at line 752",
+   "then": "          />\n          {mic}\n          <button type=\"button\" onClick={onSend} disabled={!canSend} aria-label={t('assistant.send')} className=\"ai-send grid h-10 w-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-40\">\n            <Send className=\"h-4 w-4\" aria-hidden />\n          </button>\n        </div>"
+  }
+ ]
+}

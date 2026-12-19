@@ -1,0 +1,449 @@
+[
+ {
+  "component": "components/modules/chores-module.tsx",
+  "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A9CEAD58FE0A",
+    "it": "a failed read shows the error with a Try again button that re-reads both lists and brings the board back",
+    "note": "Real ErrorState rendered; its Try again button is clicked and both the board and the rewards list are re-read."
+   },
+   {
+    "id": "CONTROL-2A2958FC1DE1",
+    "it": "Add Chore opens an empty Add Chore form for a parent, and a child is offered no such button",
+    "note": "Header button; also asserts a child is not offered it."
+   },
+   {
+    "id": "CONTROL-D356524D08E9",
+    "it": "Chore Templates opens the templates dialog with its ten starting points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DFEC28F14AF5",
+    "it": "Workload Balance is a link to the workload page",
+    "note": "Asserts accessible name and href /dashboard/workload."
+   },
+   {
+    "id": "CONTROL-373079EFB1D0",
+    "it": "each tab shows its own body: mine, all, completed, approvals and the store",
+    "note": "All five tabs clicked; body, counts and selected styling asserted."
+   },
+   {
+    "id": "CONTROL-B2D3C82E3628",
+    "it": "All clears the member filter and every chore is back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F69A9CB8F8EE",
+    "it": "a member chip narrows the board and the completed strip to that member and shows their points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-76F452130AC9",
+    "it": "a family of ten shows eight chips, \"+2 more\" shows the rest and \"Show less\" folds them again",
+    "note": "Both directions: +2 more and Show less."
+   },
+   {
+    "id": "CONTROL-1690F646FE83",
+    "it": "Add Child takes a parent to the members settings, and a child has no such chip",
+    "note": "router.push(\"/dashboard/settings#members\"); hidden from a child."
+   },
+   {
+    "id": "CONTROL-614575982C97",
+    "it": "offers Add Chore in the empty state, which opens a blank form even after a template was picked and cancelled",
+    "note": "Proves the prefill reset: a template is picked and cancelled first, and this button still opens a blank form."
+   },
+   {
+    "id": "CONTROL-BD9A2FA57393",
+    "it": "the completed strip lists what is finished, follows the member filter, and its View all opens the Completed tab",
+    "note": "Strip content follows the member filter; its onViewAll lands on the Completed tab."
+   },
+   {
+    "id": "CONTROL-E1A70C2845CD",
+    "it": "Redo sends the chore back, says so, and takes it out of the queue",
+    "note": "Now calls rejectChoreAssignmentAction (not setStatus as on 2026-09-12). Pending/disabled state and the refusal are in \"Redo is disabled, and Approve shows it is busy, while the decision is on its way; a refusal is shown and nothing moves\"."
+   },
+   {
+    "id": "CONTROL-7C34AEC6B435",
+    "it": "Approve awards the chore its points in the member's name, says so, and moves it to Completed",
+    "note": "Direct database write asserted (status, points, approved_by, approved_at) plus screen. Recurring follow-up and database refusal have their own its; loading state is asserted in the Redo pending it."
+   },
+   {
+    "id": "CONTROL-7AAB0CA1F0DA",
+    "it": "with no rewards, Manage Rewards goes to the rewards page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-94D49A1B7139",
+    "it": "the points period select is named, starts on this week, and re-totals the family and each member for the month and for all time",
+    "note": "aria-label \"Points period\"; week/month/all land on three different totals (40/60/90)."
+   },
+   {
+    "id": "CONTROL-863E3065FAE2",
+    "it": "Manage Rewards in the rewards progress card goes to the rewards page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9D5BBFBE0531",
+    "it": "with no reward to aim for, the \"add a reward\" prompt goes to the rewards page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5BA555080737",
+    "it": "View All Approvals opens the Approvals tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D06CEB6E3499",
+    "it": "the dialog closes through its own close, and a saved chore is read back onto the board",
+    "note": "Mount point of NewChoreModal: onClose removes the dialog, onSaved re-reads so the new chore is on the board. onSaved no longer closes the dialog itself; the modal closes itself after a save."
+   },
+   {
+    "id": "CONTROL-E0A124771658",
+    "it": "a picked template replaces the templates dialog with an Add Chore form that carries it",
+    "note": "Mount point of TemplatesModal: onPick closes it and opens Add Chore prefilled."
+   },
+   {
+    "id": "CONTROL-8F73B85351E1",
+    "it": "the status button starts a to-do chore, then submits it, and stops being a button once it waits for a parent",
+    "note": "todo -> in_progress -> submitted with the action arguments, toasts and screen; disabled once submitted. Busy lock and refusal are in \"the status button locks every row while one change is on its way, and shows a refusal without moving the chore\"."
+   },
+   {
+    "id": "CONTROL-187685F7094D",
+    "it": "the Chore actions button opens that row's menu and closes it again",
+    "note": "aria-label asserted; open, switch rows, close."
+   },
+   {
+    "id": "CONTROL-F7C684C377B0",
+    "it": "Start (In Progress) in the menu starts the chore and closes the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6BF4A45FCFA",
+    "it": "Submit for approval in the menu puts the chore in the approvals queue, or finishes it when no approval is needed",
+    "note": "Both settled outcomes: submitted, and done when the chore needs no approval."
+   },
+   {
+    "id": "CONTROL-B0A1C0A74453",
+    "it": "Approve in the menu of a submitted chore awards its points and takes the row off the board",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5A3F2E48BEBF",
+    "it": "Delete in the menu asks by the chore's name, removes the chore and says so; declining removes nothing",
+    "note": "window.confirm declined and accepted; refusal in \"Delete that the server refuses shows the error and keeps the chore on the board\"."
+   },
+   {
+    "id": "CONTROL-14CD9322A16B",
+    "it": "a menu entry is a button named by its words; a child gets the two a member may use and no Delete",
+    "note": "The MenuItem button itself: element type, name, danger styling, and that choosing one runs its action and closes the menu."
+   },
+   {
+    "id": "CONTROL-DB5222B8A80B",
+    "it": "View all shows every finished chore where the strip stops at six",
+    "note": "Fixture has 8 finished chores so the strip (6) and the tab (8) differ."
+   },
+   {
+    "id": "CONTROL-43C02E5F02A8",
+    "it": "closes through its own close, and nothing else opens",
+    "note": "Modal's own onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-F49D70916EC0",
+    "it": "each template button shows its title, description and points, and the one picked is the chore that gets saved",
+    "note": "All ten buttons asserted by text; the picked one is saved through the real action and shown on the board."
+   },
+   {
+    "id": "CONTROL-CF90CB8FB008",
+    "it": "the dialog closes through its own close, and a saved chore is read back onto the board",
+    "note": "Modal's own onClose invoked; dialog gone and nothing saved."
+   },
+   {
+    "id": "CONTROL-3DA2D9DDF28F",
+    "it": "the form refuses a missing title, a missing member and a reward out of range, each with its reason, and saves nothing",
+    "note": "Form onSubmit validation: five refusals, each with its message, no action call. Server refusal is in \"a save the server refuses shows its error and keeps the form open for another try\"."
+   },
+   {
+    "id": "CONTROL-D4393D3BA6C4",
+    "it": "the hidden icon field is empty for a chore typed from scratch and carries a template's emoji into the saved chore",
+    "note": "Located in the form, name asserted; empty -> icon null, template -> emoji saved and shown."
+   },
+   {
+    "id": "CONTROL-CE5B6BECEE42",
+    "it": "the Title field names the chore on the board",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-81004D39D779",
+    "it": "the Description field is shown under the chore's title",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0B338E5D7039",
+    "it": "the Assign to select offers every member and puts the chore on the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6DB233A6FD3E",
+    "it": "the Priority select starts on medium and saves the priority picked",
+    "note": "Asserted on the action argument and the saved row only: no screen in the board shows a chore's priority (see defects, observation)."
+   },
+   {
+    "id": "CONTROL-C20AFD2B846E",
+    "it": "the Reward (points) field starts at 10, allows 0 to 1000, and is the reward the row shows",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0B158B2E21A6",
+    "it": "the Due date field is a date, and the day picked is the day the row shows",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3768D0F05F14",
+    "it": "the Repeat select starts on no repeat and files the chore under the cadence picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CF7649F18211",
+    "it": "Cancel closes the form without saving anything",
+    "note": "type=\"button\" asserted."
+   },
+   {
+    "id": "CONTROL-32E74456D820",
+    "it": "the Add Chore button is the form's submit, reads \"Saving\u2026\" and is busy while the save runs, and a second press adds nothing",
+    "note": "Located in the form, type === submit, the only submit; Saving\u2026 / busy while pending; second press adds nothing."
+   }
+  ]
+ },
+ {
+  "component": "components/onboarding/onboarding-wizard.tsx",
+  "test": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E92EFE0F8834",
+    "it": "CONTROL-E92EFE0F8834 the Review family plans link goes to pricing when a calendar connection was unavailable and no plan is under review",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-96AC5F116E42",
+    "it": "CONTROL-96AC5F116E42 the profile panel opens first, and Enter in the name field continues only once there is a name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-98CC87D918A9",
+    "it": "CONTROL-98CC87D918A9 the family panel names the detected time zone, and Enter in the name field continues only with a name of two letters or more",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AC1B1BE2127B",
+    "it": "CONTROL-AC1B1BE2127B the calendar panel says how the previewed import was read: the zone used for floating times, and that repeats are not expanded",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07190BBBB946",
+    "it": "CONTROL-07190BBBB946 the done panel greets the member by first name and sums up the family, the people added and the brief the server built",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-90E6CAB91836",
+    "it": "CONTROL-90E6CAB91836 Back returns to the step before, where Continue goes to the step after, and the first step has no Back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-87135D764F36",
+    "it": "CONTROL-87135D764F36 Continue waits for a name, moves on a step at a time, and on the last step is Finish setup, which sends the draft once and reports a refusal",
+    "note": "Name gate, step-by-step advance, Finish label on the last step, refusal and thrown-error toasts, disabled footer and single send while saving, done screen and cleared draft."
+   },
+   {
+    "id": "CONTROL-48313A022999",
+    "it": "CONTROL-48313A022999 the avatar picker previews the avatar picked, lets it be removed, and Finish saves the one left chosen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1FBBB16C883E",
+    "it": "CONTROL-1FBBB16C883E the Your name label wraps the required name field, and what is typed there becomes the initials in the avatar preview",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-685504D86F7C",
+    "it": "CONTROL-685504D86F7C the name field keeps what is typed, suggests the family name from it, and is saved as the first name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F78A260C12EC",
+    "it": "CONTROL-F78A260C12EC the How old are you label wraps the optional age list, which opens on Prefer not to say",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8F2AB71B7ACB",
+    "it": "CONTROL-8F2AB71B7ACB the age list offers 1 to 99 and the age picked is saved, where none picked is saved as no age",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FAD83D55C02D",
+    "it": "CONTROL-FAD83D55C02D the Family name label wraps the required family field, and what is typed there is the family the invite notice names",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-093EF944EFD8",
+    "it": "CONTROL-093EF944EFD8 a family name typed by hand is kept when the profile name later changes, and is the name saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3422C57AB47C",
+    "it": "CONTROL-3422C57AB47C the fewer button takes one off, is named for what it counts, and is off at the minimum",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-094C913F075F",
+    "it": "CONTROL-094C913F075F the more button adds one, is named for what it counts, and is off at twenty",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-11E862BAC3FE",
+    "it": "CONTROL-11E862BAC3FE Import a different calendar drops the preview and its events and brings the empty paste box back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7FD905A0C125",
+    "it": "CONTROL-7FD905A0C125 the connected-calendar block starts a connection for the provider pressed, with the family and name typed so far, and shows a refusal",
+    "note": "Real ConnectedCalendar rendered; only its two server actions and window.location.assign are mocked. Two further its cover the returned-connection preview and the retry."
+   },
+   {
+    "id": "CONTROL-0E0F716C1D56",
+    "it": "CONTROL-0E0F716C1D56 the Paste your calendar export label points at the paste box",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-193CF9EDA2B7",
+    "it": "CONTROL-193CF9EDA2B7 the paste box keeps what is pasted, and Build my day stays off until it holds more than blank space",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2868216474D3",
+    "it": "CONTROL-2868216474D3 Build my day previews the pasted calendar, shows the day it built, and Finish imports those events",
+    "note": "Pending state, single-flight, preview arguments, built day on screen and the imported events at Finish; a second it covers the refused/empty/thrown errors."
+   },
+   {
+    "id": "CONTROL-1DD02C08530A",
+    "it": "CONTROL-1DD02C08530A See it with a sample family week previews the demo calendar without a paste, and Finish carries it as the demo",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DFAE8A68436E",
+    "it": "CONTROL-DFAE8A68436E the Adults stepper opens on one, cannot go below it, and Continue saves the count as the family\u2019s answer",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3375E8FBF2B0",
+    "it": "CONTROL-3375E8FBF2B0 the Kids stepper opens on none, adds an age box per child, and keeps the ages already typed when a child is taken off",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ACAB411556B7",
+    "it": "CONTROL-ACAB411556B7 a child\u2019s age box takes digits only, tops out at 21, and each child\u2019s age is saved in order",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AB871AA90852",
+    "it": "CONTROL-AB871AA90852 a goal button adds that goal, shows it as picked, and takes it back off when pressed again",
+    "note": "Toggle on/off asserted on screen (picked styling) and in the saved goals. Low-severity a11y gap recorded in defects: no aria-pressed, so the picked state is visual only."
+   },
+   {
+    "id": "CONTROL-C6B06C769F3A",
+    "it": "CONTROL-C6B06C769F3A the How did you hear about us label wraps the optional referral list, which opens on Select one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-50F481A9219E",
+    "it": "CONTROL-50F481A9219E the referral list offers the eight sources and the one picked is saved, where none picked saves none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-384022FB2DEB",
+    "it": "CONTROL-384022FB2DEB a member\u2019s remove button takes that member, and only that member, off the list and out of what Finish saves",
+    "note": "Fixture has three members and removes the middle then the first. Every remove button is named just 'Remove' (noted in defects, low)."
+   },
+   {
+    "id": "CONTROL-91F2FE79D500",
+    "it": "CONTROL-91F2FE79D500 Add a person shows the name form again after the invite form was open",
+    "note": "Low-severity a11y gap recorded in defects: the two mode buttons expose no selected/pressed state."
+   },
+   {
+    "id": "CONTROL-E392528F586F",
+    "it": "CONTROL-E392528F586F Invite by email swaps the name form for the email form and says who the invite is to join",
+    "note": "Low-severity a11y gap recorded in defects: the two mode buttons expose no selected/pressed state."
+   },
+   {
+    "id": "CONTROL-5DB92444CB08",
+    "it": "CONTROL-5DB92444CB08 the person name field adds the person on Enter, lists them, and empties itself; Enter on a blank name adds nobody",
+    "note": "Located by placeholder: the field has no label or aria-label (noted in defects, low)."
+   },
+   {
+    "id": "CONTROL-9CF3B5E0179A",
+    "it": "CONTROL-9CF3B5E0179A the person Role list offers every role a profile without a login can have, the one picked is the one added, and it returns to Child",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9E2B6A592002",
+    "it": "CONTROL-9E2B6A592002 Add is off until a name is typed, then adds each person with the next colour, and Finish saves them",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-917AB1A07577",
+    "it": "CONTROL-917AB1A07577 the invite email field adds the invite on Enter with the address tidied, lists it, and empties itself; Enter on a bad address adds nothing",
+    "note": "Located by placeholder: the field has no label or aria-label (noted in defects, low)."
+   },
+   {
+    "id": "CONTROL-87F0F4333C09",
+    "it": "CONTROL-87F0F4333C09 the invite Role list offers the roles that can sign in by email, the one picked is the one invited, and it returns to Adult",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-56657E612FCE",
+    "it": "CONTROL-56657E612FCE Invite is off until the address looks like an email, then queues the invite, and Finish saves it",
+    "note": "Disabled/enabled gating, list rows and saved invites asserted. Low-severity gap recorded in defects: a duplicate address is ignored with no message."
+   },
+   {
+    "id": "CONTROL-6F54206C3704",
+    "it": "CONTROL-6F54206C3704 the Create a 4-digit PIN label wraps the hidden numeric PIN field",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BA38E096D9C0",
+    "it": "CONTROL-BA38E096D9C0 the PIN field keeps four digits and nothing else, warns about an easy one, and a confirmed PIN is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-34BB55BEA75F",
+    "it": "CONTROL-34BB55BEA75F the eye button shows both PIN fields as text and hides them again, and is named for what it will do",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9B6B5993E7EA",
+    "it": "CONTROL-9B6B5993E7EA the Confirm PIN label wraps the second hidden numeric field",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E1FD68549876",
+    "it": "CONTROL-E1FD68549876 the Confirm PIN field keeps four digits, says when the two PINs differ, and only a match lets Finish save the PIN",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-050305A2B84D",
+    "it": "CONTROL-050305A2B84D Review selected plan opens billing for the plan that was under review",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-09B61547C846",
+    "it": "CONTROL-09B61547C846 Start exploring opens the dashboard, with or without a plan under review",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8C39C09F9DA7",
+    "it": "CONTROL-8C39C09F9DA7 the kid login link names the children and teens added without an email and goes to family access; with none it is absent",
+    "note": ""
+   }
+  ]
+ }
+]

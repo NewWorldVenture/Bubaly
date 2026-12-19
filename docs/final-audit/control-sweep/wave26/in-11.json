@@ -1,0 +1,15 @@
+{
+ "file": "components/i18n/language-picker.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D2E3A2DF3EEF",
+   "desc": "button at line 111",
+   "then": "            const isPending = pending === locale.code;\n            return (\n              <button\n                key={locale.code}\n                type=\"button\"\n                role=\"option\""
+  },
+  {
+   "id": "CONTROL-A95F42458C5F",
+   "desc": "button at line 143",
+   "then": "      )}\n\n      <button\n        ref={triggerRef}\n        type=\"button\"\n        onClick={() => setOpen((v) => !v)}"
+  }
+ ]
+}

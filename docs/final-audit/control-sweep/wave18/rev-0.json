@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/guardian/guardian-dashboard.tsx",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-00E060160776",
+    "it": "CONTROL-00E060160776 Acknowledge on an open emergency alert acknowledges that alert and refreshes the page",
+    "note": "Now at line 217. Only the unacknowledged alert shows a button; click calls acknowledgeEscalationAction('esc-open'), success toast, router.refresh, refreshed props hide the alert. Failure/throw path covered in the sibling it."
+   },
+   {
+    "id": "CONTROL-1B496EED8DCB",
+    "it": "CONTROL-1B496EED8DCB a status button sets that member's context, locks only that member's row while saving, and refreshes",
+    "note": "Now at line 251. Asserts six translated labels, current context highlighted, updateContextAction('m-ben','driving'), only Ben's row disabled while pending, toast, refresh. Refused/throw path in sibling it. Minor a11y: the current context is shown by colour only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-487F845FD98B",
+    "it": "CONTROL-487F845FD98B Scan for tips runs the scan, shows it is scanning, and refreshes only when it found something",
+    "note": "Now at line 279. Disabled with 'Scanning\u2026' while pending; many/zero/throw outcomes. Label 'Scanning\u2026'/'Scan for tips' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-0DB70ECAF7C6",
+    "it": "CONTROL-0DB70ECAF7C6 Apply approves that suggestion, locks only its card while saving, and refreshes",
+    "note": "Now at line 307. reviewSuggestionAction('s-block','approved'), only that card locked, refresh; refusal toast. Success toast text 'Applied!' is hard-coded English (recorded, not asserted)."
+   },
+   {
+    "id": "CONTROL-854ABB439278",
+    "it": "CONTROL-854ABB439278 Skip dismisses that suggestion and refreshes; a throw is reported and unlocks the card",
+    "note": "Now at line 312. reviewSuggestionAction('s-trust','dismissed'); throw reported, card unlocked. Success toast 'Dismissed' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-80149897FF6B",
+    "it": "CONTROL-80149897FF6B View all is one named link to the communication history page",
+    "note": "Now at line 328. href /guardian/history and the route exists."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/activity-view.tsx",
+  "test": "tests/the-wallet-activity-page-filters-the-family-ledger-and-downloads-what-is-in-view-as-a-statement.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-799F8289ADC2",
+    "it": "CONTROL-799F8289ADC2 the Child filter narrows the ledger and the net to one child",
+    "note": "Located by aria-label 'Child'; options asserted; picking Mia then Leo (different rows) changes listed rows, count and net; back to All restores 4."
+   },
+   {
+    "id": "CONTROL-80EFA6D54555",
+    "it": "CONTROL-80EFA6D54555 the Type filter offers every type in the reader's language and narrows to one",
+    "note": "Located by aria-label 'Type'; labels translated (no raw keys); card_spend narrows to one row with net -$3. Now at line 71 with an 'All types' option."
+   },
+   {
+    "id": "CONTROL-05BEE8712B7D",
+    "it": "CONTROL-05BEE8712B7D the Direction filter shows money in or money out only",
+    "note": "Located by aria-label 'Direction'; debit and credit land on different rows and nets."
+   },
+   {
+    "id": "CONTROL-E58219DBD3D7",
+    "it": "CONTROL-E58219DBD3D7 the Statement button downloads exactly the rows in view as a CSV file",
+    "note": "type=button, named 'Download statement as CSV'; with Child=Mia the Blob CSV holds only Mia's rows; anchor download name, click, remove and revokeObjectURL asserted. Disabled state covered by 'CONTROL-E58219DBD3D7 the Statement button is disabled when the filters leave nothing to download'."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-concierge.tsx",
+  "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A6673EB56BDB",
+    "it": "CONTROL-A6673EB56BDB the Auto-build trip button builds the plan, shows it is working, and reports what was added",
+    "note": "Also driven by 'asks before replacing a plan, rebuilds on yes and writes nothing on no' (replace vs add-alongside question, rebuild:true on yes, 409 to the rebuild is an error) and 'reports a refused build and a network failure, and frees the button'. Uses native window.confirm (translated text), not the repo useConfirm; not destructive-on-one-tap, left as is."
+   },
+   {
+    "id": "CONTROL-B2A17A7292F3",
+    "it": "CONTROL-B2A17A7292F3 the Send button is the form submit, named Send, disabled until something is typed and loading while it sends",
+    "note": "type=submit inside the form, aria-label 'Send' (a11y.send), disabled for empty/whitespace input (a whitespace submit sends nothing), loading+disabled while the request is in flight, cleared after the reply."
+   }
+  ]
+ }
+]

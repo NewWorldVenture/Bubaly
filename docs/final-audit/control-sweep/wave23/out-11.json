@@ -1,0 +1,38 @@
+{
+  "file": "components/referrals/referral-home-card.tsx",
+  "test": "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts",
+  "tests_passed": 5,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-C95EE8094CC4",
+      "status": "covered",
+      "it": "CONTROL-C95EE8094CC4 the wide-screen Get your link button opens the referrals page",
+      "note": "Link at current line 46: the sm+ filled button; asserts name, href /referrals, responsive classes, route exists."
+    },
+    {
+      "id": "CONTROL-CDC6FAA1E9DE",
+      "status": "covered",
+      "it": "CONTROL-CDC6FAA1E9DE the phone Get your link text link opens the referrals page",
+      "note": "Link at current line 52: the sm:hidden text link; asserts name, href /referrals, route exists."
+    },
+    {
+      "id": "CONTROL-2E6757ADB1BF",
+      "status": "defect",
+      "it": "CONTROL-2E6757ADB1BF the Dismiss button saves the dismissal, is disabled while it saves, and hides the card once saved",
+      "note": "Button at current line 55: action called once, disabled while pending, card gone on ok; refused save toasts the reason and keeps the card (second it). Defect: a rejected request escapes the transition to the error boundary."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Dismissing the Home referral card when the request itself fails (network drop) throws out of the transition: no toast, and React 19 sends the error to the error boundary, replacing the Home page.",
+      "evidence": "components/referrals/referral-home-card.tsx dismiss(): `const res = await dismissReferralHomeCardAction();` inside startTransition has no try/catch; only the { ok: false } answer is handled."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A dismissal whose request fails outright is caught: the card stays, the user sees 'Could not save your preference. Try again.', and Home no longer falls to the error boundary.",
+      "commit": "dd9c1f29600f3de34f87c8f07d92c3d143d87a70"
+    }
+  ]
+}

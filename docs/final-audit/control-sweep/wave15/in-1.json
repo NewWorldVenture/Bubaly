@@ -1,0 +1,45 @@
+{
+ "file": "components/capture/capture-shortcuts.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B9E14D5DD34D",
+   "desc": "button at line 201",
+   "then": "          {heading ? <p className=\"text-xs font-semibold uppercase tracking-wide text-muted\">{heading}</p> : <span />}\n          {showCustomizeButton && (\n            <button\n              type=\"button\"\n              onClick={() => { setEditing((v) => !v); setPicker(null); }}\n              className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text transition hover:bg-brand/10\""
+  },
+  {
+   "id": "CONTROL-45034C39EFB0",
+   "desc": "button at line 216",
+   "then": "      {/* Empty (only reachable by explicitly removing everything) */}\n      {keys.length === 0 && !editing && (\n        <button\n          type=\"button\"\n          onClick={() => setEditing(true)}\n          className=\"w-full rounded-2xl border-2 border-dashed border-border px-3 py-4 text-center text-xs text-muted transition hover:border-brand/40 hover:text-brand-text\""
+  },
+  {
+   "id": "CONTROL-853F14DEA435",
+   "desc": "button at line 233",
+   "then": "            return (\n              <div key={key} className=\"relative\">\n                <button\n                  type=\"button\"\n                  onClick={() => setPicker({ mode: 'replace', index })}\n                  className=\"flex w-full flex-col items-center gap-1 rounded-2xl border border-brand/30 bg-brand/5 px-2 py-3 text-center transition hover:bg-brand/10\""
+  },
+  {
+   "id": "CONTROL-BED192A743CF",
+   "desc": "button at line 242",
+   "then": "                  <span className=\"text-[10px] text-brand-text\">{t('captureShortcuts.tapToChange')}</span>\n                </button>\n                <button\n                  type=\"button\"\n                  onClick={() => removeAt(index)}\n                  aria-label={t('captureShortcuts.removeNamed', { name: t(s.labelKey) })}"
+  },
+  {
+   "id": "CONTROL-162C166D8BBD",
+   "desc": "Link at line 254",
+   "then": "          }\n          return (\n            <Link\n              key={key}\n              href={s.href}\n              onClick={onNavigate}"
+  },
+  {
+   "id": "CONTROL-FCCAD2C11005",
+   "desc": "button at line 269",
+   "then": "        {/* Exactly ONE add tile, and only while customizing with room left. */}\n        {editing && canAdd && (\n          <button\n            type=\"button\"\n            onClick={() => setPicker({ mode: 'add', index: keys.length })}\n            className=\"flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-border px-2 py-3 text-center text-muted transition hover:border-brand/40 hover:text-brand-text\""
+  },
+  {
+   "id": "CONTROL-085320869DB6",
+   "desc": "Modal at line 283",
+   "then": "      {/* Picker */}\n      {picker && (\n        <Modal open title={t(picker.mode === 'replace' ? 'captureShortcuts.changeShortcut' : 'captureShortcuts.addPickerTitle')} onClose={() => setPicker(null)}>\n          <div className=\"grid grid-cols-3 gap-2\">\n            {(picker.mode === 'replace'\n              ? SHORTCUT_CATALOG.filter((s) => !keys.includes(s.key) || s.key === keys[picker.index])"
+  },
+  {
+   "id": "CONTROL-9171FEBF7999",
+   "desc": "button at line 292",
+   "then": "              const isCurrent = picker.mode === 'replace' && s.key === keys[picker.index];\n              return (\n                <button\n                  key={s.key}\n                  type=\"button\"\n                  onClick={() => pick(s.key)}"
+  }
+ ]
+}

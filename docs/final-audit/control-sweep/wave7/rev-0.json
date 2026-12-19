@@ -1,0 +1,260 @@
+[
+ {
+  "component": "components/family/play-dates-view.tsx",
+  "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0F792801D138",
+    "it": "the contact link on a card dials the contact phone and is named after the contact",
+    "note": "tel: link; href and name asserted with and without a contact name, absent without a phone"
+   },
+   {
+    "id": "CONTROL-FF906B7ACD79",
+    "it": "the Mark button moves a planned play date to confirmed, then to completed, and the card follows",
+    "note": "both steps saved and shown; the refused case is 'the Mark button says the change was not saved when the play date is gone, and does not say Updated'"
+   },
+   {
+    "id": "CONTROL-C3140095C35E",
+    "it": "the Cancel button on a card calls the play date off and moves it to Past as Cancelled",
+    "note": "row cancelled, card moves to Past; refusal toast in the sibling it"
+   },
+   {
+    "id": "CONTROL-0A38D7819F7F",
+    "it": "the Delete button asks first, keeps the play date on No, and removes it from the list on Yes",
+    "note": "asks through window.confirm with the translated question (not the repo's useConfirm dialog); refusal covered in the sibling it"
+   },
+   {
+    "id": "CONTROL-CF58AE03C918",
+    "it": "the Schedule play date button in the header opens the dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8887EE347EA8",
+    "it": "the Try again button on a failed read reads the family's play dates again and shows them",
+    "note": "real ErrorState rendered; retry re-reads with the component's own fetcher and excludes another family's row"
+   },
+   {
+    "id": "CONTROL-4DEC164382B4",
+    "it": "the Schedule play date button in the empty state opens the dialog",
+    "note": "the second button, proven not to be the header's"
+   },
+   {
+    "id": "CONTROL-15EB70B496A2",
+    "it": "the form saves the play date for the signed-in member, says so, closes and lists it",
+    "note": "the mounted dialog's onSaved refreshes the list and onClose removes it"
+   },
+   {
+    "id": "CONTROL-5093E9CAEEA7",
+    "it": "closing the dialog itself (Escape, the X, the backdrop) takes it away and saves nothing",
+    "note": "Modal's own onClose invoked; title is its accessible name"
+   },
+   {
+    "id": "CONTROL-3353DDB94E40",
+    "it": "the form saves the play date for the signed-in member, says so, closes and lists it",
+    "note": "refusal path: 'the form shows the server's refusal, keeps the dialog open with what was typed, and saves nothing'"
+   },
+   {
+    "id": "CONTROL-5AD8271B973A",
+    "it": "the Title field is required, focused first, and its trimmed text becomes the play date's title",
+    "note": "field has no name attribute; located by its label"
+   },
+   {
+    "id": "CONTROL-5785BADD521A",
+    "it": "the Child select offers every family member and saves the one picked, whose name shows on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-01958273FC01",
+    "it": "the When field is a required date-and-time whose value is the time saved and the time shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-61316EFFBED3",
+    "it": "the With field saves the friends coming, and the card names them",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-56B4427DF7DA",
+    "it": "the Location field saves where it is, and the card shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-48E58F90F194",
+    "it": "the Contact name field saves the other parent's name, which names the phone link on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-11FB7642D5D0",
+    "it": "the Contact phone field saves the number, and the card links to it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D88E95069A65",
+    "it": "the Notes box saves the note, and the card shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BA5FA88FE6BE",
+    "it": "the Cancel button in the dialog is not a submit, closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-05E69D604F73",
+    "it": "the Schedule button is the form's submit and stays disabled until there is a title and a time",
+    "note": "pending state in 'the Schedule button shows it is saving and cannot be pressed twice while the save is in flight'"
+   }
+  ]
+ },
+ {
+  "component": "components/finance/savings-view.tsx",
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2433998DFA57",
+    "it": "CONTROL-2433998DFA57 the header \"Add goal\" button opens the new-goal dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2CF408C50938",
+    "it": "CONTROL-2CF408C50938 the empty page offers its own \"Add goal\" button, which opens the new-goal dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6A998D870847",
+    "it": "CONTROL-6A998D870847 \"Add funds\" on a card opens the add-funds dialog for that goal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-443B9FBBEB17",
+    "it": "CONTROL-443B9FBBEB17 the new-goal dialog opens blank, with the target icon picked and nothing to create yet",
+    "note": "GoalModal mount: opens blank, target icon picked, Create disabled. Its familyId/userId props are unused by the modal."
+   },
+   {
+    "id": "CONTROL-BF40E93AE3A3",
+    "it": "CONTROL-BF40E93AE3A3 the add-funds dialog sends the amount to the goal it was opened from, not to another",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-831E1154BFA8",
+    "it": "CONTROL-831E1154BFA8 dismissing the new-goal dialog closes it without saving anything",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F3BF684BE088",
+    "it": "CONTROL-F3BF684BE088 the goal name is required, and is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B99D7DB8D901",
+    "it": "CONTROL-B99D7DB8D901 an icon button picks that icon for the goal, and the picked one is marked",
+    "note": "One of the ten icon buttons is clicked and the picked icon reaches the action. Minor a11y: the picked state is a CSS ring only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-A43A58280DC1",
+    "it": "CONTROL-A43A58280DC1 the target amount is a required number, saved as typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DDDDBE531F8F",
+    "it": "CONTROL-DDDDBE531F8F the amount already saved is optional, and is saved as typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-83AEF90AD38A",
+    "it": "CONTROL-83AEF90AD38A \"Cancel\" closes the new-goal dialog and creates nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-76384C3B52F6",
+    "it": "CONTROL-76384C3B52F6 \"Create\" is the form\u2019s submit: off until there is a name and a target, busy while saving, and done with a toast",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A0874146FF8A",
+    "it": "CONTROL-A0874146FF8A dismissing the add-funds dialog closes it without adding anything",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2057AEC8AE27",
+    "it": "CONTROL-2057AEC8AE27 the amount is a required number, added as typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-883BBE004297",
+    "it": "CONTROL-883BBE004297 \"Cancel\" closes the add-funds dialog and adds nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-434682849514",
+    "it": "CONTROL-434682849514 \"Add funds\" is the form\u2019s submit: off until an amount is typed, busy while it is sent, and a lost request is reported with the dialog left open",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/economy/economy-view.tsx",
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5E8C63DE2516",
+    "it": "CONTROL-5E8C63DE2516 each tab button shows its own panel, and a child is offered only Balances and Store",
+    "note": "Current line 81. Minor, recorded not fixed: labels are hard-coded English, no type=\"button\", selected tab not exposed (no aria-pressed/role=tab)."
+   },
+   {
+    "id": "CONTROL-CC723825C084",
+    "it": "CONTROL-CC723825C084 each reward card redeems its own reward, and a child redeems for themselves",
+    "note": "Current line 128 (kids is now `requestable`)."
+   },
+   {
+    "id": "CONTROL-673DBC6DD2A5",
+    "it": "CONTROL-673DBC6DD2A5 the Manage tab offers a new currency, an award and a new reward, and only what the family can use yet",
+    "note": "All three callbacks reach their own action; sections appear only when usable."
+   },
+   {
+    "id": "CONTROL-2467CF1824EC",
+    "it": "CONTROL-2467CF1824EC the Emoji field sets the new currency\u2019s emoji",
+    "note": "aria-label Emoji; non-default value reaches the action."
+   },
+   {
+    "id": "CONTROL-0A29A2AE57BD",
+    "it": "CONTROL-0A29A2AE57BD the Name field names the new currency, and Add waits for it",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-318B29851546",
+    "it": "CONTROL-318B29851546 the Unit field sends the new currency\u2019s unit label",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-9DE03851F864",
+    "it": "CONTROL-9DE03851F864 the Family member picker chooses which child is awarded",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C15A5746B9CA",
+    "it": "CONTROL-C15A5746B9CA the Amount field sets how many tokens are awarded, as a number, and Award waits for it",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-141EE8076F9C",
+    "it": "CONTROL-141EE8076F9C the Reason field sends why the tokens were awarded",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-F4204E2D4513",
+    "it": "CONTROL-F4204E2D4513 the Emoji field sets the new reward\u2019s emoji",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-401B81533DE2",
+    "it": "CONTROL-401B81533DE2 the Reward field titles the new reward, and Add waits for it",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-370244CE0CDA",
+    "it": "CONTROL-370244CE0CDA the Cost field prices the new reward, as a number, and Add waits for it",
+    "note": "Named only by its placeholder (minor a11y, recorded)."
+   }
+  ]
+ }
+]

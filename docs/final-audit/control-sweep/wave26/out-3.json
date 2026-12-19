@@ -1,0 +1,28 @@
+{
+  "file": "components/concierge/working-on.tsx",
+  "test": "tests/the-working-on-card-lists-every-unfinished-run-as-a-link-to-its-run-page-and-keeps-it-live.test.ts",
+  "tests_passed": 5,
+  "zones_ok": true,
+  "commit": "5145bbf14",
+  "controls": [
+    {
+      "id": "CONTROL-D4095E380980",
+      "status": "covered",
+      "it": "CONTROL-D4095E380980 the All runs link in the header is named \"All runs\" and goes to the run history page",
+      "note": "Now at line 77. Located by accessible name 'All runs'; asserts href /dashboard/concierge/runs (route exists), decorative chevron aria-hidden, 44px target, inside the section labelled by the card heading. A second it ('...is left out when the card is given no history page') covers historyHref=null."
+    },
+    {
+      "id": "CONTROL-4FD971DC53EC",
+      "status": "covered",
+      "it": "CONTROL-4FD971DC53EC each unfinished run is one link to its own run page, named by its title and progress, waiting-on-you first",
+      "note": "Now at line 90. Real component against an in-memory DB through its own fetcher: each unfinished family run is one link to /dashboard/concierge/runs/<id> with title, detail and status badge; awaiting_approval sorts first; finished and other-family runs left out; step counts exclude other families. A second it ('...show the server list first and follow a step finishing, and a run finishing, without a reload') drives both Realtime re-reads and asserts the screen updates."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Run row detail and status badge text are hard-coded English in every locale",
+      "evidence": "The row link's detail line comes from workingRunsFrom in lib/home/today.ts ('waiting for your OK', '2 of 3 steps complete', 'paused at ...') and the badge from RUN_STATE_LABELS in lib/ai/runs/states.ts ('Needs your OK', 'Working'), not from t(). A de-DE family sees English inside each run link. Hard-coded English only, outside the component, so not fixed in this wave."
+    }
+  ],
+  "fixed": []
+}

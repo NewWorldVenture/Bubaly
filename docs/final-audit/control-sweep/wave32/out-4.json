@@ -1,0 +1,39 @@
+{
+ "file": "components/marketplace/save-button.tsx",
+ "test": "tests/the-marketplace-heart-saves-a-listing-for-the-member-and-removes-it-again.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1B40CF2DB6F4",
+   "status": "defect",
+   "it": "CONTROL-1B40CF2DB6F4 the empty heart is named \"Save this listing\", and pressing it saves the listing for the member who pressed and then reads \"Remove from saved\"",
+   "note": "Mapped to the one <button type=\"button\" onClick={toggle} disabled={pending}> at line 29 of the current source (line 27 on 2026-09-12; only the aria-label moved to the catalogue since). Mounted on five pages: /marketplace (AI picks), /marketplace/alerts, /marketplace/following, /marketplace/item/[id] and /marketplace/saved; the first test pins each mount line. The REAL SaveButton is rendered and clicked against the REAL toggleSaveAction writing to an in-memory database; only module boundaries are mocked. The committed tests drive the button and assert: the action is called once with the listing id; the member's own marketplace_saves row is written (and a sibling's and another household's are untouched); the heart then reads \"Remove from saved\", aria-pressed, filled, both before and after the page's re-render; the reverse press removes only that row; disabled + aria-busy while in flight and a second press starts nothing; a refused save and a failed removal put the heart back and toast the server's sentence; a retry after a failure saves; the listing page's className is merged; German name and German refusal. The Heart icon inside is decorative (the button's only child, no handler). Three real defects were found on this control (see defects); the tests that would encode them were left out of the first commit. Observation, not counted as a defect: on the listing page the caller's className (text-muted, border-border) wins over the saved colours in twMerge, so a saved heart there is a filled grey heart on a rose tint rather than a rose one."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The heart never follows the page, and it ignores the server's answer, so it can show the opposite of what is stored. /marketplace/alerts draws a listing once under EACH alert it matches, each with its own heart. After the member saves from one, the page re-renders every heart with saved=true, but the other heart keeps the value it mounted with and still reads \"Save this listing\". toggleSaveAction is a blind flip, so pressing that heart DELETES the save while the heart fills in and reads \"Remove from saved\"; the listing is then missing from /marketplace/saved while both hearts say it is saved. The same happens on any page drawn before the listing was saved or unsaved in another tab or on another device.",
+   "evidence": "components/marketplace/save-button.tsx:13 `const [saved, setSaved] = useState(initial)` (a later `saved` prop is never read) and :23-24 `const res = await toggleSaveAction(listingId); if (!res.ok) {...}` (res.saved is never read). app/(app)/marketplace/actions.ts:56-88 flips whatever row exists and returns { ok: true, saved }. app/(app)/marketplace/alerts/page.tsx:100-143 maps alerts, then matches.slice(0, 12), to <SaveButton listingId={l.id} saved={savedIds.has(l.id)} />. Reproduced with the real component and real action: mount with saved=false, save the listing through the action (the other heart), re-render with saved=true: the button is still named \"Save this listing\"; clicking it returns { ok: true, saved: false }, the member's row is gone, and the button reads \"Remove from saved\" with aria-pressed=true."
+  },
+  {
+   "summary": "A save or removal whose call never answers (connection dropped, session gone) is lost: the promise rejects out of the transition, so the heart stays flipped over nothing saved and no message says what failed. In React 19 a rejection inside an async transition goes to the nearest error boundary, so the member can instead be shown the route's error page for tapping a heart while offline.",
+   "evidence": "components/marketplace/save-button.tsx:22-25: `startTransition(async () => { const res = await toggleSaveAction(listingId); ... })` has no try/catch. Reproduced: with toggleSaveAction rejecting TypeError('Failed to fetch'), the rejection escapes the transition, useToast().error is never called, and the heart still reads \"Remove from saved\" (aria-pressed=true) with no marketplace_saves row."
+  },
+  {
+   "summary": "Minor accessibility (recorded, not fixed): the toggle changes its name AND sets aria-pressed, so a saved listing is announced as \"Remove from saved, toggle button, pressed\". ARIA's button pattern says a toggle's label should not change with its state (or aria-pressed should be dropped when it does). The committed tests assert the name and the pressed state the component sets, each on its own; they do not assert the announcement.",
+   "evidence": "components/marketplace/save-button.tsx:33-34: aria-label={saved ? t('uiText.removeFromSaved') : t('uiText.saveThisListing')} beside aria-pressed={saved}."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The heart now follows the page and the server's answer. It shows a press until the page re-renders it and then takes the page's `saved`, so a listing's second heart on /marketplace/alerts reads \"Remove from saved\" once the first has saved it. It rests on what toggleSaveAction answered, and when that is the opposite of what was asked (a heart drawn before the listing was saved in another tab) it asks once more, so \"Save this listing\" ends with the listing saved and the heart filled. A press that fails falls back to what the server, or the page, last said. Six tests fail before the fix and pass after.",
+   "commit": "f95f15d47c59ef9670ba5f6d625e86f547edcdf8"
+  },
+  {
+   "summary": "A save or removal whose call rejects (connection dropped) is caught: the heart goes back and a toast says \"Could not save that listing. Check your connection and try again.\" (or the removal sentence), from saveButton.couldNotSave / saveButton.couldNotRemove added to all seven catalogues with real translations. Next's own redirect signal (a session that has ended) is rethrown with unstable_rethrow rather than told as a connection problem. Eight tests fail before the fix and pass after (two English, six per-language); one more guards the rethrow.",
+   "commit": "f95f15d47c59ef9670ba5f6d625e86f547edcdf8"
+  }
+ ],
+ "notes": "tests_passed is the file's count after the fix commit (8 in the test-only commit 2c6005908, 24 after the fix commit). Verified in TZ=UTC, America/Los_Angeles and Asia/Tokyo; eslint and a scoped tsc are clean. Pre-existing and not caused by this work: tests/mobile-assistant-i18n.test.ts 'is reproducibly generated...' already fails at e217484d9, the commit this branch started from, because mobile/src/lib/assistant-messages.json carries an older de-DE mobileAssistant.timedOut than lib/i18n/messages/de-DE.json. It is in mobile/, outside this step's files, so it was left alone. Not fixed (minor a11y, recorded): the toggle changes its name and also sets aria-pressed."
+}

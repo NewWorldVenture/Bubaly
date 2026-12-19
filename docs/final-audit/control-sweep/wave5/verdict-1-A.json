@@ -1,0 +1,216 @@
+{
+ "CONTROL-10A39FE2AF5F": {
+  "verdict": "concern",
+  "reason": "The busy state is sampled only before the first await (the gated projection), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setProjecting(false) ahead of the read-back would still pass."
+ },
+ "CONTROL-BB394A2DEE9C": {
+  "verdict": "sound"
+ },
+ "CONTROL-9DCDD628E698": {
+  "verdict": "sound"
+ },
+ "CONTROL-53C345587701": {
+  "verdict": "sound"
+ },
+ "CONTROL-13F05F85B862": {
+  "verdict": "sound"
+ },
+ "CONTROL-FABF204EC18B": {
+  "verdict": "sound"
+ },
+ "CONTROL-34F7C6F4C90C": {
+  "verdict": "sound"
+ },
+ "CONTROL-A5C7B94A2912": {
+  "verdict": "sound"
+ },
+ "CONTROL-913BCA7CB2E8": {
+  "verdict": "sound"
+ },
+ "CONTROL-85859FBA2A18": {
+  "verdict": "sound"
+ },
+ "CONTROL-D38330D1B479": {
+  "verdict": "sound"
+ },
+ "CONTROL-41B72872318C": {
+  "verdict": "concern",
+  "reason": "The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+ },
+ "CONTROL-1001FA0B2281": {
+  "verdict": "concern",
+  "reason": "The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+ },
+ "CONTROL-9DF5AAE953E8": {
+  "verdict": "sound"
+ },
+ "CONTROL-E40452E623D9": {
+  "verdict": "sound"
+ },
+ "CONTROL-071EE843A270": {
+  "verdict": "sound"
+ },
+ "CONTROL-37A611DDC902": {
+  "verdict": "sound"
+ },
+ "CONTROL-80609A3DBEDE": {
+  "verdict": "sound"
+ },
+ "CONTROL-EB8F79B0E874": {
+  "verdict": "sound"
+ },
+ "CONTROL-C3DA66AB33AE": {
+  "verdict": "sound"
+ },
+ "CONTROL-24322D1C91C4": {
+  "verdict": "concern",
+  "reason": "The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+ },
+ "CONTROL-D83578FCF2E2": {
+  "verdict": "sound"
+ },
+ "CONTROL-D08DE5FAC586": {
+  "verdict": "sound"
+ },
+ "CONTROL-948FAB4BEF8C": {
+  "verdict": "sound"
+ },
+ "CONTROL-FC79FD1B200D": {
+  "verdict": "sound"
+ },
+ "CONTROL-2DC00A9C62CD": {
+  "verdict": "sound"
+ },
+ "CONTROL-A8EC2365A6A5": {
+  "verdict": "sound"
+ },
+ "CONTROL-E037234E0F52": {
+  "verdict": "concern",
+  "reason": "The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+ },
+ "CONTROL-73D82E22610D": {
+  "verdict": "sound"
+ },
+ "CONTROL-4F2F3F69EAD9": {
+  "verdict": "sound"
+ },
+ "CONTROL-53096A330025": {
+  "verdict": "sound"
+ },
+ "CONTROL-0DF6BC73A0B4": {
+  "verdict": "sound"
+ },
+ "CONTROL-2A2F8F62BF76": {
+  "verdict": "sound"
+ },
+ "CONTROL-C3D30C1BCBE0": {
+  "verdict": "sound"
+ },
+ "CONTROL-04472AA0778E": {
+  "verdict": "sound"
+ },
+ "CONTROL-88935765ED78": {
+  "verdict": "sound"
+ },
+ "CONTROL-82217A9D54CC": {
+  "verdict": "sound"
+ },
+ "CONTROL-0B679838E6CA": {
+  "verdict": "sound"
+ },
+ "CONTROL-2DB39BB12B73": {
+  "verdict": "sound"
+ },
+ "CONTROL-2653676D7689": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F89A1BA30AF": {
+  "verdict": "sound"
+ },
+ "CONTROL-0A8E54226D7D": {
+  "verdict": "sound"
+ },
+ "CONTROL-2D9192D3BA24": {
+  "verdict": "sound"
+ },
+ "CONTROL-9B5F11336D0F": {
+  "verdict": "sound"
+ },
+ "CONTROL-C4E1F8D61BBD": {
+  "verdict": "sound"
+ },
+ "CONTROL-E178CD189FD5": {
+  "verdict": "sound"
+ },
+ "CONTROL-F63D73FCF797": {
+  "verdict": "sound"
+ },
+ "CONTROL-2D1195A7A14C": {
+  "verdict": "sound"
+ },
+ "CONTROL-53D74D864F44": {
+  "verdict": "sound",
+  "reason": "Submit and saved fields are asserted; the loading/disabled-while-pending state is unobservable in this harness (useTransition always reports false), as the input note says."
+ },
+ "CONTROL-FDDE14E5B7D5": {
+  "verdict": "sound"
+ },
+ "CONTROL-726BA5CBDB61": {
+  "verdict": "sound"
+ },
+ "CONTROL-2D58D1358AD7": {
+  "verdict": "sound"
+ },
+ "CONTROL-16375C7416E0": {
+  "verdict": "sound"
+ },
+ "CONTROL-60F92D40C773": {
+  "verdict": "sound"
+ },
+ "CONTROL-5496206AE43E": {
+  "verdict": "sound"
+ },
+ "CONTROL-DF7CEDAB8D06": {
+  "verdict": "sound",
+  "reason": "Effect asserted through the request and saved members; the chip's visible on/off styling is not asserted."
+ },
+ "CONTROL-184EECAE508E": {
+  "verdict": "sound"
+ },
+ "CONTROL-553608CB6373": {
+  "verdict": "sound"
+ },
+ "CONTROL-63B6572C05B4": {
+  "verdict": "sound"
+ },
+ "CONTROL-566D582678BC": {
+  "verdict": "sound"
+ },
+ "CONTROL-36FA746B5D42": {
+  "verdict": "sound"
+ },
+ "CONTROL-1DAB75B6B041": {
+  "verdict": "sound"
+ },
+ "CONTROL-1827358ECA4E": {
+  "verdict": "sound"
+ },
+ "CONTROL-BE4A3A7C8394": {
+  "verdict": "sound"
+ },
+ "CONTROL-CBB764F111F6": {
+  "verdict": "sound"
+ },
+ "CONTROL-64B487580618": {
+  "verdict": "sound"
+ },
+ "CONTROL-ACE9E3EFBAF6": {
+  "verdict": "sound"
+ },
+ "CONTROL-864A50FE0D60": {
+  "verdict": "sound"
+ },
+ "CONTROL-1464F69DCBDB": {
+  "verdict": "sound"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "file": "components/admin/send-campaign-button.tsx",
+ "test": "tests/the-send-campaign-button-counts-who-an-email-campaign-reaches-asks-first-and-sends-it.test.ts",
+ "tests_passed": 19,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-BA0CF6BDB68D",
+   "status": "defect",
+   "it": "CONTROL-BA0CF6BDB68D the Send button counts who the campaign reaches, asks with that number, sends it to them, says so and the card then reads sent",
+   "note": "The button (current line 73) is mounted once per draft or failed card of /admin/marketing/email (app/(app)/admin/marketing/email/page.tsx:79). The test renders the REAL button inside the REAL page, with both real route handlers (GET count, POST send), the real lib/marketing/send.ts and customer view over the in-memory database; only the router, window.confirm, the toast, the signed-in user and the provider's HTTP endpoint are stand-ins. 19 passing cases at the test commit (70bc3fa29) drive it: name 'Send', enabled, outside the page's form; GET ?id= for the card's own campaign, the question with the real count (many, one, first 1000 of 1001, finish a capped campaign), POST {id} with its Content-Type, the mail the provider received, the toast, router.refresh() once and the re-read card reading sent with no Send; answering no; disabled + 'Sending…' in flight and a second press sending nothing; the count failing (read fault, offline, deleted campaign, non-admin 403 with the route refusing a direct POST too, signed-out 401); the provider refusing or stopping partway and the second Send reaching only the rest; the send never reaching the server; the disabled prop. Held as defect because of the three real defects below (all fixed in the second commit); the hard-coded English label and the generic accessible name are recorded and not fixed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A send the server refused, stopped partway or could not record does not re-read the page: router.refresh() runs only after a successful answer, so the card keeps reading 'draft' with Send on it although the campaign is now 'failed' (with N already sent) or 'sending'. lib/marketing/send.ts leaves an unrecorded send as 'sending' precisely so 'the console offers no Send for it', and the console went on offering it. The same holds when the campaign went out and the answer could not be read (a gateway timeout page): the toast said 'Network error. Please try again.' over a card still reading draft.",
+   "evidence": "components/admin/send-campaign-button.tsx:59 returns on !res.ok before :64 router.refresh(); :58 res.json() throwing on a non-JSON answer goes to the catch at :65, also with no refresh. Against the unfixed component the four cases 'shows the provider's refusal…', 'says how far a send got when the provider stops it partway…', 'stops being offered when the provider took the mail and the result could not be recorded' and 're-reads the page when the campaign went out and the answer could not be read…' fail with router.refresh called 0 times, the row being failed/sending/sent in the database while the screen still shows the draft card."
+  },
+  {
+   "summary": "The button is neither disabled nor guarded while the recipients are being counted: `busy` is set only after the admin has answered the question, so a double click (or a second press during a slow count, which reads the whole customer view) starts a second count, asks the question a second time and posts a second send. The server refuses the duplicate, so the admin sees 'Could not send campaign.' on top of a campaign that is going out, and the losing request's `finally` re-enables the button while the first send is still in flight.",
+   "evidence": "components/admin/send-campaign-button.tsx:16 `if (busy) return;` against :53 setBusy(true) (after the await fetch at :31 and window.confirm at :45) and :75 disabled={busy || disabled}. Probe on the unfixed component, three presses before the count came back: 3 GETs, 3 confirm dialogs, 3 POSTs, one batch mailed, toasts success ['Sent to 3 recipients.'] and error ['Could not send campaign.', 'Could not send campaign.']. The cases 'is disabled and busy, still reading Send, until the count is back…' and 'pressed twice before the count is back counts once, asks once and sends once' fail before the fix."
+  },
+  {
+   "summary": "With no eligible recipients the button asks 'No eligible recipients were found. Send anyway?' and then ignores the answer: OK and Cancel both send nothing and both toast 'No eligible recipients.' A question whose 'yes' cannot do what it offers.",
+   "evidence": "components/admin/send-campaign-button.tsx:45-51: window.confirm(... t('sendCampaignButton.noRecipientsSendAnyway')) followed by `if (!ok || nothingToSend) { if (nothingToSend) toastError(...); return; }`. The case 'says there are no eligible recipients, asks nothing and sends nothing when the audience is empty' fails before the fix with confirm called once. tests/a-campaign-send-preflight-that-failed-is-not-no-recipients.test.ts:136 pinned the question's text as part of an older control case."
+  },
+  {
+   "summary": "Minor, not fixed (pure hard-coded English): the button's label 'Send' / 'Sending…' and the fallback toast 'Send failed.' are literals, so a non-English admin reads English on the one control of the card. The fallback is unreachable through the real route, which always answers a failure with an error sentence.",
+   "evidence": "components/admin/send-campaign-button.tsx:78 {busy ? 'Sending…' : 'Send'} and :59 json.error ?? 'Send failed.'; every other sentence in the file goes through t()."
+  },
+  {
+   "summary": "Minor a11y, not fixed: every card's button has the same accessible name 'Send' with nothing naming the campaign, so a screen-reader user tabbing the list hears 'Send' once per draft. The confirm dialog names a recipient count but not the campaign either.",
+   "evidence": "components/admin/send-campaign-button.tsx:73-79: no aria-label, and the component is given only `id`; app/(app)/admin/marketing/email/page.tsx:79 <SendCampaignButton id={e.id} /> passes no subject."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Every answered send now re-reads the page (router.refresh() for a refusal, a send stopped partway, a send the provider took but that could not be recorded, and an answer that could not be read), so the card shows failed with 'N sent before it stopped', or sending with no Send, instead of the stale draft. Not when the request got no answer. Tests (fail before, pass after): 'the Send button shows the provider's refusal, and a second Send then reaches everyone', 'the Send button says how far a send got when the provider stops it partway, and a second Send reaches only the rest', 'the Send button stops being offered when the provider took the mail and the result could not be recorded', 'the Send button re-reads the page when the campaign went out and the answer could not be read, so the card reads sent'.",
+   "commit": "abb7300db8d1eb7d55616f2051ccd2b1595f611c"
+  },
+  {
+   "summary": "One press at a time: the button is guarded by a ref and is disabled and aria-busy from the press until it is over (still reading 'Send' while the recipients are counted, 'Sending…' during the send), so a double click counts once, asks once and sends once, with no 'Could not send campaign.' for a duplicate. Tests (fail before, pass after): 'the Send button is disabled and busy, still reading Send, until the count is back and the admin has answered', 'the Send button pressed twice before the count is back counts once, asks once and sends once'.",
+   "commit": "abb7300db8d1eb7d55616f2051ccd2b1595f611c"
+  },
+  {
+   "summary": "An empty audience is said ('No eligible recipients.') and no longer asked about with a 'Send anyway?' whose answer was ignored. Test (fails before, passes after): 'the Send button says there are no eligible recipients, asks nothing and sends nothing when the audience is empty'. tests/a-campaign-send-preflight-that-failed-is-not-no-recipients.test.ts:136, which pinned the question's text, now expects no question. The catalogue key sendCampaignButton.noRecipientsSendAnyway is left in the 7 catalogues, now unused (no new text was needed, so the catalogues were not touched).",
+   "commit": "abb7300db8d1eb7d55616f2051ccd2b1595f611c"
+  }
+ ],
+ "notes": "23 cases pass after the fix commit (19 at the test commit), in UTC, America/Los_Angeles and Asia/Tokyo; eslint and the scoped tsc are clean for the component and both test files. tests/mobile-assistant-i18n.test.ts ('is reproducibly generated…') fails on this branch before and after these commits: mobile/src/lib/assistant-messages.json is stale against the catalogues, which neither commit touches."
+}

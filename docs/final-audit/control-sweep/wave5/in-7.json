@@ -1,0 +1,140 @@
+{
+ "file": "components/home/warranties-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4DB4B2EC8A2D",
+   "desc": "Button at line 55",
+   "then": "          <p className=\"text-sm text-muted\">{t('warrantiesClient.everyWarrantyInOnePlaceCoverage')}</p>\n        </div>\n        <Button onClick={openNew}><Plus className=\"h-4 w-4\" /> {t('warrantiesClient.addWarranty')}</Button>\n      </div>\n\n      <div className=\"grid-stats\">"
+  },
+  {
+   "id": "CONTROL-65EA02466BE8",
+   "desc": "Button at line 65",
+   "then": "\n      {warranties.length === 0 ? (\n        <EmptyState icon={Shield} title={t('warrantiesClient.noWarrantiesYet')} description={tr('warrantiesClient.addYourFirstWarrantySo')} action={<Button onClick={openNew}><Plus className=\"h-4 w-4\" /> {t('warrantiesClient.addWarranty')}</Button>} />\n      ) : (\n        <div className=\"grid gap-3 md:grid-cols-2\">\n          {warranties.map((w) => {"
+  },
+  {
+   "id": "CONTROL-DA52EEF9198A",
+   "desc": "a at line 89",
+   "then": "                {/* One-tap claim row */}\n                <div className=\"mt-3 flex flex-wrap gap-2\">\n                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.callToClaim')}</a>}\n                  {w.claim_url && <a href={w.claim_url} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.fileClaim')}</a>}\n                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.email')}</a>}\n                  {w.document_id && <span className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs text-muted\"><FileText className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.docAttached')}</span>}"
+  },
+  {
+   "id": "CONTROL-474401B8525A",
+   "desc": "a at line 90",
+   "then": "                <div className=\"mt-3 flex flex-wrap gap-2\">\n                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.callToClaim')}</a>}\n                  {w.claim_url && <a href={w.claim_url} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.fileClaim')}</a>}\n                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.email')}</a>}\n                  {w.document_id && <span className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs text-muted\"><FileText className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.docAttached')}</span>}\n                </div>"
+  },
+  {
+   "id": "CONTROL-46F0A9A917F6",
+   "desc": "ExternalLink at line 90",
+   "then": "                <div className=\"mt-3 flex flex-wrap gap-2\">\n                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.callToClaim')}</a>}\n                  {w.claim_url && <a href={w.claim_url} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.fileClaim')}</a>}\n                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.email')}</a>}\n                  {w.document_id && <span className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs text-muted\"><FileText className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.docAttached')}</span>}\n                </div>"
+  },
+  {
+   "id": "CONTROL-19A4E398B872",
+   "desc": "a at line 91",
+   "then": "                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.callToClaim')}</a>}\n                  {w.claim_url && <a href={w.claim_url} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.fileClaim')}</a>}\n                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.email')}</a>}\n                  {w.document_id && <span className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs text-muted\"><FileText className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.docAttached')}</span>}\n                </div>\n"
+  },
+  {
+   "id": "CONTROL-63B1F6FF9DF3",
+   "desc": "button at line 96",
+   "then": "\n                <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                  <button onClick={() => openEdit(w)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.edit')}</button>\n                  <button onClick={() => start(async () => { await deleteWarrantyAction(w.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.delete')}</button>\n                </div>\n              </Card>"
+  },
+  {
+   "id": "CONTROL-DA211F29204A",
+   "desc": "button at line 97",
+   "then": "                <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                  <button onClick={() => openEdit(w)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.edit')}</button>\n                  <button onClick={() => start(async () => { await deleteWarrantyAction(w.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('warrantiesClient.delete')}</button>\n                </div>\n              </Card>\n            );"
+  },
+  {
+   "id": "CONTROL-D96B4CB35967",
+   "desc": "Modal at line 105",
+   "then": "      )}\n\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit warranty' : 'Add warranty'}>\n        <form action={submit} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <Field label={t('warrantiesClient.name')}><Input name=\"name\" required defaultValue={editing?.name ?? ''} placeholder={t('warrantiesClient.lgFridgeExtendedWarranty')} /></Field>"
+  },
+  {
+   "id": "CONTROL-6BD5C18DA86A",
+   "desc": "form at line 106",
+   "then": "\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit warranty' : 'Add warranty'}>\n        <form action={submit} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <Field label={t('warrantiesClient.name')}><Input name=\"name\" required defaultValue={editing?.name ?? ''} placeholder={t('warrantiesClient.lgFridgeExtendedWarranty')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C06ADE769E08",
+   "desc": "input at line 107",
+   "then": "      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit warranty' : 'Add warranty'}>\n        <form action={submit} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <Field label={t('warrantiesClient.name')}><Input name=\"name\" required defaultValue={editing?.name ?? ''} placeholder={t('warrantiesClient.lgFridgeExtendedWarranty')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder={t('warrantiesClient.lgAsurion')} /></Field>"
+  },
+  {
+   "id": "CONTROL-11B31538279A",
+   "desc": "Input at line 108",
+   "then": "        <form action={submit} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <Field label={t('warrantiesClient.name')}><Input name=\"name\" required defaultValue={editing?.name ?? ''} placeholder={t('warrantiesClient.lgFridgeExtendedWarranty')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder={t('warrantiesClient.lgAsurion')} /></Field>\n            <Field label={t('warrantiesClient.type')}>"
+  },
+  {
+   "id": "CONTROL-ACA14435276E",
+   "desc": "Input at line 110",
+   "then": "          <Field label={t('warrantiesClient.name')}><Input name=\"name\" required defaultValue={editing?.name ?? ''} placeholder={t('warrantiesClient.lgFridgeExtendedWarranty')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder={t('warrantiesClient.lgAsurion')} /></Field>\n            <Field label={t('warrantiesClient.type')}>\n              <Select name=\"warranty_type\" defaultValue={editing?.warranty_type ?? 'manufacturer'}>\n                <option value=\"manufacturer\">{t('warrantiesClient.manufacturer')}</option>"
+  },
+  {
+   "id": "CONTROL-E2A9294890AC",
+   "desc": "Select at line 112",
+   "then": "            <Field label={t('warrantiesClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder={t('warrantiesClient.lgAsurion')} /></Field>\n            <Field label={t('warrantiesClient.type')}>\n              <Select name=\"warranty_type\" defaultValue={editing?.warranty_type ?? 'manufacturer'}>\n                <option value=\"manufacturer\">{t('warrantiesClient.manufacturer')}</option>\n                <option value=\"extended\">{t('warrantiesClient.extended')}</option>\n                <option value=\"home_warranty\">{t('warrantiesClient.homeWarranty')}</option>"
+  },
+  {
+   "id": "CONTROL-87B10481DE80",
+   "desc": "Select at line 121",
+   "then": "          </div>\n          <Field label={t('warrantiesClient.linkedAsset')}>\n            <Select name=\"asset_id\" defaultValue={editing?.asset_id ?? ''}>\n              <option value=\"\">{t('warrantiesClient.none')}</option>\n              {assets.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-CDC6266B8BE8",
+   "desc": "Input at line 127",
+   "then": "          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>\n            <Field label={t('warrantiesClient.status')}>\n              <Select name=\"status\" defaultValue={editing?.status ?? 'active'}>\n                <option value=\"active\">{t('warrantiesClient.active')}</option>"
+  },
+  {
+   "id": "CONTROL-C3FA51CA8318",
+   "desc": "Select at line 129",
+   "then": "            <Field label={t('warrantiesClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>\n            <Field label={t('warrantiesClient.status')}>\n              <Select name=\"status\" defaultValue={editing?.status ?? 'active'}>\n                <option value=\"active\">{t('warrantiesClient.active')}</option>\n                <option value=\"expired\">{t('warrantiesClient.expired')}</option>\n                <option value=\"claimed\">{t('warrantiesClient.claimed')}</option>"
+  },
+  {
+   "id": "CONTROL-DD23D5F0C503",
+   "desc": "Input at line 138",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.starts')}><Input type=\"date\" name=\"starts_on\" defaultValue={editing?.starts_on ?? ''} /></Field>\n            <Field label={t('warrantiesClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8F7865CCE167",
+   "desc": "Input at line 139",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.starts')}><Input type=\"date\" name=\"starts_on\" defaultValue={editing?.starts_on ?? ''} /></Field>\n            <Field label={t('warrantiesClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.cost')}><Input type=\"number\" step=\"0.01\" name=\"cost\" defaultValue={editing?.cost ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-158A0ABB10E5",
+   "desc": "Input at line 142",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('warrantiesClient.cost')}><Input type=\"number\" step=\"0.01\" name=\"cost\" defaultValue={editing?.cost ?? ''} /></Field>\n            <Field label={t('warrantiesClient.billing')}>\n              <Select name=\"premium_period\" defaultValue={editing?.premium_period ?? 'one_time'}>\n                <option value=\"one_time\">One-time</option>"
+  },
+  {
+   "id": "CONTROL-0DABF58DAFC9",
+   "desc": "Select at line 144",
+   "then": "            <Field label={t('warrantiesClient.cost')}><Input type=\"number\" step=\"0.01\" name=\"cost\" defaultValue={editing?.cost ?? ''} /></Field>\n            <Field label={t('warrantiesClient.billing')}>\n              <Select name=\"premium_period\" defaultValue={editing?.premium_period ?? 'one_time'}>\n                <option value=\"one_time\">One-time</option>\n                <option value=\"monthly\">{t('warrantiesClient.monthly')}</option>\n                <option value=\"annual\">{t('warrantiesClient.annual')}</option>"
+  },
+  {
+   "id": "CONTROL-1FE12C1735BB",
+   "desc": "Textarea at line 151",
+   "then": "            </Field>\n          </div>\n          <Field label={t('warrantiesClient.coverage')}><Textarea name=\"coverage\" rows={2} defaultValue={editing?.coverage ?? ''} placeholder={tr('warrantiesClient.whatsCoveredDeductibles')} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('warrantiesClient.claimPhone')}><Input name=\"claim_phone\" defaultValue={editing?.claim_phone ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimUrl')}><Input name=\"claim_url\" defaultValue={editing?.claim_url ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-45C0FB022FA4",
+   "desc": "Input at line 153",
+   "then": "          <Field label={t('warrantiesClient.coverage')}><Textarea name=\"coverage\" rows={2} defaultValue={editing?.coverage ?? ''} placeholder={tr('warrantiesClient.whatsCoveredDeductibles')} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('warrantiesClient.claimPhone')}><Input name=\"claim_phone\" defaultValue={editing?.claim_phone ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimUrl')}><Input name=\"claim_url\" defaultValue={editing?.claim_url ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimEmail')}><Input name=\"claim_email\" defaultValue={editing?.claim_email ?? ''} /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-CD87F45E572B",
+   "desc": "Input at line 154",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('warrantiesClient.claimPhone')}><Input name=\"claim_phone\" defaultValue={editing?.claim_phone ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimUrl')}><Input name=\"claim_url\" defaultValue={editing?.claim_url ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimEmail')}><Input name=\"claim_email\" defaultValue={editing?.claim_email ?? ''} /></Field>\n          </div>\n          <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-F8F8DA5B17FD",
+   "desc": "Input at line 155",
+   "then": "            <Field label={t('warrantiesClient.claimPhone')}><Input name=\"claim_phone\" defaultValue={editing?.claim_phone ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimUrl')}><Input name=\"claim_url\" defaultValue={editing?.claim_url ?? ''} /></Field>\n            <Field label={t('warrantiesClient.claimEmail')}><Input name=\"claim_email\" defaultValue={editing?.claim_email ?? ''} /></Field>\n          </div>\n          <div className=\"flex justify-end gap-2 pt-1\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('warrantiesClient.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-4F1935BA1DD0",
+   "desc": "Button at line 158",
+   "then": "          </div>\n          <div className=\"flex justify-end gap-2 pt-1\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('warrantiesClient.cancel')}</Button>\n            <Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add warranty'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-FB6A211874B7",
+   "desc": "Button at line 159",
+   "then": "          <div className=\"flex justify-end gap-2 pt-1\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('warrantiesClient.cancel')}</Button>\n            <Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add warranty'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

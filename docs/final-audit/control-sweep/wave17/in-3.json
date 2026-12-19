@@ -1,0 +1,35 @@
+{
+ "file": "components/admin/report-moderation.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AEFC98047593",
+   "desc": "button at line 30",
+   "then": "    <div className=\"mt-2 space-y-2\">\n      {status === 'open' && (\n        <button onClick={() => run(() => startReviewAction(id))} disabled={pending}\n          className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-medium transition hover:bg-elevated disabled:opacity-50\">\n          <Eye className=\"h-3 w-3\" /> {t('reportModeration.startReview')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-3AE0B02D1DCE",
+   "desc": "textarea at line 35",
+   "then": "        </button>\n      )}\n      <textarea value={resolution} onChange={(e) => setResolution(e.target.value)} rows={2}\n        placeholder={t('reportModeration.resolutionNoteOptional')}\n        className=\"w-full rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs outline-none focus:border-brand\" />\n      <label className=\"flex items-center gap-1.5 text-xs text-muted\">"
+  },
+  {
+   "id": "CONTROL-4CB5C5253934",
+   "desc": "label at line 38",
+   "then": "        placeholder={t('reportModeration.resolutionNoteOptional')}\n        className=\"w-full rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs outline-none focus:border-brand\" />\n      <label className=\"flex items-center gap-1.5 text-xs text-muted\">\n        <input type=\"checkbox\" checked={withdraw} onChange={(e) => setWithdraw(e.target.checked)} /> {t('reportModeration.withdrawTheListingWhenActioning')}\n      </label>\n      <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-6C3903C29416",
+   "desc": "input at line 39",
+   "then": "        className=\"w-full rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs outline-none focus:border-brand\" />\n      <label className=\"flex items-center gap-1.5 text-xs text-muted\">\n        <input type=\"checkbox\" checked={withdraw} onChange={(e) => setWithdraw(e.target.checked)} /> {t('reportModeration.withdrawTheListingWhenActioning')}\n      </label>\n      <div className=\"flex flex-wrap gap-2\">\n        <button onClick={() => run(() => resolveReportAction({ id, status: 'actioned', resolution, withdrawListing: withdraw }))} disabled={pending}"
+  },
+  {
+   "id": "CONTROL-86E4FEE1D9F1",
+   "desc": "button at line 42",
+   "then": "      </label>\n      <div className=\"flex flex-wrap gap-2\">\n        <button onClick={() => run(() => resolveReportAction({ id, status: 'actioned', resolution, withdrawListing: withdraw }))} disabled={pending}\n          className=\"inline-flex items-center gap-1 rounded-lg bg-rose-500/90 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-rose-500 disabled:opacity-50\">\n          {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <ShieldX className=\"h-3 w-3\" />} {t('reportModeration.action')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-8890E61C11C0",
+   "desc": "button at line 46",
+   "then": "          {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <ShieldX className=\"h-3 w-3\" />} {t('reportModeration.action')}\n        </button>\n        <button onClick={() => run(() => resolveReportAction({ id, status: 'dismissed', resolution }))} disabled={pending}\n          className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-medium transition hover:bg-elevated disabled:opacity-50\">\n          <ShieldCheck className=\"h-3 w-3\" /> {t('reportModeration.dismiss')}\n        </button>"
+  }
+ ]
+}

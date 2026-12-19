@@ -1,0 +1,183 @@
+{
+ "file": "components/auto/vehicles-client.tsx",
+ "test": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-80BA1BAE7DC3",
+   "status": "covered",
+   "it": "CONTROL-80BA1BAE7DC3 the Add vehicle button opens a blank Add vehicle dialog, even after an edit was open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7633F6900846",
+   "status": "covered",
+   "it": "CONTROL-7633F6900846 with no cars yet the empty state says so and its own Add vehicle button opens the Add vehicle dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DEE82CB9266F",
+   "status": "covered",
+   "it": "CONTROL-DEE82CB9266F the Edit button on a car opens the Edit vehicle dialog filled with that car",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8CA8E7AE1DDA",
+   "status": "defect",
+   "it": "CONTROL-8CA8E7AE1DDA the Delete button on a car deletes that car, and shows the reason when the delete is refused",
+   "note": "Deletes on one tap with no confirmation; the delete also blanks VIN, plate and notes for good. The it drives the button and asserts the action argument and the refusal message."
+  },
+  {
+   "id": "CONTROL-19EAB4856909",
+   "status": "covered",
+   "it": "CONTROL-19EAB4856909 the dialog is titled for what it does, and closing it takes it off the screen without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6C627D71364E",
+   "status": "defect",
+   "it": "CONTROL-6C627D71364E submitting the form saves a new car once with everything typed and closes the dialog, and a refused save keeps it open and says why",
+   "note": "Save posts and closes correctly, but a refused save shows its reason on the page BEHIND the open dialog, and the message stays after Cancel. Also the form sends no trim or purchase_date, so the action nulls both on every edit."
+  },
+  {
+   "id": "CONTROL-9F23B3AC0BB3",
+   "status": "covered",
+   "it": "CONTROL-9F23B3AC0BB3 an edit carries the id of the car being edited so the save updates it, and a new car carries none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6EB8D3B83AED",
+   "status": "covered",
+   "it": "CONTROL-6EB8D3B83AED the Year box is a number box and sends the year typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B125B8C4EAFF",
+   "status": "covered",
+   "it": "CONTROL-B125B8C4EAFF the Make box sends the make typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-98B21F450C8E",
+   "status": "covered",
+   "it": "CONTROL-98B21F450C8E the Model box sends the model typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-67938EA81F41",
+   "status": "covered",
+   "it": "CONTROL-67938EA81F41 the Nickname box sends the nickname typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AF741C11353E",
+   "status": "covered",
+   "it": "CONTROL-AF741C11353E the Color box sends the colour typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-57309573F047",
+   "status": "covered",
+   "it": "CONTROL-57309573F047 the License plate box sends the plate typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC89D4812D9B",
+   "status": "covered",
+   "it": "CONTROL-AC89D4812D9B the Plate state box takes two letters and sends the state typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ADF8DF5A64BD",
+   "status": "covered",
+   "it": "CONTROL-ADF8DF5A64BD the VIN box sends the VIN typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E01C8E4F7B2C",
+   "status": "covered",
+   "it": "CONTROL-E01C8E4F7B2C the Body type list offers every body type and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-085B97071AD5",
+   "status": "covered",
+   "it": "CONTROL-085B97071AD5 the Fuel list offers every fuel and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4829B2A23C12",
+   "status": "covered",
+   "it": "CONTROL-4829B2A23C12 the Mileage box is a number box and sends the mileage typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2B0998054208",
+   "status": "covered",
+   "it": "CONTROL-2B0998054208 the Primary driver list offers no one or any family member and sends the member picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E784E582831",
+   "status": "covered",
+   "it": "CONTROL-2E784E582831 the Status list offers Active, Sold and Stored and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8E860ACB859",
+   "status": "covered",
+   "it": "CONTROL-C8E860ACB859 the Notes box sends the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-90570E7234A9",
+   "status": "covered",
+   "it": "CONTROL-90570E7234A9 the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D0899B32EA4",
+   "status": "covered",
+   "it": "CONTROL-4D0899B32EA4 the Add or Save button is the form submit and is busy and disabled while the save is in flight",
+   "note": "Submit button; type=submit, busy and disabled in flight. Its Add/Save text is hard-coded English (recorded, not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Delete on a vehicle card acts on one tap with no confirmation",
+   "evidence": "components/auto/vehicles-client.tsx:62 onClick={() => start(async () => { await run(() => deleteVehicleAction(v.id)); })}; softDelete scrubs vin, license_plate and notes (SCRUBBED_ON_DELETE in app/(app)/dashboard/auto/actions.ts), so it cannot be undone. Sibling insurance-client and registration-client ask through useConfirm."
+  },
+  {
+   "summary": "A refused save is reported behind the open dialog, and the message outlives the dialog",
+   "evidence": "<ActionError> is rendered only at the top of the page (line 35) while the Modal (a portal with a scrim) stays open; nothing calls clear() on open/close, so after Cancel the page still says \"Could not save that vehicle.\" and a failed delete message shows while a later dialog is open."
+  },
+  {
+   "summary": "Editing a vehicle wipes its trim and purchase date",
+   "evidence": "saveVehicleAction writes trim: str(fd,\"trim\") and purchase_date: str(fd,\"purchase_date\") on every save, and the form has neither field, so any stored value becomes null on an edit. No screen in the app sets them today, so this only bites imported/seeded rows."
+  },
+  {
+   "summary": "Hard-coded English and raw values (not fixed)",
+   "evidence": "Submit button text \"Save\"/\"Add\", the \"mi\" unit, the \"Member\" fallback and the \"VIN\" label are literals; the status badge and the body/fuel options show the raw stored value (\"active\", \"suv\") rather than a translated label."
+  },
+  {
+   "summary": "Editing a car whose primary driver is no longer an active member silently clears the driver (not fixed)",
+   "evidence": "The Primary driver select lists only active members; a stored id with no option falls back to the first option \"—\" in the browser and posts \"\"."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delete on a vehicle card now asks first (useConfirm, confirm.deleteNamed with the car name, confirm.cannotBeUndone)",
+   "commit": "a46923111"
+  },
+  {
+   "summary": "A refused save is shown inside the open dialog, once, and opening or closing the dialog clears a stale message",
+   "commit": "a46923111"
+  },
+  {
+   "summary": "An edit sends back the stored trim and purchase date (hidden inputs) so the save no longer blanks them",
+   "commit": "a46923111"
+  }
+ ],
+ "tests_passed_after_fix": 28
+}

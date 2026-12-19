@@ -1,0 +1,106 @@
+{
+ "file": "components/admin/stripe-setup-form.tsx",
+ "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+ "tests_passed": 19,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9B28CB623C45",
+   "status": "covered",
+   "it": "the form submits the whole Stripe setup to saveStripeSettingsAction and the screen shows it saved",
+   "note": "current line 79; submit sends every field, success toast, router.refresh; refusal path in 'the form shows the server refusal and does not refresh when the save is refused'"
+  },
+  {
+   "id": "CONTROL-A9A5614F8C7A",
+   "status": "covered",
+   "it": "the \"Charge the service fee\" checkbox is labelled and turning it off saves enabled: false",
+   "note": "current line 82; label wraps the checkbox and carries its accessible name"
+  },
+  {
+   "id": "CONTROL-1DAC259EA4ED",
+   "status": "covered",
+   "it": "the \"Charge the service fee\" checkbox is labelled and turning it off saves enabled: false",
+   "note": "current line 83; off->false asserted, and on->true in 'the checkbox turns charging on when it was off'"
+  },
+  {
+   "id": "CONTROL-9D5EA5D31F54",
+   "status": "defect",
+   "it": "the service fee field takes dollars and saves them as cents",
+   "note": "current line 93; located by its label (htmlFor=id), 1.25 -> 125 cents, negative refused. Defect: the required field left blank is saved as a $0 fee (Number('') === 0)"
+  },
+  {
+   "id": "CONTROL-ADDD8FC23E44",
+   "status": "covered",
+   "it": "the Stripe Price ID field saves the typed price id",
+   "note": "current line 99; cleared -> null also asserted"
+  },
+  {
+   "id": "CONTROL-51E9A3047B78",
+   "status": "covered",
+   "it": "the publishable key field saves the typed key",
+   "note": "current line 106"
+  },
+  {
+   "id": "CONTROL-ED009170B9AF",
+   "status": "covered",
+   "it": "the Connect platform account ID field saves the typed account",
+   "note": "current line 109"
+  },
+  {
+   "id": "CONTROL-FBCED31C048F",
+   "status": "covered",
+   "it": "the secret key field is a password field, sends the typed key, and is emptied on screen after the save",
+   "note": "current line 112; blank keeps saved key (null) asserted separately. Hint/placeholder text is hard-coded English (recorded)"
+  },
+  {
+   "id": "CONTROL-46059BBF1BDF",
+   "status": "covered",
+   "it": "the webhook signing secret field is a password field, sends the typed secret, and is emptied on screen after the save",
+   "note": "current line 115. Hint text is hard-coded English (recorded)"
+  },
+  {
+   "id": "CONTROL-7DDB9BB9DCCC",
+   "status": "defect",
+   "it": "the Save Stripe Setup button is the form submit and is disabled while the save runs",
+   "note": "current line 120; type=submit inside the form, disabled while pending. Defect: if the server action rejects (offline/redeploy) the button stays on 'Saving…' disabled forever with no error"
+  },
+  {
+   "id": "CONTROL-24C6AAAC4A2C",
+   "status": "defect",
+   "it": "the Test connection button checks the saved key and shows the connected mode and currencies",
+   "note": "current line 123; disabled while running, result line shown, refusal shown. Defect: if the action rejects the spinner never stops, the button stays disabled and nothing is shown"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Save stuck on 'Saving…' with no error when saveStripeSettingsAction rejects",
+   "evidence": "components/admin/stripe-setup-form.tsx save(): setSaving(true); const res = await saveStripeSettingsAction(...); setSaving(false) — no try/finally, a rejected server-action call leaves saving=true and no toast"
+  },
+  {
+   "summary": "Test connection spinner never stops and nothing is shown when testStripeConnectionAction rejects",
+   "evidence": "testConnection(): setTesting(true); await testStripeConnectionAction(); setTesting(false) — no try/catch"
+  },
+  {
+   "summary": "A blank service fee (a required field) is saved as $0.00",
+   "evidence": "save(): Number(feeDollars) with feeDollars '' is 0, which passes the isFinite/>=0 check and saves serviceFeeCents 0"
+  },
+  {
+   "summary": "Hard-coded English on the form",
+   "evidence": "'Saving…', the secret/webhook hints ('Saved — leave blank to keep.', 'Using env STRIPE_SECRET_KEY — enter to override.', 'Not set.'), the '•••••••• saved' placeholder, and the 'Connected · LIVE/test mode · N settlement currencies' result line bypass t()"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Save Stripe Setup no longer sticks on 'Saving…' when the action cannot reach the server; it shows 'Could not save Stripe settings.'",
+   "commit": "eeee696c0"
+  },
+  {
+   "summary": "Test connection no longer spins forever when the action cannot reach the server; it shows 'Could not connect to Stripe.'",
+   "commit": "eeee696c0"
+  },
+  {
+   "summary": "A blank (required) service fee is refused instead of being saved as $0.00",
+   "commit": "eeee696c0"
+  }
+ ]
+}

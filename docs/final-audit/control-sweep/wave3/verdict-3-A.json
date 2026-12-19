@@ -1,0 +1,286 @@
+{
+ "CONTROL-DA845F068581": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6C669A081EBC": {
+  "verdict": "sound",
+  "reason": "All four tabs clicked and the sections asserted; the active tab is read from a CSS class because the buttons carry no tab role or aria-selected (logged separately as a defect)."
+ },
+ "CONTROL-BCEB11F0E12E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D70090FCCD3B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-78234F2BD75D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3C50493AADF7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-492D65AE3C3B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11C5FD3C6A33": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F0C224A20F45": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6EC4F419D26D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A1A097B5CB3C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A76BF778496B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-17D4D01F5180": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B182B6000DBF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1DB75AF2963": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler), not a real close button; removing or breaking the handler fails the test."
+ },
+ "CONTROL-A58B776816B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AEA3B507E04A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-72F19F1748D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8B6B08EC5150": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E72C95E73AE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-66691230D5C7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1481E873F0D6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-478F979B22D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AAF7C681DDCB": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler); removing or breaking the handler fails the test."
+ },
+ "CONTROL-A6D64E0C9F66": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5FF07BE2F791": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9ED021C656C7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FDC46F497EB8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DA0BC942A48E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C659905B1D0E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1D792AC149E": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler); removing or breaking the handler fails the test."
+ },
+ "CONTROL-7AE9E5D7A159": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F7A93CB14850": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DF9A1B7AAD0F": {
+  "verdict": "concern",
+  "reason": "The test asserts min='0' as if it guarded the score, but the field is not in a form and saveGameResult does no validation, so a negative or fractional score is sent unchecked and that path is untested; it also pins a blank opposing score being saved as 0 rather than unknown."
+ },
+ "CONTROL-9AE39C4E60A5": {
+  "verdict": "concern",
+  "reason": "Same gap as Our Score: min='0' is asserted but unenforced (no form, no handler check), so a negative or fractional score is untested, and a blank Our Score is pinned as a saved 0."
+ },
+ "CONTROL-EE3C4D8D9212": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3EFB5B4162FB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9050792F14E9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-60995AFCEEF4": {
+  "verdict": "sound",
+  "reason": "The retry button is a test-local ErrorState stub, but it calls the component's own onRetry and both re-reads and the healed screen are asserted."
+ },
+ "CONTROL-E01262F87412": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8E9E636D932B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8820E1E84CBD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3C57DD3A7EDB": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler); removing or breaking the handler fails the test."
+ },
+ "CONTROL-17EFB35F0764": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8CB576594922": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-FEF68D05EDFC": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-117B242FC638": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-D39F8BD3FB57": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-6A2808CF128D": {
+  "verdict": "sound",
+  "reason": "Number saved as a number; non-negativity rests on the min='0' attribute, which the browser enforces here because the field sits in a real submitted form (the handler itself has no check)."
+ },
+ "CONTROL-9D9C7D28AF15": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-8AC73BDFC3AA": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-8526BAB3467A": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-27EF30A15808": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-B5FB52629500": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-030FA736D2EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-957C46108932": {
+  "verdict": "sound",
+  "reason": "Asserted as the form's only type=submit button and as disabled and loading mid-write; the submit is fired on the form's onSubmit, not by clicking the button."
+ },
+ "CONTROL-C4F87345C97A": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler); removing or breaking the handler fails the test."
+ },
+ "CONTROL-E78E1908F7C1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-58EDF1EFCE36": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-666E110A7AE6": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-C120125650A6": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-7174BC613627": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-6DE310AF7217": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-D61C9F7D9CA0": {
+  "verdict": "sound",
+  "reason": "Number saved as a number; non-negativity rests on the min='0' attribute, which the browser enforces here because the field sits in a real submitted form (the handler itself has no check)."
+ },
+ "CONTROL-741E8E2809BF": {
+  "verdict": "sound",
+  "reason": "Value reaches the handler as a FormData override keyed by the field's name (uncontrolled input, no DOM), tied to the element by its label and name; removing the field, renaming it or dropping it from the insert fails the test."
+ },
+ "CONTROL-356B03B78015": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FD43BEF85A00": {
+  "verdict": "sound",
+  "reason": "Asserted as the form's only type=submit button and as disabled and loading mid-write; the submit is fired on the form's onSubmit, not by clicking the button."
+ },
+ "CONTROL-05940263575B": {
+  "verdict": "sound",
+  "reason": "Driven through the stubbed Modal's onClose prop (the component's own handler); removing or breaking the handler fails the test."
+ },
+ "CONTROL-A6FA4F926E9D": {
+  "verdict": "sound",
+  "reason": "href asserted exactly; the fixture number has no spaces or brackets, so a number typed like the form's own placeholder '(555) 000-0000' producing a tel: href with spaces is not probed."
+ },
+ "CONTROL-D68D372046FE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-072E1E123281": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

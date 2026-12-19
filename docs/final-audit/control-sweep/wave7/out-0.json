@@ -1,0 +1,169 @@
+{
+ "file": "components/modules/renewals-module.tsx",
+ "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EC168645E267",
+   "status": "covered",
+   "it": "CONTROL-EC168645E267 the header Add renewal button opens a blank Add renewal dialog for a parent or adult, and is not offered to a child",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5880E9CF00C",
+   "status": "covered",
+   "it": "CONTROL-A5880E9CF00C CONTROL-EBE9F885309E the Show renewed / closed checkbox, named by its label, reveals the renewed and cancelled ones and hides them again",
+   "note": "The label is the checkbox's accessible name; driven through the checkbox it wraps."
+  },
+  {
+   "id": "CONTROL-EBE9F885309E",
+   "status": "covered",
+   "it": "CONTROL-A5880E9CF00C CONTROL-EBE9F885309E the Show renewed / closed checkbox, named by its label, reveals the renewed and cancelled ones and hides them again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-89269F27BB9A",
+   "status": "covered",
+   "it": "CONTROL-89269F27BB9A with nothing tracked the empty state offers Add renewal, which opens the blank dialog; a child is told there is nothing yet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-624212AFB84B",
+   "status": "covered",
+   "it": "CONTROL-624212AFB84B the Renew link opens a safe address in a new tab and does not link an unsafe one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E050D118FE4F",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the Renew link; the link itself is CONTROL-624212AFB84B."
+  },
+  {
+   "id": "CONTROL-4F6373E2CAF2",
+   "status": "defect",
+   "it": "CONTROL-4F6373E2CAF2 the Mark renewed button moves that renewal's expiry on a year and keeps it active, is offered only for active ones, and reports a failed or refused change",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. Also: a renewal that lapsed more than a year ago is rolled one year from its OLD date, so it stays under Expired while the toast says \"Renewed for another year\"."
+  },
+  {
+   "id": "CONTROL-A14B4F3C2CAC",
+   "status": "covered",
+   "it": "CONTROL-A14B4F3C2CAC the Edit button opens that renewal in the Edit renewal dialog with its saved values",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D644959289C0",
+   "status": "defect",
+   "it": "CONTROL-D644959289C0 the Delete button asks by name first, keeps the renewal on a decline, deletes it on a yes, and reports a failed or refused delete",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The confirm question, decline, failure and refused-delete paths are asserted by the named it."
+  },
+  {
+   "id": "CONTROL-CF5D448E9607",
+   "status": "covered",
+   "it": "CONTROL-CF5D448E9607 the dialog is titled Add renewal or Edit renewal, and closing it puts it away without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D5DA17AC1B82",
+   "status": "defect",
+   "it": "CONTROL-D5DA17AC1B82 submitting the form adds a renewal for this family with the defaults, and saves an edit to that renewal only",
+   "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The insert/update arguments, toasts and dialog close are asserted by the named it."
+  },
+  {
+   "id": "CONTROL-FA89879F62C2",
+   "status": "covered",
+   "it": "CONTROL-FA89879F62C2 the What expires? field is the title: it is required, and what is typed is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CD92FE0BD45",
+   "status": "covered",
+   "it": "CONTROL-1CD92FE0BD45 the Category select offers the eight categories by their labels and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0302850372E0",
+   "status": "covered",
+   "it": "CONTROL-0302850372E0 the For select offers the whole family and each member, and saves the member picked",
+   "note": "The field label \"For\" is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-EBE5753A7844",
+   "status": "covered",
+   "it": "CONTROL-EBE5753A7844 the Expires on date is required, and the day picked is the day saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A8894498FF5",
+   "status": "covered",
+   "it": "CONTROL-9A8894498FF5 the Remind me (days before) field starts at 30, takes a whole number of days from 0 up, and saves it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CF102988DDE7",
+   "status": "covered",
+   "it": "CONTROL-CF102988DDE7 the Renewal cost field takes a non-negative amount to the cent and saves it as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D11916523E2",
+   "status": "covered",
+   "it": "CONTROL-8D11916523E2 the Status select offers the four statuses and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A4B2725045B",
+   "status": "covered",
+   "it": "CONTROL-3A4B2725045B the Renewal link field is a URL field whose address is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AAF6682B1F8A",
+   "status": "covered",
+   "it": "CONTROL-AAF6682B1F8A the Notes box is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14680E4D1959",
+   "status": "covered",
+   "it": "CONTROL-14680E4D1959 the Cancel button closes the dialog without saving, and the next Add starts blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C2AE1D14A015",
+   "status": "covered",
+   "it": "CONTROL-C2AE1D14A015 the submit button reads Add renewal or Save changes, is disabled and reads Saving… while the save runs, and comes back after a failure",
+   "note": "Button text \"Saving…\", \"Save changes\", \"Add renewal\" is hard-coded English (recorded, not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing, marking renewed or deleting a renewal the list on screen does not change until the page is reloaded.",
+   "evidence": "lib/realtime/published-tables.ts does not list `renewals`, so useRealtimeQuery opens no channel for it; components/modules/renewals-module.tsx save/markRenewed/remove never call refresh. Four tests under 'the list on screen after a write' fail against the unfixed component."
+  },
+  {
+   "summary": "Mark renewed on a renewal that lapsed more than a year ago leaves it expired while the toast says it was renewed.",
+   "evidence": "markRenewed writes rollForward(r.expires_at, 12): 2025-08-10 becomes 2026-08-10, still before today (2026-10-10), so the row stays under Expired with the Mark renewed button and the 'Renewed for another year' toast. Test 'moves it on to its next anniversary still ahead…' fails against the unfixed component."
+  },
+  {
+   "summary": "Hard-coded English in the module (not fixed: text only).",
+   "evidence": "Field label 'For'; submit text 'Saving…' / 'Save changes' / 'Add renewal'; toasts 'Renewal updated' / 'Renewal added'; countdown '9d ago' / 'today' / 'in 5d'; RENEWAL_STATUS_LABELS and EXPIRY_BUCKET_LABELS from lib/renewals/expiry.ts (group headings, status chip, status options)."
+  },
+  {
+   "summary": "Minor accessibility and display items (not fixed).",
+   "evidence": "Every row's Mark renewed / Edit / Delete button has the same accessible name with no renewal title; the cost is shown as a dollar icon plus the raw number (45.5), not formatted currency; editing a renewal whose category is null preselects and saves 'other'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Each confirmed add, edit, mark-renewed and delete now re-reads the list, so the screen shows the change at once.",
+   "commit": "2ec8c108d"
+  },
+  {
+   "summary": "Mark renewed moves a renewal that lapsed over a year ago to its next anniversary still ahead, instead of leaving it under Expired.",
+   "commit": "2ec8c108d"
+  }
+ ],
+ "tests_passed_after_fix": 31
+}

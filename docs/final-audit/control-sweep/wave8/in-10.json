@@ -1,0 +1,95 @@
+{
+ "file": "components/modules/immunizations-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FA8CFBEE1C5A",
+   "desc": "select at line 93",
+   "then": "        <div className=\"flex items-center gap-2\">\n          {members.length > 0 && (\n            <select value={memberFilter} onChange={(e) => setMemberFilter(e.target.value)} className=\"h-9 rounded-lg border border-border bg-surface px-2 text-sm\">\n              <option value=\"all\">{t('immunizations.everyone')}</option>\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </select>"
+  },
+  {
+   "id": "CONTROL-97A2211921B3",
+   "desc": "Button at line 98",
+   "then": "            </select>\n          )}\n          <Button size=\"sm\" onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-78389D00FE84",
+   "desc": "ErrorState at line 117",
+   "then": "        <SkeletonList />\n      ) : error ? (\n        <ErrorState message={t('immunizationsModule.couldNotLoadImmunizationRecords')} onRetry={refresh} />\n      ) : scoped.length === 0 ? (\n        <EmptyState icon={Syringe} title={t('immunizations.noImmunizationsRecorded')} description={t('immunizationsModule.trackVaccinesAndNextDue')} />\n      ) : ("
+  },
+  {
+   "id": "CONTROL-637991115969",
+   "desc": "button at line 141",
+   "then": "                  {who && <Avatar name={who.display_name} color={who.color} size={28} />}\n                  <div className=\"flex shrink-0 gap-1\">\n                    <button onClick={() => edit(s)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(s.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-D6C2CB8C985E",
+   "desc": "button at line 142",
+   "then": "                  <div className=\"flex shrink-0 gap-1\">\n                    <button onClick={() => edit(s)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(s.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>\n              </li>"
+  },
+  {
+   "id": "CONTROL-AEBC546B201C",
+   "desc": "Modal at line 152",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit immunization' : 'Add immunization'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.vaccine')} required>{(id) => ("
+  },
+  {
+   "id": "CONTROL-E1887E20BE75",
+   "desc": "form at line 153",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit immunization' : 'Add immunization'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.vaccine')} required>{(id) => (\n                <Select id={id} value={COMMON_VACCINES.includes(form.vaccine) ? form.vaccine : 'Other'} onChange={(e) => setForm({ ...form, vaccine: e.target.value === 'Other' ? '' : e.target.value })}>"
+  },
+  {
+   "id": "CONTROL-3060A6208D4F",
+   "desc": "Select at line 156",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.vaccine')} required>{(id) => (\n                <Select id={id} value={COMMON_VACCINES.includes(form.vaccine) ? form.vaccine : 'Other'} onChange={(e) => setForm({ ...form, vaccine: e.target.value === 'Other' ? '' : e.target.value })}>\n                  {COMMON_VACCINES.map((v) => <option key={v} value={v}>{v}</option>)}\n                </Select>\n              )}</Field>"
+  },
+  {
+   "id": "CONTROL-D112904E4CF9",
+   "desc": "Select at line 161",
+   "then": "              )}</Field>\n              <Field label={t('immunizations.familyMember')}>{(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}>\n                  <option value=\"\">{t('immunizations.select')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-5FE1E271DF75",
+   "desc": "Input at line 168",
+   "then": "            </div>\n            {!COMMON_VACCINES.includes(form.vaccine) && (\n              <Field label={t('immunizations.vaccineName')} required>{(id) => <Input id={id} value={form.vaccine} onChange={(e) => setForm({ ...form, vaccine: e.target.value })} placeholder={t('immunizations.eGTyphoid')} required />}</Field>\n            )}\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dose')}>{(id) => <Input id={id} value={form.dose_label} onChange={(e) => setForm({ ...form, dose_label: e.target.value })} placeholder={t('immunizations.dose1Booster')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D7B6B3D8B8CF",
+   "desc": "Input at line 171",
+   "then": "            )}\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dose')}>{(id) => <Input id={id} value={form.dose_label} onChange={(e) => setForm({ ...form, dose_label: e.target.value })} placeholder={t('immunizations.dose1Booster')} />}</Field>\n              <Field label={t('immunizations.provider')}>{(id) => <Input id={id} value={form.provider_name} onChange={(e) => setForm({ ...form, provider_name: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-FFC692CC3E08",
+   "desc": "Input at line 172",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dose')}>{(id) => <Input id={id} value={form.dose_label} onChange={(e) => setForm({ ...form, dose_label: e.target.value })} placeholder={t('immunizations.dose1Booster')} />}</Field>\n              <Field label={t('immunizations.provider')}>{(id) => <Input id={id} value={form.provider_name} onChange={(e) => setForm({ ...form, provider_name: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dateGiven')}>{(id) => <Input id={id} type=\"date\" value={form.date_given} onChange={(e) => setForm({ ...form, date_given: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-2AD055BCF9F6",
+   "desc": "Input at line 175",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dateGiven')}>{(id) => <Input id={id} type=\"date\" value={form.date_given} onChange={(e) => setForm({ ...form, date_given: e.target.value })} />}</Field>\n              <Field label={t('immunizations.nextDoseDue')}>{(id) => <Input id={id} type=\"date\" value={form.next_due_date} onChange={(e) => setForm({ ...form, next_due_date: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('immunizations.lotNumber')}>{(id) => <Input id={id} value={form.lot_number} onChange={(e) => setForm({ ...form, lot_number: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-82A6D3153A53",
+   "desc": "Input at line 176",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('immunizations.dateGiven')}>{(id) => <Input id={id} type=\"date\" value={form.date_given} onChange={(e) => setForm({ ...form, date_given: e.target.value })} />}</Field>\n              <Field label={t('immunizations.nextDoseDue')}>{(id) => <Input id={id} type=\"date\" value={form.next_due_date} onChange={(e) => setForm({ ...form, next_due_date: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('immunizations.lotNumber')}>{(id) => <Input id={id} value={form.lot_number} onChange={(e) => setForm({ ...form, lot_number: e.target.value })} />}</Field>\n            <Field label={t('immunizations.notes')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} />}</Field>"
+  },
+  {
+   "id": "CONTROL-29677CC1E381",
+   "desc": "Input at line 178",
+   "then": "              <Field label={t('immunizations.nextDoseDue')}>{(id) => <Input id={id} type=\"date\" value={form.next_due_date} onChange={(e) => setForm({ ...form, next_due_date: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('immunizations.lotNumber')}>{(id) => <Input id={id} value={form.lot_number} onChange={(e) => setForm({ ...form, lot_number: e.target.value })} />}</Field>\n            <Field label={t('immunizations.notes')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('immunizations.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-6C2073DA9C03",
+   "desc": "Textarea at line 179",
+   "then": "            </div>\n            <Field label={t('immunizations.lotNumber')}>{(id) => <Input id={id} value={form.lot_number} onChange={(e) => setForm({ ...form, lot_number: e.target.value })} />}</Field>\n            <Field label={t('immunizations.notes')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('immunizations.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-A11A0040B84B",
+   "desc": "Button at line 181",
+   "then": "            <Field label={t('immunizations.notes')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} />}</Field>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('immunizations.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-69D4A4FFFFF3",
+   "desc": "Button at line 182",
+   "then": "            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{t('immunizations.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

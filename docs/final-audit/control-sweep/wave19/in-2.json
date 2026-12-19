@@ -1,0 +1,30 @@
+{
+ "file": "components/billing/family-value-comparison.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7C27A52E0D8E",
+   "desc": "button at line 25",
+   "then": "        : result.state === 'unavailable' ? <div className=\"mt-2 text-sm\" role=\"alert\">\n          <p>{t('valueComparison.unavailable')}</p>\n          <button type=\"button\" onClick={onRetry} className=\"focus-ring mt-1 min-h-11 text-brand-text underline\">{t('timeSaved.tryAgain')}</button>\n        </div> : <>\n          <p className=\"mt-2 text-sm text-muted\">{t('valueComparison.recorded', { count: result.completedRuns, minutes })}</p>\n          {result.undatedCompletedRuns > 0 && <p className=\"mt-2 text-xs text-muted\">{t('valueComparison.undated', { count: result.undatedCompletedRuns })}</p>}"
+  },
+  {
+   "id": "CONTROL-7E676694EBBE",
+   "desc": "label at line 29",
+   "then": "          <p className=\"mt-2 text-sm text-muted\">{t('valueComparison.recorded', { count: result.completedRuns, minutes })}</p>\n          {result.undatedCompletedRuns > 0 && <p className=\"mt-2 text-xs text-muted\">{t('valueComparison.undated', { count: result.undatedCompletedRuns })}</p>}\n          <label htmlFor={inputId} className=\"mt-3 block text-xs font-medium\">{t('valueComparison.hourlyLabel')}</label>\n          <input id={inputId} type=\"number\" min=\"0\" max=\"1000\" step=\"0.01\" value={hourlyInput}\n            onChange={(event) => setHourlyInput(event.target.value)} aria-invalid={!comparison}\n            className=\"focus-ring mt-1 min-h-11 w-36 rounded-lg border border-border bg-surface px-3 text-sm\" />"
+  },
+  {
+   "id": "CONTROL-46D4D7840ADF",
+   "desc": "input at line 30",
+   "then": "          {result.undatedCompletedRuns > 0 && <p className=\"mt-2 text-xs text-muted\">{t('valueComparison.undated', { count: result.undatedCompletedRuns })}</p>}\n          <label htmlFor={inputId} className=\"mt-3 block text-xs font-medium\">{t('valueComparison.hourlyLabel')}</label>\n          <input id={inputId} type=\"number\" min=\"0\" max=\"1000\" step=\"0.01\" value={hourlyInput}\n            onChange={(event) => setHourlyInput(event.target.value)} aria-invalid={!comparison}\n            className=\"focus-ring mt-1 min-h-11 w-36 rounded-lg border border-border bg-surface px-3 text-sm\" />\n          {comparison ? <dl className=\"mt-3 grid gap-3 sm:grid-cols-3\">"
+  },
+  {
+   "id": "CONTROL-C444524F5FFA",
+   "desc": "summary at line 40",
+   "then": "          <p className=\"mt-3 text-xs text-muted\">{t('valueComparison.assumptions', { minutes: ESTIMATED_MINUTES_PER_COMPLETED_RUN })}</p>\n          <details className=\"mt-2 text-xs text-muted\">\n            <summary className=\"focus-ring cursor-pointer py-2\">{t('valueComparison.methodHeading')}</summary>\n            <p>{t('valueComparison.method')}</p>\n            {result.undatedCompletedRuns === 0 && <p className=\"mt-2\">{t('valueComparison.undated', { count: 0 })}</p>}\n            <p className=\"mt-2\">{t('valueComparison.priceMethod')}</p>"
+  },
+  {
+   "id": "CONTROL-0B81430841FC",
+   "desc": "ValueComparisonSummary at line 69",
+   "then": "    return () => { current = false; };\n  }, [familyId, retry, initial]);\n  return <ValueComparisonSummary result={snapshot?.familyId === familyId ? snapshot.result : null} onRetry={() => setRetry((value) => value + 1)} />;\n}\n"
+  }
+ ]
+}

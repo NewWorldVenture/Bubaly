@@ -1,0 +1,35 @@
+{
+ "file": "app/(marketing)/pricing/pricing-content.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-08717F0BF671",
+   "desc": "Link at line 246",
+   "then": "      )}\n\n      <Link\n        href={ctaHref}\n        className={cn(\n          'mt-5 inline-flex h-12 items-center justify-center rounded-xl text-sm font-bold transition',"
+  },
+  {
+   "id": "CONTROL-D5B399C9B177",
+   "desc": "button at line 523",
+   "then": "          <div className=\"mt-6 flex justify-center sm:mt-7\">\n            <div className=\"inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-white/12 bg-white/[0.04] p-1 text-sm\">\n              <button\n                onClick={() => setPeriod('monthly')}\n                className={cn('inline-flex items-center justify-center rounded-full px-5 py-2 font-bold transition coarse:min-h-11 sm:px-6', period === 'monthly' ? 'bg-violet-600 text-brand-fg' : 'text-white/65 hover:text-white')}\n              >"
+  },
+  {
+   "id": "CONTROL-7CF42EEE4DDB",
+   "desc": "button at line 529",
+   "then": "                {tr('pricingPricingContent.monthly')}\n              </button>\n              <button\n                onClick={() => setPeriod('yearly')}\n                className={cn('inline-flex items-center justify-center rounded-full px-5 py-2 font-bold transition coarse:min-h-11 sm:px-6', period === 'yearly' ? 'bg-violet-600 text-brand-fg' : 'text-white/65 hover:text-white')}\n              >"
+  },
+  {
+   "id": "CONTROL-247BB4EFEAD8",
+   "desc": "WhySwitch at line 606",
+   "then": "        {/* Differentiators \u2014 the highest-value outcomes, placed below the plan\n            cards so pricing details lead the page. */}\n        <WhySwitch />\n\n        {/* Switching is the easy part \u2014 the compact band, rendered by the\n            server page (it reads lib/i18n/server, which this client module"
+  },
+  {
+   "id": "CONTROL-E92D03C9B176",
+   "desc": "a at line 634",
+   "then": "        <p className=\"border-t border-white/8 pt-7 text-center text-sm text-white/55\">\n          {tr('pricingPricingContent.questionsVisitOur')}{' '}\n          <a className=\"text-violet-300 hover:underline\" href=\"/faq\">{tr('pricingPricingContent.helpCenter')}</a>\n          {' '}or{' '}\n          <a className=\"text-violet-300 hover:underline\" href=\"/contact\">{tr('pricingPricingContent.contactSupport')}</a>\n        </p>"
+  },
+  {
+   "id": "CONTROL-8668BD5A255C",
+   "desc": "a at line 636",
+   "then": "          <a className=\"text-violet-300 hover:underline\" href=\"/faq\">{tr('pricingPricingContent.helpCenter')}</a>\n          {' '}or{' '}\n          <a className=\"text-violet-300 hover:underline\" href=\"/contact\">{tr('pricingPricingContent.contactSupport')}</a>\n        </p>\n      </Container>\n    </PageWrap>"
+  }
+ ]
+}

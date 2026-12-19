@@ -1,0 +1,15 @@
+{
+ "file": "components/app/theme-switch.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3D8B432E2B9B",
+   "desc": "button at line 26",
+   "then": "  return (\n    <div className=\"grid grid-cols-2 rounded-xl border border-border bg-surface/40 p-1 text-sm\">\n      <button\n        type=\"button\"\n        onClick={() => setTheme('dark')}\n        aria-pressed={resolved === 'dark'}"
+  },
+  {
+   "id": "CONTROL-4D55F619213D",
+   "desc": "button at line 37",
+   "then": "        <Moon className=\"h-4 w-4\" /> {t('themeSwitch.dark')}\n      </button>\n      <button\n        type=\"button\"\n        onClick={() => setTheme('light')}\n        aria-pressed={resolved === 'light'}"
+  }
+ ]
+}

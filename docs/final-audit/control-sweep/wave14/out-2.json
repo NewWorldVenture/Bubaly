@@ -1,0 +1,88 @@
+{
+ "file": "components/guardian/routing-settings.tsx",
+ "test": "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E6CDF60C67CB",
+   "status": "covered",
+   "it": "CONTROL-E6CDF60C67CB the three tab buttons switch between Routing Rules, AI Persona and Context Modes",
+   "note": "Now line 108. Tab labels 'Routing Rules'/'AI Persona'/'Context Modes' are hard-coded English; no role=tab/aria-selected (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-B00978CF8C1A",
+   "status": "covered",
+   "it": "CONTROL-B00978CF8C1A a mode button in a trust tier row selects that mode for the tier, shows its description, and Save sends it",
+   "note": "Now line 136. Selected mode is conveyed only by colour, no aria-pressed (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-0BE3BD685A2A",
+   "status": "covered",
+   "it": "CONTROL-0BE3BD685A2A CONTROL-8288234E361B the AI Assistant Name caption names its input, and a typed name is shown, used in the greeting hint and saved",
+   "note": "Now line 163; label is wired with htmlFor to the input id. No form, so no name attribute; field located by its label."
+  },
+  {
+   "id": "CONTROL-8288234E361B",
+   "status": "covered",
+   "it": "CONTROL-0BE3BD685A2A CONTROL-8288234E361B the AI Assistant Name caption names its input, and a typed name is shown, used in the greeting hint and saved",
+   "note": "Now line 164."
+  },
+  {
+   "id": "CONTROL-04E5115F7CC2",
+   "status": "covered",
+   "it": "CONTROL-04E5115F7CC2 CONTROL-CA06C68FC4FB the Custom Greeting caption names its textarea, and the typed greeting is saved",
+   "note": "Now line 174."
+  },
+  {
+   "id": "CONTROL-CA06C68FC4FB",
+   "status": "covered",
+   "it": "CONTROL-04E5115F7CC2 CONTROL-CA06C68FC4FB the Custom Greeting caption names its textarea, and the typed greeting is saved",
+   "note": "Now line 175; placeholder is translated now."
+  },
+  {
+   "id": "CONTROL-E19DEEAAD3EF",
+   "status": "covered",
+   "it": "CONTROL-E19DEEAAD3EF CONTROL-EB37B43E64B3 the Voicemail Greeting caption names its textarea; a typed greeting is saved and a cleared one is saved as null",
+   "note": "Now line 184."
+  },
+  {
+   "id": "CONTROL-EB37B43E64B3",
+   "status": "covered",
+   "it": "CONTROL-E19DEEAAD3EF CONTROL-EB37B43E64B3 the Voicemail Greeting caption names its textarea; a typed greeting is saved and a cleared one is saved as null",
+   "note": "Now line 185."
+  },
+  {
+   "id": "CONTROL-F59001FE4A0F",
+   "status": "covered",
+   "it": "CONTROL-F59001FE4A0F a mode button in a context row overrides routing for that context only, and Save sends the override",
+   "note": "Now line 215. Context names (Driving, In a Meeting, ...) are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-8EF9E13CD282",
+   "status": "defect",
+   "it": "CONTROL-8EF9E13CD282 Save Settings is disabled and reads Saving… while the save runs, then confirms with a toast",
+   "note": "Now line 234. Pending, success and refused paths covered (also 'Save Settings shows the server error and is usable again when the save is refused'). Defect: a save whose action call throws leaves the button stuck on 'Saving…' with no error. 'Save Settings'/'Saving…' hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Save Settings stays disabled on 'Saving…' forever and shows no error when the server action call itself fails (offline, new deploy).",
+   "evidence": "components/guardian/routing-settings.tsx save(): `const res = await upsertMemberProfileAction(...)` with no try/finally; a rejected promise skips setSaving(false) and both toasts."
+  },
+  {
+   "summary": "Selected routing mode is shown only by colour: mode buttons carry no aria-pressed, and the tab buttons carry no role=tab/aria-selected.",
+   "evidence": "components/guardian/routing-settings.tsx lines 108-118, 136-148, 215-225: selection expressed only through className."
+  },
+  {
+   "summary": "Hard-coded English in a translated screen: tab labels, context names, and the Save/Saving button text.",
+   "evidence": "components/guardian/routing-settings.tsx lines 42-48 (CONTEXT_OPTIONS labels), 116, 239."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Save Settings stays disabled on 'Saving…' forever and shows no error when the server action call itself fails; now it toasts guardian.couldNotSaveTheGuardianMember and re-enables.",
+   "commit": "da27e0cd23a76c8f19b302f2bb08c9aa6c201f7b"
+  }
+ ]
+}

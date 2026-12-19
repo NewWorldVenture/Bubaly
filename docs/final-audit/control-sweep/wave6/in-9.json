@@ -1,0 +1,120 @@
+{
+ "file": "components/modules/subscriptions-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B09C9902F495",
+   "desc": "ErrorState at line 105",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('subscriptionsModule.couldNotLoadSubscriptionsRefresh')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-E3A589D01503",
+   "desc": "Button at line 113",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"subscriptions\" />\n          <Button onClick={() => { setCandidateDraft(false); setPriceHistoryDraft(null); setForm(blank()); }}><Plus className=\"h-4 w-4\" /> {t('subscriptions.addSubscription')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-4AEC4CB13854",
+   "desc": "SubscriptionCandidateReview at line 126",
+   "then": "      <SavingsCoachCard />\n\n      <SubscriptionCandidateReview key={subscriptionReviewContextKey(context)} context={context} tracked={all} onPrefill={(candidate) => {\n        setCandidateDraft(true);\n        setPriceHistoryDraft(null);\n        setForm({ ...blank(), ...subscriptionCandidateDraft(candidate) });"
+  },
+  {
+   "id": "CONTROL-58634276C8C5",
+   "desc": "SubscriptionPriceHistoryReview at line 162",
+   "then": "                        : ' \u00b7 last-use date is invalid; Edit to correct'}\n                </p>\n                <SubscriptionPriceHistoryReview\n                  key={JSON.stringify([subscriptionReviewContextKey(context), s.id, s.name, s.cost_cents, s.cadence, s.note, s.status, s.last_used, s.next_charge, s.category])}\n                  context={context}\n                  subscription={{ id: s.id, name: s.name, costCents: s.cost_cents, cadence: s.cadence, note: s.note }}"
+  },
+  {
+   "id": "CONTROL-3F9C67C5879A",
+   "desc": "button at line 170",
+   "then": "              </div>\n              <div className=\"flex shrink-0 flex-wrap items-center gap-2 text-xs\">\n                {!canceled && <button onClick={() => markUsed(s.id)} className=\"inline-flex items-center gap-1 text-muted hover:text-success\" title={t('subscriptions.markUsedToday')}><CheckCircle2 className=\"h-4 w-4\" /></button>}\n                <button onClick={() => setStatus(s.id, canceled ? 'active' : 'canceled')} className=\"text-muted hover:text-fg hover:underline\">{canceled ? 'Reactivate' : 'Cancel'}</button>\n                <button onClick={() => edit(s)} className=\"text-muted hover:text-fg hover:underline\">{t('subscriptions.edit')}</button>\n                <button onClick={() => remove(s.id)} className=\"text-muted hover:text-danger\" aria-label={t('subscriptions.delete')}><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-35FA055BF685",
+   "desc": "button at line 171",
+   "then": "              <div className=\"flex shrink-0 flex-wrap items-center gap-2 text-xs\">\n                {!canceled && <button onClick={() => markUsed(s.id)} className=\"inline-flex items-center gap-1 text-muted hover:text-success\" title={t('subscriptions.markUsedToday')}><CheckCircle2 className=\"h-4 w-4\" /></button>}\n                <button onClick={() => setStatus(s.id, canceled ? 'active' : 'canceled')} className=\"text-muted hover:text-fg hover:underline\">{canceled ? 'Reactivate' : 'Cancel'}</button>\n                <button onClick={() => edit(s)} className=\"text-muted hover:text-fg hover:underline\">{t('subscriptions.edit')}</button>\n                <button onClick={() => remove(s.id)} className=\"text-muted hover:text-danger\" aria-label={t('subscriptions.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-1A6E873D74C1",
+   "desc": "button at line 172",
+   "then": "                {!canceled && <button onClick={() => markUsed(s.id)} className=\"inline-flex items-center gap-1 text-muted hover:text-success\" title={t('subscriptions.markUsedToday')}><CheckCircle2 className=\"h-4 w-4\" /></button>}\n                <button onClick={() => setStatus(s.id, canceled ? 'active' : 'canceled')} className=\"text-muted hover:text-fg hover:underline\">{canceled ? 'Reactivate' : 'Cancel'}</button>\n                <button onClick={() => edit(s)} className=\"text-muted hover:text-fg hover:underline\">{t('subscriptions.edit')}</button>\n                <button onClick={() => remove(s.id)} className=\"text-muted hover:text-danger\" aria-label={t('subscriptions.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-F994D7B0BFEB",
+   "desc": "button at line 173",
+   "then": "                <button onClick={() => setStatus(s.id, canceled ? 'active' : 'canceled')} className=\"text-muted hover:text-fg hover:underline\">{canceled ? 'Reactivate' : 'Cancel'}</button>\n                <button onClick={() => edit(s)} className=\"text-muted hover:text-fg hover:underline\">{t('subscriptions.edit')}</button>\n                <button onClick={() => remove(s.id)} className=\"text-muted hover:text-danger\" aria-label={t('subscriptions.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>\n          );"
+  },
+  {
+   "id": "CONTROL-7FCF0B26990B",
+   "desc": "Modal at line 181",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit subscription' : 'Add subscription'}\n          description={candidateDraft ? 'This draft comes from recorded expenses. Confirm the name, USD cost, cadence and status, then Save. Usage and the next charge are still unknown.' : priceHistoryDraft ?? undefined}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('subscriptions.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('subscriptions.netflixSpotify')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-963029CD5E2C",
+   "desc": "form at line 183",
+   "then": "        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit subscription' : 'Add subscription'}\n          description={candidateDraft ? 'This draft comes from recorded expenses. Confirm the name, USD cost, cadence and status, then Save. Usage and the next charge are still unknown.' : priceHistoryDraft ?? undefined}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('subscriptions.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('subscriptions.netflixSpotify')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-74763D9DE754",
+   "desc": "Input at line 184",
+   "then": "          description={candidateDraft ? 'This draft comes from recorded expenses. Confirm the name, USD cost, cadence and status, then Save. Usage and the next charge are still unknown.' : priceHistoryDraft ?? undefined}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('subscriptions.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('subscriptions.netflixSpotify')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n              <Field label={t('subscriptions.billing')}>{(id) => <Select id={id} value={form.cadence} onChange={(e) => setForm({ ...form, cadence: e.target.value })}>{CADENCES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-4F5A62088AE6",
+   "desc": "Input at line 186",
+   "then": "            <Field label={t('subscriptions.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('subscriptions.netflixSpotify')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n              <Field label={t('subscriptions.billing')}>{(id) => <Select id={id} value={form.cadence} onChange={(e) => setForm({ ...form, cadence: e.target.value })}>{CADENCES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-93E99AD3FEEB",
+   "desc": "Select at line 187",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.cost')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} />}</Field>\n              <Field label={t('subscriptions.billing')}>{(id) => <Select id={id} value={form.cadence} onChange={(e) => setForm({ ...form, cadence: e.target.value })}>{CADENCES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-7099A8D2C96A",
+   "desc": "Select at line 190",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n              <Field label={t('subscriptions.status')}>{(id) => <Select id={id} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{SUB_STATUSES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-661C6CC248D8",
+   "desc": "Select at line 191",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n              <Field label={t('subscriptions.status')}>{(id) => <Select id={id} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{SUB_STATUSES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.nextCharge')}>{(id) => <Input id={id} type=\"date\" value={form.next_charge} onChange={(e) => setForm({ ...form, next_charge: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F440F43A463B",
+   "desc": "Input at line 194",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.nextCharge')}>{(id) => <Input id={id} type=\"date\" value={form.next_charge} onChange={(e) => setForm({ ...form, next_charge: e.target.value })} />}</Field>\n              <Field label={t('subscriptions.lastUsed')} hint=\"Leave blank if usage is unknown; record only actual use.\">{(id) => <Input id={id} type=\"date\" value={form.last_used} onChange={(e) => setForm({ ...form, last_used: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('subscriptions.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-9E4B08A42514",
+   "desc": "Input at line 195",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('subscriptions.nextCharge')}>{(id) => <Input id={id} type=\"date\" value={form.next_charge} onChange={(e) => setForm({ ...form, next_charge: e.target.value })} />}</Field>\n              <Field label={t('subscriptions.lastUsed')} hint=\"Leave blank if usage is unknown; record only actual use.\">{(id) => <Input id={id} type=\"date\" value={form.last_used} onChange={(e) => setForm({ ...form, last_used: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('subscriptions.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-AE230A1FF21C",
+   "desc": "Textarea at line 197",
+   "then": "              <Field label={t('subscriptions.lastUsed')} hint=\"Leave blank if usage is unknown; record only actual use.\">{(id) => <Input id={id} type=\"date\" value={form.last_used} onChange={(e) => setForm({ ...form, last_used: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('subscriptions.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('subscriptions.cancel')}</Button>\n              <Button type=\"submit\">{candidateDraft ? 'Save subscription' : form.id ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-63C45972E510",
+   "desc": "Button at line 199",
+   "then": "            <Field label={t('subscriptions.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('subscriptions.cancel')}</Button>\n              <Button type=\"submit\">{candidateDraft ? 'Save subscription' : form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-6CAA3D613C32",
+   "desc": "Button at line 200",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('subscriptions.cancel')}</Button>\n              <Button type=\"submit\">{candidateDraft ? 'Save subscription' : form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-950B95617F4C",
+   "desc": "Button at line 260",
+   "then": "          <p className=\"mt-1 text-xs text-muted\">{t('subscriptionsModule.onlyExpensesLinkedToAccessible')}</p>\n        </div>\n        <Button type=\"button\" disabled={!canReview || visibleReview.loading} onClick={() => { void load(); }}>{visibleReview.loading ? 'Reviewing...' : visibleReview.result || visibleReview.error ? 'Refresh candidates' : 'Find candidates'}</Button>\n      </div>\n      {!canReview && <p className=\"text-sm text-muted\">{t('subscriptions.aCurrentParentOrAdultMembership')}</p>}\n      {visibleReview.loading && <p role=\"status\" className=\"text-sm text-muted\">{t('subscriptions.readingAuthorizedRecordedExpenses')}</p>}"
+  },
+  {
+   "id": "CONTROL-025CA14D1EA8",
+   "desc": "summary at line 273",
+   "then": "          {candidates.length === 0 ? <p className=\"text-sm text-muted\">{t('subscriptions.noNewCandidatesMeetTheseConservative')}</p> : candidates.map((candidate) => (\n            <details key={candidate.id} className=\"rounded-xl border border-border p-3\">\n              <summary className=\"cursor-pointer text-sm font-medium focus-visible:outline focus-visible:outline-2\">{t('subscriptions.reviewEvidence')} {candidate.name} - USD {(candidate.amountCents / 100).toFixed(2)}{t('subscriptions.approximately')} {candidate.cadence}</summary>\n              <div className=\"mt-3 space-y-3 text-sm\">\n                <p>{candidate.explanation}</p>\n                <p className=\"text-muted\">{t('subscriptions.observedWindow')} {candidate.observed.from} to {candidate.observed.to}.</p>"
+  },
+  {
+   "id": "CONTROL-C3D91D399D7A",
+   "desc": "Button at line 281",
+   "then": "                </ul>\n                <p className=\"text-xs text-muted\">{t('subscriptions.useThisEvidenceToPreFill')}</p>\n                <Button type=\"button\" onClick={() => {\n                  if (currentContext.current === contextKey && generation.current === visibleReview.generation && request.current?.signal.aborted !== true) onPrefill(candidate);\n                }}>{t('subscriptions.useInAddForm')}</Button>\n              </div>"
+  }
+ ]
+}

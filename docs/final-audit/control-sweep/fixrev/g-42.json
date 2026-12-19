@@ -1,0 +1,68 @@
+[
+ {
+  "file": "components/modules/inventory-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6CD4B9B35800",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "Modal at line 396",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "Dialog title is hard-coded English ('Add an item' / 'Edit \u00b7 {name}'), so the dialog's accessible name is not translated. Opening, closing and saving through it is driven and passes."
+   },
+   {
+    "id": "CONTROL-43CF0632D448",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "label at line 425",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "Photo label text is hard-coded English ('Add a photo' / 'Replace photo' / 'Uploading\u2026'). The upload is driven and passes."
+   },
+   {
+    "id": "CONTROL-E008C58CA3BC",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "Button at line 434",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "Submit label is hard-coded English ('Add item' / 'Save changes'). The save, its busy state and its errors are driven and pass."
+   },
+   {
+    "id": "CONTROL-E7CA99FF4BB1",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "Button at line 476",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "Submit label is hard-coded English ('Save' / 'Add'). Saving, the blank-name check and the refused write are driven and pass."
+   },
+   {
+    "id": "CONTROL-B3C1BB0F509E",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "Input at line 511",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "The field label is the hard-coded English string 'Why' instead of tr(...), so the input's accessible name is never translated. The reason is driven and saved."
+   },
+   {
+    "id": "CONTROL-088C1BE5D6DF",
+    "file": "components/modules/inventory-module.tsx",
+    "control": "Input at line 542",
+    "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+    "defect": "The field label is the hard-coded English string 'To' instead of tr(...), so the input's accessible name is never translated. Lending is driven and passes."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/journal-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-991992B5352D",
+    "file": "components/modules/journal-module.tsx",
+    "control": "button at line 231",
+    "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+    "defect": "Speak/Stop themselves work (real speech hook over a fake SpeechRecognition). Dictated words were lost on save-while-listening and when the browser ended recognition by itself; fixed in the second commit with three failing-before tests."
+   },
+   {
+    "id": "CONTROL-4D1762E4B356",
+    "file": "components/modules/journal-module.tsx",
+    "control": "Button at line 246",
+    "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+    "defect": "Behaviour is covered (type=submit, single, pending state). Its label is the hard-coded English 'Save' / 'Add Entry', so the test does not assert the label. Not fixed (pure hard-coded English)."
+   }
+  ]
+ }
+]

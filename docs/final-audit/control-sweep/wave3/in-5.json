@@ -1,0 +1,210 @@
+{
+ "file": "components/modules/todos-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A7827959520B",
+   "desc": "button at line 257",
+   "then": "    return (\n      <div className=\"group flex items-center gap-3 rounded-xl border border-border/70 bg-surface/30 px-3 py-2.5 transition hover:bg-elevated/40\">\n        <button onClick={() => toggleItem(item)} disabled={busyToggle}\n          aria-label={item.is_done ? 'Mark not done' : 'Mark done'}\n          className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition disabled:opacity-60',\n            item.is_done ? 'border-success bg-success' : 'border-border hover:border-success/60')}>"
+  },
+  {
+   "id": "CONTROL-B6D2C559D689",
+   "desc": "button at line 280",
+   "then": "\n        <div className=\"hidden items-center gap-1 opacity-0 transition group-hover:opacity-100 sm:flex\">\n          <button onClick={() => setEditingItem(item)} aria-label={tr('todos.editTask')} className=\"rounded p-1 text-muted hover:text-fg\">\n            <Pencil className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => deleteItem(item.id)} disabled={isPending(`delete:${item.id}`)} aria-label={tr('todos.deleteTask')}"
+  },
+  {
+   "id": "CONTROL-62BC3EDC19D1",
+   "desc": "button at line 283",
+   "then": "            <Pencil className=\"h-3.5 w-3.5\" />\n          </button>\n          <button onClick={() => deleteItem(item.id)} disabled={isPending(`delete:${item.id}`)} aria-label={tr('todos.deleteTask')}\n            className=\"rounded p-1 text-muted hover:text-danger disabled:opacity-50\">\n            {isPending(`delete:${item.id}`) ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Trash2 className=\"h-3.5 w-3.5\" />}\n          </button>"
+  },
+  {
+   "id": "CONTROL-7CB38B265194",
+   "desc": "ErrorState at line 317",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('todosModule.couldNotLoadTasksRefresh')} onRetry={refresh} />;\n\n  const nothing = tabItems.length === 0;\n"
+  },
+  {
+   "id": "CONTROL-6D0D7482DFAE",
+   "desc": "Button at line 331",
+   "then": "            <div className=\"flex items-center gap-2\">\n              <AiInsight kind=\"todos\" />\n              <Button variant=\"outline\" size=\"sm\" onClick={() => setTab('assigned')}>\n                <UserIcon className=\"h-4 w-4\" /> {tr('todos.myTasks')}\n              </Button>\n              <Button size=\"sm\" onClick={openAdd}><Plus className=\"h-4 w-4\" /> {tr('todos.addTask')}</Button>"
+  },
+  {
+   "id": "CONTROL-FEE5152C9B67",
+   "desc": "Button at line 334",
+   "then": "                <UserIcon className=\"h-4 w-4\" /> {tr('todos.myTasks')}\n              </Button>\n              <Button size=\"sm\" onClick={openAdd}><Plus className=\"h-4 w-4\" /> {tr('todos.addTask')}</Button>\n            </div>\n          }\n        />"
+  },
+  {
+   "id": "CONTROL-551E95D6687C",
+   "desc": "button at line 343",
+   "then": "          <div className=\"flex flex-1 flex-wrap items-center gap-1\">\n            {TABS.map((t) => (\n              <button key={t.id} onClick={() => setTab(t.id)}\n                className={cn('flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition',\n                  tab === t.id ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>\n                {t.label}"
+  },
+  {
+   "id": "CONTROL-5F99E7352052",
+   "desc": "input at line 354",
+   "then": "          <div className=\"flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-1.5\">\n            <Search className=\"h-3.5 w-3.5 text-muted\" />\n            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('todos.searchTasks')}\n              className=\"w-32 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n            {search && <button onClick={() => setSearch('')} aria-label={tr('todos.clearSearch')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n          </div>"
+  },
+  {
+   "id": "CONTROL-99D6F7BA1447",
+   "desc": "button at line 356",
+   "then": "            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('todos.searchTasks')}\n              className=\"w-32 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n            {search && <button onClick={() => setSearch('')} aria-label={tr('todos.clearSearch')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n          </div>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-18E9E559F533",
+   "desc": "Button at line 366",
+   "then": "              title={tab === 'completed' ? 'No completed tasks' : 'All clear!'}\n              description={tab === 'completed' ? 'Finished tasks will show up here.' : 'No tasks here yet \u2014 add one to get started.'}\n              action={tab !== 'completed' ? <Button onClick={openAdd}><Plus className=\"h-4 w-4\" /> {tr('todos.addTask')}</Button> : undefined} />\n          ) : tab === 'completed' ? (\n            <div className=\"space-y-1.5\">{tabItems.map((i) => <TaskRow key={i.id} item={i} />)}</div>\n          ) : ("
+  },
+  {
+   "id": "CONTROL-19678D0A0C18",
+   "desc": "button at line 378",
+   "then": "          )}\n\n          <button onClick={openAdd}\n            className=\"mt-2 flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-border px-3 py-2.5 text-sm font-medium text-muted transition hover:border-brand/40 hover:text-brand-text\">\n            <Plus className=\"h-4 w-4\" /> {tr('todos.addTask')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-32A5367C11B5",
+   "desc": "Button at line 400",
+   "then": "            ))}\n          </div>\n          <Button variant=\"outline\" size=\"sm\" className=\"mt-3 w-full\" onClick={() => setTab('all')}>{tr('todos.viewAllTasks')}</Button>\n        </div>\n\n        {/* My Top Priorities */}"
+  },
+  {
+   "id": "CONTROL-790B55799F74",
+   "desc": "button at line 413",
+   "then": "                const overdue = i.due_date && i.due_date < todayStr;\n                return (\n                  <button key={i.id} onClick={() => setEditingItem(i)} className=\"flex w-full items-center gap-2 text-left\">\n                    <span className=\"h-3.5 w-3.5 shrink-0 rounded-full border-2 border-border\" />\n                    <span className=\"flex-1 truncate text-xs font-medium\">{i.title}</span>\n                    {i.due_date && ("
+  },
+  {
+   "id": "CONTROL-DDB1185D0C00",
+   "desc": "Button at line 427",
+   "then": "            </div>\n          )}\n          <Button variant=\"outline\" size=\"sm\" className=\"mt-3 w-full\" onClick={() => setTab('mine')}>{tr('todos.viewMyTasks')}</Button>\n        </div>\n\n        {/* Assigned to Others */}"
+  },
+  {
+   "id": "CONTROL-7ACBCC5BE3D4",
+   "desc": "button at line 434",
+   "then": "          <div className=\"mb-3 flex items-center justify-between\">\n            <h3 className=\"flex items-center gap-2 text-sm font-bold\"><UserIcon className=\"h-4 w-4 text-brand-text\" /> {tr('todos.assignedToOthers')}</h3>\n            <button onClick={() => setTab('all')} className=\"text-[11px] font-medium text-brand-text hover:underline\">{tr('todos.viewAll')}</button>\n          </div>\n          {assignedToOthers.length === 0 ? (\n            <p className=\"text-xs text-muted\">{tr('todos.noTasksAssignedToOthers')}</p>"
+  },
+  {
+   "id": "CONTROL-DB7EE1A3A397",
+   "desc": "button at line 443",
+   "then": "                const m = i.assigned_to_id ? memberById.get(i.assigned_to_id) : undefined;\n                return (\n                  <button key={i.id} onClick={() => setEditingItem(i)} className=\"flex w-full items-center gap-2.5 text-left\">\n                    {m && <Avatar name={m.display_name} color={m.color} size={28} />}\n                    <div className=\"min-w-0 flex-1\">\n                      <p className=\"truncate text-xs font-semibold\">{m?.display_name ?? 'Member'}</p>"
+  },
+  {
+   "id": "CONTROL-1EB46FD49BBA",
+   "desc": "Input at line 460",
+   "then": "        <div className=\"sidebar-card\">\n          <h3 className=\"mb-3 flex items-center gap-2 text-sm font-bold\"><Sparkles className=\"h-4 w-4 text-brand-text\" /> {tr('todos.quickAdd')}</h3>\n          <Input value={quickTitle} onChange={(e) => setQuickTitle(e.target.value)}\n            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void quickAdd('today'); } }}\n            placeholder={tr('todos.whatNeedsToBeDone')} disabled={quickBusy} />\n          <div className=\"mt-2 grid grid-cols-4 gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-DEA55FB8EE7D",
+   "desc": "button at line 465",
+   "then": "          <div className=\"mt-2 grid grid-cols-4 gap-1.5\">\n            {([['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'This Week']] as const).map(([w, label]) => (\n              <button key={w} onClick={() => void quickAdd(w)} disabled={quickBusy}\n                className=\"flex flex-col items-center gap-1 rounded-lg border border-border bg-surface/40 py-2 text-[10px] font-medium text-muted transition hover:border-brand/40 hover:text-brand-text disabled:opacity-50\">\n                <CalendarIcon className=\"h-3.5 w-3.5\" /> {label}\n              </button>"
+  },
+  {
+   "id": "CONTROL-97C27E4EA2D0",
+   "desc": "button at line 470",
+   "then": "              </button>\n            ))}\n            <button onClick={openAdd} disabled={quickBusy}\n              className=\"flex flex-col items-center gap-1 rounded-lg border border-border bg-surface/40 py-2 text-[10px] font-medium text-muted transition hover:border-brand/40 hover:text-brand-text disabled:opacity-50\">\n              <CalendarIcon className=\"h-3.5 w-3.5\" /> {tr('todos.pickDate')}\n            </button>"
+  },
+  {
+   "id": "CONTROL-E5CCD841DC3A",
+   "desc": "NewListModal at line 480",
+   "then": "      {/* Modals */}\n      {newListOpen && (\n        <NewListModal familyId={familyId}\n          onClose={() => setNewListOpen(false)}\n          onCreated={() => { setNewListOpen(false); void refreshLists(); }} />\n      )}"
+  },
+  {
+   "id": "CONTROL-A63AB340C49B",
+   "desc": "ItemModal at line 485",
+   "then": "      )}\n      {(addOpen || editingItem) && (\n        <ItemModal familyId={familyId} selfId={selfId} members={members} lists={lists}\n          item={editingItem ?? undefined}\n          onNewList={() => setNewListOpen(true)}\n          onClose={() => { setAddOpen(false); setEditingItem(null); }}"
+  },
+  {
+   "id": "CONTROL-A074C8FFFCF3",
+   "desc": "Modal at line 557",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('todos.newCategory')}>\n      <form onSubmit={create} className=\"space-y-4\">\n        <Field label={tr('todos.name')} required>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('todos.schoolShoppingChores')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-A75FBDA2B1ED",
+   "desc": "form at line 558",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('todos.newCategory')}>\n      <form onSubmit={create} className=\"space-y-4\">\n        <Field label={tr('todos.name')} required>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('todos.schoolShoppingChores')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-D2FA9B7B5B69",
+   "desc": "Input at line 560",
+   "then": "      <form onSubmit={create} className=\"space-y-4\">\n        <Field label={tr('todos.name')} required>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('todos.schoolShoppingChores')} autoFocus />}\n        </Field>\n        <Field label={tr('todos.icon')}>\n          {() => ("
+  },
+  {
+   "id": "CONTROL-746C331E286A",
+   "desc": "button at line 566",
+   "then": "            <div className=\"flex flex-wrap gap-2\">\n              {LIST_ICONS.map((e) => (\n                <button key={e} type=\"button\" onClick={() => setIcon(e)}\n                  className={cn('rounded-xl p-2 text-xl hover:bg-elevated transition', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>\n                  {e}\n                </button>"
+  },
+  {
+   "id": "CONTROL-A009A2CA3362",
+   "desc": "button at line 578",
+   "then": "            <div className=\"flex gap-2\">\n              {Object.keys(LIST_COLORS).map((c) => (\n                <button key={c} type=\"button\" onClick={() => setColor(c)}\n                  className={cn('h-7 w-7 rounded-full', LIST_COLORS[c], color === c && 'ring-2 ring-offset-2 ring-brand')} />\n              ))}\n            </div>"
+  },
+  {
+   "id": "CONTROL-10B2F59DF255",
+   "desc": "label at line 584",
+   "then": "          )}\n        </Field>\n        <label className=\"flex cursor-pointer items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={isShared} onChange={(e) => setIsShared(e.target.checked)} className=\"accent-brand\" />\n          {tr('todos.sharedWithFamily')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-616AEFBC00A4",
+   "desc": "input at line 585",
+   "then": "        </Field>\n        <label className=\"flex cursor-pointer items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={isShared} onChange={(e) => setIsShared(e.target.checked)} className=\"accent-brand\" />\n          {tr('todos.sharedWithFamily')}\n        </label>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-44C2C02C3E6D",
+   "desc": "Button at line 589",
+   "then": "        </label>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('todos.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('todos.create')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-84BCBDA51C93",
+   "desc": "Button at line 590",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('todos.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('todos.create')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-1FB2A4AD91EE",
+   "desc": "Modal at line 648",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={item ? 'Edit Task' : 'New Task'}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={tr('todos.title')} required>\n          {(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('todos.whatNeedsToBeDone')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-A4497A505A30",
+   "desc": "form at line 649",
+   "then": "  return (\n    <Modal open onClose={onClose} title={item ? 'Edit Task' : 'New Task'}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={tr('todos.title')} required>\n          {(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('todos.whatNeedsToBeDone')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-F3A75FCF705F",
+   "desc": "Input at line 651",
+   "then": "      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={tr('todos.title')} required>\n          {(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('todos.whatNeedsToBeDone')} autoFocus />}\n        </Field>\n        <Field label={tr('todos.notes')}>\n          {(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder={tr('todos.optionalDetails')} />}"
+  },
+  {
+   "id": "CONTROL-37923AE5B56A",
+   "desc": "Textarea at line 654",
+   "then": "        </Field>\n        <Field label={tr('todos.notes')}>\n          {(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder={tr('todos.optionalDetails')} />}\n        </Field>\n        <Field label={tr('todos.category')} hint={item ? 'Set when the task is created' : undefined}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-E7E673107EF4",
+   "desc": "select at line 659",
+   "then": "          {(id) => (\n            <div className=\"flex gap-2\">\n              <select id={id} value={listId} onChange={(e) => setListId(e.target.value)} disabled={!!item}\n                className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand disabled:opacity-60\">\n                {lists.length === 0 && <option value=\"\">{tr('todos.noCategoriesYet')}</option>}\n                {lists.map((l) => <option key={l.id} value={l.id}>{l.icon} {l.name}</option>)}"
+  },
+  {
+   "id": "CONTROL-94A6ED79E1BD",
+   "desc": "Button at line 664",
+   "then": "                {lists.map((l) => <option key={l.id} value={l.id}>{l.icon} {l.name}</option>)}\n              </select>\n              {!item && <Button type=\"button\" variant=\"secondary\" size=\"sm\" onClick={onNewList}>New</Button>}\n            </div>\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-FB0B350434DB",
+   "desc": "select at line 671",
+   "then": "          <Field label={tr('todos.priority')}>\n            {(id) => (\n              <select id={id} value={priority} onChange={(e) => setPriority(e.target.value)}\n                className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand\">\n                {Object.entries(PRIORITY_META).map(([val, meta]) => <option key={val} value={val}>{meta.label}</option>)}\n              </select>"
+  },
+  {
+   "id": "CONTROL-A51A0B0591B6",
+   "desc": "Input at line 678",
+   "then": "          </Field>\n          <Field label={tr('todos.dueDate')}>\n            {(id) => <Input id={id} type=\"date\" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />}\n          </Field>\n        </div>\n        <Field label={tr('todos.assignTo')}>"
+  },
+  {
+   "id": "CONTROL-D3A0D8D1FE65",
+   "desc": "select at line 683",
+   "then": "        <Field label={tr('todos.assignTo')}>\n          {(id) => (\n            <select id={id} value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}\n              className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand\">\n              <option value=\"\">{tr('todos.unassigned')}</option>\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}"
+  },
+  {
+   "id": "CONTROL-D750A8657F1C",
+   "desc": "Button at line 691",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('todos.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{item ? 'Save' : 'Add Task'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-953074F92994",
+   "desc": "Button at line 692",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('todos.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{item ? 'Save' : 'Add Task'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

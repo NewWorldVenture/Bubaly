@@ -1,0 +1,35 @@
+{
+ "file": "components/family/check-in-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CA54E568C05E",
+   "desc": "Input at line 74",
+   "then": "      <div className=\"rounded-2xl border border-border bg-surface/40 p-4 sm:p-5\">\n        <div className=\"mb-3 grid gap-2 sm:grid-cols-2\">\n          <Input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t('checkIn.whereAreYouOptional')} />\n          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('checkIn.addANoteOptional')} />\n        </div>\n        <div className=\"grid grid-cols-2 gap-2 sm:grid-cols-4\">"
+  },
+  {
+   "id": "CONTROL-62B3147D2AEC",
+   "desc": "Input at line 75",
+   "then": "        <div className=\"mb-3 grid gap-2 sm:grid-cols-2\">\n          <Input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t('checkIn.whereAreYouOptional')} />\n          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('checkIn.addANoteOptional')} />\n        </div>\n        <div className=\"grid grid-cols-2 gap-2 sm:grid-cols-4\">\n          {ORDER.map((s) => {"
+  },
+  {
+   "id": "CONTROL-B2DF36E1C40F",
+   "desc": "button at line 81",
+   "then": "            const meta = CHECK_IN_STATUS[s];\n            return (\n              <button key={s} onClick={() => checkIn(s)} disabled={busy !== null}\n                className={cn('flex flex-col items-center gap-1 rounded-xl border border-border p-3 text-sm font-semibold transition hover:border-brand/40 hover:bg-elevated disabled:opacity-50', busy === s && 'opacity-60')}>\n                <span className=\"text-xl\">{meta.emoji}</span>\n                {meta.label}"
+  },
+  {
+   "id": "CONTROL-BF39CECEED7B",
+   "desc": "ErrorState at line 92",
+   "then": "\n      {/* Feed */}\n      {loading ? <SkeletonList /> : error ? <ErrorState message={t('checkInView.couldNotLoadFamilyCheck')} onRetry={refresh} /> : (rows ?? []).length === 0 ? (\n        <EmptyState icon={ShieldCheck} title={t('checkIn.noCheckInsYet')} description={t('checkInView.tapAStatusAboveTo')} />\n      ) : (\n        <div className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-C863B444B3AB",
+   "desc": "a at line 111",
+   "then": "                    {[c.place_label, c.note].filter(Boolean).join(' \u00b7 ')}\n                    {(c.place_label || c.note) ? ' \u00b7 ' : ''}{relTime(c.created_at)}\n                    {c.latitude != null && <a href={`https://maps.google.com/?q=${c.latitude},${c.longitude}`} target=\"_blank\" rel=\"noreferrer\" className=\"ml-1 inline-flex items-center gap-0.5 text-brand-text\"><MapPin className=\"h-3 w-3\" /> map</a>}\n                  </p>\n                </div>\n                {mine && <button onClick={() => remove(c.id)} className=\"rounded-lg p-1.5 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('checkInView.delete')}><Trash2 className=\"h-4 w-4\" /></button>}"
+  },
+  {
+   "id": "CONTROL-8522F5E9116A",
+   "desc": "button at line 114",
+   "then": "                  </p>\n                </div>\n                {mine && <button onClick={() => remove(c.id)} className=\"rounded-lg p-1.5 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('checkInView.delete')}><Trash2 className=\"h-4 w-4\" /></button>}\n              </div>\n            );\n          })}"
+  }
+ ]
+}

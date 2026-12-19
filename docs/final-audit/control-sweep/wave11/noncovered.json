@@ -1,0 +1,162 @@
+{
+ "CONTROL-7CED5432EE73": {
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "status": "defect",
+  "note": "Row inserted with the right member/type/author and a translated toast; refusal case covered too. Defect: the new entry never appears on the screen (no re-read; care_log is not in the realtime publication)."
+ },
+ "CONTROL-3D22034ABA27": {
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "status": "defect",
+  "note": "Edit opens 'Edit care entry' prefilled; changed note is saved and the dialog closes. Defect: the timeline keeps showing the old note (no re-read after the update)."
+ },
+ "CONTROL-64940AFCCEA1": {
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "status": "defect",
+  "note": "Asks the translated question via window.confirm; decline keeps the row, yes deletes it with a toast. Defect: the deleted entry stays on the screen."
+ },
+ "CONTROL-548FEBCE19B6": {
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "status": "defect",
+  "note": "Insert with member, type, author; toast; dialog closes. Failure case: error toast, dialog stays with the typed note. Defect: the saved entry does not appear on the screen."
+ },
+ "CONTROL-EE77C37AD9AD": {
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "status": "defect",
+  "note": "type=submit, disabled while saving, label switches for edit. Defect (minor i18n, not fixed): labels 'Saving\u2026', 'Save changes', 'Log care' are hard-coded English literals instead of tr() keys."
+ },
+ "CONTROL-D284CFA39A40": {
+  "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+  "status": "defect",
+  "note": "Now line 161; works (typed note is sent) but has no accessible name, only a placeholder. Minor a11y defect, not fixed."
+ },
+ "CONTROL-38D428D0CA6D": {
+  "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+  "status": "defect",
+  "note": "Now line 246; ends the buyer's thread on one tap with no confirmation."
+ },
+ "CONTROL-23C9AF29D2D4": {
+  "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+  "status": "defect",
+  "note": "Now line 252; withdraws the offer on one tap with no confirmation."
+ },
+ "CONTROL-746A6A2FD33F": {
+  "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+  "status": "defect",
+  "note": "now line 72; named Delete, sends the row id, failure reported; but deletes on one tap with no confirmation"
+ },
+ "CONTROL-E89BCCAFBD53": {
+  "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+  "status": "defect",
+  "note": "now line 80; onClose closes it. Defect: a failed save's error renders on the page behind the dialog (ActionError is outside the Modal), and a stale error is not cleared on open/close"
+ },
+ "CONTROL-14A8B30FDC3A": {
+  "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+  "status": "defect",
+  "note": "Links are right (event -> /dashboard/calendar, reminder -> /dashboard/reminders) and the event time is in the family zone, but a reminder's time is printed with the en-US fmtTime in the SERVER's zone: a 6:30 PM New York reminder reads 10:30 PM on a UTC host."
+ },
+ "CONTROL-0394C1888999": {
+  "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+  "status": "defect",
+  "note": "Event -> /dashboard/calendar, reminder -> /dashboard/reminders, in time order; but a reminder's date/time uses toLocaleDateString with no timeZone, so a Thu Sep 10 9:15 PM New York reminder reads 'Sep 11, 1:15 AM' on a UTC host."
+ },
+ "CONTROL-C364790F68C2": {
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "status": "defect",
+  "note": "Generate, pending/disabled state, failure reason and retry are driven (also in 'CONTROL-C364790F68C2 a refused generate shows the route's own reason and the Generate button tries again'). Defect: in preview mode the button is stuck on 'Generating\u2026', disabled, though nothing runs."
+ },
+ "CONTROL-31BEC792E150": {
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "status": "defect",
+  "note": "Retry drives refresh of both reads (fail-again and success paths). Defect: the error state replaces the whole module with no Exit Kitchen Mode and no tab bar, so the reader cannot get back to the brief without reloading."
+ },
+ "CONTROL-9D58500DA514": {
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "status": "defect",
+  "note": "Switching and one-generate-per-tab are driven and asserted. Defect (a11y, not fixed): the selected tab is shown only by colour; no aria-pressed / aria-selected / role=tab."
+ },
+ "CONTROL-66D767C983D2": {
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "status": "defect",
+  "note": "The call-to-action renders with the tab's title and drives generate. Defect: it is handed loading=true in preview mode before any attempt (same defect as CONTROL-C364790F68C2)."
+ },
+ "CONTROL-56F78D9A9362": {
+  "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+  "status": "defect",
+  "note": "Input now at line 176; typed into and its value drives the draft. Defect (minor, not fixed): it has no label or aria-label, only a hard-coded English placeholder, so its accessible name is untranslated placeholder text."
+ },
+ "CONTROL-2A8A914C8C6F": {
+  "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+  "status": "defect",
+  "note": "good -> fair saved; empty choice saves null. Defect (minor, not fixed): the empty option's text 'Condition\u2026' is hard-coded English."
+ },
+ "CONTROL-B2ACAFF06B06": {
+  "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+  "status": "defect",
+  "note": "Insert with every field, pending disables both buttons, 'Posted in 12s' toast, box resets; failure toast keeps the draft (second it: 'CONTROL-B2ACAFF06B06 Post now says what went wrong when the save fails, and keeps the draft to try again'). Defects: the page is not refreshed after a post, and a failed post deletes the uploaded photo but keeps it on screen and saves its dead URL on retry."
+ },
+ "CONTROL-7C05A84AC2FF": {
+  "test": "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts",
+  "status": "unmapped",
+  "note": "The component's own X close button no longer exists; the close button is now rendered by the shared components/ui/modal.tsx (stubbed here). Its onClose wiring is exercised in the CONTROL-0D1748A7D681 tests."
+ },
+ "CONTROL-AB9F4556E830": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "Approve (now aria-label a11y.approve) drives decideInvestOrderAction({orderId, approve:true}), busy-disables only that order, success toast + router.refresh; refusal toasted in 'an Approve the server refuses shows its reason...'. Defect: run() has no try/catch, so a thrown action (network drop) leaves the order's buttons disabled forever and shows no error. Also hard-coded English toasts ('Approved', 'Something went wrong') and row sentence ('wants to', raw side)."
+ },
+ "CONTROL-BDC580B81A4F": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "Reject drives decideInvestOrderAction({orderId, approve:false}); refusal toasted in 'a Reject the server refuses shows its reason'. Same run() defect as Approve (thrown action leaves buttons stuck disabled, error lost). Reject of a pending request is not treated as destructive (child can re-request)."
+ },
+ "CONTROL-479811C3AF3B": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "onTrade -> placeInvestOrderAction({childWalletId, assetId, side, shares}) asserted with non-default asset/side/shares; sibling card (canTrade false) offers no trade. Defect: trade() clears the typed shares before the order answers, so a refused order (e.g. not enough money) loses the input; a thrown action leaves Request stuck loading with no error. 'Sent for parent approval' toast is hard-coded English."
+ },
+ "CONTROL-7140AE267191": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "Both directions exercised and the request carries side sell then buy. Defect: the selected side is conveyed only by colour (no aria-pressed), so a screen-reader user cannot tell whether they are about to request a buy or a sell. Labels 'Buy'/'Sell' are hard-coded English."
+ },
+ "CONTROL-C080E00093BE": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "Select located by aria-label 'Investment'; picking Rocket changes value, description, estimate and the request's assetId. Defect: an explanation fetched for the previous investment stays on screen under the newly picked investment's description."
+ },
+ "CONTROL-C6B03CEC13E7": {
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "status": "defect",
+  "note": "Typing 2.5 shows the estimate ($31.25) and enables Request; 0 disables it. Defect: the shares input has no accessible name (placeholder only, no label/aria-label)."
+ },
+ "CONTROL-3AF056CE6382": {
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "status": "defect",
+  "note": "Now line 77. Driven: pending/disabled state, action call, success toast, refresh, banner gone on the server's next render; refusal and manager/plan gating in sibling its. Defects: a run that paid some rules then failed (ok:false with ranCount>0) toasts only the error and never refreshes, so paid allowances keep showing as due; a rejected action (offline) leaves the button spinning forever with no message."
+ },
+ "CONTROL-09CAFD15AC89": {
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "status": "defect",
+  "note": "Now line 114 (aria-label translated via uiText.pause/resume). Pause and Resume each call the action for their own row and the row reads the other way after refresh; refusal in a sibling it. Defect: a rejected action is an unhandled rejection with no message. Minor: the label does not name the child, so every row's button reads the same."
+ },
+ "CONTROL-9370DF77A384": {
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "status": "defect",
+  "note": "Now line 118. 'Set' opens an empty dialog; the edit button opens the rule's amount and cadence. Defect: the edit (pencil-only) button has no accessible name. 'Set' is hard-coded English."
+ },
+ "CONTROL-EF8B8A4F9F53": {
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "status": "defect",
+  "note": "Now line 157. Submit sends id/childWalletId/amountCents/cadence, closes, toasts, refreshes; zero/blank and refused saves in a sibling it. The fields are controlled state (no name attributes), so the submit does not read FormData. Defect: a rejected save leaves Save spinning forever with no message."
+ },
+ "CONTROL-73FFF69C3434": {
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "status": "defect",
+  "note": "Now line 163. Picking biweekly (non-default) highlights it, does not submit, and is what is saved. Defect: the picked cadence is shown by colour only (no aria-pressed). Cadence words are hard-coded English."
+ },
+ "CONTROL-A2E321186407": {
+  "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+  "status": "defect",
+  "note": "delete button (line 230): deletes on one tap with no confirmation, and is display:none until hovered (unreachable on touch and by keyboard)"
+ }
+}

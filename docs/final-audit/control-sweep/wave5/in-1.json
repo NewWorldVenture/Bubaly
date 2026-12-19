@@ -1,0 +1,150 @@
+{
+ "file": "components/modules/kitchen-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-BA695CB782F8",
+   "desc": "Button at line 71",
+   "then": "        title={tr('kitchenDashboard.smartKitchen')}\n        description={tr('kitchenDashboard.yourFamilySFoodAll')}\n        action={<Button onClick={() => setChefOpen(true)}><ChefHat className=\"h-4 w-4\" /> {tr('kitchenDashboard.askTheChef')}</Button>}\n      />\n\n      {/* Hero row: tonight + food score */}"
+  },
+  {
+   "id": "CONTROL-A8D3ECC80CEC",
+   "desc": "Button at line 94",
+   "then": "          <div className=\"mt-4 flex flex-wrap gap-2\">\n            {!data.tonight && (\n              <Button size=\"sm\" onClick={() => setChefOpen(true)}><Sparkles className=\"h-4 w-4\" /> {tr('kitchenDashboard.planWithAiChef')}</Button>\n            )}\n            <Link href=\"/dashboard/meals\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">\n              <CalendarDays className=\"h-4 w-4\" /> {tr('kitchenDashboard.mealPlan')}"
+  },
+  {
+   "id": "CONTROL-0A2283461B2A",
+   "desc": "Link at line 96",
+   "then": "              <Button size=\"sm\" onClick={() => setChefOpen(true)}><Sparkles className=\"h-4 w-4\" /> {tr('kitchenDashboard.planWithAiChef')}</Button>\n            )}\n            <Link href=\"/dashboard/meals\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">\n              <CalendarDays className=\"h-4 w-4\" /> {tr('kitchenDashboard.mealPlan')}\n            </Link>\n            <Link href=\"/dashboard/grocery\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">"
+  },
+  {
+   "id": "CONTROL-237759632979",
+   "desc": "Link at line 99",
+   "then": "              <CalendarDays className=\"h-4 w-4\" /> {tr('kitchenDashboard.mealPlan')}\n            </Link>\n            <Link href=\"/dashboard/grocery\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">\n              <ShoppingCart className=\"h-4 w-4\" /> {tr('kitchenDashboard.grocery')} {data.groceryOpen > 0 && <span className=\"rounded-full bg-brand/15 px-1.5 text-xs font-bold text-brand-text\">{data.groceryOpen}</span>}\n            </Link>\n            <Link href=\"/dashboard/fridge-chef\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">"
+  },
+  {
+   "id": "CONTROL-2AF24E74971F",
+   "desc": "Link at line 102",
+   "then": "              <ShoppingCart className=\"h-4 w-4\" /> {tr('kitchenDashboard.grocery')} {data.groceryOpen > 0 && <span className=\"rounded-full bg-brand/15 px-1.5 text-xs font-bold text-brand-text\">{data.groceryOpen}</span>}\n            </Link>\n            <Link href=\"/dashboard/fridge-chef\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-elevated transition\">\n              <Refrigerator className=\"h-4 w-4\" /> {tr('kitchenDashboard.fridgeChef')}\n            </Link>\n          </div>"
+  },
+  {
+   "id": "CONTROL-5DC3F83C7945",
+   "desc": "Link at line 139",
+   "then": "              <Apple className=\"h-4 w-4\" /> {tr('kitchenDashboard.useItUp')}\n            </h2>\n            <Link href=\"/dashboard/pantry\" className=\"text-xs font-semibold text-brand-text hover:underline\">{tr('kitchenDashboard.pantry')}</Link>\n          </div>\n          {data.expiring.length === 0 ? (\n            <p className=\"py-4 text-center text-sm text-muted\">{tr('kitchenDashboard.nothingExpiringSoon')}</p>"
+  },
+  {
+   "id": "CONTROL-67EF0C861C12",
+   "desc": "LeftoverSection at line 159",
+   "then": "\n        {/* Leftover intelligence */}\n        <LeftoverSection data={data} onAdd={() => setAddingLeftover(true)} />\n      </div>\n\n      {addingLeftover && <AddLeftoverModal onClose={() => setAddingLeftover(false)} />}"
+  },
+  {
+   "id": "CONTROL-F76FC82DB25B",
+   "desc": "AddLeftoverModal at line 162",
+   "then": "      </div>\n\n      {addingLeftover && <AddLeftoverModal onClose={() => setAddingLeftover(false)} />}\n      {chefOpen && <ChefModal onClose={() => setChefOpen(false)} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-95501386A166",
+   "desc": "ChefModal at line 163",
+   "then": "\n      {addingLeftover && <AddLeftoverModal onClose={() => setAddingLeftover(false)} />}\n      {chefOpen && <ChefModal onClose={() => setChefOpen(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-DD3C501E4147",
+   "desc": "button at line 237",
+   "then": "      )}\n\n      <button onClick={save} disabled={saving}\n        className=\"mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2 text-xs font-semibold hover:bg-elevated transition disabled:opacity-60\">\n        {saving ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <CheckCircle2 className=\"h-3.5 w-3.5\" />} {tr('kitchenDashboard.saveTodayAposSScore')}\n      </button>"
+  },
+  {
+   "id": "CONTROL-1F58DA74A48F",
+   "desc": "button at line 275",
+   "then": "          <Refrigerator className=\"h-4 w-4\" /> {tr('kitchenDashboard.leftovers')}\n        </h2>\n        <button onClick={onAdd} disabled={data.leftoversMissing}\n          className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 transition disabled:opacity-50\">\n          <Plus className=\"h-3.5 w-3.5\" /> Log\n        </button>"
+  },
+  {
+   "id": "CONTROL-DBE1834B48F4",
+   "desc": "button at line 297",
+   "then": "                </div>\n                <div className=\"flex flex-shrink-0 items-center gap-0.5\">\n                  <button onClick={() => setStatus(l.id, 'eaten')} disabled={busy === l.id} title={tr('kitchenDashboard.markEaten')}\n                    className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-emerald-500 transition\">\n                    {busy === l.id ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <CheckCircle2 className=\"h-3.5 w-3.5\" />}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-D3035C5F9AD4",
+   "desc": "button at line 301",
+   "then": "                    {busy === l.id ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <CheckCircle2 className=\"h-3.5 w-3.5\" />}\n                  </button>\n                  <button onClick={() => setStatus(l.id, 'frozen')} disabled={busy === l.id} title={tr('kitchenDashboard.freeze')}\n                    className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-sky-500 transition\">\n                    <Snowflake className=\"h-3.5 w-3.5\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-AA9300F0B63F",
+   "desc": "button at line 305",
+   "then": "                    <Snowflake className=\"h-3.5 w-3.5\" />\n                  </button>\n                  <button onClick={() => remove(l.id)} disabled={busy === l.id} title={tr('kitchenDashboard.remove')}\n                    className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-rose-500 transition\">\n                    <Trash2 className=\"h-3.5 w-3.5\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-97CEB015E872",
+   "desc": "Modal at line 346",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('kitchenDashboard.logALeftover')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('kitchenDashboard.whatIsIt')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('kitchenDashboard.roastChicken')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C5BB0E6F3842",
+   "desc": "form at line 347",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('kitchenDashboard.logALeftover')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('kitchenDashboard.whatIsIt')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('kitchenDashboard.roastChicken')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.fromWhichMeal')}>{(id) => <Input id={id} name=\"source\" placeholder={tr('kitchenDashboard.sundayDinner')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-50AA461AF759",
+   "desc": "Input at line 348",
+   "then": "    <Modal open onClose={onClose} title={tr('kitchenDashboard.logALeftover')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('kitchenDashboard.whatIsIt')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('kitchenDashboard.roastChicken')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.fromWhichMeal')}>{(id) => <Input id={id} name=\"source\" placeholder={tr('kitchenDashboard.sundayDinner')} />}</Field>\n          <Field label={tr('kitchenDashboard.howMuch')}>{(id) => <Input id={id} name=\"qty\" placeholder={tr('kitchenDashboard.2Servings')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-1FFD5A5D1017",
+   "desc": "Input at line 350",
+   "then": "        <Field label={tr('kitchenDashboard.whatIsIt')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('kitchenDashboard.roastChicken')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.fromWhichMeal')}>{(id) => <Input id={id} name=\"source\" placeholder={tr('kitchenDashboard.sundayDinner')} />}</Field>\n          <Field label={tr('kitchenDashboard.howMuch')}>{(id) => <Input id={id} name=\"qty\" placeholder={tr('kitchenDashboard.2Servings')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-475AD56F01A3",
+   "desc": "Input at line 351",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.fromWhichMeal')}>{(id) => <Input id={id} name=\"source\" placeholder={tr('kitchenDashboard.sundayDinner')} />}</Field>\n          <Field label={tr('kitchenDashboard.howMuch')}>{(id) => <Input id={id} name=\"qty\" placeholder={tr('kitchenDashboard.2Servings')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.eatBy')}>{(id) => <Input id={id} name=\"useBy\" type=\"date\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-BA57FF9FCE8C",
+   "desc": "Input at line 354",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('kitchenDashboard.eatBy')}>{(id) => <Input id={id} name=\"useBy\" type=\"date\" />}</Field>\n          <Field label={tr('kitchenDashboard.where')}>{(id) => (\n            <select id={id} name=\"location\" className=\"h-11 w-full rounded-xl border border-border bg-bg px-3 text-sm focus-ring\">\n              <option value=\"fridge\">{tr('kitchenDashboard.fridge')}</option>"
+  },
+  {
+   "id": "CONTROL-F9706C206C6B",
+   "desc": "select at line 356",
+   "then": "          <Field label={tr('kitchenDashboard.eatBy')}>{(id) => <Input id={id} name=\"useBy\" type=\"date\" />}</Field>\n          <Field label={tr('kitchenDashboard.where')}>{(id) => (\n            <select id={id} name=\"location\" className=\"h-11 w-full rounded-xl border border-border bg-bg px-3 text-sm focus-ring\">\n              <option value=\"fridge\">{tr('kitchenDashboard.fridge')}</option>\n              <option value=\"freezer\">{tr('kitchenDashboard.freezer')}</option>\n              <option value=\"counter\">{tr('kitchenDashboard.counter')}</option>"
+  },
+  {
+   "id": "CONTROL-2A4BE8622E6F",
+   "desc": "Button at line 365",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('kitchenDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('kitchenDashboard.logLeftover')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-263FCEA73EAA",
+   "desc": "Button at line 366",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('kitchenDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('kitchenDashboard.logLeftover')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-1BD2DF3C9808",
+   "desc": "Modal at line 413",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('kitchenDashboard.aiFamilyChef')} className=\"max-w-2xl\">\n      <div className=\"space-y-4\">\n        {!reply && (\n          <div className=\"flex flex-wrap gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-6E463FC45A21",
+   "desc": "button at line 418",
+   "then": "          <div className=\"flex flex-wrap gap-1.5\">\n            {CHEF_PROMPTS.map((p) => (\n              <button key={p} type=\"button\" onClick={() => ask(p)} disabled={loading}\n                className=\"rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted hover:border-brand/40 hover:text-brand-text transition disabled:opacity-50\">\n                {p}\n              </button>"
+  },
+  {
+   "id": "CONTROL-DC0E52536A66",
+   "desc": "textarea at line 427",
+   "then": "\n        <div className=\"flex items-end gap-2\">\n          <textarea value={request} onChange={(e) => setRequest(e.target.value)} rows={2}\n            placeholder={tr('kitchenDashboard.askTheChefAnythingEG')}\n            className=\"flex-1 rounded-xl border border-border bg-bg px-3 py-2 text-sm focus-ring\"\n            onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ask(); }} />"
+  },
+  {
+   "id": "CONTROL-1576898DB6A4",
+   "desc": "Button at line 431",
+   "then": "            className=\"flex-1 rounded-xl border border-border bg-bg px-3 py-2 text-sm focus-ring\"\n            onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ask(); }} />\n          <Button onClick={() => ask()} loading={loading} className=\"flex-shrink-0\">\n            <Send className=\"h-4 w-4\" />\n          </Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-C53C2364F928",
+   "desc": "Button at line 482",
+   "then": "\n            <div className=\"flex justify-between border-t border-border pt-3\">\n              <Button variant=\"ghost\" onClick={() => { setReply(null); setSource(null); }}>{tr('kitchenDashboard.askAgain')}</Button>\n              <Link href=\"/dashboard/meals\" className=\"inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90 transition\" onClick={onClose}>\n                <CalendarDays className=\"h-4 w-4\" /> {tr('kitchenDashboard.openMealPlan')}\n              </Link>"
+  },
+  {
+   "id": "CONTROL-0E1B00E6EFFD",
+   "desc": "Link at line 483",
+   "then": "            <div className=\"flex justify-between border-t border-border pt-3\">\n              <Button variant=\"ghost\" onClick={() => { setReply(null); setSource(null); }}>{tr('kitchenDashboard.askAgain')}</Button>\n              <Link href=\"/dashboard/meals\" className=\"inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90 transition\" onClick={onClose}>\n                <CalendarDays className=\"h-4 w-4\" /> {tr('kitchenDashboard.openMealPlan')}\n              </Link>\n            </div>"
+  }
+ ]
+}

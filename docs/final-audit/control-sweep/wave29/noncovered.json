@@ -1,0 +1,27 @@
+{
+ "CONTROL-0ABB8686A9BC": {
+  "test": "tests/the-microphone-button-records-a-spoken-request-and-hands-its-words-to-the-ask-box.test.ts",
+  "status": "defect",
+  "note": "The mic button (current line 158) is covered by 9 its driving the real useVoice/useSpeechRecognition with faked getUserMedia/MediaRecorder/SpeechRecognition/fetch: record->stop->upload->onTranscript with tidied text, accessible name/aria-pressed/live region per state, disabled while transcribing and while the surface is busy, permission-denied and transcribe-failure errors, empty transcript, Esc cancel, 503 fallback to on-device listening, speech-only auto end. Defect: on the on-device path, when the recogniser ends on its own having heard nothing, the button stays 'listening' (pulsing, 'Stop listening', aria-pressed) though nothing is listening."
+ },
+ "CONTROL-3AE7F6A37F15": {
+  "test": "tests/the-trip-documents-tab-lists-a-familys-travel-documents-and-opens-each-stored-file.test.ts",
+  "status": "defect",
+  "note": "The Open file anchor (now href={safeWebLink(d.file_url) ?? undefined}) is covered for a valid https file: href, target=_blank, rel noopener noreferrer, accessible name, absent for a document with no file. Defect: when file_url is not a safe web link (e.g. 'drive.example.com/x.pdf' or 'javascript:...'), the anchor still renders with no href, so the user sees an 'Open file' link that does nothing and the stored link text is hidden."
+ },
+ "CONTROL-BC53B4862353": {
+  "test": "tests/the-shared-error-state-shows-the-failure-and-offers-a-try-again-that-reruns-the-load.test.ts",
+  "status": "defect",
+  "note": "Now line 92 of ErrorState. Covered: accessible name 'Try again' from states.tryAgain, one button, onRetry called once per click, absent without onRetry, and on its real mount (DisruptionForm) a click re-runs listDisruptableBookingsAction('trip-9') and the screen then shows the bookings. Defect: the <button> has no type, so it defaults to type=submit and would submit any enclosing form instead of only retrying."
+ },
+ "CONTROL-8B4C0C14B72F": {
+  "test": "tests/the-one-time-code-boxes-take-one-digit-each-and-move-focus-as-you-type-paste-and-delete.test.ts",
+  "status": "defect",
+  "note": "The repeated digit box (now line 92). Typing, replace, completion, non-digit rejection, autofill, paste, Backspace, arrows, focus-select, disabled, names and length are all driven and pass. Defect: typing into an empty box beyond the first empty one (e.g. box 5 when only 2 digits are entered) puts the digit in box 3 (the code has no holes) but moves focus to box 6, past the digit just typed."
+ },
+ "CONTROL-2EB230417231": {
+  "test": "tests/a-connected-social-account-row-shows-its-state-and-disconnects-the-account.test.ts",
+  "status": "defect",
+  "note": "The Disconnect button (now drawn only when canDisconnect). Its call with the account id, busy/disabled state, returned refusal, reasonless refusal, thrown refusal and its absence for a member without connect_accounts are each driven by a passing it. Held as defect because it disconnects the account and deletes its stored sign-in on one tap, with no confirmation."
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "CONTROL-AB086F0AB7FB": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:57-59 `// marketplace_questions is not in the realtime publication ... void refresh();` at the end of ask(), after `setAsking('')` and the success toast (lib/realtime/published-tables.ts lists only marketplace_bids for the marketplace, so the re-read is the only way the row can appear).",
+  "test_case": "CONTROL-AB086F0AB7FB the ask form saves the question for this listing as this member, says it was sent, and clears the box",
+  "reason": "ask() now re-reads the list after a successful insert, so the sent question shows; a failed insert still toasts the error and keeps the typed text. The test asserts `has(tree, 'Is the stroller still available?')` and `text(tree)` contains 'Questions (1)' after the send, and the harness screen (h.rows) only changes when the component calls refresh, so both fail if the refresh is removed."
+ },
+ "CONTROL-F505139534DA": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:106 `<AnswerForm question={q} onAnswered={() => { success(t('listingQuestions.answerPosted')); void refresh(); }} onError={toastError} answererId={meId} />`",
+  "test_case": "CONTROL-8D99060B8DAD the answer form saves the answer, who answered and when, and says it was posted",
+  "reason": "onAnswered now toasts and re-reads, so the posted answer replaces the answer box. The assertion lives in the test case filed under the sibling row 8D99060B8DAD: after the reply it expects `has(tree, 'Yes, until Sunday.')`, `answerBoxes(tree)` length 0 and `forms(tree)` length 0, all of which fail without the refresh in onAnswered (the F505-named test case itself only covers owner-only rendering)."
+ },
+ "CONTROL-8D99060B8DAD": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:135-137 `if (error) { onError(describeDbError(error)); return; } if (wroteNoRows(answered)) { onError(t('errors.thatChangeWasNotSaved')); return; } onAnswered();` with onAnswered at :106 now `{ success(...); void refresh(); }`",
+  "test_case": "CONTROL-8D99060B8DAD the answer form saves the answer, who answered and when, and says it was posted",
+  "reason": "A successful answer now triggers a re-read through onAnswered, so the seller's screen shows the answer and the form goes; the error and zero-row paths still report and leave the form usable. The test asserts the answer text is on screen and no answer box or form remains, which fails if the refresh is reverted."
+ },
+ "CONTROL-C24F3F77AC31": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/marketplace-nav.tsx:72 `if (it.href.includes('#')) return false;` (My Listings, an in-page anchor, is never the page in view) and :88 `aria-current={active ? 'page' : undefined}`",
+  "test_case": "CONTROL-C24F3F77AC31 only one section is marked as the page in view, and it says so to assistive tech",
+  "reason": "Both halves are fixed: on /marketplace/store only My Store is highlighted, and the active link carries aria-current=\"page\". The test asserts `highlightedNames(store)` equals ['My Store'] and that the links with aria-current 'page' are exactly ['My Store'] (and ['Rentals'] on a kind filter), so reverting either line fails it."
+ },
+ "CONTROL-5829CBD787D5": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/matches-strip.tsx:32-38 `try { res = await setMatchStatusAction(id, status); } catch { restore(); toastError(t('marketplace.couldNotUpdateTheMatch')); return; }` (rejection half fixed); still :43 `success(status === 'actioned' ? 'Nice — marked as connected.' : 'Match dismissed.');` and :77-79 `aria-label={t('matchesStrip.markAsConnected')}` over the visible `{t('matchesStrip.gotIt')}`",
+  "test_case": "CONTROL-5829CBD787D5 a Got it that never reaches the server puts the match back and says the match could not be updated",
+  "reason": "The uncaught rejection is fixed and tested (row restored, localized error toast, nothing at the error boundary), but the other two recorded defects remain: the success toast is still a hard-coded English literal, and the button's accessible name ('Mark as connected') still does not contain its visible text ('Got it')."
+ },
+ "CONTROL-B16D4CB9E454": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/matches-strip.tsx:32-38 `catch { restore(); toastError(t('marketplace.couldNotUpdateTheMatch')); return; }` (rejection half fixed); still :43 `success(status === 'actioned' ? 'Nice — marked as connected.' : 'Match dismissed.');`",
+  "test_case": "CONTROL-B16D4CB9E454 a Dismiss that never reaches the server puts the match back and says the match could not be updated",
+  "reason": "The uncaught rejection is fixed and tested, but the recorded hard-coded English toast remains: a successful dismiss still toasts the literal 'Match dismissed.' instead of a catalogue string."
+ },
+ "CONTROL-D284CFA39A40": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/negotiation-panel.tsx:162 `<input value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={500} placeholder={tr('negotiation.addANoteOptional')}` (no aria-label, no label element; the amount inputs at :154 and :279 carry `aria-label={tr('fieldName....')}`)",
+  "test_case": null,
+  "reason": "The note input is unchanged: its only name is still the placeholder, while the two amount inputs in the same component have an aria-label. The test finds it by its placeholder and asserts nothing about an accessible name."
+ },
+ "CONTROL-38D428D0CA6D": {
+  "verdict": "fix_wrong",
+  "code": "components/marketplace/negotiation-panel.tsx:201-211 `async function endThread(action) { const ok = await askConfirm({ title: action === 'decline' ? tr('negotiationPanel.declineOfferQ', { name: thread.buyerName, amount: money(thread.currentAmountCents) }) : ..., body: tr('confirm.cannotBeUndone'), confirmLabel: ... }); if (!ok) return; respond(action); }` and :262 `onClick={() => endThread('decline')}`",
+  "test_case": "CONTROL-38D428D0CA6D Decline asks first, and a cancelled ask declines nothing and keeps the buyer’s card",
+  "reason": "Decline now asks first and the cancelled-ask test would fail without it, but the question misstates the offer when the seller declines off-turn (allowed by availableActions): currentAmountCents is then the seller's own counter, so the dialog reads \"Decline Cleo’s offer of $95.00?\" when Cleo offered $85 and $95 is the seller's counter. The other Decline test pins that wording (title with name 'Cleo', amount money(9500) on the thread whose last actor is the seller); the title should name the buyer's last offer or use neutral wording off-turn."
+ },
+ "CONTROL-23C9AF29D2D4": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/negotiation-panel.tsx:201-211 `const ok = await askConfirm({ title: ... tr('negotiationPanel.withdrawOfferQ'), body: tr('confirm.cannotBeUndone'), confirmLabel: tr(... 'negotiation.withdraw') }); if (!ok) return; respond(action);` and :268 `onClick={() => endThread('withdraw')}`",
+  "test_case": "CONTROL-23C9AF29D2D4 Withdraw asks first, and a cancelled ask withdraws nothing and keeps the thread",
+  "reason": "Withdraw now goes through the app's confirm dialog with a localized question (present in all seven catalogues) and only calls the server on yes. The test sets the confirm answer to false and asserts one ask, `spies.respond` not called, no toast and the Withdraw button still present, which fails if the button calls respond directly again."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "file": "components/modules/announcements-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-54EE0FB83BBA",
+   "desc": "Button at line 111",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"announcements\" iconOnly />\n            {admin && <Button onClick={() => setShowCompose(true)}><Plus className=\"h-4 w-4\" /> New</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-848200E2315A",
+   "desc": "ErrorState at line 119",
+   "then": "        <SkeletonList />\n      ) : error ? (\n        <ErrorState message={t('announcementsModule.couldNotLoadAnnouncementsRefresh')} onRetry={refresh} />\n      ) : (announcements ?? []).length === 0 ? (\n        <EmptyState\n          icon={Megaphone}"
+  },
+  {
+   "id": "CONTROL-D0EFA36AB737",
+   "desc": "button at line 148",
+   "then": "                  {admin && (\n                    <div className=\"flex shrink-0 gap-1\">\n                      <button onClick={() => togglePin(a)} title={a.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\">\n                        {a.is_pinned ? <PinOff className=\"h-4 w-4\" /> : <Pin className=\"h-4 w-4\" />}\n                      </button>\n                      <button onClick={() => remove(a.id)} title={t('announcements.delete')} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\">"
+  },
+  {
+   "id": "CONTROL-F1747A905880",
+   "desc": "button at line 151",
+   "then": "                        {a.is_pinned ? <PinOff className=\"h-4 w-4\" /> : <Pin className=\"h-4 w-4\" />}\n                      </button>\n                      <button onClick={() => remove(a.id)} title={t('announcements.delete')} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\">\n                        <Trash2 className=\"h-4 w-4\" />\n                      </button>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-931FBE8E7D9B",
+   "desc": "Modal at line 163",
+   "then": "      )}\n\n      <Modal open={showCompose} onClose={() => setShowCompose(false)} title={t('announcements.newAnnouncement')}>\n        <form onSubmit={post} className=\"space-y-4\">\n          <Field label={t('announcements.title')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('announcements.eGEarlyDismissalFriday')} required />}</Field>\n          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-8CAA72E13206",
+   "desc": "form at line 164",
+   "then": "\n      <Modal open={showCompose} onClose={() => setShowCompose(false)} title={t('announcements.newAnnouncement')}>\n        <form onSubmit={post} className=\"space-y-4\">\n          <Field label={t('announcements.title')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('announcements.eGEarlyDismissalFriday')} required />}</Field>\n          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">"
+  },
+  {
+   "id": "CONTROL-31F8357AE2B1",
+   "desc": "Input at line 165",
+   "then": "      <Modal open={showCompose} onClose={() => setShowCompose(false)} title={t('announcements.newAnnouncement')}>\n        <form onSubmit={post} className=\"space-y-4\">\n          <Field label={t('announcements.title')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('announcements.eGEarlyDismissalFriday')} required />}</Field>\n          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className=\"h-4 w-4 accent-[var(--brand)]\" />"
+  },
+  {
+   "id": "CONTROL-185CD584BDA6",
+   "desc": "Textarea at line 166",
+   "then": "        <form onSubmit={post} className=\"space-y-4\">\n          <Field label={t('announcements.title')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('announcements.eGEarlyDismissalFriday')} required />}</Field>\n          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className=\"h-4 w-4 accent-[var(--brand)]\" />\n            {t('announcements.pinToTop')}"
+  },
+  {
+   "id": "CONTROL-6ED4C042A613",
+   "desc": "label at line 167",
+   "then": "          <Field label={t('announcements.title')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('announcements.eGEarlyDismissalFriday')} required />}</Field>\n          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className=\"h-4 w-4 accent-[var(--brand)]\" />\n            {t('announcements.pinToTop')}\n          </label>"
+  },
+  {
+   "id": "CONTROL-2791357196C6",
+   "desc": "input at line 168",
+   "then": "          <Field label={t('announcements.details')}>{(id) => <Textarea id={id} value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('announcements.addAnyDetails')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className=\"h-4 w-4 accent-[var(--brand)]\" />\n            {t('announcements.pinToTop')}\n          </label>\n          <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-1D2B225883B4",
+   "desc": "Button at line 172",
+   "then": "          </label>\n          <div className=\"flex justify-end gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setShowCompose(false)}>{t('announcements.cancel')}</Button>\n            <Button type=\"submit\" loading={saving}><Check className=\"h-4 w-4\" /> {t('announcements.post')}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-D2509007358F",
+   "desc": "Button at line 173",
+   "then": "          <div className=\"flex justify-end gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setShowCompose(false)}>{t('announcements.cancel')}</Button>\n            <Button type=\"submit\" loading={saving}><Check className=\"h-4 w-4\" /> {t('announcements.post')}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

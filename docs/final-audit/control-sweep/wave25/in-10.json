@@ -1,0 +1,15 @@
+{
+ "file": "components/moments/moment-organizer.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F8EC0212971E",
+   "desc": "button at line 66",
+   "then": "          return (\n            <div key={m.key} className=\"relative rounded-2xl border border-border bg-surface/40 p-4\">\n              <button type=\"button\" onClick={() => dismiss(m.key)} disabled={pending} aria-label={`Dismiss ${m.label}`}\n                className=\"absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50\">\n                <X className=\"h-3.5 w-3.5\" />\n              </button>"
+  },
+  {
+   "id": "CONTROL-14665134142E",
+   "desc": "Link at line 79",
+   "then": "              <div className=\"mt-3 flex flex-wrap gap-1.5\">\n                {m.capabilities.map((c) => (\n                  <Link key={c.href} href={c.href}\n                    className=\"inline-flex items-center gap-1 rounded-full border border-border/70 bg-bg/40 px-2.5 py-1 text-xs font-medium transition hover:border-brand/40 hover:bg-brand/5\">\n                    {c.label} <ChevronRight className=\"h-3 w-3 text-muted\" />\n                  </Link>"
+  }
+ ]
+}

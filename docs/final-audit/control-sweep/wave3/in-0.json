@@ -1,0 +1,240 @@
+{
+ "file": "components/modules/shopping-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5902A7F32140",
+   "desc": "ErrorState at line 203",
+   "then": "\n  if (listsLoading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('shoppingModule.couldNotLoadShoppingLists')} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-with-sidebar\">"
+  },
+  {
+   "id": "CONTROL-5FD5D549F156",
+   "desc": "button at line 211",
+   "then": "        <div className=\"mb-3 flex items-center justify-between\">\n          <h2 className=\"text-sm font-bold\">{t('shopping.myLists')}</h2>\n          <button onClick={() => setNewListOpen(true)}\n            className=\"flex h-7 w-7 items-center justify-center rounded-full bg-brand/15 text-brand-text hover:bg-brand/25 transition\">\n            <Plus className=\"h-3.5 w-3.5\" />\n          </button>"
+  },
+  {
+   "id": "CONTROL-5A3056A4DA16",
+   "desc": "button at line 221",
+   "then": "            const listItems = /* approximate */ items.filter((i) => i.list_id === list.id);\n            return (\n              <button key={list.id} onClick={() => setActiveListId(list.id)}\n                className={cn(\n                  'group flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition',\n                  isActive ? 'bg-brand/15 text-brand-text' : 'hover:bg-elevated/40 text-muted',"
+  },
+  {
+   "id": "CONTROL-4F00C85D8477",
+   "desc": "button at line 232",
+   "then": "                </div>\n                {isActive && (\n                  <button onClick={(e) => { e.stopPropagation(); setEditingList(list); }}\n                    aria-label={t('shopping.editList')}\n                    className=\"opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 rounded p-1 hover:bg-black/10\">\n                    <Pencil className=\"h-3 w-3\" />"
+  },
+  {
+   "id": "CONTROL-1CE76ABB5A7F",
+   "desc": "button at line 241",
+   "then": "            );\n          })}\n          <button onClick={() => setNewListOpen(true)}\n            className=\"flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-border px-3 py-2 text-sm text-muted hover:border-brand/40 hover:text-brand-text transition\">\n            <Plus className=\"h-3.5 w-3.5\" /> {t('shopping.newList')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-47B3BE8B3180",
+   "desc": "Button at line 253",
+   "then": "          <EmptyState icon={ShoppingBag} title={t('shopping.noListsYet')}\n            description={t('shoppingModule.createAShoppingListFor')}\n            action={<Button onClick={() => setNewListOpen(true)}><Plus className=\"h-4 w-4\" /> {t('shopping.createList')}</Button>} />\n        ) : (\n          <>\n            {/* List header */}"
+  },
+  {
+   "id": "CONTROL-3A88E3E9FD36",
+   "desc": "Button at line 265",
+   "then": "                <AiInsight kind=\"shopping\" />\n                {checkedCount > 0 && (\n                  <Button variant=\"outline\" size=\"sm\" onClick={() => setBoughtOpen(true)}>\n                    <PackageCheck className=\"h-3.5 w-3.5 text-success\" /> {t('shoppingModule.bought')}\n                  </Button>\n                )}"
+  },
+  {
+   "id": "CONTROL-7309283A7B87",
+   "desc": "Button at line 270",
+   "then": "                )}\n                {checkedCount > 0 && (\n                  <Button variant=\"ghost\" size=\"sm\" onClick={clearChecked} disabled={isPending('clear-checked')}>\n                    <Check className=\"h-3.5 w-3.5 text-success\" /> {t('shopping.clear')} {checkedCount} done\n                  </Button>\n                )}"
+  },
+  {
+   "id": "CONTROL-4BD1CD51B4A4",
+   "desc": "input at line 276",
+   "then": "                <div className=\"flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-1.5\">\n                  <Search className=\"h-3.5 w-3.5 text-muted\" />\n                  <input value={search} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setSearch(e.target.value)} placeholder=\"Search\u2026\"\n                    className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none\" />\n                  {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n                </div>"
+  },
+  {
+   "id": "CONTROL-078B116DFCCC",
+   "desc": "button at line 278",
+   "then": "                  <input value={search} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setSearch(e.target.value)} placeholder=\"Search\u2026\"\n                    className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none\" />\n                  {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n                </div>\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-DAD4E3A33D62",
+   "desc": "button at line 313",
+   "then": "                  <div className=\"flex flex-wrap items-center gap-1.5\">\n                    {RETAILERS.map((r) => (\n                      <button key={r.id} type=\"button\"\n                        onClick={() => setRetailerId((current) => (current === r.id ? null : r.id))}\n                        aria-pressed={retailerId === r.id}\n                        className={cn("
+  },
+  {
+   "id": "CONTROL-14973DF8FE2F",
+   "desc": "Button at line 325",
+   "then": "                  </div>\n                  <div className=\"ml-auto flex items-center gap-2\">\n                    <Button variant=\"ghost\" size=\"sm\" onClick={copyList} disabled={isPending('copy-list')}>\n                      <Copy className=\"h-3.5 w-3.5\" /> {t('shoppingModule.copyList')}\n                    </Button>\n                    {retailer && ("
+  },
+  {
+   "id": "CONTROL-53318B72EE79",
+   "desc": "a at line 329",
+   "then": "                    </Button>\n                    {retailer && (\n                      <a href={retailer.storeUrl} target=\"_blank\" rel=\"noreferrer noopener\"\n                        className=\"inline-flex items-center gap-1 rounded-xl border border-border px-2.5 py-1.5 text-xs hover:bg-elevated/40 transition\">\n                        <ExternalLink className=\"h-3.5 w-3.5\" /> {t('shoppingModule.openStore', { store: retailer.name })}\n                      </a>"
+  },
+  {
+   "id": "CONTROL-134A856921D2",
+   "desc": "ExternalLink at line 331",
+   "then": "                      <a href={retailer.storeUrl} target=\"_blank\" rel=\"noreferrer noopener\"\n                        className=\"inline-flex items-center gap-1 rounded-xl border border-border px-2.5 py-1.5 text-xs hover:bg-elevated/40 transition\">\n                        <ExternalLink className=\"h-3.5 w-3.5\" /> {t('shoppingModule.openStore', { store: retailer.name })}\n                      </a>\n                    )}\n                  </div>"
+  },
+  {
+   "id": "CONTROL-B8FCF55E85CD",
+   "desc": "button at line 357",
+   "then": "                  return (\n                    <div key={cat} className=\"overflow-hidden rounded-2xl border border-border\">\n                      <button onClick={() => toggleCollapse(cat)}\n                        className=\"flex w-full items-center gap-3 bg-surface/40 px-4 py-2.5 text-left hover:bg-elevated/30 transition\">\n                        <span className=\"text-sm font-semibold\">{cat}</span>\n                        <span className=\"text-xs text-muted\">{catItems.length} item{catItems.length !== 1 ? 's' : ''}</span>"
+  },
+  {
+   "id": "CONTROL-6FA661461273",
+   "desc": "button at line 372",
+   "then": "                              className={cn('group flex items-center gap-3 px-4 py-2.5 hover:bg-elevated/20 transition',\n                                item.is_checked && 'opacity-60')}>\n                              <button onClick={() => toggleItem(item)} disabled={isPending(`toggle:${item.id}`)} aria-label={item.is_checked ? 'Uncheck item' : 'Check item'}\n                                className={cn('flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border-2 transition disabled:opacity-60',\n                                  item.is_checked ? 'border-success bg-success' : 'border-border hover:border-success/50')}>\n                                {isPending(`toggle:${item.id}`) ? <Loader2 className=\"h-3 w-3 animate-spin text-muted\" /> : item.is_checked && <Check className=\"h-3 w-3 text-fg\" />}"
+  },
+  {
+   "id": "CONTROL-3689CC6B6818",
+   "desc": "a at line 389",
+   "then": "                              ) : null}\n                              {retailer && !item.is_checked && (\n                                <a href={itemSearchUrl(retailer.id, item.name)} target=\"_blank\" rel=\"noreferrer noopener\"\n                                  aria-label={t('shoppingModule.searchStoreForItem', { store: retailer.name, item: item.name })}\n                                  className=\"rounded p-1 text-muted transition hover:text-brand-text\">\n                                  <ExternalLink className=\"h-3.5 w-3.5\" />"
+  },
+  {
+   "id": "CONTROL-E08198B83700",
+   "desc": "ExternalLink at line 392",
+   "then": "                                  aria-label={t('shoppingModule.searchStoreForItem', { store: retailer.name, item: item.name })}\n                                  className=\"rounded p-1 text-muted transition hover:text-brand-text\">\n                                  <ExternalLink className=\"h-3.5 w-3.5\" />\n                                </a>\n                              )}\n                              <button onClick={() => deleteItem(item.id)} disabled={isPending(`delete:${item.id}`)} aria-label={t('shopping.deleteItem')}"
+  },
+  {
+   "id": "CONTROL-7F1213E360C2",
+   "desc": "button at line 395",
+   "then": "                                </a>\n                              )}\n                              <button onClick={() => deleteItem(item.id)} disabled={isPending(`delete:${item.id}`)} aria-label={t('shopping.deleteItem')}\n                                className=\"rounded p-1 text-muted opacity-0 transition group-hover:opacity-100 hover:text-danger disabled:opacity-50\">\n                                {isPending(`delete:${item.id}`) ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Trash2 className=\"h-3.5 w-3.5\" />}\n                              </button>"
+  },
+  {
+   "id": "CONTROL-C0B8481448BE",
+   "desc": "form at line 410",
+   "then": "\n            {/* Quick add */}\n            <form onSubmit={addItem} className=\"flex items-center gap-2\">\n              <select value={addingCategory} onChange={(e) => setAddingCategory(e.target.value)}\n                className=\"rounded-xl border border-border bg-surface/60 px-2 py-2 text-xs text-muted focus:outline-none\">\n                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}"
+  },
+  {
+   "id": "CONTROL-254376EE0669",
+   "desc": "select at line 411",
+   "then": "            {/* Quick add */}\n            <form onSubmit={addItem} className=\"flex items-center gap-2\">\n              <select value={addingCategory} onChange={(e) => setAddingCategory(e.target.value)}\n                className=\"rounded-xl border border-border bg-surface/60 px-2 py-2 text-xs text-muted focus:outline-none\">\n                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n              </select>"
+  },
+  {
+   "id": "CONTROL-383FD4EDBEA3",
+   "desc": "input at line 415",
+   "then": "                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n              </select>\n              <input value={addingText} onChange={(e) => setAddingText(e.target.value)}\n                placeholder={t('shopping.addItem')}\n                className=\"flex-1 rounded-xl border border-dashed border-border bg-transparent px-4 py-2 text-sm placeholder:text-muted focus:border-brand/50 focus:outline-none transition\" />\n              {addingText && <Button type=\"submit\" size=\"sm\" disabled={isPending('add-item')}>Add</Button>}"
+  },
+  {
+   "id": "CONTROL-C96B6C7A4AE7",
+   "desc": "Button at line 418",
+   "then": "                placeholder={t('shopping.addItem')}\n                className=\"flex-1 rounded-xl border border-dashed border-border bg-transparent px-4 py-2 text-sm placeholder:text-muted focus:border-brand/50 focus:outline-none transition\" />\n              {addingText && <Button type=\"submit\" size=\"sm\" disabled={isPending('add-item')}>Add</Button>}\n            </form>\n          </>\n        )}"
+  },
+  {
+   "id": "CONTROL-FC227A747BDB",
+   "desc": "NewListModal at line 426",
+   "then": "      {/* New list modal */}\n      {newListOpen && (\n        <NewListModal familyId={familyId} userId={userId}\n          onClose={() => setNewListOpen(false)}\n          onCreated={(id) => { setActiveListId(id); setNewListOpen(false); void refreshLists(); }} />\n      )}"
+  },
+  {
+   "id": "CONTROL-1779FFCD21D6",
+   "desc": "BoughtModal at line 433",
+   "then": "      {/* Bought \u2192 pantry (+ the purchase, only when someone typed an amount) */}\n      {boughtOpen && activeListId && (\n        <BoughtModal listId={activeListId} items={checkedItems}\n          onClose={() => setBoughtOpen(false)}\n          onRefresh={() => { void refreshItems(); }}\n          onDone={() => { setBoughtOpen(false); void refreshItems(); }} />"
+  },
+  {
+   "id": "CONTROL-B4625D4CA5B6",
+   "desc": "EditListModal at line 441",
+   "then": "      {/* Edit list modal */}\n      {editingList && (\n        <EditListModal list={editingList}\n          onClose={() => setEditingList(null)}\n          onSaved={() => { setEditingList(null); void refreshLists(); }}\n          onArchive={() => { archiveList(editingList.id); setEditingList(null); }} />"
+  },
+  {
+   "id": "CONTROL-CCE7E530C136",
+   "desc": "Modal at line 491",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('shopping.newShoppingList')}>\n      <form onSubmit={create} className=\"space-y-4\">\n        <div>\n          <label className=\"mb-2 block text-sm font-medium\">{t('shopping.quickStartFromStore')}</label>"
+  },
+  {
+   "id": "CONTROL-469B53BB475C",
+   "desc": "form at line 492",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('shopping.newShoppingList')}>\n      <form onSubmit={create} className=\"space-y-4\">\n        <div>\n          <label className=\"mb-2 block text-sm font-medium\">{t('shopping.quickStartFromStore')}</label>\n          <div className=\"grid grid-cols-4 gap-2\">"
+  },
+  {
+   "id": "CONTROL-0BC96239C4E6",
+   "desc": "label at line 494",
+   "then": "      <form onSubmit={create} className=\"space-y-4\">\n        <div>\n          <label className=\"mb-2 block text-sm font-medium\">{t('shopping.quickStartFromStore')}</label>\n          <div className=\"grid grid-cols-4 gap-2\">\n            {STORE_PRESETS.map((p) => (\n              <button key={p.name} type=\"button\" onClick={() => selectPreset(p)}"
+  },
+  {
+   "id": "CONTROL-118FA024D5D9",
+   "desc": "button at line 497",
+   "then": "          <div className=\"grid grid-cols-4 gap-2\">\n            {STORE_PRESETS.map((p) => (\n              <button key={p.name} type=\"button\" onClick={() => selectPreset(p)}\n                className={cn('flex flex-col items-center gap-1 rounded-xl border p-2 text-xs transition',\n                  preset.name === p.name ? 'border-brand/60 bg-brand/10' : 'border-border hover:bg-elevated')}>\n                <span className=\"text-2xl\">{p.icon}</span>"
+  },
+  {
+   "id": "CONTROL-8D6D35B68F70",
+   "desc": "Input at line 507",
+   "then": "        </div>\n        <Field label={t('shopping.listName')} required>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('shopping.groceryListCostcoRun')} autoFocus />}\n        </Field>\n        <Field label={t('shopping.icon')}>\n          {() => ("
+  },
+  {
+   "id": "CONTROL-CA6A194572E9",
+   "desc": "button at line 513",
+   "then": "            <div className=\"flex flex-wrap gap-2\">\n              {['\ud83d\uded2', '\ud83c\udfea', '\ud83c\udfaf', '\ud83d\udce6', '\ud83c\udf3f', '\ud83c\udf3a', '\ud83c\udfe0', '\ud83c\udf55', '\ud83d\udc8a', '\ud83d\udc3e'].map((e) => (\n                <button key={e} type=\"button\" onClick={() => setIcon(e)}\n                  className={cn('rounded-xl p-2 text-xl hover:bg-elevated transition', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>\n                  {e}\n                </button>"
+  },
+  {
+   "id": "CONTROL-DAD16FC1E298",
+   "desc": "Button at line 522",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('shopping.createList')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-0671C5D94014",
+   "desc": "Button at line 523",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{t('shopping.createList')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-8F0DEBF80ECB",
+   "desc": "Modal at line 559",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('shopping.editList')}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('shopping.listName')}>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-366FC592A9C6",
+   "desc": "form at line 560",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('shopping.editList')}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('shopping.listName')}>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-5E1017DF3FE0",
+   "desc": "Input at line 562",
+   "then": "      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('shopping.listName')}>\n          {(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} autoFocus />}\n        </Field>\n        <Field label={t('shopping.icon')}>\n          {() => ("
+  },
+  {
+   "id": "CONTROL-EB2528154817",
+   "desc": "button at line 568",
+   "then": "            <div className=\"flex flex-wrap gap-2\">\n              {['\ud83d\uded2', '\ud83c\udfea', '\ud83c\udfaf', '\ud83d\udce6', '\ud83c\udf3f', '\ud83c\udf3a', '\ud83c\udfe0', '\ud83c\udf55', '\ud83d\udc8a', '\ud83d\udc3e'].map((e) => (\n                <button key={e} type=\"button\" onClick={() => setIcon(e)}\n                  className={cn('rounded-xl p-2 text-xl hover:bg-elevated transition', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>\n                  {e}\n                </button>"
+  },
+  {
+   "id": "CONTROL-E0EB19C3F6E9",
+   "desc": "Button at line 577",
+   "then": "        </Field>\n        <div className=\"flex items-center justify-between pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onArchive}>\n            <Archive className=\"h-4 w-4\" /> {t('shopping.archive')}\n          </Button>\n          <div className=\"flex gap-2\">"
+  },
+  {
+   "id": "CONTROL-2798D8B6E321",
+   "desc": "Button at line 581",
+   "then": "          </Button>\n          <div className=\"flex gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n            <Button type=\"submit\" loading={loading}>{t('shopping.save')}</Button>\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-C5E48638DA71",
+   "desc": "Button at line 582",
+   "then": "          <div className=\"flex gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n            <Button type=\"submit\" loading={loading}>{t('shopping.save')}</Button>\n          </div>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-B66B960C4F1E",
+   "desc": "Modal at line 668",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('shoppingModule.bought')}>\n      <form onSubmit={confirm} className=\"space-y-4\">\n        <div>\n          <p className=\"mb-2 text-sm font-medium\">{t('shoppingModule.whatYouBought')}</p>"
+  },
+  {
+   "id": "CONTROL-B0D041FD4919",
+   "desc": "form at line 669",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('shoppingModule.bought')}>\n      <form onSubmit={confirm} className=\"space-y-4\">\n        <div>\n          <p className=\"mb-2 text-sm font-medium\">{t('shoppingModule.whatYouBought')}</p>\n          <ul className=\"max-h-40 space-y-1 overflow-y-auto rounded-xl border border-border bg-surface/30 p-3\">"
+  },
+  {
+   "id": "CONTROL-CE8FF5D4FE79",
+   "desc": "Input at line 685",
+   "then": "        <Field label={t('shoppingModule.totalSpent')}>\n          {(id) => (\n            <Input id={id} value={amount} inputMode=\"decimal\" placeholder={t('shoppingModule.optional')}\n              onChange={(e) => setAmount(e.target.value)} />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-9B4FEC781D9E",
+   "desc": "Input at line 691",
+   "then": "        <Field label={t('shoppingModule.store')}>\n          {(id) => (\n            <Input id={id} value={merchant} placeholder={t('shoppingModule.optional')}\n              onChange={(e) => setMerchant(e.target.value)} />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-7514CE465857",
+   "desc": "Button at line 697",
+   "then": "        <p className=\"text-[11px] text-muted\">{t('shoppingModule.leaveTheTotalBlankIf')}</p>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n          <Button type=\"submit\" loading={saving}>{t('shoppingModule.putItInThePantry')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-9AF1923774F4",
+   "desc": "Button at line 698",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('shopping.cancel')}</Button>\n          <Button type=\"submit\" loading={saving}>{t('shoppingModule.putItInThePantry')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

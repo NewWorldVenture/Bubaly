@@ -1,0 +1,15 @@
+{
+ "file": "components/concierge/working-on.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D4095E380980",
+   "desc": "Link at line 77",
+   "then": "        </div>\n        {historyHref && (\n          <Link href={historyHref} className=\"flex min-h-11 items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline focus-ring\">\n            {t('workingOn.allRuns')} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />\n          </Link>\n        )}"
+  },
+  {
+   "id": "CONTROL-4FD971DC53EC",
+   "desc": "Link at line 90",
+   "then": "          {rows.map((run) => (\n            <li key={run.id}>\n              <Link\n                href={run.href}\n                className=\"flex min-h-[44px] items-center gap-3 rounded-2xl border border-border bg-surface/40 px-4 py-3 transition hover:bg-elevated focus-ring\"\n              >"
+  }
+ ]
+}

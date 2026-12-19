@@ -1,0 +1,35 @@
+{
+ "file": "components/admin/reports-toolbar.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4F1510627C9B",
+   "desc": "Button at line 29",
+   "then": "  return (\n    <div className=\"grid gap-2 sm:grid-cols-3\">\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`user-activity-${today}.csv`, ['Name', 'Email', 'Family', 'Role', 'Joined'], userRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.userActivityReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`subscription-revenue-${today}.csv`, ['Family', 'Plan', 'Status', 'Created'], familyRows)}>"
+  },
+  {
+   "id": "CONTROL-4BE7C7E4FBA1",
+   "desc": "Download at line 30",
+   "then": "    <div className=\"grid gap-2 sm:grid-cols-3\">\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`user-activity-${today}.csv`, ['Name', 'Email', 'Family', 'Role', 'Joined'], userRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.userActivityReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`subscription-revenue-${today}.csv`, ['Family', 'Plan', 'Status', 'Created'], familyRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.subscriptionRevenueReport')}"
+  },
+  {
+   "id": "CONTROL-81A766D74980",
+   "desc": "Button at line 32",
+   "then": "        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.userActivityReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`subscription-revenue-${today}.csv`, ['Family', 'Plan', 'Status', 'Created'], familyRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.subscriptionRevenueReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`content-engagement-${today}.csv`, ['Title', 'Family', 'Category', 'Size', 'Added'], contentRows)}>"
+  },
+  {
+   "id": "CONTROL-3DEA050879CB",
+   "desc": "Download at line 33",
+   "then": "      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`subscription-revenue-${today}.csv`, ['Family', 'Plan', 'Status', 'Created'], familyRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.subscriptionRevenueReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`content-engagement-${today}.csv`, ['Title', 'Family', 'Category', 'Size', 'Added'], contentRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.contentReport')}"
+  },
+  {
+   "id": "CONTROL-13F206CC8B14",
+   "desc": "Button at line 35",
+   "then": "        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.subscriptionRevenueReport')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`content-engagement-${today}.csv`, ['Title', 'Family', 'Category', 'Size', 'Added'], contentRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.contentReport')}\n      </Button>\n    </div>"
+  },
+  {
+   "id": "CONTROL-6596E197CAC0",
+   "desc": "Download at line 36",
+   "then": "      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => downloadCsv(`content-engagement-${today}.csv`, ['Title', 'Family', 'Category', 'Size', 'Added'], contentRows)}>\n        <Download className=\"h-4 w-4\" /> {t('reportsToolbar.contentReport')}\n      </Button>\n    </div>\n  );"
+  }
+ ]
+}

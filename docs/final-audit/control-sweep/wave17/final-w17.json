@@ -1,0 +1,324 @@
+{
+ "close": [
+  [
+   "CONTROL-A5473377CBD5",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-2BDE05130B22",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-1198411A2867",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-DBFC46387157",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-3F67FA959C18",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-25915CACE154",
+   "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts"
+  ],
+  [
+   "CONTROL-4992C5647183",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-7753B9C32536",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-CAA82B27525A",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-59A8DC696E91",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-105422D391EC",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-0BC8A1F9359D",
+   "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts"
+  ],
+  [
+   "CONTROL-45C0952F9C27",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-4B493675E398",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-244042C33861",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-341BC7E947DF",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-E6D20602CDFF",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-AD1B4B649C10",
+   "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts"
+  ],
+  [
+   "CONTROL-C868C09FF8AC",
+   "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts"
+  ],
+  [
+   "CONTROL-DE5C187E6D8B",
+   "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts"
+  ],
+  [
+   "CONTROL-17C33A1E5B92",
+   "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts"
+  ],
+  [
+   "CONTROL-AB1122AFDF30",
+   "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts"
+  ],
+  [
+   "CONTROL-06AEAB5A668E",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-C46D83919A07",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-406956B5B148",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-D3EA980AC829",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-A6D916232D1B",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-5E667B49954C",
+   "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts"
+  ],
+  [
+   "CONTROL-37D8ADE4D373",
+   "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts"
+  ],
+  [
+   "CONTROL-1F15E742A46F",
+   "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts"
+  ],
+  [
+   "CONTROL-028059C08E80",
+   "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts"
+  ],
+  [
+   "CONTROL-C9D6736FC6AC",
+   "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts"
+  ],
+  [
+   "CONTROL-BF39CECEED7B",
+   "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts"
+  ],
+  [
+   "CONTROL-E3C050D81ED6",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-4C03FC2EA6B2",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-F6537D4361BC",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-381D92819C5E",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-35601EF17F82",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-AB17ED2CE934",
+   "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts"
+  ],
+  [
+   "CONTROL-66BEF504F307",
+   "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-6B3DFA67B0E9",
+   "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-42F3C6A2F30A",
+   "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-4CB5C5253934",
+   "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts"
+  ],
+  [
+   "CONTROL-6C3903C29416",
+   "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-4219F9A067E2",
+   {
+    "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The named test only checks the button's static props (type=submit, enabled, inside the form, its label); it never presses the button or observes what pressing does, and it cannot observe the pending disabled/loading state the component wires to useTransition, so breaking disabled={pending} or loading={pending} would stay green."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The named it only inspects static props on the harness's Button stub and never activates the button; its disabled={pending}/loading={pending} wiring cannot be observed because the stubbed useTransition always returns false, so removing that wiring would leave the test green."
+    }
+   }
+  ],
+  [
+   "CONTROL-C863B444B3AB",
+   {
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The href, target and rel checks are right, but the test asserts the link text is exactly the hard-coded English 'map', which locks in an untranslated label (no t() key) as correct behaviour and leaves the link without a localized accessible name."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The map anchor is the component's own <a>, not a stub, and the test asserts exactly one link with the exact href, target and rel for two seeded rows, so the no-coordinates case is a real negative check."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-AEFC98047593",
+   {
+    "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+    "status": "defect",
+    "note": "Drives the button: startReviewAction(id) called, 'Done.' shown, refusal shown (second it). Defect: a rejected action (network failure) is not caught, so it escapes the transition and nothing is shown on the control; 'Done.'/'Failed.' are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-3AE0B02D1DCE",
+   {
+    "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+    "status": "defect",
+    "note": "Typed note reaches resolveReportAction. Defect: no maxLength while the server silently cuts the note to 1000 characters, so a longer note is saved truncated without warning; the field is named only by its placeholder."
+   }
+  ],
+  [
+   "CONTROL-86E4FEE1D9F1",
+   {
+    "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+    "status": "defect",
+    "note": "Arguments, Done, pending/disabled/spinner and server error asserted. Defect: with the withdraw tick on (the default) one tap withdraws the seller's listing and closes the report with no confirmation; a rejected action is lost."
+   }
+  ],
+  [
+   "CONTROL-8890E61C11C0",
+   {
+    "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+    "status": "defect",
+    "note": "Arguments (no withdrawListing), Done and server error asserted. Defect: a rejected action is lost (no message)."
+   }
+  ],
+  [
+   "CONTROL-A3109C5D3CCE",
+   {
+    "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+    "status": "defect",
+    "note": "line 130: called with no ids, refresh on success, refusal shown in role=alert; covered, but an action that throws is not caught (see defects)"
+   }
+  ],
+  [
+   "CONTROL-AF1CD7464757",
+   {
+    "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+    "status": "defect",
+    "note": "line 185: called with [id], only on unread rows, refusal shown; covered, but an action that throws is not caught (see defects)"
+   }
+  ],
+  [
+   "CONTROL-9178B65A9A14",
+   {
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "status": "defect",
+    "note": "the Sign in Button is nested inside the Link: a button inside an <a> (A11Y-001), listed as the last offender in tests/a-link-is-not-wrapped-around-a-button.test.ts"
+   }
+  ],
+  [
+   "CONTROL-8FD0D9B86A95",
+   {
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "status": "defect",
+    "note": "Create account Button nested inside the Link (A11Y-001)"
+   }
+  ],
+  [
+   "CONTROL-DD4A1C5AFFF1",
+   {
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "status": "defect",
+    "note": "Go to dashboard Button nested inside the Link (A11Y-001)"
+   }
+  ],
+  [
+   "CONTROL-CA54E568C05E",
+   {
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "status": "defect",
+    "note": "Place input located by its placeholder, typed and posted; the field works. Defect: it has no label or aria-label (placeholder only), so it has no lasting accessible name."
+   }
+  ],
+  [
+   "CONTROL-62B3147D2AEC",
+   {
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "status": "defect",
+    "note": "Note input located by placeholder, typed and posted; works. Defect: placeholder-only, no label/aria-label."
+   }
+  ],
+  [
+   "CONTROL-B2DF36E1C40F",
+   {
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "status": "defect",
+    "note": "All four status buttons covered (insert args, coordinates, toast, pending/disabled, error path in sibling its). Defect: safety_check_ins is not realtime-published and the component never refreshes, so the new check-in does not appear on screen until reload."
+   }
+  ],
+  [
+   "CONTROL-8522F5E9116A",
+   {
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "status": "defect",
+    "note": "Asks first (useConfirm with translated text), deletes the row, only on own check-ins, error and RLS-filtered paths toast. Defect: the deleted check-in stays on screen because the component never refreshes a non-published table."
+   }
+  ],
+  [
+   "CONTROL-7CC019B173A5",
+   {
+    "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+    "status": "defect",
+    "note": "Form submit covered for success (action args, cleared fields on screen, toast, router.refresh) and for a refused save (reason toasted, criteria kept). Defect: an action that throws escapes the transition with no toast."
+   }
+  ]
+ ]
+}

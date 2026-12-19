@@ -1,0 +1,25 @@
+{
+ "file": "components/display/setup-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-369800E6C847",
+   "desc": "button at line 55",
+   "then": "      className=\"relative mt-4 shrink-0 rounded-3xl border border-white/12 bg-white/[0.07] p-5 backdrop-blur-xl\"\n    >\n      <button\n        type=\"button\"\n        onClick={onDismiss}\n        disabled={dismissing}"
+  },
+  {
+   "id": "CONTROL-FB935CF713D9",
+   "desc": "Link at line 85",
+   "then": "\n          <div className=\"mt-4 flex flex-wrap items-center gap-2\">\n            <Link\n              href=\"/display/setup\"\n              className=\"inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/25\"\n            >"
+  },
+  {
+   "id": "CONTROL-01AD12DFF86F",
+   "desc": "ExternalLink at line 89",
+   "then": "              className=\"inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/25\"\n            >\n              {t('displaySetupCard.openTheGuide')} <ExternalLink className=\"h-3.5 w-3.5\" aria-hidden />\n            </Link>\n            <button\n              type=\"button\""
+  },
+  {
+   "id": "CONTROL-794141EA9A88",
+   "desc": "button at line 91",
+   "then": "              {t('displaySetupCard.openTheGuide')} <ExternalLink className=\"h-3.5 w-3.5\" aria-hidden />\n            </Link>\n            <button\n              type=\"button\"\n              onClick={onDismiss}\n              disabled={dismissing}"
+  }
+ ]
+}

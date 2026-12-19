@@ -1,0 +1,185 @@
+{
+ "file": "components/modules/notes-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-44AF099D388A",
+   "desc": "ErrorState at line 147",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-D1230093440D",
+   "desc": "input at line 158",
+   "then": "            <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n              <Search className=\"h-3.5 w-3.5 text-muted\" />\n              <input value={search} onChange={(e) => setSearch(e.target.value)}\n                placeholder={t('notes.searchNotes')}\n                className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}"
+  },
+  {
+   "id": "CONTROL-40BB2045370C",
+   "desc": "button at line 161",
+   "then": "                placeholder={t('notes.searchNotes')}\n                className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <button onClick={() => setView(v => v === 'grid' ? 'list' : 'grid')}\n              className=\"rounded-xl border border-border p-2 text-muted hover:bg-elevated hover:text-fg transition\">"
+  },
+  {
+   "id": "CONTROL-A06830F68B36",
+   "desc": "button at line 163",
+   "then": "              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <button onClick={() => setView(v => v === 'grid' ? 'list' : 'grid')}\n              className=\"rounded-xl border border-border p-2 text-muted hover:bg-elevated hover:text-fg transition\">\n              {view === 'grid' ? <List className=\"h-4 w-4\" /> : <LayoutGrid className=\"h-4 w-4\" />}\n            </button>"
+  },
+  {
+   "id": "CONTROL-113281D3AF98",
+   "desc": "Button at line 168",
+   "then": "            </button>\n            <AiInsight kind=\"notes\" iconOnly />\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('notes.newNote')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-B0F2831E7B75",
+   "desc": "button at line 176",
+   "then": "      <div className=\"tab-bar\">\n        {QUICK_CATEGORIES.map((cat) => (\n          <button key={cat.id} onClick={() => setActiveCategory(cat.id)}\n            className={cn('tab-item', activeCategory === cat.id ? 'tab-item-active' : 'tab-item-inactive')}>\n            <cat.icon className=\"h-3.5 w-3.5\" />\n            {cat.label}"
+  },
+  {
+   "id": "CONTROL-A667954B36AC",
+   "desc": "Button at line 190",
+   "then": "        <EmptyState icon={StickyNote} title={t('notes.noNotesYet')}\n          description={t('notesModule.createNotesChecklistsMeetingMinutes')}\n          action={<Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('notes.newNote')}</Button>} />\n      ) : (\n        <div className=\"space-y-5\">\n          {pinned.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-1EFAA31C3738",
+   "desc": "NoteGroup at line 198",
+   "then": "                <Pin className=\"h-3 w-3\" /> {t('notes.pinned')}\n              </h2>\n              <NoteGroup notes={pinned} view={view} onOpen={setViewing} onTogglePin={togglePin} onDelete={remove} onDuplicate={duplicate} />\n            </div>\n          )}\n          {rest.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-636100623FBC",
+   "desc": "NoteGroup at line 204",
+   "then": "            <div>\n              {pinned.length > 0 && <h2 className=\"mb-2.5 text-xs font-bold uppercase tracking-widest text-muted\">{t('notes.notes')}</h2>}\n              <NoteGroup notes={rest} view={view} onOpen={setViewing} onTogglePin={togglePin} onDelete={remove} onDuplicate={duplicate} />\n            </div>\n          )}\n        </div>"
+  },
+  {
+   "id": "CONTROL-273C59C7FC94",
+   "desc": "Modal at line 212",
+   "then": "      {/* Note viewer */}\n      {viewing && (\n        <Modal open onClose={() => setViewing(null)} title=\"\">\n          <div className=\"max-h-[70vh] overflow-y-auto -m-1\">\n            <div className=\"flex items-center justify-between mb-4\">\n              <div className=\"flex gap-1\">"
+  },
+  {
+   "id": "CONTROL-F3563A2F3A7B",
+   "desc": "button at line 216",
+   "then": "            <div className=\"flex items-center justify-between mb-4\">\n              <div className=\"flex gap-1\">\n                <button onClick={() => togglePin(viewing)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-brand-text transition\">\n                  {viewing.is_pinned ? <PinOff className=\"h-4 w-4 text-brand-text\" /> : <Pin className=\"h-4 w-4\" />}\n                </button>\n                <button onClick={() => duplicate(viewing)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg transition\">"
+  },
+  {
+   "id": "CONTROL-7746C3B7CD89",
+   "desc": "button at line 219",
+   "then": "                  {viewing.is_pinned ? <PinOff className=\"h-4 w-4 text-brand-text\" /> : <Pin className=\"h-4 w-4\" />}\n                </button>\n                <button onClick={() => duplicate(viewing)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg transition\">\n                  <Copy className=\"h-4 w-4\" />\n                </button>\n                <button onClick={() => { setEditing(viewing); setViewing(null); }}"
+  },
+  {
+   "id": "CONTROL-E09045B383DD",
+   "desc": "button at line 222",
+   "then": "                  <Copy className=\"h-4 w-4\" />\n                </button>\n                <button onClick={() => { setEditing(viewing); setViewing(null); }}\n                  className=\"rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:bg-elevated hover:text-fg transition\">\n                  {t('notes.edit')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-278D60850E17",
+   "desc": "button at line 227",
+   "then": "                </button>\n              </div>\n              <button onClick={() => { if (confirm(t('notesModule.deleteThisNote'))) remove(viewing.id); }}\n                className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger transition\">\n                <Trash2 className=\"h-4 w-4\" />\n              </button>"
+  },
+  {
+   "id": "CONTROL-827027504C16",
+   "desc": "NoteModal at line 242",
+   "then": "\n      {(addOpen || editing) && (\n        <NoteModal\n          note={editing}\n          onClose={() => { setAddOpen(false); setEditing(null); }}\n          onSaved={() => { setAddOpen(false); setEditing(null); void refresh(); }}"
+  },
+  {
+   "id": "CONTROL-EE2277B952C2",
+   "desc": "div at line 267",
+   "then": "          const totalCheck = checklist ? note.body!.split('\\n').filter((l) => /^\\[[ x]\\]/i.test(l.trim())).length : 0;\n          return (\n            <div key={note.id} onClick={() => onOpen(note)}\n              className=\"group flex cursor-pointer items-center gap-4 px-4 py-3 hover:bg-elevated/30 transition\">\n              <div className=\"flex-1 min-w-0\">\n                <div className=\"flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-590DC9B3D843",
+   "desc": "div at line 279",
+   "then": "              {checklist && <span className=\"text-xs text-success\">{checkCount}/{totalCheck}</span>}\n              <span className=\"hidden text-xs text-muted sm:block\">{fmtRelative(note.updated_at)}</span>\n              <div className=\"flex gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\" onClick={(e) => e.stopPropagation()}>\n                <button onClick={() => onTogglePin(note)} className=\"rounded p-1.5 text-muted hover:text-brand-text\">\n                  {note.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}\n                </button>"
+  },
+  {
+   "id": "CONTROL-C2F8E12B178F",
+   "desc": "button at line 280",
+   "then": "              <span className=\"hidden text-xs text-muted sm:block\">{fmtRelative(note.updated_at)}</span>\n              <div className=\"flex gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\" onClick={(e) => e.stopPropagation()}>\n                <button onClick={() => onTogglePin(note)} className=\"rounded p-1.5 text-muted hover:text-brand-text\">\n                  {note.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}\n                </button>\n                <button onClick={() => onDuplicate(note)} className=\"rounded p-1.5 text-muted hover:text-fg\"><Copy className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-2FD2219A31EF",
+   "desc": "button at line 283",
+   "then": "                  {note.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}\n                </button>\n                <button onClick={() => onDuplicate(note)} className=\"rounded p-1.5 text-muted hover:text-fg\"><Copy className=\"h-3.5 w-3.5\" /></button>\n                <button onClick={() => { if (confirm('Delete?')) onDelete(note.id); }} className=\"rounded p-1.5 text-muted hover:text-danger\">\n                  <Trash2 className=\"h-3.5 w-3.5\" />\n                </button>"
+  },
+  {
+   "id": "CONTROL-BAD8D0DECEB9",
+   "desc": "button at line 284",
+   "then": "                </button>\n                <button onClick={() => onDuplicate(note)} className=\"rounded p-1.5 text-muted hover:text-fg\"><Copy className=\"h-3.5 w-3.5\" /></button>\n                <button onClick={() => { if (confirm('Delete?')) onDelete(note.id); }} className=\"rounded p-1.5 text-muted hover:text-danger\">\n                  <Trash2 className=\"h-3.5 w-3.5\" />\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-D31449F01E18",
+   "desc": "div at line 310",
+   "then": "        const totalCheck = checklist ? note.body!.split('\\n').filter((l) => /^\\[[ x]\\]/i.test(l.trim())).length : 0;\n        return (\n          <div key={note.id} onClick={() => onOpen(note)}\n            className={cn(\n              'group relative flex min-h-[140px] cursor-pointer flex-col rounded-2xl border-2 p-4 transition hover:-translate-y-0.5',\n              color.bg, color.ring,"
+  },
+  {
+   "id": "CONTROL-F9294502FB93",
+   "desc": "div at line 344",
+   "then": "                {fmtRelative(note.updated_at)}\n              </div>\n              <div className=\"flex gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\" onClick={(e) => e.stopPropagation()}>\n                <button onClick={() => onTogglePin(note)} className=\"rounded p-1 text-muted hover:text-brand-text\">\n                  {note.is_pinned ? <PinOff className=\"h-3 w-3\" /> : <Pin className=\"h-3 w-3\" />}\n                </button>"
+  },
+  {
+   "id": "CONTROL-704EE828F901",
+   "desc": "button at line 345",
+   "then": "              </div>\n              <div className=\"flex gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition\" onClick={(e) => e.stopPropagation()}>\n                <button onClick={() => onTogglePin(note)} className=\"rounded p-1 text-muted hover:text-brand-text\">\n                  {note.is_pinned ? <PinOff className=\"h-3 w-3\" /> : <Pin className=\"h-3 w-3\" />}\n                </button>\n                <button onClick={() => { if (confirm('Delete?')) onDelete(note.id); }} className=\"rounded p-1 text-muted hover:text-danger\">"
+  },
+  {
+   "id": "CONTROL-831507FB8A10",
+   "desc": "button at line 348",
+   "then": "                  {note.is_pinned ? <PinOff className=\"h-3 w-3\" /> : <Pin className=\"h-3 w-3\" />}\n                </button>\n                <button onClick={() => { if (confirm('Delete?')) onDelete(note.id); }} className=\"rounded p-1 text-muted hover:text-danger\">\n                  <Trash2 className=\"h-3 w-3\" />\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-1F160E96C44C",
+   "desc": "Modal at line 424",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={note ? 'Edit Note' : 'New Note'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        {/* Color picker */}\n        <div className=\"flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-9B7A3361C6E7",
+   "desc": "form at line 425",
+   "then": "  return (\n    <Modal open onClose={onClose} title={note ? 'Edit Note' : 'New Note'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        {/* Color picker */}\n        <div className=\"flex items-center gap-2\">\n          <div className={cn('flex flex-1 flex-wrap gap-1.5 rounded-xl p-2', currentColor.bg)}>"
+  },
+  {
+   "id": "CONTROL-62FBA64947CE",
+   "desc": "button at line 430",
+   "then": "          <div className={cn('flex flex-1 flex-wrap gap-1.5 rounded-xl p-2', currentColor.bg)}>\n            {COLOR_SWATCHES.map((c) => (\n              <button key={c.id} type=\"button\" onClick={() => setSelectedColor(c.id)}\n                className={cn(\n                  'h-5 w-5 rounded-full transition hover:scale-110',\n                  c.swatch,"
+  },
+  {
+   "id": "CONTROL-57A6ECEEECD0",
+   "desc": "Input at line 442",
+   "then": "        <Field label={t('notes.titleOptional')}>\n          {(id) => (\n            <Input id={id} name=\"title\" defaultValue={note?.title ?? ''}\n              placeholder={t('notes.noteTitle')} autoFocus={!note} />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-B9D538FE93C9",
+   "desc": "label at line 449",
+   "then": "        <div>\n          <div className=\"mb-1.5 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{t('notes.content')}</label>\n            <div className=\"flex items-center gap-1\">\n              <button type=\"button\" onClick={insertChecklistItem}\n                className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">"
+  },
+  {
+   "id": "CONTROL-4AB3F5BD83E8",
+   "desc": "button at line 451",
+   "then": "            <label className=\"text-sm font-medium\">{t('notes.content')}</label>\n            <div className=\"flex items-center gap-1\">\n              <button type=\"button\" onClick={insertChecklistItem}\n                className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">\n                <CheckSquare className=\"h-3 w-3\" /> {t('notes.addChecklistItem')}\n              </button>"
+  },
+  {
+   "id": "CONTROL-035C6C54934B",
+   "desc": "button at line 455",
+   "then": "                <CheckSquare className=\"h-3 w-3\" /> {t('notes.addChecklistItem')}\n              </button>\n              <button type=\"button\" onClick={runAiAssist} disabled={aiLoading}\n                className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text hover:bg-brand/10 transition disabled:opacity-50\">\n                <Sparkles className={cn('h-3 w-3', aiLoading && 'animate-pulse')} />\n                {aiLoading ? 'Thinking\u2026' : 'AI Assist'}"
+  },
+  {
+   "id": "CONTROL-B19DB0AEFE52",
+   "desc": "Textarea at line 462",
+   "then": "            </div>\n          </div>\n          <Textarea\n            value={bodyValue}\n            onChange={(e) => setBodyValue(e.target.value)}\n            placeholder={`Write anything\u2026\\n\\nTip: [ ] unchecked item\\n     [x] checked item`}"
+  },
+  {
+   "id": "CONTROL-AC655503C761",
+   "desc": "button at line 475",
+   "then": "                  <Sparkles className=\"h-3.5 w-3.5\" /> {t('notes.aiSummary')}\n                </span>\n                <button type=\"button\" onClick={() => setInsights(null)} className=\"text-muted hover:text-fg\">\n                  <X className=\"h-3.5 w-3.5\" />\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-95CD33121A9B",
+   "desc": "button at line 497",
+   "then": "              )}\n              <div className=\"mt-3 flex justify-end\">\n                <button type=\"button\" onClick={applyInsights}\n                  className=\"rounded-lg bg-brand px-3 py-1 text-xs font-semibold text-white hover:bg-brand/90 transition\">\n                  {t('notes.addToNote')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-B33387593DAE",
+   "desc": "Button at line 507",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('notes.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{note ? 'Save' : 'Create Note'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-13334E482EDD",
+   "desc": "Button at line 508",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('notes.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{note ? 'Save' : 'Create Note'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

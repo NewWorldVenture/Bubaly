@@ -1,0 +1,34 @@
+{
+ "file": "components/concierge/plan-write-backs.tsx",
+ "test": "tests/the-plan-write-backs-turn-a-saved-concierge-plan-into-a-calendar-event-a-reminder-and-a-prep-task.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F2405784000F",
+   "status": "defect",
+   "it": "CONTROL-F2405784000F Add to calendar sends the plan and the calendar kind, says so, and then reads \"On calendar\" and cannot be tapped again",
+   "note": "The one mapped button renders three times (calendar, reminder, prep task). All three are driven by passing tests: action arguments, success toast, done label and disabled state, pending spinner, refused apply and retry, already-applied, no-date calendar, ledger read, failed ledger read. Status is defect because the handler loses a thrown action (see defects[0]); the hard-coded English is recorded only."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "If applyConciergePlanAction throws (network drop, server 500, expired session) the tapped button stays disabled with a spinner for good and the member is told nothing",
+   "evidence": "components/concierge/plan-write-backs.tsx apply(): `const res = await applyConciergePlanAction(planId, [kind]); setBusy(null);` runs inside startTransition(async ...) with no try/catch/finally, so a rejection skips setBusy(null) and toastError. In React 19 the rejection of an async transition also surfaces at the nearest error boundary."
+  },
+  {
+   "summary": "Every button label, done label, success toast and the no-date tooltip is hard-coded English",
+   "evidence": "components/concierge/plan-write-backs.tsx: 'Added to your calendar' / 'Reminder set' / 'Prep task added' toasts and 'On calendar' / 'Reminder set' / 'Task added' labels are literals; lib/concierge/apply.ts planWriteBacks() returns literal 'Add to calendar', 'Remind me', 'Add a prep task', 'No date yet'. Only the heading and the load-failure alert go through t(). Not fixed (hard-coded English only)."
+  },
+  {
+   "summary": "The reason a calendar write-back is unavailable ('No date yet') is only a title tooltip on a disabled button, so touch and keyboard users never get it",
+   "evidence": "components/concierge/plan-write-backs.tsx: `disabled={disabled} title={o.available ? undefined : o.reason}`. Minor a11y, not fixed."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A thrown applyConciergePlanAction is now caught: logged, the translated actions.couldNotFinishApplyingPlan error is toasted, and the button is re-enabled instead of spinning for good. Pinned by the new it 'an apply that never reaches the server says so and gives the button back instead of spinning for good' (failed before the fix, 11 tests pass after).",
+   "commit": "4e872401e5eaffe44bef972cab9184bb25a667f1"
+  }
+ ]
+}

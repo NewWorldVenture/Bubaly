@@ -1,0 +1,65 @@
+{
+ "file": "components/app/free-tier-sidebar.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-37141CDAC209",
+   "desc": "Modal at line 212",
+   "then": "  if (!open) return null;\n  return (\n    <Modal open onClose={onClose} title={t('freeTierSidebar.allServices')} className=\"sm:max-w-2xl lg:max-w-3xl\">\n      <div className=\"mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3\">\n        <p className=\"text-xs text-muted\">\n          <Star className=\"mr-0.5 inline h-3 w-3 -translate-y-px fill-brand text-brand-text\" /> {t('freeTierSidebar.pinsAServiceToYourSidebar')} <span className=\"font-semibold text-fg\">{inTierHrefs.length}</span> {t('freeTierSidebar.inYourPlan')}"
+  },
+  {
+   "id": "CONTROL-F89B6AD574D4",
+   "desc": "button at line 218",
+   "then": "        </p>\n        <div className=\"flex gap-2\">\n          <button\n            type=\"button\" disabled={busy || inTierHrefs.length === 0}\n            onClick={() => onPinAll(inTierHrefs)}\n            className=\"inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-fg transition hover:opacity-90 disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-9C63831D8C88",
+   "desc": "button at line 225",
+   "then": "            <ListPlus className=\"h-3.5 w-3.5\" /> {t('freeTierSidebar.pinAllInMyPlan')}\n          </button>\n          <button\n            type=\"button\" disabled={busy || !inTierHrefs.some((h) => pinned.has(h))}\n            onClick={() => onUnpinAll(inTierHrefs)}\n            className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-895927940788",
+   "desc": "button at line 232",
+   "then": "            <ListX className=\"h-3.5 w-3.5\" /> {allPinned ? 'Unpin all' : 'Unpin these'}\n          </button>\n          <button\n            type=\"button\" disabled={busy || isDefault}\n            onClick={onReset}\n            title={t('freeTierSidebar.resetYourSidebarToYourPlans')}"
+  },
+  {
+   "id": "CONTROL-0B042F42C6E6",
+   "desc": "button at line 276",
+   "then": "                      )}>\n                        {locked ? (\n                          <button\n                            type=\"button\" onClick={() => onLocked(item)}\n                            title={`${item.label} \u2014 upgrade to unlock`}\n                            className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left', pinnable && 'pr-8')}"
+  },
+  {
+   "id": "CONTROL-995FBD958763",
+   "desc": "Link at line 284",
+   "then": "                          </button>\n                        ) : (\n                          <Link\n                            href={item.href} onClick={onClose}\n                            className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2', pinnable && 'pr-8')}\n                          >"
+  },
+  {
+   "id": "CONTROL-7D0BEEC1BB83",
+   "desc": "button at line 292",
+   "then": "                        )}\n                        {pinnable && (\n                          <button\n                            type=\"button\"\n                            disabled={busy}\n                            onClick={(e) => { e.stopPropagation(); onTogglePin(item.href); }}"
+  },
+  {
+   "id": "CONTROL-64D3471A7179",
+   "desc": "AiAssistantNavButton at line 388",
+   "then": "        {/* AI Assistant \u2014 pinned at the very top */}\n        <div className=\"mb-2\">\n          <AiAssistantNavButton />\n        </div>\n\n        {/* Primary destinations \u2014 the member's pinned services */}"
+  },
+  {
+   "id": "CONTROL-0D54458846BD",
+   "desc": "NavEntry at line 394",
+   "then": "        <div className=\"space-y-0.5\">\n          {primaryNav.map(({ item, locked }) => (\n            <NavEntry\n              key={item.href}\n              item={item}\n              variant=\"list\""
+  },
+  {
+   "id": "CONTROL-37756CA7C6E9",
+   "desc": "button at line 407",
+   "then": "        {/* Divider, then the All Services launcher */}\n        <div className=\"my-3 border-t border-border/50\" />\n        <button\n          onClick={() => setAllOpen(true)}\n          className=\"flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg xl:px-4 xl:py-3 xl:text-base\"\n        >"
+  },
+  {
+   "id": "CONTROL-53906181CDFA",
+   "desc": "NavEntry at line 421",
+   "then": "        <div className=\"space-y-0.5 border-t border-border/50 pt-3\">\n          {SIDEBAR_FOOTER_NAV.map((item) => (\n            <NavEntry key={item.href} item={item} variant=\"list\" locked={false} onLocked={onLocked} />\n          ))}\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-0038209CF754",
+   "desc": "AllServicesModal at line 431",
+   "then": "      </nav>\n\n      <AllServicesModal\n        open={allOpen}\n        onClose={() => setAllOpen(false)}\n        onLocked={(i) => { setAllOpen(false); onLocked(i); }}"
+  }
+ ]
+}

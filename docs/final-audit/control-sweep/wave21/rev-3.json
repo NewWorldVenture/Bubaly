@@ -1,0 +1,70 @@
+[
+ {
+  "component": "components/concierge/needs-you-actions.tsx",
+  "test": "tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-11241C3F90B8",
+    "it": "CONTROL-11241C3F90B8 Confirm saves the inferred memory for that suggestion and the card then says it was saved",
+    "note": "Confirm button (line 54) in FactSuggestionActions, mounted by the real NeedsAttention list; asserts type=button, confirmFactSuggestionAction(id), success toast, router refresh, card shows 'Saved to family memory'; pending/disabled and error paths in sibling its."
+   },
+   {
+    "id": "CONTROL-B54BC2B6C31B",
+    "it": "CONTROL-B54BC2B6C31B Dismiss dismisses that suggestion and the card then says it was dismissed",
+    "note": "Dismiss button (line 62); asserts dismissFactSuggestionAction(id), toast, refresh, card shows 'Dismissed'."
+   },
+   {
+    "id": "CONTROL-02474F45D76F",
+    "it": "CONTROL-02474F45D76F Reply is a named link to that message in the Contact Center, and it writes nothing",
+    "note": "Reply Link (line 79); asserts accessible name and href /dashboard/contact-center#inbox-message-<id>."
+   },
+   {
+    "id": "CONTROL-E3C7882B4C38",
+    "it": "CONTROL-E3C7882B4C38 Archive archives that message and the card then says it was archived",
+    "note": "Archive button (line 85); asserts archiveInboxMessageAction(id), toast, refresh, card shows 'Archived'; failure path in sibling it."
+   }
+  ]
+ },
+ {
+  "component": "components/wishlists/before-you-buy.tsx",
+  "test": "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DE08C237B0F4",
+    "it": "CONTROL-DE08C237B0F4 the Before you buy button opens the dialog, asks the advisor about this wish (excluding the wish itself) and shows the verdict",
+    "note": "Trigger located by its name and type=button; click opens the dialog, shows the pending line, calls adviseBeforeBuying with text/price/url/excludeWishId, then renders verdict, matches, budget and the Market ideas params. A second it covers the null-price/no-link wish."
+   },
+   {
+    "id": "CONTROL-625CDDDFB71E",
+    "it": "CONTROL-625CDDDFB71E a refused check shows the advisor error with Try again, which asks again and shows the answer",
+    "note": "Real ErrorState: the action's error is shown, Try again re-calls the action with the same input and the answer replaces the error. A second it covers a thrown action showing the translated error."
+   },
+   {
+    "id": "CONTROL-2FF3D898B9C1",
+    "it": "CONTROL-2FF3D898B9C1 Check again asks the advisor again and replaces the verdict on screen",
+    "note": "type=button; second call returns a different verdict and budget and the screen shows the new one."
+   }
+  ]
+ },
+ {
+  "component": "components/display/setup-card.tsx",
+  "test": "tests/the-display-setup-card-explains-how-to-mount-the-tablet-and-can-be-dismissed.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-369800E6C847",
+    "it": "CONTROL-369800E6C847 the corner X is a named button that dismisses the card once",
+    "note": "Located by aria-label 'Hide this card', type=button, enabled; click calls onDismiss once. Disabled + Loader2 spinner while dismissing asserted in 'CONTROL-369800E6C847 CONTROL-794141EA9A88 while the dismissal is saving both dismiss controls are disabled and the X spins'. The write/hide itself lives in DisplayGrid.dismissSetup (outside this file)."
+   },
+   {
+    "id": "CONTROL-FB935CF713D9",
+    "it": "CONTROL-FB935CF713D9 Open the setup guide is one named link to the existing setup page",
+    "note": "Single <a> named 'Open the setup guide', href /display/setup, and app/(app)/display/setup/page.tsx exists."
+   },
+   {
+    "id": "CONTROL-794141EA9A88",
+    "it": "CONTROL-794141EA9A88 Got it is a named button that dismisses the card once",
+    "note": "Located by text 'Got it', type=button, enabled; click calls onDismiss once. Disabled while dismissing asserted in the shared pending-state it."
+   }
+  ]
+ }
+]

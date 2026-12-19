@@ -1,0 +1,54 @@
+{
+ "file": "components/home/diagnose-client.tsx",
+ "test": "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FF75432AD258",
+   "status": "defect",
+   "it": "CONTROL-FF75432AD258 the Which item picker lists the household items, fills the category from the picked item, and sends that item",
+   "note": "Picker works for items whose category is a listed slug (covered). Defect: an item whose free-text category is not exactly a listed option value (e.g. 'Dishwasher', 'Sump pump') leaves the Category picker showing '\u2014' while the hidden category is sent, and the server maps it to General / Handyman."
+  },
+  {
+   "id": "CONTROL-D74708D1CDFD",
+   "status": "covered",
+   "it": "CONTROL-D74708D1CDFD the Category picker sets the category sent when no item is picked",
+   "note": "Options listed, water_heater picked, screen shows it and request carries it."
+  },
+  {
+   "id": "CONTROL-7D4506D99287",
+   "status": "covered",
+   "it": "CONTROL-7D4506D99287 the What is happening box holds the symptom, and Diagnose stays off while it is blank",
+   "note": "Located by its label; blank and whitespace keep Diagnose disabled; typed text is sent."
+  },
+  {
+   "id": "CONTROL-76FAC6D29387",
+   "status": "covered",
+   "it": "CONTROL-76FAC6D29387 the Diagnose button is busy while asking, then shows the answer; a refusal or a network failure shows its message",
+   "note": "Pending disabled/loading state, answer shown, route error, fallback error and network error each shown."
+  },
+  {
+   "id": "CONTROL-183C7EE97B77",
+   "status": "covered",
+   "it": "CONTROL-183C7EE97B77 the Find a pro link opens the pros page filtered to the recommended trade",
+   "note": "href /dashboard/home/pros?trade=roofing; pros page reads ?trade as initialTrade. Link text suffix 'pro' is hard-coded English (minor)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Picking an item whose free-text category is not exactly a listed option value leaves the Category picker showing '\u2014' while that hidden value is sent, so 'Dishwasher' or 'Sump pump' items get a General / Handyman recommendation.",
+   "evidence": "onPickAsset sets category to a.category verbatim (diagnose-client.tsx:25-29); the Category Select only has lowercase slug options (lines 65-72); asset categories are free text (components/modules/home-module.tsx:628); route maps TRADE_FOR_CATEGORY[category] ?? 'general'."
+  },
+  {
+   "summary": "Hard-coded English in the Repair Help page: the 'pro' suffix of the Find a pro link, and the 'HVAC' and 'Oven/Range' category options.",
+   "evidence": "diagnose-client.tsx:67, :70, :88"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Picking an item whose free-text category is not exactly a listed option value now selects the matching listed category (slugged) or shows the item's own category as an option, and sends the slug, instead of showing '\u2014' and getting a General / Handyman recommendation.",
+   "commit": "f93b3615e"
+  }
+ ]
+}

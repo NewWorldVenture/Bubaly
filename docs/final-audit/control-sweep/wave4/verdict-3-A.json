@@ -1,0 +1,261 @@
+{
+ "CONTROL-9852E9482EA5": {
+  "verdict": "sound"
+ },
+ "CONTROL-30D87B1BF777": {
+  "verdict": "sound"
+ },
+ "CONTROL-D4FA46DCEDDE": {
+  "verdict": "sound"
+ },
+ "CONTROL-3720F897EB75": {
+  "verdict": "sound"
+ },
+ "CONTROL-5226504384CC": {
+  "verdict": "sound"
+ },
+ "CONTROL-FF2B12118DE7": {
+  "verdict": "concern",
+  "reason": "Minor: the toggle is found by position and its own state is never asserted (no aria-expanded, and the 'Full policy details'/'Hide' label swap is unchecked), so a toggle whose label stayed wrong or blank would pass; only the details panel is asserted."
+ },
+ "CONTROL-35BCE8A5FA9E": {
+  "verdict": "sound"
+ },
+ "CONTROL-BBE0C2857EF2": {
+  "verdict": "sound"
+ },
+ "CONTROL-7985A88D60F6": {
+  "verdict": "sound"
+ },
+ "CONTROL-AEEE63CEAC10": {
+  "verdict": "sound"
+ },
+ "CONTROL-5BF55AB40CA1": {
+  "verdict": "sound"
+ },
+ "CONTROL-18419ADD1994": {
+  "verdict": "sound"
+ },
+ "CONTROL-640E38E16D6F": {
+  "verdict": "sound"
+ },
+ "CONTROL-29414E8D2E8B": {
+  "verdict": "sound"
+ },
+ "CONTROL-D98D7BE1A023": {
+  "verdict": "sound"
+ },
+ "CONTROL-6CC75B6CEF0E": {
+  "verdict": "sound"
+ },
+ "CONTROL-99651D443387": {
+  "verdict": "sound"
+ },
+ "CONTROL-6A972DD406F3": {
+  "verdict": "sound"
+ },
+ "CONTROL-F68F9692C41F": {
+  "verdict": "sound"
+ },
+ "CONTROL-61202455AFB0": {
+  "verdict": "sound"
+ },
+ "CONTROL-F1BA082206A6": {
+  "verdict": "sound"
+ },
+ "CONTROL-64B9ACC50682": {
+  "verdict": "sound",
+  "reason": "Sound for the control; note the read-back pins the raw ISO date (2026-03-01) in the details, which is unlocalised display."
+ },
+ "CONTROL-822F5487329F": {
+  "verdict": "sound",
+  "reason": "Sound for the control; note the read-back pins the raw ISO date in the details, which is unlocalised display."
+ },
+ "CONTROL-2E650924BF3D": {
+  "verdict": "sound"
+ },
+ "CONTROL-51E9321ACE60": {
+  "verdict": "sound"
+ },
+ "CONTROL-C8E9C8D9CA4E": {
+  "verdict": "sound"
+ },
+ "CONTROL-FA5D22E0210E": {
+  "verdict": "sound"
+ },
+ "CONTROL-F968C351E494": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6EB91A14291": {
+  "verdict": "sound"
+ },
+ "CONTROL-C9C71741BBC4": {
+  "verdict": "concern",
+  "reason": "Minor: the submit button's accessible name is never asserted in either mode ('Add policy' when adding, 'Save' when editing), so a blank or wrong label passes; only type=submit, not-disabled and the form action's effect are checked."
+ },
+ "CONTROL-9876AEDE3AD5": {
+  "verdict": "sound"
+ },
+ "CONTROL-A96D998DE75F": {
+  "verdict": "sound",
+  "reason": "Blankness is asserted from a clean state here; the reset after typed text is proven for this same button in the BDD959FADC19 test. Only parent (offered) and child (not offered) are exercised, not adult."
+ },
+ "CONTROL-10E16B82E33C": {
+  "verdict": "sound"
+ },
+ "CONTROL-5EA48EA23F17": {
+  "verdict": "sound"
+ },
+ "CONTROL-DEC3812493B8": {
+  "verdict": "sound"
+ },
+ "CONTROL-FD85D9B9ADDD": {
+  "verdict": "sound"
+ },
+ "CONTROL-D030D8ECF09F": {
+  "verdict": "concern",
+  "reason": "Minor: the dialog is opened from a clean state only, so the test cannot tell openNewPlace from a bare setPlaceModal(true); after an edit this item could reopen the edited place and the test would stay green (only the header Add Place button's reset is proven, in the BDD959FADC19 test)."
+ },
+ "CONTROL-47278E7F3EEE": {
+  "verdict": "sound"
+ },
+ "CONTROL-CDE86FDEB447": {
+  "verdict": "sound"
+ },
+ "CONTROL-EF53CD0FE240": {
+  "verdict": "sound"
+ },
+ "CONTROL-626CA3FEC934": {
+  "verdict": "sound"
+ },
+ "CONTROL-9258924ECBF0": {
+  "verdict": "sound"
+ },
+ "CONTROL-77E96506CB9A": {
+  "verdict": "sound"
+ },
+ "CONTROL-EE3D2A1323AB": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F2D2717BA6A": {
+  "verdict": "concern",
+  "reason": "Only the dialog title is asserted, from a clean state, so a Manage that failed to reset the form after an edit would pass; the asserted behaviour (a button named Manage opening a blank Add place dialog) is itself the recorded defect and is pinned as-is."
+ },
+ "CONTROL-7A9DD9C867F0": {
+  "verdict": "sound"
+ },
+ "CONTROL-C8E05443FA1F": {
+  "verdict": "sound"
+ },
+ "CONTROL-65BDFAB5303E": {
+  "verdict": "concern",
+  "reason": "The title claims a blank dialog but the Name is read from a clean state where it is blank regardless; no edit is left behind first, so a handler that opened the dialog without resetting the form would pass."
+ },
+ "CONTROL-BDD959FADC19": {
+  "verdict": "sound"
+ },
+ "CONTROL-94656FA9E574": {
+  "verdict": "sound"
+ },
+ "CONTROL-32A2A4087E17": {
+  "verdict": "sound"
+ },
+ "CONTROL-0703B6FD2EB3": {
+  "verdict": "sound"
+ },
+ "CONTROL-CE8B52C3BE65": {
+  "verdict": "sound"
+ },
+ "CONTROL-9B8B8318A376": {
+  "verdict": "sound"
+ },
+ "CONTROL-38808E9D1514": {
+  "verdict": "sound"
+ },
+ "CONTROL-152F95BF6959": {
+  "verdict": "sound"
+ },
+ "CONTROL-4B355CCE53F5": {
+  "verdict": "sound"
+ },
+ "CONTROL-19DEFE187914": {
+  "verdict": "sound"
+ },
+ "CONTROL-1E4AE02E7864": {
+  "verdict": "sound"
+ },
+ "CONTROL-BA8016D70FEC": {
+  "verdict": "sound",
+  "reason": "Blankness is asserted from a clean state here; the reset after an abandoned title and after an edit is proven for this button in the E1E9AA6AFF03 and 2E6ED3C3618A tests."
+ },
+ "CONTROL-F90AB96A51F5": {
+  "verdict": "sound"
+ },
+ "CONTROL-6AC2A4301DEF": {
+  "verdict": "sound"
+ },
+ "CONTROL-8A75F0F75240": {
+  "verdict": "sound"
+ },
+ "CONTROL-E96B06F1932A": {
+  "verdict": "sound"
+ },
+ "CONTROL-64FD384FEB36": {
+  "verdict": "sound",
+  "reason": "Four of the ten mapped category chips are clicked (tools, baby, toys, books), plus the combination with a type chip; the rest share the same mapped handler."
+ },
+ "CONTROL-13671027B450": {
+  "verdict": "sound"
+ },
+ "CONTROL-C3C12F39537B": {
+  "verdict": "sound"
+ },
+ "CONTROL-4A556F1221BE": {
+  "verdict": "sound"
+ },
+ "CONTROL-D0118823ECC5": {
+  "verdict": "sound"
+ },
+ "CONTROL-0B372D4661A6": {
+  "verdict": "sound"
+ },
+ "CONTROL-F04E3A3A3EC2": {
+  "verdict": "sound"
+ },
+ "CONTROL-D807FA003C55": {
+  "verdict": "sound"
+ },
+ "CONTROL-11E11A2F3D6B": {
+  "verdict": "sound"
+ },
+ "CONTROL-A007E503EA8F": {
+  "verdict": "sound"
+ },
+ "CONTROL-9A88358A58BF": {
+  "verdict": "sound"
+ },
+ "CONTROL-7EA4BFB3E8CF": {
+  "verdict": "sound"
+ },
+ "CONTROL-D013FE8AAB37": {
+  "verdict": "sound"
+ },
+ "CONTROL-FAE9082981B9": {
+  "verdict": "sound"
+ },
+ "CONTROL-D4E084523A55": {
+  "verdict": "sound"
+ },
+ "CONTROL-E1E9AA6AFF03": {
+  "verdict": "sound"
+ },
+ "CONTROL-2E6ED3C3618A": {
+  "verdict": "sound"
+ },
+ "CONTROL-D1B9E97A1461": {
+  "verdict": "sound"
+ },
+ "CONTROL-9F6D01E456E4": {
+  "verdict": "sound"
+ }
+}

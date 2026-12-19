@@ -1,0 +1,422 @@
+{
+ "CONTROL-2CA903FE8939": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0E03BA79C539": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5AA63295BBC1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D916D231A931": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-77247B7954A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A0EE19D10EED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6ABC2AD78047": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D1DB7A8C0489": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9B1EB3052403": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3660A3C18BA6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CFBA44EB6B79": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-88F211793DD2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5EAC26510425": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-50AF24ED5C6A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-73DAC3817052": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-77DC0B401EAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-55D39A8410D4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-35EDBDAA0926": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CBE6174E2327": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-89857CD42C9C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BADEE02A3C4C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-165385E6AB62": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-603A80B5183E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A40BDD43B594": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-12CE3EB2656A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F6CC8087FC8B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5942F1D8FAD8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1AB3AF7D0783": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31C3F69E74D8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-751E14B4D0A5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B93534365D2E": {
+  "verdict": "sound",
+  "reason": "The named it only opens the picker and closes it by saving; the Modal's onClose is driven in the sibling it carrying the same id ('the picker dialog closes from its own close and from Cancel')."
+ },
+ "CONTROL-CABA46042EFB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B7731E4986C6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AA3572D12580": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-22814D075756": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C634A3F98E21": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4A9D524844BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7FEDC9F4D5FD": {
+  "verdict": "concern",
+  "reason": "The auto-plan Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onPlanned or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+ },
+ "CONTROL-07EC2FDC4794": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F13307B75465": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-50F4A2F3DD62": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-38D77A6B1C92": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F677069BF90": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-059581A8DC6A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-92FAB6A6F409": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5534CD000D2C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-21811049193F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7D3C24AFA88E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AA230502887C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7A8D38D2432E": {
+  "verdict": "concern",
+  "reason": "The Add Meal Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onSaved or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+ },
+ "CONTROL-ECE021F06051": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9BC6A521D3FB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FAF0E6C7E860": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5C0C1F24A35A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F8C3FD810E10": {
+  "verdict": "concern",
+  "reason": "The recipe link value is supplied only as an empty submit override and asserted as recipeUrl null, so apart from the name='recipe_url' check nothing would fail if the component ignored this field; a non-empty link is never sent through."
+ },
+ "CONTROL-5DD81743BF54": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5B98B92EDF1F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D48394F2C07F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3AD5A45EB0A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-711DC8A602EE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-91DECA9AE2E2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A182F2634D88": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D7FEFCA74BF0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A2869237A980": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-35A11668C1AF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6522C4BF516F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C8CF10FDDD56": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DAF740DE09C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-67AE1FE16BFD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5DBE4BB98A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-85D033CD5A51": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DB22A8E520D4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37B09BCA7582": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E10914998E4F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F109473CA2B1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5EAE968B25A9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1E3F77CC4BAC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A3A001D59E8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E422392CC18F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3E3F223F950C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-646615AA9900": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4EC06DD857DD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D19357155CBE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-233BF321961F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ADCA727B6AE9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B4C0EC68A2A1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-474D0BFE27B2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-115F2F4A404C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-030F8898AF41": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A2867D367288": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5114ED760698": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E0786A449436": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33A4371F9A65": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-702BEF1E5928": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-769D6BEF7C3F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D71A82A1B93D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CC73BEBACEED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-35557398B64D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B68499029AC2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F34A3B995CAC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2E9EBB9804E0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3DAEF6BCC421": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3EA14E8A0DE2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2458D82460F9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-66AE26DA7C02": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

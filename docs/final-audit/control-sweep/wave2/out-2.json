@@ -1,0 +1,332 @@
+{
+ "file": "components/modules/family-module.tsx",
+ "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+ "tests_passed": 57,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D464CA682485",
+   "status": "covered",
+   "it": "CONTROL-D464CA682485 a failed family read shows the error, and its retry reloads the hub",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5AE7593F8273",
+   "status": "covered",
+   "it": "CONTROL-5AE7593F8273 the header Add Member button opens a blank Add Member dialog, and only a manager is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7B61693E3397",
+   "status": "covered",
+   "it": "CONTROL-7B61693E3397 the header Invite Family button opens the invite dialog, for a non-manager too",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E429F4A67DE9",
+   "status": "covered",
+   "it": "CONTROL-E429F4A67DE9 the Edit Family Profile button opens the family profile dialog, and only a manager is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-05703FFE79AE",
+   "status": "covered",
+   "it": "CONTROL-05703FFE79AE the Manage button, named for its member, opens that member's menu and closes it again",
+   "note": "Opens, moves between members, toggles shut, Escape closes, hidden for non-managers. The component also hides the whole menu (Edit included) for the last manager; that is deliberate per its comment and tests/family-keeps-a-manager.test.ts, so it is not asserted here."
+  },
+  {
+   "id": "CONTROL-2EC1F9785B8E",
+   "status": "covered",
+   "it": "CONTROL-2EC1F9785B8E a click outside the open menu closes it without choosing anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-71BBEEB796C7",
+   "status": "covered",
+   "it": "CONTROL-71BBEEB796C7 the menu's Edit opens the Edit Member dialog filled with that member and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1292EDB821A6",
+   "status": "covered",
+   "it": "CONTROL-1292EDB821A6 the menu's Remove asks about that member, and an adult is not offered it for a parent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B9005CDE107",
+   "status": "covered",
+   "it": "CONTROL-9B9005CDE107 with more than twelve members the toggle shows them all and then twelve again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-24C7EA92E552",
+   "status": "covered",
+   "it": "CONTROL-24C7EA92E552 the dashed Add Member button under the cards opens a blank Add Member dialog, even after an edit was dismissed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0AA949A7AFD",
+   "status": "covered",
+   "it": "CONTROL-E0AA949A7AFD the View Calendar link in the calendar card goes to the calendar",
+   "note": "Link target is the Codex-owned calendar page; only the link in this component is asserted."
+  },
+  {
+   "id": "CONTROL-CF53AC8088A5",
+   "status": "covered",
+   "it": "CONTROL-CF53AC8088A5 each upcoming event is a link to the calendar showing its title, the family's day and time, and who it is for",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5E1688204A8B",
+   "status": "covered",
+   "it": "CONTROL-5E1688204A8B the View full calendar link goes to the calendar",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-72A01EFAD5D0",
+   "status": "covered",
+   "it": "CONTROL-72A01EFAD5D0 the highlights card View all link goes to memories",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E8416717E977",
+   "status": "covered",
+   "it": "CONTROL-E8416717E977 each highlight album is a link to memories showing its cover, name and date",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B4D355581E6F",
+   "status": "covered",
+   "it": "CONTROL-B4D355581E6F the Add Memory link goes to the new-memory page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D2DEAACA904F",
+   "status": "covered",
+   "it": "CONTROL-D2DEAACA904F each shared-information card links to its own page and shows what the family has there",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1AE1CF5E2533",
+   "status": "covered",
+   "it": "CONTROL-1AE1CF5E2533 the Family Info card's Edit opens the family profile dialog, and only a manager is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C7CA4EBF1D03",
+   "status": "covered",
+   "it": "CONTROL-C7CA4EBF1D03 the copy button, named Copy family code, copies the code and says so, or says it could not",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-149587AA0127",
+   "status": "covered",
+   "it": "CONTROL-149587AA0127 the birthdays card View all link goes to the calendar",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D7CC06764FBE",
+   "status": "covered",
+   "it": "CONTROL-D7CC06764FBE the Add to Calendar link goes to the calendar",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E5539D5FBEAA",
+   "status": "covered",
+   "it": "CONTROL-E5539D5FBEAA the Invite Family Member quick action opens the invite dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6FC1A211CD7",
+   "status": "covered",
+   "it": "CONTROL-A6FC1A211CD7 the Manage Permissions quick link goes to family permissions",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-30B14F38E5C5",
+   "status": "covered",
+   "it": "CONTROL-30B14F38E5C5 the Family Settings quick link goes to settings",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D525B0679E14",
+   "status": "covered",
+   "it": "CONTROL-D525B0679E14 the View Family Activity quick link goes to family activity",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8BFD1C22C904",
+   "status": "covered",
+   "it": "CONTROL-8BFD1C22C904 the Emergency Contacts quick link goes to contacts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9E6F3459BFAE",
+   "status": "covered",
+   "it": "CONTROL-9E6F3459BFAE a saved member closes the dialog, re-reads the roster and shows the new card",
+   "note": "MemberModal mount: onSaved closes, calls refreshMembers and the new card is on screen; onClose is covered by CONTROL-1DF3ADC50414."
+  },
+  {
+   "id": "CONTROL-D95314F6C141",
+   "status": "covered",
+   "it": "CONTROL-D95314F6C141 a saved profile closes the dialog and the hub shows the new family at once",
+   "note": "EditFamilyModal mount: onSaved puts the saved family on screen (name, location, address) and closes."
+  },
+  {
+   "id": "CONTROL-04E96E8BB351",
+   "status": "covered",
+   "it": "CONTROL-04E96E8BB351 the invite dialog opened from the hub can be dismissed and opened again",
+   "note": "InviteModal mount: Modal onClose invoked, dialog gone, reopens from the quick action."
+  },
+  {
+   "id": "CONTROL-451DEAA15FED",
+   "status": "covered",
+   "it": "CONTROL-451DEAA15FED the dialog is titled Remove Member, names who would go, and closing it removes no one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-017E9E6C38BD",
+   "status": "covered",
+   "it": "CONTROL-017E9E6C38BD Cancel closes the dialog and removes no one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4968FB0A171B",
+   "status": "covered",
+   "it": "CONTROL-4968FB0A171B Remove sends that member to the server, says they were removed and takes their card off the hub",
+   "note": "Drives Remove and asserts the action argument, toast, roster refresh and the card leaving the screen. Minor defect recorded separately: the button has no pending/disabled state while the server action runs."
+  },
+  {
+   "id": "CONTROL-0A96DCECA287",
+   "status": "covered",
+   "it": "CONTROL-0A96DCECA287 every quick link is an anchor named by its own label, in the order shown",
+   "note": "The QuickLink anchor: all four rendered as <a> with their label and href."
+  },
+  {
+   "id": "CONTROL-1DF3ADC50414",
+   "status": "covered",
+   "it": "CONTROL-1DF3ADC50414 the dialog is titled Add Member or Edit Member, and closing it drops what was typed and who was being edited",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-90A299E1A612",
+   "status": "covered",
+   "it": "CONTROL-90A299E1A612 submitting the form adds a member to this family, or sends an edit of the opened member to the server",
+   "note": "Add path (insert) and edit path (updateFamilyMemberAction) both driven. Defect recorded separately: a transport rejection of the insert is not caught."
+  },
+  {
+   "id": "CONTROL-8B7B99F24F87",
+   "status": "covered",
+   "it": "CONTROL-8B7B99F24F87 the required Name field is saved trimmed as the display name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3E8CC9293022",
+   "status": "covered",
+   "it": "CONTROL-3E8CC9293022 the Role select offers the roles this actor may give and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-97FFC5BFF3C0",
+   "status": "covered",
+   "it": "CONTROL-97FFC5BFF3C0 the Birthday date field is saved, and the card shows the age it gives",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22685339A9AE",
+   "status": "covered",
+   "it": "CONTROL-22685339A9AE the Email field is saved trimmed and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2B59C2E2388D",
+   "status": "covered",
+   "it": "CONTROL-2B59C2E2388D the Phone field is saved trimmed and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2879BF7D74D5",
+   "status": "covered",
+   "it": "CONTROL-2879BF7D74D5 the form's submit button reads Add Member or Save Changes and is disabled until there is a name",
+   "note": "type=submit, disabled until a name, labels asserted. The labels Add Member / Save Changes are hard-coded English (see i18n defect)."
+  },
+  {
+   "id": "CONTROL-246181907C29",
+   "status": "covered",
+   "it": "CONTROL-246181907C29 the dialog is titled Edit Family Profile, and closing it saves nothing and drops what was typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DBA525218212",
+   "status": "covered",
+   "it": "CONTROL-DBA525218212 submitting the form updates this family only and says so, and a refused or failed save is reported",
+   "note": "Update scoped to this family, failure toast, success toast and close. Defect recorded separately: a transport rejection of the update is not caught."
+  },
+  {
+   "id": "CONTROL-26CC1A10AF3D",
+   "status": "covered",
+   "it": "CONTROL-26CC1A10AF3D the required Family Name field is saved trimmed and becomes the name on the hub",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EEAF54B5328E",
+   "status": "covered",
+   "it": "CONTROL-EEAF54B5328E the Address field is saved trimmed, shown in Family Info, and cleared to Not set when emptied",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A6F21976AF5",
+   "status": "defect",
+   "it": "CONTROL-9A6F21976AF5 the Time Zone field saves a real zone and shows it in Family Info, and refuses one that is not a zone",
+   "note": "The field itself works (validated, trimmed, written, shown in Family Info) and that is what the it asserts. Defect recorded: after saving a new zone the hub only calls setFamily(); the FamilyTimeZoneProvider/app context keep the old zone, so Today/Tomorrow, event times and birthdays on this screen and the rest of the app stay on the old zone until a reload. Not asserted either way."
+  },
+  {
+   "id": "CONTROL-E94C4BD07A83",
+   "status": "covered",
+   "it": "CONTROL-E94C4BD07A83 the Cover Photo URL field is saved trimmed and becomes the cover shown on the hub",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-968529FC5EED",
+   "status": "covered",
+   "it": "CONTROL-968529FC5EED the form's submit button reads Save Changes and is disabled while the family name is blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43D764CEE4FD",
+   "status": "covered",
+   "it": "CONTROL-43D764CEE4FD the dialog is titled Invite Family, explains inviting by email and does not present the family code as an invitation",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E46D03542802",
+   "status": "unmapped",
+   "it": "",
+   "note": "The Copy button inside the invite dialog was removed on purpose: InviteModal no longer takes code/onCopy (the family code is not redeemable as an invite). The test asserts the invite dialog holds no button and does not show the code."
+  },
+  {
+   "id": "CONTROL-5B6BCF972077",
+   "status": "covered",
+   "it": "CONTROL-5B6BCF972077 the Manage Members & Invites link goes to the members page and closes the dialog on the way",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Changing the family time zone (or name) in Edit Family Profile does not reach the app: the hub only updates its own local copy.",
+   "evidence": "components/modules/family-module.tsx EditFamilyModal.submit writes families.timezone and calls onSaved(data) -> setFamily(f); nothing calls router.refresh() or updates app context. The zone every clock uses comes from components/app/app-context.tsx (<FamilyTimeZoneProvider timeZone={value.family?.timezone}>), fed by the server layout. So right after 'Family profile updated' the Family Info row shows the new zone while Today/Tomorrow, event times and birthdays on the same screen (useFamilyClock/useFormat/useFamilyCalendarToday) and every other screen keep the old zone, and the app shell keeps the old family name, until a full reload. Found by reading the source; not reproduced in the harness (the locale provider is a mocked boundary there). Control CONTROL-9A6F21976AF5 (and CONTROL-26CC1A10AF3D for the name in the shell)."
+  },
+  {
+   "summary": "A network failure while adding a member or saving the family profile is lost and leaves the dialog stuck saving.",
+   "evidence": "MemberModal.submit (add path) awaits sb.from('family_members').insert(...).select('id') and EditFamilyModal.submit awaits sb.from('families').update(...).maybeSingle() with no try/catch and no settle(): supabase-js REJECTS on a transport failure, so setSaving(false) never runs, no toast is shown, and the submit button stays loading/disabled (unhandled rejection). The same file wraps its reads in settleAll/settle and the edit/remove server actions in .catch(() => null), so only these two direct writes are unprotected. Found by reading the source; not reproduced by a run. Controls CONTROL-90A299E1A612, CONTROL-DBA525218212."
+  },
+  {
+   "summary": "Low: the Remove button in the remove-member dialog has no pending state, so a double click sends the removal twice.",
+   "evidence": "The danger Button's onClick awaits removeFamilyMemberAction and only then calls setRemoveMember(null); it passes no loading/disabled prop, so the dialog stays fully clickable for the whole request and a second click calls the action again (second toast, second revoke/forget pass). Found by reading the source. Control CONTROL-4968FB0A171B."
+  },
+  {
+   "summary": "Low: several strings on the hub are hard-coded English in an otherwise translated screen.",
+   "evidence": "family-module.tsx: MemberModal submit label ('Save Changes' / 'Add Member'), inLabel() ('Today', 'in 1 day', 'in N days/months'), fmtRelDayWith ('Today', 'Tomorrow'), ' \u00b7 All Day', 'Not set', `${planName} Plan`, `Renews \u2026`, 'Your Family', the load errors ('Could not load your family hub\u2026'), 'Could not save', and the member count built as `{n} {t('family.member')}` + 's'. A non-English family reads these in English."
+  }
+ ]
+}

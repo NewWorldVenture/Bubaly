@@ -1,0 +1,40 @@
+{
+ "file": "components/auto/accident-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A315CE61EA89",
+   "desc": "a at line 44",
+   "then": "        <h2 className=\"flex items-center gap-2 text-sm font-semibold text-danger\"><AlertTriangle className=\"h-4 w-4\" /> {t('accidentClient.ifAnyoneIsHurtOrIn')}</h2>\n        <div className=\"mt-2 flex flex-wrap gap-2\">\n          <a href=\"tel:911\" className=\"inline-flex h-10 items-center gap-2 rounded-xl bg-danger px-4 text-sm font-semibold text-white\"><Phone className=\"h-4 w-4\" /> {t('accidentClient.call911')}</a>\n          {claimsPhone && <a href={`tel:${claimsPhone}`} className=\"inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-elevated\"><Phone className=\"h-4 w-4\" /> {t('accidentClient.callInsuranceClaims')}</a>}\n        </div>\n      </Card>"
+  },
+  {
+   "id": "CONTROL-C995E2971173",
+   "desc": "a at line 45",
+   "then": "        <div className=\"mt-2 flex flex-wrap gap-2\">\n          <a href=\"tel:911\" className=\"inline-flex h-10 items-center gap-2 rounded-xl bg-danger px-4 text-sm font-semibold text-white\"><Phone className=\"h-4 w-4\" /> {t('accidentClient.call911')}</a>\n          {claimsPhone && <a href={`tel:${claimsPhone}`} className=\"inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-elevated\"><Phone className=\"h-4 w-4\" /> {t('accidentClient.callInsuranceClaims')}</a>}\n        </div>\n      </Card>\n"
+  },
+  {
+   "id": "CONTROL-160502B47C1E",
+   "desc": "Select at line 53",
+   "then": "        <p className=\"mb-3 text-xs text-muted\">{t('accidentClient.tellMeWhatHappenedAndI')}</p>\n        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <Field label={t('accidentClient.vehicle')}><Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <label className=\"mt-7 flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={injuries} onChange={(e) => setInjuries(e.target.checked)} /> {t('accidentClient.someoneMayBeInjured')}</label>\n        </div>\n        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>"
+  },
+  {
+   "id": "CONTROL-FFBF38CB830A",
+   "desc": "label at line 54",
+   "then": "        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <Field label={t('accidentClient.vehicle')}><Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <label className=\"mt-7 flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={injuries} onChange={(e) => setInjuries(e.target.checked)} /> {t('accidentClient.someoneMayBeInjured')}</label>\n        </div>\n        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>\n        <Button onClick={run} loading={busy} disabled={!situation.trim()}><Stethoscope className=\"h-4 w-4\" /> {t('accidentClient.getStepByStepHelp')}</Button>"
+  },
+  {
+   "id": "CONTROL-4D87B58999DE",
+   "desc": "input at line 54",
+   "then": "        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <Field label={t('accidentClient.vehicle')}><Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <label className=\"mt-7 flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={injuries} onChange={(e) => setInjuries(e.target.checked)} /> {t('accidentClient.someoneMayBeInjured')}</label>\n        </div>\n        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>\n        <Button onClick={run} loading={busy} disabled={!situation.trim()}><Stethoscope className=\"h-4 w-4\" /> {t('accidentClient.getStepByStepHelp')}</Button>"
+  },
+  {
+   "id": "CONTROL-34B76897C094",
+   "desc": "Textarea at line 56",
+   "then": "          <label className=\"mt-7 flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={injuries} onChange={(e) => setInjuries(e.target.checked)} /> {t('accidentClient.someoneMayBeInjured')}</label>\n        </div>\n        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>\n        <Button onClick={run} loading={busy} disabled={!situation.trim()}><Stethoscope className=\"h-4 w-4\" /> {t('accidentClient.getStepByStepHelp')}</Button>\n        {error && <p className=\"mt-2 text-sm text-danger\">{error}</p>}\n      </Card>"
+  },
+  {
+   "id": "CONTROL-DF28FE1EBF0E",
+   "desc": "Button at line 57",
+   "then": "        </div>\n        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>\n        <Button onClick={run} loading={busy} disabled={!situation.trim()}><Stethoscope className=\"h-4 w-4\" /> {t('accidentClient.getStepByStepHelp')}</Button>\n        {error && <p className=\"mt-2 text-sm text-danger\">{error}</p>}\n      </Card>\n"
+  }
+ ]
+}

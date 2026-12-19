@@ -1,0 +1,151 @@
+{
+ "CONTROL-91F3413C2F37": {
+  "verdict": "sound"
+ },
+ "CONTROL-2977160124E7": {
+  "verdict": "sound"
+ },
+ "CONTROL-3FA63A53ABBE": {
+  "verdict": "sound"
+ },
+ "CONTROL-84F81A9BBE0D": {
+  "verdict": "sound"
+ },
+ "CONTROL-1D9C64D228D1": {
+  "verdict": "sound"
+ },
+ "CONTROL-1C3E8A67A52B": {
+  "verdict": "sound"
+ },
+ "CONTROL-0E4634FCFF74": {
+  "verdict": "sound"
+ },
+ "CONTROL-BAA3A4EBF334": {
+  "verdict": "sound"
+ },
+ "CONTROL-45F3BBBD8B17": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F32499283DC": {
+  "verdict": "sound"
+ },
+ "CONTROL-B2AE455070A3": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6313B18B4A6": {
+  "verdict": "sound"
+ },
+ "CONTROL-657DDA2B4DEC": {
+  "verdict": "sound"
+ },
+ "CONTROL-53E226358196": {
+  "verdict": "sound"
+ },
+ "CONTROL-F12EC026F195": {
+  "verdict": "sound"
+ },
+ "CONTROL-A270033E03DF": {
+  "verdict": "sound"
+ },
+ "CONTROL-D0DF33D4D248": {
+  "verdict": "sound"
+ },
+ "CONTROL-58D478B29193": {
+  "verdict": "sound"
+ },
+ "CONTROL-EEE3B56E17B5": {
+  "verdict": "sound"
+ },
+ "CONTROL-BF774EF349F1": {
+  "verdict": "sound"
+ },
+ "CONTROL-01C9BCE2F140": {
+  "verdict": "sound"
+ },
+ "CONTROL-6E7A808C6EE4": {
+  "verdict": "sound"
+ },
+ "CONTROL-6722760CB037": {
+  "verdict": "sound"
+ },
+ "CONTROL-6FC5151F5F52": {
+  "verdict": "sound"
+ },
+ "CONTROL-DD1B26460648": {
+  "verdict": "sound"
+ },
+ "CONTROL-6E13D5FA69DD": {
+  "verdict": "sound"
+ },
+ "CONTROL-161DEC9B2B2A": {
+  "verdict": "sound"
+ },
+ "CONTROL-D9B2EC599A9C": {
+  "verdict": "sound"
+ },
+ "CONTROL-67B9135DF687": {
+  "verdict": "sound"
+ },
+ "CONTROL-A3CB1939A018": {
+  "verdict": "sound"
+ },
+ "CONTROL-F6B871C78719": {
+  "verdict": "sound"
+ },
+ "CONTROL-6D7095E476C5": {
+  "verdict": "sound"
+ },
+ "CONTROL-4BDD1C919D98": {
+  "verdict": "sound"
+ },
+ "CONTROL-4D1A8C26EC60": {
+  "verdict": "sound"
+ },
+ "CONTROL-619C6C709DE3": {
+  "verdict": "sound"
+ },
+ "CONTROL-03D75FD281B9": {
+  "verdict": "sound"
+ },
+ "CONTROL-26FE91730827": {
+  "verdict": "concern",
+  "reason": "The only on-screen proof that the travellers re-read landed is toContain(' 1') on a card whose date 'Sat, Dec 19' already contains ' 1', so it is vacuous; the retry itself is genuinely checked through h.refreshes and the healed trip links."
+ },
+ "CONTROL-BED2E049F82A": {
+  "verdict": "concern",
+  "reason": "The second card's traveller count is asserted with toContain(' 1'), which 'Sat, Feb 13' already satisfies, so that check is vacuous; hrefs, status, readiness and the first card's count (' 3') are real."
+ },
+ "CONTROL-76C1AD3E7954": {
+  "verdict": "sound"
+ },
+ "CONTROL-C17C8E1C1019": {
+  "verdict": "sound"
+ },
+ "CONTROL-CA1A50366113": {
+  "verdict": "sound"
+ },
+ "CONTROL-4793CFC20413": {
+  "verdict": "sound"
+ },
+ "CONTROL-52EB6A4343D6": {
+  "verdict": "sound"
+ },
+ "CONTROL-A46AEF356571": {
+  "verdict": "sound"
+ },
+ "CONTROL-263DA967D23E": {
+  "verdict": "sound"
+ },
+ "CONTROL-1675FBCFE545": {
+  "verdict": "sound"
+ },
+ "CONTROL-260333221816": {
+  "verdict": "sound"
+ },
+ "CONTROL-E0A9C8FFBDF3": {
+  "verdict": "sound"
+ },
+ "CONTROL-1A24EFD5E7B6": {
+  "verdict": "sound"
+ }
+}

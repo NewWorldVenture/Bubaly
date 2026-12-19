@@ -1,0 +1,532 @@
+{
+ "close": [
+  [
+   "CONTROL-706012FBF45D",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-880B53C05559",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-271FE57EA44A",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-27B376B8CD9B",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-9D7634683456",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-38206F3EBB3A",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-478608C66CEE",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-E8BC2B687D98",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-4C43B88FF598",
+   "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts"
+  ],
+  [
+   "CONTROL-0A962D025F24",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-A10B70A9CF95",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-9A369C444B42",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-4C9E5F67BF7D",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-13C4CF6F6FC1",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-8CCD966C777F",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-DB368405069E",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-DFFAF79F16A5",
+   "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts"
+  ],
+  [
+   "CONTROL-9505362F4861",
+   "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-638E2B2ABA85",
+   "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-3B535A442522",
+   "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-05CBE94E0CB9",
+   "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-9F7E7B297626",
+   "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-E6CDF60C67CB",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-B00978CF8C1A",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-0BE3BD685A2A",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-8288234E361B",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-04E5115F7CC2",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-CA06C68FC4FB",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-E19DEEAAD3EF",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-EB37B43E64B3",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-F59001FE4A0F",
+   "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts"
+  ],
+  [
+   "CONTROL-52ED6C0E9AF1",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-8EDCE49499C5",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-DA3EDD4C8E52",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-48D9968A85AD",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-B5999F784999",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-70FFFC044BB9",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-EE1A2770DC6F",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-18705B11DBCC",
+   "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts"
+  ],
+  [
+   "CONTROL-8B0D5F4BF0FC",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-1D5D83C299FF",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-D6B92FFECCCC",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-3D87DBC72E41",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-0FFB431F45AF",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-2A6102D89676",
+   "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts"
+  ],
+  [
+   "CONTROL-E6737F2C69C2",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-8E9461BBCCA9",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-FF08B3F2C9CD",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-E89E9376E075",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-32D007BCEA4F",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-C824D4BF5246",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-0B64FC6CC263",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-E3747417BA2F",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-CE87104B0CF8",
+   "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts"
+  ],
+  [
+   "CONTROL-024CE5BB686A",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-EB92A403C4A3",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-1FF84A0E1B2C",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-CC47AB8FEC5A",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-14CADD39AB69",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-6FCD16A326C3",
+   "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts"
+  ],
+  [
+   "CONTROL-819CDC78D3B8",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-CAD049CCAE36",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-F7C763D0680B",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-70161B65B8D4",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-59606C627649",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-0B9EE5CFD147",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-803F37727ADB",
+   "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts"
+  ],
+  [
+   "CONTROL-67F4C2313837",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-3652943405A8",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-58A1A6029A1A",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-FD20210EA198",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-A7603487D8C9",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-AE7FA96DC0C2",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-387540F5485E",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-069BEAED2B79",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-0E3AE7A59AAC",
+   "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts"
+  ],
+  [
+   "CONTROL-04F6C5653A61",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-A5B6AC63B28E",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-2D4C5E3C5811",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-FB429FF6B6D5",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-33C5FF106D14",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-5F18B3473555",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-E49FEF63BA47",
+   "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts"
+  ],
+  [
+   "CONTROL-66360399F6E8",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-5D7BF8479EC0",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-06BEEAD23739",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-7ABDA0C5B0A3",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-938EB28644F9",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-3030774A223C",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ],
+  [
+   "CONTROL-F12CFC5984DC",
+   "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-8CBE65AB9D27",
+   {
+    "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The 'Saving\u2026' and disabled assertions pass only because the harness calls the form action as a plain function, but in React 19 (installed 19.3.0) a <form action> runs inside an async transition, so the setSaving(true) before the await is held until the action finishes and a real user never sees Saving\u2026 or a disabled Save; the test asserts behaviour the browser does not show (useFormStatus or useActionState pending is needed)."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The real button must be type=submit and sit inside the form, and a deferred action holds the real saving state so 'Saving\u2026' can be asserted disabled; the it then requires the refused save's error toast, no success toast and Save re-enabled, so a stuck or missing state would fail."
+    }
+   }
+  ],
+  [
+   "CONTROL-8B23BF121CCD",
+   {
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "A filled dialog's translated Cancel button is checked for type=button and clicked through its onClick; the test asserts the dialog closes and family_dates gets no write."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The harness Button stub defaults type to 'button' while the real Button has no default (so a native button submits), which makes expect(cancel.props.type).toBe('button') pass even if the component dropped type=\"button\", and click() only fires onClick and never models a form submit, so a Cancel that would really submit and save the filled dialog would still go green."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-F5CA22355A0D",
+   {
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "status": "defect",
+    "note": "Opens the dialog for a parent, hidden for adult/teen/child/guest. Its label 'Add' is hard-coded English (also the dialog submit)."
+   }
+  ],
+  [
+   "CONTROL-EE556B1FE718",
+   {
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "status": "defect",
+    "note": "Confirm, decline, failure and zero-row paths work (line 131 now). After a successful delete the row stays on screen: family_dates is not in the realtime publication and remove() never re-reads."
+   }
+  ],
+  [
+   "CONTROL-757920F1AEA9",
+   {
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "status": "defect",
+    "note": "Insert carries family_id, trimmed title, kind, event_date, created_by; toast; dialog closes and resets. The new date does not appear on screen: add() never re-reads and family_dates has no realtime events."
+   }
+  ],
+  [
+   "CONTROL-1E19A9892C53",
+   {
+    "test": "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts",
+    "status": "defect",
+    "note": "Form (line 93) submits through a function `action`; React 19 resets every uncontrolled field of such a form on submit (startHostTransition -> requestFormReset), so a refused save shows the error over an emptied form. Success/error paths are covered; also a server action that rejects (offline) escapes the transition to the route error page."
+   }
+  ],
+  [
+   "CONTROL-8EF9E13CD282",
+   {
+    "test": "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts",
+    "status": "defect",
+    "note": "Now line 234. Pending, success and refused paths covered (also 'Save Settings shows the server error and is usable again when the save is refused'). Defect: a save whose action call throws leaves the button stuck on 'Saving\u2026' with no error. 'Save Settings'/'Saving\u2026' hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-C974A9F31DF2",
+   {
+    "test": "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts",
+    "status": "defect",
+    "note": "Now a SubmitButton (type=submit, disabled+aria-busy while pending; covered). Its labels 'Save settings' / 'Saved \u2713' are hard-coded English, not from the catalogue."
+   }
+  ],
+  [
+   "CONTROL-D667F2FD7B12",
+   {
+    "test": "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts",
+    "status": "defect",
+    "note": "Standalone button (no form; acts by onClick, so not type=submit by design). Covered: no-rating refusal, server refusal text, generic fallback, disabled+spinner while pending, low-rating thank-you. Defect: an action call that throws (offline, new deploy) escapes the transition to the error boundary instead of showing an error on the form."
+   }
+  ],
+  [
+   "CONTROL-5CA021348C8F",
+   {
+    "test": "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts",
+    "status": "defect",
+    "note": "Now line 245. Request body, pending/disabled state, success toast, new rows on screen, refusal and network-failure toasts all asserted. Defect: one new recommendation toasts '1 recommendations' (no singular form)."
+   }
+  ],
+  [
+   "CONTROL-B82E686109A5",
+   {
+    "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+    "status": "defect",
+    "note": "Now line 136. Typing is upper-cased (covered), but the input has no label, aria-label or aria-labelledby: only a placeholder. Recorded, not fixed (a11y-only)."
+   }
+  ],
+  [
+   "CONTROL-33B4C67E1C01",
+   {
+    "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+    "status": "defect",
+    "note": "Now line 142. Applies the trimmed upper-cased code, Applying\u2026 while pending, success toast and cleared box; server refusal shows reason (covered). Defect: an action call that rejects (server unreachable) is not caught."
+   }
+  ],
+  [
+   "CONTROL-F88179FAB1A0",
+   {
+    "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+    "status": "defect",
+    "note": "Label located by caption 'How late, in minutes' wrapping one number input. See defect: the input's min/step make its own default unsubmittable in a browser."
+   }
+  ],
+  [
+   "CONTROL-8C4A25D415D1",
+   {
+    "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+    "status": "defect",
+    "note": "Typed 135 (non-default) is reported as delayMinutes 135 in the harness, but in a real browser min={1} step={5} makes the step base 1, so 60, 90, 135 and every other round value fail constraint validation and the form will not submit."
+   }
+  ],
+  [
+   "CONTROL-1B8C1C05FBB3",
+   {
+    "test": "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts",
+    "status": "defect",
+    "note": "Delete icon button (now line 55, aria-label a11y.delete): deletes a customer review on one tap with no confirmation, and stays enabled while a delete is in flight."
+   }
+  ],
+  [
+   "CONTROL-DEDE7C083B45",
+   {
+    "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+    "status": "defect",
+    "note": "Form action posts provider/model/openaiKey and toasts success (covered). Defect: onSubmit has no try/catch, so a save that cannot reach the server rejects out of the form action (React rethrows it to the route error boundary) and leaves Saving stuck with no message."
+   }
+  ],
+  [
+   "CONTROL-CC8DBFDA845B",
+   {
+    "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+    "status": "defect",
+    "note": "Covered: Testing\u2026 disabled while running, success reply, failure message/code/detail, thrown-action fallback. Defect: a Connection OK result stays on screen after a new key or model is saved, though it described the previous config."
+   }
+  ],
+  [
+   "CONTROL-0C4287C37889",
+   {
+    "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+    "status": "defect",
+    "note": "onSubmit prevents default, starts 1440 min (24:00:00) and ignores 0 / 1441. Defect: for 0 or >1440 the Start button stays enabled and the submit silently does nothing, no feedback."
+   }
+  ],
+  [
+   "CONTROL-84F4087BA812",
+   {
+    "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+    "status": "defect",
+    "note": "Named 'Dismiss Tea timer'; finished timer chimes once, shows Done!, dismiss removes it from screen and localStorage. Defect: on a RUNNING timer the same button cancels the countdown in one tap with no confirmation."
+   }
+  ]
+ ]
+}

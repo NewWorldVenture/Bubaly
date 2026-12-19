@@ -1,0 +1,236 @@
+{
+ "file": "components/modules/concierge-module.tsx",
+ "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+ "tests_passed": 45,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CE82BE8181DB",
+   "status": "covered",
+   "it": "CONTROL-CE82BE8181DB a failed read of the plans shows the error with a retry that re-reads them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D8E72D658861",
+   "status": "covered",
+   "it": "CONTROL-D8E72D658861 the chat Back button is named, returns to the home view and drops the conversation",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-92AEEEEDB77B",
+   "status": "defect",
+   "it": "CONTROL-92AEEEEDB77B Save Plan appears once the AI has answered and files the conversation as a plan the home view lists",
+   "note": "Works, but a double tap filed the plan twice (no in-flight guard). Fixed; pinned by \"a double tap on Save Plan saves one plan, not two\"."
+  },
+  {
+   "id": "CONTROL-5A29D6AF7390",
+   "status": "covered",
+   "it": "CONTROL-5A29D6AF7390 the message box takes what is typed, sends on Enter and keeps typing on Shift+Enter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A127F9784937",
+   "status": "defect",
+   "it": "CONTROL-A127F9784937 the Send button is named, off until something is typed, posts the conversation and shows the reply",
+   "note": "Works, but the AI route's own refusal reason (429 too many requests, AI not configured) was discarded for a generic toast. Fixed; pinned by \"a message the AI route refuses shows the route's own reason, not a generic one\"."
+  },
+  {
+   "id": "CONTROL-16DD74D1FF85",
+   "status": "covered",
+   "it": "CONTROL-16DD74D1FF85 the %s quick action opens a chat of that kind with its own opening line",
+   "note": "it.each over all six kinds (getaway, restaurant, date_night, activity, party, travel)."
+  },
+  {
+   "id": "CONTROL-69EEDE839F38",
+   "status": "covered",
+   "it": "CONTROL-69EEDE839F38 Ask Anything opens a general chat with the concierge introduction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7EB711A9AA43",
+   "status": "covered",
+   "it": "CONTROL-7EB711A9AA43 the add button beside Active Plans opens the Add Plan dialog",
+   "note": "Its label is the hard-coded English \"Add\" (recorded, not fixed); the test locates it structurally and does not pin the literal."
+  },
+  {
+   "id": "CONTROL-FD55713F9856",
+   "status": "defect",
+   "it": "CONTROL-FD55713F9856 an active plan row shows its status, date and budget and opens that plan",
+   "note": "Row works; a plan with budget_cents 0 rendered a stray \"0\" in the row and card. Fixed; pinned by \"a plan with a zero budget shows no stray figure in its row or its card\". Second direction: \"the other active plan row opens the other plan\"."
+  },
+  {
+   "id": "CONTROL-FF1EED27CDA4",
+   "status": "defect",
+   "it": "CONTROL-FF1EED27CDA4 the plan card shows the plan: date, place, budget, notes and the AI suggestion",
+   "note": "Two defects: (1) opening another plan while one is open kept the first plan's status in the picker and sent it to planAcceptedAction as prev; (2) the card was mounted only in the sidebar, which is `hidden` below lg, so on a phone tapping a plan showed nothing. Both fixed; pinned by the two other CONTROL-FF1EED27CDA4 tests."
+  },
+  {
+   "id": "CONTROL-1A951D1AE372",
+   "status": "covered",
+   "it": "CONTROL-1A951D1AE372 a row in the sidebar list opens that plan, finished ones included",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-21ED889DA810",
+   "status": "covered",
+   "it": "CONTROL-21ED889DA810 Add plan manually in the sidebar opens the Add Plan dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-408AA8E2451D",
+   "status": "covered",
+   "it": "CONTROL-408AA8E2451D an inspiration tip opens a general chat about that tip with the tip ready to send",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FFBABD9891EB",
+   "status": "covered",
+   "it": "CONTROL-FFBABD9891EB a saved plan closes the dialog and appears in the lists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-46FE26551372",
+   "status": "covered",
+   "it": "CONTROL-46FE26551372 the plan card Back button is named and returns the sidebar to the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-08AF1F0DD250",
+   "status": "defect",
+   "it": "CONTROL-08AF1F0DD250 the plan card Delete button is named, asks first, and removes the plan only on a yes",
+   "note": "Deleted the plan on one tap with no confirmation. Fixed with useConfirm (confirm.deleteNamed / confirm.cannotBeUndone); the named test was added with the fix and failed before it."
+  },
+  {
+   "id": "CONTROL-3161D62E6CAA",
+   "status": "covered",
+   "it": "CONTROL-3161D62E6CAA the status picker is named, saves the new status, shows it in the list and tells the autopilot what moved",
+   "note": "Option labels are the raw English status ids (recorded, not fixed). Failure and autopilot outcomes are in the two other CONTROL-3161D62E6CAA tests."
+  },
+  {
+   "id": "CONTROL-2BDCF518F739",
+   "status": "covered",
+   "it": "CONTROL-2BDCF518F739 the dialog is titled Add Plan and closing it removes it without saving",
+   "note": "Invokes the Modal's own onClose."
+  },
+  {
+   "id": "CONTROL-57B7D618A974",
+   "status": "covered",
+   "it": "CONTROL-57B7D618A974 the form files every field on the plan for this family and member",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9AF9044FE861",
+   "status": "covered",
+   "it": "CONTROL-9AF9044FE861 the Title field names the plan, trimmed, and a blank title is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E479555498BD",
+   "status": "covered",
+   "it": "CONTROL-E479555498BD the Type picker offers every kind by name and files the plan under the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C986036C1CE1",
+   "status": "covered",
+   "it": "CONTROL-C986036C1CE1 the Status picker offers the four open statuses and files the plan with the one picked",
+   "note": "Option labels are the raw English status ids (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-EF0C5143C2D1",
+   "status": "covered",
+   "it": "CONTROL-EF0C5143C2D1 the Date field is a date picker whose day is saved and shown as written",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FDAB85711B77",
+   "status": "covered",
+   "it": "CONTROL-FDAB85711B77 the Budget field takes dollars and cents and saves them as cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9F6674848DE",
+   "status": "covered",
+   "it": "CONTROL-C9F6674848DE the Location field saves where the plan happens, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EBA524A19733",
+   "status": "covered",
+   "it": "CONTROL-EBA524A19733 the Notes box saves the plan’s description, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1086EE25C92D",
+   "status": "covered",
+   "it": "CONTROL-1086EE25C92D Cancel is a plain button that closes the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BD5D0A6B17D5",
+   "status": "covered",
+   "it": "CONTROL-BD5D0A6B17D5 the save button is the form’s submit, is busy while the plan is saving, and a second submit does not save twice",
+   "note": "Its label is hard-coded English (\"Saving…\" / \"Add Plan\"; recorded, not fixed); the test locates it by type=submit."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a plan happened on one tap of a bare bin icon, with no confirmation.",
+   "evidence": "deletePlan() went straight to supabase.from('concierge_plans').delete(); the test that declines the confirm failed with asked == [] before the fix."
+  },
+  {
+   "summary": "Opening a second plan while one is open showed the FIRST plan's status in the picker, and a change then reported that wrong status to planAcceptedAction as the previous status.",
+   "evidence": "PlanDetail kept `useState(plan.status)` and is rendered without a key, so it stays mounted when selectedPlan changes; test got 'planning' where the opened plan said 'idea'."
+  },
+  {
+   "summary": "On a phone (below lg) tapping a plan showed nothing: the plan card, with its status picker and delete, was mounted only inside the sidebar, which is `hidden lg:flex`.",
+   "evidence": "className \"module-sidebar hidden lg:flex lg:flex-col gap-4\" regardless of selectedPlan. Fixed by showing the card in place of the home view below lg; verified by class assertions only, NOT in a browser."
+  },
+  {
+   "summary": "A refusal from /api/ai/assist (429 too many requests, AI not configured, 4xx) lost its translated reason; the member always saw \"Could not reach the concierge AI\".",
+   "evidence": "`if (!res.ok) throw new Error(data.error ?? 'AI error')` inside a `catch { toastError(generic) }`."
+  },
+  {
+   "summary": "A double tap on Save Plan inserted the plan twice.",
+   "evidence": "savePlanFromChat had no in-flight guard; two concurrent clicks produced two concierge_plans rows in the test."
+  },
+  {
+   "summary": "A plan with a zero budget rendered a stray \"0\" in its list row and its card.",
+   "evidence": "`{plan.budget_cents && <span>…}` with budget_cents === 0; row text was 'Free picnicidea0'. The Add Plan form saves 0 when the budget typed is 0."
+  },
+  {
+   "summary": "Hard-coded English copy (not fixed): the \"Add\" button beside Active Plans (CONTROL-7EB711A9AA43), the submit label \"Saving…\" / \"Add Plan\" (CONTROL-BD5D0A6B17D5), the status option labels and status badges, which show the raw ids idea/planning/booked/confirmed/completed/cancelled (CONTROL-3161D62E6CAA, CONTROL-C986036C1CE1), and the fallback reply \"I couldn't generate a response.\".",
+   "evidence": "Literals in components/modules/concierge-module.tsx; no catalogue keys exist for the six plan statuses."
+  },
+  {
+   "summary": "Minor, not fixed: when a chat message fails to send, the typed text is already cleared and the unanswered message stays in the conversation, so a retry posts two user turns in a row.",
+   "evidence": "sendMessage() appends the user message and clears the input before the fetch, and does not roll back in its catch."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a plan happened on one tap of a bare bin icon, with no confirmation.",
+   "commit": "1d9b3d80b"
+  },
+  {
+   "summary": "Opening a second plan while one is open showed the FIRST plan's status in the picker, and a change then reported that wrong status to planAcceptedAction as the previous status.",
+   "commit": "1d9b3d80b"
+  },
+  {
+   "summary": "On a phone (below lg) tapping a plan showed nothing: the plan card, with its status picker and delete, was mounted only inside the sidebar, which is `hidden lg:flex`.",
+   "commit": "1d9b3d80b"
+  },
+  {
+   "summary": "A refusal from /api/ai/assist (429 too many requests, AI not configured, 4xx) lost its translated reason; the member always saw \"Could not reach the concierge AI\".",
+   "commit": "1d9b3d80b"
+  },
+  {
+   "summary": "A double tap on Save Plan inserted the plan twice.",
+   "commit": "1d9b3d80b"
+  },
+  {
+   "summary": "A plan with a zero budget rendered a stray \"0\" in its list row and its card.",
+   "commit": "1d9b3d80b"
+  }
+ ]
+}

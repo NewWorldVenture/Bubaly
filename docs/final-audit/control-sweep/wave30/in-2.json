@@ -1,0 +1,10 @@
+{
+ "file": "components/display/display-self-check.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-444827C28F86",
+   "desc": "button at line 177",
+   "then": "          <p className=\"mt-1 text-sm text-muted\">{t('displaySetup.testIntro')}</p>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => void run()}\n          disabled={busy}"
+  }
+ ]
+}

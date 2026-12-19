@@ -1,0 +1,25 @@
+{
+ "file": "components/concierge/needs-you-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-11241C3F90B8",
+   "desc": "button at line 54",
+   "then": "  return (\n    <div className=\"flex shrink-0 items-center gap-1.5\">\n      <button\n        type=\"button\" disabled={busy !== null}\n        onClick={() => run('confirm', 'needsYouActions.savedToFamilyMemory', () => confirmFactSuggestionAction(id))}\n        className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-success/15 px-2.5 text-xs font-semibold text-success transition hover:bg-success/25 disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-B54BC2B6C31B",
+   "desc": "button at line 62",
+   "then": "        {t('needsYouActions.confirm')}\n      </button>\n      <button\n        type=\"button\" disabled={busy !== null}\n        onClick={() => run('dismiss', 'needsYouActions.dismissed', () => dismissFactSuggestionAction(id))}\n        className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-white/5 px-2.5 text-xs font-semibold text-muted transition hover:bg-white/10 disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-02474F45D76F",
+   "desc": "Link at line 79",
+   "then": "  return (\n    <div className=\"flex shrink-0 items-center gap-1.5\">\n      <Link\n        href={href}\n        className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-brand/15 px-2.5 text-xs font-semibold text-brand-text transition hover:bg-brand/25 focus-ring\"\n      >"
+  },
+  {
+   "id": "CONTROL-E3C7882B4C38",
+   "desc": "button at line 85",
+   "then": "        <Reply className=\"h-3.5 w-3.5\" aria-hidden /> {t('needsYouActions.reply')}\n      </Link>\n      <button\n        type=\"button\" disabled={busy !== null}\n        onClick={() => run('archive', 'needsYouActions.archived', () => archiveInboxMessageAction(id))}\n        className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-white/5 px-2.5 text-xs font-semibold text-muted transition hover:bg-white/10 disabled:opacity-50\""
+  }
+ ]
+}

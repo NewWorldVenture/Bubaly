@@ -1,0 +1,75 @@
+{
+ "file": "components/vacations/shared.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-608BAFD00F13",
+   "desc": "Button at line 146",
+   "then": "    <div className=\"space-y-4\">\n      <SectionHeader icon={icon} title={title} action={\n        <Button size=\"sm\" onClick={() => setForm(blankFrom(fields))}><Plus className=\"h-4 w-4\" /> {addLabel}</Button>\n      } />\n      {loading ? <LoadingBlock /> : error ? <ErrorState message={`Could not load ${title.toLowerCase()}. Refresh and try again.`} onRetry={refresh} /> : rows.length === 0 ? (\n        <EmptyState icon={icon} title={emptyText} description={t('shared.addYourFirstOneTo')} />"
+  },
+  {
+   "id": "CONTROL-99DC2B0FAB86",
+   "desc": "ErrorState at line 148",
+   "then": "        <Button size=\"sm\" onClick={() => setForm(blankFrom(fields))}><Plus className=\"h-4 w-4\" /> {addLabel}</Button>\n      } />\n      {loading ? <LoadingBlock /> : error ? <ErrorState message={`Could not load ${title.toLowerCase()}. Refresh and try again.`} onRetry={refresh} /> : rows.length === 0 ? (\n        <EmptyState icon={icon} title={emptyText} description={t('shared.addYourFirstOneTo')} />\n      ) : (\n        <ul className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-83C1E0FB407F",
+   "desc": "button at line 157",
+   "then": "                <div className=\"min-w-0 flex-1\">{renderRow(row, memberMap)}</div>\n                <div className=\"flex shrink-0 gap-1\">\n                  <button onClick={() => setForm(fromRow(row, fields))} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => remove(row.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              </div>"
+  },
+  {
+   "id": "CONTROL-232D606E769C",
+   "desc": "button at line 158",
+   "then": "                <div className=\"flex shrink-0 gap-1\">\n                  <button onClick={() => setForm(fromRow(row, fields))} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => remove(row.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              </div>\n            </li>"
+  },
+  {
+   "id": "CONTROL-5A8B210B8978",
+   "desc": "Modal at line 167",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? `Edit ${title}` : `Add ${title}`}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              {fields.map((f) => {"
+  },
+  {
+   "id": "CONTROL-9864A45E095D",
+   "desc": "form at line 168",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? `Edit ${title}` : `Add ${title}`}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              {fields.map((f) => {\n                const span = f.half ? '' : 'col-span-2';"
+  },
+  {
+   "id": "CONTROL-5852760A54E6",
+   "desc": "label at line 174",
+   "then": "                const set = (val: string | boolean) => setForm({ ...form, [f.name]: val });\n                if (f.type === 'checkbox') return (\n                  <label key={f.name} className={`${span} flex items-center gap-2 text-sm`}>\n                    <input type=\"checkbox\" checked={!!form[f.name]} onChange={(e) => set(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n                    {f.label}\n                  </label>"
+  },
+  {
+   "id": "CONTROL-52CFADE7A3F9",
+   "desc": "input at line 175",
+   "then": "                if (f.type === 'checkbox') return (\n                  <label key={f.name} className={`${span} flex items-center gap-2 text-sm`}>\n                    <input type=\"checkbox\" checked={!!form[f.name]} onChange={(e) => set(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n                    {f.label}\n                  </label>\n                );"
+  },
+  {
+   "id": "CONTROL-DB8A2138E58D",
+   "desc": "Textarea at line 183",
+   "then": "                    <Field label={f.label} required={f.required}>{(id) => {\n                      const val = String(form[f.name] ?? '');\n                      if (f.type === 'textarea') return <Textarea id={id} value={val} onChange={(e) => set(e.target.value)} rows={2} placeholder={f.placeholder} />;\n                      if (f.type === 'select') return (\n                        <Select id={id} value={val} onChange={(e) => set(e.target.value)}>\n                          {!f.required && <option value=\"\">\u2014</option>}"
+  },
+  {
+   "id": "CONTROL-F5B3DA543E4F",
+   "desc": "Select at line 185",
+   "then": "                      if (f.type === 'textarea') return <Textarea id={id} value={val} onChange={(e) => set(e.target.value)} rows={2} placeholder={f.placeholder} />;\n                      if (f.type === 'select') return (\n                        <Select id={id} value={val} onChange={(e) => set(e.target.value)}>\n                          {!f.required && <option value=\"\">\u2014</option>}\n                          {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}\n                        </Select>"
+  },
+  {
+   "id": "CONTROL-4245D060494D",
+   "desc": "Select at line 191",
+   "then": "                      );\n                      if (f.type === 'member') return (\n                        <Select id={id} value={val} onChange={(e) => set(e.target.value)}>\n                          <option value=\"\">{t('shared.select')}</option>\n                          {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                        </Select>"
+  },
+  {
+   "id": "CONTROL-5D160787D9CD",
+   "desc": "Input at line 197",
+   "then": "                      );\n                      const inputType = f.type === 'money' || f.type === 'number' ? 'number' : f.type === 'datetime' ? 'datetime-local' : f.type;\n                      return <Input id={id} type={inputType} step={f.type === 'money' ? '0.01' : undefined} value={val} onChange={(e) => set(e.target.value)} placeholder={f.placeholder} />;\n                    }}</Field>\n                  </div>\n                );"
+  },
+  {
+   "id": "CONTROL-3712397E03E4",
+   "desc": "Button at line 204",
+   "then": "            </div>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{tr('shared.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-F201E9E2DE99",
+   "desc": "Button at line 205",
+   "then": "            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{tr('shared.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

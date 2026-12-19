@@ -1,0 +1,48 @@
+{
+ "file": "components/admin/user-security-actions.tsx",
+ "test": "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E371EF15DAB4",
+   "status": "covered",
+   "it": "CONTROL-E371EF15DAB4 the \"Account actions\" button opens the menu, closes it again, and Escape closes it too",
+   "note": "Now line 104. Asserts aria-label 'Account actions', toggle open/closed, and Escape (real useDismissOnEscape) closes the menu."
+  },
+  {
+   "id": "CONTROL-C5AD7C8E20C1",
+   "status": "covered",
+   "it": "CONTROL-C5AD7C8E20C1 a click on the backdrop outside the menu closes it without acting",
+   "note": "Now line 112, aria-hidden click-away backdrop; click closes the menu and calls no action."
+  },
+  {
+   "id": "CONTROL-53FEF886BC16",
+   "status": "covered",
+   "it": "CONTROL-53FEF886BC16 \"Send password reset\" sends the reset to the account email, holds the button while pending, then reports acceptance and stays disabled",
+   "note": "Now line 114. Also covered by failure, uncertain (thrown) and no-email its."
+  },
+  {
+   "id": "CONTROL-78AD273474FC",
+   "status": "defect",
+   "it": "CONTROL-78AD273474FC \"Ban account\" asks first, bans this user, closes the menu and refreshes the list; a declined ask does nothing",
+   "note": "Now line 117. Ban/lift, decline, refusal and pending state covered; defects: a thrown ban action is lost and leaves the menu locked; the confirmation and success toasts are hard-coded English via window.confirm."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A thrown ban/unban action is lost: no error is shown, and busy stays true so both menu actions stay disabled until the page reloads.",
+   "evidence": "components/admin/user-security-actions.tsx toggleBan (lines 39-48): `setBusy(true); const res = await adminSetUserBanAction(userId, !banned); setBusy(false);` has no try/catch/finally, so a rejected server action (network loss) skips setBusy(false) and any toast, and the rejection is unhandled."
+  },
+  {
+   "summary": "The ban confirmation and the ban success toasts are hard-coded English and use window.confirm instead of the repo's translated useConfirm dialog.",
+   "evidence": "Line 40: confirm(banned ? 'Lift the ban on this account?' : 'Ban this account? They will be unable to sign in until you reverse it.'); line 46: success(banned ? 'Ban lifted' : 'Account banned'). The ENGLISH_ASKS guard in tests/a-destructive-click-asks-first.test.ts does not catch the ternary argument."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A thrown ban/unban action now shows \"Could not update that user.\", closes the menu and releases busy instead of locking both actions.",
+   "commit": "6e47690d8"
+  }
+ ]
+}

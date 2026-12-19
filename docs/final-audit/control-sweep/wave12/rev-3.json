@@ -1,0 +1,160 @@
+[
+ {
+  "component": "components/app/free-tier-sidebar.tsx",
+  "test": "tests/the-sidebar-lists-a-members-pinned-services-and-lets-them-pin-unpin-or-reset-them-from-all-services.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-37141CDAC209",
+    "it": "CONTROL-37141CDAC209 the All Services dialog counts the services in the plan and closes from its own close",
+    "note": "Modal now at line 252; its own onClose is invoked and the dialog is gone; in-plan count asserted against the catalog."
+   },
+   {
+    "id": "CONTROL-F89B6AD574D4",
+    "it": "CONTROL-F89B6AD574D4 Pin all in my plan pins every unlocked service onto the member\u2019s own layout",
+    "note": "Now line 258. Asserts type=button, saved keys (own layout + every unlocked service, locked one kept once), toast, and the rail showing the new pins."
+   },
+   {
+    "id": "CONTROL-0B042F42C6E6",
+    "it": "CONTROL-0B042F42C6E6 a locked service in the catalog closes the dialog and opens the upgrade prompt for it",
+    "note": "Now line 316; title now translated via nav.upgradeToUnlock."
+   },
+   {
+    "id": "CONTROL-995FBD958763",
+    "it": "CONTROL-995FBD958763 an unlocked service in the catalog links to its page and closes the dialog",
+    "note": "Now line 324."
+   },
+   {
+    "id": "CONTROL-7D0BEEC1BB83",
+    "it": "CONTROL-7D0BEEC1BB83 the star pins a service to the rail, unpins it again, and puts it back when the save fails",
+    "note": "Now line 332. Accessible name, aria-pressed, save args, rail update, cache, and failure revert asserted."
+   },
+   {
+    "id": "CONTROL-64D3471A7179",
+    "it": "CONTROL-64D3471A7179 Bubaly Bot sits at the top of the rail as a named link to the assistant, marked current on its page",
+    "note": "Now line 428; real AiAssistantNavButton rendered."
+   },
+   {
+    "id": "CONTROL-0D54458846BD",
+    "it": "CONTROL-0D54458846BD the pinned entries link to their pages, carry the unread badge, expand a group and send a locked pin to the upgrade prompt",
+    "note": "Now line 434; real NavEntry rendered (link, badge, locked button, expandable chevron)."
+   },
+   {
+    "id": "CONTROL-37756CA7C6E9",
+    "it": "CONTROL-37756CA7C6E9 the All Services launcher opens the full catalog",
+    "note": "Now line 447."
+   },
+   {
+    "id": "CONTROL-53906181CDFA",
+    "it": "CONTROL-53906181CDFA the footer always links to Settings and Help & Support",
+    "note": "Now line 473."
+   },
+   {
+    "id": "CONTROL-0038209CF754",
+    "it": "CONTROL-0038209CF754 the catalog shows the member\u2019s pins starred, and is read-only until their layout has loaded",
+    "note": "Now line 483; pinned/busy wiring asserted; open/close/onLocked wiring also driven by the Modal and locked-service its."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+  "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FF7F68CE1EEA",
+    "it": "CONTROL-FF7F68CE1EEA the New experiment button opens the form in its place",
+    "note": "Plus icon inside is decorative."
+   },
+   {
+    "id": "CONTROL-4EA263BE0FB0",
+    "it": "CONTROL-4EA263BE0FB0 the experiment name field is required and sends the typed name",
+    "note": "Named only by its placeholder (no label)."
+   },
+   {
+    "id": "CONTROL-CE8C83906D28",
+    "it": "CONTROL-CE8C83906D28 the hypothesis field sends the typed hypothesis",
+    "note": "Named only by its placeholder."
+   },
+   {
+    "id": "CONTROL-2983E3024024",
+    "it": "CONTROL-2983E3024024 the conversion metric field starts at signup and sends a changed metric",
+    "note": "Named only by its placeholder."
+   },
+   {
+    "id": "CONTROL-3610CBAFB79B",
+    "it": "CONTROL-3610CBAFB79B CONTROL-138E55133D13 the labelled variants box starts with two variants and sends the typed list",
+    "note": "Label wraps the variants textarea."
+   },
+   {
+    "id": "CONTROL-138E55133D13",
+    "it": "CONTROL-3610CBAFB79B CONTROL-138E55133D13 the labelled variants box starts with two variants and sends the typed list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F6F00F233E54",
+    "it": "CONTROL-F6F00F233E54 Cancel is a plain button that closes the form without creating anything",
+    "note": "Input desc 'button at line 37' is Cancel in the current source."
+   },
+   {
+    "id": "CONTROL-15699776F6DC",
+    "it": "CONTROL-15699776F6DC Create is the form submit, and reads Creating\u2026 and is disabled while the create runs",
+    "note": "'Creating\u2026'/'Create' and the 'Could not create' fallback are hard-coded English."
+   },
+   {
+    "id": "CONTROL-B2C30CFBB5D2",
+    "it": "CONTROL-B2C30CFBB5D2 Start sets a draft experiment running, and is disabled while it runs",
+    "note": "Refusal covered by 'CONTROL-B2C30CFBB5D2 Start reports a refused status change'. 'Failed' fallback is hard-coded English."
+   },
+   {
+    "id": "CONTROL-621B45A51854",
+    "it": "CONTROL-621B45A51854 Pause pauses a running experiment",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/announcements-module.tsx",
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-848200E2315A",
+    "it": "CONTROL-848200E2315A a failed read shows the error with a retry that re-reads announcements and read receipts",
+    "note": "Retry re-reads both lists; alert gone, list shown."
+   },
+   {
+    "id": "CONTROL-931FBE8E7D9B",
+    "it": "CONTROL-931FBE8E7D9B the dialog closes from its own close control without posting",
+    "note": "Modal onClose invoked; dialog gone, nothing written."
+   },
+   {
+    "id": "CONTROL-31F8357AE2B1",
+    "it": "CONTROL-31F8357AE2B1 the Title field is required, and a blank or spaces-only title posts nothing",
+    "note": "Located by label; required; blank posts nothing; typed title stored."
+   },
+   {
+    "id": "CONTROL-185CD584BDA6",
+    "it": "CONTROL-185CD584BDA6 the Details field carries a multi-line body into the post",
+    "note": "Located by label; multi-line body stored."
+   },
+   {
+    "id": "CONTROL-6ED4C042A613",
+    "it": "CONTROL-6ED4C042A613 CONTROL-2791357196C6 the Pin to top label wraps the checkbox that posts the announcement pinned",
+    "note": "Label text 'Pin to top' wraps the checkbox (its accessible name)."
+   },
+   {
+    "id": "CONTROL-2791357196C6",
+    "it": "CONTROL-6ED4C042A613 CONTROL-2791357196C6 the Pin to top label wraps the checkbox that posts the announcement pinned",
+    "note": "Ticked checkbox posts is_pinned true."
+   },
+   {
+    "id": "CONTROL-1D2B225883B4",
+    "it": "CONTROL-1D2B225883B4 Cancel is a plain button that closes the dialog without posting",
+    "note": "type=button; closes; no write."
+   },
+   {
+    "id": "CONTROL-D2509007358F",
+    "it": "CONTROL-D2509007358F Post is the form's submit button, shows a pending state while posting, and is released after",
+    "note": "type=submit; disabled/loading while posting; released after."
+   }
+  ]
+ }
+]

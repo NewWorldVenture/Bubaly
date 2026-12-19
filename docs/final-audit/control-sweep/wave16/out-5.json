@@ -1,0 +1,64 @@
+{
+ "file": "app/s/[slug]/survey-form.tsx",
+ "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-725C9A6519DD",
+   "status": "covered",
+   "it": "CONTROL-725C9A6519DD a rating button picks that score: it shows as pressed, the others do not, and Submit sends it",
+   "note": "Clicks 7 then 3 on a 0-10 scale; asserts aria-pressed moves and the action gets score 3. A second it checks the buttons follow scaleMin/scaleMax."
+  },
+  {
+   "id": "CONTROL-2846A93D129C",
+   "status": "covered",
+   "it": "CONTROL-2846A93D129C the comment label shows the survey's follow-up question and names the comment box",
+   "note": "Label text is the survey's followUp and its htmlFor is the textarea id. Its fallback text when followUp is empty is hard-coded English (recorded defect)."
+  },
+  {
+   "id": "CONTROL-DECCB33ABBB1",
+   "status": "covered",
+   "it": "CONTROL-DECCB33ABBB1 typing in the comment box sends that comment with the rating",
+   "note": "Located by its label; controlled state, no name attribute and no form, so the value is asserted in the action call."
+  },
+  {
+   "id": "CONTROL-A5DA8DD0B590",
+   "status": "covered",
+   "it": "CONTROL-A5DA8DD0B590 the email label names the email field, which is typed as an email address",
+   "note": "htmlFor matches the input id; input type=email."
+  },
+  {
+   "id": "CONTROL-30F50CA30EDE",
+   "status": "covered",
+   "it": "CONTROL-30F50CA30EDE typing an email sends it with the rating",
+   "note": "Located by its label; typed value reaches submitResponseAction."
+  },
+  {
+   "id": "CONTROL-C38050D8C8F7",
+   "status": "defect",
+   "it": "CONTROL-C38050D8C8F7 Submit feedback is disabled with a spinner while sending, then shows the survey's thank-you",
+   "note": "Not inside a form (plain onClick button). Covered: no-rating prompt, pending disabled+spinner, thank-you screen, server refusal and fallback message. Defect: a rejected server action (offline, new deploy) escapes the transition to the route error page instead of showing an error in the form."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Submit feedback loses a failed call: when submitResponseAction rejects (network down, deployment changed the action id), the error escapes startTransition to the route error page and the respondent's answers are gone, instead of an inline error with the form kept.",
+   "evidence": "app/s/[slug]/survey-form.tsx submit(): `const r = await submitResponseAction(...)` has no try/catch; compare components/family/quick-add.tsx which catches and shows quickAdd.couldNotReachServer."
+  },
+  {
+   "summary": "Hard-coded English on the public survey: the thank-you fallback 'Thank you!' and the comment label fallback 'Anything you’d like to add?' are not translated.",
+   "evidence": "app/s/[slug]/survey-form.tsx lines 46 and 80: `{p.thankYou || 'Thank you!'}` and `{p.followUp || 'Anything you’d like to add?'}`."
+  },
+  {
+   "summary": "Minor a11y: the rating buttons are not a labelled group (their names are bare numbers, unconnected to the question or the low/high end labels), and the error paragraph is not announced (no role=alert).",
+   "evidence": "app/s/[slug]/survey-form.tsx lines 57-76 (div with no role/aria-labelledby) and line 91 `<p className=\"text-sm text-danger\">{error}</p>`."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Submit feedback no longer loses a failed call: a rejected submitResponseAction shows surveyForm.couldNotSendYourFeedback (7 catalogues) in the form and keeps the rating, comment and email for a retry; test 'CONTROL-C38050D8C8F7 Submit feedback that cannot reach the server says so in the form and keeps the answers' fails before and passes after.",
+   "commit": "307d6001456c2ff0900a4519ad7e999686b9d8f8"
+  }
+ ]
+}

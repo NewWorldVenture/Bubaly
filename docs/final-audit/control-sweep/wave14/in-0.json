@@ -1,0 +1,55 @@
+{
+ "file": "components/modules/celebrations-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F5CA22355A0D",
+   "desc": "Button at line 95",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"celebrations\" iconOnly />\n            {admin && <Button onClick={() => setShowAdd(true)}><Plus className=\"h-4 w-4\" /> Add</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-024CE5BB686A",
+   "desc": "ErrorState at line 103",
+   "then": "        <SkeletonList />\n      ) : error ? (\n        <ErrorState message={t('celebrationsModule.couldNotLoadCelebrationsRefresh')} onRetry={refresh} />\n      ) : upcoming.length === 0 ? (\n        <EmptyState icon={Gift} title={t('celebrations.noUpcomingCelebrations')} description={t('celebrationsModule.addBirthdaysInFamilyMember')} />\n      ) : ("
+  },
+  {
+   "id": "CONTROL-EE556B1FE718",
+   "desc": "button at line 122",
+   "then": "                <span className={`shrink-0 text-sm font-semibold ${soon ? 'text-brand-text' : 'text-muted'}`}>{countdownLabel(c.daysUntil)}</span>\n                {admin && c.id.startsWith('d-') && (\n                  <button onClick={() => remove(c.id)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button>\n                )}\n              </li>\n            );"
+  },
+  {
+   "id": "CONTROL-EB92A403C4A3",
+   "desc": "Modal at line 130",
+   "then": "      )}\n\n      <Modal open={showAdd} onClose={() => setShowAdd(false)} title={t('celebrations.addACelebration')}>\n        <form onSubmit={add} className=\"space-y-4\">\n          <Field label={t('celebrations.whatAreWeCelebrating')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('celebrationsModule.eGMomDadS')} required />}</Field>\n          <Field label={t('celebrations.type')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-757920F1AEA9",
+   "desc": "form at line 131",
+   "then": "\n      <Modal open={showAdd} onClose={() => setShowAdd(false)} title={t('celebrations.addACelebration')}>\n        <form onSubmit={add} className=\"space-y-4\">\n          <Field label={t('celebrations.whatAreWeCelebrating')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('celebrationsModule.eGMomDadS')} required />}</Field>\n          <Field label={t('celebrations.type')}>{(id) => (\n            <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as CelebrationKind)}>"
+  },
+  {
+   "id": "CONTROL-1FF84A0E1B2C",
+   "desc": "Input at line 132",
+   "then": "      <Modal open={showAdd} onClose={() => setShowAdd(false)} title={t('celebrations.addACelebration')}>\n        <form onSubmit={add} className=\"space-y-4\">\n          <Field label={t('celebrations.whatAreWeCelebrating')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('celebrationsModule.eGMomDadS')} required />}</Field>\n          <Field label={t('celebrations.type')}>{(id) => (\n            <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as CelebrationKind)}>\n              <option value=\"birthday\">{t('celebrations.birthday')}</option>"
+  },
+  {
+   "id": "CONTROL-CC47AB8FEC5A",
+   "desc": "Select at line 134",
+   "then": "          <Field label={t('celebrations.whatAreWeCelebrating')} required>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('celebrationsModule.eGMomDadS')} required />}</Field>\n          <Field label={t('celebrations.type')}>{(id) => (\n            <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as CelebrationKind)}>\n              <option value=\"birthday\">{t('celebrations.birthday')}</option>\n              <option value=\"anniversary\">{t('celebrations.anniversary')}</option>\n              <option value=\"holiday\">{t('celebrations.holiday')}</option>"
+  },
+  {
+   "id": "CONTROL-14CADD39AB69",
+   "desc": "Input at line 141",
+   "then": "            </Select>\n          )}</Field>\n          <Field label={t('celebrations.date')} required>{(id) => <Input id={id} type=\"date\" value={date} onChange={(e) => setDate(e.target.value)} required />}</Field>\n          <div className=\"flex justify-end gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setShowAdd(false)}>{t('celebrations.cancel')}</Button>\n            <Button type=\"submit\" loading={saving}><Plus className=\"h-4 w-4\" /> Add</Button>"
+  },
+  {
+   "id": "CONTROL-8B23BF121CCD",
+   "desc": "Button at line 143",
+   "then": "          <Field label={t('celebrations.date')} required>{(id) => <Input id={id} type=\"date\" value={date} onChange={(e) => setDate(e.target.value)} required />}</Field>\n          <div className=\"flex justify-end gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setShowAdd(false)}>{t('celebrations.cancel')}</Button>\n            <Button type=\"submit\" loading={saving}><Plus className=\"h-4 w-4\" /> Add</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-6FCD16A326C3",
+   "desc": "Button at line 144",
+   "then": "          <div className=\"flex justify-end gap-2\">\n            <Button type=\"button\" variant=\"ghost\" onClick={() => setShowAdd(false)}>{t('celebrations.cancel')}</Button>\n            <Button type=\"submit\" loading={saving}><Plus className=\"h-4 w-4\" /> Add</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

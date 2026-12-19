@@ -1,0 +1,112 @@
+{
+  "file": "components/vacations/shared.tsx",
+  "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+  "tests_passed": 11,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-608BAFD00F13",
+      "status": "covered",
+      "it": "opens an empty Add form from its add button",
+      "note": "Header add button (now line 211, label via tripLabel) opens the Add dialog with blank fields and an Add submit."
+    },
+    {
+      "id": "CONTROL-99DC2B0FAB86",
+      "status": "covered",
+      "it": "says the section could not be loaded and re-reads it from Try again",
+      "note": "ErrorState (line 214) now shows shared.sectionLoadFailed; its retry re-reads and the rows appear."
+    },
+    {
+      "id": "CONTROL-83C1E0FB407F",
+      "status": "covered",
+      "it": "opens a row in an Edit form filled with its values and saves the change to the list",
+      "note": "Edit icon button (line 223, aria-label a11y.edit) hydrates every field (money as dollars, datetime on the family clock); the saved change is on screen. Its name is a bare 'Edit' on every row (minor a11y, not fixed)."
+    },
+    {
+      "id": "CONTROL-232D606E769C",
+      "status": "covered",
+      "it": "deletes a row after asking, and takes it off the list",
+      "note": "Delete icon button (line 224) asks via window.confirm(t('shared.deleteThisItem')); cancel keeps the row, confirm deletes it and drops it from the screen. Failure path in 'keeps a row on the list and says why when its delete fails'."
+    },
+    {
+      "id": "CONTROL-5A8B210B8978",
+      "status": "covered",
+      "it": "closes the form without saving when the dialog itself is dismissed",
+      "note": "Modal onClose invoked directly; dialog gone, nothing written."
+    },
+    {
+      "id": "CONTROL-9864A45E095D",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Form submit inserts with family/vacation/created_by and the converted values, toasts, closes and lists the row. Required-blank, failure and re-entrance paths have their own its."
+    },
+    {
+      "id": "CONTROL-5852760A54E6",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Checkbox label wraps the input and reads 'Booked'; ticking it saves booked=true."
+    },
+    {
+      "id": "CONTROL-52CFADE7A3F9",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Checkbox input toggled from false to true; saved row and screen show booked."
+    },
+    {
+      "id": "CONTROL-DB8A2138E58D",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Textarea located by its 'Notes' label; typed 'Window seats' is saved."
+    },
+    {
+      "id": "CONTROL-F5B3DA543E4F",
+      "status": "defect",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Option select (optional 'Type' saved as 'flight', options listed with the blank '—'). Defect: a REQUIRED select gets no blank option, so a new form shows its first option while holding '' (see defects)."
+    },
+    {
+      "id": "CONTROL-4245D060494D",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Member select lists '— Select —', Ada, Ben; picking Ben saves member_id member-2 and the list shows Ben."
+    },
+    {
+      "id": "CONTROL-5D160787D9CD",
+      "status": "covered",
+      "it": "adds a row from every kind of field and lists it at once",
+      "note": "Input covers text (name), money (type=number step 0.01, 412.35 -> 41235 cents) and datetime (datetime-local, 14:30 New York -> 19:30Z in every TZ)."
+    },
+    {
+      "id": "CONTROL-3712397E03E4",
+      "status": "covered",
+      "it": "closes the form without saving from its Cancel button",
+      "note": "Cancel is type=button; closes the dialog, nothing written."
+    },
+    {
+      "id": "CONTROL-F201E9E2DE99",
+      "status": "covered",
+      "it": "shows the Add button as pending and ignores a second submit while the first is saving",
+      "note": "Submit button is type=submit, disabled/loading while saving; a second submit is ignored (one row). Its text 'Add'/'Save' and the 'Added'/'Saved' toasts are hard-coded English (recorded, not fixed)."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A required select field (no blank option) opens showing its first option while the form holds '', so saving without touching it is refused as '<field> is required' although the field visibly has a value.",
+      "evidence": "shared.tsx line 252 renders the blank option only when !f.required; blankFrom sets every select to ''. React then shows the first option. Affects trip-budget 'Category' (required) and trip-travel 'Type' (required)."
+    },
+    {
+      "summary": "Submit button text 'Add'/'Save' and success toasts 'Added'/'Saved' are hard-coded English.",
+      "evidence": "shared.tsx lines 187 and 271."
+    },
+    {
+      "summary": "Every row's edit and delete buttons have the same accessible name ('Edit', 'Delete') without naming the row.",
+      "evidence": "shared.tsx lines 223-224 aria-label={t('a11y.edit')} / t('a11y.delete')."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A required select now opens on a disabled '— Select —' prompt instead of showing its first option while holding '' (test: 'shows a required pick-list as unpicked on a new form, so what it shows is what it holds').",
+      "commit": "75c232b5ffe2b098ca2adf45dd856f7d0f11eeb9"
+    }
+  ]
+}

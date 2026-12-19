@@ -1,0 +1,96 @@
+{
+  "file": "components/approvals/approval-card.tsx",
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "tests_passed": 17,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-78C9698274FD",
+      "status": "not_exercisable",
+      "it": "CONTROL-78C9698274FD the \"What Bubaly looked at\" disclosure names the slices read and withheld, and stays off the compact card",
+      "note": "Native <details>/<summary> disclosure with no JS handler, so the DOM-less harness cannot toggle it; the it asserts the summary's translated label, that it is the details' summary, the slices it reveals (read and withheld, translated) and that it is absent on the compact card."
+    },
+    {
+      "id": "CONTROL-820F061DF8A9",
+      "status": "covered",
+      "it": "CONTROL-820F061DF8A9 Decline is named for the request, locks the card while it declines, then reports the outcome and refreshes",
+      "note": "Also: a refused decline shows the service error; expired request disables it; non-manager has no buttons. Visible text 'Decline'/'Declining…' is hard-coded English (recorded); the accessible name is translated."
+    },
+    {
+      "id": "CONTROL-5E4DE7F9194A",
+      "status": "covered",
+      "it": "CONTROL-5E4DE7F9194A Edit is named for the request and opens the edit dialog; it is absent when there is nothing to edit",
+      "note": ""
+    },
+    {
+      "id": "CONTROL-6AA37AE79714",
+      "status": "covered",
+      "it": "CONTROL-6AA37AE79714 Approve is named for the request, shows Approving… while it runs, then reports the outcome and the resumed run",
+      "note": "Also: two-approver count label and pending result; failed approve shows error. Visible text 'Approve'/'Approving…'/'Approve (n of m)' is hard-coded English (recorded)."
+    },
+    {
+      "id": "CONTROL-FDBE85DBE7E0",
+      "status": "covered",
+      "it": "CONTROL-FDBE85DBE7E0 the edit dialog is mounted only for an editable request, titled for the request, and prefilled with its current values",
+      "note": ""
+    },
+    {
+      "id": "CONTROL-915E3861FB23",
+      "status": "defect",
+      "it": "CONTROL-915E3861FB23 the dialog's own close (Escape or the backdrop) dismisses it without deciding anything",
+      "note": "Modal's own onClose dismisses the dialog (asserted), but it keeps the typed draft: reopening Edit shows the abandoned values and Save & approve sends them."
+    },
+    {
+      "id": "CONTROL-ADD71C2BC246",
+      "status": "covered",
+      "it": "CONTROL-ADD71C2BC246 submitting the form sends the corrected values, closes the dialog and reports the approval",
+      "note": "Also: a refused edit shows the error and keeps the dialog open with what was typed. Success toast 'Approved with your changes — Bubaly is on it.' is hard-coded English (recorded)."
+    },
+    {
+      "id": "CONTROL-FF9BFDAC3485",
+      "status": "covered",
+      "it": "CONTROL-FF9BFDAC3485 CONTROL-7B32A65E8B8D the All day row is a label around its checkbox, and ticking it sends true",
+      "note": "The label wraps the checkbox, so it names it."
+    },
+    {
+      "id": "CONTROL-7B32A65E8B8D",
+      "status": "covered",
+      "it": "CONTROL-FF9BFDAC3485 CONTROL-7B32A65E8B8D the All day row is a label around its checkbox, and ticking it sends true",
+      "note": ""
+    },
+    {
+      "id": "CONTROL-C19DF19D0743",
+      "status": "covered",
+      "it": "CONTROL-C19DF19D0743 the text and number inputs are labelled; a number is parsed and a blank number keeps the original value",
+      "note": "Inputs are controlled and carry no name attribute (the form reads component state, not FormData); located by their Field labels."
+    },
+    {
+      "id": "CONTROL-2D4C80D5E297",
+      "status": "defect",
+      "it": "CONTROL-2D4C80D5E297 Cancel is a plain button that closes the dialog without saving",
+      "note": "Cancel closes without saving (asserted), but does not discard the draft: reopening Edit shows the cancelled values and Save & approve would send them."
+    },
+    {
+      "id": "CONTROL-D5CA3A2B2806",
+      "status": "defect",
+      "it": "CONTROL-D5CA3A2B2806 CONTROL-2D4C80D5E297 Save & approve is the form's submit and, while it saves, it and Cancel are locked and the dialog cannot be dismissed",
+      "note": "Works (type=submit, locked and loading while saving, no double submit), but its accessible name 'Save & approve' / 'Approving…' is hard-coded English with no aria-label, so it is unnamed in a translated UI."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Cancelling the edit dialog (Cancel or the Modal's own close) keeps the typed draft; reopening Edit shows the abandoned values and Save & approve sends them as the approval's edits.",
+      "evidence": "components/approvals/approval-card.tsx: EditApprovalModal holds `draft` in its own state and stays mounted while closed (open={editing}); onClose only sets editing=false and nothing clears draft."
+    },
+    {
+      "summary": "Hard-coded English visible and accessible text on the card: 'Decline', 'Declining…', 'Approve', 'Approving…', 'Approve (n of m)', 'Save & approve', and the toast 'Approved with your changes — Bubaly is on it.'. Save & approve has no aria-label, so its accessible name is untranslated.",
+      "evidence": "components/approvals/approval-card.tsx lines 286, 311, 156, 405; describeThreshold in lib/approvals/threshold.ts also returns English ('Needs 2 parents — 0 recorded')."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Cancelling the edit dialog (Cancel or the Modal's own close) now discards the typed draft, so reopening Edit shows the request's own values and Save & approve no longer sends cancelled changes.",
+      "commit": "65956f9efa15007cfa8a5f5f7b4048aa4c5b9eb9"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "CONTROL-23B8E5FA8D76": {"verdict": "concern", "reason": "The click-calls-reset-once assertion is real and would fail if the handler broke, but the type=button and disabled=false assertions only check the harness Button stub, which injects type 'button'; the real components/ui/button.tsx sets no type, so the test asserts a property production does not have."},
+  "CONTROL-81B87A7069F7": {"verdict": "sound", "reason": "It finds the single anchor by its accessible name 'Go home', asserts href /dashboard, checks that app/(app)/dashboard/page.tsx exists and that no button is nested, and the stubbed next/link passes href through unchanged, so the test would fail if the link were removed, renamed or repointed."},
+  "CONTROL-116C78EC6138": {"verdict": "sound", "reason": "The real Button and AppText render to a single Pressable whose role, enabled state, title text and lack of a spinner are asserted; a press that honours disabled calls the caller's onPress exactly once, so dropping the Pressable, the rest-spread or the role would turn the test red (the nameless-while-loading defect sits in a different it)."}
+}

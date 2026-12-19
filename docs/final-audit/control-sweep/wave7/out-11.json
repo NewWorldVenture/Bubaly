@@ -1,0 +1,146 @@
+{
+ "file": "components/modules/weekend-module.tsx",
+ "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+ "tests_passed": 25,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4D48F91436F3",
+   "status": "covered",
+   "it": "CONTROL-4D48F91436F3 the ZIP box keeps only five digits, and Enter in it runs the search",
+   "note": "Has no accessible name beyond its placeholder (minor a11y, recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-8186DF67DF4C",
+   "status": "covered",
+   "it": "CONTROL-8186DF67DF4C the radius picker offers each distance and the search goes that far",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-01198A008116",
+   "status": "covered",
+   "it": "CONTROL-01198A008116 the days picker widens the list on screen and the search looks that far ahead",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E48B710E924",
+   "status": "covered",
+   "it": "CONTROL-6E48B710E924 Find events refuses a short ZIP, and otherwise searches, waits, reports and lists what was found",
+   "note": "Pending state, request body, toasts, re-read and the screen are asserted."
+  },
+  {
+   "id": "CONTROL-1B3A905D2E76",
+   "status": "covered",
+   "it": "CONTROL-1B3A905D2E76 the Local sources toggle counts the active feeds and opens and closes the panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-19F220251D9B",
+   "status": "covered",
+   "it": "CONTROL-19F220251D9B a source's Active checkbox turns that feed off and on, and reports a refused or failed change",
+   "note": "Named only by title=\"Active\", the same for every row."
+  },
+  {
+   "id": "CONTROL-A0F3EFD2BA08",
+   "status": "covered",
+   "it": "CONTROL-A0F3EFD2BA08 a source's address opens that feed in a new tab, and a non-web address is not a link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4ED78D276748",
+   "status": "covered",
+   "it": "CONTROL-4ED78D276748 a source's Delete button asks first, removes only that feed from the list, and reports a failed or refused delete",
+   "note": "Asks through the browser confirm() with translated text, not the app useConfirm dialog; every row button is named just \"Delete\" (minor, recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-B105A66F17D2",
+   "status": "defect",
+   "it": "CONTROL-B105A66F17D2 the add-a-source form saves the feed for this family, says so and empties itself; a failed save keeps what was typed",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Post-fix it: \"CONTROL-B105A66F17D2 a source just added is in the list and the active count, without a reload\"."
+  },
+  {
+   "id": "CONTROL-892D9BEF507D",
+   "status": "covered",
+   "it": "CONTROL-892D9BEF507D the name box holds what is typed and is saved trimmed as the source's name",
+   "note": "Controlled input with no name attribute; located by its placeholder (its only label)."
+  },
+  {
+   "id": "CONTROL-977E5DB6C4F5",
+   "status": "covered",
+   "it": "CONTROL-977E5DB6C4F5 the link box holds what is typed and is saved trimmed as the source's address",
+   "note": "Controlled input with no name attribute; located by its placeholder (its only label)."
+  },
+  {
+   "id": "CONTROL-F0A236CF8495",
+   "status": "covered",
+   "it": "CONTROL-F0A236CF8495 the Type picker offers ICS and RSS and the feed is saved as the kind picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22D2163B9DAB",
+   "status": "covered",
+   "it": "CONTROL-22D2163B9DAB the Add button submits the form, and while the save is in flight it is disabled and a second submit adds nothing",
+   "note": "type === submit asserted; label \"Add\" is hard-coded English."
+  },
+  {
+   "id": "CONTROL-65B7E7E07CA8",
+   "status": "defect",
+   "it": "CONTROL-65B7E7E07CA8 a shortlisted event's Status picker saves the new status, and reports a failed or refused change",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The controlled select snapped back to the old status. Post-fix it: \"CONTROL-65B7E7E07CA8 a status just picked is what the shortlist and the event card show, without a reload\"."
+  },
+  {
+   "id": "CONTROL-3E6EAD2FC59F",
+   "status": "defect",
+   "it": "CONTROL-3E6EAD2FC59F a shortlisted event's Remove button asks by name first, deletes the plan, and reports a failed or refused removal",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The removed plan stayed on the shortlist. Post-fix it: \"CONTROL-3E6EAD2FC59F a plan just removed leaves the shortlist, and its event can be saved again, without a reload\"."
+  },
+  {
+   "id": "CONTROL-F4DD5B03933E",
+   "status": "covered",
+   "it": "CONTROL-F4DD5B03933E a failed read shows the error with a retry that re-reads all four lists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-066FA74C0B47",
+   "status": "defect",
+   "it": "CONTROL-066FA74C0B47 an event's Save button puts it on the family's shortlist as Interested, and reports a failed save",
+   "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Save stayed live on the card, so a second tap wrote a second plan. Post-fix it: \"CONTROL-066FA74C0B47 an event just saved is on the shortlist and its card says Interested, without a reload\"."
+  },
+  {
+   "id": "CONTROL-002F00CC436F",
+   "status": "covered",
+   "it": "CONTROL-002F00CC436F an event's Tickets link opens the event's page in a new tab, and an event without a page has no link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D560DAF26A77",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the Tickets link; not a control."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Saving an event, changing a plan status, and removing a plan do not update the screen until a reload",
+   "evidence": "setStatus and removePlan wrote weekend_plans and toasted success but never called refreshPlans(); weekend_plans is not in the realtime publication (no ADD TABLE in supabase/migrations; the component own comment in discover() says so). The status select is controlled by plan.status so it snapped back; Save stayed enabled, so a second tap inserted a duplicate plan. The four \"without a reload\" tests failed against the unfixed component (4 failed / 21 passed)."
+  },
+  {
+   "summary": "Adding a local source does not show it in the list or the active count until a reload",
+   "evidence": "addFeed inserted into weekend_feeds, toasted \"Source added\" and cleared the form, but did not call refreshFeeds() (toggleFeed and removeFeed do)."
+  },
+  {
+   "summary": "Minor, not fixed: hard-coded English and thin accessible names",
+   "evidence": "Toasts 'Updated' / 'Saved to plans', button 'Add', '(N active)', 'N found', 'Next N days', 'mi', 'event(s)', 'Time TBA', 'Date TBA', 'Search failed', and PLAN_STATUSES labels are literals. The ZIP, source-name and source-link inputs are named only by placeholder; every source row's delete button is 'Delete' and every checkbox 'Active'. removeFeed asks through the browser confirm() rather than the app useConfirm dialog (it does ask, with translated text)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The shortlist and event cards re-read after Save, a status change, and Remove (void refreshPlans() after each confirmed write)",
+   "commit": "5c90c1c6da187195365ba0dae6ee5d3209c3aeb9"
+  },
+  {
+   "summary": "The local sources list and active count re-read after a source is added (void refreshFeeds())",
+   "commit": "5c90c1c6da187195365ba0dae6ee5d3209c3aeb9"
+  }
+ ]
+}

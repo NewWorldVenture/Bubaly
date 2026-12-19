@@ -1,0 +1,255 @@
+[
+ {
+  "component": "components/modules/dining-module.tsx",
+  "test": "tests/the-dining-out-page-saves-places-hearts-favorites-and-logs-restaurant-visits.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2185EF9EF489",
+    "it": "the Log visit button opens the \"Log a visit\" dialog, dated today where the family is",
+    "note": "Header 'Log visit' button; dialog opens with an empty form dated the family's today."
+   },
+   {
+    "id": "CONTROL-611FB10E2219",
+    "it": "the Add place button opens the \"Add a place\" dialog with an empty form",
+    "note": "Header 'Add place' button."
+   },
+   {
+    "id": "CONTROL-FB0960F9C232",
+    "it": "the heart button favorites a place that is not one, then shows it filled when the page re-reads",
+    "note": "Also driven by the un-favorite, in-flight (spinner, disabled, other hearts free) and refusal (error toast, no refresh) cases. Its aria-label is hard-coded English (defect 3, not fixed)."
+   },
+   {
+    "id": "CONTROL-F06F17A02D46",
+    "it": "the dialog's own close (X, Escape, backdrop) closes \"Add a place\"",
+    "note": "Modal's own onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-754DCD7E0285",
+    "it": "the \"Add a place\" form saves every field, says so, closes, empties itself and asks the page to re-read",
+    "note": "onSubmit with a cancellable event: preventDefault, action args, toast, router.refresh, dialog closed, form reset; refusal case keeps dialog and values."
+   },
+   {
+    "id": "CONTROL-046209D28ECD",
+    "it": "the Name field is the place's name as typed",
+    "note": "Located by its label; the fields are controlled and carry no name attribute, so the value is typed through onChange and read back from the action's argument."
+   },
+   {
+    "id": "CONTROL-6072297EE01A",
+    "it": "the Cuisine field is saved with the place",
+    "note": "Located by label, typed 'Oaxacan'."
+   },
+   {
+    "id": "CONTROL-EB9680C619EC",
+    "it": "the Price select offers $ to $$$$ and saves the level picked",
+    "note": "Options asserted; non-default '4' picked."
+   },
+   {
+    "id": "CONTROL-CE8986EAABC6",
+    "it": "the Rating field takes a number from 0 to 5 in tenths and saves it as a number",
+    "note": "type/min/max/step asserted; '3.7' saved as 3.7."
+   },
+   {
+    "id": "CONTROL-5CCE82DA367D",
+    "it": "the Cancel button closes \"Add a place\" without saving",
+    "note": "type=button; dialog gone, no action, no refresh."
+   },
+   {
+    "id": "CONTROL-49E167EC0842",
+    "it": "the Save place button is the form's submit, and is busy and disabled while the save is in flight",
+    "note": "Located, type=submit and the only submit in the form; disabled + loading while the action is pending."
+   },
+   {
+    "id": "CONTROL-798F57B4817B",
+    "it": "the dialog's own close (X, Escape, backdrop) closes \"Log a visit\"",
+    "note": "Modal's own onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-E6B80A87D71F",
+    "it": "the \"Log a visit\" form saves every field, says so, closes, empties itself and asks the page to re-read",
+    "note": "preventDefault, action args (cents, count, 7 PM family time), toast, refresh, closed, reset; refusal case separate."
+   },
+   {
+    "id": "CONTROL-BBB2B44BA692",
+    "it": "the Restaurant field is the name the visit is logged under",
+    "note": "Located by label, typed 'Pho 88'."
+   },
+   {
+    "id": "CONTROL-E17552925814",
+    "it": "the Total field is dollars and cents, saved as whole cents",
+    "note": "'19.99' saved as 1999."
+   },
+   {
+    "id": "CONTROL-568DF7AA26C2",
+    "it": "the Items field is a whole count, saved as a number",
+    "note": "'7' saved as 7."
+   },
+   {
+    "id": "CONTROL-B96E13FBADA9",
+    "it": "the When field is a date, saved as 7 PM that day on the family's clock",
+    "note": "Non-default winter date in New York; cleared-field case separate."
+   },
+   {
+    "id": "CONTROL-89D373C78D84",
+    "it": "the Cancel button closes \"Log a visit\" without saving",
+    "note": "type=button; dialog gone, no action."
+   },
+   {
+    "id": "CONTROL-05DF5F0076CC",
+    "it": "the Log it button is the form's submit, and is busy and disabled while the save is in flight",
+    "note": "Located, type=submit, only submit in the form; disabled + loading while pending."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/immunizations-module.tsx",
+  "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FA8CFBEE1C5A",
+    "it": "CONTROL-FA8CFBEE1C5A the member filter narrows the list and the doses due to one family member",
+    "note": "Named \"Family member\"; picks Ada, then Ben, then Everyone and reads the list and the doses-due banner each time. A second it covers a teen being offered only themselves."
+   },
+   {
+    "id": "CONTROL-97A2211921B3",
+    "it": "CONTROL-97A2211921B3 the Add button opens an empty \"Add immunization\" dialog",
+    "note": "Now shown to a parent or adult only (the teen it asserts it is absent). Its label \"Add\" is hard-coded English."
+   },
+   {
+    "id": "CONTROL-78389D00FE84",
+    "it": "CONTROL-78389D00FE84 a failed read shows the error with a retry that re-reads the records",
+    "note": "Retry re-reads immunizations and the list replaces the alert."
+   },
+   {
+    "id": "CONTROL-637991115969",
+    "it": "CONTROL-637991115969 the pencil on a record opens \"Edit immunization\" filled with that record",
+    "note": "Two records; each pencil fills the dialog with its own record. Accessible name is \"Edit\" for every record (does not name the vaccine)."
+   },
+   {
+    "id": "CONTROL-AEBC546B201C",
+    "it": "CONTROL-AEBC546B201C the dialog is titled for adding or editing, and its own close dismisses it without saving",
+    "note": "Modal onClose invoked for both the Add and Edit dialog; the dialog is gone and nothing is written."
+   },
+   {
+    "id": "CONTROL-3060A6208D4F",
+    "it": "CONTROL-3060A6208D4F the vaccine picker saves a listed vaccine, and \"Other\" asks for the name instead",
+    "note": "Options are COMMON_VACCINES; picks Shingles, Other, then HPV and saves HPV."
+   },
+   {
+    "id": "CONTROL-D112904E4CF9",
+    "it": "CONTROL-D112904E4CF9 the family member picker files the record under the member chosen, or nobody",
+    "note": "Picks Ben on add (member_id saved), clears it on edit (null saved)."
+   },
+   {
+    "id": "CONTROL-5FE1E271DF75",
+    "it": "CONTROL-5FE1E271DF75 the vaccine name field names a vaccine that is not on the list",
+    "note": "Required, placeholder \"e.g. Typhoid\"; typed name is trimmed and saved."
+   },
+   {
+    "id": "CONTROL-D7B6B3D8B8CF",
+    "it": "CONTROL-D7B6B3D8B8CF the dose field saves which dose this was",
+    "note": "The field has no name attribute (controlled); located by its label and type."
+   },
+   {
+    "id": "CONTROL-FFC692CC3E08",
+    "it": "CONTROL-FFC692CC3E08 the provider field saves who gave the dose",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2AD055BCF9F6",
+    "it": "CONTROL-2AD055BCF9F6 the date given field saves the day of the dose",
+    "note": "type=date."
+   },
+   {
+    "id": "CONTROL-82A6D3153A53",
+    "it": "CONTROL-82A6D3153A53 the next dose due field saves when the next dose is due",
+    "note": "type=date."
+   },
+   {
+    "id": "CONTROL-29677CC1E381",
+    "it": "CONTROL-29677CC1E381 the lot number field saves the lot",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6C2073DA9C03",
+    "it": "CONTROL-6C2073DA9C03 the notes box saves a note with the record",
+    "note": "textarea, 2 rows."
+   },
+   {
+    "id": "CONTROL-A11A0040B84B",
+    "it": "CONTROL-A11A0040B84B Cancel closes the dialog without saving what was typed",
+    "note": "type=button; no write, no toast."
+   },
+   {
+    "id": "CONTROL-69D4A4FFFFF3",
+    "it": "CONTROL-69D4A4FFFFF3 the submit button reads Add or Save, and is busy while the record is being saved",
+    "note": "type=submit asserted; disabled and loading while the insert/update is in flight, free again after a failure. \"Add\"/\"Save\" are hard-coded English."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/homework-module.tsx",
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2EB23339906B",
+    "it": "a student's filter button narrows the board, the tiles and the completed count to that student, and Everyone brings the rest back",
+    "note": "Bo and Cy land on different assignments and tiles; Everyone restores. \"Everyone\" is hard-coded English and the buttons carry no aria-pressed (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-BF26E17C9BA7",
+    "it": "the Show completed label wraps its checkbox, so its words name the box and a tap on them ticks it",
+    "note": "The label is the checkbox's accessible name by wrapping; it has no behaviour of its own beyond that."
+   },
+   {
+    "id": "CONTROL-929D5F166625",
+    "it": "ticking Show completed lists finished homework under Completed with its count, and unticking hides it again",
+    "note": "Ticked, unticked, and combined with a student filter."
+   },
+   {
+    "id": "CONTROL-B125242BF0A5",
+    "it": "the dialog's own close puts the form away without saving",
+    "note": "The Modal's own onClose is invoked and the dialog is gone; titles Add homework / Edit homework asserted in the open tests."
+   },
+   {
+    "id": "CONTROL-75773BFF40DD",
+    "it": "the Assignment field is the name the homework is saved under, trimmed",
+    "note": "Located by its label; controlled by id, it has no name attribute (the form reads state, not FormData)."
+   },
+   {
+    "id": "CONTROL-AF09D3BE6F20",
+    "it": "the Subject field is saved as the assignment's subject",
+    "note": "Located by its label; non-default value saved trimmed."
+   },
+   {
+    "id": "CONTROL-D6C47E685ECF",
+    "it": "the Student select offers Unassigned and every member, and saves the one picked",
+    "note": "Options asserted; a non-default member and Unassigned (null) both saved."
+   },
+   {
+    "id": "CONTROL-13849E83EB1E",
+    "it": "the Due field is a date and time read on the family's clock, not the device's",
+    "note": "Family zone New York differs from all three device zones. Its label \"Due\" is hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-E201D2556064",
+    "it": "the Status select offers the four statuses and saves the one picked, stamping a finished one",
+    "note": "submitted saved with completed_at; in_progress saved without. Option labels are hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-83DE4DF9263F",
+    "it": "the Details box is saved as the assignment's details",
+    "note": "Located by its label; non-default value saved trimmed."
+   },
+   {
+    "id": "CONTROL-3B7D5FA9AE08",
+    "it": "Cancel closes the form without saving, and the next Add starts blank",
+    "note": "type=button; dialog gone, no write, typed text discarded."
+   },
+   {
+    "id": "CONTROL-5210A81B1B29",
+    "it": "the submit button reads Add homework or Save changes, and is disabled reading Saving\u2026 while the save is under way",
+    "note": "Located as the form's only type=submit button; disabled + \"Saving\u2026\" observed while a held insert is in flight. Its three labels are hard-coded English (recorded, not fixed)."
+   }
+  ]
+ }
+]

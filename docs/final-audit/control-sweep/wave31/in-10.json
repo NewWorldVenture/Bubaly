@@ -1,0 +1,10 @@
+{
+ "file": "components/ai/cards/meal-plan.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0E9261E5C421",
+   "desc": "button at line 55",
+   "then": "                </div>\n                {onAsk && !compact && (\n                  <button\n                    type=\"button\"\n                    onClick={() => onAsk(`Swap ${day.label}'s dinner for something else`)}\n                    className=\"focus-ring coarse:min-h-11 shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-brand-text hover:bg-elevated\""
+  }
+ ]
+}

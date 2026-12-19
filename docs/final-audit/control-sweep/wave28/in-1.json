@@ -1,0 +1,15 @@
+{
+ "file": "app/(app)/admin/tier-features/tier-features-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EE23D0871AEC",
+   "desc": "button at line 57",
+   "then": "          {t('adminTierFeaturesTierFeaturesClient.setTheMinimumTierForEach')} <strong className=\"text-fg\">Off</strong> {t('adminTierFeaturesTierFeaturesClient.hidesItEverywhereChangesFlowLive')}\n        </p>\n        <button onClick={resetAll} disabled={pending}\n          className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted hover:text-fg\">\n          <RotateCcw className=\"h-3.5 w-3.5\" /> {t('adminTierFeaturesTierFeaturesClient.resetToDefaults')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-209B9B8433CD",
+   "desc": "button at line 80",
+   "then": "                      const active = state[f.key] === tier;\n                      return (\n                        <button key={tier} onClick={() => choose(f.key, tier)} disabled={pending && busyKey === f.key}\n                          className={cn('inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-semibold transition',\n                            active ? on : 'text-muted hover:text-fg')}>\n                          <Icon className=\"h-3.5 w-3.5\" /> {TIER_LABELS[tier].replace(' Tier', '')}"
+  }
+ ]
+}

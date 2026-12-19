@@ -1,0 +1,542 @@
+{
+ "CONTROL-695B3A089BB2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-676B124B7BB9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D15B997313BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6635FD9CEED6": {
+  "verdict": "concern",
+  "reason": "The ExternalLink icon is never asserted to exist: the only check touching it is text(safe).trim()==='' which passes equally with the icon removed."
+ },
+ "CONTROL-F89C4581BBB6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CF33CBC55CF5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A99247676B4D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57D27C2E3D55": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3C2AC13CE7BA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4EA3A28C309B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-22A76700ABF0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-18A8C37D1D8C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3130BB95E47C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31B0D5A12156": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-70EDB59DF91E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B28160B78594": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B7BB6757FADE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6D374A839F89": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B32DF267AA07": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-032E3B0B05DD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4B4CF196F565": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC1782CEC20C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5383D7D9E5E7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-50F51D10E639": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AF4881C84306": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3EB6BF71C7F8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC7EEEB9CE94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34418AB10C91": {
+  "verdict": "concern",
+  "reason": "Only the insert branch of the form's onSubmit is driven; the edit (update) submit is never exercised and is known broken (disabled Who select drops member_id from FormData), and the harness submit() reads disabled fields so it could not reveal that defect anyway."
+ },
+ "CONTROL-51067E6020F5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-045A652C2C65": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5E503AE8ADB5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-40C1925876E4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3A2CD6A6443D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E71104A0CF09": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E50A9ED4C7E9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E3B022A4D9E1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-10317FE4A5DE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ADDB7FB46055": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA4ABD6FA717": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1B816E28F5D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4C7B491E56BA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-85C63C2D5549": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9F64E6BA8E52": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-63D0E24D3D4A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-15A56AC449D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C22C256FFB38": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2B2746D547F3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-346DFF986AD9": {
+  "verdict": "concern",
+  "reason": "The applied-on date is only ever submitted as '' (fallback to today), so no test proves a date the user picks is stored; the handler could ignore the field's value and the test would still pass."
+ },
+ "CONTROL-9F367A2AB018": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4E20407AA8DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BCC137D9D635": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D96E6C263F8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-63A18A42D26D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C68028682260": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D92CE88EF68A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-01541481C2F1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2187B6ECC2EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D42080BEEBC2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0DB4AA95B57C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-690DFD71FC66": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AF7E759D85CC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5AAD38D2C228": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F50AF214E793": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4AA381C0FE3F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5D6ED02DDDF3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-141D724AF7ED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-622E29960983": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-65620A52561E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E54E1BF796FA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-740AAFF3422B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B952A91CC1B4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2B73240C7EB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0A12BE13FB72": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E81704CB4087": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A98C9EB844BF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CCA4E7145D78": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A1EE8459C5D6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4B412EB9F6F2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-85EE1AE6F165": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A92C76D5B0DA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2080C4EA1977": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C19600EAE87": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CC3EADD49A8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1CC0EBEEB727": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D36748675C7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D967703ED2A7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B20DEF5BE9C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-03CE989DDCCC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AB5A04639892": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AECD1F83F06A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0F97DF2EDD0A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-73EBB8ADE16E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2D955FF9597A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2AE935FF7B16": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F5B6CCF3016D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5366E042AF22": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3504A74A2C20": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-53483890BEFC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC77CC610ECE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-66ED19C7E7A6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B943D57A4438": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1DCB1A28AB74": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-08CFF266A493": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2FC265FBFD7B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-535321F2C387": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-20228AFFEA7C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33CFB92F8B10": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7DA97630DEBE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-325272243C60": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Purchased input leaves the test green; no test in the file locates purchased_on."
+ },
+ "CONTROL-AEB065AC3DCE": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Brand input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates brand)."
+ },
+ "CONTROL-58D11730ACF9": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Model input leaves the test green; no test in the file locates model."
+ },
+ "CONTROL-C954AD5689E4": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Serial input leaves the test green; no test in the file locates serial_number."
+ },
+ "CONTROL-B171035CEE4D": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Warranty-until input leaves the test green; no test in the file locates warranty_until."
+ },
+ "CONTROL-B34A318C8A8A": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Tags input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates tags)."
+ },
+ "CONTROL-64C413515F4E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DA9A6217967": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E06F9FD57586": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Notes textarea leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates notes)."
+ },
+ "CONTROL-14C92A3A1FCB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3D393B466725": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1D77A5FFDB6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-51199FB1CE76": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C1827D2979E2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-476A762B7B31": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5F2C01C237D5": {
+  "verdict": "concern",
+  "reason": "submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the room form's Notes textarea leaves the test green; no room-form test locates notes."
+ },
+ "CONTROL-49AA5680728D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-335DFF90DA69": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2FA96FE32BD1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B3DB78BB09CE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A0AB657FE194": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B41F7FECC997": {
+  "verdict": "concern",
+  "reason": "The named `it` calls the form's onSubmit directly and never locates or asserts the Log move submit button (its existence, type or busy state), so removing it leaves this `it` green; only the separate refused-move test touches it."
+ },
+ "CONTROL-12D031312F2C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EAEE480968C3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0CAEAB2EA07F": {
+  "verdict": "concern",
+  "reason": "Only the default date flows through, which equals the handler's own todayKey() fallback, and the one user-picked lent_on is submitted against a missing row; nothing proves a date the user picks is stored."
+ },
+ "CONTROL-36EC97CEA0EB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-340BA15734E0": {
+  "verdict": "concern",
+  "reason": "No test in the file locates the Mark as lent submit button: the form's onSubmit is invoked directly, so the button could be removed or made type=button with every test still green."
+ }
+}

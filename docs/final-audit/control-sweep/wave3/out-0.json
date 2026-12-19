@@ -1,0 +1,308 @@
+{
+ "file": "components/modules/shopping-module.tsx",
+ "test": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+ "tests_passed": 52,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5902A7F32140",
+   "status": "covered",
+   "it": "CONTROL-5902A7F32140 a failed read shows the error with a retry that re-reads the lists and the items",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5FD5D549F156",
+   "status": "covered",
+   "it": "CONTROL-5FD5D549F156 the round plus button is named and opens the new list dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5A3056A4DA16",
+   "status": "covered",
+   "it": "CONTROL-5A3056A4DA16 a list button makes that list the open one and shows its own items",
+   "note": "Now a button inside a div row (was the row itself). Two lists with different items; both directions driven."
+  },
+  {
+   "id": "CONTROL-4F00C85D8477",
+   "status": "covered",
+   "it": "CONTROL-4F00C85D8477 the pencil on the open list opens that list in the edit dialog",
+   "note": "Now a sibling of the list button (no stopPropagation needed)."
+  },
+  {
+   "id": "CONTROL-1CE76ABB5A7F",
+   "status": "covered",
+   "it": "CONTROL-1CE76ABB5A7F the dashed New list button opens the new list dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-47B3BE8B3180",
+   "status": "covered",
+   "it": "CONTROL-47B3BE8B3180 with no lists the empty state offers Create List, which opens the new list dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A88E3E9FD36",
+   "status": "covered",
+   "it": "CONTROL-3A88E3E9FD36 the Bought button appears once something is ticked and opens the pantry dialog with what was ticked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7309283A7B87",
+   "status": "covered",
+   "it": "CONTROL-7309283A7B87 the Clear button clears the ticked items of the open list, says how many, and is held while it runs",
+   "note": "Works; label is partly hardcoded English (\"{n} done\"), see defects."
+  },
+  {
+   "id": "CONTROL-4BD1CD51B4A4",
+   "status": "covered",
+   "it": "CONTROL-4BD1CD51B4A4 typing in the search box narrows the list to the items that match, whatever the case",
+   "note": "Filtering works for matching searches. A search that matches nothing shows the \"List is empty\" state (defect recorded, not asserted). Input has only a hardcoded English placeholder as its name."
+  },
+  {
+   "id": "CONTROL-078B116DFCCC",
+   "status": "covered",
+   "it": "CONTROL-078B116DFCCC the clear-search button appears with a search, is named, and brings the whole list back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DAD4E3A33D62",
+   "status": "covered",
+   "it": "CONTROL-DAD4E3A33D62 a store chip is pressed by a click, hands over to another store, and is released by a second click",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14973DF8FE2F",
+   "status": "covered",
+   "it": "CONTROL-14973DF8FE2F Copy list puts what is still to buy on the clipboard, says how many lines, and reports a browser that refuses",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-53318B72EE79",
+   "status": "covered",
+   "it": "CONTROL-53318B72EE79 the Open store link names the picked store and goes to its grocery page in a new tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-134A856921D2",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide ExternalLink icon inside a link; the link itself is covered under its own id."
+  },
+  {
+   "id": "CONTROL-B8FCF55E85CD",
+   "status": "covered",
+   "it": "CONTROL-B8FCF55E85CD a category heading folds its own items away and unfolds them again",
+   "note": "Works; the \"{n} item(s)\" / \"{n} done\" counts in the heading are hardcoded English, see defects."
+  },
+  {
+   "id": "CONTROL-6FA661461273",
+   "status": "covered",
+   "it": "CONTROL-6FA661461273 the check button ticks an item and unticks a ticked one, is held while it runs, and reports a refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3689CC6B6818",
+   "status": "covered",
+   "it": "CONTROL-3689CC6B6818 each item still to buy gets a named search link at the picked store, and a ticked item gets none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E08198B83700",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide ExternalLink icon inside a link; the link itself is covered under its own id."
+  },
+  {
+   "id": "CONTROL-7F1213E360C2",
+   "status": "covered",
+   "it": "CONTROL-7F1213E360C2 the delete button removes that item from the list, is held while it runs, and reports a refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C0B8481448BE",
+   "status": "covered",
+   "it": "CONTROL-C0B8481448BE submitting the quick-add form adds the typed item to the open list and shows it there",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-254376EE0669",
+   "status": "covered",
+   "it": "CONTROL-254376EE0669 the category select is named, offers the eleven aisles, and files the new item under the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-383FD4EDBEA3",
+   "status": "covered",
+   "it": "CONTROL-383FD4EDBEA3 the item box holds what is typed and is emptied once the item is added",
+   "note": "Controlled input without a name attribute; located by its placeholder inside the quick-add form and driven through onChange."
+  },
+  {
+   "id": "CONTROL-C96B6C7A4AE7",
+   "status": "covered",
+   "it": "CONTROL-C96B6C7A4AE7 the Add button is the form’s submit, appears once something is typed, and is held while the add runs",
+   "note": "Located as the form's only type=submit button; label \"Add\" is hardcoded English."
+  },
+  {
+   "id": "CONTROL-FC227A747BDB",
+   "status": "covered",
+   "it": "CONTROL-FC227A747BDB CONTROL-469B53BB475C creating a list saves it for the family, opens it, and lists it in the sidebar",
+   "note": "Mount, onCreated (new list becomes the open one) and the sidebar refresh are asserted on screen; onClose is in the CONTROL-CCE7E530C136 test."
+  },
+  {
+   "id": "CONTROL-1779FFCD21D6",
+   "status": "covered",
+   "it": "CONTROL-1779FFCD21D6 CONTROL-B0D041FD4919 submitting with no total puts the ticked items in the pantry, records no purchase, and takes them off the list",
+   "note": "Mount with the ticked items, onDone (closes, list re-read) asserted; onRefresh without closing is in the partial-failure test."
+  },
+  {
+   "id": "CONTROL-B4625D4CA5B6",
+   "status": "covered",
+   "it": "CONTROL-B4625D4CA5B6 CONTROL-366FC592A9C6 saving the edit form renames the list in the database, the sidebar and the header",
+   "note": "Mount, onSaved and the sidebar/header refresh asserted on screen; onArchive is in the CONTROL-E0EB19C3F6E9 test."
+  },
+  {
+   "id": "CONTROL-CCE7E530C136",
+   "status": "covered",
+   "it": "CONTROL-CCE7E530C136 closing the new list dialog takes it away and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-469B53BB475C",
+   "status": "covered",
+   "it": "CONTROL-FC227A747BDB CONTROL-469B53BB475C creating a list saves it for the family, opens it, and lists it in the sidebar",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0BC96239C4E6",
+   "status": "covered",
+   "it": "CONTROL-0BC96239C4E6 the store presets are a group named by the Quick start heading",
+   "note": "The <label> is now a <span id> naming a role=group via aria-labelledby; the link between the two is asserted."
+  },
+  {
+   "id": "CONTROL-118FA024D5D9",
+   "status": "covered",
+   "it": "CONTROL-118FA024D5D9 a store preset fills in the name and icon and files the list under that store",
+   "note": "Works; the selected preset is shown by colour only (no aria-pressed), see defects."
+  },
+  {
+   "id": "CONTROL-8D6D35B68F70",
+   "status": "covered",
+   "it": "CONTROL-8D6D35B68F70 the list name box is labelled, required of the form, and what is typed in it is the name saved",
+   "note": "Controlled input with no name attribute; located by its Field label and driven through onChange with a non-default value."
+  },
+  {
+   "id": "CONTROL-CA6A194572E9",
+   "status": "covered",
+   "it": "CONTROL-CA6A194572E9 an icon button in the new list dialog picks the icon the list is saved and shown with",
+   "note": "Works; the selected icon is shown by a ring only (no aria-pressed), see defects."
+  },
+  {
+   "id": "CONTROL-DAD16FC1E298",
+   "status": "covered",
+   "it": "CONTROL-DAD16FC1E298 Cancel in the new list dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0671C5D94014",
+   "status": "covered",
+   "it": "CONTROL-0671C5D94014 Create List is the new list form’s submit and is held while the list is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F0DEBF80ECB",
+   "status": "covered",
+   "it": "CONTROL-8F0DEBF80ECB closing the edit dialog takes it away and leaves the list as it was",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-366FC592A9C6",
+   "status": "covered",
+   "it": "CONTROL-B4625D4CA5B6 CONTROL-366FC592A9C6 saving the edit form renames the list in the database, the sidebar and the header",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5E1017DF3FE0",
+   "status": "covered",
+   "it": "CONTROL-5E1017DF3FE0 the edit dialog’s name box starts with the list’s name and what is typed in it is the name saved",
+   "note": "Controlled input with no name attribute; located by its Field label; driven on the second list so the value could not come from the first."
+  },
+  {
+   "id": "CONTROL-EB2528154817",
+   "status": "covered",
+   "it": "CONTROL-EB2528154817 an icon button in the edit dialog changes the icon the list is saved and shown with",
+   "note": "Works; the selected icon is shown by a ring only (no aria-pressed), see defects."
+  },
+  {
+   "id": "CONTROL-E0EB19C3F6E9",
+   "status": "covered",
+   "it": "CONTROL-E0EB19C3F6E9 Archive stamps the list archived, takes it off the page, opens the next list, and reports a refusal",
+   "note": "The archive write, toast, screen update and refusal are covered. Archive runs on one tap with no confirmation and nothing in the app un-archives a list (defect recorded). The test mocks useConfirm answering yes, so it does not pin the missing confirmation."
+  },
+  {
+   "id": "CONTROL-2798D8B6E321",
+   "status": "covered",
+   "it": "CONTROL-2798D8B6E321 Cancel in the edit dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C5E48638DA71",
+   "status": "covered",
+   "it": "CONTROL-C5E48638DA71 Save is the edit form’s submit and is held while the change is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B66B960C4F1E",
+   "status": "covered",
+   "it": "CONTROL-B66B960C4F1E closing the bought dialog takes it away and records nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B0D041FD4919",
+   "status": "covered",
+   "it": "CONTROL-1779FFCD21D6 CONTROL-B0D041FD4919 submitting with no total puts the ticked items in the pantry, records no purchase, and takes them off the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CE8FF5D4FE79",
+   "status": "covered",
+   "it": "CONTROL-CE8FF5D4FE79 the Total spent box is labelled, takes a decimal comma, and a typed total is what gets recorded as the purchase",
+   "note": "Controlled input with no name attribute; located by its Field label."
+  },
+  {
+   "id": "CONTROL-9B4FEC781D9E",
+   "status": "covered",
+   "it": "CONTROL-9B4FEC781D9E the Store box is labelled and the store typed in it is sent, trimmed, with the purchase",
+   "note": "Controlled input with no name attribute; located by its Field label."
+  },
+  {
+   "id": "CONTROL-7514CE465857",
+   "status": "covered",
+   "it": "CONTROL-7514CE465857 Cancel in the bought dialog closes it and records nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9AF1923774F4",
+   "status": "covered",
+   "it": "CONTROL-9AF1923774F4 Put it in the pantry is the bought form’s submit and is held while the shop is being recorded",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A search that matches nothing tells the family their list is empty.",
+   "evidence": "components/modules/shopping-module.tsx: the items area renders EmptyState title t('shopping.listIsEmpty') + \"Add items below to get started.\" whenever byCategory.length === 0, and byCategory is built from `filtered` (the search result), not from `items`. With items on the list and a search such as \"zzz\", the page says \"List is empty\" while the progress bar beside it still reads e.g. 2/5. No separate no-matches state exists. Not asserted in the test."
+  },
+  {
+   "summary": "Several visible strings on the shopping page are hardcoded English, and one is ungrammatical (\"1 items\").",
+   "evidence": "components/modules/shopping-module.tsx: sidebar `${totalCount} items` (reads \"1 items\" for one item); header button `{t('shopping.clear')} {checkedCount} done`; category heading `{catItems.length} item{catItems.length !== 1 ? 's' : ''}` and `<Badge>{catChecked} done</Badge>`; search `placeholder=\"Search…\"`; quick-add submit `>Add<`. Everything else in the module goes through t()/plural(), so a non-English family reads these in English."
+  },
+  {
+   "summary": "Archive removes a whole list on one tap with no confirmation, and nothing in the app can bring it back.",
+   "evidence": "EditListModal Archive button -> onArchive={() => { archiveList(editingList.id); setEditingList(null); }} stamps grocery_lists.archived_at immediately; the module does not use useConfirm, and a repo-wide grep finds no code that clears archived_at / is_archived on grocery_lists (only this write and the readers that filter archived lists out). The button sits next to Cancel and Save in the edit dialog. Judgement call: severity depends on whether archive is meant to be undoable."
+  },
+  {
+   "summary": "Minor accessibility gaps: two inputs have no accessible name beyond a placeholder, and the selected preset/icon is conveyed by styling only.",
+   "evidence": "The list search <input> and the quick-add item <input> carry no aria-label or <label> (the neighbouring category select does have aria-label). In NewListModal/EditListModal the store preset buttons and the icon buttons mark the current choice only with classes (border-brand/60, ring-2) and no aria-pressed, unlike the retailer chips in the same file which set aria-pressed."
+  }
+ ]
+}

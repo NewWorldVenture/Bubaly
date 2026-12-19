@@ -1,0 +1,155 @@
+{
+ "file": "components/auto/registration-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CF64F0269092",
+   "desc": "Button at line 43",
+   "then": "        <div className=\"flex items-center justify-between\">\n          <h2 className=\"flex items-center gap-2 text-sm font-semibold\"><FileText className=\"h-4 w-4 text-brand-text\" /> {tr('registrationClient.registrations')}</h2>\n          <Button onClick={() => { setRegEdit(null); setRegOpen(true); }}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n        {registrations.length === 0 ? (\n          <EmptyState icon={FileText} title={tr('registrationClient.noRegistrations')} description={tr('registrationClient.trackEachVehicleSRegistration')} />"
+  },
+  {
+   "id": "CONTROL-E72B9DED03E4",
+   "desc": "button at line 58",
+   "then": "                  </div>\n                  <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                    <button onClick={() => { setRegEdit(r); setRegOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{tr('registrationClient.edit')}</button>\n                    <button onClick={() => start(async () => { await deleteRegistrationAction(r.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{tr('registrationClient.delete')}</button>\n                  </div>\n                </Card>"
+  },
+  {
+   "id": "CONTROL-AFE0540DE9B5",
+   "desc": "button at line 59",
+   "then": "                  <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                    <button onClick={() => { setRegEdit(r); setRegOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{tr('registrationClient.edit')}</button>\n                    <button onClick={() => start(async () => { await deleteRegistrationAction(r.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{tr('registrationClient.delete')}</button>\n                  </div>\n                </Card>\n              );"
+  },
+  {
+   "id": "CONTROL-92778D85233A",
+   "desc": "Button at line 72",
+   "then": "        <div className=\"flex items-center justify-between\">\n          <h2 className=\"flex items-center gap-2 text-sm font-semibold\"><ClipboardCheck className=\"h-4 w-4 text-brand-text\" /> {tr('registrationClient.inspectionStickers')}</h2>\n          <Button onClick={() => { setInspEdit(null); setInspOpen(true); }}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n        {inspections.length === 0 ? (\n          <EmptyState icon={ClipboardCheck} title={tr('registrationClient.noInspections')} description={tr('registrationClient.trackSafetyEmissionsStickerExpiry')} />"
+  },
+  {
+   "id": "CONTROL-25C9AE075EB3",
+   "desc": "button at line 87",
+   "then": "                  </div>\n                  <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                    <button onClick={() => { setInspEdit(i); setInspOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('registrationClient.edit')}</button>\n                    <button onClick={() => start(async () => { await deleteInspectionAction(i.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('registrationClient.delete')}</button>\n                  </div>\n                </Card>"
+  },
+  {
+   "id": "CONTROL-089E035C066E",
+   "desc": "button at line 88",
+   "then": "                  <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                    <button onClick={() => { setInspEdit(i); setInspOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('registrationClient.edit')}</button>\n                    <button onClick={() => start(async () => { await deleteInspectionAction(i.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('registrationClient.delete')}</button>\n                  </div>\n                </Card>\n              );"
+  },
+  {
+   "id": "CONTROL-10BB23FB2EAC",
+   "desc": "Modal at line 98",
+   "then": "\n      {/* Registration modal */}\n      <Modal open={regOpen} onClose={() => setRegOpen(false)} title={regEdit ? 'Edit registration' : 'Add registration'}>\n        <form action={(fd) => start(async () => { await saveRegistrationAction(fd); setRegOpen(false); })} className=\"space-y-3\">\n          {regEdit && <input type=\"hidden\" name=\"id\" value={regEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={regEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-CA47E5021730",
+   "desc": "form at line 99",
+   "then": "      {/* Registration modal */}\n      <Modal open={regOpen} onClose={() => setRegOpen(false)} title={regEdit ? 'Edit registration' : 'Add registration'}>\n        <form action={(fd) => start(async () => { await saveRegistrationAction(fd); setRegOpen(false); })} className=\"space-y-3\">\n          {regEdit && <input type=\"hidden\" name=\"id\" value={regEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={regEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-E1871EC78906",
+   "desc": "input at line 100",
+   "then": "      <Modal open={regOpen} onClose={() => setRegOpen(false)} title={regEdit ? 'Edit registration' : 'Add registration'}>\n        <form action={(fd) => start(async () => { await saveRegistrationAction(fd); setRegOpen(false); })} className=\"space-y-3\">\n          {regEdit && <input type=\"hidden\" name=\"id\" value={regEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={regEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.plate')}><Input name=\"plate\" defaultValue={regEdit?.plate ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-1C7927E75F04",
+   "desc": "Select at line 101",
+   "then": "        <form action={(fd) => start(async () => { await saveRegistrationAction(fd); setRegOpen(false); })} className=\"space-y-3\">\n          {regEdit && <input type=\"hidden\" name=\"id\" value={regEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={regEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.plate')}><Input name=\"plate\" defaultValue={regEdit?.plate ?? ''} /></Field>\n            <Field label={tr('registrationClient.state')}><Input name=\"state\" maxLength={2} defaultValue={regEdit?.state ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-E87B6CC8C433",
+   "desc": "Input at line 103",
+   "then": "          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={regEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.plate')}><Input name=\"plate\" defaultValue={regEdit?.plate ?? ''} /></Field>\n            <Field label={tr('registrationClient.state')}><Input name=\"state\" maxLength={2} defaultValue={regEdit?.state ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-267C9ED42826",
+   "desc": "Input at line 104",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.plate')}><Input name=\"plate\" defaultValue={regEdit?.plate ?? ''} /></Field>\n            <Field label={tr('registrationClient.state')}><Input name=\"state\" maxLength={2} defaultValue={regEdit?.state ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={tr('registrationClient.registered')}><Input type=\"date\" name=\"registered_on\" defaultValue={regEdit?.registered_on ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-E8F8F474D217",
+   "desc": "Input at line 107",
+   "then": "          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={tr('registrationClient.registered')}><Input type=\"date\" name=\"registered_on\" defaultValue={regEdit?.registered_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={regEdit?.expires_on ?? ''} /></Field>\n            <Field label=\"Fee\"><Input type=\"number\" name=\"fee\" defaultValue={regEdit?.fee ?? ''} /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-246DDF4FB0B9",
+   "desc": "Input at line 108",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={tr('registrationClient.registered')}><Input type=\"date\" name=\"registered_on\" defaultValue={regEdit?.registered_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={regEdit?.expires_on ?? ''} /></Field>\n            <Field label=\"Fee\"><Input type=\"number\" name=\"fee\" defaultValue={regEdit?.fee ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-14ADCD00AE63",
+   "desc": "Input at line 109",
+   "then": "            <Field label={tr('registrationClient.registered')}><Input type=\"date\" name=\"registered_on\" defaultValue={regEdit?.registered_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={regEdit?.expires_on ?? ''} /></Field>\n            <Field label=\"Fee\"><Input type=\"number\" name=\"fee\" defaultValue={regEdit?.fee ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setRegOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>"
+  },
+  {
+   "id": "CONTROL-E4CE165D62E9",
+   "desc": "Textarea at line 111",
+   "then": "            <Field label=\"Fee\"><Input type=\"number\" name=\"fee\" defaultValue={regEdit?.fee ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setRegOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-05FC450C08E3",
+   "desc": "Button at line 112",
+   "then": "          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setRegOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-732DB81C5889",
+   "desc": "Button at line 112",
+   "then": "          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setRegOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-6FF3169C07E4",
+   "desc": "Modal at line 117",
+   "then": "\n      {/* Inspection modal */}\n      <Modal open={inspOpen} onClose={() => setInspOpen(false)} title={inspEdit ? 'Edit inspection' : 'Add inspection'}>\n        <form action={(fd) => start(async () => { await saveInspectionAction(fd); setInspOpen(false); })} className=\"space-y-3\">\n          {inspEdit && <input type=\"hidden\" name=\"id\" value={inspEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={inspEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-283180E772E5",
+   "desc": "form at line 118",
+   "then": "      {/* Inspection modal */}\n      <Modal open={inspOpen} onClose={() => setInspOpen(false)} title={inspEdit ? 'Edit inspection' : 'Add inspection'}>\n        <form action={(fd) => start(async () => { await saveInspectionAction(fd); setInspOpen(false); })} className=\"space-y-3\">\n          {inspEdit && <input type=\"hidden\" name=\"id\" value={inspEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={inspEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-EDB815212F08",
+   "desc": "input at line 119",
+   "then": "      <Modal open={inspOpen} onClose={() => setInspOpen(false)} title={inspEdit ? 'Edit inspection' : 'Add inspection'}>\n        <form action={(fd) => start(async () => { await saveInspectionAction(fd); setInspOpen(false); })} className=\"space-y-3\">\n          {inspEdit && <input type=\"hidden\" name=\"id\" value={inspEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={inspEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.type')}><Select name=\"inspection_type\" defaultValue={inspEdit?.inspection_type ?? 'safety'}>{INSPECTION_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-B2F98FE997BB",
+   "desc": "Select at line 120",
+   "then": "        <form action={(fd) => start(async () => { await saveInspectionAction(fd); setInspOpen(false); })} className=\"space-y-3\">\n          {inspEdit && <input type=\"hidden\" name=\"id\" value={inspEdit.id} />}\n          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={inspEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.type')}><Select name=\"inspection_type\" defaultValue={inspEdit?.inspection_type ?? 'safety'}>{INSPECTION_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select></Field>\n            <Field label={tr('registrationClient.result')}><Select name=\"result\" defaultValue={inspEdit?.result ?? ''}><option value=\"\">\u2014</option><option value=\"pass\">{tr('registrationClient.pass')}</option><option value=\"fail\">{tr('registrationClient.fail')}</option><option value=\"advisory\">{tr('registrationClient.advisory')}</option></Select></Field>"
+  },
+  {
+   "id": "CONTROL-A5D3885FEB3F",
+   "desc": "Select at line 122",
+   "then": "          <Field label={tr('registrationClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={inspEdit?.vehicle_id ?? ''}><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.type')}><Select name=\"inspection_type\" defaultValue={inspEdit?.inspection_type ?? 'safety'}>{INSPECTION_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select></Field>\n            <Field label={tr('registrationClient.result')}><Select name=\"result\" defaultValue={inspEdit?.result ?? ''}><option value=\"\">\u2014</option><option value=\"pass\">{tr('registrationClient.pass')}</option><option value=\"fail\">{tr('registrationClient.fail')}</option><option value=\"advisory\">{tr('registrationClient.advisory')}</option></Select></Field>\n          </div>\n          <Field label={tr('registrationClient.station')}><Input name=\"station\" defaultValue={inspEdit?.station ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-7598637064F0",
+   "desc": "Select at line 123",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.type')}><Select name=\"inspection_type\" defaultValue={inspEdit?.inspection_type ?? 'safety'}>{INSPECTION_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select></Field>\n            <Field label={tr('registrationClient.result')}><Select name=\"result\" defaultValue={inspEdit?.result ?? ''}><option value=\"\">\u2014</option><option value=\"pass\">{tr('registrationClient.pass')}</option><option value=\"fail\">{tr('registrationClient.fail')}</option><option value=\"advisory\">{tr('registrationClient.advisory')}</option></Select></Field>\n          </div>\n          <Field label={tr('registrationClient.station')}><Input name=\"station\" defaultValue={inspEdit?.station ?? ''} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-66CE6EB5E73F",
+   "desc": "Input at line 125",
+   "then": "            <Field label={tr('registrationClient.result')}><Select name=\"result\" defaultValue={inspEdit?.result ?? ''}><option value=\"\">\u2014</option><option value=\"pass\">{tr('registrationClient.pass')}</option><option value=\"fail\">{tr('registrationClient.fail')}</option><option value=\"advisory\">{tr('registrationClient.advisory')}</option></Select></Field>\n          </div>\n          <Field label={tr('registrationClient.station')}><Input name=\"station\" defaultValue={inspEdit?.station ?? ''} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.inspected')}><Input type=\"date\" name=\"inspected_on\" defaultValue={inspEdit?.inspected_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.stickerExpires')}><Input type=\"date\" name=\"expires_on\" defaultValue={inspEdit?.expires_on ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-F674F7C1AA53",
+   "desc": "Input at line 127",
+   "then": "          <Field label={tr('registrationClient.station')}><Input name=\"station\" defaultValue={inspEdit?.station ?? ''} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.inspected')}><Input type=\"date\" name=\"inspected_on\" defaultValue={inspEdit?.inspected_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.stickerExpires')}><Input type=\"date\" name=\"expires_on\" defaultValue={inspEdit?.expires_on ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-F9F1A00D4765",
+   "desc": "Input at line 128",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('registrationClient.inspected')}><Input type=\"date\" name=\"inspected_on\" defaultValue={inspEdit?.inspected_on ?? ''} /></Field>\n            <Field label={tr('registrationClient.stickerExpires')}><Input type=\"date\" name=\"expires_on\" defaultValue={inspEdit?.expires_on ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setInspOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>"
+  },
+  {
+   "id": "CONTROL-42D7DB95036D",
+   "desc": "Textarea at line 130",
+   "then": "            <Field label={tr('registrationClient.stickerExpires')}><Input type=\"date\" name=\"expires_on\" defaultValue={inspEdit?.expires_on ?? ''} /></Field>\n          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setInspOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-8F3C0E4F497A",
+   "desc": "Button at line 131",
+   "then": "          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setInspOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  },
+  {
+   "id": "CONTROL-7ADBE8BB5AA7",
+   "desc": "Button at line 131",
+   "then": "          </div>\n          <Field label={tr('registrationClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setInspOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('registrationClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  }
+ ]
+}

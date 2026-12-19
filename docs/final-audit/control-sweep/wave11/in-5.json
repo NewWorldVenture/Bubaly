@@ -1,0 +1,70 @@
+{
+ "file": "components/modules/briefing-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DB24F477BC16",
+   "desc": "a at line 144",
+   "then": "            return (\n              <li key={i}>\n                <a href={meta.href}\n                  className=\"grid grid-cols-[6px_20px_minmax(0,1fr)_16px] items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-surface/40 px-3 py-2.5 hover:bg-surface/70 transition-colors group sm:grid-cols-[6px_20px_minmax(0,1fr)_auto_16px]\">\n                  <span className={cn('w-1.5 h-1.5 rounded-full flex-shrink-0', u.dot)} />\n                  <span className=\"text-base flex-shrink-0\">{meta.emoji}</span>"
+  },
+  {
+   "id": "CONTROL-E5135A5A175E",
+   "desc": "Link at line 247",
+   "then": "            return (\n              <li key={item.id} className={cardClass}>\n                <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                <HomeApprovalActions approvalId={rawId} kind={moneyKind} />\n              </li>\n            );"
+  },
+  {
+   "id": "CONTROL-0FE2E4600446",
+   "desc": "Link at line 255",
+   "then": "            return (\n              <li key={item.id} className={cn(cardClass, 'flex-col items-stretch gap-3 sm:flex-row sm:items-center')}>\n                <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-4 hover:opacity-90 focus-ring\">{body}</Link>\n                <div className=\"flex justify-end\"><RecommendationActions id={rawId} /></div>\n              </li>\n            );"
+  },
+  {
+   "id": "CONTROL-FB811CE69A98",
+   "desc": "Link at line 262",
+   "then": "          return (\n            <li key={item.id}>\n              <Link href={item.href} className={cn(cardClass, 'min-h-[44px] hover:bg-elevated focus-ring')}>\n                {body}\n                <div className=\"flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-text\">\n                  {tr(meta.ctaKey)} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />"
+  },
+  {
+   "id": "CONTROL-050032156E76",
+   "desc": "Link at line 273",
+   "then": "      </ul>\n      {more > 0 && (\n        <Link href=\"/home\" className=\"mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-text focus-ring\">\n          {tr('briefing.moreDecisionsOnHome', { count: more })} <ChevronRight className=\"h-3.5 w-3.5\" aria-hidden />\n        </Link>\n      )}"
+  },
+  {
+   "id": "CONTROL-FA0079330784",
+   "desc": "a at line 312",
+   "then": "            {items.map((item) => (\n              <li key={item.id}>\n                <a\n                  href={item.href}\n                  className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface/40 px-3 py-2.5 transition-colors hover:bg-surface/70\"\n                >"
+  },
+  {
+   "id": "CONTROL-C364790F68C2",
+   "desc": "Button at line 346",
+   "then": "      <h2 className=\"text-2xl font-bold text-fg mb-3\">{title}</h2>\n      <p className=\"text-muted max-w-md mb-8\">{desc}</p>\n      <Button onClick={onGenerate} disabled={loading}\n        className=\"bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white px-8 py-3 rounded-xl font-semibold text-base h-auto gap-2\">\n        {loading ? <Loader2 className=\"h-5 w-5 animate-spin\" /> : <Sparkles className=\"h-5 w-5\" />}\n        {loading ? tr('briefingView.generating') : tr('briefingView.generate', { title })}"
+  },
+  {
+   "id": "CONTROL-A5F6F56DA0C3",
+   "desc": "button at line 689",
+   "then": "          <div className=\"text-sm text-muted mt-0.5\">{dayStr}</div>\n        </div>\n        <button onClick={onExit} className=\"flex items-center gap-2 text-muted hover:text-fg transition-colors text-sm px-3 py-2 rounded-lg hover:bg-surface/50\">\n          <X className=\"h-4 w-4\" /> {tr('briefing.exitKitchenMode')}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-31BEC792E150",
+   "desc": "ErrorState at line 877",
+   "then": "  // Kitchen mode renders fullscreen\n  if (tab === 'kitchen') {\n    if (kitchenError) return <ErrorState message={tr('briefingModule.couldNotLoadKitchenMode')} onRetry={refreshKitchen} />;\n    return (\n      <KitchenMode\n        onExit={() => setTab('morning')}"
+  },
+  {
+   "id": "CONTROL-55562BEA75A7",
+   "desc": "KitchenMode at line 879",
+   "then": "    if (kitchenError) return <ErrorState message={tr('briefingModule.couldNotLoadKitchenMode')} onRetry={refreshKitchen} />;\n    return (\n      <KitchenMode\n        onExit={() => setTab('morning')}\n        todayEvents={todayEvents}\n        members={members}"
+  },
+  {
+   "id": "CONTROL-BDDAF245715E",
+   "desc": "Button at line 906",
+   "then": "              <span className=\"text-xs text-muted\">{tr('briefing.generated')} {fmtTime(generatedAt)}</span>\n            )}\n            <Button variant=\"outline\" size=\"sm\"\n              onClick={() => generate(tab as Exclude<TabType, 'kitchen'>)}\n              disabled={loading}\n              className=\"border-border hover:bg-elevated text-fg/80 gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-9D58500DA514",
+   "desc": "button at line 919",
+   "then": "      <div className=\"flex gap-1 bg-surface/50 rounded-xl p-1 border border-border w-fit flex-wrap\">\n        {TABS.map(t => (\n          <button key={t.id} onClick={() => setTab(t.id)}\n            className={cn(\n              'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap',\n              tab === t.id ? 'bg-violet-600 text-white shadow-lg' : 'text-muted hover:text-white hover:bg-surface/50',"
+  },
+  {
+   "id": "CONTROL-66D767C983D2",
+   "desc": "GenerateCTA at line 936",
+   "then": "      {/* Content area */}\n      {!currentBriefing ? (\n        <GenerateCTA onGenerate={() => generate(tab as Exclude<TabType, 'kitchen'>)} loading={loading} type={tab} />\n      ) : (\n        <div>\n          {/* Greeting banner */}"
+  }
+ ]
+}

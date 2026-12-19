@@ -1,0 +1,120 @@
+{
+ "file": "components/modules/voting-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3D89BD18E8C4",
+   "desc": "ErrorState at line 156",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('votingModule.couldNotLoadFamilyVoting')} onRetry={refresh} />;\n  const all = polls ?? [];\n  const budgetRows = budgets ?? [];\n"
+  },
+  {
+   "id": "CONTROL-E1747B732CB6",
+   "desc": "Button at line 169",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"votes\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {tr('voting.newPoll')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-DBB709D69E04",
+   "desc": "button at line 224",
+   "then": "              </div>\n              <div className=\"flex shrink-0 items-center gap-2 text-xs\">\n                <button onClick={() => setStatus(p.id, closed ? 'open' : 'closed')} className=\"text-muted hover:text-fg hover:underline\">{closed ? 'Reopen' : 'Close'}</button>\n                <button onClick={() => remove(p.id)} className=\"text-muted hover:text-danger\" aria-label={tr('voting.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-2691F4C6DA25",
+   "desc": "button at line 225",
+   "then": "              <div className=\"flex shrink-0 items-center gap-2 text-xs\">\n                <button onClick={() => setStatus(p.id, closed ? 'open' : 'closed')} className=\"text-muted hover:text-fg hover:underline\">{closed ? 'Reopen' : 'Close'}</button>\n                <button onClick={() => remove(p.id)} className=\"text-muted hover:text-danger\" aria-label={tr('voting.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>\n"
+  },
+  {
+   "id": "CONTROL-04601765C864",
+   "desc": "button at line 274",
+   "then": "                const isRec = consensus.recommendation?.id === t.optionId;\n                return (\n                  <button\n                    key={t.optionId}\n                    onClick={() => !closed && vote(p, t.optionId)}\n                    disabled={closed}"
+  },
+  {
+   "id": "CONTROL-B5E1CC51C907",
+   "desc": "Modal at line 312",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('voting.newPoll')}>\n          <form onSubmit={createPoll} className=\"space-y-3\">\n            <Field label={tr('voting.question')}>{(id) => <Input id={id} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>\n            <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E1203A860F55",
+   "desc": "form at line 313",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('voting.newPoll')}>\n          <form onSubmit={createPoll} className=\"space-y-3\">\n            <Field label={tr('voting.question')}>{(id) => <Input id={id} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>\n            <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-CA769B8EC1B7",
+   "desc": "Input at line 314",
+   "then": "        <Modal open onClose={() => setForm(null)} title={tr('voting.newPoll')}>\n          <form onSubmit={createPoll} className=\"space-y-3\">\n            <Field label={tr('voting.question')}>{(id) => <Input id={id} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>\n            <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-650B3DB2F277",
+   "desc": "Textarea at line 315",
+   "then": "          <form onSubmit={createPoll} className=\"space-y-3\">\n            <Field label={tr('voting.question')}>{(id) => <Input id={id} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>\n            <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>\n              <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value=\"single\">{tr('voting.singleChoice')}</option><option value=\"multi\">{tr('voting.multipleChoice')}</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-786947F95EC8",
+   "desc": "Select at line 317",
+   "then": "            <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>\n              <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value=\"single\">{tr('voting.singleChoice')}</option><option value=\"multi\">{tr('voting.multipleChoice')}</option></Select>}</Field>\n              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>\n              <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-3C0C1EF36778",
+   "desc": "Select at line 318",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>\n              <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value=\"single\">{tr('voting.singleChoice')}</option><option value=\"multi\">{tr('voting.multipleChoice')}</option></Select>}</Field>\n              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>\n              <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>\n            </div>"
+  },
+  {
+   "id": "CONTROL-1FF24174CB80",
+   "desc": "Input at line 319",
+   "then": "              <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{Object.entries(CATEGORY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>\n              <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value=\"single\">{tr('voting.singleChoice')}</option><option value=\"multi\">{tr('voting.multipleChoice')}</option></Select>}</Field>\n              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>\n              <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>\n            </div>\n            <Field label={tr('voting.requiredTagsOptionalCommaSeparated')}>{(id) => <Input id={id} value={form.required_tags} onChange={(e) => setForm({ ...form, required_tags: e.target.value })} placeholder={tr('voting.vegetarianGlutenFree')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-46FBB2069C97",
+   "desc": "Input at line 320",
+   "then": "              <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value=\"single\">{tr('voting.singleChoice')}</option><option value=\"multi\">{tr('voting.multipleChoice')}</option></Select>}</Field>\n              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>\n              <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>\n            </div>\n            <Field label={tr('voting.requiredTagsOptionalCommaSeparated')}>{(id) => <Input id={id} value={form.required_tags} onChange={(e) => setForm({ ...form, required_tags: e.target.value })} placeholder={tr('voting.vegetarianGlutenFree')} />}</Field>\n            {(vacations ?? []).length > 0 && ("
+  },
+  {
+   "id": "CONTROL-C33BF60D687E",
+   "desc": "Input at line 322",
+   "then": "              <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>\n            </div>\n            <Field label={tr('voting.requiredTagsOptionalCommaSeparated')}>{(id) => <Input id={id} value={form.required_tags} onChange={(e) => setForm({ ...form, required_tags: e.target.value })} placeholder={tr('voting.vegetarianGlutenFree')} />}</Field>\n            {(vacations ?? []).length > 0 && (\n              <Field label={tr('voting.linkToATripOptional')}>{(id) => <Select id={id} value={form.vacation_id} onChange={(e) => setForm({ ...form, vacation_id: e.target.value })}><option value=\"\">{tr('voting.none')}</option>{(vacations ?? []).map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}</Select>}</Field>\n            )}"
+  },
+  {
+   "id": "CONTROL-79BE16CAA1AD",
+   "desc": "Select at line 324",
+   "then": "            <Field label={tr('voting.requiredTagsOptionalCommaSeparated')}>{(id) => <Input id={id} value={form.required_tags} onChange={(e) => setForm({ ...form, required_tags: e.target.value })} placeholder={tr('voting.vegetarianGlutenFree')} />}</Field>\n            {(vacations ?? []).length > 0 && (\n              <Field label={tr('voting.linkToATripOptional')}>{(id) => <Select id={id} value={form.vacation_id} onChange={(e) => setForm({ ...form, vacation_id: e.target.value })}><option value=\"\">{tr('voting.none')}</option>{(vacations ?? []).map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}</Select>}</Field>\n            )}\n            <Field label={tr('voting.options')}>\n              {() => ("
+  },
+  {
+   "id": "CONTROL-ABD0C9799075",
+   "desc": "Input at line 332",
+   "then": "                    <div key={i} className=\"rounded-lg border border-border p-2\">\n                      <div className=\"flex gap-2\">\n                        <Input value={opt.label} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], label: e.target.value }; setForm({ ...form, options: o }); }} placeholder={`Option ${i + 1}`} />\n                        {form.options.length > 2 && <button type=\"button\" onClick={() => setForm({ ...form, options: form.options.filter((_, j) => j !== i) })} className=\"text-muted hover:text-danger\" aria-label={tr('voting.removeOption')}><Trash2 className=\"h-4 w-4\" /></button>}\n                      </div>\n                      <div className=\"mt-2 grid grid-cols-3 gap-2\">"
+  },
+  {
+   "id": "CONTROL-C7FEC424A74D",
+   "desc": "button at line 333",
+   "then": "                      <div className=\"flex gap-2\">\n                        <Input value={opt.label} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], label: e.target.value }; setForm({ ...form, options: o }); }} placeholder={`Option ${i + 1}`} />\n                        {form.options.length > 2 && <button type=\"button\" onClick={() => setForm({ ...form, options: form.options.filter((_, j) => j !== i) })} className=\"text-muted hover:text-danger\" aria-label={tr('voting.removeOption')}><Trash2 className=\"h-4 w-4\" /></button>}\n                      </div>\n                      <div className=\"mt-2 grid grid-cols-3 gap-2\">\n                        <Input type=\"number\" min=\"0\" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={`Option ${i + 1} cost`} />"
+  },
+  {
+   "id": "CONTROL-784F62068293",
+   "desc": "Input at line 336",
+   "then": "                      </div>\n                      <div className=\"mt-2 grid grid-cols-3 gap-2\">\n                        <Input type=\"number\" min=\"0\" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={`Option ${i + 1} cost`} />\n                        <Input type=\"number\" min=\"0\" value={opt.travel} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], travel: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.travelMin')} aria-label={`Option ${i + 1} travel`} />\n                        <Input value={opt.tags} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], tags: e.target.value }; setForm({ ...form, options: o }); }} placeholder=\"tags\" aria-label={`Option ${i + 1} tags`} />\n                      </div>"
+  },
+  {
+   "id": "CONTROL-1C8A1F68032E",
+   "desc": "Input at line 337",
+   "then": "                      <div className=\"mt-2 grid grid-cols-3 gap-2\">\n                        <Input type=\"number\" min=\"0\" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={`Option ${i + 1} cost`} />\n                        <Input type=\"number\" min=\"0\" value={opt.travel} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], travel: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.travelMin')} aria-label={`Option ${i + 1} travel`} />\n                        <Input value={opt.tags} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], tags: e.target.value }; setForm({ ...form, options: o }); }} placeholder=\"tags\" aria-label={`Option ${i + 1} tags`} />\n                      </div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-053E71F77957",
+   "desc": "Input at line 338",
+   "then": "                        <Input type=\"number\" min=\"0\" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={`Option ${i + 1} cost`} />\n                        <Input type=\"number\" min=\"0\" value={opt.travel} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], travel: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.travelMin')} aria-label={`Option ${i + 1} travel`} />\n                        <Input value={opt.tags} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], tags: e.target.value }; setForm({ ...form, options: o }); }} placeholder=\"tags\" aria-label={`Option ${i + 1} tags`} />\n                      </div>\n                    </div>\n                  ))}"
+  },
+  {
+   "id": "CONTROL-B6DAF82D973F",
+   "desc": "button at line 342",
+   "then": "                    </div>\n                  ))}\n                  <button type=\"button\" onClick={() => setForm({ ...form, options: [...form.options, blankOption()] })} className=\"text-xs font-semibold text-brand-text\">{tr('voting.addOption')}</button>\n                </div>\n              )}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-E4DF89EB0AEA",
+   "desc": "Button at line 347",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('voting.cancel')}</Button>\n              <Button type=\"submit\">{tr('voting.createPoll')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-4640F47775FB",
+   "desc": "Button at line 348",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('voting.cancel')}</Button>\n              <Button type=\"submit\">{tr('voting.createPoll')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

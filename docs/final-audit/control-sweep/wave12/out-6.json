@@ -1,0 +1,104 @@
+{
+ "file": "components/modules/announcements-module.tsx",
+ "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-54EE0FB83BBA",
+   "status": "defect",
+   "it": "CONTROL-54EE0FB83BBA the New button opens the compose dialog for a parent and is not offered to a child",
+   "note": "Opens the dialog for a parent, absent for a child (driven and asserted). Its label 'New' is hard-coded English, not translated (minor, not fixed)."
+  },
+  {
+   "id": "CONTROL-848200E2315A",
+   "status": "covered",
+   "it": "CONTROL-848200E2315A a failed read shows the error with a retry that re-reads announcements and read receipts",
+   "note": "Retry re-reads both lists; alert gone, list shown."
+  },
+  {
+   "id": "CONTROL-D0EFA36AB737",
+   "status": "defect",
+   "it": "CONTROL-D0EFA36AB737 the pin button pins an unpinned announcement and unpins a pinned one, and reports a failed or refused change",
+   "note": "Writes is_pinned and reports error/zero-row; but the screen never re-reads, so the pin icon and pinned-first order stay stale (family_announcements is not in the realtime publication)."
+  },
+  {
+   "id": "CONTROL-F1747A905880",
+   "status": "defect",
+   "it": "CONTROL-F1747A905880 the delete button asks first, keeps the announcement on a decline and removes it on a confirm",
+   "note": "Confirms first and deletes the row, but the deleted announcement stays on screen until a reload."
+  },
+  {
+   "id": "CONTROL-931FBE8E7D9B",
+   "status": "covered",
+   "it": "CONTROL-931FBE8E7D9B the dialog closes from its own close control without posting",
+   "note": "Modal onClose invoked; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-8CAA72E13206",
+   "status": "defect",
+   "it": "CONTROL-8CAA72E13206 submitting the form posts the announcement for the family, toasts, and closes and clears the dialog",
+   "note": "Insert, toast, close, clear and failure path all asserted; but the posted announcement does not appear in the list until a reload."
+  },
+  {
+   "id": "CONTROL-31F8357AE2B1",
+   "status": "covered",
+   "it": "CONTROL-31F8357AE2B1 the Title field is required, and a blank or spaces-only title posts nothing",
+   "note": "Located by label; required; blank posts nothing; typed title stored."
+  },
+  {
+   "id": "CONTROL-185CD584BDA6",
+   "status": "covered",
+   "it": "CONTROL-185CD584BDA6 the Details field carries a multi-line body into the post",
+   "note": "Located by label; multi-line body stored."
+  },
+  {
+   "id": "CONTROL-6ED4C042A613",
+   "status": "covered",
+   "it": "CONTROL-6ED4C042A613 CONTROL-2791357196C6 the Pin to top label wraps the checkbox that posts the announcement pinned",
+   "note": "Label text 'Pin to top' wraps the checkbox (its accessible name)."
+  },
+  {
+   "id": "CONTROL-2791357196C6",
+   "status": "covered",
+   "it": "CONTROL-6ED4C042A613 CONTROL-2791357196C6 the Pin to top label wraps the checkbox that posts the announcement pinned",
+   "note": "Ticked checkbox posts is_pinned true."
+  },
+  {
+   "id": "CONTROL-1D2B225883B4",
+   "status": "covered",
+   "it": "CONTROL-1D2B225883B4 Cancel is a plain button that closes the dialog without posting",
+   "note": "type=button; closes; no write."
+  },
+  {
+   "id": "CONTROL-D2509007358F",
+   "status": "covered",
+   "it": "CONTROL-D2509007358F Post is the form's submit button, shows a pending state while posting, and is released after",
+   "note": "type=submit; disabled/loading while posting; released after."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Posting, pinning/unpinning and deleting an announcement never update the list on screen: the new post does not appear, the pin icon and order do not change, and a deleted announcement stays until a reload.",
+   "evidence": "components/modules/announcements-module.tsx post/togglePin/remove write family_announcements but never call refreshAnnouncements; family_announcements is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so no realtime event re-reads it."
+  },
+  {
+   "summary": "The board never records that the viewer has read an announcement, and the 'x/y read' count never shows it: the auto-mark upsert is never sent.",
+   "evidence": "The auto-mark effect did `void supabase.from('announcement_reads').upsert(...)`; a supabase-js query builder only executes when awaited/then'd, so no row was written (reproduced: announcement_reads stayed without member-1). announcement_reads is also not in REALTIME_TABLES and refreshReads was never called."
+  },
+  {
+   "summary": "Hard-coded English on screen: the 'New' button label, the 'Family' author fallback and the 'read' suffix in the read count.",
+   "evidence": "announcements-module.tsx lines 151, 182, 183."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Posting, pinning/unpinning and deleting now re-read the list, so the board shows the change at once.",
+   "commit": "0a6162df8ba6aa7f960ded789480a1d0d90a441e"
+  },
+  {
+   "summary": "The auto-mark-as-read upsert is now actually sent and the read count re-read after it lands (guarded against loops).",
+   "commit": "0a6162df8ba6aa7f960ded789480a1d0d90a441e"
+  }
+ ]
+}

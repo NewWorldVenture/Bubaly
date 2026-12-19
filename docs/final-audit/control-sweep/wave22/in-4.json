@@ -1,0 +1,25 @@
+{
+ "file": "components/ai/cards/index.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-85899B2C44E4",
+   "desc": "Link at line 69",
+   "then": "        {aside}\n        {href && (\n          <Link\n            href={href}\n            className=\"focus-ring coarse:min-h-11 inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2 py-1 text-xs font-semibold text-brand-text hover:bg-elevated\"\n            aria-label={`${hrefLabel}: ${title}`}"
+  },
+  {
+   "id": "CONTROL-2185ABEBB5A9",
+   "desc": "MealPlanCardView at line 113",
+   "then": "export function ResultCardView({ card, compact = false, canDecide = false, onAsk, className }: ResultCardViewProps) {\n  switch (card.kind) {\n    case 'meal_plan': return <MealPlanCardView card={card} compact={compact} onAsk={onAsk} className={className} />;\n    case 'calendar_conflict': return <CalendarConflictCardView card={card} compact={compact} onAsk={onAsk} className={className} />;\n    case 'budget_analysis': return <BudgetAnalysisCardView card={card} compact={compact} className={className} />;\n    case 'vacation_prep': return <VacationPrepCardView card={card} compact={compact} className={className} />;"
+  },
+  {
+   "id": "CONTROL-1C6F307E480A",
+   "desc": "CalendarConflictCardView at line 114",
+   "then": "  switch (card.kind) {\n    case 'meal_plan': return <MealPlanCardView card={card} compact={compact} onAsk={onAsk} className={className} />;\n    case 'calendar_conflict': return <CalendarConflictCardView card={card} compact={compact} onAsk={onAsk} className={className} />;\n    case 'budget_analysis': return <BudgetAnalysisCardView card={card} compact={compact} className={className} />;\n    case 'vacation_prep': return <VacationPrepCardView card={card} compact={compact} className={className} />;\n    case 'task_group': return <TaskGroupCardView card={card} compact={compact} className={className} />;"
+  },
+  {
+   "id": "CONTROL-6BF202331D42",
+   "desc": "button at line 149",
+   "then": "      {message}\n      {onRetry && (\n        <button type=\"button\" onClick={onRetry} className=\"focus-ring coarse:min-h-11 ml-2 font-medium underline\">{t('index.tryAgain')}</button>\n      )}\n    </div>\n  );"
+  }
+ ]
+}

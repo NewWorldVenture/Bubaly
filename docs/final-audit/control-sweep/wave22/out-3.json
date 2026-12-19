@@ -1,0 +1,60 @@
+{
+ "file": "components/ai/ai-insight.tsx",
+ "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3A173916550F",
+   "status": "covered",
+   "it": "CONTROL-3A173916550F the sparkle button is named for its kind, shows the label override, and opens the modal with a cleared slate",
+   "note": "Also driven in the icon-only and auto-generate its. Minor a11y: aria-label is always meta.label, so a label override (e.g. billing 'View insights') gives an accessible name that does not contain the visible text."
+  },
+  {
+   "id": "CONTROL-7410A6BA6156",
+   "status": "covered",
+   "it": "CONTROL-7410A6BA6156 the modal closes through its own onClose and reopens without the last answer",
+   "note": "Modal's own onClose invoked; dialog gone; reopen clears the answer. Closing mid-request let the old reply land after reopening (recorded defect)."
+  },
+  {
+   "id": "CONTROL-5F2CD79E7A14",
+   "status": "covered",
+   "it": "CONTROL-5F2CD79E7A14 the Focus field is labelled, takes a typed question, and sends it trimmed",
+   "note": "Located by its 'Focus (optional)' label; the textarea has no name (not a form field), so id/placeholder/value asserted and the typed non-default value checked in the POST body."
+  },
+  {
+   "id": "CONTROL-3F1579B1B3E0",
+   "status": "defect",
+   "it": "CONTROL-3F1579B1B3E0 Generate is disabled and says Thinking while the route works, then shows the answer and offers Regenerate",
+   "note": "Pending/disabled, answer, Regenerate, route error and network error all covered. Defect: a non-JSON error reply (e.g. a 504 timeout page) is reported as 'Network error' instead of the unavailable message. 'Thinking\u2026', 'Generate', 'Regenerate' are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A failed reply that is not JSON (gateway timeout/HTML 5xx) shows 'Network error. Please try again.' though the request reached the server; the route's failure is lost.",
+   "evidence": "components/ai/ai-insight.tsx run(): `const json = await res.json()` throws before `if (!res.ok)`, falling into the catch that sets aiInsight.networkErrorPleaseTryAgain."
+  },
+  {
+   "summary": "A request still running when the modal is closed lands after the modal is reopened: its answer (for a question no longer shown) or error appears, and for no-question kinds its finally clears the loading state of the new request.",
+   "evidence": "run() has no request identity; openModal() resets answer/question but not the in-flight request, and loading is never reset on reopen."
+  },
+  {
+   "summary": "Hard-coded English in the Generate button: 'Thinking\u2026', 'Generate', 'Regenerate'.",
+   "evidence": "components/ai/ai-insight.tsx line 99."
+  },
+  {
+   "summary": "Accessible name of the trigger ignores the visible label override (label-in-name).",
+   "evidence": "aria-label={meta.label} on the trigger even when `label` is passed (billing-module passes 'View insights', documents-module 'Ask AI')."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A failed reply that is not JSON now shows 'AI is unavailable right now.' instead of 'Network error'.",
+   "commit": "2ceeb6a0b"
+  },
+  {
+   "summary": "A reply to a request started before the modal was closed and reopened is dropped, and no longer clears the newer request's loading state.",
+   "commit": "2ceeb6a0b"
+  }
+ ]
+}

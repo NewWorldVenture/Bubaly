@@ -1,0 +1,144 @@
+{
+ "close": [
+  [
+   "CONTROL-44F4EFDCF57C",
+   "tests/the-assistant-result-pane-shows-each-turns-cards-newest-first-and-lets-a-member-act-on-them.test.ts"
+  ],
+  [
+   "CONTROL-878B640375A5",
+   "tests/the-assistant-result-pane-shows-each-turns-cards-newest-first-and-lets-a-member-act-on-them.test.ts"
+  ],
+  [
+   "CONTROL-239DE0AEEB9C",
+   "tests/the-module-page-shell-links-a-stat-tile-and-a-section-cards-view-all-to-their-pages.test.ts"
+  ],
+  [
+   "CONTROL-CC09276C32F5",
+   "tests/the-module-page-shell-links-a-stat-tile-and-a-section-cards-view-all-to-their-pages.test.ts"
+  ],
+  [
+   "CONTROL-6FA73F9BCE69",
+   "tests/the-homepage-decisions-band-says-what-bubaly-does-alone-and-links-to-the-trust-center-and-the-ai-demo.test.ts"
+  ],
+  [
+   "CONTROL-0BC2AA067DB0",
+   "tests/the-homepage-decisions-band-says-what-bubaly-does-alone-and-links-to-the-trust-center-and-the-ai-demo.test.ts"
+  ],
+  [
+   "CONTROL-AE2149913E9E",
+   "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts"
+  ],
+  [
+   "CONTROL-E83F6F1990BD",
+   "tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts"
+  ],
+  [
+   "CONTROL-ACB84FF39899",
+   "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-00E65114B76D",
+   {
+    "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "Finds the real 'Post an Item' link by name, asserts href '/marketplace/browse?post=1' and that it sits outside the section nav; the modal opening itself is only backed by an existsSync check, but app/(app)/marketplace/browse/page.tsx does read params.post to set autoOpenPost, so the asserted href is the correct behaviour."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The link's href '/marketplace/browse?post=1' and its place outside the nav are asserted exactly, but the title's claim that it opens the post modal rests only on existsSync('app/(app)/marketplace/browse/page.tsx'), which stays green even if the browse page stopped reading ?post."
+    }
+   }
+  ],
+  [
+   "CONTROL-2201592084D7",
+   {
+    "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The narrowing itself is driven by clicking each of the four real buttons and asserted strongly (list contents, month grouping, tiles unchanged), but the test locks in the defects that the labels are raw untranslated keys ('all', 'income' ...) and that the selected filter shows only as a CSS class with no aria-pressed, so assistive tech gets no selected state and the test would stay green if those were never fixed."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The filter buttons are raw <button> elements in PaymentsView, not harness stubs, so click() calls the component's own setFilter; each step asserts an exact non-empty list by toEqual and the selected style, so a broken filter would fail the test."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-3CC91E175C42",
+   {
+    "test": "tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts",
+    "status": "defect",
+    "note": "Tab button (SegmentedControl, current line 62) is driven: type=button, role=tab, aria-selected/aria-controls, click calls onChange with its own pane for all three tabs, '{count} new' badge only on non-zero counts. Defect: its visible label/accessible name comes from WORKSPACE_PANES label 'Chat'/'Plan'/'Context', hard-coded English, never passed through t(); the test asserts the name is present but not that English is correct. Not fixed (pure hard-coded-English)."
+   }
+  ],
+  [
+   "CONTROL-C7E800EC43A0",
+   {
+    "test": "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts",
+    "status": "defect",
+    "note": "Named, calls deleteSavedSearchAction(id), refreshes, toasts errors, disabled while pending; but deletes on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-16C146860E01",
+   {
+    "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+    "status": "defect",
+    "note": "Accept (line 69) drives marketplace_accept_offer with the row's id, removes the row, toasts and refreshes; pending/busy and refused paths also covered. Defects: it hands the item off on one tap with no confirmation, and the other offers the RPC just declined stay on screen as live Accept/Decline rows."
+   }
+  ],
+  [
+   "CONTROL-65175BA20541",
+   {
+    "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+    "status": "defect",
+    "note": "Decline X (line 71) is named \"Decline {name}'s offer\", drives marketplace_decline_offer for that row only and removes it; refused path covered. Defect: an irreversible decline of someone's offer on one tap of a bare icon with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-5829CBD787D5",
+   {
+    "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+    "status": "defect",
+    "note": "Got it (aria-label Mark as connected) located per row, type=button, calls setMatchStatusAction(id,'actioned'), row hidden, count drops, all row buttons disabled while pending, success toast; refusal restores the row with the server error (separate it). Defect: a rejected action (never reaches the server) is not caught, so the row stays hidden and no error is toasted (the rejection goes to the error boundary). Also hard-coded English success toast and the accessible name does not contain the visible text."
+   }
+  ],
+  [
+   "CONTROL-B16D4CB9E454",
+   {
+    "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+    "status": "defect",
+    "note": "Icon-only Dismiss (aria-label Dismiss match) located per row, type=button, calls setMatchStatusAction(id,'dismissed'), row hidden, success toast; dismissing the last match removes the strip; refusal restores the row with the server error. Same uncaught-rejection defect and hard-coded English toast."
+   }
+  ],
+  [
+   "CONTROL-C24F3F77AC31",
+   {
+    "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+    "status": "defect",
+    "note": "The section Link (one per ITEMS entry). Names, hrefs and route existence covered by 'CONTROL-C24F3F77AC31 each section link is named in the reader language and goes to its own route'; highlighting covered for home, browse, kind filters, nested pages and shared dashboard surfaces. Defect: on /marketplace/store both My Store and My Listings are highlighted, and the highlighted link carries no aria-current."
+   }
+  ],
+  [
+   "CONTROL-162B92E83533",
+   {
+    "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+    "status": "defect",
+    "note": "Now at line 163. Name/category search, case-insensitivity, combination with a filter and the no-match empty state are covered. Defect: the search ignores the merchant, which is the name the row actually shows (t.merchant || t.name)."
+   }
+  ],
+  [
+   "CONTROL-CC3EFA1EA6E6",
+   {
+    "test": "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts",
+    "status": "defect",
+    "note": "Now line 131, gated by canSchedule. Happy path covered by 'schedules that asset's tasks and says how many it added'. A refused schedule is shown in the success (green) style, so a failure reads as a success. Pending state not observable (harness useTransition is always idle)."
+   }
+  ]
+ ]
+}

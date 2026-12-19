@@ -1,0 +1,78 @@
+[
+ {
+  "file": "components/marketplace/offer-inbox.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-16C146860E01",
+    "file": "components/marketplace/offer-inbox.tsx",
+    "control": "Button at line 69",
+    "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+    "defect": "Accept (line 69) drives marketplace_accept_offer with the row's id, removes the row, toasts and refreshes; pending/busy and refused paths also covered. Defects: it hands the item off on one tap with no confirmation, and the other offers the RPC just declined stay on screen as live Accept/Decline rows."
+   },
+   {
+    "id": "CONTROL-65175BA20541",
+    "file": "components/marketplace/offer-inbox.tsx",
+    "control": "button at line 71",
+    "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+    "defect": "Decline X (line 71) is named \"Decline {name}'s offer\", drives marketplace_decline_offer for that row only and removes it; refused path covered. Defect: an irreversible decline of someone's offer on one tap of a bare icon with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/order-controls.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-B83B01ED5AFF",
+    "file": "components/marketplace/order-controls.tsx",
+    "control": "button at line 39",
+    "test": "tests/the-orders-page-moves-an-exchange-to-its-next-step-and-takes-a-review-once-it-is-done.test.ts",
+    "defect": "Now lines 46-59. Confirm and Start driven: setOrderStatusAction(orderId, step) called, success toast and refusal error toast asserted; per-role filtering asserted in a sibling it. Defect: the Cancel step cancels the order (and its pickup and calendar event) on one tap with no confirmation. Pending/disabled state not observable (harness useTransition is never pending). Step labels and the success toast are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/photo-upload.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8D4702589428",
+    "file": "components/marketplace/photo-upload.tsx",
+    "control": "button at line 91",
+    "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+    "defect": "Remove of an own upload, a refused delete and a pasted link are covered (3 its). Defects: on a listing being EDITED, Remove derives a path from the saved photo_url and deletes the live listing's stored photo at once, before Save, so Cancel leaves the listing pointing at a deleted image; and it deletes on one tap with no confirmation."
+   },
+   {
+    "id": "CONTROL-9839E0D3BAB7",
+    "file": "components/marketplace/photo-upload.tsx",
+    "control": "input at line 124",
+    "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+    "defect": "Pasting a whole URL works. Defect: typing one character makes value non-empty, which unmounts the URL field and shows a broken preview of that character, so a URL cannot be typed. Field has only a placeholder, no label (minor)."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/quick-post.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-56F78D9A9362",
+    "file": "components/marketplace/quick-post.tsx",
+    "control": "input at line 155",
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "defect": "Input now at line 176; typed into and its value drives the draft. Defect (minor, not fixed): it has no label or aria-label, only a hard-coded English placeholder, so its accessible name is untranslated placeholder text."
+   },
+   {
+    "id": "CONTROL-2A8A914C8C6F",
+    "file": "components/marketplace/quick-post.tsx",
+    "control": "select at line 213",
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "defect": "good -> fair saved; empty choice saves null. Defect (minor, not fixed): the empty option's text 'Condition\u2026' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-B2ACAFF06B06",
+    "file": "components/marketplace/quick-post.tsx",
+    "control": "button at line 259",
+    "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+    "defect": "Insert with every field, pending disables both buttons, 'Posted in 12s' toast, box resets; failure toast keeps the draft (second it: 'CONTROL-B2ACAFF06B06 Post now says what went wrong when the save fails, and keeps the draft to try again'). Defects: the page is not refreshed after a post, and a failed post deletes the uploaded photo but keeps it on screen and saves its dead URL on retry."
+   }
+  ]
+ }
+]

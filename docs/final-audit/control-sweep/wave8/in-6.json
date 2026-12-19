@@ -1,0 +1,100 @@
+{
+ "file": "components/dashboard/family-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5525E6D2B456",
+   "desc": "Link at line 38",
+   "then": "}) {\n  return (\n    <Link href={href} className=\"flex flex-col rounded-2xl border border-border bg-surface/40 p-5 transition hover:bg-elevated\">\n      <div className=\"flex items-center gap-3\">\n        <div className={cn('grid h-11 w-11 place-items-center rounded-xl', bg)}>\n          <Icon className=\"h-5 w-5 text-fg\" />"
+  },
+  {
+   "id": "CONTROL-E8A30DD6BFC1",
+   "desc": "Link at line 188",
+   "then": "          { href: '/display', label: 'Kitchen Display', desc: 'Full-screen kiosk', icon: Monitor, bg: 'bg-rose-500' },\n        ].map((t) => (\n          <Link key={t.href} href={t.href} className=\"group flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:bg-elevated\">\n            <div className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', t.bg)}>\n              <t.icon className=\"h-5 w-5 text-fg\" />\n            </div>"
+  },
+  {
+   "id": "CONTROL-CBC6F6B2B25F",
+   "desc": "Link at line 206",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('familyDashboard.todaysSchedule')}</h2>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewCalendar')}</Link>\n          </div>\n          {todayEvents && todayEvents.length > 0 ? (\n            <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-ECA5E2927457",
+   "desc": "Link at line 234",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/calendar\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">\n            {tr('familyDashboard.viewFullCalendar')} <ChevronRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-AA4B6D02D8DF",
+   "desc": "Link at line 243",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('familyDashboard.upcomingEvents')}</h2>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewAll')}</Link>\n          </div>\n          {upcomingEvents && upcomingEvents.length > 0 ? (\n            <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-0A13F3F51599",
+   "desc": "Link at line 271",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/calendar\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">\n            {tr('familyDashboard.viewFullCalendar')} <ChevronRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-EC8392BC55F6",
+   "desc": "Link at line 302",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/assistant\" className=\"mt-4 flex h-10 w-full items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-violet-600 text-sm font-bold shadow-glow\">\n            {tr('familyDashboard.askAnything')}\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-FEBD35759A01",
+   "desc": "Link at line 312",
+   "then": "        <div className=\"mb-4 flex items-center justify-between\">\n          <h2 className=\"font-semibold\">{tr('familyDashboard.mealsThisWeek')}</h2>\n          <Link href=\"/dashboard/meals\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewMealPlan')}</Link>\n        </div>\n        <div className=\"grid grid-cols-7 gap-2\">\n          {DAYS.map((day, i) => {"
+  },
+  {
+   "id": "CONTROL-3434A12E5075",
+   "desc": "Link at line 321",
+   "then": "            return (\n              <div key={day} className=\"flex flex-col items-center gap-1.5\">\n                <Link href=\"/dashboard/meals\" className={cn(\n                  'flex h-14 w-full flex-col items-center justify-center rounded-xl text-2xl transition hover:bg-elevated',\n                  name ? 'bg-elevated' : 'border border-dashed border-border'\n                )}>"
+  },
+  {
+   "id": "CONTROL-7A19F9E50DE1",
+   "desc": "Link at line 333",
+   "then": "          })}\n        </div>\n        <Link href=\"/dashboard/grocery\" className=\"mt-4 flex items-center gap-2 text-xs text-muted hover:text-fg/80\">\n          <ShoppingCart className=\"h-3.5 w-3.5\" /> {tr('familyDashboard.addToGroceryList')}\n        </Link>\n      </div>"
+  },
+  {
+   "id": "CONTROL-2862A0CA48CC",
+   "desc": "Link at line 344",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('familyDashboard.choresProgress')}</h2>\n            <Link href=\"/dashboard/chores\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewAll')}</Link>\n          </div>\n          <div className=\"flex items-center gap-8\">\n            <div className=\"relative h-32 w-32 shrink-0\">"
+  },
+  {
+   "id": "CONTROL-D636F1FFDFF1",
+   "desc": "Link at line 379",
+   "then": "            </div>\n          </div>\n          <Link href=\"/dashboard/chores\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">\n            {tr('familyDashboard.viewChores')} <ChevronRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-632618BAE908",
+   "desc": "Link at line 405",
+   "then": "              <ShoppingCart className=\"h-8 w-8 text-muted/30\" />\n              <p className=\"mt-2 text-sm text-muted/60\">{tr('familyDashboard.groceryListIsEmpty')}</p>\n              <Link href=\"/dashboard/grocery\" className=\"mt-2 text-xs font-semibold text-brand-text\">{tr('familyDashboard.addItems')}</Link>\n            </div>\n          )}\n          <Link href=\"/dashboard/grocery\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">"
+  },
+  {
+   "id": "CONTROL-BA1035CCD962",
+   "desc": "Link at line 408",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/grocery\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">\n            {tr('familyDashboard.viewFullList')} <ChevronRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-EEFF04235D35",
+   "desc": "Link at line 420",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('familyDashboard.tasksDue')}</h2>\n            <Link href=\"/dashboard/chores\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewAll')}</Link>\n          </div>\n          {dueTasks && dueTasks.length > 0 ? (\n            <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-C6C7FFD80024",
+   "desc": "Link at line 453",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/chores\" className=\"mt-4 flex items-center gap-1 text-xs text-muted hover:text-fg/80\">\n            {tr('familyDashboard.viewAllTasks')} <ChevronRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-30E2EC6060AF",
+   "desc": "Link at line 462",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('familyDashboard.recentActivity')}</h2>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.viewAll')}</Link>\n          </div>\n          <ul className=\"space-y-3\">\n            {(todayEvents ?? []).slice(0, 3).map((e, i) => ("
+  },
+  {
+   "id": "CONTROL-27BD105231FD",
+   "desc": "Link at line 496",
+   "then": "            <h2 className=\"font-semibold\">{tr('familyDashboard.familyMembers')}</h2>\n            {isManager(ctx.active.role) && (\n              <Link href=\"/dashboard/settings#members\" className=\"text-xs font-semibold text-brand-text\">{tr('familyDashboard.manage')}</Link>\n            )}\n          </div>\n          <ul className=\"space-y-2.5\">"
+  },
+  {
+   "id": "CONTROL-8FFB97A8934A",
+   "desc": "Link at line 513",
+   "then": "          </ul>\n          {isManager(ctx.active.role) && (\n            <Link href=\"/dashboard/settings#members\" className=\"mt-4 flex items-center gap-2 text-xs font-medium text-brand-text hover:text-violet-200\">\n              <Users className=\"h-3.5 w-3.5\" /> {tr('familyDashboard.inviteAFamilyMember')}\n            </Link>\n          )}"
+  }
+ ]
+}

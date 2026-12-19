@@ -1,0 +1,120 @@
+[
+ {
+  "component": "components/capture/document-link-capture.tsx",
+  "test": "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D0C1CF212159",
+    "it": "CONTROL-D0C1CF212159 labels the email link picker with its instruction and says when the email had no usable links",
+    "note": "label wraps the one select; no_links text shown inside it for an email with no candidates, Import disabled"
+   },
+   {
+    "id": "CONTROL-457447AA85EC",
+    "it": "CONTROL-457447AA85EC imports the second email link when the member picks it, sending the email id with it",
+    "note": "picks the 2nd candidate (non-default), POST body carries that url and messageId; screen shows Saved and the select locks"
+   },
+   {
+    "id": "CONTROL-493E07CCDED4",
+    "it": "CONTROL-493E07CCDED4 labels the pasted-link field \"Document link\" around the one URL input",
+    "note": "label text is exactly 'Document link' and wraps the type=url input"
+   },
+   {
+    "id": "CONTROL-D2D195DC2186",
+    "it": "CONTROL-D2D195DC2186 after a partial import the Review paperwork link goes to that document on the Paperwork page",
+    "note": "href /dashboard/paperwork#paperwork-<id>, matching paperwork-module article ids; partial warning shown"
+   },
+   {
+    "id": "CONTROL-1A128B6B1B86",
+    "it": "CONTROL-1A128B6B1B86 when the server asks for a fresh sign-in the Verify sign-in link goes to the step-up page and Import stays off",
+    "note": "link inside the alert, href is the server's /auth/step-up? path"
+   },
+   {
+    "id": "CONTROL-2AD21AEBDC8A",
+    "it": "CONTROL-2AD21AEBDC8A the Import button is a plain button that shows Importing while busy, then Retry after a lost response, re-sending the same receipt",
+    "note": "type=button, Importing\u2026 disabled while busy, double press sends once, lost response shows unavailable alert + Retry with same captureId"
+   },
+   {
+    "id": "CONTROL-E41BAE03A270",
+    "it": "CONTROL-E41BAE03A270 Choose another link clears a refused link and its error so a different one can be imported",
+    "note": "clears url, alert and itself; next import uses a new captureId"
+   }
+  ]
+ },
+ {
+  "component": "components/capture/capture-shortcuts.tsx",
+  "test": "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B9E14D5DD34D",
+    "it": "CONTROL-B9E14D5DD34D Customize switches the grid into editing, shows the count, and Done switches it back",
+    "note": "Also covered in controlled mode by 'CONTROL-B9E14D5DD34D Customize, when the host controls editing, asks the host instead of flipping on its own'; Done closes an open picker."
+   },
+   {
+    "id": "CONTROL-45034C39EFB0",
+    "it": "CONTROL-45034C39EFB0 the empty-grid prompt, after a member removed everything, opens editing",
+    "note": "Saved layout [] -> prompt 'No shortcuts yet \u2014 tap to add up to 10.' -> editing with 0/10 and Add tile."
+   },
+   {
+    "id": "CONTROL-853F14DEA435",
+    "it": "CONTROL-853F14DEA435 tapping a tile while customizing opens \"Change shortcut\" with that tile marked and the other picks left out",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-162C166D8BBD",
+    "it": "CONTROL-162C166D8BBD a shortcut tile is a link to its page and tells the host a jump happened",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FCCAD2C11005",
+    "it": "CONTROL-FCCAD2C11005 the Add shortcut tile opens \"Add a shortcut\" listing only what is not pinned yet",
+    "note": "Hidden at 10/10: 'CONTROL-FCCAD2C11005 the Add shortcut tile is gone once ten shortcuts are pinned'."
+   },
+   {
+    "id": "CONTROL-085320869DB6",
+    "it": "CONTROL-085320869DB6 closing the picker dialog dismisses it and changes nothing",
+    "note": "Modal stubbed at the module boundary (portal); its onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-9171FEBF7999",
+    "it": "CONTROL-9171FEBF7999 picking a shortcut in \"Change shortcut\" swaps that one tile, saves the layout and shows it",
+    "note": "Add mode: 'CONTROL-9171FEBF7999 picking a shortcut in \"Add a shortcut\" appends it to the end and saves'."
+   }
+  ]
+ },
+ {
+  "component": "components/ui/phone-input.tsx",
+  "test": "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AB4C3496AED7",
+    "it": "CONTROL-AB4C3496AED7 the hidden phone field carries the E.164 number the surrounding form submits",
+    "note": "hidden input name=phone located by name; value follows a non-default local number typed into the Phone number field"
+   },
+   {
+    "id": "CONTROL-439159E5CC37",
+    "it": "CONTROL-439159E5CC37 CONTROL-D9B6FCE7960A the hidden dial-code and country-code fields follow the chosen country",
+    "note": "hidden input name=dialCode changes +1 -> +49 after picking Germany"
+   },
+   {
+    "id": "CONTROL-D9B6FCE7960A",
+    "it": "CONTROL-439159E5CC37 CONTROL-D9B6FCE7960A the hidden dial-code and country-code fields follow the chosen country",
+    "note": "hidden input name=countryCode changes US -> DE -> CA (CA shares +1 with US)"
+   },
+   {
+    "id": "CONTROL-E78F82AD067A",
+    "it": "CONTROL-E78F82AD067A the dial-code button is named for the country and opens and closes the country list",
+    "note": "type=button, aria-label 'Country: United States', aria-expanded/aria-controls, toggle, Escape (stopPropagation + focus back), outside mousedown closes, inside/trigger mousedown does not"
+   },
+   {
+    "id": "CONTROL-3A9E03B2A8F1",
+    "it": "CONTROL-3A9E03B2A8F1 the country search narrows the list by name, dial code or ISO code and says when nothing matches",
+    "note": "filters by name (ger), dial code (+44), ISO (jp); empty state text; Escape closes and clears the query"
+   },
+   {
+    "id": "CONTROL-0CBCA2A7311D",
+    "it": "CONTROL-0CBCA2A7311D a country option selects that country, marks it selected, closes the list and returns focus to the button",
+    "note": "picking Japan updates button name, placeholder, hidden fields, onChange; aria-selected moves; Escape on an option closes"
+   }
+  ]
+ }
+]

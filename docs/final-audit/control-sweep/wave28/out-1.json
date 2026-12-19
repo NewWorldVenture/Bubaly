@@ -1,0 +1,44 @@
+{
+ "file": "app/(app)/admin/tier-features/tier-features-client.tsx",
+ "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EE23D0871AEC",
+   "status": "defect",
+   "it": "CONTROL-EE23D0871AEC Reset to defaults resets every feature after a confirm and reloads the page to show the defaults",
+   "note": "Reset button (line 57). Confirm, decline, success+reload and failure are covered. Defect: a failed reset discards the action's error and always shows 'Could not reset'. The pending-disabled state cannot be driven (the harness useTransition never reports pending)."
+  },
+  {
+   "id": "CONTROL-209B9B8433CD",
+   "status": "defect",
+   "it": "CONTROL-209B9B8433CD a tier button on a feature row saves that feature at that tier and moves the highlight",
+   "note": "Per-row tier buttons (line 80). Save, highlight, no-op on the current tier and rollback on refusal are covered. Defect: a refused change discards the action's error (step-up needed, conflict, save failure) and always says 'Could not update \u2014 admin only'. Minor a11y: the selected tier has no aria-pressed, so it shows only by colour."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A refused tier change always says 'Could not update \u2014 admin only' and drops the server's reason",
+   "evidence": "tier-features-client.tsx choose(): `if (!res.ok) { ...; error(t('tierFeaturesClient.couldNotUpdateAdminOnly')); }` ignores res.error, but setFeatureTierAction returns specific messages (actions.adminConsoleNeedsYourCode for step-up, tierFeatures.theFeatureTiersChangedWhileSaving for a conflict, tierFeatures.couldNotSaveThatFeatureTier for a failure). A super admin who only needs to step up, or who hit a concurrent edit, is told they are not an admin."
+  },
+  {
+   "summary": "A failed reset always says 'Could not reset' and drops the server's reason",
+   "evidence": "tier-features-client.tsx resetAll(): `else { error(t('tierFeaturesClient.couldNotReset')); }` ignores res.error from resetFeatureTiersAction (step-up, not authorized, tierFeatures.couldNotResetFeatureTiers)."
+  },
+  {
+   "summary": "Tier buttons do not expose which tier is selected to assistive technology",
+   "evidence": "tier-features-client.tsx line 80: the active button differs only by className (`active ? on : ...`); there is no aria-pressed, and every row repeats the same names Off/Free/Basic/Plus with no row context. Minor a11y, not fixed in this wave."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A refused tier change now shows the server's reason instead of always 'Could not update \u2014 admin only'",
+   "commit": "b29bb60d72bf774f4b993da3ec1ece2f0b87323b"
+  },
+  {
+   "summary": "A failed reset now shows the server's reason instead of always 'Could not reset'",
+   "commit": "b29bb60d72bf774f4b993da3ec1ece2f0b87323b"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "file": "components/modules/security-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-33CF7A6B982D",
+    "file": "components/modules/security-module.tsx",
+    "control": "button at line 158",
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "defect": "Line 181. The write is correct and a refusal is reported, but the screen does not change after a successful resolve/reopen (no re-read; table is not in the realtime publication)."
+   },
+   {
+    "id": "CONTROL-359B0000228B",
+    "file": "components/modules/security-module.tsx",
+    "control": "button at line 159",
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "defect": "Line 182. Asks via native confirm and deletes, but the deleted event stays on screen (no re-read)."
+   },
+   {
+    "id": "CONTROL-CA35412BB6C4",
+    "file": "components/modules/security-module.tsx",
+    "control": "form at line 169",
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "defect": "Line 192. Insert is correct, but the new event does not appear on screen; a blank title is dropped silently; an emptied When box throws instead of saying so."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/settings-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-A644803C9084",
+    "file": "components/modules/settings-module.tsx",
+    "control": "form at line 227",
+    "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+    "defect": "Save, success and refusal are driven by the named it. Defects: the save renames the member on the server but the Family tab roster keeps the old first name (no refreshMembers); and a rejected action leaves Save profile spinning for ever with no error."
+   },
+   {
+    "id": "CONTROL-E0BC123ABD50",
+    "file": "components/modules/settings-module.tsx",
+    "control": "button at line 286",
+    "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+    "defect": "Choosing, the in-flight lock, the revert on refusal and both directions are driven by the named it. Defect: a rejected action (network) leaves the unsaved choice ticked, both buttons disabled for good and no error shown. Minor: selection is visual only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-1B46D94302E1",
+    "file": "components/modules/settings-module.tsx",
+    "control": "form at line 319",
+    "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+    "defect": "The write, its toasts and the refusals are driven by the named it. Defect: after a successful save nothing on screen takes the new name (family.name from app context is never refreshed), so the box shows the old name again on returning to the Family tab and the sidebar keeps the old name."
+   },
+   {
+    "id": "CONTROL-2AC70C7D05DC",
+    "file": "components/modules/settings-module.tsx",
+    "control": "Modal at line 457",
+    "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+    "defect": "onClose is invoked and the dialog is gone. Defect (hard-coded English, not fixed): the self-edit description \"Changing your own role can affect your admin access.\" is not translated."
+   },
+   {
+    "id": "CONTROL-F05E167371B4",
+    "file": "components/modules/settings-module.tsx",
+    "control": "Button at line 476",
+    "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+    "defect": "Located as the form submit; disabled and relabelled while saving. Defect (hard-coded English, not fixed): the labels \"Save changes\" / \"Saving\u2026\" are not translated, so the test does not assert their text."
+   }
+  ]
+ }
+]

@@ -1,0 +1,394 @@
+{
+ "CONTROL-4BC216F2E7A1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3800BD4264D6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6CD62A26773F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-14CA85D17F2F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-17BE4FEED361": {
+  "verdict": "concern",
+  "reason": "The it pins the condition summary '$26' for a 2550-cent ceiling (amountIn rounds to whole dollars), so it asserts a display that overstates the policy's $25.50 cap as correct rather than exposing it."
+ },
+ "CONTROL-3D6C317477D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8A11D9BF643D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9F80664C2FC9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DCF79C078B16": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-828181E1D651": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E84AA7086EBA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C0FA5413682A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-286A651BF9DA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FA7659791F52": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34E59B3C5B66": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A8870E7D80BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1CB0FA9E9D31": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-002DAA28D845": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FDDF9823F66C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A39215E40A8B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-756560B9ADAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-39915E5B4D5D": {
+  "verdict": "concern",
+  "reason": "The it never picks 'member', so the 'or member picker' half of its title is unasserted here (only role shown / ai hidden); a broken member branch would pass this it."
+ },
+ "CONTROL-ABFA24F9F3D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AAFB9174BB7D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5AEC66FAF285": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B27EFC28CACC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EFADFCD77E1A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-54DAEDEBBF1D": {
+  "verdict": "concern",
+  "reason": "The title's second half ('blank leaves no ceiling') is never driven in this it: only a 19.99 submit is asserted, so a regression that wrote a ceiling for a blank field would not fail here."
+ },
+ "CONTROL-A92D1411B4D6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A1F9517A114F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-010FF78B3568": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8FD3FAB13B4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2F158E9CBEC8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31B89A574783": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9497AD78C8B1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B281B53F8CA5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C000EFE7843": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F93F767189B0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E4B4CAE54736": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6A02272FB052": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F270257ACFDD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-00BEEA16D76B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-56FE64A4C4D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0146238CDE24": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-097A34AE6321": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31F96F362A68": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ADD56CC31171": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7B6DD8B1378B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5BF794958A0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-932D2D2815DF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F8CDFBBEB332": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3166E0721659": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-08D9E9B16F9A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8CE663304C8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2A31F5BAE647": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-87A1304C1C65": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D43825A918BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A6BC93D33532": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31848134482B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6828B9E3AD3F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-516ED2240B27": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F40BA04ED950": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9116FA59F1A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-974244544C37": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4F31443D234A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F2FDF2CF2BA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D14190EE4116": {
+  "verdict": "concern",
+  "reason": "The title says the Title field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+ },
+ "CONTROL-EC32E69105A9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC5F848A2855": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57141E1394E8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C7719F6FF25": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E9BD7DDD690F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-36A5734039E3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-891E9F464511": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-358677E0D370": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B685DEE28665": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DF8FCA4B690E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33F631C8A240": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7FBD3142B1AD": {
+  "verdict": "concern",
+  "reason": "The title says the Gift field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+ },
+ "CONTROL-79FC25783765": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4C62F1C902EB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-18D494CE61C0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C938DEC75F3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-16A321351D6E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5A58A16322EE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC003A8C0B5B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D90652B65F32": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D29D80AF27E1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3B352524ACC2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-66974F779A5F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A168AED83376": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC1D156B0A7B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DEA6A8CE3B58": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C8F78F6A4877": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-98A926F4729D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-97AD0A2DE8F4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-87B6EF294288": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-26C0EF50D3EF": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "file": "components/app/upgrade-modal.tsx",
+ "test": "tests/the-upgrade-modal-offers-a-family-admin-monthly-or-annual-checkout-for-a-locked-feature.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-124D7A3ACDD1",
+   "status": "covered",
+   "it": "CONTROL-124D7A3ACDD1 the dialog names the locked feature and its plan, and its own onClose closes it",
+   "note": "Modal title asserted for feature and no-feature cases; Modal's own onClose invoked, dialog gone."
+  },
+  {
+   "id": "CONTROL-2CEFDD84D6DC",
+   "status": "covered",
+   "it": "CONTROL-2CEFDD84D6DC the monthly button starts monthly checkout for the tier the feature needs and shows Redirecting while it waits",
+   "note": "POST body {plan:basic_monthly}, both buttons disabled + Redirecting while in flight, navigates to Stripe url; error toast/unlock and step-up paths in sibling its."
+  },
+  {
+   "id": "CONTROL-646B05D919B1",
+   "status": "covered",
+   "it": "CONTROL-646B05D919B1 the annual button starts yearly checkout for the tier and an already-subscribed family is sent to the billing review",
+   "note": "plus_annual for a level-2 feature, 409 review navigation; consent (startNow) and Back flows in sibling its."
+  },
+  {
+   "id": "CONTROL-A9989D741CA9",
+   "status": "covered",
+   "it": "CONTROL-A9989D741CA9 Compare all plans is a link to /pricing that also closes the dialog",
+   "note": "href /pricing; click closes dialog."
+  },
+  {
+   "id": "CONTROL-C3808BA283B1",
+   "status": "covered",
+   "it": "CONTROL-C3808BA283B1 Maybe later is a plain button that closes the dialog without buying",
+   "note": "type=button; click closes dialog, no request."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The start-now (withdrawal consent) step outlives the dialog: after an EU admin is asked to start now on one plan and closes the modal, opening it for a different locked feature shows the consent panel again and Continue buys the EARLIER plan (e.g. basic_monthly for a Family+ feature).",
+   "evidence": "components/app/upgrade-modal.tsx: consentFor is component state set at line 117 and only cleared by Back (line 169); the modal stays mounted in app-shell.tsx and service-category.tsx while `open` toggles, and onClose (lines 128, 215, 218) never clears it; onContinue calls checkout(consentFor, true)."
+  },
+  {
+   "summary": "The 'Also included' checklist renders lib/constants/plans.ts PLANS[].features verbatim, so every locale reads English feature names (billing-module translates its tier features).",
+   "evidence": "components/app/upgrade-modal.tsx lines 159-163 render {f} without t(); pure hard-coded English, not fixed this wave."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Closing the upgrade modal (Modal onClose, Compare all plans, Maybe later) now clears the withdrawal-consent step, so reopening it for another locked feature offers that feature's plan instead of continuing checkout for the earlier plan.",
+   "commit": "3a308cdc2"
+  }
+ ]
+}

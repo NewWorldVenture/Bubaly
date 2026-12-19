@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/inbox-queue.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-653C4853A164",
+   "desc": "button at line 133",
+   "then": "            <p className=\"text-[11px] text-muted\">{t('inboxQueue.aSourceDidNotAnswerRetry')}</p>\n          </div>\n          <button type=\"button\" onClick={() => router.refresh()}\n            className=\"flex-shrink-0 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-400 transition hover:bg-amber-500/25\">\n            {t('inboxQueue.retry')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-94B1C89E6372",
+   "desc": "Link at line 183",
+   "then": "                      )}\n                      {runPath && (\n                        <Link href={runPath} className=\"text-[10px] font-semibold text-brand-text hover:underline\">\n                          {t('inboxQueue.openTheRun')}\n                        </Link>\n                      )}"
+  },
+  {
+   "id": "CONTROL-E9E015B2051F",
+   "desc": "Link at line 191",
+   "then": "                  <div className=\"flex flex-shrink-0 flex-col items-end gap-1.5\">\n                    {item.canImportDocument && (\n                      <Link href={`/capture/link?messageId=${encodeURIComponent(item.rowId)}`} className=\"text-[11px] font-semibold text-brand-text hover:underline\">\n                        {t('documentLink.title')}\n                      </Link>\n                    )}"
+  },
+  {
+   "id": "CONTROL-99159BA972FD",
+   "desc": "button at line 196",
+   "then": "                    )}\n                    {item.canHandle && (\n                      <button type=\"button\" onClick={() => void handleIt(item)} disabled={busyId !== null}\n                        className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-brand/90 disabled:opacity-50\">\n                        {busyId === item.id\n                          ? <Loader2 className=\"h-3 w-3 animate-spin\" />"
+  },
+  {
+   "id": "CONTROL-7D76FD76BF2E",
+   "desc": "Link at line 204",
+   "then": "                      </button>\n                    )}\n                    <Link href={item.href}\n                      className=\"flex items-center gap-0.5 text-[11px] font-semibold text-muted transition hover:text-fg\">\n                      {t('inboxQueue.open')} <ArrowRight className=\"h-3 w-3\" />\n                    </Link>"
+  }
+ ]
+}

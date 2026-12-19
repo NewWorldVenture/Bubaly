@@ -1,0 +1,147 @@
+{
+ "CONTROL-2185EF9EF489": {
+  "verdict": "sound"
+ },
+ "CONTROL-611FB10E2219": {
+  "verdict": "sound"
+ },
+ "CONTROL-FB0960F9C232": {
+  "verdict": "sound"
+ },
+ "CONTROL-F06F17A02D46": {
+  "verdict": "sound"
+ },
+ "CONTROL-754DCD7E0285": {
+  "verdict": "sound"
+ },
+ "CONTROL-046209D28ECD": {
+  "verdict": "sound"
+ },
+ "CONTROL-6072297EE01A": {
+  "verdict": "sound"
+ },
+ "CONTROL-EB9680C619EC": {
+  "verdict": "sound"
+ },
+ "CONTROL-CE8986EAABC6": {
+  "verdict": "sound"
+ },
+ "CONTROL-5CCE82DA367D": {
+  "verdict": "sound"
+ },
+ "CONTROL-49E167EC0842": {
+  "verdict": "sound",
+  "reason": "Never clicked (no DOM): located, type=submit, the only submit, and the form's own onSubmit is driven; busy state read from the component's loading prop."
+ },
+ "CONTROL-798F57B4817B": {
+  "verdict": "sound"
+ },
+ "CONTROL-E6B80A87D71F": {
+  "verdict": "sound"
+ },
+ "CONTROL-BBB2B44BA692": {
+  "verdict": "sound"
+ },
+ "CONTROL-E17552925814": {
+  "verdict": "sound"
+ },
+ "CONTROL-568DF7AA26C2": {
+  "verdict": "sound"
+ },
+ "CONTROL-B96E13FBADA9": {
+  "verdict": "sound"
+ },
+ "CONTROL-89D373C78D84": {
+  "verdict": "sound"
+ },
+ "CONTROL-05DF5F0076CC": {
+  "verdict": "sound",
+  "reason": "Never clicked (no DOM): located, type=submit, the only submit, and the form's own onSubmit is driven; busy state read from the component's loading prop."
+ },
+ "CONTROL-FA8CFBEE1C5A": {
+  "verdict": "sound"
+ },
+ "CONTROL-97A2211921B3": {
+  "verdict": "sound"
+ },
+ "CONTROL-78389D00FE84": {
+  "verdict": "sound",
+  "reason": "The retry button is a test-local ErrorState stub, but it mirrors the real one (button onClick=onRetry) and the component's own onRetry=refresh is what runs; refreshes and the healed list are asserted."
+ },
+ "CONTROL-637991115969": {
+  "verdict": "sound"
+ },
+ "CONTROL-AEBC546B201C": {
+  "verdict": "sound"
+ },
+ "CONTROL-3060A6208D4F": {
+  "verdict": "sound"
+ },
+ "CONTROL-D112904E4CF9": {
+  "verdict": "sound"
+ },
+ "CONTROL-5FE1E271DF75": {
+  "verdict": "sound"
+ },
+ "CONTROL-D7B6B3D8B8CF": {
+  "verdict": "sound"
+ },
+ "CONTROL-FFC692CC3E08": {
+  "verdict": "sound"
+ },
+ "CONTROL-2AD055BCF9F6": {
+  "verdict": "sound"
+ },
+ "CONTROL-82A6D3153A53": {
+  "verdict": "sound"
+ },
+ "CONTROL-29677CC1E381": {
+  "verdict": "sound"
+ },
+ "CONTROL-6C2073DA9C03": {
+  "verdict": "sound"
+ },
+ "CONTROL-A11A0040B84B": {
+  "verdict": "sound"
+ },
+ "CONTROL-69D4A4FFFFF3": {
+  "verdict": "sound"
+ },
+ "CONTROL-2EB23339906B": {
+  "verdict": "sound"
+ },
+ "CONTROL-BF26E17C9BA7": {
+  "verdict": "sound",
+  "reason": "Sound for what a no-DOM harness can check (label exists, wraps exactly one checkbox, no competing name); the title's \"a tap on them ticks it\" is native behaviour that is inferred from the wrapping, not driven."
+ },
+ "CONTROL-929D5F166625": {
+  "verdict": "sound"
+ },
+ "CONTROL-B125242BF0A5": {
+  "verdict": "sound"
+ },
+ "CONTROL-75773BFF40DD": {
+  "verdict": "sound"
+ },
+ "CONTROL-AF09D3BE6F20": {
+  "verdict": "sound"
+ },
+ "CONTROL-D6C47E685ECF": {
+  "verdict": "sound"
+ },
+ "CONTROL-13849E83EB1E": {
+  "verdict": "sound"
+ },
+ "CONTROL-E201D2556064": {
+  "verdict": "sound"
+ },
+ "CONTROL-83DE4DF9263F": {
+  "verdict": "sound"
+ },
+ "CONTROL-3B7D5FA9AE08": {
+  "verdict": "sound"
+ },
+ "CONTROL-5210A81B1B29": {
+  "verdict": "sound"
+ }
+}

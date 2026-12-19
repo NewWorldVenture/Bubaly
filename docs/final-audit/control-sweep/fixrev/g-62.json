@@ -1,0 +1,71 @@
+[
+ {
+  "file": "components/social/account-row.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2EB230417231",
+    "file": "components/social/account-row.tsx",
+    "control": "button at line 33",
+    "test": "tests/a-connected-social-account-row-shows-its-state-and-disconnects-the-account.test.ts",
+    "defect": "The Disconnect button (now drawn only when canDisconnect). Its call with the account id, busy/disabled state, returned refusal, reasonless refusal, thrown refusal and its absence for a member without connect_accounts are each driven by a passing it. Held as defect because it disconnects the account and deletes its stored sign-in on one tap, with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/sync/google-controls.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6E30094BD6B7",
+    "file": "components/sync/google-controls.tsx",
+    "control": "form at line 41",
+    "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "defect": "Form posts to /api/sync/google/disconnect with method post (asserted). It submits on one tap with no confirmation, and the route revokes the Google grant and deletes every connected Google account row."
+   },
+   {
+    "id": "CONTROL-0161ADE07102",
+    "file": "components/sync/google-controls.tsx",
+    "control": "button at line 42",
+    "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "defect": "Named 'Disconnect', type=submit, the form's only button (asserted). Same defect as the form: one tap disconnects with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/sync/provider-controls.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D700B6379039",
+    "file": "components/sync/provider-controls.tsx",
+    "control": "button at line 43",
+    "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "defect": "Works: POSTs {provider} to /api/sync/run, disables and reads 'Syncing\u2026' while in flight, shows counts, route error, status fallback and network error (5 its). Defect: after a sync the page's account badge (sync_status) and 'Last synced' line stay stale because the component never refreshes the server-rendered page, although the route writes sync_accounts.sync_status/last_synced_at. Also hard-coded English: 'Sync now', 'Syncing\u2026', ', N conflict(s) need review'."
+   },
+   {
+    "id": "CONTROL-04293D5189DE",
+    "file": "components/sync/provider-controls.tsx",
+    "control": "form at line 50",
+    "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "defect": "Form posts to /api/sync/{provider}/disconnect (route exists). Defect: one tap deletes every sync_accounts row for the provider (cascading tokens, connections and mappings) and revokes the grant, with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/twin/activity-projection.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-73B26F32CD59",
+    "file": "components/twin/activity-projection.tsx",
+    "control": "input at line 116",
+    "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+    "defect": "typed time is resolved on the device clock, not the family clock; the test asserts only that a valid instant is sent"
+   },
+   {
+    "id": "CONTROL-7BAEE9F2A7DC",
+    "file": "components/twin/activity-projection.tsx",
+    "control": "Button at line 167",
+    "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+    "defect": "Save sends the form as it is NOW, not the input the shown result was projected from"
+   }
+  ]
+ }
+]

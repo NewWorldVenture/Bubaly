@@ -1,0 +1,10 @@
+{
+ "file": "mobile/src/components/ListRow.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B71EBBD54320",
+   "desc": "Pressable at line 30",
+   "then": "  if (!onPress) return content;\n  return (\n    <Pressable accessibilityRole=\"button\" accessibilityLabel={accessibilityLabel ?? title} onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>\n      {content}\n    </Pressable>\n  );"
+  }
+ ]
+}

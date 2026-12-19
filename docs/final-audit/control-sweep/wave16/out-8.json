@@ -1,0 +1,14 @@
+{"file":"components/app/nav-shared.tsx","test":"tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts","tests_passed":8,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-91BB8620D6CA","status":"covered","it":"CONTROL-91BB8620D6CA links to the assistant, closes the drawer on tap and marks itself current only on assistant pages","note":"AiAssistantNavButton IntentLink (now line 33): href, onNavigate on click, aria-current on /dashboard/assistant/*, not on a lookalike prefix."},
+{"id":"CONTROL-985A017AA8EF","status":"covered","it":"CONTROL-985A017AA8EF is a named lock button that opens the upgrade prompt for that item instead of navigating","note":"Locked NavEntry button (now line 100): type=button, translated title, onLocked(item), no link rendered."},
+{"id":"CONTROL-0CBB50BE147D","status":"defect","it":"CONTROL-0CBB50BE147D links to its page, highlights while you are on it and shows its unread badge","note":"Link (now line 114) navigates, highlights and shows the 99+ badge, but sets no aria-current when active, unlike the assistant link and the sub-destination links."},
+{"id":"CONTROL-972C8766D8DE","status":"defect","it":"CONTROL-972C8766D8DE its own row links to the section page and highlights while on it","note":"Section link (now line 145) navigates and its row highlights, but it sets no aria-current when you are on the section page."},
+{"id":"CONTROL-C4685F252CFE","status":"covered","it":"CONTROL-C4685F252CFE the chevron is named for its section, reveals the sub-destinations and hides them again","note":"Chevron button (now line 149): Expand/Collapse {label}, aria-expanded toggles, child links appear and disappear."},
+{"id":"CONTROL-11650BCAD480","status":"covered","it":"CONTROL-11650BCAD480 a sub-destination links to its page, and the one you are on opens the section and is marked current","note":"Child IntentLink (now line 165): href, aria-current=page only on the active child, section auto-opens on a child route."}
+],
+"defects":[
+{"summary":"NavEntry's plain destination link never sets aria-current, so screen-reader users are not told which sidebar destination is the current page (minor a11y; not fixed per wave rule).","evidence":"components/app/nav-shared.tsx:114-122 IntentLink has no aria-current, while AiAssistantNavButton (line 36) and ExpandableNavEntry children (line 168) set aria-current={active ? 'page' : undefined}; the active state is only conveyed by the bg-brand/15 class."},
+{"summary":"ExpandableNavEntry's section link never sets aria-current when on the section page (minor a11y; not fixed per wave rule).","evidence":"components/app/nav-shared.tsx:145 <IntentLink href={item.href} ...> has no aria-current; parentActive only changes the wrapping row's class at line 144."}
+],
+"fixed":[]}

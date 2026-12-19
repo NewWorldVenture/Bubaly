@@ -1,0 +1,20 @@
+{
+ "file": "components/concierge/clarification-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1F38E2FF30A8",
+   "desc": "form at line 89",
+   "then": "            <p className=\"mt-2 text-sm text-fg/85\">{answerText}</p>\n          ) : canAnswer ? (\n            <form onSubmit={submit} className=\"mt-3 flex flex-col gap-2 sm:flex-row\">\n              <Input\n                value={reply}\n                onChange={(e) => setReply(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-D8D2441336B8",
+   "desc": "Input at line 90",
+   "then": "          ) : canAnswer ? (\n            <form onSubmit={submit} className=\"mt-3 flex flex-col gap-2 sm:flex-row\">\n              <Input\n                value={reply}\n                onChange={(e) => setReply(e.target.value)}\n                placeholder={t('clarification.typeYourAnswer')}"
+  },
+  {
+   "id": "CONTROL-441F27B120B4",
+   "desc": "Button at line 100",
+   "then": "                className=\"flex-1\"\n              />\n              <Button type=\"submit\" size=\"md\" className=\"coarse:min-h-11 sm:shrink-0\" loading={busy} disabled={busy || !reply.trim()}>\n                {!busy && <Send className=\"h-4 w-4\" aria-hidden />} {t('clarification.answer')}\n              </Button>\n            </form>"
+  }
+ ]
+}

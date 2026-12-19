@@ -1,0 +1,161 @@
+{
+ "file": "components/modules/immunizations-module.tsx",
+ "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+ "tests_passed": 20,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FA8CFBEE1C5A",
+   "status": "covered",
+   "it": "CONTROL-FA8CFBEE1C5A the member filter narrows the list and the doses due to one family member",
+   "note": "Named \"Family member\"; picks Ada, then Ben, then Everyone and reads the list and the doses-due banner each time. A second it covers a teen being offered only themselves."
+  },
+  {
+   "id": "CONTROL-97A2211921B3",
+   "status": "covered",
+   "it": "CONTROL-97A2211921B3 the Add button opens an empty \"Add immunization\" dialog",
+   "note": "Now shown to a parent or adult only (the teen it asserts it is absent). Its label \"Add\" is hard-coded English."
+  },
+  {
+   "id": "CONTROL-78389D00FE84",
+   "status": "covered",
+   "it": "CONTROL-78389D00FE84 a failed read shows the error with a retry that re-reads the records",
+   "note": "Retry re-reads immunizations and the list replaces the alert."
+  },
+  {
+   "id": "CONTROL-637991115969",
+   "status": "covered",
+   "it": "CONTROL-637991115969 the pencil on a record opens \"Edit immunization\" filled with that record",
+   "note": "Two records; each pencil fills the dialog with its own record. Accessible name is \"Edit\" for every record (does not name the vaccine)."
+  },
+  {
+   "id": "CONTROL-D6C2CB8C985E",
+   "status": "defect",
+   "it": "CONTROL-D6C2CB8C985E the bin on a record asks first, deletes only that record, and reports a refused or failed delete",
+   "note": "The row is deleted and \"Deleted\" is toasted, but the record stays on screen: immunizations is not in the realtime publication and the handler never re-reads. Asks through the browser confirm() with a question that does not name the record."
+  },
+  {
+   "id": "CONTROL-AEBC546B201C",
+   "status": "covered",
+   "it": "CONTROL-AEBC546B201C the dialog is titled for adding or editing, and its own close dismisses it without saving",
+   "note": "Modal onClose invoked for both the Add and Edit dialog; the dialog is gone and nothing is written."
+  },
+  {
+   "id": "CONTROL-E1887E20BE75",
+   "status": "defect",
+   "it": "CONTROL-E1887E20BE75 submitting the form adds a record for this family, or updates the one being edited, and keeps the dialog open when the write fails",
+   "note": "The insert/update lands and is toasted, but the list does not show the new or changed record until a reload (no re-read, table not published). A whitespace-only vaccine name is dropped with no message."
+  },
+  {
+   "id": "CONTROL-3060A6208D4F",
+   "status": "covered",
+   "it": "CONTROL-3060A6208D4F the vaccine picker saves a listed vaccine, and \"Other\" asks for the name instead",
+   "note": "Options are COMMON_VACCINES; picks Shingles, Other, then HPV and saves HPV."
+  },
+  {
+   "id": "CONTROL-D112904E4CF9",
+   "status": "covered",
+   "it": "CONTROL-D112904E4CF9 the family member picker files the record under the member chosen, or nobody",
+   "note": "Picks Ben on add (member_id saved), clears it on edit (null saved)."
+  },
+  {
+   "id": "CONTROL-5FE1E271DF75",
+   "status": "covered",
+   "it": "CONTROL-5FE1E271DF75 the vaccine name field names a vaccine that is not on the list",
+   "note": "Required, placeholder \"e.g. Typhoid\"; typed name is trimmed and saved."
+  },
+  {
+   "id": "CONTROL-D7B6B3D8B8CF",
+   "status": "covered",
+   "it": "CONTROL-D7B6B3D8B8CF the dose field saves which dose this was",
+   "note": "The field has no name attribute (controlled); located by its label and type."
+  },
+  {
+   "id": "CONTROL-FFC692CC3E08",
+   "status": "covered",
+   "it": "CONTROL-FFC692CC3E08 the provider field saves who gave the dose",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2AD055BCF9F6",
+   "status": "covered",
+   "it": "CONTROL-2AD055BCF9F6 the date given field saves the day of the dose",
+   "note": "type=date."
+  },
+  {
+   "id": "CONTROL-82A6D3153A53",
+   "status": "covered",
+   "it": "CONTROL-82A6D3153A53 the next dose due field saves when the next dose is due",
+   "note": "type=date."
+  },
+  {
+   "id": "CONTROL-29677CC1E381",
+   "status": "covered",
+   "it": "CONTROL-29677CC1E381 the lot number field saves the lot",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6C2073DA9C03",
+   "status": "covered",
+   "it": "CONTROL-6C2073DA9C03 the notes box saves a note with the record",
+   "note": "textarea, 2 rows."
+  },
+  {
+   "id": "CONTROL-A11A0040B84B",
+   "status": "covered",
+   "it": "CONTROL-A11A0040B84B Cancel closes the dialog without saving what was typed",
+   "note": "type=button; no write, no toast."
+  },
+  {
+   "id": "CONTROL-69D4A4FFFFF3",
+   "status": "covered",
+   "it": "CONTROL-69D4A4FFFFF3 the submit button reads Add or Save, and is busy while the record is being saved",
+   "note": "type=submit asserted; disabled and loading while the insert/update is in flight, free again after a failure. \"Add\"/\"Save\" are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing or deleting an immunization the list does not change until the page is reloaded",
+   "evidence": "components/modules/immunizations-module.tsx save() and remove() toast success and never call refresh; immunizations is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so no event re-reads the list. A deleted record stays listed (a second tap answers \"That change wasn't saved\"); a new record is missing."
+  },
+  {
+   "summary": "Vaccination dates are shown without a year",
+   "evidence": "fmtDate(s.date_given) / fmtDate(s.next_due_date) use the default pattern \"EEE, MMM d\": a dose given 2025-06-01 reads \"Given Sun, Jun 1\", indistinguishable from any other year, on a record kept for years; the doses-due banner has the same gap."
+  },
+  {
+   "summary": "\"Doses coming due\" is chosen by the device's day, not the family's",
+   "evidence": "dueImmunizations(scoped, 90) is called without `today`, so it falls back to new Date() on the device, while the days shown beside each dose use familyToday. On a device a calendar day ahead of the family a dose 91 days away is listed (\"in 91d\"); a day behind, a dose exactly 90 days away is left out."
+  },
+  {
+   "summary": "A vaccine name of only spaces is dropped silently",
+   "evidence": "save(): `if (!form?.vaccine.trim()) return;` returns with no toast; the required attribute passes a name of spaces, so pressing Add does nothing and says nothing."
+  },
+  {
+   "summary": "Hard-coded English on the screen (not fixed)",
+   "evidence": "\"Add\", \"Save\", \"Overdue\", \"Due soon\", \"Upcoming dose\", \"Given …\", \"Date not set\", \"Next …\", \"Lot …\", \"{n}d overdue\", \"today\", \"in {n}d\" are literals in immunizations-module.tsx, not catalogue keys."
+  },
+  {
+   "summary": "Minor: delete asks through the browser confirm() with a generic question, and every record's buttons are named just \"Edit\" / \"Delete\" (not fixed)",
+   "evidence": "remove(): confirm(t('immunizationsModule.deleteThisImmunizationRecord')) — it does ask before deleting, but not in the app's dialog and without naming the vaccine; aria-label={t('a11y.edit')} / t('a11y.delete') are identical on every row."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Adding, editing or deleting an immunization now re-reads the list, so the screen shows it without a reload",
+   "commit": "d6ba8c823"
+  },
+  {
+   "summary": "Vaccination dates (given, next due, and the doses-due banner) now show the year",
+   "commit": "d6ba8c823"
+  },
+  {
+   "summary": "\"Doses coming due\" is now chosen by the family's day, matching the day count shown beside each dose",
+   "commit": "d6ba8c823"
+  },
+  {
+   "summary": "A vaccine name of only spaces now answers \"Name is required\" instead of doing nothing",
+   "commit": "d6ba8c823"
+  }
+ ],
+ "tests_passed_after_fix": 26
+}

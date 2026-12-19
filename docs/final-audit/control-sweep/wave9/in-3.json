@@ -1,0 +1,90 @@
+{
+ "file": "components/wallet/gift-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7C0036E7B918",
+   "desc": "Button at line 50",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('gift.familyWallet')} description={t('giftView.letGrandparentsAndRelativesGift')}\n        action={canManage ? <Button onClick={() => setCreating(true)}><Plus className=\"h-4 w-4\" /> {t('gift.newGiftLink')}</Button> : undefined} />\n      <WalletSubnav />\n\n      {/* Pending gifts to approve */}"
+  },
+  {
+   "id": "CONTROL-1D06F0321836",
+   "desc": "button at line 67",
+   "then": "                {canManage && (\n                  <div className=\"flex items-center gap-1\">\n                    <button onClick={() => approve(g)} className=\"flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90\"><Check className=\"h-3.5 w-3.5\" />{' '}{t('giftView.approve')}</button>\n                    <button onClick={() => dismiss(g)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\" aria-label={t('giftView.decline')}><X className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                )}"
+  },
+  {
+   "id": "CONTROL-61F917529F2A",
+   "desc": "button at line 68",
+   "then": "                  <div className=\"flex items-center gap-1\">\n                    <button onClick={() => approve(g)} className=\"flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90\"><Check className=\"h-3.5 w-3.5\" />{' '}{t('giftView.approve')}</button>\n                    <button onClick={() => dismiss(g)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\" aria-label={t('giftView.decline')}><X className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                )}\n              </div>"
+  },
+  {
+   "id": "CONTROL-160E18D4AB99",
+   "desc": "Button at line 82",
+   "then": "        <EmptyState icon={Gift} title={t('gift.noGiftLinksYet')}\n          description={t('giftView.createALinkAndShare')}\n          action={canManage ? <Button onClick={() => setCreating(true)}><Plus className=\"h-4 w-4\" /> {t('gift.newGiftLink')}</Button> : undefined} />\n      ) : (\n        <div className=\"space-y-2\">\n          {links.map((l) => <GiftLinkCard key={l.id} link={l} />)}"
+  },
+  {
+   "id": "CONTROL-5CF84CF3FBA0",
+   "desc": "CreateLinkModal at line 89",
+   "then": "      )}\n\n      {creating && <CreateLinkModal childOptions={childOptions} onClose={() => setCreating(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-3B9A5F62FEA3",
+   "desc": "button at line 117",
+   "then": "          <p className=\"truncate text-xs text-muted\">{giftPath(link.token)}{link.isActive ? '' : ' \u00b7 inactive'}</p>\n        </div>\n        <button onClick={() => setShowQr(true)} aria-label={t('gift.showQrCode')}\n          className=\"flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:border-brand/40 hover:text-brand-text transition\">\n          <QrIcon className=\"h-3.5 w-3.5\" /> <span className=\"hidden sm:inline\">QR</span>\n        </button>"
+  },
+  {
+   "id": "CONTROL-7ED40012EE5E",
+   "desc": "button at line 121",
+   "then": "          <QrIcon className=\"h-3.5 w-3.5\" /> <span className=\"hidden sm:inline\">QR</span>\n        </button>\n        <button onClick={copy} className=\"flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:border-brand/40 hover:text-brand-text transition\">\n          {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-400\" /> : <Copy className=\"h-3.5 w-3.5\" />} {copied ? 'Copied' : 'Copy'}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-5D8F97CA39B4",
+   "desc": "Modal at line 126",
+   "then": "      </div>\n      {showQr && (\n        <Modal open title={t('gift.scanToGift')} onClose={() => setShowQr(false)}>\n          <div className=\"flex flex-col items-center gap-4\">\n            <p className=\"text-center text-sm text-muted\">\n              {link.childName ?? 'Child'} \u00b7 {occasionLabel(link.occasion)}{t('gift.pointAPhoneCameraAtThis')}"
+  },
+  {
+   "id": "CONTROL-D37CCC1E7D35",
+   "desc": "button at line 135",
+   "then": "            </div>\n            <p className=\"break-all text-center text-[11px] text-muted\">{url}</p>\n            <button onClick={copy} className=\"flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand/90 transition\">\n              {copied ? <Check className=\"h-3.5 w-3.5\" /> : <Copy className=\"h-3.5 w-3.5\" />} {copied ? 'Copied!' : 'Copy link'}\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-4C7AD3B5A8DD",
+   "desc": "Modal at line 171",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('gift.newGiftLink')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        {childOptions.length === 0 ? (\n          <p className=\"text-sm text-muted\">{t('gift.activateTheFamilyWalletAndAdd')}</p>"
+  },
+  {
+   "id": "CONTROL-BF00D40B99CD",
+   "desc": "form at line 172",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('gift.newGiftLink')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        {childOptions.length === 0 ? (\n          <p className=\"text-sm text-muted\">{t('gift.activateTheFamilyWalletAndAdd')}</p>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-2ED740D2E82B",
+   "desc": "select at line 178",
+   "then": "          <>\n            <Field label={t('gift.forWhichChild')}>{(id) => (\n              <select id={id} value={childId} onChange={(e) => setChildId(e.target.value)} className=\"h-9 w-full rounded-lg border border-border bg-bg px-3 text-sm\">\n                {childOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}\n              </select>\n            )}</Field>"
+  },
+  {
+   "id": "CONTROL-1E30F6EF6969",
+   "desc": "select at line 183",
+   "then": "            )}</Field>\n            <Field label={t('gift.occasion')}>{(id) => (\n              <select id={id} name=\"occasion\" className=\"h-9 w-full rounded-lg border border-border bg-bg px-3 text-sm\">\n                <option value=\"\">{t('giftView.none')}</option>\n                {GIFT_OCCASIONS.map((o) => <option key={o} value={o}>{occasionLabel(o)}</option>)}\n              </select>"
+  },
+  {
+   "id": "CONTROL-81251A7FCBA1",
+   "desc": "Input at line 188",
+   "then": "              </select>\n            )}</Field>\n            <Field label={t('gift.suggestedAmountsUsdCommaSeparated')}>{(id) => <Input id={id} name=\"suggested\" placeholder=\"25, 50, 100\" defaultValue=\"25, 50, 100\" />}</Field>\n            <Field label={t('gift.messageToShareOptional')}>{(id) => <Input id={id} name=\"message\" placeholder={t('giftView.helpMiaReachHerBike')} />}</Field>\n          </>\n        )}"
+  },
+  {
+   "id": "CONTROL-B508EC695749",
+   "desc": "Input at line 189",
+   "then": "            )}</Field>\n            <Field label={t('gift.suggestedAmountsUsdCommaSeparated')}>{(id) => <Input id={id} name=\"suggested\" placeholder=\"25, 50, 100\" defaultValue=\"25, 50, 100\" />}</Field>\n            <Field label={t('gift.messageToShareOptional')}>{(id) => <Input id={id} name=\"message\" placeholder={t('giftView.helpMiaReachHerBike')} />}</Field>\n          </>\n        )}\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-6A390D0A2438",
+   "desc": "Button at line 193",
+   "then": "        )}\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('gift.cancel')}</Button>\n          <Button type=\"submit\" loading={loading} disabled={childOptions.length === 0}>{t('gift.createLink')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-DC4E48FB7319",
+   "desc": "Button at line 194",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('gift.cancel')}</Button>\n          <Button type=\"submit\" loading={loading} disabled={childOptions.length === 0}>{t('gift.createLink')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

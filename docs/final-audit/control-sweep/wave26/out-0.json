@@ -1,0 +1,44 @@
+{
+ "file": "components/dashboard/insight-hero.tsx",
+ "test": "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FF7CDF8E0F1F",
+   "status": "covered",
+   "it": "CONTROL-FF7CDF8E0F1F the CTA is one link named for the insight kind that deep-links to where the insight is handled",
+   "note": "Now at line 68; only the hover class changed. CTA labels in META are hard-coded English (recorded as a defect, not fixed: pure i18n)."
+  },
+  {
+   "id": "CONTROL-C0AB714C06A9",
+   "status": "defect",
+   "it": "CONTROL-C0AB714C06A9 the named dismiss button sends this insight to the server, hides the card and refreshes for the next-best one",
+   "note": "Now at line 85. Success path covered; on a refused dismiss the card silently reappears with the server's error dropped, and a thrown action leaves the card hidden though nothing was saved."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A failed dismiss loses the error: the card silently reappears and the user is never told why",
+   "evidence": "insight-hero.tsx dismiss(): `if (!res.ok) { setDismissed(false); return; }` discards res.error and renders no message."
+  },
+  {
+   "summary": "A dismiss whose request throws (network failure) leaves the card hidden though nothing was saved, and the rejection is unhandled",
+   "evidence": "insight-hero.tsx dismiss(): `await dismissInsightAction(insight.id)` has no try/catch, so setDismissed(false) never runs after the optimistic setDismissed(true)."
+  },
+  {
+   "summary": "CTA labels are hard-coded English",
+   "evidence": "insight-hero.tsx META cta strings ('View plan', 'Resolve', 'Review', ...) and the fallback 'View' bypass t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A failed dismiss loses the error: the card now shows the server's error (role=alert) when it reappears",
+   "commit": "ae71d6beebb5b42a2fa74b5bb8f33901e000a31c"
+  },
+  {
+   "summary": "A dismiss whose request throws now brings the card back with a translated 'Couldn't dismiss this insight. Try again.' instead of leaving it hidden",
+   "commit": "ae71d6beebb5b42a2fa74b5bb8f33901e000a31c"
+  }
+ ]
+}

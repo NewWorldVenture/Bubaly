@@ -1,0 +1,68 @@
+[
+ {
+  "file": "components/modules/binder-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CEF72F9B2681",
+    "file": "components/modules/binder-module.tsx",
+    "control": "button at line 93",
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "defect": "Edit opens the entry pre-filled and the update lands on that row only, but the card keeps showing the old value: household_info is not in the realtime publication and save() never re-reads."
+   },
+   {
+    "id": "CONTROL-5E1C4503E1BE",
+    "file": "components/modules/binder-module.tsx",
+    "control": "button at line 94",
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "defect": "Asks via confirm(), declined/failed/zero-row paths handled; but the deleted entry stays on screen (no realtime on household_info, no re-read)."
+   },
+   {
+    "id": "CONTROL-00031900EA73",
+    "file": "components/modules/binder-module.tsx",
+    "control": "form at line 105",
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "defect": "Submit inserts the trimmed entry for this family and closes; but the new entry never appears on screen (no re-read), and a blank label is dropped silently with no message."
+   },
+   {
+    "id": "CONTROL-EC0BDFCB5CD0",
+    "file": "components/modules/binder-module.tsx",
+    "control": "input at line 110",
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "defect": "Ticking files is_sensitive true, unticking files false; but it is offered to children/teens, whose sensitive write RLS (0408) always refuses."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/briefing-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C364790F68C2",
+    "file": "components/modules/briefing-module.tsx",
+    "control": "Button at line 346",
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "defect": "Generate, pending/disabled state, failure reason and retry are driven (also in 'CONTROL-C364790F68C2 a refused generate shows the route's own reason and the Generate button tries again'). Defect: in preview mode the button is stuck on 'Generating\u2026', disabled, though nothing runs."
+   },
+   {
+    "id": "CONTROL-31BEC792E150",
+    "file": "components/modules/briefing-module.tsx",
+    "control": "ErrorState at line 877",
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "defect": "Retry drives refresh of both reads (fail-again and success paths). Defect: the error state replaces the whole module with no Exit Kitchen Mode and no tab bar, so the reader cannot get back to the brief without reloading."
+   },
+   {
+    "id": "CONTROL-9D58500DA514",
+    "file": "components/modules/briefing-module.tsx",
+    "control": "button at line 919",
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "defect": "Switching and one-generate-per-tab are driven and asserted. Defect (a11y, not fixed): the selected tab is shown only by colour; no aria-pressed / aria-selected / role=tab."
+   },
+   {
+    "id": "CONTROL-66D767C983D2",
+    "file": "components/modules/briefing-module.tsx",
+    "control": "GenerateCTA at line 936",
+    "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+    "defect": "The call-to-action renders with the tab's title and drives generate. Defect: it is handed loading=true in preview mode before any attempt (same defect as CONTROL-C364790F68C2)."
+   }
+  ]
+ }
+]

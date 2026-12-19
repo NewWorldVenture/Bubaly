@@ -1,0 +1,480 @@
+{
+ "close": {
+  "CONTROL-5902A7F32140": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-5FD5D549F156": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-5A3056A4DA16": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-4F00C85D8477": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-1CE76ABB5A7F": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-47B3BE8B3180": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-3A88E3E9FD36": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-7309283A7B87": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-4BD1CD51B4A4": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-078B116DFCCC": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-DAD4E3A33D62": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-14973DF8FE2F": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-53318B72EE79": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-B8FCF55E85CD": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-6FA661461273": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-3689CC6B6818": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-7F1213E360C2": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-C0B8481448BE": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-254376EE0669": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-383FD4EDBEA3": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-C96B6C7A4AE7": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-FC227A747BDB": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-1779FFCD21D6": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-B4625D4CA5B6": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-CCE7E530C136": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-469B53BB475C": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-0BC96239C4E6": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-118FA024D5D9": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-CA6A194572E9": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-DAD16FC1E298": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-0671C5D94014": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-8F0DEBF80ECB": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-366FC592A9C6": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-5E1017DF3FE0": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-EB2528154817": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-E0EB19C3F6E9": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-2798D8B6E321": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-C5E48638DA71": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-B66B960C4F1E": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-B0D041FD4919": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-CE8FF5D4FE79": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-9B4FEC781D9E": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-7514CE465857": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-9AF1923774F4": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "CONTROL-B724B756E80F": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-60C96325CA76": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-512B4A065840": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-65025B1EF2D1": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-A8F093B485E4": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-CEDE5C31491C": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-A1A382776C4D": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-0160A6A7D98E": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-882F4E199F67": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-D987E5C07A76": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-1616A5479AA5": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-6743956B0821": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-B302167FB481": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-CD969660B2F3": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-1A92E93E4B91": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-343D02558BDB": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-42AA8181951A": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-6782C3C4435D": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-07410A1160A3": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-2F08EE9B7D23": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-0A07606A5713": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-221E4EFE7FA4": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-B84D2FF140C3": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-CF26C2850546": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-1BB88F09087A": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-AFE960762B1A": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-F5B6AA8B7AB8": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-4754DFF44D44": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-BB341E006BA5": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-BB2C1C8A7AFE": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-00C2AC4ADD15": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-1F54EA7520EA": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-566C8AD98107": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-6E41ACC1E34A": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-4ACCFE0D62DE": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-C20782F7CDB0": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-23E8430DCC7B": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-81F01628DCF4": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-DF3EE9C680E2": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-CB25DA862A21": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-F4DEFF26E352": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "CONTROL-B0755E0FCC62": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-510B5F3C5985": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-7D4DD3573B40": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-02AA00743607": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-3B5C5EC26CC8": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-C63ABD8A73A4": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-A15578934C21": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-7047AEBE024C": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-0F1790C5CA76": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-95A6F9937AB8": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-C772C8E46689": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-27BB5005023E": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-A0DE8C261ACB": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-EE165261C462": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-D4F39F5B24A8": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-4D4DBD5BF36F": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-6EB1C140422D": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-7D882116552C": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-1FA6A5E232CE": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-22E390953AFB": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-1D6281DFB563": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-A5F1E406CC3A": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-D7CBEBDE20B5": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-EA241F4A5D23": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-1362655D1E4F": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-66B59F4A9796": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-9CA42FFB5306": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-6E7A11285A35": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-BC5E4E81D01F": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-1C616071D115": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-89208CCC0E7F": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-C38B27A4DCF8": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-08D1044C6C81": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-43C8CEC244BB": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-69B55889F777": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-F464B614B6EF": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-75278AEEB06A": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-E7AB036D8F8F": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-29D77FC816EA": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-3FBDC61D567D": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "CONTROL-8ED5E1207444": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-D17FB8D3D014": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-83B28B14A428": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-B7B276BE78EF": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-8FAB5CBF27A6": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-A4E08CD101E2": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-86697C2A474D": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-5E019A4B18E6": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-193D8FF597EE": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-BFF3D43AE042": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-55814A88F8BE": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-A67FC7C36FA3": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-AB4F66FAFA9F": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-2EC6B6462028": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-E952E778326C": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-8FC75F8492EE": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-E7C1E100D4C8": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-2BE101F55FAC": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-3069E9AD040F": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-F83B4BD245CB": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-3D7A7F9B7F02": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-A9CAEC3B1A40": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-4613D7BA1EEE": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-F40D56C7306C": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-498E14357881": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-A07C7614F5B7": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-CB7D959D5198": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-83C66FA3444D": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-BBE434DCE90A": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-BA87FF9CD7E5": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-6A28AA4ED987": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-B37F15FA6D04": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-BC7AC5A91A48": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-F90640FFC6FE": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-C35CDFDA2F79": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-C2943026304E": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-670B5D97252B": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-44FFD23F62FA": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-5A1E9E3C7F35": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-09FAA234601E": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-EE455F132F26": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "CONTROL-6C5AE4EF1A90": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-6E6060A0F6B0": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-995B55B52D7C": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-07E5A7E662E7": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-2F28CAAC34EC": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-EF1D48EB0214": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-0FF5F973EEA1": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-D16371B4697D": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-1EF4540715C4": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-9676622FDF87": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-FAE16F4288BF": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-1714E8BE85AB": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-A70970970E0B": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-DD5BF3BE1DAD": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-91A3A30DF6D9": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-FE57F52E85A0": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-3548A0B44CCB": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-11B4A33EB569": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-76A9FB7AF64D": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-C3450BBA51B8": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-40DFE117987F": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-AB22303CBDB7": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-AE6DAB20AA3D": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-B93900DB9052": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-441FB11D8839": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-29076BCE56C9": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-BAE7563FA626": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-43477B7A682B": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-37426330E919": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-3A796F99E4B3": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-74B83A177D94": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-1F1803342968": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-4C5C9A6EF853": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-3C187B096EFF": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-D9DDF5748299": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-722462EE074A": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-D4DA31C90365": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-5C743FBBFB66": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-1B2C1C06BB72": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-5DD9503B1A85": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-36E4A7E004C8": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "CONTROL-A7827959520B": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-B6D2C559D689": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-62BC3EDC19D1": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-7CB38B265194": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-FEE5152C9B67": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-99D6F7BA1447": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-19678D0A0C18": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-32A5367C11B5": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-790B55799F74": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-DDB1185D0C00": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-7ACBCC5BE3D4": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-DB7EE1A3A397": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-1EB46FD49BBA": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-DEA55FB8EE7D": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-97C27E4EA2D0": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-E5CCD841DC3A": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A63AB340C49B": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A074C8FFFCF3": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A75FBDA2B1ED": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-D2FA9B7B5B69": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A009A2CA3362": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-44C2C02C3E6D": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-84BCBDA51C93": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-1FB2A4AD91EE": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A4497A505A30": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-F3A75FCF705F": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-37923AE5B56A": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-E7E673107EF4": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-94A6ED79E1BD": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-FB0B350434DB": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-A51A0B0591B6": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-D3A0D8D1FE65": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-D750A8657F1C": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-953074F92994": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "CONTROL-DA845F068581": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-6C669A081EBC": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-BCEB11F0E12E": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-D70090FCCD3B": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-78234F2BD75D": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-3C50493AADF7": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-492D65AE3C3B": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-11C5FD3C6A33": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-F0C224A20F45": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-6EC4F419D26D": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-A1A097B5CB3C": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-A76BF778496B": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-17D4D01F5180": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-B182B6000DBF": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-E1DB75AF2963": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-A58B776816B8": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-AEA3B507E04A": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-72F19F1748D1": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-8B6B08EC5150": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-9E72C95E73AE": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-66691230D5C7": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-1481E873F0D6": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-478F979B22D1": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-AAF7C681DDCB": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-A6D64E0C9F66": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-5FF07BE2F791": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-9ED021C656C7": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-FDC46F497EB8": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-DA0BC942A48E": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-C659905B1D0E": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-E1D792AC149E": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-7AE9E5D7A159": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-F7A93CB14850": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-EE3C4D8D9212": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-3EFB5B4162FB": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-9050792F14E9": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "CONTROL-60995AFCEEF4": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-E01262F87412": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-8E9E636D932B": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-8820E1E84CBD": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-3C57DD3A7EDB": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-17EFB35F0764": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-8CB576594922": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-FEF68D05EDFC": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-117B242FC638": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-D39F8BD3FB57": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-6A2808CF128D": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-9D9C7D28AF15": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-8AC73BDFC3AA": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-8526BAB3467A": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-27EF30A15808": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-B5FB52629500": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-030FA736D2EC": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-957C46108932": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-C4F87345C97A": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-E78E1908F7C1": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-58EDF1EFCE36": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-666E110A7AE6": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-C120125650A6": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-7174BC613627": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-6DE310AF7217": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-D61C9F7D9CA0": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-741E8E2809BF": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-356B03B78015": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-FD43BEF85A00": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-05940263575B": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-A6FA4F926E9D": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-D68D372046FE": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "CONTROL-072E1E123281": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts"
+ },
+ "hold": {
+  "CONTROL-8D6D35B68F70": {
+   "test": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The title claims the box is 'required of the form' but nothing in this it asserts it (the harness Field stub drops `required`, and the blank-name refusal lives in a separate non-CONTROL test), and `id` toBe 'field' only checks the stub's own constant; the typed-name-is-saved part is real."
+   }
+  },
+  "CONTROL-17E8A2D8DC46": {
+   "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The select is checked by name/options and its value is injected through the harness FormData override, which is acceptable, but the 'shown' half asserts the task row contains lowercase 'high', pinning the raw enum the Badge prints ({t.priority}) instead of the translated label (home.high = 'High'), so the test asserts an i18n defect as correct and would fail once it is fixed."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-F1DB8E25FCBD": {
+   "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": "Thumbs up is clicked and its update, pressed state and count asserted; the failed-change leg is driven through Love it (same castVote handler), which is adequate."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The failed-change case is driven through the Love it button, not Thumbs up."
+   }
+  },
+  "CONTROL-E25072E4F300": {
+   "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": "Thumbs down is clicked against an unseen vote and the upsert-replace is asserted in the database and on screen; the refused leg goes through Thumbs up on the shared handler."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The refused-change case is driven through Thumbs up, not Thumbs down."
+   }
+  },
+  "CONTROL-551E95D6687C": {
+   "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Lists and counts per tab are well asserted, but which tab is selected is read only from a CSS class (bg-brand/15): the tab buttons expose no aria-pressed/aria-selected, the same gap that was fixed and tested for the contact tabs."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-5F99E7352052": {
+   "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it asserts that a search with no match shows the 'All clear!' / 'No tasks here yet' empty state, pinning misleading copy for a failed search as correct (the contact book distinguishes an empty search); the narrowing itself is well asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-18E9E559F533": {
+   "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The primary click is really driven and asserted, but the second clause ('the empty Completed tab offers none') is unguarded: `none` is found with `nodes(...).find(...) as Node` and never asserted defined, and `allByName(undefined, ...)` returns [] so `toHaveLength(0)` would pass vacuously if the 'No completed tasks' empty state were not located (it is located today, so this is a latent empty-green, fixable with expect(none).toBeDefined())."
+   }
+  },
+  "CONTROL-746C331E286A": {
+   "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Pick, save and display are asserted, but the selected icon is verified only by a ring-2 CSS class: the icon buttons expose no aria-pressed (the colour swatches beside them do) and are named only by an emoji, so the test passes with the selection invisible to assistive technology."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-DF9A1B7AAD0F": {
+   "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test asserts min='0' as if it guarded the score, but the field is not in a form and saveGameResult does no validation, so a negative or fractional score is sent unchecked and that path is untested; it also pins a blank opposing score being saved as 0 rather than unknown."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-9AE39C4E60A5": {
+   "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Same gap as Our Score: min='0' is asserted but unenforced (no form, no handler check), so a negative or fractional score is untested, and a blank Our Score is pinned as a saved 0."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-54A6F5405B00": {
+   "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+   "note": "The it locates the field by its label, asserts name=due_at/type=datetime-local and that a blank one saves null. A typed value is NOT asserted: the handler converts it with new Date(...) on the browser clock instead of the family zone (see defects[0])."
+  },
+  "CONTROL-65527B477F38": {
+   "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+   "note": "The it drives the chip off and on with two members and asserts aria-pressed and the picks. Defect (not encoded): taking the LAST selected person off empties the audience, and the mount effect refills it with every member, so the chip springs back on along with everyone else."
+  },
+  "CONTROL-F6EF2A337A37": {
+   "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+   "note": "The it drives a successful log (session row, title marked watched, dialog closed, toast, screen after the realtime event). Defects (not encoded): the two writes are not atomic, so a failed status update leaves the session saved with the dialog open and a retry inserts a second session; and departed members in the couch audience are saved into member_ids without a chip to remove them."
+  },
+  "CONTROL-C91DB5C6AA50": {
+   "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+   "note": "Delete itself is correct and tested (confirm, error, zero-row, screen update); the button is display:none until the bar is hovered, so keyboard and touch users cannot reach it (see defects)."
+  },
+  "CONTROL-318FF66AC1FA": {
+   "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+   "note": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+  },
+  "CONTROL-A88EF7A32C47": {
+   "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+   "note": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+  },
+  "CONTROL-C2499179A8FC": {
+   "test": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+   "note": "DEFECT: the test proves the phone number reaches the clipboard, but the button gives no confirmation and its promise is neither awaited nor caught (see defects)."
+  },
+  "CONTROL-6D0D7482DFAE": {
+   "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+   "note": "Header button labelled \"My Tasks\" (todos.myTasks) calls setTab('assigned') and so opens the \"Assigned to Me\" tab, not the tab that is itself named \"My Tasks\" (created by me). No test written, so the wrong target is not encoded."
+  },
+  "CONTROL-BC67716CA95C": {
+   "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+   "note": "The it types into the field and asserts the saved row, but the note is never shown anywhere on the screen, so the screen effect cannot be asserted. Recorded as a defect."
+  },
+  "CONTROL-F68F1D8F4FAB": {
+   "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+   "note": "DEFECT: onSaved closes the form and toasts 'Pet added' but never refreshes the list; the new pet is not on screen. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it drives the form and asserts the saved row, toast, close and failure path only."
+  },
+  "CONTROL-F01487B24763": {
+   "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+   "note": "DEFECT: onSaved closes the form and toasts 'Care record added' but never refreshes; the record does not appear in Upcoming care, Care status or the pet's history. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts the saved row, toast, close and failure path only."
+  },
+  "CONTROL-948C3DE476FC": {
+   "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+   "note": "DEFECT: a confirmed, successful delete removes the row from the database but the record stays listed in the open detail, with no success feedback at all. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the deleted row, and the failed/zero-row error toasts only."
+  },
+  "CONTROL-C79292DA31C2": {
+   "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+   "note": "DEFECT: a successful removal marks the pet inactive, toasts 'Pet removed' and closes the detail, but the pet's card stays in the grid (and can be reopened). pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the row, toasts and dialog state only."
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/scan-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6D545D09DF15",
+   "desc": "input at line 106",
+   "then": "      />\n\n      <input\n        ref={fileRef}\n        type=\"file\"\n        accept=\"image/*,application/pdf\""
+  },
+  {
+   "id": "CONTROL-D8AD2E635A54",
+   "desc": "div at line 115",
+   "then": "      />\n\n      <div\n        onClick={() => !scanning && fileRef.current?.click()}\n        onDragOver={(e) => e.preventDefault()}\n        onDrop={(e) => { e.preventDefault(); if (!scanning) onFile(e.dataTransfer.files?.[0] ?? null); }}"
+  },
+  {
+   "id": "CONTROL-7FF55E50EF0F",
+   "desc": "button at line 154",
+   "then": "            {events.map((e, i) => (\n              <li key={i}>\n                <button\n                  onClick={() => toggle(i)}\n                  className={cn(\n                    'flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition',"
+  },
+  {
+   "id": "CONTROL-199C34291B11",
+   "desc": "Button at line 176",
+   "then": "          </ul>\n          <div className=\"mt-4 flex justify-end gap-2\">\n            <Button variant=\"ghost\" onClick={() => { setEvents(null); setSelected(new Set()); }}>{t('scan.discard')}</Button>\n            <Button onClick={addSelected} loading={adding} disabled={selected.size === 0}>\n              Add {selected.size} {t('scan.toCalendar')}\n            </Button>"
+  },
+  {
+   "id": "CONTROL-ECB93A7591BC",
+   "desc": "Button at line 177",
+   "then": "          <div className=\"mt-4 flex justify-end gap-2\">\n            <Button variant=\"ghost\" onClick={() => { setEvents(null); setSelected(new Set()); }}>{t('scan.discard')}</Button>\n            <Button onClick={addSelected} loading={adding} disabled={selected.size === 0}>\n              Add {selected.size} {t('scan.toCalendar')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-46DDE429CAE6",
+   "desc": "Link at line 188",
+   "then": "          <ImageIcon className=\"h-5 w-5 shrink-0\" />\n          <span>\n            {t('scan.worksGreatWithSchoolNewslettersPicture')} <Link href=\"/dashboard/inbox\" className=\"text-brand-text hover:underline\">{t('scan.magicImportInbox')}</Link>.\n          </span>\n        </div>\n      )}"
+  }
+ ]
+}

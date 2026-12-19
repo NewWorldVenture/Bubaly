@@ -1,0 +1,65 @@
+{
+ "file": "components/memories/create-memory.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C9721FB9BB76",
+   "desc": "Button at line 190",
+   "then": "        </p>\n        <div className=\"mt-8 space-y-3\">\n          <Button className=\"w-full\" onClick={() => { router.push('/dashboard/memories'); router.refresh(); }}>\n            {t('createMemory.viewMemories')}\n          </Button>\n          <Button"
+  },
+  {
+   "id": "CONTROL-1CC03DF8735E",
+   "desc": "Button at line 193",
+   "then": "            {t('createMemory.viewMemories')}\n          </Button>\n          <Button\n            variant=\"outline\"\n            className=\"w-full\"\n            onClick={() => { setPicks([]); setTitle(''); setNote(''); setCreated([]); setDone(false); }}"
+  },
+  {
+   "id": "CONTROL-F99B239F654B",
+   "desc": "button at line 201",
+   "then": "          </Button>\n          {created.length > 0 && (\n            <button\n              onClick={undo}\n              disabled={undoing}\n              className=\"mx-auto flex items-center gap-1.5 text-sm font-medium text-muted underline underline-offset-2 hover:text-danger disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-77B5C1EC14E4",
+   "desc": "Link at line 219",
+   "then": "    <div className=\"mx-auto w-full max-w-lg px-4 py-6 sm:py-8\">\n      <div className=\"mb-6 flex items-center gap-3\">\n        <Link href=\"/dashboard/memories\" className=\"grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg\" aria-label={t('createMemory.backToMemories')}>\n          <ArrowLeft className=\"h-5 w-5\" />\n        </Link>\n        <div>"
+  },
+  {
+   "id": "CONTROL-D36D48428B9E",
+   "desc": "button at line 234",
+   "then": "            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={p.preview} alt=\"\" className=\"h-full w-full object-cover\" />\n            <button\n              type=\"button\"\n              onClick={() => removeAt(i)}\n              className=\"absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80\""
+  },
+  {
+   "id": "CONTROL-B8446FC74F81",
+   "desc": "button at line 244",
+   "then": "          </div>\n        ))}\n        <button\n          type=\"button\"\n          onClick={() => setCameraOpen(true)}\n          className=\"flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-border text-muted transition hover:border-brand/50 hover:bg-brand/5 hover:text-brand-text\""
+  },
+  {
+   "id": "CONTROL-D9495AA5FE51",
+   "desc": "button at line 252",
+   "then": "          <span className=\"text-xs font-medium\">{t('createMemory.takePhoto')}</span>\n        </button>\n        <button\n          type=\"button\"\n          onClick={() => fileRef.current?.click()}\n          className=\"flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-border text-muted transition hover:border-brand/50 hover:bg-brand/5 hover:text-brand-text\""
+  },
+  {
+   "id": "CONTROL-B7C368AE4148",
+   "desc": "input at line 260",
+   "then": "          <span className=\"text-xs font-medium\">{t('createMemory.upload')}</span>\n        </button>\n        <input ref={fileRef} type=\"file\" accept=\"image/*\" multiple className=\"hidden\"\n          onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-4765A511020A",
+   "desc": "CameraCapture at line 265",
+   "then": "\n      {cameraOpen && (\n        <CameraCapture onCapture={addCaptured} onClose={() => setCameraOpen(false)} />\n      )}\n\n      {/* Details */}"
+  },
+  {
+   "id": "CONTROL-29CBBD9AA8D9",
+   "desc": "Input at line 271",
+   "then": "      <div className=\"mt-6 space-y-4\">\n        <Field label={t('createMemory.title')} required>\n          {(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('createMemory.beachDayFirstStepsGrandma')} maxLength={120} />}\n        </Field>\n        <Field label={t('createMemory.noteOptional')}>\n          {(id) => <Textarea id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('createMemory.whatMadeThisMomentSpecial')} className=\"min-h-[96px]\" maxLength={1000} />}"
+  },
+  {
+   "id": "CONTROL-73C7CCCCB8F6",
+   "desc": "Textarea at line 274",
+   "then": "        </Field>\n        <Field label={t('createMemory.noteOptional')}>\n          {(id) => <Textarea id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('createMemory.whatMadeThisMomentSpecial')} className=\"min-h-[96px]\" maxLength={1000} />}\n        </Field>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-552FAEB0F96B",
+   "desc": "Button at line 278",
+   "then": "      </div>\n\n      <Button className=\"mt-7 w-full\" disabled={!canSave} onClick={save}>\n        {saving ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Sparkles className=\"h-4 w-4\" />}\n        {saving\n          ? progress && progress.total > 1"
+  }
+ ]
+}

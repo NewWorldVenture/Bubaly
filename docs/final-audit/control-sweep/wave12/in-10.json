@@ -1,0 +1,60 @@
+{
+ "file": "components/wallet/public-gift-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-12BB237D0D7D",
+   "desc": "form at line 75",
+   "then": "\n  return (\n    <form onSubmit={submit} className=\"w-full space-y-4 rounded-2xl border border-border bg-surface/40 p-5\">\n      <div>\n        <label className=\"mb-1.5 block text-sm font-medium\">{t('publicGift.chooseAnAmount')}</label>\n        <div className=\"grid grid-cols-3 gap-2\">"
+  },
+  {
+   "id": "CONTROL-B8E0CC9A560E",
+   "desc": "label at line 77",
+   "then": "    <form onSubmit={submit} className=\"w-full space-y-4 rounded-2xl border border-border bg-surface/40 p-5\">\n      <div>\n        <label className=\"mb-1.5 block text-sm font-medium\">{t('publicGift.chooseAnAmount')}</label>\n        <div className=\"grid grid-cols-3 gap-2\">\n          {suggestedCents.map((c) => (\n            <button key={c} type=\"button\" onClick={() => { setAmount(c); setCustom(''); }}"
+  },
+  {
+   "id": "CONTROL-DB66439304FD",
+   "desc": "button at line 80",
+   "then": "        <div className=\"grid grid-cols-3 gap-2\">\n          {suggestedCents.map((c) => (\n            <button key={c} type=\"button\" onClick={() => { setAmount(c); setCustom(''); }}\n              className={cn('rounded-xl border-2 py-3 text-sm font-bold transition',\n                amount === c && !custom ? 'border-brand bg-brand/10 text-brand-text' : 'border-border hover:border-brand/40')}>\n              {formatCents(c)}"
+  },
+  {
+   "id": "CONTROL-8B9DEAFDB42C",
+   "desc": "input at line 87",
+   "then": "          ))}\n        </div>\n        <input type=\"number\" min=\"1\" max=\"1000\" step=\"1\" inputMode=\"decimal\" value={custom}\n          onChange={(e) => { setCustom(e.target.value); setAmount(null); }}\n          placeholder={t('publicGift.orEnterACustomAmount')}\n          className=\"mt-2 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />"
+  },
+  {
+   "id": "CONTROL-92930CF79467",
+   "desc": "input at line 93",
+   "then": "      </div>\n\n      <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('publicGift.yourNameEGGrandma')}\n        className=\"h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n\n      {aiAmounts.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-B64998A11776",
+   "desc": "button at line 101",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            {aiAmounts.map((c) => (\n              <button key={c} type=\"button\" onClick={() => { setAmount(c); setCustom(''); }}\n                className={cn('rounded-lg border px-3 py-1.5 text-sm font-semibold transition',\n                  amount === c && !custom ? 'border-brand bg-brand/10 text-brand-text' : 'border-border hover:border-brand/40')}>\n                {formatCents(c)}"
+  },
+  {
+   "id": "CONTROL-1CB9F0D23A08",
+   "desc": "label at line 113",
+   "then": "      <div>\n        <div className=\"mb-1.5 flex items-center justify-between\">\n          <label className=\"text-sm font-medium\">{t('publicGift.addAMessageOptional')}</label>\n          <button type=\"button\" onClick={getIdeas} disabled={assisting}\n            className=\"inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline disabled:opacity-60\">\n            {assisting ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Sparkles className=\"h-3.5 w-3.5\" />}"
+  },
+  {
+   "id": "CONTROL-CB7E04B3CEB9",
+   "desc": "button at line 114",
+   "then": "        <div className=\"mb-1.5 flex items-center justify-between\">\n          <label className=\"text-sm font-medium\">{t('publicGift.addAMessageOptional')}</label>\n          <button type=\"button\" onClick={getIdeas} disabled={assisting}\n            className=\"inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline disabled:opacity-60\">\n            {assisting ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Sparkles className=\"h-3.5 w-3.5\" />}\n            {t('publicGift.helpMeWriteSomething')}"
+  },
+  {
+   "id": "CONTROL-55598E3F80C8",
+   "desc": "textarea at line 120",
+   "then": "          </button>\n        </div>\n        <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder={`Write a note for ${childName}\u2026`}\n          className=\"min-h-[70px] w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm\" />\n        {ideas.length > 0 && (\n          <div className=\"mt-2 space-y-1.5\">"
+  },
+  {
+   "id": "CONTROL-196C8A030F43",
+   "desc": "button at line 125",
+   "then": "          <div className=\"mt-2 space-y-1.5\">\n            {ideas.map((idea, i) => (\n              <button key={i} type=\"button\" onClick={() => setMessage(idea)}\n                className=\"block w-full rounded-lg border border-border bg-bg/60 px-3 py-2 text-left text-xs text-muted transition hover:border-brand/40 hover:text-fg\">\n                \u201c{idea}\u201d\n              </button>"
+  },
+  {
+   "id": "CONTROL-69439B635AE4",
+   "desc": "button at line 136",
+   "then": "      {error && <p className=\"text-sm text-danger\">{error}</p>}\n\n      <button type=\"submit\" disabled={loading}\n        className=\"flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-50 transition\">\n        <Gift className=\"h-4 w-4\" /> {loading ? 'Sending\u2026' : `Send gift to ${childName}`}\n      </button>"
+  }
+ ]
+}

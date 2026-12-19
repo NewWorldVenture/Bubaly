@@ -1,0 +1,47 @@
+{
+ "file": "components/admin/super-admin-toggle.tsx",
+ "test": "tests/the-super-admin-toggle-grants-or-removes-a-users-site-admin-access-after-asking.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F0B5EDC71B35",
+   "status": "defect",
+   "it": "CONTROL-F0B5EDC71B35 the switch asks to grant, makes the user a super-admin, says so, re-reads the page and shows on",
+   "note": "The switch (button, current line 49) is driven by a passing it for grant, remove, a declined question, the in-flight disabled state, and a refused grant and removal (10 passing cases). Held as defect because of the two defects below: a request that throws is not caught, and the switch ignores a re-read of the page. window.confirm asks with translated text before every write, so it is not a one-tap destructive control. The ShieldCheck icon in the locked tag is decoration."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A grant or removal whose request never reaches the server (offline, a deploy mid-flight) is not caught: the switch keeps showing the state that was never saved, no toast is shown, and the rejection leaves the transition for the route error boundary.",
+   "evidence": "components/admin/super-admin-toggle.tsx:35-45: setOn(next) is optimistic, then start(async () => { const res = await adminSetSuperAdminAction(...) ... }) has no try/catch; setOn(!next) and toastError run only for a returned { ok: false }. The sibling components/admin/member-row-actions.tsx catches the same case and toasts actions.couldNotRemoveThatMember."
+  },
+  {
+   "summary": "The switch never follows the page: it copies isAdmin into state once, so when /admin/users is re-read (a search, a page change, router.refresh() from another row's action) and the row now says otherwise, the switch still shows the old state and offers the wrong action, e.g. a second Grant (and a second 'grant' audit row) for someone another admin already made a super-admin.",
+   "evidence": "components/admin/super-admin-toggle.tsx:20: const [on, setOn] = useState(isAdmin); nothing reads isAdmin again. app/(app)/admin/users/page.tsx:462 keys the row by member id, so the same mounted toggle receives the new isAdmin from the server and ignores it."
+  },
+  {
+   "summary": "Minor, not fixed (needs the page to pass who is signed in): the header comment says you can't toggle yourself off, but the switch is offered on the acting admin's own row; pressing it asks 'Remove super-admin from <self>?' and the server then refuses with 'You can’t remove your own super-admin access.', which is shown as a toast and the switch goes back on. Nothing wrong is saved.",
+   "evidence": "components/admin/super-admin-toggle.tsx:3-6 (comment) against :23 (only `locked` disables it) and app/(app)/admin/users/page.tsx:476-479 (locked only for code admins); app/(app)/admin/actions.ts:422 holds the rule."
+  },
+  {
+   "summary": "Minor, hard-coded English: the fallback toast 'Could not update super-admin access.' is a literal. It is unreachable while the action's refusal always carries an error string.",
+   "evidence": "components/admin/super-admin-toggle.tsx:40: toastError(res.error ?? 'Could not update super-admin access.'); the catalogue has actions.couldNotUpdateSuperAdmin in all 7 languages."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A grant or removal whose request never reaches the server now puts the switch back, toasts 'Could not update super-admin access.' (actions.couldNotUpdateSuperAdmin, already in all 7 catalogues) and leaves nothing for the error boundary. Tests: 'the switch goes back off and says the access could not be updated when a grant never reaches the server, and can be pressed again' and 'the switch stays on and says the access could not be updated when a removal never reaches the server' (both failed before the fix).",
+   "commit": "f16462c4c717c6ed1416d2cc5d2bd146e0c18f32"
+  },
+  {
+   "summary": "The switch now follows isAdmin when /admin/users is re-read with a different answer, so it offers the right action. Tests: 'the switch turns on when a re-read of the page says another admin already granted it, and then asks to remove, not to grant again', 'the switch turns off when a re-read of the page says another admin already removed it, and then asks to grant', 'the switch goes back to what the page last said when a change made after a re-read is refused' (all failed before the fix). The literal English fallback toast was replaced by the same catalogue key in passing.",
+   "commit": "f16462c4c717c6ed1416d2cc5d2bd146e0c18f32"
+  }
+ ],
+ "tests_passed_after_fix": 15,
+ "notes": [
+  "tests/mobile-assistant-i18n.test.ts ('is reproducibly generated and mirrors all seven source catalogues') fails on this branch in all three zones before and after these commits: the generated mobile assistant catalogue is stale against lib/i18n/messages. Neither commit touches a catalogue or the mobile directory; not fixed here.",
+  "Trailer: commits carry Co-Authored-By: Claude Fable 5.2 (the session's attribution rule), not the Opus 5.5 line the task file gave."
+ ]
+}

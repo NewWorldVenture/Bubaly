@@ -1,0 +1,130 @@
+{
+ "file": "components/modules/routines-panel.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "controls": [
+  {
+   "id": "CONTROL-4A90DC7327A3",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-0C1E12C8CB4D",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-472A1AB748AC",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-614864FFD749",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-1300E4684B1A",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-237AB73D9B69",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-8C1691D6BD5C",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-1520BD58DBB8",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-370775AEE6DB",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-2D99AE6CEE0D",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-B48D9EA63E2F",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-18D0F728CDF8",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-180576B0BB9C",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-766029DB207C",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-ADB590C26D06",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-5890685F4013",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-1D8F92AFF7AC",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-B93304BE56C1",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-927E02B0F737",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-EBAF67DACF02",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  }
+ ],
+ "defects": [],
+ "note": "codex area: RoutinesPanel is rendered only by components/modules/calendar-module.tsx (line 1026, the calendar right rail) and writes calendar_events, so it belongs to the Codex-owned calendar. No test written, nothing committed."
+}

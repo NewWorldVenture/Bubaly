@@ -1,0 +1,357 @@
+{
+ "file": "components/modules/meals-module.tsx",
+ "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+ "tests_passed": 31,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2CA903FE8939",
+   "status": "covered",
+   "it": "CONTROL-2CA903FE8939 a dish photo that fails to load is replaced by the meal emoji",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0E03BA79C539",
+   "status": "covered",
+   "it": "CONTROL-0E03BA79C539 a week that could not be read shows why, and Try again re-reads it",
+   "note": "Plans ErrorState now at line 449 with onRetry=refresh; real ErrorState used so Try again is driven."
+  },
+  {
+   "id": "CONTROL-5AA63295BBC1",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": "Header button is now \"Add meal to library\"; opens NewMealModal."
+  },
+  {
+   "id": "CONTROL-D916D231A931",
+   "status": "covered",
+   "it": "CONTROL-D916D231A931 Recipe Search opens the recipes tab with its search box",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-77247B7954A4",
+   "status": "covered",
+   "it": "CONTROL-77247B7954A4 CONTROL-A0EE19D10EED More opens the menu and a click outside it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A0EE19D10EED",
+   "status": "covered",
+   "it": "CONTROL-77247B7954A4 CONTROL-A0EE19D10EED More opens the menu and a click outside it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6ABC2AD78047",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D1DB7A8C0489",
+   "status": "covered",
+   "it": "CONTROL-D1DB7A8C0489 each tab shows its own panel and is marked pressed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B1EB3052403",
+   "status": "covered",
+   "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3660A3C18BA6",
+   "status": "covered",
+   "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CFBA44EB6B79",
+   "status": "covered",
+   "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-88F211793DD2",
+   "status": "covered",
+   "it": "CONTROL-88F211793DD2 Add this week to the list sends the week (and the pantry choice) and opens the grocery tab with what changed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5EAC26510425",
+   "status": "covered",
+   "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+   "note": "Old clickable day cell is now a per-slot picker button (dinners-only view)."
+  },
+  {
+   "id": "CONTROL-50AF24ED5C6A",
+   "status": "covered",
+   "it": "CONTROL-50AF24ED5C6A the remove button on a planned dinner removes that plan and the slot goes back to Choose a meal",
+   "note": "Remove button on a planned dinner; success and refused paths."
+  },
+  {
+   "id": "CONTROL-73DAC3817052",
+   "status": "covered",
+   "it": "CONTROL-73DAC3817052 CONTROL-77DC0B401EAD Show all meals lists every meal of the day: a breakfast slot opens its picker and its remove button removes it",
+   "note": "Old list row is now the per-slot picker button in Show all meals mode."
+  },
+  {
+   "id": "CONTROL-77DC0B401EAD",
+   "status": "covered",
+   "it": "CONTROL-73DAC3817052 CONTROL-77DC0B401EAD Show all meals lists every meal of the day: a breakfast slot opens its picker and its remove button removes it",
+   "note": "Remove button in Show all meals mode, labelled \"Remove meal: <meal>, <day>\"."
+  },
+  {
+   "id": "CONTROL-55D39A8410D4",
+   "status": "covered",
+   "it": "CONTROL-55D39A8410D4 View all beside Recently Cooked opens the recipes tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-35EDBDAA0926",
+   "status": "covered",
+   "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CBE6174E2327",
+   "status": "covered",
+   "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-89857CD42C9C",
+   "status": "covered",
+   "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BADEE02A3C4C",
+   "status": "covered",
+   "it": "CONTROL-BADEE02A3C4C CONTROL-165385E6AB62 the grocery tab has its own Add this week button and a link to the full list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-165385E6AB62",
+   "status": "covered",
+   "it": "CONTROL-BADEE02A3C4C CONTROL-165385E6AB62 the grocery tab has its own Add this week button and a link to the full list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-603A80B5183E",
+   "status": "covered",
+   "it": "CONTROL-603A80B5183E ticking a grocery item on the grocery tab checks it through the shopping action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A40BDD43B594",
+   "status": "covered",
+   "it": "CONTROL-A40BDD43B594 the favourites tab lists only favourites and unfavouriting empties it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-12CE3EB2656A",
+   "status": "covered",
+   "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+   "note": "Link href now goes through safeWebLink(selectedDinner.meal.recipe_url)."
+  },
+  {
+   "id": "CONTROL-F6CC8087FC8B",
+   "status": "covered",
+   "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5942F1D8FAD8",
+   "status": "covered",
+   "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1AB3AF7D0783",
+   "status": "covered",
+   "it": "CONTROL-1AB3AF7D0783 CONTROL-4A9D524844BE the family vote card shows the options and a pick records the member\u2019s ballot",
+   "note": "FamilyVoteCard now also takes canVote."
+  },
+  {
+   "id": "CONTROL-31C3F69E74D8",
+   "status": "covered",
+   "it": "CONTROL-751E14B4D0A5 CONTROL-31C3F69E74D8 the sidebar grocery list ticks an item by its name and View List opens the grocery tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-751E14B4D0A5",
+   "status": "covered",
+   "it": "CONTROL-751E14B4D0A5 CONTROL-31C3F69E74D8 the sidebar grocery list ticks an item by its name and View List opens the grocery tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B93534365D2E",
+   "status": "covered",
+   "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+   "note": "The add-cell Modal is now MealPicker; its onClose and Cancel both close it."
+  },
+  {
+   "id": "CONTROL-CABA46042EFB",
+   "status": "covered",
+   "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+   "note": "Library pick is now select-then-Save; asserts planMealAction({date, mealType, mealId}) and readback."
+  },
+  {
+   "id": "CONTROL-B7731E4986C6",
+   "status": "covered",
+   "it": "CONTROL-B7731E4986C6 Create a meal in the picker plans a new named meal, and a refused plan is shown in the dialog",
+   "note": "Old \"new meal\" link in picker now toggles custom \"Create a meal\" mode in the picker; planMealAction with mealName/ingredients."
+  },
+  {
+   "id": "CONTROL-AA3572D12580",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22814D075756",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C634A3F98E21",
+   "status": "covered",
+   "it": "CONTROL-C634A3F98E21 CONTROL-89857CD42C9C the heart on a recipe favourites it, and a write the database refuses is reported",
+   "note": "aria-label now translated (uiText.favorite / uiText.unfavorite); refused write toasts."
+  },
+  {
+   "id": "CONTROL-4A9D524844BE",
+   "status": "covered",
+   "it": "CONTROL-1AB3AF7D0783 CONTROL-4A9D524844BE the family vote card shows the options and a pick records the member\u2019s ballot",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7FEDC9F4D5FD",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07EC2FDC4794",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F13307B75465",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-50F4A2F3DD62",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-38D77A6B1C92",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F677069BF90",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-059581A8DC6A",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-92FAB6A6F409",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5534CD000D2C",
+   "status": "covered",
+   "it": "CONTROL-5534CD000D2C Cancel closes the auto-planner without planning",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-21811049193F",
+   "status": "covered",
+   "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7D3C24AFA88E",
+   "status": "covered",
+   "it": "CONTROL-7D3C24AFA88E CONTROL-AA230502887C Analyze week asks for the week\u2019s nutrition and Re-analyze asks for a fresh one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AA230502887C",
+   "status": "covered",
+   "it": "CONTROL-7D3C24AFA88E CONTROL-AA230502887C Analyze week asks for the week\u2019s nutrition and Re-analyze asks for a fresh one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7A8D38D2432E",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ECE021F06051",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9BC6A521D3FB",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": "Name input now controlled, in CustomMealFields."
+  },
+  {
+   "id": "CONTROL-FAF0E6C7E860",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5C0C1F24A35A",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F8C3FD810E10",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DD81743BF54",
+   "status": "covered",
+   "it": "CONTROL-5DD81743BF54 Cancel closes the Add Meal dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5B98B92EDF1F",
+   "status": "covered",
+   "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+   "note": "Submit now labelled \"Save meal\"; pending state (loading/disabled) asserted."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "WeekNutritionPanel shows the previous week's nutrition analysis on a different week: analyze() is not scoped to the weekStart it was started for, so a response that lands after the user changes week is written into the panel for the new week (the reset effect on weekStart has already run).",
+   "evidence": "components/modules/meals-module.tsx lines 911-934: analyze captures weekStart and unconditionally setData(...) when fetch resolves; the only guard is useEffect(() => setData(null), [weekStart]). Probe with the module harness: click Analyze week with fetch pending, click Next week, resolve fetch with summary \"OLD WEEK SUMMARY\" -> the next week's view (date range Oct 12 - Oct 18) shows \"OLD WEEK SUMMARY\". Not encoded in the committed test."
+  }
+ ],
+ "notes": "Test is .test.ts, not .tsx: vitest.config.ts only includes tests/**/*.test.ts and @testing-library/react is not installed; the repo's tests/helpers/module-harness.tsx pattern is used. Full-project `tsc --noEmit -p .` ran out of memory (4GB heap) in this shared container; a tsc run scoped to the test file and its import graph (repo tsconfig extended) is clean."
+}

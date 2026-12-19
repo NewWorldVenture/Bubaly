@@ -1,0 +1,54 @@
+[
+ {
+  "component": "app/(app)/admin/wallet/reconciliation/reconciliation-client.tsx",
+  "test": "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AC46E9CAB57E",
+    "it": "CONTROL-AC46E9CAB57E CONTROL-A3D241781B1C the Critical card filters the list to critical anomalies, and a second tap shows them all again",
+    "note": "Critical SeverityCard (line 77 now): click filters list to the high anomaly, card turns active, second click restores all."
+   },
+   {
+    "id": "CONTROL-C1A432EC8433",
+    "it": "CONTROL-C1A432EC8433 the Warnings card filters the list to warning anomalies, and a second tap shows them all again",
+    "note": "Warnings SeverityCard (line 78 now)."
+   },
+   {
+    "id": "CONTROL-31805E9EA9E5",
+    "it": "CONTROL-31805E9EA9E5 the Info card filters the list to info anomalies, and tapping another card switches the filter",
+    "note": "Info SeverityCard (line 79 now); also switches directly to Critical."
+   },
+   {
+    "id": "CONTROL-A3D241781B1C",
+    "it": "CONTROL-A3D241781B1C CONTROL-AC46E9CAB57E the Critical card filters the list to critical anomalies, and a second tap shows them all again",
+    "note": "The SeverityCard <button type=button> itself (line 156 now): asserted type and onClick effect."
+   }
+  ]
+ },
+ {
+  "component": "components/ai/cards/index.tsx",
+  "test": "tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-85899B2C44E4",
+    "it": "CONTROL-85899B2C44E4 the deep link in the card header opens the module that owns the data and is named for the card it belongs to",
+    "note": "CardFrame Link, line 69. Rendered through ResultCardView for meal_plan (/dashboard/meals, 'Meals: <title>') and calendar_conflict (/dashboard/calendar, 'Calendar: <title>'); absent when href is null."
+   },
+   {
+    "id": "CONTROL-2185ABEBB5A9",
+    "it": "CONTROL-2185ABEBB5A9 a meal plan card lists the week and its Swap button asks Bubaly to swap that day's dinner",
+    "note": "ResultCardView meal_plan dispatch, line 113. Clicks Tuesday and Friday Swap buttons and asserts distinct onAsk text; compact layout caps days, shows '+1 more', hides Swap."
+   },
+   {
+    "id": "CONTROL-1C6F307E480A",
+    "it": "CONTROL-1C6F307E480A a calendar conflict card names the overlap and its Move button asks Bubaly to move the one event it may change",
+    "note": "ResultCardView calendar_conflict dispatch, line 114 (AI card, not the Codex calendar module; nothing in calendar touched). Fixture parsed by CalendarConflictCardSchema; only the mutable subject gets a Move button, and clicking it sends the moveNativeRequest text."
+   }
+  ]
+ },
+ {
+  "component": "components/family/memory-timeline.tsx",
+  "test": null,
+  "controls": []
+ }
+]

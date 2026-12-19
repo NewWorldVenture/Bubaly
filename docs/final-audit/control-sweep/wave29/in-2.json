@@ -1,0 +1,10 @@
+{
+ "file": "components/vacations/trip-documents.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3AE7F6A37F15",
+   "desc": "a at line 50",
+   "then": "              {[k.label, who?.display_name, d.number && `#${d.number}`, d.expires_on && `Expires ${fmtDate(d.expires_on)}`].filter(Boolean).join(' \u00b7 ')}\n            </p>\n            {d.file_url && <a href={d.file_url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"mt-1 inline-block text-xs text-brand-text hover:underline\">{t('tripDocuments.openFile')}</a>}\n          </div>\n        );\n      }}"
+  }
+ ]
+}

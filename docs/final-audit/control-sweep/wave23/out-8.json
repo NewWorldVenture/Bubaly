@@ -1,0 +1,50 @@
+{
+  "file": "components/sync/google-controls.tsx",
+  "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+  "tests_passed": 8,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-73A6D27EB75F",
+      "status": "covered",
+      "it": "CONTROL-73A6D27EB75F the Sync now button POSTs the Google sync and reports what it imported, exported and skipped",
+      "note": "Also driven by the in-flight (disabled, Syncing…, spinning icon), route-error, status-only failure and network-error its. Its label 'Sync now'/'Syncing…' and the conflicts clause are hard-coded English (recorded). A non-JSON reply (an expired session redirected to the login page, a gateway 5xx) is reported as a network error (recorded)."
+    },
+    {
+      "id": "CONTROL-6E30094BD6B7",
+      "status": "defect",
+      "it": "CONTROL-6E30094BD6B7 the disconnect form POSTs natively to the Google disconnect route",
+      "note": "Form posts to /api/sync/google/disconnect with method post (asserted). It submits on one tap with no confirmation, and the route revokes the Google grant and deletes every connected Google account row."
+    },
+    {
+      "id": "CONTROL-0161ADE07102",
+      "status": "defect",
+      "it": "CONTROL-0161ADE07102 the Disconnect button is named Disconnect and is the submit of the disconnect form",
+      "note": "Named 'Disconnect', type=submit, the form's only button (asserted). Same defect as the form: one tap disconnects with no confirmation."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Disconnect revokes the Google grant and deletes the account on one tap, with no confirmation.",
+      "evidence": "components/sync/google-controls.tsx:41-48: <form action=\"/api/sync/google/disconnect\" method=\"post\"> with a bare type=submit button and no onSubmit; app/api/sync/google/disconnect/route.ts revokes each refresh token and deletes every sync_accounts row for the member's Google accounts."
+    },
+    {
+      "summary": "A non-JSON reply from the sync route is reported as 'Network error — please try again.'",
+      "evidence": "components/sync/google-controls.tsx:20-25: `await res.json()` sits inside the try whose catch sets googleControls.networkErrorPleaseTryAgain, so a reply that arrived but is not JSON (requireUserContext redirecting an expired session to the HTML login page, a gateway 502/504 page) loses its status and is called a network error."
+    },
+    {
+      "summary": "The Sync now / Syncing… labels and the conflicts clause are hard-coded English.",
+      "evidence": "components/sync/google-controls.tsx:39 `{busy ? 'Syncing…' : 'Sync now'}` and :56 `, ${result.conflicts} conflict(s) need review`; the rest of the component goes through t()."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Disconnect revokes the Google grant and deletes the account on one tap, with no confirmation.",
+      "commit": "e68249746"
+    },
+    {
+      "summary": "A non-JSON reply from the sync route is reported as 'Network error — please try again.'",
+      "commit": "e68249746"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+ "file": "components/modules/health-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D48394F2C07F",
+   "desc": "ErrorState at line 513",
+   "then": "  // \u2500\u2500 Loading / Error \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('healthDashboard.loadError')} onRetry={refresh} />;\n\n  const ACCENT = ['bg-violet-500', 'bg-blue-500', 'bg-emerald-500', 'bg-orange-500'];\n"
+  },
+  {
+   "id": "CONTROL-3AD5A45EB0A4",
+   "desc": "Button at line 525",
+   "then": "          action={\n            <div className=\"flex gap-2\">\n              <Button onClick={() => setMetricOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logMetric')}</Button>\n              <Button onClick={() => setWorkoutOpen(true)} className=\"btn-secondary\"><Dumbbell className=\"h-4 w-4\" /> {tr('health.logWorkout')}</Button>\n            </div>\n          }"
+  },
+  {
+   "id": "CONTROL-711DC8A602EE",
+   "desc": "Button at line 526",
+   "then": "            <div className=\"flex gap-2\">\n              <Button onClick={() => setMetricOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logMetric')}</Button>\n              <Button onClick={() => setWorkoutOpen(true)} className=\"btn-secondary\"><Dumbbell className=\"h-4 w-4\" /> {tr('health.logWorkout')}</Button>\n            </div>\n          }\n        />"
+  },
+  {
+   "id": "CONTROL-D878F382B2BF",
+   "desc": "button at line 535",
+   "then": "          <div className=\"tab-bar\">\n            {TABS.map((t) => (\n              <button key={t.value} onClick={() => setTab(t.value)} className={cn('tab-item', tab === t.value ? 'tab-item-active' : 'tab-item-inactive')}>{tr(t.labelKey)}</button>\n            ))}\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-91DECA9AE2E2",
+   "desc": "button at line 558",
+   "then": "            <div className=\"mb-4 flex items-center justify-between\">\n              <h2 className=\"font-semibold\">{tr('health.activitySummary')}</h2>\n              <button onClick={() => setGoalOpen(true)} className=\"flex items-center gap-1 text-xs font-semibold text-brand-text\"><Target className=\"h-3 w-3\" /> {tr('health.setGoals')}</button>\n            </div>\n            {metrics.length === 0 ? (\n              <EmptyState icon={Activity} title={tr('health.noActivityDataYet')} description={tr('healthModule.logYourFirstHealthMetric')} action={<Button onClick={() => setMetricOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logMetric')}</Button>} />"
+  },
+  {
+   "id": "CONTROL-A182F2634D88",
+   "desc": "Button at line 561",
+   "then": "            </div>\n            {metrics.length === 0 ? (\n              <EmptyState icon={Activity} title={tr('health.noActivityDataYet')} description={tr('healthModule.logYourFirstHealthMetric')} action={<Button onClick={() => setMetricOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logMetric')}</Button>} />\n            ) : (\n              <>\n                <div className=\"flex items-center gap-6\">"
+  },
+  {
+   "id": "CONTROL-D7FEFCA74BF0",
+   "desc": "Button at line 611",
+   "then": "            </div>\n            {memberStats.every((ms) => ms.steps === 0 && ms.sleep === 0 && ms.hr === 0) ? (\n              <EmptyState icon={Heart} title={tr('health.noMemberHealthData')} description={tr('healthModule.logMetricsForFamilyMembers')} action={<Button onClick={() => setMetricOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logMetric')}</Button>} />\n            ) : (\n              <div className=\"max-h-[32rem] space-y-3 overflow-y-auto\">\n                {memberStats.map(({ member: m, steps, sleep, hr, pct }) => ("
+  },
+  {
+   "id": "CONTROL-A2869237A980",
+   "desc": "button at line 645",
+   "then": "            <div className=\"mb-4 flex items-center justify-between\">\n              <h2 className=\"font-semibold\">{tr('health.recentWorkouts')}</h2>\n              <button onClick={() => setWorkoutOpen(true)} className=\"text-xs font-semibold text-brand-text\">{tr('health.logWorkout')}</button>\n            </div>\n            {workouts.length === 0 ? (\n              <EmptyState icon={Dumbbell} title={tr('health.noWorkoutsLogged')} description={tr('healthModule.trackRunsSwimsBikeRides')} action={<Button onClick={() => setWorkoutOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logWorkout')}</Button>} />"
+  },
+  {
+   "id": "CONTROL-35A11668C1AF",
+   "desc": "Button at line 648",
+   "then": "            </div>\n            {workouts.length === 0 ? (\n              <EmptyState icon={Dumbbell} title={tr('health.noWorkoutsLogged')} description={tr('healthModule.trackRunsSwimsBikeRides')} action={<Button onClick={() => setWorkoutOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logWorkout')}</Button>} />\n            ) : (\n              <div className=\"space-y-3\">\n                {workouts.slice(0, 5).map((w) => {"
+  },
+  {
+   "id": "CONTROL-6522C4BF516F",
+   "desc": "Button at line 702",
+   "then": "              )}\n            </div>\n            <Button onClick={() => setSymptomOpen(true)} className=\"btn-secondary\"><Plus className=\"h-4 w-4\" /> {tr('health.logSymptom')}</Button>\n          </div>\n          {sortedSymptoms.length === 0 ? (\n            <EmptyState icon={Thermometer} title={tr('health.noSymptomsLogged')} description={tr('healthModule.trackIllnessesAndSymptomsOver')} action={<Button onClick={() => setSymptomOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logSymptom')}</Button>} />"
+  },
+  {
+   "id": "CONTROL-C8CF10FDDD56",
+   "desc": "Button at line 705",
+   "then": "          </div>\n          {sortedSymptoms.length === 0 ? (\n            <EmptyState icon={Thermometer} title={tr('health.noSymptomsLogged')} description={tr('healthModule.trackIllnessesAndSymptomsOver')} action={<Button onClick={() => setSymptomOpen(true)} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {tr('health.logSymptom')}</Button>} />\n          ) : (\n            <div className=\"space-y-2.5\">\n              {sortedSymptoms.slice(0, 12).map((s) => {"
+  },
+  {
+   "id": "CONTROL-D0F2E097A32B",
+   "desc": "button at line 728",
+   "then": "                    <div className=\"flex shrink-0 items-center gap-1\">\n                      {s.status === 'active' && (\n                        <button onClick={() => resolveSymptom(s)} title={tr('health.markResolved')} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-emerald-300\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                      )}\n                      <button onClick={() => deleteSymptom(s)} title={tr('health.delete')} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-0FFA587F2CA1",
+   "desc": "button at line 730",
+   "then": "                        <button onClick={() => resolveSymptom(s)} title={tr('health.markResolved')} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-emerald-300\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                      )}\n                      <button onClick={() => deleteSymptom(s)} title={tr('health.delete')} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>\n                  </div>\n                );"
+  },
+  {
+   "id": "CONTROL-DAF740DE09C4",
+   "desc": "button at line 785",
+   "then": "            </div>\n          )}\n          <button onClick={() => setApptOpen(true)} className=\"mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2.5 text-xs font-semibold text-muted hover:text-fg\">\n            <Plus className=\"h-3.5 w-3.5\" /> {tr('health.addCheckup')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-67AE1FE16BFD",
+   "desc": "Button at line 819",
+   "then": "          <h3 className=\"font-bold\">{tr('health.aiHealthCoach')}</h3>\n          <p className=\"mt-2 text-xs leading-5 text-muted\">{tr('health.getPersonalizedHealthTipsAndWellness')}</p>\n          <Button onClick={() => setCoachOpen(true)} className=\"btn-cta mt-4 w-full justify-center\">{tr('health.askAi')}</Button>\n        </div>\n      </aside>\n"
+  },
+  {
+   "id": "CONTROL-E5DBE4BB98A3",
+   "desc": "Modal at line 826",
+   "then": "\n      {/* Add Appointment Modal */}\n      <Modal open={apptOpen} title={tr('health.addAppointment')} onClose={() => setApptOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.title')}>{(id) => <Input id={id} value={apptForm.title} onChange={(e) => setApptForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr('health.eGAnnualPhysical')} />}</Field>\n          <Field label={tr('health.member')}>{(id) => <Select id={id} value={apptForm.member_id} onChange={(e) => setApptForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('healthDashboard.allMembers')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-85D033CD5A51",
+   "desc": "Input at line 828",
+   "then": "      <Modal open={apptOpen} title={tr('health.addAppointment')} onClose={() => setApptOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.title')}>{(id) => <Input id={id} value={apptForm.title} onChange={(e) => setApptForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr('health.eGAnnualPhysical')} />}</Field>\n          <Field label={tr('health.member')}>{(id) => <Select id={id} value={apptForm.member_id} onChange={(e) => setApptForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('healthDashboard.allMembers')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={apptForm.starts_at} onChange={(e) => setApptForm((f) => ({ ...f, starts_at: e.target.value }))} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-DB22A8E520D4",
+   "desc": "Select at line 829",
+   "then": "        <div className=\"space-y-4\">\n          <Field label={tr('health.title')}>{(id) => <Input id={id} value={apptForm.title} onChange={(e) => setApptForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr('health.eGAnnualPhysical')} />}</Field>\n          <Field label={tr('health.member')}>{(id) => <Select id={id} value={apptForm.member_id} onChange={(e) => setApptForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('healthDashboard.allMembers')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={apptForm.starts_at} onChange={(e) => setApptForm((f) => ({ ...f, starts_at: e.target.value }))} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.provider')}>{(id) => <Input id={id} value={apptForm.provider} onChange={(e) => setApptForm((f) => ({ ...f, provider: e.target.value }))} placeholder={tr('health.eGDrMartinez')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-37B09BCA7582",
+   "desc": "Input at line 830",
+   "then": "          <Field label={tr('health.title')}>{(id) => <Input id={id} value={apptForm.title} onChange={(e) => setApptForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr('health.eGAnnualPhysical')} />}</Field>\n          <Field label={tr('health.member')}>{(id) => <Select id={id} value={apptForm.member_id} onChange={(e) => setApptForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('healthDashboard.allMembers')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={apptForm.starts_at} onChange={(e) => setApptForm((f) => ({ ...f, starts_at: e.target.value }))} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.provider')}>{(id) => <Input id={id} value={apptForm.provider} onChange={(e) => setApptForm((f) => ({ ...f, provider: e.target.value }))} placeholder={tr('health.eGDrMartinez')} />}</Field>\n            <Field label={tr('health.location')}>{(id) => <Input id={id} value={apptForm.location} onChange={(e) => setApptForm((f) => ({ ...f, location: e.target.value }))} placeholder={tr('health.eGOakMedical')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E10914998E4F",
+   "desc": "Input at line 832",
+   "then": "          <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={apptForm.starts_at} onChange={(e) => setApptForm((f) => ({ ...f, starts_at: e.target.value }))} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.provider')}>{(id) => <Input id={id} value={apptForm.provider} onChange={(e) => setApptForm((f) => ({ ...f, provider: e.target.value }))} placeholder={tr('health.eGDrMartinez')} />}</Field>\n            <Field label={tr('health.location')}>{(id) => <Input id={id} value={apptForm.location} onChange={(e) => setApptForm((f) => ({ ...f, location: e.target.value }))} placeholder={tr('health.eGOakMedical')} />}</Field>\n          </div>\n          <Field label={tr('health.notes')}>{(id) => <Input id={id} value={apptForm.notes} onChange={(e) => setApptForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.optionalDetails')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F109473CA2B1",
+   "desc": "Input at line 833",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.provider')}>{(id) => <Input id={id} value={apptForm.provider} onChange={(e) => setApptForm((f) => ({ ...f, provider: e.target.value }))} placeholder={tr('health.eGDrMartinez')} />}</Field>\n            <Field label={tr('health.location')}>{(id) => <Input id={id} value={apptForm.location} onChange={(e) => setApptForm((f) => ({ ...f, location: e.target.value }))} placeholder={tr('health.eGOakMedical')} />}</Field>\n          </div>\n          <Field label={tr('health.notes')}>{(id) => <Input id={id} value={apptForm.notes} onChange={(e) => setApptForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.optionalDetails')} />}</Field>\n          <Button onClick={saveAppointment} disabled={saving || !apptForm.title || !apptForm.starts_at} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.addAppointment')}</Button>"
+  },
+  {
+   "id": "CONTROL-5EAE968B25A9",
+   "desc": "Input at line 835",
+   "then": "            <Field label={tr('health.location')}>{(id) => <Input id={id} value={apptForm.location} onChange={(e) => setApptForm((f) => ({ ...f, location: e.target.value }))} placeholder={tr('health.eGOakMedical')} />}</Field>\n          </div>\n          <Field label={tr('health.notes')}>{(id) => <Input id={id} value={apptForm.notes} onChange={(e) => setApptForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.optionalDetails')} />}</Field>\n          <Button onClick={saveAppointment} disabled={saving || !apptForm.title || !apptForm.starts_at} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.addAppointment')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-81586E68C8C6",
+   "desc": "Button at line 836",
+   "then": "          </div>\n          <Field label={tr('health.notes')}>{(id) => <Input id={id} value={apptForm.notes} onChange={(e) => setApptForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.optionalDetails')} />}</Field>\n          <Button onClick={saveAppointment} disabled={saving || !apptForm.title || !apptForm.starts_at} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.addAppointment')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-1E3F77CC4BAC",
+   "desc": "Modal at line 841",
+   "then": "\n      {/* Log Metric Modal */}\n      <Modal open={metricOpen} title={tr('health.logHealthMetric')} onClose={() => setMetricOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={metricForm.member_id} onChange={(e) => setMetricForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.metricType')}>{(id) => <Select id={id} value={metricForm.type} onChange={(e) => setMetricForm((f) => ({ ...f, type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)} ({tr(t.unitKey)})</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-A3A001D59E8D",
+   "desc": "Select at line 843",
+   "then": "      <Modal open={metricOpen} title={tr('health.logHealthMetric')} onClose={() => setMetricOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={metricForm.member_id} onChange={(e) => setMetricForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.metricType')}>{(id) => <Select id={id} value={metricForm.type} onChange={(e) => setMetricForm((f) => ({ ...f, type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)} ({tr(t.unitKey)})</option>)}</Select>}</Field>\n          <Field label={tr('health.value')}>{(id) => <Input id={id} type=\"number\" value={metricForm.value} onChange={(e) => setMetricForm((f) => ({ ...f, value: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: metricForm.type === 'steps' ? '10000' : metricForm.type === 'sleep_hours' ? '7.5' : '72' })} />}</Field>\n          <Field label={tr('health.dateTimeOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={metricForm.recorded_at} onChange={(e) => setMetricForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E422392CC18F",
+   "desc": "Select at line 844",
+   "then": "        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={metricForm.member_id} onChange={(e) => setMetricForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.metricType')}>{(id) => <Select id={id} value={metricForm.type} onChange={(e) => setMetricForm((f) => ({ ...f, type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)} ({tr(t.unitKey)})</option>)}</Select>}</Field>\n          <Field label={tr('health.value')}>{(id) => <Input id={id} type=\"number\" value={metricForm.value} onChange={(e) => setMetricForm((f) => ({ ...f, value: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: metricForm.type === 'steps' ? '10000' : metricForm.type === 'sleep_hours' ? '7.5' : '72' })} />}</Field>\n          <Field label={tr('health.dateTimeOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={metricForm.recorded_at} onChange={(e) => setMetricForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          <Button onClick={saveMetric} disabled={saving || !metricForm.member_id || !metricForm.value} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logMetric')}</Button>"
+  },
+  {
+   "id": "CONTROL-3E3F223F950C",
+   "desc": "Input at line 845",
+   "then": "          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={metricForm.member_id} onChange={(e) => setMetricForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.metricType')}>{(id) => <Select id={id} value={metricForm.type} onChange={(e) => setMetricForm((f) => ({ ...f, type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)} ({tr(t.unitKey)})</option>)}</Select>}</Field>\n          <Field label={tr('health.value')}>{(id) => <Input id={id} type=\"number\" value={metricForm.value} onChange={(e) => setMetricForm((f) => ({ ...f, value: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: metricForm.type === 'steps' ? '10000' : metricForm.type === 'sleep_hours' ? '7.5' : '72' })} />}</Field>\n          <Field label={tr('health.dateTimeOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={metricForm.recorded_at} onChange={(e) => setMetricForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          <Button onClick={saveMetric} disabled={saving || !metricForm.member_id || !metricForm.value} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logMetric')}</Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-646615AA9900",
+   "desc": "Input at line 846",
+   "then": "          <Field label={tr('health.metricType')}>{(id) => <Select id={id} value={metricForm.type} onChange={(e) => setMetricForm((f) => ({ ...f, type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)} ({tr(t.unitKey)})</option>)}</Select>}</Field>\n          <Field label={tr('health.value')}>{(id) => <Input id={id} type=\"number\" value={metricForm.value} onChange={(e) => setMetricForm((f) => ({ ...f, value: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: metricForm.type === 'steps' ? '10000' : metricForm.type === 'sleep_hours' ? '7.5' : '72' })} />}</Field>\n          <Field label={tr('health.dateTimeOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={metricForm.recorded_at} onChange={(e) => setMetricForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          <Button onClick={saveMetric} disabled={saving || !metricForm.member_id || !metricForm.value} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logMetric')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-8549ACD15891",
+   "desc": "Button at line 847",
+   "then": "          <Field label={tr('health.value')}>{(id) => <Input id={id} type=\"number\" value={metricForm.value} onChange={(e) => setMetricForm((f) => ({ ...f, value: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: metricForm.type === 'steps' ? '10000' : metricForm.type === 'sleep_hours' ? '7.5' : '72' })} />}</Field>\n          <Field label={tr('health.dateTimeOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={metricForm.recorded_at} onChange={(e) => setMetricForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          <Button onClick={saveMetric} disabled={saving || !metricForm.member_id || !metricForm.value} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logMetric')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-4EC06DD857DD",
+   "desc": "Modal at line 852",
+   "then": "\n      {/* Log Workout Modal */}\n      <Modal open={workoutOpen} title={tr('health.logWorkout')} onClose={() => setWorkoutOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={workoutForm.member_id} onChange={(e) => setWorkoutForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.activity')}>{(id) => <Input id={id} value={workoutForm.activity} onChange={(e) => setWorkoutForm((f) => ({ ...f, activity: e.target.value }))} placeholder={tr('health.eGMorningRunSwimPractice')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D19357155CBE",
+   "desc": "Select at line 854",
+   "then": "      <Modal open={workoutOpen} title={tr('health.logWorkout')} onClose={() => setWorkoutOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={workoutForm.member_id} onChange={(e) => setWorkoutForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.activity')}>{(id) => <Input id={id} value={workoutForm.activity} onChange={(e) => setWorkoutForm((f) => ({ ...f, activity: e.target.value }))} placeholder={tr('health.eGMorningRunSwimPractice')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.durationMin')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.duration_minutes} onChange={(e) => setWorkoutForm((f) => ({ ...f, duration_minutes: e.target.value }))} placeholder={tr('health.eG30')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-233BF321961F",
+   "desc": "Input at line 855",
+   "then": "        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={workoutForm.member_id} onChange={(e) => setWorkoutForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.activity')}>{(id) => <Input id={id} value={workoutForm.activity} onChange={(e) => setWorkoutForm((f) => ({ ...f, activity: e.target.value }))} placeholder={tr('health.eGMorningRunSwimPractice')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.durationMin')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.duration_minutes} onChange={(e) => setWorkoutForm((f) => ({ ...f, duration_minutes: e.target.value }))} placeholder={tr('health.eG30')} />}</Field>\n            <Field label={tr('health.calories')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.calories} onChange={(e) => setWorkoutForm((f) => ({ ...f, calories: e.target.value }))} placeholder={tr('health.eG285')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-ADCA727B6AE9",
+   "desc": "Input at line 857",
+   "then": "          <Field label={tr('health.activity')}>{(id) => <Input id={id} value={workoutForm.activity} onChange={(e) => setWorkoutForm((f) => ({ ...f, activity: e.target.value }))} placeholder={tr('health.eGMorningRunSwimPractice')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.durationMin')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.duration_minutes} onChange={(e) => setWorkoutForm((f) => ({ ...f, duration_minutes: e.target.value }))} placeholder={tr('health.eG30')} />}</Field>\n            <Field label={tr('health.calories')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.calories} onChange={(e) => setWorkoutForm((f) => ({ ...f, calories: e.target.value }))} placeholder={tr('health.eG285')} />}</Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-B4C0EC68A2A1",
+   "desc": "Input at line 858",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.durationMin')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.duration_minutes} onChange={(e) => setWorkoutForm((f) => ({ ...f, duration_minutes: e.target.value }))} placeholder={tr('health.eG30')} />}</Field>\n            <Field label={tr('health.calories')}>{(id) => <Input id={id} type=\"number\" value={workoutForm.calories} onChange={(e) => setWorkoutForm((f) => ({ ...f, calories: e.target.value }))} placeholder={tr('health.eG285')} />}</Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.distanceMiles')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.1\" value={workoutForm.distance} onChange={(e) => setWorkoutForm((f) => ({ ...f, distance: e.target.value }))} placeholder={tr('health.eG32')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-474D0BFE27B2",
+   "desc": "Input at line 861",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.distanceMiles')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.1\" value={workoutForm.distance} onChange={(e) => setWorkoutForm((f) => ({ ...f, distance: e.target.value }))} placeholder={tr('health.eG32')} />}</Field>\n            <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={workoutForm.recorded_at} onChange={(e) => setWorkoutForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          </div>\n          <Field label={tr('health.notesOptional')}>{(id) => <Input id={id} value={workoutForm.notes} onChange={(e) => setWorkoutForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGFeltGreatPrPace')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-115F2F4A404C",
+   "desc": "Input at line 862",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.distanceMiles')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.1\" value={workoutForm.distance} onChange={(e) => setWorkoutForm((f) => ({ ...f, distance: e.target.value }))} placeholder={tr('health.eG32')} />}</Field>\n            <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={workoutForm.recorded_at} onChange={(e) => setWorkoutForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          </div>\n          <Field label={tr('health.notesOptional')}>{(id) => <Input id={id} value={workoutForm.notes} onChange={(e) => setWorkoutForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGFeltGreatPrPace')} />}</Field>\n          <Button onClick={saveWorkout} disabled={saving || !workoutForm.member_id || !workoutForm.activity} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logWorkout')}</Button>"
+  },
+  {
+   "id": "CONTROL-030F8898AF41",
+   "desc": "Input at line 864",
+   "then": "            <Field label={tr('health.dateTime')}>{(id) => <Input id={id} type=\"datetime-local\" value={workoutForm.recorded_at} onChange={(e) => setWorkoutForm((f) => ({ ...f, recorded_at: e.target.value }))} />}</Field>\n          </div>\n          <Field label={tr('health.notesOptional')}>{(id) => <Input id={id} value={workoutForm.notes} onChange={(e) => setWorkoutForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGFeltGreatPrPace')} />}</Field>\n          <Button onClick={saveWorkout} disabled={saving || !workoutForm.member_id || !workoutForm.activity} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logWorkout')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-4465890F6450",
+   "desc": "Button at line 865",
+   "then": "          </div>\n          <Field label={tr('health.notesOptional')}>{(id) => <Input id={id} value={workoutForm.notes} onChange={(e) => setWorkoutForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGFeltGreatPrPace')} />}</Field>\n          <Button onClick={saveWorkout} disabled={saving || !workoutForm.member_id || !workoutForm.activity} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logWorkout')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-A2867D367288",
+   "desc": "Modal at line 870",
+   "then": "\n      {/* Log Symptom Modal */}\n      <Modal open={symptomOpen} title={tr('health.logSymptom')} onClose={() => setSymptomOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={symptomForm.member_id} onChange={(e) => setSymptomForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.symptom')}>{(id) => <Input id={id} value={symptomForm.symptom} onChange={(e) => setSymptomForm((f) => ({ ...f, symptom: e.target.value }))} placeholder={tr('health.eGHeadacheSoreThroatFever')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5114ED760698",
+   "desc": "Select at line 872",
+   "then": "      <Modal open={symptomOpen} title={tr('health.logSymptom')} onClose={() => setSymptomOpen(false)}>\n        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={symptomForm.member_id} onChange={(e) => setSymptomForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.symptom')}>{(id) => <Input id={id} value={symptomForm.symptom} onChange={(e) => setSymptomForm((f) => ({ ...f, symptom: e.target.value }))} placeholder={tr('health.eGHeadacheSoreThroatFever')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.severity')}>{(id) => <Select id={id} value={symptomForm.severity} onChange={(e) => setSymptomForm((f) => ({ ...f, severity: e.target.value }))}><option value=\"1\">{tr('health.1Mild')}</option><option value=\"2\">{tr('health.2Mild')}</option><option value=\"3\">{tr('health.3Moderate')}</option><option value=\"4\">{tr('health.4Severe')}</option><option value=\"5\">{tr('health.5Severe')}</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E0786A449436",
+   "desc": "Input at line 873",
+   "then": "        <div className=\"space-y-4\">\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={symptomForm.member_id} onChange={(e) => setSymptomForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.symptom')}>{(id) => <Input id={id} value={symptomForm.symptom} onChange={(e) => setSymptomForm((f) => ({ ...f, symptom: e.target.value }))} placeholder={tr('health.eGHeadacheSoreThroatFever')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.severity')}>{(id) => <Select id={id} value={symptomForm.severity} onChange={(e) => setSymptomForm((f) => ({ ...f, severity: e.target.value }))}><option value=\"1\">{tr('health.1Mild')}</option><option value=\"2\">{tr('health.2Mild')}</option><option value=\"3\">{tr('health.3Moderate')}</option><option value=\"4\">{tr('health.4Severe')}</option><option value=\"5\">{tr('health.5Severe')}</option></Select>}</Field>\n            <Field label={tr('health.bodyAreaOptional')}>{(id) => <Input id={id} value={symptomForm.body_area} onChange={(e) => setSymptomForm((f) => ({ ...f, body_area: e.target.value }))} placeholder={tr('health.eGHeadStomach')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-33A4371F9A65",
+   "desc": "Select at line 875",
+   "then": "          <Field label={tr('health.symptom')}>{(id) => <Input id={id} value={symptomForm.symptom} onChange={(e) => setSymptomForm((f) => ({ ...f, symptom: e.target.value }))} placeholder={tr('health.eGHeadacheSoreThroatFever')} />}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.severity')}>{(id) => <Select id={id} value={symptomForm.severity} onChange={(e) => setSymptomForm((f) => ({ ...f, severity: e.target.value }))}><option value=\"1\">{tr('health.1Mild')}</option><option value=\"2\">{tr('health.2Mild')}</option><option value=\"3\">{tr('health.3Moderate')}</option><option value=\"4\">{tr('health.4Severe')}</option><option value=\"5\">{tr('health.5Severe')}</option></Select>}</Field>\n            <Field label={tr('health.bodyAreaOptional')}>{(id) => <Input id={id} value={symptomForm.body_area} onChange={(e) => setSymptomForm((f) => ({ ...f, body_area: e.target.value }))} placeholder={tr('health.eGHeadStomach')} />}</Field>\n          </div>\n          <Field label={tr('health.startedOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={symptomForm.started_at} onChange={(e) => setSymptomForm((f) => ({ ...f, started_at: e.target.value }))} />}</Field>"
+  },
+  {
+   "id": "CONTROL-702BEF1E5928",
+   "desc": "Input at line 876",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.severity')}>{(id) => <Select id={id} value={symptomForm.severity} onChange={(e) => setSymptomForm((f) => ({ ...f, severity: e.target.value }))}><option value=\"1\">{tr('health.1Mild')}</option><option value=\"2\">{tr('health.2Mild')}</option><option value=\"3\">{tr('health.3Moderate')}</option><option value=\"4\">{tr('health.4Severe')}</option><option value=\"5\">{tr('health.5Severe')}</option></Select>}</Field>\n            <Field label={tr('health.bodyAreaOptional')}>{(id) => <Input id={id} value={symptomForm.body_area} onChange={(e) => setSymptomForm((f) => ({ ...f, body_area: e.target.value }))} placeholder={tr('health.eGHeadStomach')} />}</Field>\n          </div>\n          <Field label={tr('health.startedOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={symptomForm.started_at} onChange={(e) => setSymptomForm((f) => ({ ...f, started_at: e.target.value }))} />}</Field>\n          <Field label={tr('health.notesOptional')}>{(id) => <Textarea id={id} value={symptomForm.notes} onChange={(e) => setSymptomForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGStartedAfterLunchTook')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-769D6BEF7C3F",
+   "desc": "Input at line 878",
+   "then": "            <Field label={tr('health.bodyAreaOptional')}>{(id) => <Input id={id} value={symptomForm.body_area} onChange={(e) => setSymptomForm((f) => ({ ...f, body_area: e.target.value }))} placeholder={tr('health.eGHeadStomach')} />}</Field>\n          </div>\n          <Field label={tr('health.startedOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={symptomForm.started_at} onChange={(e) => setSymptomForm((f) => ({ ...f, started_at: e.target.value }))} />}</Field>\n          <Field label={tr('health.notesOptional')}>{(id) => <Textarea id={id} value={symptomForm.notes} onChange={(e) => setSymptomForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGStartedAfterLunchTook')} />}</Field>\n          <Button onClick={saveSymptom} disabled={saving || !symptomForm.member_id || !symptomForm.symptom.trim()} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logSymptom')}</Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-D71A82A1B93D",
+   "desc": "Textarea at line 879",
+   "then": "          </div>\n          <Field label={tr('health.startedOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={symptomForm.started_at} onChange={(e) => setSymptomForm((f) => ({ ...f, started_at: e.target.value }))} />}</Field>\n          <Field label={tr('health.notesOptional')}>{(id) => <Textarea id={id} value={symptomForm.notes} onChange={(e) => setSymptomForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGStartedAfterLunchTook')} />}</Field>\n          <Button onClick={saveSymptom} disabled={saving || !symptomForm.member_id || !symptomForm.symptom.trim()} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logSymptom')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-FFBF2A32A6E8",
+   "desc": "Button at line 880",
+   "then": "          <Field label={tr('health.startedOptional')}>{(id) => <Input id={id} type=\"datetime-local\" value={symptomForm.started_at} onChange={(e) => setSymptomForm((f) => ({ ...f, started_at: e.target.value }))} />}</Field>\n          <Field label={tr('health.notesOptional')}>{(id) => <Textarea id={id} value={symptomForm.notes} onChange={(e) => setSymptomForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('health.eGStartedAfterLunchTook')} />}</Field>\n          <Button onClick={saveSymptom} disabled={saving || !symptomForm.member_id || !symptomForm.symptom.trim()} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('health.logSymptom')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-CC73BEBACEED",
+   "desc": "Modal at line 885",
+   "then": "\n      {/* Set Goal Modal */}\n      <Modal open={goalOpen} title={tr('health.setHealthGoal')} onClose={() => setGoalOpen(false)}>\n        <div className=\"space-y-4\">\n          <p className=\"text-xs text-muted\">{tr('healthModule.setAPerMemberDaily')}</p>\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={goalForm.member_id} onChange={(e) => setGoalForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-35557398B64D",
+   "desc": "Select at line 888",
+   "then": "        <div className=\"space-y-4\">\n          <p className=\"text-xs text-muted\">{tr('healthModule.setAPerMemberDaily')}</p>\n          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={goalForm.member_id} onChange={(e) => setGoalForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.metric')}>{(id) => <Select id={id} value={goalForm.metric_type} onChange={(e) => setGoalForm((f) => ({ ...f, metric_type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)}</option>)}</Select>}</Field>\n            <Field label={tr('health.period')}>{(id) => <Select id={id} value={goalForm.period} onChange={(e) => setGoalForm((f) => ({ ...f, period: e.target.value as 'daily' | 'weekly' }))}><option value=\"daily\">{tr('health.daily')}</option><option value=\"weekly\">{tr('health.weekly')}</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-B68499029AC2",
+   "desc": "Select at line 890",
+   "then": "          <Field label={tr('health.familyMember')}>{(id) => <Select id={id} value={goalForm.member_id} onChange={(e) => setGoalForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.selectMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.metric')}>{(id) => <Select id={id} value={goalForm.metric_type} onChange={(e) => setGoalForm((f) => ({ ...f, metric_type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)}</option>)}</Select>}</Field>\n            <Field label={tr('health.period')}>{(id) => <Select id={id} value={goalForm.period} onChange={(e) => setGoalForm((f) => ({ ...f, period: e.target.value as 'daily' | 'weekly' }))}><option value=\"daily\">{tr('health.daily')}</option><option value=\"weekly\">{tr('health.weekly')}</option></Select>}</Field>\n          </div>\n          <Field label={tr('health.target')}>{(id) => <Input id={id} type=\"number\" value={goalForm.target} onChange={(e) => setGoalForm((f) => ({ ...f, target: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: goalForm.metric_type === 'steps' ? '10000' : goalForm.metric_type === 'sleep_hours' ? '8' : '60' })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F34A3B995CAC",
+   "desc": "Select at line 891",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('health.metric')}>{(id) => <Select id={id} value={goalForm.metric_type} onChange={(e) => setGoalForm((f) => ({ ...f, metric_type: e.target.value as MetricType }))}>{METRIC_TYPES.map((t) => <option key={t.value} value={t.value}>{tr(t.labelKey)}</option>)}</Select>}</Field>\n            <Field label={tr('health.period')}>{(id) => <Select id={id} value={goalForm.period} onChange={(e) => setGoalForm((f) => ({ ...f, period: e.target.value as 'daily' | 'weekly' }))}><option value=\"daily\">{tr('health.daily')}</option><option value=\"weekly\">{tr('health.weekly')}</option></Select>}</Field>\n          </div>\n          <Field label={tr('health.target')}>{(id) => <Input id={id} type=\"number\" value={goalForm.target} onChange={(e) => setGoalForm((f) => ({ ...f, target: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: goalForm.metric_type === 'steps' ? '10000' : goalForm.metric_type === 'sleep_hours' ? '8' : '60' })} />}</Field>\n          <Button onClick={saveGoal} disabled={saving || !goalForm.member_id || !goalForm.target} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('healthDashboard.saveGoal')}</Button>"
+  },
+  {
+   "id": "CONTROL-2E9EBB9804E0",
+   "desc": "Input at line 893",
+   "then": "            <Field label={tr('health.period')}>{(id) => <Select id={id} value={goalForm.period} onChange={(e) => setGoalForm((f) => ({ ...f, period: e.target.value as 'daily' | 'weekly' }))}><option value=\"daily\">{tr('health.daily')}</option><option value=\"weekly\">{tr('health.weekly')}</option></Select>}</Field>\n          </div>\n          <Field label={tr('health.target')}>{(id) => <Input id={id} type=\"number\" value={goalForm.target} onChange={(e) => setGoalForm((f) => ({ ...f, target: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: goalForm.metric_type === 'steps' ? '10000' : goalForm.metric_type === 'sleep_hours' ? '8' : '60' })} />}</Field>\n          <Button onClick={saveGoal} disabled={saving || !goalForm.member_id || !goalForm.target} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('healthDashboard.saveGoal')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-87CB0014A34D",
+   "desc": "Button at line 894",
+   "then": "          </div>\n          <Field label={tr('health.target')}>{(id) => <Input id={id} type=\"number\" value={goalForm.target} onChange={(e) => setGoalForm((f) => ({ ...f, target: e.target.value }))} placeholder={tr('healthDashboard.numberExample', { value: goalForm.metric_type === 'steps' ? '10000' : goalForm.metric_type === 'sleep_hours' ? '8' : '60' })} />}</Field>\n          <Button onClick={saveGoal} disabled={saving || !goalForm.member_id || !goalForm.target} loading={saving} className=\"w-full\">{saving ? tr('healthDashboard.saving') : tr('healthDashboard.saveGoal')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-3DAEF6BCC421",
+   "desc": "Modal at line 899",
+   "then": "\n      {/* AI Health Coach Modal */}\n      <Modal open={coachOpen} title={tr('health.aiHealthCoach')} onClose={() => setCoachOpen(false)}>\n        <div className=\"space-y-4\">\n          <p className=\"text-xs leading-5 text-muted\">{tr('healthDashboard.coachDescription')}</p>\n          <Field label={tr('health.aboutOptional')}>{(id) => <Select id={id} value={coachForm.member_id} onChange={(e) => setCoachForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.generalWholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-3EA14E8A0DE2",
+   "desc": "Select at line 902",
+   "then": "        <div className=\"space-y-4\">\n          <p className=\"text-xs leading-5 text-muted\">{tr('healthDashboard.coachDescription')}</p>\n          <Field label={tr('health.aboutOptional')}>{(id) => <Select id={id} value={coachForm.member_id} onChange={(e) => setCoachForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.generalWholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.question')}>{(id) => <Textarea id={id} value={coachForm.question} onChange={(e) => setCoachForm((f) => ({ ...f, question: e.target.value }))} placeholder={tr('health.eGWhatCanHelpWith')} />}</Field>\n          <Button onClick={askCoach} disabled={coachLoading || !coachForm.question.trim()} loading={coachLoading} className=\"w-full\">\n            {coachLoading ? <><Loader2 className=\"h-4 w-4 animate-spin\" /> {tr('healthDashboard.thinking')}</> : <><Sparkles className=\"h-4 w-4\" /> {tr('health.askTheCoach')}</>}"
+  },
+  {
+   "id": "CONTROL-2458D82460F9",
+   "desc": "Textarea at line 903",
+   "then": "          <p className=\"text-xs leading-5 text-muted\">{tr('healthDashboard.coachDescription')}</p>\n          <Field label={tr('health.aboutOptional')}>{(id) => <Select id={id} value={coachForm.member_id} onChange={(e) => setCoachForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.generalWholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.question')}>{(id) => <Textarea id={id} value={coachForm.question} onChange={(e) => setCoachForm((f) => ({ ...f, question: e.target.value }))} placeholder={tr('health.eGWhatCanHelpWith')} />}</Field>\n          <Button onClick={askCoach} disabled={coachLoading || !coachForm.question.trim()} loading={coachLoading} className=\"w-full\">\n            {coachLoading ? <><Loader2 className=\"h-4 w-4 animate-spin\" /> {tr('healthDashboard.thinking')}</> : <><Sparkles className=\"h-4 w-4\" /> {tr('health.askTheCoach')}</>}\n          </Button>"
+  },
+  {
+   "id": "CONTROL-66AE26DA7C02",
+   "desc": "Button at line 904",
+   "then": "          <Field label={tr('health.aboutOptional')}>{(id) => <Select id={id} value={coachForm.member_id} onChange={(e) => setCoachForm((f) => ({ ...f, member_id: e.target.value }))}><option value=\"\">{tr('health.generalWholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('health.question')}>{(id) => <Textarea id={id} value={coachForm.question} onChange={(e) => setCoachForm((f) => ({ ...f, question: e.target.value }))} placeholder={tr('health.eGWhatCanHelpWith')} />}</Field>\n          <Button onClick={askCoach} disabled={coachLoading || !coachForm.question.trim()} loading={coachLoading} className=\"w-full\">\n            {coachLoading ? <><Loader2 className=\"h-4 w-4 animate-spin\" /> {tr('healthDashboard.thinking')}</> : <><Sparkles className=\"h-4 w-4\" /> {tr('health.askTheCoach')}</>}\n          </Button>\n          {coachError && <p className=\"rounded-xl border border-danger/30 bg-danger/10 p-3 text-xs text-danger\">{coachError}</p>}"
+  }
+ ]
+}

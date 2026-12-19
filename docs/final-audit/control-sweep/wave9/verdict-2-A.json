@@ -1,0 +1,170 @@
+{
+ "CONTROL-2BF3165DD126": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4CE60929B76C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57734C98BD7F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CDE6CDDA3E71": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB98A1E69B4D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F736ABDAC79B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6DEB6D6571AC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5B4A791FA390": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A199FCEB6583": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC0C49B2E52C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2FD6B28C99DD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8FC44B67927B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-290EC8A666F2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A2E399C57ED3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-060D60FE221D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5F0FE031DFA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CEE70B9AF7CA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8C49CB5B7108": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-93D4549D53FA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5FDBA326D012": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-19AA12358CF9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1F42E5CD9655": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8A0377F468AE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AD6900CC3321": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DEFAF64551BC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BD7C8A661887": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BB7C137075C1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-649557B55535": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C945166AEBB3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-30BC92731C14": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9CE701C636CF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0BB03AA31B5F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5AD5953DE8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5154689EE678": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E3B9B92A3C70": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-010133B579E6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6B032350D8CB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C0F469F69DAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D238CFACFA6A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-03EE24129EED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1646B781B184": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-81972A770DD3": {
+  "verdict": "concern",
+  "reason": "The it proves type=submit and busy/disabled in flight, but never sends a second submit while saving, and tax-vault save() has no `if (saving) return` guard (devices-module has one and its test asserts it), so a repeated submit that reaches the form would upload and insert twice and this test would stay green."
+ }
+}

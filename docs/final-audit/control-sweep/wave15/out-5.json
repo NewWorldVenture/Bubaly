@@ -1,0 +1,76 @@
+{
+  "file": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+  "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+  "tests_passed": 11,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-2E14D13A1068",
+      "status": "covered",
+      "it": "the Fulfill button opens the fulfillment form and closes it again",
+      "note": "Fulfill toggle (now line 44): opens the form, clicked again closes it. Minor a11y: no aria-expanded on the toggle."
+    },
+    {
+      "id": "CONTROL-EB30535AC69F",
+      "status": "defect",
+      "it": "the Cancel & refund button cancels this redemption, is disabled while the cancel is in flight, and the refreshed row shows it cancelled",
+      "note": "Cancel & refund (now line 45) calls cancelRedemptionAction(r.id), disables while in flight, errors reach the error boundary; but it cancels the redemption and refunds the points on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-8FC81BE63801",
+      "status": "covered",
+      "it": "the fulfillment form marks this redemption fulfilled with the typed code and notes, closes, and the refreshed row shows them",
+      "note": "Form action (now line 51) sends id/code/notes to fulfillRedemptionAction and closes; refused fulfill keeps it open and is rethrown."
+    },
+    {
+      "id": "CONTROL-EB51DFBBE611",
+      "status": "covered",
+      "it": "the hidden id field sends the id of the redemption the form belongs to",
+      "note": "Hidden id input (now line 52), checked with a non-default id."
+    },
+    {
+      "id": "CONTROL-5DC5135802C4",
+      "status": "covered",
+      "it": "the fulfillment code field is named code, starts empty and sends what the admin typed",
+      "note": "Code input (now line 53), located by its placeholder. Placeholder-only name (no <label>), minor a11y."
+    },
+    {
+      "id": "CONTROL-CB403FC51E79",
+      "status": "covered",
+      "it": "the notes field is named notes, starts empty and sends what the admin typed",
+      "note": "Notes input (now line 54), located by its placeholder. Placeholder-only name, minor a11y."
+    },
+    {
+      "id": "CONTROL-53F64ED9EBCF",
+      "status": "covered",
+      "it": "the Mark fulfilled button is the form's submit, named, and disabled while the form is in flight",
+      "note": "Now a SubmitButton (line 55): type=submit, disabled and aria-busy while the form is pending."
+    },
+    {
+      "id": "CONTROL-C4602A0B5E24",
+      "status": "covered",
+      "it": "the notes field is named notes, starts empty and sends what the admin typed",
+      "note": "Duplicate of CONTROL-CB403FC51E79 (same 'input at line 51' context): the notes input, now line 54."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Cancel & refund cancels a pending redemption and refunds its points on a single tap with no confirmation.",
+      "evidence": "redemption-row.tsx line 45: onClick={() => start(async () => { await cancelRedemptionAction(r.id); })}; cancelRedemption is irreversible (the redemption can no longer be fulfilled)."
+    },
+    {
+      "summary": "Minor i18n: status badge renders the raw database value (pending/fulfilled/cancelled), and 'pts' and 'Code:' are hard-coded English.",
+      "evidence": "redemption-row.tsx lines 33, 36, 39."
+    },
+    {
+      "summary": "Minor a11y: the Fulfill toggle has no aria-expanded, and the code/notes inputs are named only by placeholder.",
+      "evidence": "redemption-row.tsx lines 44, 53, 54."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Cancel & refund now asks first (shared useConfirm, naming the reward, family and points refunded; translated in all 7 catalogues) and cancels nothing when the admin says no.",
+      "commit": "fdd72ae9d"
+    }
+  ]
+}

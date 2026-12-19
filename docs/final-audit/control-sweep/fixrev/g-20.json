@@ -1,0 +1,75 @@
+[
+ {
+  "file": "components/guardian/rules-editor.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-480651290836",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "button at line 154",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "Works on ok/refused answers; a rejected action (offline) was swallowed. Fixed in the second commit. Toast text 'Rule enabled/disabled' is hard-coded English (not fixed)."
+   },
+   {
+    "id": "CONTROL-90B978B38F68",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "button at line 163",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "Already asks first (useConfirm). A rejected action (offline) was swallowed. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-71CDAC140EA8",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "input at line 264",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "Name was saved with surrounding spaces; fixed. The field has only a placeholder as its name and no name attribute (minor a11y, not fixed)."
+   },
+   {
+    "id": "CONTROL-1EAAAC2B32E7",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "input at line 292",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "A start without an end was saved, and the matcher ignores a one-sided window. Fixed."
+   },
+   {
+    "id": "CONTROL-C22682C22628",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "input at line 297",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "An end without a start was saved and then shown nowhere; the matcher ignores it. Fixed."
+   },
+   {
+    "id": "CONTROL-25300473B893",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "button at line 316",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "Saved correctly, but the expanded rule listed the stored slugs (do_not_disturb). Fixed; this it asserts the names only since the fix commit."
+   },
+   {
+    "id": "CONTROL-62EC22717E0D",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "input at line 344",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "In-range values work. 0 was saved as 100, and -5 or 5000 as typed, against the field's stated 1-999. Fixed."
+   },
+   {
+    "id": "CONTROL-D06AF7AF0A61",
+    "file": "components/guardian/rules-editor.tsx",
+    "control": "button at line 350",
+    "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+    "defect": "Not a form submit: the dialog has no form, so there is no type=submit to assert and Enter does not save (recorded, not fixed). A rejected action left it on Creating\u2026 forever with no message. Fixed. Label 'Create Rule'/'Creating\u2026' is hard-coded English (not fixed)."
+   }
+  ]
+ },
+ {
+  "file": "components/home/diagnose-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FF75432AD258",
+    "file": "components/home/diagnose-client.tsx",
+    "control": "Select at line 59",
+    "test": "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts",
+    "defect": "Picker works for items whose category is a listed slug (covered). Defect: an item whose free-text category is not exactly a listed option value (e.g. 'Dishwasher', 'Sump pump') leaves the Category picker showing '\u2014' while the hidden category is sent, and the server maps it to General / Handyman."
+   }
+  ]
+ }
+]

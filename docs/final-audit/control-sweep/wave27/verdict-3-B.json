@@ -1,0 +1,4 @@
+{
+  "CONTROL-E83F6F1990BD": {"verdict": "sound", "reason": "The named it exists, renders the real AssistantWorkspace with the real SegmentedControl (nothing stubbed but i18n), and clicks each tab's own onClick; every lookup asserts exactly one match and there are no loops or skips, so the test checks onPaneChange calls, aria-selected and the hidden state of each panel after every switch."},
+  "CONTROL-ACB84FF39899": {"verdict": "sound", "reason": "The named it exists and clicks the component's own host button (no Button stub), then asserts markSearchSeenAction(ID), one refresh and no error toast, plus the absence of the button at newCount 0; sibling its cover the failure path, the in-flight disabled state and the no-confirm rule, and nothing in it is skipped or vacuous."}
+}

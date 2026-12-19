@@ -1,0 +1,68 @@
+{
+ "file": "components/capture/document-link-capture.tsx",
+ "test": "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D0C1CF212159",
+   "status": "covered",
+   "it": "CONTROL-D0C1CF212159 labels the email link picker with its instruction and says when the email had no usable links",
+   "note": "label wraps the one select; no_links text shown inside it for an email with no candidates, Import disabled"
+  },
+  {
+   "id": "CONTROL-457447AA85EC",
+   "status": "covered",
+   "it": "CONTROL-457447AA85EC imports the second email link when the member picks it, sending the email id with it",
+   "note": "picks the 2nd candidate (non-default), POST body carries that url and messageId; screen shows Saved and the select locks"
+  },
+  {
+   "id": "CONTROL-493E07CCDED4",
+   "status": "covered",
+   "it": "CONTROL-493E07CCDED4 labels the pasted-link field \"Document link\" around the one URL input",
+   "note": "label text is exactly 'Document link' and wraps the type=url input"
+  },
+  {
+   "id": "CONTROL-9E6CDDB07E19",
+   "status": "defect",
+   "it": "CONTROL-9E6CDDB07E19 sends the link the member typed into the URL input, not the one the page opened with",
+   "note": "typed link is sent and saved; but a typed link that is not a public HTTPS URL silently disables Import with no explanation"
+  },
+  {
+   "id": "CONTROL-D2D195DC2186",
+   "status": "covered",
+   "it": "CONTROL-D2D195DC2186 after a partial import the Review paperwork link goes to that document on the Paperwork page",
+   "note": "href /dashboard/paperwork#paperwork-<id>, matching paperwork-module article ids; partial warning shown"
+  },
+  {
+   "id": "CONTROL-1A128B6B1B86",
+   "status": "covered",
+   "it": "CONTROL-1A128B6B1B86 when the server asks for a fresh sign-in the Verify sign-in link goes to the step-up page and Import stays off",
+   "note": "link inside the alert, href is the server's /auth/step-up? path"
+  },
+  {
+   "id": "CONTROL-2AD21AEBDC8A",
+   "status": "covered",
+   "it": "CONTROL-2AD21AEBDC8A the Import button is a plain button that shows Importing while busy, then Retry after a lost response, re-sending the same receipt",
+   "note": "type=button, Importing\u2026 disabled while busy, double press sends once, lost response shows unavailable alert + Retry with same captureId"
+  },
+  {
+   "id": "CONTROL-E41BAE03A270",
+   "status": "covered",
+   "it": "CONTROL-E41BAE03A270 Choose another link clears a refused link and its error so a different one can be imported",
+   "note": "clears url, alert and itself; next import uses a new captureId"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Typing a link that is not a public HTTPS URL (http://, a bare word, localhost) silently disables Import: no message says why, although documentLink.invalid_url exists",
+   "evidence": "components/capture/document-link-capture.tsx:78 disables the button on !canonicalDocumentUrl(selection.url) and nothing on the page renders documentLink.invalid_url for that case; only a server reply could show it, and the client never sends such a URL"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A typed link that is not a public HTTPS address now shows the invalid_url hint (aria-invalid + aria-describedby on the input) instead of silently disabling Import",
+   "commit": "aafcad07abe2cb13c432170e94956657e9d635f3"
+  }
+ ]
+}

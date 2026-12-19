@@ -1,0 +1,130 @@
+{
+ "file": "components/home/pros-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-73D82E22610D",
+   "desc": "Button at line 56",
+   "then": "          <p className=\"text-sm text-muted\">{tr('prosClient.getAiHiringGuidanceThenSave')}</p>\n        </div>\n        <Button onClick={() => setOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('prosClient.saveAContractor')}</Button>\n      </div>\n\n      {/* AI sourcing */}"
+  },
+  {
+   "id": "CONTROL-4F2F3F69EAD9",
+   "desc": "Select at line 64",
+   "then": "        <div className=\"grid gap-3 sm:grid-cols-3\">\n          <Field label={tr('prosClient.trade')}>\n            <Select value={trade} onChange={(e) => setTrade(e.target.value)}>\n              {TRADES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}\n            </Select>\n          </Field>"
+  },
+  {
+   "id": "CONTROL-53096A330025",
+   "desc": "Input at line 68",
+   "then": "            </Select>\n          </Field>\n          <Field label={tr('prosClient.jobOptional')}><Input value={job} onChange={(e) => setJob(e.target.value)} placeholder={tr('prosClient.replaceWaterHeater')} /></Field>\n          <Field label={tr('prosClient.areaOptional')}><Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={tr('prosClient.cityOrZip')} /></Field>\n        </div>\n        <Button onClick={runFindPro} loading={aiBusy}><Sparkles className=\"h-4 w-4\" /> {tr('prosClient.getGuidance')}</Button>"
+  },
+  {
+   "id": "CONTROL-0DF6BC73A0B4",
+   "desc": "Input at line 69",
+   "then": "          </Field>\n          <Field label={tr('prosClient.jobOptional')}><Input value={job} onChange={(e) => setJob(e.target.value)} placeholder={tr('prosClient.replaceWaterHeater')} /></Field>\n          <Field label={tr('prosClient.areaOptional')}><Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={tr('prosClient.cityOrZip')} /></Field>\n        </div>\n        <Button onClick={runFindPro} loading={aiBusy}><Sparkles className=\"h-4 w-4\" /> {tr('prosClient.getGuidance')}</Button>\n        {aiError && <p className=\"mt-2 text-sm text-danger\">{aiError}</p>}"
+  },
+  {
+   "id": "CONTROL-2A2F8F62BF76",
+   "desc": "Button at line 71",
+   "then": "          <Field label={tr('prosClient.areaOptional')}><Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={tr('prosClient.cityOrZip')} /></Field>\n        </div>\n        <Button onClick={runFindPro} loading={aiBusy}><Sparkles className=\"h-4 w-4\" /> {tr('prosClient.getGuidance')}</Button>\n        {aiError && <p className=\"mt-2 text-sm text-danger\">{aiError}</p>}\n        {ai && (\n          <div className=\"mt-3 space-y-2\">"
+  },
+  {
+   "id": "CONTROL-C3D30C1BCBE0",
+   "desc": "a at line 76",
+   "then": "          <div className=\"mt-3 space-y-2\">\n            <p className=\"whitespace-pre-wrap rounded-lg border border-border bg-elevated p-3 text-sm\">{ai.text}</p>\n            <a href={ai.searchUrl} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg\">\n              <Search className=\"h-4 w-4\" /> {tr('prosClient.searchLocalPros')} <ExternalLink className=\"h-3.5 w-3.5\" />\n            </a>\n            <p className=\"text-[11px] text-muted\">We don&apos;t have live local listings, so we never invent businesses \u2014 this opens a real search you control. Save the ones you pick below.</p>"
+  },
+  {
+   "id": "CONTROL-D3A26DA0480E",
+   "desc": "ExternalLink at line 77",
+   "then": "            <p className=\"whitespace-pre-wrap rounded-lg border border-border bg-elevated p-3 text-sm\">{ai.text}</p>\n            <a href={ai.searchUrl} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg\">\n              <Search className=\"h-4 w-4\" /> {tr('prosClient.searchLocalPros')} <ExternalLink className=\"h-3.5 w-3.5\" />\n            </a>\n            <p className=\"text-[11px] text-muted\">We don&apos;t have live local listings, so we never invent businesses \u2014 this opens a real search you control. Save the ones you pick below.</p>\n          </div>"
+  },
+  {
+   "id": "CONTROL-04472AA0778E",
+   "desc": "a at line 100",
+   "then": "              {c.notes && <p className=\"text-sm text-muted\">{c.notes}</p>}\n              <div className=\"mt-3 flex flex-wrap gap-2\">\n                {c.phone && <a href={`tel:${c.phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.call')}</a>}\n                {c.email && <a href={`mailto:${c.email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.email')}</a>}\n                {c.website && <a href={c.website} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Globe className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.site')}</a>}\n                <button onClick={() => start(async () => { await deleteContractorAction(c.id); })} className=\"ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-88935765ED78",
+   "desc": "a at line 101",
+   "then": "              <div className=\"mt-3 flex flex-wrap gap-2\">\n                {c.phone && <a href={`tel:${c.phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.call')}</a>}\n                {c.email && <a href={`mailto:${c.email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.email')}</a>}\n                {c.website && <a href={c.website} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Globe className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.site')}</a>}\n                <button onClick={() => start(async () => { await deleteContractorAction(c.id); })} className=\"ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-6E03EA8EC539",
+   "desc": "a at line 102",
+   "then": "                {c.phone && <a href={`tel:${c.phone}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg\"><Phone className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.call')}</a>}\n                {c.email && <a href={`mailto:${c.email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.email')}</a>}\n                {c.website && <a href={c.website} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Globe className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.site')}</a>}\n                <button onClick={() => start(async () => { await deleteContractorAction(c.id); })} className=\"ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n              </div>\n            </Card>"
+  },
+  {
+   "id": "CONTROL-26605E1119AE",
+   "desc": "button at line 103",
+   "then": "                {c.email && <a href={`mailto:${c.email}`} className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Mail className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.email')}</a>}\n                {c.website && <a href={c.website} target=\"_blank\" rel=\"noreferrer\" className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated\"><Globe className=\"h-3.5 w-3.5\" />{' '}{tr('prosClient.site')}</a>}\n                <button onClick={() => start(async () => { await deleteContractorAction(c.id); })} className=\"ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n              </div>\n            </Card>\n          ))}"
+  },
+  {
+   "id": "CONTROL-82217A9D54CC",
+   "desc": "Modal at line 110",
+   "then": "      )}\n\n      <Modal open={open} onClose={() => setOpen(false)} title={tr('prosClient.saveAContractor')}>\n        <form action={(fd) => start(async () => { await saveContractorAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={tr('prosClient.name')}><Input name=\"name\" required placeholder={tr('prosClient.acmeHeatingAir')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2A67FE57F541",
+   "desc": "form at line 111",
+   "then": "\n      <Modal open={open} onClose={() => setOpen(false)} title={tr('prosClient.saveAContractor')}>\n        <form action={(fd) => start(async () => { await saveContractorAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={tr('prosClient.name')}><Input name=\"name\" required placeholder={tr('prosClient.acmeHeatingAir')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.trade')}>"
+  },
+  {
+   "id": "CONTROL-0B679838E6CA",
+   "desc": "Input at line 112",
+   "then": "      <Modal open={open} onClose={() => setOpen(false)} title={tr('prosClient.saveAContractor')}>\n        <form action={(fd) => start(async () => { await saveContractorAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={tr('prosClient.name')}><Input name=\"name\" required placeholder={tr('prosClient.acmeHeatingAir')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.trade')}>\n              <Select name=\"trade\" defaultValue={trade}>{TRADES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>"
+  },
+  {
+   "id": "CONTROL-2DB39BB12B73",
+   "desc": "Select at line 115",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.trade')}>\n              <Select name=\"trade\" defaultValue={trade}>{TRADES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>\n            </Field>\n            <Field label={tr('prosClient.company')}><Input name=\"company\" /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-2653676D7689",
+   "desc": "Input at line 117",
+   "then": "              <Select name=\"trade\" defaultValue={trade}>{TRADES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>\n            </Field>\n            <Field label={tr('prosClient.company')}><Input name=\"company\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.phone')}><Input name=\"phone\" /></Field>"
+  },
+  {
+   "id": "CONTROL-1F89A1BA30AF",
+   "desc": "Input at line 120",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.phone')}><Input name=\"phone\" /></Field>\n            <Field label={tr('prosClient.email')}><Input name=\"email\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-0A8E54226D7D",
+   "desc": "Input at line 121",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.phone')}><Input name=\"phone\" /></Field>\n            <Field label={tr('prosClient.email')}><Input name=\"email\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.website')}><Input name=\"website\" placeholder=\"https://\" /></Field>"
+  },
+  {
+   "id": "CONTROL-2D9192D3BA24",
+   "desc": "Input at line 124",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.website')}><Input name=\"website\" placeholder=\"https://\" /></Field>\n            <Field label={tr('prosClient.rating15')}><Input type=\"number\" name=\"rating\" min=\"1\" max=\"5\" /></Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>"
+  },
+  {
+   "id": "CONTROL-9B5F11336D0F",
+   "desc": "Input at line 125",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('prosClient.website')}><Input name=\"website\" placeholder=\"https://\" /></Field>\n            <Field label={tr('prosClient.rating15')}><Input type=\"number\" name=\"rating\" min=\"1\" max=\"5\" /></Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>"
+  },
+  {
+   "id": "CONTROL-C4E1F8D61BBD",
+   "desc": "label at line 127",
+   "then": "            <Field label={tr('prosClient.rating15')}><Input type=\"number\" name=\"rating\" min=\"1\" max=\"5\" /></Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('prosClient.save')}</Button></div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-E178CD189FD5",
+   "desc": "input at line 127",
+   "then": "            <Field label={tr('prosClient.rating15')}><Input type=\"number\" name=\"rating\" min=\"1\" max=\"5\" /></Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('prosClient.save')}</Button></div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-F63D73FCF797",
+   "desc": "Textarea at line 128",
+   "then": "          </div>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('prosClient.save')}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-2D1195A7A14C",
+   "desc": "Button at line 129",
+   "then": "          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('prosClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  },
+  {
+   "id": "CONTROL-53D74D864F44",
+   "desc": "Button at line 129",
+   "then": "          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_preferred\" /> {tr('prosClient.preferredPro')}</label>\n          <Field label={tr('prosClient.notes')}><Textarea name=\"notes\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{tr('prosClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  }
+ ]
+}

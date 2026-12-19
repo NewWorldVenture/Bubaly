@@ -1,0 +1,36 @@
+{
+ "file": "components/dashboard/dashboard-weather.tsx",
+ "test": "tests/the-dashboard-weather-tile-shows-current-conditions-where-you-are-and-links-to-the-weather-page.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-116D7FCCDBAC",
+   "status": "defect",
+   "it": "CONTROL-116D7FCCDBAC with no geolocation, the tile is one \"Weather\" link to the Weather page",
+   "note": "Fallback Weather link (line 58) is covered for no geolocation, refused location and a null forecast (three its). Defect: when the forecast or place request throws (offline, 15s fetch timeout, oversized body), the async geolocation callback rejects and the tile stays on the pulsing placeholder forever; this fallback link never appears."
+  },
+  {
+   "id": "CONTROL-19C73EC0DBBF",
+   "status": "covered",
+   "it": "CONTROL-19C73EC0DBBF with a position, the tile links to the Weather page showing the rounded temperature, place, conditions and today's high and low",
+   "note": "Ready-state link (line 65): href /dashboard/weather, rounded temp, place, weatherInfo label/icon, H/L; fetchForecast(lat,lon,1) and reverseGeocode(lat,lon) asserted. Minor: 'My location' fallback, condition labels and 'H'/'L' are hard-coded English (not fixed, i18n-only)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A network failure leaves the dashboard weather tile stuck on its loading placeholder with no link to the Weather page",
+   "evidence": "components/dashboard/dashboard-weather.tsx lines 27-44: the getCurrentPosition success callback awaits Promise.all([fetchForecast, reverseGeocode]) with no try/catch; fetchForecast (lib/weather/open-meteo.ts) does not catch fetchWithTimeout rejections, so a thrown fetch is an unhandled rejection and setState is never called; state stays 'loading' (line 52-54 skeleton)."
+  },
+  {
+   "summary": "Hard-coded English in the ready tile: fallback place 'My location', condition labels from weatherInfo, and the 'H'/'L' abbreviations",
+   "evidence": "components/dashboard/dashboard-weather.tsx line 41 and line 73; lib/weather/open-meteo.ts weatherInfo labels"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A network failure leaves the dashboard weather tile stuck on its loading placeholder with no link to the Weather page",
+   "commit": "11e6b395a"
+  }
+ ]
+}

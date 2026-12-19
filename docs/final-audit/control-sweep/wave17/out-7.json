@@ -1,0 +1,56 @@
+{
+ "file": "components/auth/join-invite.tsx",
+ "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-66BEF504F307",
+   "status": "covered",
+   "it": "CONTROL-66BEF504F307 CONTROL-9178B65A9A14 \"Sign in\" is a named link to the login page that returns to this invite",
+   "note": "href /login?redirect=<encoded /join?token=...>, token round-trips through double encoding; login route exists"
+  },
+  {
+   "id": "CONTROL-9178B65A9A14",
+   "status": "defect",
+   "it": "CONTROL-66BEF504F307 CONTROL-9178B65A9A14 \"Sign in\" is a named link to the login page that returns to this invite",
+   "note": "the Sign in Button is nested inside the Link: a button inside an <a> (A11Y-001), listed as the last offender in tests/a-link-is-not-wrapped-around-a-button.test.ts"
+  },
+  {
+   "id": "CONTROL-6B3DFA67B0E9",
+   "status": "covered",
+   "it": "CONTROL-6B3DFA67B0E9 CONTROL-8FD0D9B86A95 \"Create account\" is a named link to the signup page that returns to this invite",
+   "note": "href /signup?redirect=<encoded invite path>; signup route exists"
+  },
+  {
+   "id": "CONTROL-8FD0D9B86A95",
+   "status": "defect",
+   "it": "CONTROL-6B3DFA67B0E9 CONTROL-8FD0D9B86A95 \"Create account\" is a named link to the signup page that returns to this invite",
+   "note": "Create account Button nested inside the Link (A11Y-001)"
+  },
+  {
+   "id": "CONTROL-42F3C6A2F30A",
+   "status": "covered",
+   "it": "CONTROL-42F3C6A2F30A CONTROL-DD4A1C5AFFF1 \"Go to dashboard\" is a named link to the dashboard, under the reason",
+   "note": "href /dashboard under missing-token reason; also under an invalid-invite preview"
+  },
+  {
+   "id": "CONTROL-DD4A1C5AFFF1",
+   "status": "defect",
+   "it": "CONTROL-42F3C6A2F30A CONTROL-DD4A1C5AFFF1 \"Go to dashboard\" is a named link to the dashboard, under the reason",
+   "note": "Go to dashboard Button nested inside the Link (A11Y-001)"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "All three link controls on the join page (Sign in, Create account, Go to dashboard) wrap a <button> inside an <a>: invalid interactive nesting, two tab stops for one action, and the inner button covers its own link (A11Y-001).",
+   "evidence": "components/auth/join-invite.tsx lines 187-192 and 213-215: <Link href=...><Button ...>...</Button></Link>; tests/a-link-is-not-wrapped-around-a-button.test.ts keeps LEFT = ['components/auth/join-invite.tsx'] as the only remaining site."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Sign in, Create account and Go to dashboard on the join page are now single ButtonLink links instead of a Button nested in a Link (A11Y-001); the guard's LEFT list is emptied and the e2e ownership fixture isolates button-link.",
+   "commit": "2eb03a74d"
+  }
+ ]
+}

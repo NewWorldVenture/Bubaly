@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/modules/intelligence-module.tsx",
+  "test": "tests/the-intelligence-network-page-lets-a-manager-join-leave-and-pick-what-the-household-shares.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-BE9F9FA56E82",
+    "it": "CONTROL-BE9F9FA56E82 a failed read shows the error with a Try again button that re-reads and brings the screen back",
+    "note": "Real ErrorState rendered (states not mocked); its Try again button calls the module's refresh, which re-reads network_consent and the switches return."
+   },
+   {
+    "id": "CONTROL-FDD7A1DC28B3",
+    "it": "CONTROL-FDD7A1DC28B3 the Join the network switch, when on, leaves the network: consent off, contribution deleted, scopes hidden",
+    "note": "Also covered by the join-with-no-row, rejoin-from-stored-row and read-only-for-a-teen its; leave runs the real withdrawFromNetworkAction and the screen goes private."
+   },
+   {
+    "id": "CONTROL-C8A9930B993B",
+    "it": "CONTROL-C8A9930B993B a scope switch turns a scope on, and the screen shows it on",
+    "note": "Also: non-contributing scope off keeps the contribution; benchmarks off goes through the withdrawal and deletes it; a refused write is toasted and the switch stays as stored."
+   },
+   {
+    "id": "CONTROL-F71C5CAA69DD",
+    "it": "CONTROL-F71C5CAA69DD the public benchmarks link goes to /resources/benchmarks, and only while they are published",
+    "note": "Link href asserted; absent when benchmarksPublished is false."
+   },
+   {
+    "id": "CONTROL-F2399BA6B633",
+    "it": "CONTROL-F2399BA6B633 each switch is a named type=button role=switch that reports its state and holds while a write is in flight",
+    "note": "Toggle's button: type=button, role=switch, aria-label, aria-checked, and disabled for every switch while a write is pending."
+   }
+  ]
+ },
+ {
+  "component": "components/app/command-bar.tsx",
+  "test": "tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-10E0D346A43D",
+    "it": "CONTROL-10E0D346A43D the scrim behind the bar closes it with one click",
+    "note": "Scrim div (now line 227): opened via the real Cmd+K window listener, scrim onClick invoked, bar unmounts; aria-hidden asserted."
+   },
+   {
+    "id": "CONTROL-07ECE0524409",
+    "it": "CONTROL-07ECE0524409 the dialog is a named modal whose arrow keys move the highlight and Enter runs the highlighted result",
+    "note": "Dialog div (now line 228): aria-modal/aria-label asserted; ArrowDown/ArrowUp move the highlight and clamp; Enter runs the second row (search page), not the first (Pets)."
+   },
+   {
+    "id": "CONTROL-69D6C60F8A7F",
+    "it": "CONTROL-69D6C60F8A7F the command input takes what is typed, ranks it, and looks up matching household records",
+    "note": "Input (now line 239), located by aria-label; typed value is controlled, debounced searchRecordsAction called with the trimmed query, record row rendered and opened. A second it covers the failed-lookup status line."
+   },
+   {
+    "id": "CONTROL-EF1653A3E33A",
+    "it": "CONTROL-EF1653A3E33A the mic fills the bar with what was said, reports its errors, and is off while a request runs",
+    "note": "MicButton (now line 247) stubbed at the speech-recognition boundary; onTranscript fills the input and shows ranked results without firing; onError toasts non-null messages only; disabled while an Ask Bubaly request is in flight."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/profile-module.tsx",
+  "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4A1B7E7C0DFB",
+    "it": "CONTROL-4A1B7E7C0DFB a row without a link is a full-width plain button named by its label",
+    "note": "Row's button branch (now line 62), used by Rate the App."
+   },
+   {
+    "id": "CONTROL-2B2D66112F2F",
+    "it": "CONTROL-2B2D66112F2F Rate the App opens the configured store listing in a new tab without an opener",
+    "note": "Now line 176; gated on a safe store listing (also covered by 'Rate the App is hidden with no listing or with a listing that is not a web link')."
+   },
+   {
+    "id": "CONTROL-C57D587F69F0",
+    "it": "CONTROL-C57D587F69F0 confirming Sign out ends this session and goes to the login page",
+    "note": "Now line 183. Also: 'Sign out asks first; closing or cancelling the sheet keeps the member signed in' (Modal onClose + Cancel) and the session-changed failure alert."
+   }
+  ]
+ }
+]

@@ -1,0 +1,428 @@
+{
+ "file": "components/modules/inventory-module.tsx",
+ "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+ "tests_passed": 35,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0A12BE13FB72",
+   "status": "covered",
+   "it": "CONTROL-0A12BE13FB72 a failed load says so and Try again re-reads all three lists",
+   "note": "Uses the real ErrorState, so its Try again button is the page's retry."
+  },
+  {
+   "id": "CONTROL-E81704CB4087",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A98C9EB844BF",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CCA4E7145D78",
+   "status": "covered",
+   "it": "CONTROL-CCA4E7145D78 CONTROL-A1EE8459C5D6 typing in the labelled search box lists where each match is, and says when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1EE8459C5D6",
+   "status": "covered",
+   "it": "CONTROL-CCA4E7145D78 CONTROL-A1EE8459C5D6 typing in the labelled search box lists where each match is, and says when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4B412EB9F6F2",
+   "status": "covered",
+   "it": "CONTROL-4B412EB9F6F2 Clear empties the search and hides the matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-85EE1AE6F165",
+   "status": "covered",
+   "it": "CONTROL-85EE1AE6F165 Confirm it's here on a search match records a confirmation where the item already is",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A92C76D5B0DA",
+   "status": "covered",
+   "it": "CONTROL-A92C76D5B0DA Moved on a search match opens the move form for that item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2080C4EA1977",
+   "status": "covered",
+   "it": "CONTROL-0C19600EAE87 CONTROL-D967703ED2A7 CONTROL-03CE989DDCCC CONTROL-2080C4EA1977 a room, a container, No location and All items each filter the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0C19600EAE87",
+   "status": "covered",
+   "it": "CONTROL-0C19600EAE87 CONTROL-D967703ED2A7 CONTROL-03CE989DDCCC CONTROL-2080C4EA1977 a room, a container, No location and All items each filter the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CC3EADD49A8D",
+   "status": "covered",
+   "it": "CONTROL-CC3EADD49A8D the add-a-container button on a room adds a box inside that room",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CC0EBEEB727",
+   "status": "covered",
+   "it": "CONTROL-1CC0EBEEB727 Edit on a room opens it filled in and saves the change to that row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1D36748675C7",
+   "status": "covered",
+   "it": "CONTROL-1D36748675C7 Delete on a room asks first, warning its items lose their place, then removes it from the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D967703ED2A7",
+   "status": "covered",
+   "it": "CONTROL-0C19600EAE87 CONTROL-D967703ED2A7 CONTROL-03CE989DDCCC CONTROL-2080C4EA1977 a room, a container, No location and All items each filter the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B20DEF5BE9C4",
+   "status": "covered",
+   "it": "CONTROL-B20DEF5BE9C4 Delete on a container inside a room removes that container only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-03CE989DDCCC",
+   "status": "covered",
+   "it": "CONTROL-0C19600EAE87 CONTROL-D967703ED2A7 CONTROL-03CE989DDCCC CONTROL-2080C4EA1977 a room, a container, No location and All items each filter the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AB5A04639892",
+   "status": "covered",
+   "it": "CONTROL-AB5A04639892 the category filter narrows the list to one category",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AECD1F83F06A",
+   "status": "covered",
+   "it": "CONTROL-AECD1F83F06A the status filter shows what is owned by default and one status when picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0F97DF2EDD0A",
+   "status": "covered",
+   "it": "CONTROL-0F97DF2EDD0A an empty inventory offers Add the first item, which opens the item form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-73EBB8ADE16E",
+   "status": "covered",
+   "it": "CONTROL-73EBB8ADE16E the per-item Confirm it's here button records a confirmation, and a refused one says so",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2D955FF9597A",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2AE935FF7B16",
+   "status": "covered",
+   "it": "CONTROL-2AE935FF7B16 Returned on a lent item puts it back in place and clears the loan",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F5B6CCF3016D",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5366E042AF22",
+   "status": "covered",
+   "it": "CONTROL-5366E042AF22 Edit on an item opens it filled in and updates that row, and a row that is gone says it was not saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3504A74A2C20",
+   "status": "covered",
+   "it": "CONTROL-3504A74A2C20 Remove on an item asks first, then deletes it, its moves and its photo",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-53483890BEFC",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC77CC610ECE",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66ED19C7E7A6",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B943D57A4438",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6CD4B9B35800",
+   "status": "defect",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": "Dialog title is hard-coded English ('Add an item' / 'Edit \u00b7 {name}'), so the dialog's accessible name is not translated. Opening, closing and saving through it is driven and passes."
+  },
+  {
+   "id": "CONTROL-1DCB1A28AB74",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-08CFF266A493",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2FC265FBFD7B",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-535321F2C387",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-20228AFFEA7C",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-33CFB92F8B10",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7DA97630DEBE",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-325272243C60",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AEB065AC3DCE",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-58D11730ACF9",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C954AD5689E4",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B171035CEE4D",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B34A318C8A8A",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": "The tags hint 'Comma-separated' is also hard-coded English (see the defect); the label itself is translated."
+  },
+  {
+   "id": "CONTROL-43CF0632D448",
+   "status": "defect",
+   "it": "CONTROL-43CF0632D448 CONTROL-64C413515F4E choosing a photo uploads it, keeps Save busy meanwhile, and the saved row points at it",
+   "note": "Photo label text is hard-coded English ('Add a photo' / 'Replace photo' / 'Uploading\u2026'). The upload is driven and passes."
+  },
+  {
+   "id": "CONTROL-64C413515F4E",
+   "status": "covered",
+   "it": "CONTROL-43CF0632D448 CONTROL-64C413515F4E choosing a photo uploads it, keeps Save busy meanwhile, and the saved row points at it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DA9A6217967",
+   "status": "covered",
+   "it": "CONTROL-5DA9A6217967 Remove drops the chosen photo, so the row saves without it and the upload leaves the bucket",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E06F9FD57586",
+   "status": "covered",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14C92A3A1FCB",
+   "status": "covered",
+   "it": "CONTROL-14C92A3A1FCB Cancel, or closing the dialog, leaves without saving and removes a photo uploaded for it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E008C58CA3BC",
+   "status": "defect",
+   "it": "CONTROL-A98C9EB844BF CONTROL-53483890BEFC CONTROL-6CD4B9B35800 CONTROL-1DCB1A28AB74 CONTROL-08CFF266A493 CONTROL-2FC265FBFD7B CONTROL-535321F2C387 CONTROL-20228AFFEA7C CONTROL-33CFB92F8B10 CONTROL-7DA97630DEBE CONTROL-325272243C60 CONTROL-AEB065AC3DCE CONTROL-58D11730ACF9 CONTROL-C954AD5689E4 CONTROL-B171035CEE4D CONTROL-B34A318C8A8A CONTROL-E06F9FD57586 CONTROL-E008C58CA3BC Add item opens a blank form and saves every field to a new row for the family",
+   "note": "Submit label is hard-coded English ('Add item' / 'Save changes'). The save, its busy state and its errors are driven and pass."
+  },
+  {
+   "id": "CONTROL-3D393B466725",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B1D77A5FFDB6",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-51199FB1CE76",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C1827D2979E2",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-476A762B7B31",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5F2C01C237D5",
+   "status": "covered",
+   "it": "CONTROL-E81704CB4087 CONTROL-BC77CC610ECE CONTROL-3D393B466725 CONTROL-B1D77A5FFDB6 CONTROL-51199FB1CE76 CONTROL-C1827D2979E2 CONTROL-476A762B7B31 CONTROL-5F2C01C237D5 Add room opens the room form and adds a top-level room for the family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-49AA5680728D",
+   "status": "covered",
+   "it": "CONTROL-49AA5680728D Cancel closes the room form without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7CA99FF4BB1",
+   "status": "defect",
+   "it": "CONTROL-E7CA99FF4BB1 the room form refuses a blank name and shows a refused save, staying open",
+   "note": "Submit label is hard-coded English ('Save' / 'Add'). Saving, the blank-name check and the refused write are driven and pass."
+  },
+  {
+   "id": "CONTROL-335DFF90DA69",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2FA96FE32BD1",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B3DB78BB09CE",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B3C1BB0F509E",
+   "status": "defect",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": "The field label is the hard-coded English string 'Why' instead of tr(...), so the input's accessible name is never translated. The reason is driven and saved."
+  },
+  {
+   "id": "CONTROL-A0AB657FE194",
+   "status": "covered",
+   "it": "CONTROL-A0AB657FE194 Cancel closes the move form without moving anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B41F7FECC997",
+   "status": "covered",
+   "it": "CONTROL-2D955FF9597A CONTROL-66ED19C7E7A6 CONTROL-335DFF90DA69 CONTROL-2FA96FE32BD1 CONTROL-B3DB78BB09CE CONTROL-B3C1BB0F509E CONTROL-B41F7FECC997 Move on an item logs the move from where it was to the picked place, and finds a lost item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-12D031312F2C",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EAEE480968C3",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-088C1BE5D6DF",
+   "status": "defect",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": "The field label is the hard-coded English string 'To' instead of tr(...), so the input's accessible name is never translated. Lending is driven and passes."
+  },
+  {
+   "id": "CONTROL-0CAEAB2EA07F",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-36EC97CEA0EB",
+   "status": "covered",
+   "it": "CONTROL-36EC97CEA0EB Cancel closes the lend form without lending",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-340BA15734E0",
+   "status": "covered",
+   "it": "CONTROL-F5B6CCF3016D CONTROL-B943D57A4438 CONTROL-12D031312F2C CONTROL-EAEE480968C3 CONTROL-088C1BE5D6DF CONTROL-0CAEAB2EA07F CONTROL-340BA15734E0 Lend on an item marks it lent to that person, since the family's today by default",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The inventory forms have untranslated English labels, titles and toasts, so a non-English family sees English control names.",
+   "evidence": "components/modules/inventory-module.tsx: ItemForm Modal title `item ? `Edit \u00b7 ${item.name}` : 'Add an item'` (l.503), photo label 'Uploading\u2026'/'Replace photo'/'Add a photo' (l.531), tags hint=\"Comma-separated\" (l.525), submit 'Save changes'/'Add item' (l.539), onSaved 'Item updated'/'Item added' toast (l.499); LocationForm submit 'Save'/'Add' (l.582); MoveForm <Field label=\"Why\"> (l.620); LendForm <Field label=\"To\"> (l.653). Every other label in the file goes through tr(). The page also builds some status text by hand in English: ' to ${lent_to}', 'someone', ' \u00b7 overdue', 'expired \u2026d ago', 'ends in \u2026d', and the 'Item' fallback."
+  }
+ ]
+}

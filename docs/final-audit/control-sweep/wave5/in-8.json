@@ -1,0 +1,135 @@
+{
+ "file": "components/modules/life-events-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1EDF7B23F70F",
+   "desc": "ErrorState at line 152",
+   "then": "\n  if (loading) return <SkeletonList count={5} />;\n  if (error) return <ErrorState message={tr('lifeEventsModule.couldNotLoadLifeAnd')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-8\">"
+  },
+  {
+   "id": "CONTROL-6F154536E97F",
+   "desc": "Button at line 165",
+   "then": "        <div className=\"flex items-center justify-between\">\n          <h2 className=\"flex items-center gap-2 text-sm font-semibold\"><BookHeart className=\"h-4 w-4 text-brand-text\" /> {tr('lifeEvents.whatBubalyHasLearned')}</h2>\n          <Button size=\"sm\" variant=\"secondary\" onClick={() => setFactModal({ open: true, editing: null })}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n        {learned.length === 0 ? (\n          <EmptyState icon={Sparkles} title={tr('lifeEvents.bubalyIsStillGettingToKnow')} description={tr('lifeEventsModule.preferencesRoutinesAndTraditionsYou')} />"
+  },
+  {
+   "id": "CONTROL-D61F0B4980FE",
+   "desc": "button at line 180",
+   "then": "                  </div>\n                  <div className=\"flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100\">\n                    <button onClick={() => togglePin(f)} aria-label={f.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\">{f.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}</button>\n                    <button onClick={() => setFactModal({ open: true, editing: f })} aria-label={tr('lifeEvents.edit')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeFact(f)} aria-label={tr('lifeEvents.remove')} className=\"rounded-lg p-1.5 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-B01CA3614918",
+   "desc": "button at line 181",
+   "then": "                  <div className=\"flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100\">\n                    <button onClick={() => togglePin(f)} aria-label={f.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\">{f.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}</button>\n                    <button onClick={() => setFactModal({ open: true, editing: f })} aria-label={tr('lifeEvents.edit')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeFact(f)} aria-label={tr('lifeEvents.remove')} className=\"rounded-lg p-1.5 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-7499F804453B",
+   "desc": "button at line 182",
+   "then": "                    <button onClick={() => togglePin(f)} aria-label={f.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\">{f.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}</button>\n                    <button onClick={() => setFactModal({ open: true, editing: f })} aria-label={tr('lifeEvents.edit')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeFact(f)} aria-label={tr('lifeEvents.remove')} className=\"rounded-lg p-1.5 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>\n                <div className=\"mt-2 flex flex-wrap items-center gap-1\">"
+  },
+  {
+   "id": "CONTROL-DB5C08A878A1",
+   "desc": "ErrorState at line 219",
+   "then": "            /* The proposals are computed on the server, so the only honest\n               retry is one that asks the server again. */\n            <ErrorState message={tr('lifeEventsModule.couldNotWorkOutWhatIsComingUp')} onRetry={() => window.location.reload()} />\n          ) : (\n            <div className=\"grid gap-2 sm:grid-cols-2 lg:grid-cols-3\">\n              {suggestions.map((s) => {"
+  },
+  {
+   "id": "CONTROL-4BAA9B1F1E63",
+   "desc": "Button at line 232",
+   "then": "                    </div>\n                    <p className=\"text-xs text-muted\">{tr(s.reasonKey, s.reasonParams)}</p>\n                    <Button\n                      size=\"sm\"\n                      variant=\"secondary\"\n                      className=\"self-start\""
+  },
+  {
+   "id": "CONTROL-58923FFA0DCB",
+   "desc": "button at line 258",
+   "then": "            const Icon = TEMPLATE_ICON[t.icon] ?? Sparkles;\n            return (\n              <button key={t.key} onClick={() => setStartTemplate(t.key)}\n                className=\"group flex flex-col rounded-2xl border border-border bg-card p-4 text-left transition hover:border-brand/50 hover:bg-brand/[0.03]\">\n                <div className=\"flex items-center gap-3\">\n                  <span className=\"grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand-text\"><Icon className=\"h-5 w-5\" /></span>"
+  },
+  {
+   "id": "CONTROL-356B57298FCD",
+   "desc": "button at line 295",
+   "then": "                    <div className=\"flex shrink-0 items-center gap-1 text-xs\">\n                      {p.status !== 'completed'\n                        ? <button onClick={() => setPlanStatus(p.id, 'completed')} className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-muted hover:text-emerald-400\"><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('lifeEvents.complete')}</button>\n                        : <button onClick={() => setPlanStatus(p.id, 'active')} className=\"rounded-lg border border-border px-2 py-1 text-muted hover:text-fg\">{tr('lifeEvents.reopen')}</button>}\n                      <button onClick={() => setPlanStatus(p.id, 'archived')} aria-label={tr('lifeEvents.archive')} className=\"rounded-lg border border-border p-1.5 text-muted hover:text-fg\"><Archive className=\"h-3.5 w-3.5\" /></button>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-5237D4E6FBEA",
+   "desc": "button at line 296",
+   "then": "                      {p.status !== 'completed'\n                        ? <button onClick={() => setPlanStatus(p.id, 'completed')} className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-muted hover:text-emerald-400\"><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('lifeEvents.complete')}</button>\n                        : <button onClick={() => setPlanStatus(p.id, 'active')} className=\"rounded-lg border border-border px-2 py-1 text-muted hover:text-fg\">{tr('lifeEvents.reopen')}</button>}\n                      <button onClick={() => setPlanStatus(p.id, 'archived')} aria-label={tr('lifeEvents.archive')} className=\"rounded-lg border border-border p-1.5 text-muted hover:text-fg\"><Archive className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-4C84E3337A68",
+   "desc": "button at line 297",
+   "then": "                        ? <button onClick={() => setPlanStatus(p.id, 'completed')} className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-muted hover:text-emerald-400\"><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('lifeEvents.complete')}</button>\n                        : <button onClick={() => setPlanStatus(p.id, 'active')} className=\"rounded-lg border border-border px-2 py-1 text-muted hover:text-fg\">{tr('lifeEvents.reopen')}</button>}\n                      <button onClick={() => setPlanStatus(p.id, 'archived')} aria-label={tr('lifeEvents.archive')} className=\"rounded-lg border border-border p-1.5 text-muted hover:text-fg\"><Archive className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </div>\n                  <div className=\"mt-3 h-1.5 overflow-hidden rounded-full bg-muted/10\">"
+  },
+  {
+   "id": "CONTROL-4694AA215035",
+   "desc": "button at line 308",
+   "then": "                      return (\n                        <li key={it.id}>\n                          <button onClick={() => toggleItem(it)} className=\"flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition hover:bg-muted/5\">\n                            <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-md border', it.is_done ? 'border-brand bg-brand text-white' : 'border-border text-transparent')}>\n                              <Check className=\"h-3.5 w-3.5\" />\n                            </span>"
+  },
+  {
+   "id": "CONTROL-4FB2648ABDA8",
+   "desc": "StartModal at line 329",
+   "then": "      {/* Start-template date modal */}\n      {startTemplate && (\n        <StartModal\n          template={LIFE_EVENT_TEMPLATES.find((t) => t.key === startTemplate)!}\n          launching={launching}\n          initialDate={suggestedDate}"
+  },
+  {
+   "id": "CONTROL-D0EB4655D90A",
+   "desc": "FactModal at line 340",
+   "then": "      {/* Add/edit learned fact */}\n      {factModal && (\n        <FactModal\n          familyId={familyId} userId={userId} editing={factModal.editing}\n          onClose={() => setFactModal(null)}\n          onSaved={() => { setFactModal(null); success(factModal.editing ? 'Updated' : 'Saved'); }}"
+  },
+  {
+   "id": "CONTROL-688073782FFB",
+   "desc": "Modal at line 364",
+   "then": "  const [date, setDate] = useState(defaultDate);\n  return (\n    <Modal open onClose={onClose} title={`Start: ${template.title}`} description={template.description}>\n      <div className=\"space-y-4\">\n        <Field label={tr('lifeEvents.whenIsItTheChecklistSchedules')}>\n          {(id) => <Input id={id} type=\"date\" value={date} onChange={(e) => setDate(e.target.value)} />}"
+  },
+  {
+   "id": "CONTROL-0024138B459E",
+   "desc": "Input at line 367",
+   "then": "      <div className=\"space-y-4\">\n        <Field label={tr('lifeEvents.whenIsItTheChecklistSchedules')}>\n          {(id) => <Input id={id} type=\"date\" value={date} onChange={(e) => setDate(e.target.value)} />}\n        </Field>\n        <p className=\"text-xs text-muted\">{tr('lifeEvents.creates')} {template.items.length} {tr('lifeEvents.scheduledStepsYouCanCheckOff')}</p>\n        <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-7E2DF4C9F553",
+   "desc": "Button at line 371",
+   "then": "        <p className=\"text-xs text-muted\">{tr('lifeEvents.creates')} {template.items.length} {tr('lifeEvents.scheduledStepsYouCanCheckOff')}</p>\n        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('lifeEvents.cancel')}</Button>\n          <Button onClick={() => onLaunch(date || null)} disabled={launching} loading={launching}>{tr('lifeEvents.startPlaybook')}</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-2421755E5491",
+   "desc": "Button at line 372",
+   "then": "        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('lifeEvents.cancel')}</Button>\n          <Button onClick={() => onLaunch(date || null)} disabled={launching} loading={launching}>{tr('lifeEvents.startPlaybook')}</Button>\n        </div>\n      </div>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-88ACE8753043",
+   "desc": "Modal at line 403",
+   "then": "    // row is written with `source: 'user'`, so the old title was the one\n    // sentence on this screen the data disagreed with.\n    <Modal open onClose={onClose} title={editing ? 'Edit' : 'Tell Bubaly something'}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={tr('lifeEvents.label')}>{(id) => <Input id={id} value={label} onChange={(e) => setLabel(e.target.value)} placeholder={tr('lifeEvents.fridayTradition')} autoFocus />}</Field>\n        <Field label={tr('lifeEvents.value')}>{(id) => <Input id={id} value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr('lifeEvents.pizzaMovieNight')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-9F293B2CB39D",
+   "desc": "form at line 404",
+   "then": "    // sentence on this screen the data disagreed with.\n    <Modal open onClose={onClose} title={editing ? 'Edit' : 'Tell Bubaly something'}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={tr('lifeEvents.label')}>{(id) => <Input id={id} value={label} onChange={(e) => setLabel(e.target.value)} placeholder={tr('lifeEvents.fridayTradition')} autoFocus />}</Field>\n        <Field label={tr('lifeEvents.value')}>{(id) => <Input id={id} value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr('lifeEvents.pizzaMovieNight')} />}</Field>\n        <Field label={tr('lifeEvents.kind')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-4BFDB0D1DC4A",
+   "desc": "Input at line 405",
+   "then": "    <Modal open onClose={onClose} title={editing ? 'Edit' : 'Tell Bubaly something'}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={tr('lifeEvents.label')}>{(id) => <Input id={id} value={label} onChange={(e) => setLabel(e.target.value)} placeholder={tr('lifeEvents.fridayTradition')} autoFocus />}</Field>\n        <Field label={tr('lifeEvents.value')}>{(id) => <Input id={id} value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr('lifeEvents.pizzaMovieNight')} />}</Field>\n        <Field label={tr('lifeEvents.kind')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>"
+  },
+  {
+   "id": "CONTROL-C8C86686F170",
+   "desc": "Input at line 406",
+   "then": "      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={tr('lifeEvents.label')}>{(id) => <Input id={id} value={label} onChange={(e) => setLabel(e.target.value)} placeholder={tr('lifeEvents.fridayTradition')} autoFocus />}</Field>\n        <Field label={tr('lifeEvents.value')}>{(id) => <Input id={id} value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr('lifeEvents.pizzaMovieNight')} />}</Field>\n        <Field label={tr('lifeEvents.kind')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            <option value=\"preference\">{tr('lifeEvents.preference')}</option>"
+  },
+  {
+   "id": "CONTROL-23B82F0DBD7E",
+   "desc": "Select at line 408",
+   "then": "        <Field label={tr('lifeEvents.value')}>{(id) => <Input id={id} value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr('lifeEvents.pizzaMovieNight')} />}</Field>\n        <Field label={tr('lifeEvents.kind')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            <option value=\"preference\">{tr('lifeEvents.preference')}</option>\n            <option value=\"about\">{tr('lifeEvents.aboutUs')}</option>\n            <option value=\"important\">{tr('lifeEvents.important')}</option>"
+  },
+  {
+   "id": "CONTROL-34066214656A",
+   "desc": "Textarea at line 414",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={tr('lifeEvents.notesOptional')}>{(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('lifeEvents.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : editing ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-98FE36BB7022",
+   "desc": "Button at line 416",
+   "then": "        <Field label={tr('lifeEvents.notesOptional')}>{(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('lifeEvents.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : editing ? 'Save' : 'Add'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-18BECEE0BD32",
+   "desc": "Button at line 417",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('lifeEvents.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : editing ? 'Save' : 'Add'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

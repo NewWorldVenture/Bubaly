@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/modules/weekend-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-B105A66F17D2",
+    "file": "components/modules/weekend-module.tsx",
+    "control": "form at line 179",
+    "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+    "defect": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Post-fix it: \"CONTROL-B105A66F17D2 a source just added is in the list and the active count, without a reload\"."
+   },
+   {
+    "id": "CONTROL-65B7E7E07CA8",
+    "file": "components/modules/weekend-module.tsx",
+    "control": "select at line 203",
+    "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+    "defect": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The controlled select snapped back to the old status. Post-fix it: \"CONTROL-65B7E7E07CA8 a status just picked is what the shortlist and the event card show, without a reload\"."
+   },
+   {
+    "id": "CONTROL-3E6EAD2FC59F",
+    "file": "components/modules/weekend-module.tsx",
+    "control": "button at line 207",
+    "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+    "defect": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The removed plan stayed on the shortlist. Post-fix it: \"CONTROL-3E6EAD2FC59F a plan just removed leaves the shortlist, and its event can be saved again, without a reload\"."
+   },
+   {
+    "id": "CONTROL-066FA74C0B47",
+    "file": "components/modules/weekend-module.tsx",
+    "control": "Button at line 252",
+    "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+    "defect": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Save stayed live on the card, so a second tap wrote a second plan. Post-fix it: \"CONTROL-066FA74C0B47 an event just saved is on the shortlist and its card says Interested, without a reload\"."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/wishlists-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F3D71039DF25",
+    "file": "components/modules/wishlists-module.tsx",
+    "control": "button at line 211",
+    "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+    "defect": "Mark bought (line 222). The write and its two error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+   },
+   {
+    "id": "CONTROL-A00CD019BC49",
+    "file": "components/modules/wishlists-module.tsx",
+    "control": "Button at line 216",
+    "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+    "defect": "Claim / Claimed button (line 227). The claim, the release and both error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/workload-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-185E422C3D07",
+    "file": "components/modules/workload-module.tsx",
+    "control": "button at line 192",
+    "test": "tests/the-workload-page-shows-who-carries-the-household-and-moves-a-chore-to-someone-lighter-in-one-tap.test.ts",
+    "defect": "Now at line 196 (the per-suggestion Move it button). The happy path, the second row, the in-flight spinner/disabled state and a server refusal are driven against the real moveAssignmentAction and an in-memory database and pass. Four defects recorded: a thrown call loses the error and leaves the spinner; the button is offered to members the action always refuses; the Moved badge sticks to the chore rather than the move; the label is hard-coded English and the spinner state has no accessible name."
+   }
+  ]
+ },
+ {
+  "file": "components/moments/home-moment-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-29F69975976F",
+    "file": "components/moments/home-moment-card.tsx",
+    "control": "button at line 143",
+    "test": "tests/the-home-moment-card-shows-the-next-moment-to-get-ready-for-and-sets-its-reminder-in-one-tap.test.ts",
+    "defect": "Now line 164. Covered for success (args, saving/disabled, 'Reminder set' label, toast), the packing-step fallback and a refused write. Defect: a rejected server action (network failure) leaves the button stuck disabled in 'saving' with no error shown."
+   }
+  ]
+ },
+ {
+  "file": "components/moments/moment-organizer.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-14665134142E",
+    "file": "components/moments/moment-organizer.tsx",
+    "control": "Link at line 79",
+    "test": "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts",
+    "defect": "Links render with correct labels and hrefs, but are keyed by href alone; Bedtime's 'Routines' and 'Tomorrow's plan' both point to /dashboard/calendar, giving duplicate sibling React keys."
+   }
+  ]
+ }
+]

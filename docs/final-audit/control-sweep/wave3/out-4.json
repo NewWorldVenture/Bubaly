@@ -1,0 +1,286 @@
+{
+ "file": "components/modules/contacts-module.tsx",
+ "test": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+ "tests_passed": 46,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-6C5AE4EF1A90",
+   "status": "covered",
+   "it": "CONTROL-6C5AE4EF1A90 a failed read shows the error with a retry that re-reads the contacts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E6060A0F6B0",
+   "status": "covered",
+   "it": "CONTROL-6E6060A0F6B0 typing in the search box narrows the list by name, phone, email, relationship or organization",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-995B55B52D7C",
+   "status": "covered",
+   "it": "CONTROL-995B55B52D7C the Clear search button appears once something is typed and empties the search",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07E5A7E662E7",
+   "status": "covered",
+   "it": "CONTROL-07E5A7E662E7 CONTROL-AB22303CBDB7 the header Add Contact button opens a blank new-contact dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2F28CAAC34EC",
+   "status": "covered",
+   "it": "CONTROL-2F28CAAC34EC an emergency contact in the strip opens that contact in the detail panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF1D48EB0214",
+   "status": "covered",
+   "it": "CONTROL-EF1D48EB0214 the All tab counts every contact and lifts the category filter",
+   "note": "Filtering is covered. The tab does not expose which filter is active (no aria-pressed/aria-selected) - see defects."
+  },
+  {
+   "id": "CONTROL-0FF5F973EEA1",
+   "status": "covered",
+   "it": "CONTROL-0FF5F973EEA1 a category tab is offered for each category in use and narrows the list to it",
+   "note": "Filtering is covered. The tab does not expose which filter is active (no aria-pressed/aria-selected) - see defects."
+  },
+  {
+   "id": "CONTROL-D16371B4697D",
+   "status": "covered",
+   "it": "CONTROL-D16371B4697D an empty contact book offers Add First Contact, which opens the new-contact dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1EF4540715C4",
+   "status": "covered",
+   "it": "CONTROL-1EF4540715C4 clicking a row opens its contact in the detail panel, and clicking it again closes the panel",
+   "note": "The row div is now role=\"presentation\" with the mouse onClick; a nested button[aria-expanded] is the keyboard control and has its own it."
+  },
+  {
+   "id": "CONTROL-9676622FDF87",
+   "status": "covered",
+   "it": "CONTROL-9676622FDF87 the row call button dials the contact without opening the panel, and is absent without a phone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FAE16F4288BF",
+   "status": "covered",
+   "it": "CONTROL-FAE16F4288BF the row email link is a named mailto link that does not open the panel, and is absent without an email",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1714E8BE85AB",
+   "status": "covered",
+   "it": "CONTROL-1714E8BE85AB the pencil button in the panel header opens that contact in the edit dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A70970970E0B",
+   "status": "covered",
+   "it": "CONTROL-A70970970E0B the Close button closes the detail panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DD5BF3BE1DAD",
+   "status": "covered",
+   "it": "CONTROL-DD5BF3BE1DAD the Relationship timeline link goes to the open contact's timeline page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C2499179A8FC",
+   "status": "defect",
+   "it": "CONTROL-C2499179A8FC the Copy button puts the phone number on the clipboard",
+   "note": "DEFECT: the test proves the phone number reaches the clipboard, but the button gives no confirmation and its promise is neither awaited nor caught (see defects)."
+  },
+  {
+   "id": "CONTROL-91A3A30DF6D9",
+   "status": "covered",
+   "it": "CONTROL-91A3A30DF6D9 the phone icon beside the number dials the open contact",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE57F52E85A0",
+   "status": "covered",
+   "it": "CONTROL-FE57F52E85A0 the icon link beside the email address is a named mailto link to the open contact",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-865F9AF16AAF",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the mailto link (CONTROL-FE57F52E85A0), which is tested; the icon has no handler or name of its own."
+  },
+  {
+   "id": "CONTROL-3548A0B44CCB",
+   "status": "covered",
+   "it": "CONTROL-3548A0B44CCB the Open in Maps button opens the address in a new tab that gets no handle back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-78866478B839",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the Open in Maps button (CONTROL-3548A0B44CCB), which is tested; the icon has no handler or name of its own."
+  },
+  {
+   "id": "CONTROL-11B4A33EB569",
+   "status": "covered",
+   "it": "CONTROL-11B4A33EB569 the Call button dials the open contact, and is absent without a phone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-76A9FB7AF64D",
+   "status": "covered",
+   "it": "CONTROL-76A9FB7AF64D the Email link is a mailto link to the open contact, and is absent without an email",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C3450BBA51B8",
+   "status": "covered",
+   "it": "CONTROL-C3450BBA51B8 the Edit button opens the open contact in the edit dialog with its saved values",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-40DFE117987F",
+   "status": "covered",
+   "it": "CONTROL-40DFE117987F Delete asks first, removes the contact from the book and the screen on a yes, and leaves it on a no",
+   "note": "Uses the native confirm(); decline, accept, pending and failure are covered across three its in \"the Delete button\"."
+  },
+  {
+   "id": "CONTROL-AB22303CBDB7",
+   "status": "covered",
+   "it": "CONTROL-07E5A7E662E7 CONTROL-AB22303CBDB7 the header Add Contact button opens a blank new-contact dialog",
+   "note": "ContactModal mount: add path here; edit path in CONTROL-C3450BBA51B8 / CONTROL-1714E8BE85AB; onClose/onSaved in the dialog its."
+  },
+  {
+   "id": "CONTROL-AE6DAB20AA3D",
+   "status": "covered",
+   "it": "CONTROL-AE6DAB20AA3D the dialog is titled for a new or an edited contact, and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B93900DB9052",
+   "status": "covered",
+   "it": "CONTROL-B93900DB9052 submitting the new-contact form adds the contact to this family, closes the dialog and lists it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-441FB11D8839",
+   "status": "covered",
+   "it": "CONTROL-441FB11D8839 the Full name field names the contact, is required, and is capped at 120 characters",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-29076BCE56C9",
+   "status": "covered",
+   "it": "CONTROL-29076BCE56C9 the Relationship field is saved and shown under the contact's name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BAE7563FA626",
+   "status": "covered",
+   "it": "CONTROL-BAE7563FA626 CONTROL-43477B7A682B the category choices offer every category, start on Other, and the one picked is saved and shown",
+   "note": "Each radio is named by its wrapping label (covered). The group label \"Category\" is not associated with the group - see defects."
+  },
+  {
+   "id": "CONTROL-43477B7A682B",
+   "status": "covered",
+   "it": "CONTROL-BAE7563FA626 CONTROL-43477B7A682B the category choices offer every category, start on Other, and the one picked is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-37426330E919",
+   "status": "covered",
+   "it": "CONTROL-37426330E919 the Phone field is saved and shown, and a number that is not one is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A796F99E4B3",
+   "status": "covered",
+   "it": "CONTROL-3A796F99E4B3 the Alternate phone field is saved and shown as the alternate, and a number that is not one is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-74B83A177D94",
+   "status": "covered",
+   "it": "CONTROL-74B83A177D94 the Email field is saved and shown, and an address that is not one is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F1803342968",
+   "status": "covered",
+   "it": "CONTROL-1F1803342968 the Organization field is saved and shown on the row and in the panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4C5C9A6EF853",
+   "status": "covered",
+   "it": "CONTROL-4C5C9A6EF853 the Specialty / role field is saved and shown in the panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3C187B096EFF",
+   "status": "covered",
+   "it": "CONTROL-3C187B096EFF the Address field is saved and shown with a map button for it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D9DDF5748299",
+   "status": "covered",
+   "it": "CONTROL-D9DDF5748299 the Birthday month select offers the twelve months by name and the one picked is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-722462EE074A",
+   "status": "covered",
+   "it": "CONTROL-722462EE074A the Birthday day field takes 1 to 31, and the day typed is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D4DA31C90365",
+   "status": "covered",
+   "it": "CONTROL-D4DA31C90365 the Notes box is saved and shown in the panel",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5C743FBBFB66",
+   "status": "covered",
+   "it": "CONTROL-5C743FBBFB66 CONTROL-1B2C1C06BB72 ticking Emergency contact saves the contact as one and puts them in the emergency strip; unticking takes them out",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1B2C1C06BB72",
+   "status": "covered",
+   "it": "CONTROL-5C743FBBFB66 CONTROL-1B2C1C06BB72 ticking Emergency contact saves the contact as one and puts them in the emergency strip; unticking takes them out",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DD9503B1A85",
+   "status": "covered",
+   "it": "CONTROL-5DD9503B1A85 Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-36E4A7E004C8",
+   "status": "covered",
+   "it": "CONTROL-36E4A7E004C8 the submit button is the form's submit, is named for add or save, and marks itself busy and refuses a second submit while saving",
+   "note": "Current source uses aria-disabled while saving instead of loading={loading}; asserted, plus the second-submit guard."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Copy phone button (CONTROL-C2499179A8FC) gives no feedback and loses a clipboard failure",
+   "evidence": "components/modules/contacts-module.tsx:345 `onClick={() => navigator.clipboard.writeText(selected.phone!)}` - the promise is not awaited or caught and no toast is shown. On success the user gets no sign the number was copied; when the clipboard is blocked (permission denied, insecure context, navigator.clipboard undefined) the result is an unhandled rejection/TypeError and nothing on screen. Every other copy in the app (family-module.tsx:201, paperwork-module.tsx:94, passwords-module.tsx:109) try/catches and toasts both outcomes. The accessible name is also just \"Copy\" with no object."
+  },
+  {
+   "summary": "Category filter tabs (CONTROL-EF1D48EB0214, CONTROL-0FF5F973EEA1) do not expose the active filter to assistive technology (low)",
+   "evidence": "contacts-module.tsx:196-206: the All and per-category buttons mark the active one only by className (tab-item-active); there is no aria-pressed, or role=tab with aria-selected, so a screen-reader user cannot tell which filter is on. The career hub's equivalent tabs carry role=tab + aria-selected."
+  },
+  {
+   "summary": "The \"Category\" label in the contact dialog is not associated with its radio group (low)",
+   "evidence": "contacts-module.tsx:464 `<Field label={t('contacts.category')}>{() => (<div ...radios>)}` ignores the id Field passes, so Field's <label htmlFor={id}> points at no element, and the eleven radios sit in a plain div with no fieldset/legend or role=radiogroup + aria-labelledby. Each radio has its own name (its wrapping label) but the group is unnamed."
+  }
+ ]
+}

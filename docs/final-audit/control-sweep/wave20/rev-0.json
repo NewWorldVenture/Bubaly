@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/admin/admin-row-actions.tsx",
+  "test": "tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C1C6F40845BD",
+    "it": "CONTROL-C1C6F40845BD the More actions button opens and closes the panel it controls, Escape closes it back onto the button, and it is disabled while an update runs",
+    "note": "Trigger now at line 41; asserts accessible name, aria-expanded/aria-controls, open/close toggle, Escape returns focus, disabled while the transition is pending."
+   },
+   {
+    "id": "CONTROL-5479DFE7DC5D",
+    "it": "CONTROL-5479DFE7DC5D a click outside the panel closes it without touching the admin",
+    "note": "Backdrop div now at line 53 (aria-hidden); click closes the panel, no action or confirm fires."
+   },
+   {
+    "id": "CONTROL-9DE98771795E",
+    "it": "CONTROL-9DE98771795E Deactivate marks this admin inactive, takes away their console grant, says so, closes the menu, and the refreshed row offers Activate",
+    "note": "Real deactivateAdminAction on InMemorySupabase: roster inactive, super_admins grant removed, audit rows, revalidatePath, success toast, panel closed, re-rendered row offers Activate. Self-deactivation refusal also covered."
+   },
+   {
+    "id": "CONTROL-27791EA987B1",
+    "it": "CONTROL-27791EA987B1 Activate puts an inactive admin back, restores their console grant, says so, and the refreshed row offers Deactivate",
+    "note": "Real activateAdminAction: status active, grant restored, revalidatePath, toast, row offers Deactivate. Thrown-error path shows translated error."
+   },
+   {
+    "id": "CONTROL-656B65EABAF3",
+    "it": "CONTROL-656B65EABAF3 Remove Access, once confirmed, deletes this roster entry and its grant, says so and closes the menu",
+    "note": "window.confirm replaced by translated useConfirm since 2026-09-12. Separate its cover the cancel path (asks with the email-named title, nothing deleted) and the gate refusal."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/admin-notification-bell.tsx",
+  "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-52B8D7509A98",
+    "it": "CONTROL-52B8D7509A98 the bell button is named with the unread count, badges unread plus invites, and opens and closes the dropdown",
+    "note": "Now line 87. Asserts type=button, aria-label 'Notifications (5 unread)', aria-expanded, badge = unread + invites, toggle open/closed, outside mousedown closes and inside does not. Its aria-label is hard-coded English and leaves out pending invites (see defects)."
+   },
+   {
+    "id": "CONTROL-F1407F69A784",
+    "it": "CONTROL-F1407F69A784 Mark all read marks every unread notification through the action, then refreshes the bell to an empty badge",
+    "note": "Now line 107. Also covered: the error path ('...shows the action's error and does not refresh when the write is refused') and the pending/disabled state ('...is disabled while its write is pending')."
+   },
+   {
+    "id": "CONTROL-2F617A096424",
+    "it": "CONTROL-2F617A096424 a notification with a url is a link to it that closes the dropdown; one without is not a link",
+    "note": "Now line 160."
+   },
+   {
+    "id": "CONTROL-14C766909E10",
+    "it": "CONTROL-14C766909E10 See all notifications links to the notification history and closes the dropdown",
+    "note": "Now line 166."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/family-signals-module.tsx",
+  "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-ACC9705A9AAD",
+    "it": "CONTROL-ACC9705A9AAD Got it acknowledges that one pattern, and it moves from the active list to the handled list",
+    "note": "Now line 163. setSignalStatusAction(id,'acknowledged') for that card only, router.refresh, pattern leaves active list and appears in handled list; error path in 'CONTROL-ACC9705A9AAD Got it shows the error and keeps the pattern active when the write is refused'."
+   },
+   {
+    "id": "CONTROL-256A2E71EDDA",
+    "it": "CONTROL-256A2E71EDDA Not useful dismisses that one pattern, and it moves to the handled list marked dismissed",
+    "note": "Now line 167. setSignalStatusAction(id,'dismissed'); reversible via Restore, so no confirm is needed. Error path in 'CONTROL-256A2E71EDDA Not useful shows the error and keeps the pattern when the write fails'."
+   },
+   {
+    "id": "CONTROL-13BBE1B97A2C",
+    "it": "CONTROL-13BBE1B97A2C Restore puts that one handled pattern back among the active ones",
+    "note": "Now line 191. setSignalStatusAction(id,'active') for that row only, pattern back in the active list, handled count drops; error path in 'CONTROL-13BBE1B97A2C Restore shows the error and leaves the pattern handled when the write fails'."
+   }
+  ]
+ }
+]

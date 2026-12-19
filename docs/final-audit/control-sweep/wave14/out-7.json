@@ -1,0 +1,21 @@
+{
+  "file": "components/concierge/ask-bubaly.tsx",
+  "test": "tests/ask-bubaly-files-a-familys-request-answers-its-question-and-shows-the-reply.test.ts",
+  "tests_passed": 14,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-67F4C2313837", "status": "covered", "it": "CONTROL-67F4C2313837 the search form files the typed request and takes the person to the run Bubaly started", "note": "Also covered by the context and page-name its: POST /api/ai/requests body/idempotency key, router.push to run page, success toast, box cleared; page name navigates with no request."},
+    {"id": "CONTROL-3652943405A8", "status": "covered", "it": "CONTROL-3652943405A8 the request box is named, takes what the person types, and keeps it when the request fails", "note": "Located by aria-label (controlled input has no name attribute); typed value sent; 429 shows retry-after message, offline shows offline message, text kept and retry reuses the idempotency key."},
+    {"id": "CONTROL-58A1A6029A1A", "status": "covered", "it": "CONTROL-58A1A6029A1A the microphone sends what the person said as the request", "note": "Real MicButton with useVoice/useSpeechRecognition faked at the browser boundary; transcript is filed as the request. A second it covers the permission error shown in the alert."},
+    {"id": "CONTROL-FD20210EA198", "status": "covered", "it": "CONTROL-FD20210EA198 the Ask Bubaly button is the form submit, waits for words, and shows the request is under way", "note": "type=submit inside the search form, named Ask Bubaly, disabled when blank/whitespace, disabled with aria-busy and status text while pending."},
+    {"id": "CONTROL-A7603487D8C9", "status": "covered", "it": "CONTROL-A7603487D8C9 the question form sends the answer to the same run and shows what Bubaly answered", "note": "POST /api/ai/runs/run-9/answer with the answer; form closes and answer shown. Second it: missing runId toasts lost-track and closes the form without a request."},
+    {"id": "CONTROL-AE7FA96DC0C2", "status": "covered", "it": "CONTROL-AE7FA96DC0C2 the answer box is named, takes the reply, and keeps it with the question when sending fails", "note": "Located by aria-label Your answer (no name attribute); sent trimmed; 409 error shown, question and typed answer kept."},
+    {"id": "CONTROL-387540F5485E", "status": "covered", "it": "CONTROL-387540F5485E the Answer button is the question form submit and waits for an answer", "note": "type=submit inside the question form, disabled until a non-blank answer; plan outcome navigates and closes the form."},
+    {"id": "CONTROL-069BEAED2B79", "status": "covered", "it": "CONTROL-069BEAED2B79 the View link opens where Bubaly's answer lives", "note": "View link href is the answer's redirect; absent when the answer has no redirect and for a recommendation."},
+    {"id": "CONTROL-0E3AE7A59AAC", "status": "covered", "it": "CONTROL-0E3AE7A59AAC a suggested prompt files itself as the request, with prompts for the page the person is on", "note": "On /dashboard/meals the first chip is the meals prompt; clicking it files that text with context module meals and navigates to the run."}
+  ],
+  "defects": [
+    {"summary": "The hero heading, the request box's accessible name and both placeholders are hard-coded English, so a German, Spanish, French, Italian, Dutch or Portuguese family sees and hears 'How can I help your family?' and 'Plan our week, take care of dinner, find a plumber…' in English (the suggested prompts from lib/concierge/suggested-prompts.ts are English too).", "evidence": "components/concierge/ask-bubaly.tsx lines 32, 150, 165, 166: ASK_BUBALY_PLACEHOLDER = 'How can I help your family?' used as <h2>, aria-label and placeholder, and placeholder 'Plan our week, take care of dinner, find a plumber…', none passed through t(). Hard-coded English only; not fixed in this wave."}
+  ],
+  "fixed": []
+}

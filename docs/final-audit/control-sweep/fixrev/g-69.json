@@ -1,0 +1,95 @@
+[
+ {
+  "file": "components/wallet/pay-handle-manager.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-EB92C4862C0A",
+    "file": "components/wallet/pay-handle-manager.tsx",
+    "control": "button at line 79",
+    "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+    "defect": "Covered: translated window.confirm, releasePayHandleAction({id}) per row, success toast, router.refresh; cancel and refused paths and the canManage gate in sibling its. Defect: a release action that throws is not caught (no toast, unhandled rejection)."
+   },
+   {
+    "id": "CONTROL-2A5671499A27",
+    "file": "components/wallet/pay-handle-manager.tsx",
+    "control": "input at line 100",
+    "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+    "defect": "Behaviour covered: '@Ruby-Rose_7' previews and sends 'rubyrose_7'; short/reserved handles show the reason and disable Claim. Defect: the input has no accessible name (only placeholder 'mia' and a decorative '@'), so it is located as the only text input rather than by label."
+   },
+   {
+    "id": "CONTROL-6D891420DF16",
+    "file": "components/wallet/pay-handle-manager.tsx",
+    "control": "Button at line 105",
+    "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+    "defect": "Covered: type=button (no form), disabled until valid, loading+disabled while pending, claim args, success toast, fields cleared, router.refresh; refused path keeps input. Defect: a claim action that throws leaves saving=true forever (button stuck loading) with no error shown."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/public-gift-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8B9DEAFDB42C",
+    "file": "components/wallet/public-gift-form.tsx",
+    "control": "input at line 87",
+    "test": "tests/a-relative-picks-an-amount-adds-a-note-and-sends-a-gift-from-the-public-gift-link.test.ts",
+    "defect": "Works for whole dollars; step=\"1\" makes the browser refuse an amount with cents (e.g. 12.50) despite inputMode=decimal and the handler's Math.round(x*100)."
+   },
+   {
+    "id": "CONTROL-69439B635AE4",
+    "file": "components/wallet/public-gift-form.tsx",
+    "control": "button at line 136",
+    "test": "tests/a-relative-picks-an-amount-adds-a-note-and-sends-a-gift-from-the-public-gift-link.test.ts",
+    "defect": "Refusals are shown and Send re-enables; but a thrown/rejected server action call (network loss) escapes submit, leaving the button disabled on Sending\u2026 with no error."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/treasury-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-672AC8D82127",
+    "file": "components/wallet/treasury-view.tsx",
+    "control": "Link at line 199",
+    "test": "tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts",
+    "defect": "Now lines 197-207. All four hrefs and routes verified. Labels 'Allowance'/'Goals'/'Gift Links'/'Activity' are hard-coded English (catalogue keys walletSubnav.* exist) and the emoji is not aria-hidden, so it is part of the accessible name. Not fixed: pure hard-coded-English / minor a11y."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/wallet-activation.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-402B633A8E4C",
+    "file": "components/wallet/wallet-activation.tsx",
+    "control": "Button at line 84",
+    "test": "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts",
+    "defect": "Now line 84. Success path (pending/disabled state, action called once with no args, success toast, router.refresh) and the {ok:false,error} path (error toast, no refresh, button re-armed) pass. Defect: a thrown/rejected action leaves the button busy forever and shows no error; the {ok:false} fallback text is hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/wishlists/before-you-buy.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-59BFC1C5C0C7",
+    "file": "components/wishlists/before-you-buy.tsx",
+    "control": "Modal at line 129",
+    "test": "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts",
+    "defect": "Modal's own onClose removes the dialog and reopening shows the kept answer. Defect: the kept answer was never dropped when the wish's title/price changed, so reopening showed a verdict for the old wish (fixed; see 'reopening after the wish changed asks about the wish as it is now, not the old answer')."
+   }
+  ]
+ },
+ {
+  "file": "mobile/src/components/Field.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-59306FD9C607",
+    "file": "mobile/src/components/Field.tsx",
+    "control": "TextInput at line 11",
+    "test": "tests/the-phone-text-field-names-itself-by-its-label-passes-typing-through-and-shows-its-error.test.ts",
+    "defect": "TextInput still at the same place. Covered: accessible name from label (and caller override in 'keeps a caller-given accessible name'), typing via onChangeText, return-key onSubmitEditing, error caption and danger border ('shows its error under it'). Defect: the error caption has no alert role / live region, so a sign-in failure shown under the Password field is never announced to VoiceOver/TalkBack."
+   }
+  ]
+ }
+]

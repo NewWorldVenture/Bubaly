@@ -1,0 +1,504 @@
+[
+ {
+  "component": "components/modules/trust-module.tsx",
+  "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4BC216F2E7A1",
+    "it": "CONTROL-4BC216F2E7A1 shows a manager one End button per open emergency, and a teen none",
+    "note": "One End per open session for a manager; none for a non-manager."
+   },
+   {
+    "id": "CONTROL-3800BD4264D6",
+    "it": "CONTROL-3800BD4264D6 each tab button shows its own panel, and Approvals carries the count waiting",
+    "note": "All seven tabs clicked in turn; active/inactive class and panel marker asserted; pending badge count asserted. Note: tabs carry no aria-selected/role=tab (state is class-only)."
+   },
+   {
+    "id": "CONTROL-6CD62A26773F",
+    "it": "CONTROL-6CD62A26773F lists what is waiting and what was recently decided, and says so when nothing waits",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-14CA85D17F2F",
+    "it": "CONTROL-14CA85D17F2F shows the ledger, and a ledger that could not be read as an error with a retry",
+    "note": "Real TrustActivityTab: loaded ledger, translated error, null activity fallback and retry -> router.refresh."
+   },
+   {
+    "id": "CONTROL-17BE4FEED361",
+    "it": "CONTROL-17BE4FEED361 lists each policy with its effect, scope, subject and conditions, and says so when there are none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3D6C317477D0",
+    "it": "CONTROL-3D6C317477D0 shows the first member's matrix: eight domains by four capabilities, read-only for a non-manager",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8A11D9BF643D",
+    "it": "CONTROL-8A11D9BF643D lists who handed what to whom and until when, and says so when there are none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9F80664C2FC9",
+    "it": "CONTROL-9F80664C2FC9 shows each open emergency instead of the form, the form to a manager when none is open, and a lock to anyone else",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DCF79C078B16",
+    "it": "CONTROL-DCF79C078B16 lists each decision with who, where and when; a ledger that could not be read is an error with a retry, not an empty one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-828181E1D651",
+    "it": "CONTROL-828181E1D651 the \"everything that needs you\" link goes where the page pointed it, and is absent without a target",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E84AA7086EBA",
+    "it": "CONTROL-E84AA7086EBA a card approves or declines its own request and leaves the inbox only once the decision landed",
+    "note": "Real ApprovalCard with decideApproval mocked: refusal, pending (needs more), approved, declined, and the non-manager view."
+   },
+   {
+    "id": "CONTROL-C0FA5413682A",
+    "it": "CONTROL-C0FA5413682A the New Policy button opens an empty policy form, for a manager only",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-286A651BF9DA",
+    "it": "CONTROL-286A651BF9DA the switch turns an enabled policy off and a disabled one on, and locks while it saves",
+    "note": "Accessible name comes from `title` only (Disable/Enable), identical for every policy row."
+   },
+   {
+    "id": "CONTROL-FA7659791F52",
+    "it": "CONTROL-FA7659791F52 the edit button opens that policy in the form, with every stored value filled in",
+    "note": "Accessible name comes from `title` only (Edit), identical for every policy row."
+   },
+   {
+    "id": "CONTROL-34E59B3C5B66",
+    "it": "CONTROL-34E59B3C5B66 the delete button removes that policy after a confirm that names it, and leaves it on a decline",
+    "note": "Uses window.confirm (stubbed global) rather than the app useConfirm dialog; decline and accept both driven."
+   },
+   {
+    "id": "CONTROL-A8870E7D80BE",
+    "it": "CONTROL-A8870E7D80BE a saved policy closes the form and re-reads the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1CB0FA9E9D31",
+    "it": "CONTROL-1CB0FA9E9D31 the dialog is titled for a new policy and closes from its own close control without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-002DAA28D845",
+    "it": "CONTROL-002DAA28D845 the Name field names the policy, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FDDF9823F66C",
+    "it": "CONTROL-FDDF9823F66C the Description field is saved with the policy, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A39215E40A8B",
+    "it": "CONTROL-A39215E40A8B the Domain select offers every domain and \"all\", and the one picked is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-756560B9ADAA",
+    "it": "CONTROL-756560B9ADAA the Capability select offers every action and \"all\", and the one picked is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-39915E5B4D5D",
+    "it": "CONTROL-39915E5B4D5D the Applies-to select picks who the policy is about and shows the matching role or member picker",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ABFA24F9F3D1",
+    "it": "CONTROL-ABFA24F9F3D1 the Effect select sets what the policy does, and only \"require approval\" asks how many approvals",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AAFB9174BB7D",
+    "it": "CONTROL-AAFB9174BB7D the Role select names the role a role policy covers",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5AEC66FAF285",
+    "it": "CONTROL-5AEC66FAF285 the Member select names the one person a member policy covers",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B27EFC28CACC",
+    "it": "CONTROL-B27EFC28CACC the Approval model select offers the three models the engine enforces, and the one picked is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EFADFCD77E1A",
+    "it": "CONTROL-EFADFCD77E1A the \"at least this many\" field sets how many approvals are needed, between 1 and 5",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-54DAEDEBBF1D",
+    "it": "CONTROL-54DAEDEBBF1D the Max amount field becomes a ceiling in cents, and blank leaves no ceiling",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A92D1411B4D6",
+    "it": "CONTROL-A92D1411B4D6 the Min AI confidence field is saved as a share of one, capped at 100%",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A1F9517A114F",
+    "it": "CONTROL-A1F9517A114F the Time from field opens the window a policy applies in",
+    "note": "Driven together with Time to, since the handler keeps the window only when both are set (see the form defect)."
+   },
+   {
+    "id": "CONTROL-010FF78B3568",
+    "it": "CONTROL-010FF78B3568 the Time to field closes the window a policy applies in",
+    "note": "Driven together with Time from, since the handler keeps the window only when both are set (see the form defect)."
+   },
+   {
+    "id": "CONTROL-D8FD3FAB13B4",
+    "it": "CONTROL-D8FD3FAB13B4 the Priority field sets which policy wins",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2F158E9CBEC8",
+    "it": "CONTROL-2F158E9CBEC8 Cancel closes the form without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-31B89A574783",
+    "it": "CONTROL-31B89A574783 the Create Policy button is the form's submit, and shows Saving and locks while the save runs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9497AD78C8B1",
+    "it": "CONTROL-9497AD78C8B1 a member chip switches the matrix, and what is changed next, to that member",
+    "note": "Selected state is class-only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-B281B53F8CA5",
+    "it": "CONTROL-B281B53F8CA5 the New Delegation button opens the delegation form, for a manager only",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0C000EFE7843",
+    "it": "CONTROL-0C000EFE7843 a created delegation closes the form and re-reads the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F93F767189B0",
+    "it": "CONTROL-F93F767189B0 the dialog is titled New Delegation and closes from its own close control without creating",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E4B4CAE54736",
+    "it": "CONTROL-E4B4CAE54736 submitting delegates from the first member to the second, and refuses without an expiry or with a refusal from the server",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6A02272FB052",
+    "it": "CONTROL-6A02272FB052 the From select names whose authority is handed over",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F270257ACFDD",
+    "it": "CONTROL-F270257ACFDD a domain chip adds that domain to the delegation and a second press takes it out",
+    "note": "Selected state is class-only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-00BEEA16D76B",
+    "it": "CONTROL-00BEEA16D76B the Reason field is saved with the delegation, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-56FE64A4C4D9",
+    "it": "CONTROL-56FE64A4C4D9 Cancel closes the form without creating",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0146238CDE24",
+    "it": "CONTROL-0146238CDE24 the Delegate button is the form's submit, and shows Creating and locks while it runs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-097A34AE6321",
+    "it": "CONTROL-097A34AE6321 End emergency mode ends that session, locks while it runs, and says so when it fails",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-31F96F362A68",
+    "it": "CONTROL-31F96F362A68 the Type select picks the kind of emergency that is activated",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ADD56CC31171",
+    "it": "CONTROL-ADD56CC31171 a domain chip adds or removes a domain to elevate, and Activate waits for at least one",
+    "note": "Selected state is class-only (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-7B6DD8B1378B",
+    "it": "CONTROL-7B6DD8B1378B Activate starts emergency mode with the kind and domains shown, locks while it runs, and says so when it fails",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/relationship-module.tsx",
+  "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E5BF794958A0",
+    "it": "CONTROL-E5BF794958A0 Preferences opens the partner preferences dialog with what is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-932D2D2815DF",
+    "it": "CONTROL-932D2D2815DF AI suggestions asks the AI once, is disabled while it answers, and shows the digest",
+    "note": "Two its drive it; the named one covers the request, the pending/disabled state and the digest; the second covers the three failure toasts."
+   },
+   {
+    "id": "CONTROL-F8CDFBBEB332",
+    "it": "CONTROL-F8CDFBBEB332 the save button on an AI idea adds it to the gift ideas as an AI idea for the partner",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3166E0721659",
+    "it": "CONTROL-3166E0721659 Date night opens the add dialog as a one-off date night with a place, saved as planned",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-08D9E9B16F9A",
+    "it": "CONTROL-08D9E9B16F9A Add date opens the add dialog as a yearly anniversary, and the saved date joins the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D8CE663304C8",
+    "it": "CONTROL-D8CE663304C8 Add your first date is offered when there are no dates and opens the add dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2A31F5BAE647",
+    "it": "CONTROL-2A31F5BAE647 the calendar button puts a date on the family calendar, takes it off again, and reports a failure",
+    "note": "The server action is mocked (module boundary); its row change is applied by the fixture before the screen is re-read."
+   },
+   {
+    "id": "CONTROL-87A1304C1C65",
+    "it": "CONTROL-87A1304C1C65 the edit button opens that date in the edit dialog and saves the change to it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D43825A918BE",
+    "it": "CONTROL-D43825A918BE From wishlist is offered once a partner with open wishes is linked, and opens their wish list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6BC93D33532",
+    "it": "CONTROL-A6BC93D33532 Add idea opens the add dialog for the partner, and the saved idea joins the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-31848134482B",
+    "it": "CONTROL-31848134482B Add a gift idea is offered when there are no ideas and opens the add dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6828B9E3AD3F",
+    "it": "CONTROL-6828B9E3AD3F the status filter buttons narrow the list to one status, say so when it is empty, and All restores it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-516ED2240B27",
+    "it": "CONTROL-516ED2240B27 the edit button opens that gift in the edit dialog and saves the change to it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F40BA04ED950",
+    "it": "CONTROL-F40BA04ED950 CONTROL-A315E81EF4C9 the View link opens a gift\u2019s safe web address in a new tab and carries no address for an unsafe one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9116FA59F1A3",
+    "it": "CONTROL-9116FA59F1A3 the Gift status select moves a gift to the status picked and reports a failed or refused change",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-974244544C37",
+    "it": "CONTROL-974244544C37 the date dialog closes from its own close control without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4F31443D234A",
+    "it": "CONTROL-4F31443D234A submitting the date form needs a title and a day, and reports a failed or refused save with the dialog still open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8F2FDF2CF2BA",
+    "it": "CONTROL-8F2FDF2CF2BA the Type select offers every kind, switches the yearly default and the place field with it, and saves the kind",
+    "note": "Covered. See defects[1]: picking the kind here does not set status the way the Date night button does."
+   },
+   {
+    "id": "CONTROL-D14190EE4116",
+    "it": "CONTROL-D14190EE4116 the Title field is required, is trimmed, and names the date on its card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC32E69105A9",
+    "it": "CONTROL-EC32E69105A9 the Date field is a date input whose day is saved and counted down to on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC5F848A2855",
+    "it": "CONTROL-EC5F848A2855 the reminder field is a 0\u2013365 number that is saved and marks the card due inside its window",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-57141E1394E8",
+    "it": "CONTROL-57141E1394E8 CONTROL-0C7719F6FF25 the Repeats every year checkbox is named by its label and decides whether the date recurs",
+    "note": "The label wrapping the checkbox: asserted to contain the checkbox and give it its name; the checkbox it wraps is toggled in the same it."
+   },
+   {
+    "id": "CONTROL-0C7719F6FF25",
+    "it": "CONTROL-57141E1394E8 CONTROL-0C7719F6FF25 the Repeats every year checkbox is named by its label and decides whether the date recurs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E9BD7DDD690F",
+    "it": "CONTROL-E9BD7DDD690F the Where field of a date night is saved trimmed and shown on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-36A5734039E3",
+    "it": "CONTROL-36A5734039E3 the Who it\u2019s about select lists the family and saves the member picked",
+    "note": "The member is not shown on the date card by design; the screen outcome asserted is the re-opened edit dialog."
+   },
+   {
+    "id": "CONTROL-891E9F464511",
+    "it": "CONTROL-891E9F464511 the Notes field of a date is saved trimmed and comes back in the edit dialog",
+    "note": "Notes are not shown on the date card by design; the screen outcome asserted is the re-opened edit dialog."
+   },
+   {
+    "id": "CONTROL-358677E0D370",
+    "it": "CONTROL-358677E0D370 Cancel in the date dialog closes it without saving, and the next dialog starts blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B685DEE28665",
+    "it": "CONTROL-B685DEE28665 the date dialog\u2019s submit button is the form\u2019s submit, reads Saving\u2026 and is disabled while the save runs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DF8FCA4B690E",
+    "it": "CONTROL-DF8FCA4B690E the gift dialog closes from its own close control without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-33F631C8A240",
+    "it": "CONTROL-33F631C8A240 submitting the gift form needs a title, and reports a failed or refused save with the dialog still open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7FBD3142B1AD",
+    "it": "CONTROL-7FBD3142B1AD the Gift field is required, is trimmed, and names the idea on its card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-79FC25783765",
+    "it": "CONTROL-79FC25783765 the Link field is a URL input whose address is saved and becomes the card\u2019s View link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4C62F1C902EB",
+    "it": "CONTROL-4C62F1C902EB the price field takes dollars and cents, is saved in cents, and is shown and totalled as money",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-18D494CE61C0",
+    "it": "CONTROL-18D494CE61C0 the For field is saved trimmed and shown on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0C938DEC75F3",
+    "it": "CONTROL-0C938DEC75F3 the Occasion field is saved trimmed and shown beside who the gift is for",
+    "note": "Covered with a For name typed too. See defects[2]: without a For name the saved occasion is not shown on the card."
+   },
+   {
+    "id": "CONTROL-16A321351D6E",
+    "it": "CONTROL-16A321351D6E the Notes field of a gift is saved trimmed as the reason and shown on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5A58A16322EE",
+    "it": "CONTROL-5A58A16322EE Cancel in the gift dialog closes it without saving, and the next dialog starts blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AC003A8C0B5B",
+    "it": "CONTROL-AC003A8C0B5B the gift dialog\u2019s submit button is the form\u2019s submit, reads Saving\u2026 and is disabled while the save runs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D90652B65F32",
+    "it": "CONTROL-D90652B65F32 the preferences dialog closes from its own close control without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D29D80AF27E1",
+    "it": "CONTROL-D29D80AF27E1 submitting the preferences form creates the family\u2019s profile the first time and updates it after",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3B352524ACC2",
+    "it": "CONTROL-3B352524ACC2 the Partner\u2019s name field is saved trimmed and names the partner across the screen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-66974F779A5F",
+    "it": "CONTROL-66974F779A5F the Link to member select lists the family, saves the member picked, and unlinks when cleared",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A168AED83376",
+    "it": "CONTROL-A168AED83376 the Interests field is saved as a trimmed list and comes back joined",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AC1D156B0A7B",
+    "it": "CONTROL-AC1D156B0A7B the Love languages field is saved as a trimmed list and comes back joined",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DEA6A8CE3B58",
+    "it": "CONTROL-DEA6A8CE3B58 the gift budget field is saved in cents and caps what the wish list offers",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C8F78F6A4877",
+    "it": "CONTROL-C8F78F6A4877 the Notes field of the preferences is saved trimmed and comes back in the dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-98A926F4729D",
+    "it": "CONTROL-98A926F4729D Cancel in the preferences dialog closes it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-97AD0A2DE8F4",
+    "it": "CONTROL-97AD0A2DE8F4 the preferences dialog\u2019s submit button is the form\u2019s submit, reads Saving\u2026 and is disabled while the save runs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-87B6EF294288",
+    "it": "CONTROL-87B6EF294288 the wish list dialog closes from its own close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-26C0EF50D3EF",
+    "it": "CONTROL-26C0EF50D3EF Add on a wish saves it as a gift idea for the partner and then reads Added",
+    "note": ""
+   }
+  ]
+ }
+]

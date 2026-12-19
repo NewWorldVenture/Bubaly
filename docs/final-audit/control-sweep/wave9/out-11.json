@@ -1,0 +1,144 @@
+{
+ "file": "components/modules/goals-module.tsx",
+ "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+ "tests_passed": 36,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C0CA65E5B422",
+   "status": "covered",
+   "it": "a goal list that could not be read shows the error, and Try again reads it",
+   "note": "ErrorState: message shown, onRetry re-reads and the list appears."
+  },
+  {
+   "id": "CONTROL-16CA0DC35458",
+   "status": "defect",
+   "it": "New goal in the page header opens the New family goal form",
+   "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  {
+   "id": "CONTROL-7D9A05C92808",
+   "status": "defect",
+   "it": "New goal under \"No goals yet\" opens the same form",
+   "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  {
+   "id": "CONTROL-E63D6D1DEC1A",
+   "status": "covered",
+   "it": "its card opens it for editing, steps it forward, and (for a parent) removes it",
+   "note": "Active card: onEdit, onProgress and onDelete each land on that goal and not its neighbour."
+  },
+  {
+   "id": "CONTROL-1BDF55966F9F",
+   "status": "covered",
+   "it": "its card opens it for editing and removes it, and offers no progress steps",
+   "note": "Completed card: edit, delete, no steps."
+  },
+  {
+   "id": "CONTROL-031BF3DA6384",
+   "status": "covered",
+   "it": "closing the dialog itself takes the form away, and the next one opens blank",
+   "note": "GoalModal mount: edit opens on the goal, close unmounts, next opens blank (keyed remount)."
+  },
+  {
+   "id": "CONTROL-8CB56A7DB60F",
+   "status": "defect",
+   "it": "is a button a keyboard can reach, and a click, Enter or Space opens the goal for editing",
+   "note": "Click, Enter and Space open the edit form; Tab does not. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  {
+   "id": "CONTROL-25847F5E69E6",
+   "status": "defect",
+   "it": "is named Delete, removes that goal, says \"Goal removed\" and takes it off the page",
+   "note": "Deletes on one tap with no confirmation. Name, effect, pending state, failure and role gating are driven in the delete tests."
+  },
+  {
+   "id": "CONTROL-0592569B06C9",
+   "status": "defect",
+   "it": "are 25%, 50%, 75% and 100%, and a step saves that progress and shows it on the card",
+   "note": "Steps save and show progress; 100% completes; pending and failure driven. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  {
+   "id": "CONTROL-C22FA9416C0C",
+   "status": "covered",
+   "it": "closing the dialog itself takes the form away, and the next one opens blank",
+   "note": "Modal onClose invoked, dialog gone; titles asserted in 'is titled \"New family goal\" for a new goal and \"Edit goal\" for an existing one'."
+  },
+  {
+   "id": "CONTROL-C508A00EF768",
+   "status": "covered",
+   "it": "the Goal field is the title: what is typed there is saved as the goal, and it shows on the page",
+   "note": "Form submit: creates through the real saveGoalAction; blank, too-long, past-date, refused and offline submits each have their own it."
+  },
+  {
+   "id": "CONTROL-241582BBC4F5",
+   "status": "covered",
+   "it": "the Goal field is the title: what is typed there is saved as the goal, and it shows on the page",
+   "note": "Located by label, name=title, non-default value saved (trimmed) and shown."
+  },
+  {
+   "id": "CONTROL-F5C86BC6B0CC",
+   "status": "covered",
+   "it": "the Description field is saved with the goal and shown on its card",
+   "note": "Located by label, name=description, non-default value saved and shown."
+  },
+  {
+   "id": "CONTROL-1890F48C6F14",
+   "status": "defect",
+   "it": "the Target date field is a date picker, and the day picked is saved and shown with its year",
+   "note": "Located by label, type=date, name=target_date, value saved. Defects: today's date is refused as past west of UTC (and the check uses the device's day, not the family's); the card shows the target day without its year."
+  },
+  {
+   "id": "CONTROL-A13938C90C6E",
+   "status": "covered",
+   "it": "Cancel is a plain button that closes the form and saves nothing",
+   "note": "type=button, closes, no write."
+  },
+  {
+   "id": "CONTROL-290571E24143",
+   "status": "covered",
+   "it": "Create goal is the form’s submit button, and it is busy and saves once while a save is on its way",
+   "note": "type=submit, loading/disabled while saving, one insert; edit variant in 'Save is the edit form’s submit button, and it stores the changed goal and shows it on the card'. Labels 'Save'/'Create goal' are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a family goal acts on one tap with no confirmation.",
+   "evidence": "components/modules/goals-module.tsx remove(id) calls deleteGoalAction straight from the trash button's onClick; no useConfirm."
+  },
+  {
+   "summary": "A new goal targeted for today is refused as 'in the past' on a device west of UTC, and the check uses the device's day instead of the family's.",
+   "evidence": "onSubmit: new Date(targetDate) < new Date(new Date().toDateString()) compares UTC midnight of the picked day with LOCAL midnight; in America/Los_Angeles today's date is 17:00 yesterday and is refused."
+  },
+  {
+   "summary": "A goal's target day is shown without its year ('Tue, Dec 1'), so a 2027 target reads like this year's.",
+   "evidence": "GoalCard: fmtDate(goal.target_date) with the default pattern; rendered text 'Target: Sun, Mar 14' for 2027-03-14."
+  },
+  {
+   "summary": "A guest or caregiver is offered New goal, the edit form and the progress steps, all of which the server refuses ('Only a member of the household can change its goals.').",
+   "evidence": "Only delete is gated (canDelete = isManager(role)); lib/services/goals assertGoalWriter refuses guest and caregiver for create, update and progress."
+  },
+  {
+   "summary": "Hard-coded English in the page: 'Target:', 'Save', 'Create goal', 'Goal updated', 'Goal created'.",
+   "evidence": "components/modules/goals-module.tsx literals in GoalCard and GoalModal; not routed through t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a family goal acts on one tap with no confirmation.",
+   "commit": "cded152df"
+  },
+  {
+   "summary": "A new goal targeted for today is refused as 'in the past' on a device west of UTC, and the check uses the device's day instead of the family's.",
+   "commit": "cded152df"
+  },
+  {
+   "summary": "A goal's target day is shown without its year ('Tue, Dec 1'), so a 2027 target reads like this year's.",
+   "commit": "cded152df"
+  },
+  {
+   "summary": "A guest or caregiver is offered New goal, the edit form and the progress steps, all of which the server refuses ('Only a member of the household can change its goals.').",
+   "commit": "cded152df"
+  }
+ ]
+}

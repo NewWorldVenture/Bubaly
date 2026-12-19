@@ -1,0 +1,32 @@
+{
+  "file": "app/(app)/display/error.tsx",
+  "test": "tests/the-kitchen-display-error-screen-refreshes-itself-and-offers-refresh-now.test.ts",
+  "tests_passed": 9,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-F3E414CEDAC8",
+      "status": "defect",
+      "it": "CONTROL-F3E414CEDAC8 the Refresh now button is the one control: it clears the failure count, then reloads the page, with no soft reset",
+      "note": "Still at error.tsx:94-99, unchanged since 2026-09-12. With a network it is correct and the named test drives it: it is the screen's only control, is named 'Refresh now', and a click writes display.boundary.fails = 0 and then calls window.location.reload() once, with no soft reset; a second test shows it still reloads when session storage throws. Marked defect because it reloads the same way when the browser reports no network (defect 1): the tap replaces a screen that would have healed itself with the service worker's static offline page."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The boundary reloads the page while the browser reports no network, which leaves an unattended kitchen display on the static 'You're offline' page after the network returns. Both paths do it: the countdown (recover) and the Refresh now button.",
+      "evidence": "app/(app)/display/error.tsx:45-49 (recover) and :95 (button) call window.location.reload() with no navigator.onLine check. In production the service worker answers a failed navigation to /display with the cached /offline page (public/sw.js:149, offlinePage(); only '/' and '/offline' are cacheable shells). app/offline/page.tsx is a static server page whose copy is 'reload this page once you're back online' (lib/i18n/messages/en-US.json offline.checkYourConnectionBubalyWill); nothing on it reloads. The boundary's own 'online' listener (error.tsx:72-73, 'recover the moment the network comes back') is gone with the page it reloaded, and the screen it replaced said 'It will refresh itself — nothing to do'. A stale-bundle error is the likely trigger: a chunk that fails to load because the network dropped is classified stale (lib/display/recover.ts:12-15) and hard-reloads at the first countdown. Not covered by a guard on navigator.onLine: an outage the browser cannot see (Wi-Fi up, internet down) still reloads onto the offline page. components/display/auto-refresh.tsx:22-25 has the same unguarded reload on its 12-hour bundle refresh; it is outside this file."
+    },
+    {
+      "summary": "The build label on the diagnostic line is mistranslated in all six translated catalogues: 'build' (the software build id) is rendered as the word for construction.",
+      "evidence": "display.build is used only at app/(app)/display/error.tsx:102, in front of the commit id. en-US '· build'; de-DE '· Aufbau', es-ES '· construcción', fr-FR '· construction', it-IT '· costruzione', nl-NL '· opbouw', pt-PT '· construção'. A German kiosk prints 'digest … · Aufbau 1a2b3c4'."
+    },
+    {
+      "summary": "Minor, hard-coded English (not fixed): the countdown is a translated prefix plus a number plus a literal 's', and the diagnostic line's 'digest' and 'unknown error' are English in every locale.",
+      "evidence": "app/(app)/display/error.tsx:92 `{t('display.refreshingIn')} <span>{countdown}s</span>` (a sentence split around a number, unit not translated); :102 `digest ${error.digest}` and `'unknown error'`."
+    },
+    {
+      "summary": "Minor, no production effect (not fixed): the countdown's state updater has a side effect. recover() is called inside setCountdown's updater function, which React may invoke twice under StrictMode in development, so reset() or the reload can fire twice there.",
+      "evidence": "app/(app)/display/error.tsx:66-70 `setCountdown((c) => { if (c <= 1) { recover(); return RETRY_SECONDS; } return c - 1; })`. Production calls an updater once, so the kiosk is unaffected; the tests here drive it through the real interval and see one recover per countdown."
+    }
+  ]
+}

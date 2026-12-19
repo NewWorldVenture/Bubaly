@@ -1,0 +1,64 @@
+{
+  "file": "app/(marketing)/pricing/pricing-content.tsx",
+  "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-08717F0BF671",
+      "status": "covered",
+      "it": "CONTROL-08717F0BF671 each plan card has one named call-to-action link to signup for that plan and the chosen period",
+      "note": "PlanCard <Link> (now line 263). Each of the three cards has exactly one named link; trial -> /signup, Basic/Plus -> /signup?plan=..&billing=<period>, following the toggle."
+    },
+    {
+      "id": "CONTROL-D5B399C9B177",
+      "status": "defect",
+      "it": "CONTROL-D5B399C9B177 the Monthly button switches every paid price, its billing line and its signup link to monthly billing",
+      "note": "Now line 550. Click switches Basic to $12.04 and Plus to $30.11, 'billed monthly', removes the Save badge, highlights the segment and sets billing=monthly on the CTAs. Defect: the selected period is shown only by colour; the button exposes no pressed/selected state."
+    },
+    {
+      "id": "CONTROL-7CF42EEE4DDB",
+      "status": "defect",
+      "it": "CONTROL-7CF42EEE4DDB the Yearly button switches the paid prices back to the yearly rate with the annual total and saving",
+      "note": "Now line 556. From monthly, click returns $9.99 / $24.99, 'billed $119.88/yr · save 17%', the Save up to 17% badge and billing=yearly. Same missing pressed-state defect as Monthly."
+    },
+    {
+      "id": "CONTROL-247BB4EFEAD8",
+      "status": "not_exercisable",
+      "it": "CONTROL-247BB4EFEAD8 the why-families-switch section lists the six homepage outcomes plus Kitchen Mode, each with its plan badge",
+      "note": "WhySwitch (now line 654) is a presentational section with no interactive element; the it asserts its 7 translated tiles, badges and position below the plan cards."
+    },
+    {
+      "id": "CONTROL-E92D03C9B176",
+      "status": "covered",
+      "it": "CONTROL-E92D03C9B176 the Help Center link in the footer opens the FAQ page",
+      "note": "Now line 683; named 'Help Center', href /faq, route exists."
+    },
+    {
+      "id": "CONTROL-8668BD5A255C",
+      "status": "covered",
+      "it": "CONTROL-8668BD5A255C the Contact Support link in the footer opens the contact page",
+      "note": "Now line 685; named 'Contact Support', href /contact, route exists."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The Monthly/Yearly billing toggle exposes no selected state: the chosen period is conveyed only by the bg-violet-600 colour, so a screen-reader user cannot tell which period the prices on the page are for.",
+      "evidence": "app/(marketing)/pricing/pricing-content.tsx lines 550-561: both <button>s carry onClick and className only, no aria-pressed (or radio role/aria-checked)."
+    },
+    {
+      "summary": "Hard-coded English in the footer joiner: ' or ' between Help Center and Contact Support is not translated.",
+      "evidence": "app/(marketing)/pricing/pricing-content.tsx line 684: {' '}or{' '}."
+    },
+    {
+      "summary": "Hard-coded English on the plan cards: the Family Basic badge 'MOST POPULAR' and the feature section headings 'AI Features (Unlimited)' and 'AI' are literals passed through tr() with no catalogue key, so every locale shows English.",
+      "evidence": "app/(marketing)/pricing/pricing-content.tsx line 617 badge=\"MOST POPULAR\"; lines 64 and 72 section: 'AI' / 'AI Features (Unlimited)'."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The Monthly/Yearly billing toggle now carries aria-pressed for the selected period (and type=\"button\"), so screen readers announce which period the prices are for; test 'the billing toggle tells assistive technology which period is selected, not only by colour' failed before and passes after.",
+      "commit": "b5d371758"
+    }
+  ]
+}

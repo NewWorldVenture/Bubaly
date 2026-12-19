@@ -1,0 +1,50 @@
+[
+ {
+  "component": "components/vacations/trip-emergency.tsx",
+  "test": "tests/a-trips-emergency-tab-sums-up-its-contacts-and-medical-detail-for-print-and-a-call.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C68171BAFE5D",
+    "it": "shows the read error with a retry that re-reads both lists and then shows the summary",
+    "note": "ErrorState retry (current line 62): clicking it re-reads both tables and the summary replaces the error; a second it ('keeps the error on screen when the retry fails again') covers the failing retry."
+   },
+   {
+    "id": "CONTROL-C9A504B2BD7B",
+    "it": "prints the page from its Print button",
+    "note": "Print button (current line 70): type=button, named 'Print', click calls window.print once."
+   },
+   {
+    "id": "CONTROL-DE6EBC2C2874",
+    "it": "calls a contact from the tap-to-call link on the contact's phone number",
+    "note": "tel: link (current line 80): named by the phone number, href tel:<phone>; a contact without a phone gets no link."
+   }
+  ]
+ },
+ {
+  "component": "components/services/service-category.tsx",
+  "test": "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-42865F5119E3",
+    "it": "CONTROL-42865F5119E3 the back arrow is a named link back to All Services",
+    "note": "Asserts the accessible name 'Back to All Services', href /services, single instance, first link on the page."
+   },
+   {
+    "id": "CONTROL-FD66128C995A",
+    "it": "CONTROL-FD66128C995A closes on its own onClose and on Maybe later, and reopens for the next locked feature",
+    "note": "Real UpgradeModal: opens titled 'Unlock <feature>' with checkout for a parent, Modal onClose removes the dialog, reopens for the next feature with that feature's plan, Maybe later closes it."
+   }
+  ]
+ },
+ {
+  "component": "components/sync/google-controls.tsx",
+  "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-73A6D27EB75F",
+    "it": "CONTROL-73A6D27EB75F the Sync now button POSTs the Google sync and reports what it imported, exported and skipped",
+    "note": "Also driven by the in-flight (disabled, Syncing\u2026, spinning icon), route-error, status-only failure and network-error its. Its label 'Sync now'/'Syncing\u2026' and the conflicts clause are hard-coded English (recorded). A non-JSON reply (an expired session redirected to the login page, a gateway 5xx) is reported as a network error (recorded)."
+   }
+  ]
+ }
+]

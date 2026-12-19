@@ -1,0 +1,26 @@
+{
+ "file": "components/voice/mic-button.tsx",
+ "test": "tests/the-microphone-button-records-a-spoken-request-and-hands-its-words-to-the-ask-box.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0ABB8686A9BC",
+   "status": "defect",
+   "it": "CONTROL-0ABB8686A9BC tapping the mic records, tapping again stops, uploads the audio and hands the tidied words to the ask box",
+   "note": "The mic button (current line 158) is covered by 9 its driving the real useVoice/useSpeechRecognition with faked getUserMedia/MediaRecorder/SpeechRecognition/fetch: record->stop->upload->onTranscript with tidied text, accessible name/aria-pressed/live region per state, disabled while transcribing and while the surface is busy, permission-denied and transcribe-failure errors, empty transcript, Esc cancel, 503 fallback to on-device listening, speech-only auto end. Defect: on the on-device path, when the recogniser ends on its own having heard nothing, the button stays 'listening' (pulsing, 'Stop listening', aria-pressed) though nothing is listening."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "MicButton stays in the live 'listening' state after Web Speech ends on its own with no transcript",
+   "evidence": "components/voice/mic-button.tsx line 124: the end-of-recognition effect only dispatches speech_result when `!speech.listening && speech.transcript`; with an empty transcript nothing is dispatched, so after recognition.onend the button still reads 'Stop listening', aria-pressed=true, status 'Listening\u2026', pulse ring shown, and the Esc listener stays bound. Reproduced by firing onend with no result in the rendered test (data-mic-status stayed 'listening')."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "MicButton stays in the live 'listening' state after Web Speech ends on its own with no transcript; it now ends with 'didn't catch that' and returns to idle",
+   "commit": "47a4f9cb1"
+  }
+ ]
+}

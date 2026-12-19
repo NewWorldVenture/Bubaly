@@ -1,0 +1,125 @@
+[
+ {
+  "component": "components/dashboard/personal-dashboard.tsx",
+  "test": "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-34AAF42E9380",
+    "it": "CONTROL-34AAF42E9380 each stat tile is one link, named by its value and label, to the page that count comes from, for every role",
+    "note": "StatCard Link; kid, parent and caregiver tile sets each asserted with href and value"
+   },
+   {
+    "id": "CONTROL-3E77F068D4F6",
+    "it": "CONTROL-3E77F068D4F6 the header Family Dashboard link switches to the family view of the same route",
+    "note": "located inside the header block, href /dashboard?view=family"
+   },
+   {
+    "id": "CONTROL-C0E086F017F0",
+    "it": "CONTROL-C0E086F017F0 the My Day Calendar link opens the calendar",
+    "note": "only link in the My Day panel, href /dashboard/calendar"
+   },
+   {
+    "id": "CONTROL-C91FB3371722",
+    "it": "CONTROL-C91FB3371722 the My Tasks View all link opens the chores page that lists the open tasks shown",
+    "note": "heading 'My Tasks'/'My Chores' is hard-coded English (recorded)"
+   },
+   {
+    "id": "CONTROL-03195DDF3757",
+    "it": "CONTROL-03195DDF3757 a manager's Review link opens the chores page where the submitted chore is approved",
+    "note": "manager-only panel; absent for caregiver"
+   },
+   {
+    "id": "CONTROL-9C8BEC4C9D06",
+    "it": "CONTROL-9C8BEC4C9D06 a kid's My Rewards Chores link opens the chores page, beside the points they can spend",
+    "note": "kid-only panel; balance 35 earned - 10 spent = 25"
+   },
+   {
+    "id": "CONTROL-4A7B1A123C00",
+    "it": "CONTROL-4A7B1A123C00 the Coming Up View all link opens the calendar for a member who is neither a manager nor a kid",
+    "note": "absent for a parent"
+   },
+   {
+    "id": "CONTROL-932952F9E04B",
+    "it": "CONTROL-932952F9E04B the quick actions are four named links to chores, calendar, assistant and the family view",
+    "note": "labels are hard-coded English (recorded)"
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+  "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2E14D13A1068",
+    "it": "the Fulfill button opens the fulfillment form and closes it again",
+    "note": "Fulfill toggle (now line 44): opens the form, clicked again closes it. Minor a11y: no aria-expanded on the toggle."
+   },
+   {
+    "id": "CONTROL-8FC81BE63801",
+    "it": "the fulfillment form marks this redemption fulfilled with the typed code and notes, closes, and the refreshed row shows them",
+    "note": "Form action (now line 51) sends id/code/notes to fulfillRedemptionAction and closes; refused fulfill keeps it open and is rethrown."
+   },
+   {
+    "id": "CONTROL-EB51DFBBE611",
+    "it": "the hidden id field sends the id of the redemption the form belongs to",
+    "note": "Hidden id input (now line 52), checked with a non-default id."
+   },
+   {
+    "id": "CONTROL-5DC5135802C4",
+    "it": "the fulfillment code field is named code, starts empty and sends what the admin typed",
+    "note": "Code input (now line 53), located by its placeholder. Placeholder-only name (no <label>), minor a11y."
+   },
+   {
+    "id": "CONTROL-CB403FC51E79",
+    "it": "the notes field is named notes, starts empty and sends what the admin typed",
+    "note": "Notes input (now line 54), located by its placeholder. Placeholder-only name, minor a11y."
+   },
+   {
+    "id": "CONTROL-53F64ED9EBCF",
+    "it": "the Mark fulfilled button is the form's submit, named, and disabled while the form is in flight",
+    "note": "Now a SubmitButton (line 55): type=submit, disabled and aria-busy while the form is pending."
+   },
+   {
+    "id": "CONTROL-C4602A0B5E24",
+    "it": "the notes field is named notes, starts empty and sends what the admin typed",
+    "note": "Duplicate of CONTROL-CB403FC51E79 (same 'input at line 51' context): the notes input, now line 54."
+   }
+  ]
+ },
+ {
+  "component": "components/auth/phone-auth.tsx",
+  "test": "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F406CA0D30ED",
+    "it": "CONTROL-F406CA0D30ED the phone number field builds the E.164 number from the picked country and the typed digits",
+    "note": "Real PhoneInput: picks United Kingdom in the country list, types '7700 900 123' into the field located by its label 'Phone number' (type tel); hidden name=phone becomes +447700900123, Continue enables and signInWithOtp receives that number."
+   },
+   {
+    "id": "CONTROL-B553AD993762",
+    "it": "CONTROL-B553AD993762 Continue texts a code to the number and moves to the code step, and shows a readable error when sending fails",
+    "note": "Not inside a form (type=button). Asserts the provider-disabled error toast in the reader's language and staying on the phone step, the loading/disabled pending state, a single send, then the code step showing the number and the 00:30 countdown."
+   },
+   {
+    "id": "CONTROL-834B73948889",
+    "it": "CONTROL-834B73948889 Back leaves the phone form through the parent\u2019s onBack, and is absent when there is nowhere to go back to",
+    "note": "Absent without onBack; with onBack the button calls it once and sends nothing."
+   },
+   {
+    "id": "CONTROL-6081DE964F0B",
+    "it": "CONTROL-6081DE964F0B typing the six digits of the code verifies it on its own and signs the person in to the next route",
+    "note": "Real OtpInput, digits typed box by box (Digit 1..6); non-digit dropped; onComplete auto-verifies with {phone, token}; router.push(next) and refresh."
+   },
+   {
+    "id": "CONTROL-C5EBCD7675F1",
+    "it": "CONTROL-C5EBCD7675F1 Verify & continue re-submits the typed code after a rejected attempt and signs the person in",
+    "note": "Rejected code shows 'That code didn\u2019t work\u2026'; the button (type=button, no form) is enabled, shows loading while verifying, re-sends the same code and navigates on success."
+   },
+   {
+    "id": "CONTROL-34851EBDED44",
+    "it": "CONTROL-34851EBDED44 Use a different number returns to an empty phone step without sending anything",
+    "note": "Returns to the phone step with the number and code cleared, Continue disabled, nothing sent or verified; a new number then gets its own code step with an empty code."
+   }
+  ]
+ }
+]

@@ -1,0 +1,284 @@
+{
+ "file": "components/modules/finances-module.tsx",
+ "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+ "tests_passed": 46,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AE192AA6E15F",
+   "status": "covered",
+   "it": "CONTROL-AE192AA6E15F a failed read shows the error with Try again, which re-reads every list and then shows the figures",
+   "note": "Real ErrorState; Try again re-reads all six reads (transactions twice) and the figures appear."
+  },
+  {
+   "id": "CONTROL-AC4992053D55",
+   "status": "covered",
+   "it": "CONTROL-AC4992053D55 Add Transaction opens the Add Transaction dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6172E53D34CC",
+   "status": "covered",
+   "it": "CONTROL-6172E53D34CC Link Account opens the Link Account dialog",
+   "note": "The insert into financial_accounts carries no role check in the component (listed in KNOWN_UNGATED of tests/a-manager-gated-table-is-manager-gated-on-screen.test.ts); the page itself only renders for a parent or adult, so not recorded as a new defect."
+  },
+  {
+   "id": "CONTROL-4A977AB3A294",
+   "status": "covered",
+   "it": "CONTROL-4A977AB3A294 More is named, opens the menu, and closes it when pressed again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A65D3214EFAD",
+   "status": "covered",
+   "it": "CONTROL-A65D3214EFAD a click outside the More menu closes it, and so does Escape",
+   "note": "Backdrop click and the Escape path both driven."
+  },
+  {
+   "id": "CONTROL-59A133FEA9C0",
+   "status": "covered",
+   "it": "CONTROL-59A133FEA9C0 the menu's \"Manage budgets, bills & reports\" goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-04AC761B7F54",
+   "status": "covered",
+   "it": "CONTROL-04AC761B7F54 the menu's \"Plan & subscription\" goes to the manage view, where the plan card is",
+   "note": "Same destination as the item above it (the manage view holds the plan card)."
+  },
+  {
+   "id": "CONTROL-266493CE891C",
+   "status": "covered",
+   "it": "CONTROL-266493CE891C the Financial Copilot card goes to the money timeline",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B0775F008A5E",
+   "status": "covered",
+   "it": "CONTROL-B0775F008A5E the Family CFO card goes to Family CFO",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66F7C2AFF6C3",
+   "status": "covered",
+   "it": "CONTROL-66F7C2AFF6C3 \"View full report\" beside Overview goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CE0F7B4B5AD",
+   "status": "covered",
+   "it": "CONTROL-1CE0F7B4B5AD \"View all\" beside Recent Transactions goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C6058D2CED4D",
+   "status": "covered",
+   "it": "CONTROL-C6058D2CED4D \"View calendar\" beside Bills & Reminders goes to the calendar",
+   "note": "Link target only; the calendar page is a Codex area and is not touched."
+  },
+  {
+   "id": "CONTROL-DD3D77390D64",
+   "status": "covered",
+   "it": "CONTROL-DD3D77390D64 the calendar opens on the family's month, marks today, and dots each day a bill is due by its status",
+   "note": "Calendar month, today and per-status dots asserted. The legend beside it mislabels the amber dot: see defects."
+  },
+  {
+   "id": "CONTROL-F3AE01C5BD73",
+   "status": "covered",
+   "it": "CONTROL-F3AE01C5BD73 \"View full breakdown\" under Spending by Person goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE0A04DC5118",
+   "status": "covered",
+   "it": "CONTROL-FE0A04DC5118 \"View Insights\" beside the money tip goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B651850A8269",
+   "status": "covered",
+   "it": "CONTROL-B651850A8269 \"View all\" beside Accounts goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6566FE830F24",
+   "status": "covered",
+   "it": "CONTROL-6566FE830F24 the empty Accounts card offers Link Account, which opens the Link Account dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F53E948C256C",
+   "status": "covered",
+   "it": "CONTROL-F53E948C256C \"View all\" beside Savings Goals goes to the manage view",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E547EBAD5727",
+   "status": "covered",
+   "it": "CONTROL-C1ED63C90B78 CONTROL-E547EBAD5727 submitting the form saves the transaction, closes the dialog, says so, and the list and the month's figures show it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5482122F0614",
+   "status": "covered",
+   "it": "CONTROL-4F931316911B CONTROL-5482122F0614 submitting the form saves the account for this family, closes the dialog, says so, and the Accounts card and the total show it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6ADF9C072411",
+   "status": "covered",
+   "it": "CONTROL-6ADF9C072411 Previous month steps the calendar back one month, to that month's bills",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-494DE3A39023",
+   "status": "covered",
+   "it": "CONTROL-494DE3A39023 Next month steps the calendar forward one month, to that month's bills",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AFC5B452EC64",
+   "status": "covered",
+   "it": "CONTROL-AFC5B452EC64 the dialog's own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C1ED63C90B78",
+   "status": "covered",
+   "it": "CONTROL-C1ED63C90B78 CONTROL-E547EBAD5727 submitting the form saves the transaction, closes the dialog, says so, and the list and the month's figures show it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-24B41C73E97D",
+   "status": "covered",
+   "it": "CONTROL-24B41C73E97D Description is saved as the transaction's name, trimmed, and a blank one is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F8B449234DF",
+   "status": "covered",
+   "it": "CONTROL-8F8B449234DF Amount is saved as a number, and zero, a negative or nothing is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7F97976D787A",
+   "status": "covered",
+   "it": "CONTROL-7F97976D787A Type offers expense, income and transfer, starts on expense, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DF13F9E41C2",
+   "status": "covered",
+   "it": "CONTROL-5DF13F9E41C2 Category offers the known categories, and the one picked is saved under its stored name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7045D3EEA1A1",
+   "status": "covered",
+   "it": "CONTROL-7045D3EEA1A1 Date starts on the family's today, and the date picked is the date saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-728FDC792A10",
+   "status": "covered",
+   "it": "CONTROL-728FDC792A10 Account offers the family's accounts, starts on none, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-487A67536286",
+   "status": "covered",
+   "it": "CONTROL-487A67536286 Person offers the family's members, starts on the reader, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0413AE9D9D90",
+   "status": "covered",
+   "it": "CONTROL-0413AE9D9D90 Cancel dismisses the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF6572FC2E3A",
+   "status": "covered",
+   "it": "CONTROL-EF6572FC2E3A the Add Transaction button is the form's submit, is disabled while the save runs, and a second submit does not save twice",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DA719FCFE9F0",
+   "status": "covered",
+   "it": "CONTROL-DA719FCFE9F0 the dialog's own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F931316911B",
+   "status": "covered",
+   "it": "CONTROL-4F931316911B CONTROL-5482122F0614 submitting the form saves the account for this family, closes the dialog, says so, and the Accounts card and the total show it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3AD8C1DC074C",
+   "status": "covered",
+   "it": "CONTROL-3AD8C1DC074C Account name is saved trimmed, and a blank one is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC615CDA61FD",
+   "status": "covered",
+   "it": "CONTROL-EC615CDA61FD Type offers the five account kinds, starts on checking, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AF574A6CE4B8",
+   "status": "covered",
+   "it": "CONTROL-AF574A6CE4B8 Balance is saved as a number and shown on the account, and left empty it is zero",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C072591042F7",
+   "status": "covered",
+   "it": "CONTROL-C072591042F7 Institution is saved with the account, and left empty it is stored as none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9F34EE0682EB",
+   "status": "covered",
+   "it": "CONTROL-9F34EE0682EB Last 4 takes four characters, is saved with the account and shown beside its name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-436B25118654",
+   "status": "covered",
+   "it": "CONTROL-436B25118654 Cancel dismisses the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EBACC49C6BAF",
+   "status": "covered",
+   "it": "CONTROL-EBACC49C6BAF the Link Account button is the form's submit, is disabled while the save runs, and a second submit does not save twice",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Bills calendar legend labels the amber dot \"Upcoming\", but the calendar draws amber only for OVERDUE bills (upcoming bills get the brand dot labelled \"Bill Due\"); an overdue bill is therefore read as merely upcoming.",
+   "evidence": "components/modules/finances-module.tsx BillsCalendar dotColor: s === 'overdue' ? 'bg-amber-500' : s === 'paid' ? 'bg-green-500' : 'bg-brand'; legend: bg-amber-500 -> tr('finances.upcoming')."
+  },
+  {
+   "summary": "The up/down arrow on the Total Balance tile only renders in English: the tile is recognised by comparing its translated label to the literal 'Total Balance'.",
+   "evidence": "components/modules/finances-module.tsx: {s.label === 'Total Balance' && (...ArrowUpRight...)} while s.label = tr('financesModule.stat.totalBalance') (de-DE: 'Gesamtsaldo'). With the amount shown as an absolute value, a non-English reader gets no sign for the month's net."
+  },
+  {
+   "summary": "Hard-coded English on a translated page: \" (You)\" after the reader's name in Spending by Person, and \"of\" in a savings goal's \"$1,000 of $5,000\".",
+   "evidence": "components/modules/finances-module.tsx: {member.id === selfId ? ' (You)' : ''} and {usd0(cur)} of {usd0(tgt)}. Not fixed (pure hard-coded English)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Bills calendar legend now labels the amber dot \"Overdue\" (new key finances.overdue in all 7 catalogues), matching the dot the calendar draws for an overdue bill.",
+   "commit": "f251c4b57"
+  },
+  {
+   "summary": "The Total Balance tile shows its up/down arrow in every language (a trend flag instead of comparing the translated label to the English words).",
+   "commit": "f251c4b57"
+  }
+ ]
+}

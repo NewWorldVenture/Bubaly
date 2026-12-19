@@ -1,0 +1,32 @@
+{
+ "CONTROL-D1230093440D": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:162-164 `<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('notes.searchNotes')} className=...` (still no aria-label or label element); the empty-state half is fixed at :191-195 `filtered.length === 0 && data.length > 0 ? ( <EmptyState icon={Search} title={t('notes.noMatchingNotes')} description={t('notes.noMatchingNotesHint')} />`",
+  "test_case": "CONTROL-D1230093440D a search that matches nothing says no notes match, not that the family has no notes yet (covers the fixed half only)",
+  "reason": "Two defects were recorded and one remains: the search box is still named only by its placeholder, with no accessible label, and no test asserts a label. The other half is fixed and tested: a search or Pinned tab that matches nothing now shows 'No matching notes' with a hint and no 'New Note' offer, the keys exist in every locale file, and the assertions `has(nothing, 'No matching notes')` / `has(nothing, t('notes.noNotesYet'))` toBe(false) would fail if the branch were removed."
+ },
+ "CONTROL-62FBA64947CE": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:412 `const [selectedColor, setSelectedColor] = useState(...)` is local only; :464 `saveNoteAction(note?.id ?? null, { title, body: body ?? '', ...(base ? { base } : {}) })` sends no colour; :326 `noteColor((note as Record<string, unknown>).color as string)` reads a column that does not exist (comment :319-325 'NOTHING EVER SETS THIS')",
+  "test_case": null,
+  "reason": "The picked colour is still never sent to the save action and never shown on a card: a family picks yellow, saves and gets grey. The source and docs/SPEC_GAP_LEDGER.md record it as a dead feature awaiting a migration decision, not as intended behaviour, so it is an open defect rather than a design; the only test (the swatches are named and aria-pressed) does not touch persistence."
+ },
+ "CONTROL-035C6C54934B": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:520 `{aiLoading ? 'Thinking…' : 'AI Assist'}` and :428 `return toastError('Write something first, then let AI help.');` are still English literals; the parser half is fixed at :439-440 `const json = (await res.json().catch(() => ({}))) ...; if (!res.ok || !json.insights) throw new Error(json.error || t('notesModule.aiAssistFailed'));`",
+  "test_case": "CONTROL-035C6C54934B AI Assist says it failed, in plain words, when the route answers with something that is not JSON (covers the fixed half only)",
+  "reason": "The i18n half remains: both button labels and the 'Write something first' toast are hard-coded English (only the failure toast moved to t('notesModule.aiAssistFailed')), and the tests find the button by the English literal. The non-JSON half is fixed and tested: `expect(h.toasts.error).toEqual(['AI assist failed'])` would fail on revert because describeDbError passes a codeless SyntaxError message straight through (lib/supabase/errors.ts `if (!code) return raw.trim() || fallback`)."
+ },
+ "CONTROL-C5A7319107A0": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notifications-module.tsx:51 `if (!res.ok) { toastError(json.error ?? 'Could not scan.'); return; }` and :55-57 `success(json.created > 0 ? `Added ${json.created} new notification${json.created === 1 ? '' : 's'}.` : \"You're all caught up — nothing new.\");`",
+  "test_case": null,
+  "reason": "Both success toasts and the 'Could not scan.' fallback are still English literals built in the component, including an English-only plural; nothing changed for this row. The test at line 116 asserts the English literal `['Added 2 new notifications.']`, so it holds the defect in place rather than guarding a fix."
+ },
+ "CONTROL-421B30E9C497": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/outcomes-launcher.tsx:57-59 `const [launches, setLaunches] = useState<Partial<Record<OutcomeId, LaunchState>>>({}); const launchForSelected = launches[selectedId] ?? null; const setLaunch = (next: LaunchState) => setLaunches((all) => ({ ...all, [next.outcomeId]: next }));` (was one shared `launch` state before commit b9817cc5a)",
+  "test_case": "a launch still filing for one outcome keeps its pending button when another outcome's launch answers first",
+  "reason": "Each outcome now keeps its own launch entry, written with a functional update, so an answer for one outcome cannot overwrite another's in-flight state or its result; the button stays disabled per outcome while that outcome files, and a failure still shows the translated retry line. With the single shared state restored, `expect(launchButton(tree).props.disabled).toBe(true)` after Run Today answers (test line 266) would fail, and so would the final `Follow the run` href check for run-a (line 277)."
+ }
+}

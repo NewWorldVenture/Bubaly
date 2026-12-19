@@ -1,0 +1,240 @@
+{
+ "file": "components/onboarding/onboarding-wizard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E92EFE0F8834",
+   "desc": "Link at line 217",
+   "then": "    <div className=\"rounded-3xl border border-border bg-surface/40 p-6 shadow-sm sm:p-8\">\n      {calendarStatus === 'unavailable' && !isReviewPlan(reviewPlan) && (\n        <Link href=\"/pricing\" className=\"mb-4 block text-sm font-medium text-brand-text underline\">{tr('onboardingWizard.reviewFamilyPlans')}</Link>\n      )}\n      {/* Screen-reader-only live region: announces navigation between steps. */}\n      <p className=\"sr-only\" role=\"status\" aria-live=\"polite\">{liveMsg}</p>"
+  },
+  {
+   "id": "CONTROL-96AC5F116E42",
+   "desc": "ProfilePanel at line 250",
+   "then": "        )}\n\n        {step === 'profile' && <ProfilePanel draft={draft} update={update} onEnter={advance} />}\n        {step === 'family' && (\n          <FamilyPanel draft={draft} onEnter={advance}\n            onChange={(v) => { setFamilyNameTouched(true); update({ familyName: v }); }} />"
+  },
+  {
+   "id": "CONTROL-98CC87D918A9",
+   "desc": "FamilyPanel at line 252",
+   "then": "        {step === 'profile' && <ProfilePanel draft={draft} update={update} onEnter={advance} />}\n        {step === 'family' && (\n          <FamilyPanel draft={draft} onEnter={advance}\n            onChange={(v) => { setFamilyNameTouched(true); update({ familyName: v }); }} />\n        )}\n        {step === 'value' && <ValuePanel key={`${calendarOwner.userId}:${calendarOwner.familyId}`} draft={draft} update={update} calendarProviders={calendarProviders} calendarAccountId={calendarAccountId} calendarStatus={calendarStatus} reviewPlan={reviewPlan} expectedOwner={expectedOwner}"
+  },
+  {
+   "id": "CONTROL-AC1B1BE2127B",
+   "desc": "ValuePanel at line 255",
+   "then": "            onChange={(v) => { setFamilyNameTouched(true); update({ familyName: v }); }} />\n        )}\n        {step === 'value' && <ValuePanel key={`${calendarOwner.userId}:${calendarOwner.familyId}`} draft={draft} update={update} calendarProviders={calendarProviders} calendarAccountId={calendarAccountId} calendarStatus={calendarStatus} reviewPlan={reviewPlan} expectedOwner={expectedOwner}\n          scope={calendarOwner} consentScope={screenOwner} disclosure={calendarNotice?.owner === calendarOwner && calendarNotice.events === draft.importedEvents ? calendarNotice.disclosure : undefined}\n          onDisclosure={noteCalendar} />}\n        {step === 'about' && <AboutPanel draft={draft} update={update} />}"
+  },
+  {
+   "id": "CONTROL-07190BBBB946",
+   "desc": "DonePanel at line 261",
+   "then": "        {step === 'members' && <MembersPanel draft={draft} update={update} />}\n        {step === 'pin' && <PinPanel draft={draft} update={update} firstName={firstName} />}\n        {step === 'done' && <DonePanel draft={draft} firstName={firstName} brief={doneBrief}\n          onReview={isReviewPlan(reviewPlan) ? () => { if (mounted.current && currentScreen.current === screenOwner) { router.push(reviewBillingPath(reviewPlan)); router.refresh(); } } : undefined}\n          onGo={() => { if (mounted.current && currentScreen.current === screenOwner) { router.push('/dashboard'); router.refresh(); } }} />}\n      </div>"
+  },
+  {
+   "id": "CONTROL-90E6CAB91836",
+   "desc": "Button at line 270",
+   "then": "          <div className=\"flex gap-2\">\n            {!isFirstStep(step) && (\n              <Button variant=\"secondary\" onClick={() => setStep(prevStep(step))} disabled={saving}>\n                <ArrowLeft className=\"h-4 w-4\" /> {tr('onboardingWizard.back')}\n              </Button>\n            )}"
+  },
+  {
+   "id": "CONTROL-87135D764F36",
+   "desc": "Button at line 274",
+   "then": "              </Button>\n            )}\n            <Button className=\"flex-1\" onClick={advance} disabled={!canGo || saving}>\n              {saving ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : null}\n              {isLastFormStep(step) ? tr('onboardingCopy.finishSetup') : tr('phoneAuth.continue')}\n              {!saving && !isLastFormStep(step) && <ArrowRight className=\"h-4 w-4\" />}"
+  },
+  {
+   "id": "CONTROL-7B8A13A54057",
+   "desc": "button at line 281",
+   "then": "          </div>\n          {(step === 'value' || step === 'about' || step === 'members' || step === 'pin') && (\n            <button type=\"button\" disabled={saving}\n              onClick={() => {\n                // Skip bypasses the step's advance gate. On PIN, finish directly \u2014\n                // buildFinalizePayload already drops any partial/invalid PIN."
+  },
+  {
+   "id": "CONTROL-48313A022999",
+   "desc": "AvatarPicker at line 306",
+   "then": "    <div>\n      <div className=\"flex justify-center\">\n        <AvatarPicker displayName={draft.name || tr('onboardingCopy.you')} defaultValue={draft.avatarUrl} onChange={(v) => update({ avatarUrl: v })} />\n      </div>\n      <div className=\"mt-6 space-y-4\">\n        <label className=\"block\">"
+  },
+  {
+   "id": "CONTROL-1FBBB16C883E",
+   "desc": "label at line 309",
+   "then": "      </div>\n      <div className=\"mt-6 space-y-4\">\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.yourName')} <span className=\"text-brand-text\">*</span></span>\n          <input value={draft.name} onChange={(e) => update({ name: e.target.value })} autoFocus placeholder={tr('onboardingWizard.jordan')}\n            aria-required=\"true\" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-685504D86F7C",
+   "desc": "input at line 311",
+   "then": "        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.yourName')} <span className=\"text-brand-text\">*</span></span>\n          <input value={draft.name} onChange={(e) => update({ name: e.target.value })} autoFocus placeholder={tr('onboardingWizard.jordan')}\n            aria-required=\"true\" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />\n        </label>\n        <label className=\"block\">"
+  },
+  {
+   "id": "CONTROL-F78A260C12EC",
+   "desc": "label at line 314",
+   "then": "            aria-required=\"true\" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />\n        </label>\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.howOldAreYou')} <span className=\"font-normal text-muted\">{tr('conciergeCalls.optional')}</span></span>\n          <select value={draft.age} onChange={(e) => update({ age: e.target.value })} className={inputCls}>\n            <option value=\"\">{tr('onboardingWizard.preferNotToSay')}</option>"
+  },
+  {
+   "id": "CONTROL-8F2AB71B7ACB",
+   "desc": "select at line 316",
+   "then": "        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.howOldAreYou')} <span className=\"font-normal text-muted\">{tr('conciergeCalls.optional')}</span></span>\n          <select value={draft.age} onChange={(e) => update({ age: e.target.value })} className={inputCls}>\n            <option value=\"\">{tr('onboardingWizard.preferNotToSay')}</option>\n            {Array.from({ length: 99 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}\n          </select>"
+  },
+  {
+   "id": "CONTROL-450202D84579",
+   "desc": "button at line 325",
+   "then": "          <div className=\"flex flex-wrap gap-2.5\">\n            {MEMBER_COLORS.map((c) => (\n              <button key={c} type=\"button\" aria-label={tr('onboardingCopy.colourLabel', { colour: c })} aria-pressed={draft.color === c} onClick={() => update({ color: c })}\n                className={cn('grid h-9 w-9 place-items-center rounded-full transition', draft.color === c && 'ring-2 ring-white/70')}\n                style={{ backgroundColor: c }}>\n                {draft.color === c && <Check className=\"h-4 w-4 text-white\" />}"
+  },
+  {
+   "id": "CONTROL-FAD83D55C02D",
+   "desc": "label at line 347",
+   "then": "        <Home className=\"h-8 w-8\" />\n      </div>\n      <label className=\"block\">\n        <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.familyName')} <span className=\"text-brand-text\">*</span></span>\n        <input value={draft.familyName} onChange={(e) => onChange(e.target.value)} autoFocus placeholder={tr('onboardingCopy.familyPlaceholder')}\n          aria-required=\"true\" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-093EF944EFD8",
+   "desc": "input at line 349",
+   "then": "      <label className=\"block\">\n        <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.familyName')} <span className=\"text-brand-text\">*</span></span>\n        <input value={draft.familyName} onChange={(e) => onChange(e.target.value)} autoFocus placeholder={tr('onboardingCopy.familyPlaceholder')}\n          aria-required=\"true\" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />\n      </label>\n      <p className=\"mt-2 text-xs text-muted\">{tr('onboardingWizard.thisIsYourSharedSpaceEveryone')}</p>"
+  },
+  {
+   "id": "CONTROL-3422C57AB47C",
+   "desc": "button at line 368",
+   "then": "      <span className=\"text-sm font-medium\">{label}</span>\n      <div className=\"flex items-center gap-3\">\n        <button type=\"button\" aria-label={tr('onboardingCopy.fewer', { label })} onClick={() => onChange(Math.max(min, value - 1))}\n          className=\"grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40\" disabled={value <= min}>\n          <Minus className=\"h-4 w-4\" />\n        </button>"
+  },
+  {
+   "id": "CONTROL-094C913F075F",
+   "desc": "button at line 373",
+   "then": "        </button>\n        <span className=\"w-5 text-center text-sm font-semibold tabular-nums\">{value}</span>\n        <button type=\"button\" aria-label={tr('onboardingCopy.more', { label })} onClick={() => onChange(Math.min(max, value + 1))}\n          className=\"grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40\" disabled={value >= max}>\n          <Plus className=\"h-4 w-4\" />\n        </button>"
+  },
+  {
+   "id": "CONTROL-11E862BAC3FE",
+   "desc": "button at line 537",
+   "then": "        )}\n\n        <button type=\"button\" onClick={reset} className=\"w-full text-center text-xs font-medium text-muted underline-offset-2 hover:text-fg hover:underline\">\n          {tr('onboardingWizard.importADifferentCalendar')}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-7FD905A0C125",
+   "desc": "ConnectedCalendar at line 546",
+   "then": "  return (\n    <div className=\"space-y-4\">\n      <ConnectedCalendar providers={calendarProviders} accountId={ignoreConnected ? undefined : calendarAccountId}\n        reviewPlan={reviewPlan} expectedOwner={expectedOwner}\n        status={ignoreConnected ? undefined : calendarStatus} family={{ name: draft.familyName, timezone: draft.timezone }} displayName={draft.name} onPreview={onConnectedPreview} />\n      <div className=\"rounded-2xl border border-border p-4\">"
+  },
+  {
+   "id": "CONTROL-0E0F716C1D56",
+   "desc": "label at line 550",
+   "then": "        status={ignoreConnected ? undefined : calendarStatus} family={{ name: draft.familyName, timezone: draft.timezone }} displayName={draft.name} onPreview={onConnectedPreview} />\n      <div className=\"rounded-2xl border border-border p-4\">\n        <label htmlFor=\"ics-paste\" className=\"mb-2 flex items-center gap-2 text-sm font-semibold\">\n          <Clipboard className=\"h-4 w-4 text-brand-text\" /> {tr('onboardingWizard.pasteYourCalendarExportIcs')}\n        </label>\n        <p className=\"mb-2 text-xs text-muted\">"
+  },
+  {
+   "id": "CONTROL-193CF9EDA2B7",
+   "desc": "textarea at line 556",
+   "then": "          {tr('onboardingCopy.calendarPasteHelp')}\n        </p>\n        <textarea\n          id=\"ics-paste\" value={ics} onChange={(e) => setIcs(e.target.value)}\n          placeholder=\"BEGIN:VCALENDAR \u2026\" rows={4}\n          className=\"w-full resize-y rounded-xl border border-border bg-bg px-3 py-2 font-mono text-xs focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-2868216474D3",
+   "desc": "Button at line 560",
+   "then": "          placeholder=\"BEGIN:VCALENDAR \u2026\" rows={4}\n          className=\"w-full resize-y rounded-xl border border-border bg-bg px-3 py-2 font-mono text-xs focus-ring\" />\n        <Button className=\"mt-3 w-full\" onClick={() => run('paste')} disabled={loading !== null || ics.trim().length === 0}>\n          {loading === 'paste' ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <CalendarDays className=\"h-4 w-4\" />}\n          {tr('onboardingWizard.buildMyDay')}\n        </Button>"
+  },
+  {
+   "id": "CONTROL-1DD02C08530A",
+   "desc": "button at line 570",
+   "then": "      </div>\n\n      <button type=\"button\" onClick={() => run('demo')} disabled={loading !== null}\n        className=\"flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border p-4 text-sm font-medium transition hover:border-brand/50 hover:bg-brand/5 disabled:opacity-50\">\n        {loading === 'demo' ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Wand2 className=\"h-4 w-4 text-brand-text\" />}\n        {tr('onboardingWizard.seeItWithASampleFamily')}"
+  },
+  {
+   "id": "CONTROL-DFAE8A68436E",
+   "desc": "Stepper at line 593",
+   "then": "    <div className=\"space-y-5\">\n      <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2\">\n        <Stepper label={tr('onboardingWizard.adults')} value={draft.adults} onChange={(n) => update({ adults: n })} min={1} />\n        <Stepper label={tr('onboardingWizard.kids')} value={draft.children} onChange={setChildren} />\n      </div>\n      <p className=\"-mt-2 text-center text-xs text-muted\">{tr(adultCount === 1 ? 'onboardingCopy.adultCountOne' : 'onboardingCopy.adultCountOther', { count: adultCount })}"
+  },
+  {
+   "id": "CONTROL-3375E8FBF2B0",
+   "desc": "Stepper at line 594",
+   "then": "      <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2\">\n        <Stepper label={tr('onboardingWizard.adults')} value={draft.adults} onChange={(n) => update({ adults: n })} min={1} />\n        <Stepper label={tr('onboardingWizard.kids')} value={draft.children} onChange={setChildren} />\n      </div>\n      <p className=\"-mt-2 text-center text-xs text-muted\">{tr(adultCount === 1 ? 'onboardingCopy.adultCountOne' : 'onboardingCopy.adultCountOther', { count: adultCount })}\n        {childCount > 0 && <> \u00b7 {tr(childCount === 1 ? 'onboardingCopy.childCountOne' : 'onboardingCopy.childCountOther', { count: childCount })}</>}</p>"
+  },
+  {
+   "id": "CONTROL-ACAB411556B7",
+   "desc": "input at line 604",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            {Array.from({ length: draft.children }, (_, i) => (\n              <input key={i} inputMode=\"numeric\" placeholder={tr('onboardingCopy.age')} aria-label={tr('onboardingCopy.childAge', { number: i + 1 })}\n                value={draft.childAges[i] ? String(draft.childAges[i]) : ''}\n                onChange={(e) => {\n                  const n = Math.min(21, Math.max(0, parseInt(e.target.value.replace(/\\D/g, ''), 10) || 0));"
+  },
+  {
+   "id": "CONTROL-AB871AA90852",
+   "desc": "button at line 622",
+   "then": "            const on = draft.goals.includes(g.value);\n            return (\n              <button key={g.value} type=\"button\" onClick={() => toggleGoal(g.value)}\n                className={cn('flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition',\n                  on ? 'border-brand bg-brand/10 text-fg' : 'border-border bg-bg/40 text-muted hover:border-brand/40')}>\n                <span className=\"text-base\">{g.icon}</span>"
+  },
+  {
+   "id": "CONTROL-C6B06C769F3A",
+   "desc": "label at line 634",
+   "then": "      </div>\n\n      <label className=\"block\">\n        <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.howDidYouHearAboutUs')} <span className=\"font-normal text-muted\">{tr('conciergeCalls.optional')}</span></span>\n        <select value={draft.referralSource} onChange={(e) => update({ referralSource: e.target.value })} className={inputCls}>\n          <option value=\"\">{tr('onboardingWizard.selectOne')}</option>"
+  },
+  {
+   "id": "CONTROL-50F481A9219E",
+   "desc": "select at line 636",
+   "then": "      <label className=\"block\">\n        <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingCopy.howDidYouHearAboutUs')} <span className=\"font-normal text-muted\">{tr('conciergeCalls.optional')}</span></span>\n        <select value={draft.referralSource} onChange={(e) => update({ referralSource: e.target.value })} className={inputCls}>\n          <option value=\"\">{tr('onboardingWizard.selectOne')}</option>\n          {REFERRAL_SOURCES.map((r) => <option key={r.value} value={r.value}>{tr(REFERRAL_COPY[r.value])}</option>)}\n        </select>"
+  },
+  {
+   "id": "CONTROL-384022FB2DEB",
+   "desc": "button at line 679",
+   "then": "                <p className=\"text-xs text-muted\">{m.kind === 'invite' ? tr('onboardingCopy.invitation') : tr(ROLE_COPY[m.role])}{m.kind === 'invite' ? ` \u00b7 ${tr(ROLE_COPY[m.role])}` : ''}</p>\n              </div>\n              <button type=\"button\" aria-label={tr('onboardingWizard.remove')} onClick={() => update({ members: removeMember(draft.members, m.id) })}\n                className=\"grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger\">\n                <X className=\"h-4 w-4\" />\n              </button>"
+  },
+  {
+   "id": "CONTROL-91F2FE79D500",
+   "desc": "button at line 690",
+   "then": "      <div className=\"rounded-2xl border border-border bg-bg/30 p-3\">\n        <div className=\"mb-3 grid grid-cols-2 gap-1 rounded-lg bg-border/50 p-1 text-sm\">\n          <button type=\"button\" onClick={() => setMode('person')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition', mode === 'person' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>\n            <UserPlus className=\"h-4 w-4\" /> {tr('onboardingWizard.addAPerson')}\n          </button>\n          <button type=\"button\" onClick={() => setMode('invite')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition', mode === 'invite' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>"
+  },
+  {
+   "id": "CONTROL-E392528F586F",
+   "desc": "button at line 693",
+   "then": "            <UserPlus className=\"h-4 w-4\" /> {tr('onboardingWizard.addAPerson')}\n          </button>\n          <button type=\"button\" onClick={() => setMode('invite')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition', mode === 'invite' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>\n            <Mail className=\"h-4 w-4\" /> {tr('onboardingWizard.inviteByEmail')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-5DB92444CB08",
+   "desc": "input at line 700",
+   "then": "        {mode === 'person' ? (\n          <div className=\"space-y-2\">\n            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('onboardingWizard.nameEGLeo')} className={inputCls}\n              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addPerson(); } }} />\n            <div className=\"flex gap-2\">\n              <select value={role} onChange={(e) => setRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>"
+  },
+  {
+   "id": "CONTROL-9CF3B5E0179A",
+   "desc": "select at line 703",
+   "then": "              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addPerson(); } }} />\n            <div className=\"flex gap-2\">\n              <select value={role} onChange={(e) => setRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>\n                {LOCAL_MEMBER_ROLES.map((r) => <option key={r} value={r}>{tr(ROLE_COPY[r])}</option>)}\n              </select>\n              <Button type=\"button\" variant=\"secondary\" onClick={addPerson} disabled={!name.trim()}><Plus className=\"h-4 w-4\" /> {tr('onboardingCopy.add')}</Button>"
+  },
+  {
+   "id": "CONTROL-9E2B6A592002",
+   "desc": "Button at line 706",
+   "then": "                {LOCAL_MEMBER_ROLES.map((r) => <option key={r} value={r}>{tr(ROLE_COPY[r])}</option>)}\n              </select>\n              <Button type=\"button\" variant=\"secondary\" onClick={addPerson} disabled={!name.trim()}><Plus className=\"h-4 w-4\" /> {tr('onboardingCopy.add')}</Button>\n            </div>\n          </div>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-917AB1A07577",
+   "desc": "input at line 711",
+   "then": "        ) : (\n          <div className=\"space-y-2\">\n            <input value={email} onChange={(e) => setEmail(e.target.value)} type=\"email\" placeholder=\"name@email.com\" className={inputCls}\n              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInvite(); } }} />\n            <div className=\"flex gap-2\">\n              <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>"
+  },
+  {
+   "id": "CONTROL-87F0F4333C09",
+   "desc": "select at line 714",
+   "then": "              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInvite(); } }} />\n            <div className=\"flex gap-2\">\n              <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>\n                {INVITE_ROLES.map((r) => <option key={r} value={r}>{tr(ROLE_COPY[r])}</option>)}\n              </select>\n              <Button type=\"button\" variant=\"secondary\" onClick={addInvite} disabled={!isLikelyEmail(email.trim())}><Plus className=\"h-4 w-4\" /> {tr('onboardingWizard.invite')}</Button>"
+  },
+  {
+   "id": "CONTROL-56657E612FCE",
+   "desc": "Button at line 717",
+   "then": "                {INVITE_ROLES.map((r) => <option key={r} value={r}>{tr(ROLE_COPY[r])}</option>)}\n              </select>\n              <Button type=\"button\" variant=\"secondary\" onClick={addInvite} disabled={!isLikelyEmail(email.trim())}><Plus className=\"h-4 w-4\" /> {tr('onboardingWizard.invite')}</Button>\n            </div>\n            <p className=\"text-xs text-muted\">{tr('onboardingCopy.inviteEmailNotice', { family: draft.familyName || tr('onboardingCopy.yourFamily') })}</p>\n          </div>"
+  },
+  {
+   "id": "CONTROL-6F54206C3704",
+   "desc": "label at line 735",
+   "then": "      <div className=\"mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-brand/15 text-brand-text\"><Lock className=\"h-7 w-7\" /></div>\n      <div className=\"space-y-4\">\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.createA4DigitPin')}</span>\n          <div className=\"relative\">\n            <input value={draft.pin} onChange={(e) => update({ pin: normalizePin(e.target.value) })} inputMode=\"numeric\" type={show ? 'text' : 'password'} placeholder=\"\u2022\u2022\u2022\u2022\""
+  },
+  {
+   "id": "CONTROL-BA38E096D9C0",
+   "desc": "input at line 738",
+   "then": "          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.createA4DigitPin')}</span>\n          <div className=\"relative\">\n            <input value={draft.pin} onChange={(e) => update({ pin: normalizePin(e.target.value) })} inputMode=\"numeric\" type={show ? 'text' : 'password'} placeholder=\"\u2022\u2022\u2022\u2022\"\n              className=\"h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring\" />\n            <button type=\"button\" onClick={() => setShow((v) => !v)} aria-label={tr(show ? 'onboardingCopy.hidePin' : 'onboardingCopy.showPin')} className=\"absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg\">\n              {show ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}"
+  },
+  {
+   "id": "CONTROL-34BB55BEA75F",
+   "desc": "button at line 740",
+   "then": "            <input value={draft.pin} onChange={(e) => update({ pin: normalizePin(e.target.value) })} inputMode=\"numeric\" type={show ? 'text' : 'password'} placeholder=\"\u2022\u2022\u2022\u2022\"\n              className=\"h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring\" />\n            <button type=\"button\" onClick={() => setShow((v) => !v)} aria-label={tr(show ? 'onboardingCopy.hidePin' : 'onboardingCopy.showPin')} className=\"absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg\">\n              {show ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-9B6B5993E7EA",
+   "desc": "label at line 745",
+   "then": "          </div>\n        </label>\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.confirmPin')}</span>\n          <input value={draft.confirmPin} onChange={(e) => update({ confirmPin: normalizePin(e.target.value) })} inputMode=\"numeric\" type={show ? 'text' : 'password'} placeholder=\"\u2022\u2022\u2022\u2022\"\n            className=\"h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-E1FD68549876",
+   "desc": "input at line 747",
+   "then": "        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{tr('onboardingWizard.confirmPin')}</span>\n          <input value={draft.confirmPin} onChange={(e) => update({ confirmPin: normalizePin(e.target.value) })} inputMode=\"numeric\" type={show ? 'text' : 'password'} placeholder=\"\u2022\u2022\u2022\u2022\"\n            className=\"h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring\" />\n        </label>\n"
+  },
+  {
+   "id": "CONTROL-050305A2B84D",
+   "desc": "Button at line 852",
+   "then": "      </div>\n\n      {onReview && <Button className=\"mt-3 w-full\" onClick={onReview}>{tr('onboardingWizard.reviewSelectedPlan')} <ArrowRight className=\"ml-1 h-4 w-4\" /></Button>}\n      <Button className=\"mt-3 w-full\" variant={onReview ? 'secondary' : 'primary'} onClick={onGo}>{tr('onboardingWizard.startExploring')} <ArrowRight className=\"ml-1 h-4 w-4\" /></Button>\n\n      {kids.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-09B61547C846",
+   "desc": "Button at line 853",
+   "then": "\n      {onReview && <Button className=\"mt-3 w-full\" onClick={onReview}>{tr('onboardingWizard.reviewSelectedPlan')} <ArrowRight className=\"ml-1 h-4 w-4\" /></Button>}\n      <Button className=\"mt-3 w-full\" variant={onReview ? 'secondary' : 'primary'} onClick={onGo}>{tr('onboardingWizard.startExploring')} <ArrowRight className=\"ml-1 h-4 w-4\" /></Button>\n\n      {kids.length > 0 && (\n        <Link"
+  },
+  {
+   "id": "CONTROL-8C39C09F9DA7",
+   "desc": "Link at line 856",
+   "then": "\n      {kids.length > 0 && (\n        <Link\n          href=\"/dashboard/family-access\"\n          className=\"mt-3 flex items-center justify-center gap-2 rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-sm font-semibold text-brand-text transition hover:bg-brand/15\"\n        >"
+  }
+ ]
+}

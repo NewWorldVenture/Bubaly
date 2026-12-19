@@ -1,0 +1,192 @@
+{
+ "file": "components/modules/decisions-module.tsx",
+ "test": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+ "tests_passed": 29,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7500B98872B8",
+   "status": "covered",
+   "it": "CONTROL-7500B98872B8 the header New decision button opens a blank New decision dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A85EA7D8C8CE",
+   "status": "covered",
+   "it": "CONTROL-A85EA7D8C8CE a failed read shows the error with a retry that re-reads decisions and options",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FFAD08D59849",
+   "status": "covered",
+   "it": "CONTROL-FFAD08D59849 CONTROL-EF0E1F8CC0CB with no decisions the empty state explains the engine and its New decision button opens the dialog",
+   "note": "The component-local EmptyState; its copy is asserted and its onAdd is driven through its own button."
+  },
+  {
+   "id": "CONTROL-FC609ACC3535",
+   "status": "covered",
+   "it": "CONTROL-FC609ACC3535 a decision in the list selects it and shows its own detail, caps and options",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E735BA292DA3",
+   "status": "covered",
+   "it": "CONTROL-E735BA292DA3 the Option button opens the Add option dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-351293689102",
+   "status": "covered",
+   "it": "CONTROL-351293689102 Choose records that option as the decision, takes the button off the winner, and reports a failed or refused write",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-13D9CFA2FF7D",
+   "status": "covered",
+   "it": "CONTROL-13D9CFA2FF7D Save scores writes each option its score, rationale and fit, and reports a failed or refused write",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AD4ADF5BAED8",
+   "status": "defect",
+   "it": "CONTROL-CA65DC462712 CONTROL-AD4ADF5BAED8 submitting the form creates the decision for this family and member, closes the dialog and says Decision created",
+   "note": "Mount wiring is driven (save closes the dialog and toasts Decision created; onError toasts), but onSaved never re-reads family_decisions, so the new decision is not on screen. See defects[0]."
+  },
+  {
+   "id": "CONTROL-D4E903D33C6A",
+   "status": "defect",
+   "it": "CONTROL-C9284ACA02FE CONTROL-D4E903D33C6A submitting the form adds the option to the selected decision, closes the dialog and says Option added",
+   "note": "Mount wiring is driven (option is saved against the selected decision, dialog closes, toast), but onSaved never re-reads decision_options, so the new option is not on screen. See defects[0]."
+  },
+  {
+   "id": "CONTROL-EF0E1F8CC0CB",
+   "status": "covered",
+   "it": "CONTROL-FFAD08D59849 CONTROL-EF0E1F8CC0CB with no decisions the empty state explains the engine and its New decision button opens the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DF2156CEF90",
+   "status": "covered",
+   "it": "CONTROL-4DF2156CEF90 the dialog is titled New decision and closing it puts it away without writing",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-CA65DC462712",
+   "status": "covered",
+   "it": "CONTROL-CA65DC462712 CONTROL-AD4ADF5BAED8 submitting the form creates the decision for this family and member, closes the dialog and says Decision created",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C5A30A290F7A",
+   "status": "covered",
+   "it": "CONTROL-C5A30A290F7A the Question field takes the question, saved trimmed, and a blank one is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BF45E4B07E83",
+   "status": "covered",
+   "it": "CONTROL-BF45E4B07E83 the Detail field is saved trimmed with the decision",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-805D6C9F189B",
+   "status": "covered",
+   "it": "CONTROL-805D6C9F189B the Budget cap field is a dollar amount saved in cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7F93B113BFB1",
+   "status": "covered",
+   "it": "CONTROL-7F93B113BFB1 the Max travel field is saved in minutes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DE60C04AF6F8",
+   "status": "covered",
+   "it": "CONTROL-DE60C04AF6F8 Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9E59BB86B370",
+   "status": "covered",
+   "it": "CONTROL-9E59BB86B370 Create is the form's submit button, and is disabled and reads Creating… while the save is in flight",
+   "note": "type=submit, disabled + \"Creating…\" captured while the insert is in flight. The words Create/Creating… are hard-coded English (defects[1])."
+  },
+  {
+   "id": "CONTROL-3273121FBDA1",
+   "status": "covered",
+   "it": "CONTROL-3273121FBDA1 the dialog is titled Add option and closing it puts it away without writing",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-C9284ACA02FE",
+   "status": "covered",
+   "it": "CONTROL-C9284ACA02FE CONTROL-D4E903D33C6A submitting the form adds the option to the selected decision, closes the dialog and says Option added",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FFE0DD415E63",
+   "status": "covered",
+   "it": "CONTROL-FFE0DD415E63 the Option field names the option, saved trimmed, and a blank one is refused with a message",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-60744ECA6251",
+   "status": "covered",
+   "it": "CONTROL-60744ECA6251 the Cost field is a dollar amount saved in cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0F7D9A28D8E",
+   "status": "covered",
+   "it": "CONTROL-E0F7D9A28D8E the Effort field is saved in minutes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-500510754A03",
+   "status": "covered",
+   "it": "CONTROL-500510754A03 the Travel field is saved in minutes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE54036931E1",
+   "status": "covered",
+   "it": "CONTROL-FE54036931E1 the Family load field is a 0 to 100 number saved as the option's load",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9AF19BD78568",
+   "status": "covered",
+   "it": "CONTROL-9AF19BD78568 the Benefit field is a 0 to 100 number saved as the option's benefit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8CFC789C308A",
+   "status": "covered",
+   "it": "CONTROL-8CFC789C308A Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-096AE2AA4D60",
+   "status": "covered",
+   "it": "CONTROL-096AE2AA4D60 Add is the form's submit button, and is disabled and reads Adding… while the save is in flight",
+   "note": "type=submit, disabled + \"Adding…\" captured while the insert is in flight. The words Add/Adding… are hard-coded English (defects[1])."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A newly created decision and a newly added option do not appear on screen until the page is reloaded.",
+   "evidence": "components/modules/decisions-module.tsx: AddDecisionModal's onSaved does setSelectedId(id) + toast and AddOptionModal's onSaved only closes + toasts; neither calls refreshDecisions/refreshOptions. family_decisions and decision_options are not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel and nothing re-reads. The user sees 'Decision created' / 'Option added' while the list is unchanged, and the new decision is not selected (selectedId matches no listed row, so the first decision stays shown). choose() in the same file does call refreshDecisions()."
+  },
+  {
+   "summary": "Hard-coded English in a translated screen: submit buttons Create/Creating… and Add/Adding…, the \"Recommended:\" lead-in, and the \"load N\" / \"benefit N\" / \"Nm\" chips on each option card.",
+   "evidence": "decisions-module.tsx: {saving ? 'Creating…' : 'Create'}, {saving ? 'Adding…' : 'Add'}, 'Recommended: <strong>', 'load {opt.load_delta}', 'benefit {opt.benefit}'. (lib/decisions/engine.ts buildRationale also returns English 'strong on …' sentences, outside this component.) Not fixed: pure hard-coded English."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The New decision and Add option dialogs now re-read their table after saving, so the new decision is listed and selected and the new option is ranked on screen at once.",
+   "commit": "ae8840c9b77b1fd659d2bf47c558f36edccf1ef4"
+  }
+ ]
+}

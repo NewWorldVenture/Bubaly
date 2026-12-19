@@ -1,0 +1,35 @@
+{
+ "file": "components/family/capped-list.tsx",
+ "test": "tests/a-long-row-of-member-chips-shows-the-first-eight-and-a-more-button-that-opens-and-closes-the-rest.test.ts",
+ "tests_passed": 18,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0A180267A4EA",
+   "status": "defect",
+   "it": "CONTROL-0A180267A4EA the \"+3 more\" button opens the three members past the first eight, becomes \"Show less\", and closes them again",
+   "note": "Still the ShowMoreChip button at line 32 of the current file (unchanged since 2026-09-12). Mounted in one place, the member filter row of the chores board (components/modules/chores-module.tsx line 357, fed by useCappedList(members) at line 135), so the named `it` renders the REAL ChoresModule with eleven members over an in-memory database, finds the one toggle in the row by its name '+3 more', asserts it has no aria-label, type === 'button', is not disabled and sits after the eighth chip and before 'Add Child', clicks it and asserts the SCREEN: all eleven chips in household order and the same button now named 'Show less'; clicks again and asserts eight chips and '+3 more'. It also asserts that pressing it re-reads nothing, writes nothing, calls none of the seven server actions, does not navigate and toasts nothing. Further passing its: an uncovered chip (the eleventh member) filters the board to that member's chore; the open state survives the tabs; a child gets the same working button (no role gate is needed, it writes nothing); exactly eight members shows no button; nine shows '+1 more'; and, on the real hook and chip under a small host, a caller's cap, the default cap of 8, no button at/under the cap or for an empty list, the chip rendering null for overflow 0, one onToggle per press, and className passthrough. Mutation-checked with six temporary edits of the component, each reverted with git checkout (onClick removed, labels swapped, overflow off by one, type=submit, expanded ignored, className dropped): each made tests fail. The control works for opening and closing, but is recorded as a defect because 'Show less' hides the chip of the member the board is filtered by (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "'Show less' hides the chip of the member the chores board is filtered by. A parent of more than eight who opens the row, picks the ninth-or-later member and presses 'Show less' is left with a board that lists only that member's chores while no chip is highlighted, 'All' is not highlighted either, and nothing on the page says whose chores they are.",
+   "evidence": "components/family/capped-list.tsx line 21: `const shown = expanded ? items : items.slice(0, cap)` knows nothing of the caller's selection, and components/modules/chores-module.tsx line 135 calls `useCappedList(members)` while `childFilter` (line 84) keeps filtering `scoped` (line 166-171). Reproduced on the real ChoresModule with eleven members: '+3 more' -> press Kit (11th) -> 'Show less': the board still lists only 'Water the plants' (Kit's chore) but the row shows Ada..Hal with none highlighted. The test written for the fix failed on the unfixed component with `expected ['Ada','Bo','Cy','Dee','Eli','Fay','Gus','Hal'] to deeply equal [..., 'Kit']`."
+  },
+  {
+   "summary": "Hard-coded English in the chip (not fixed: copy only). Both labels, 'Show less' and '+N more', are literals, so on the translated chores board a German, Spanish, French, Italian, Dutch or Portuguese reader gets an English button.",
+   "evidence": "components/family/capped-list.tsx line 40: `{expanded ? 'Show less' : `+${overflow} more`}`; the file never calls useTranslations. The catalogue already has the words elsewhere (childDetail.showLess 'Show less', mobileAssistant.more '+{count} more')."
+  },
+  {
+   "summary": "Minor accessibility (not fixed): the toggle does not expose its state. It has no aria-expanded, and its name '+3 more' does not say more of what, so a screen-reader user hears only '+3 more, button' in a row of people.",
+   "evidence": "components/family/capped-list.tsx lines 32-41: the button carries type, onClick and className only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "'Show less' on the chores board's member row now keeps the chip of the member the board is filtered by: useCappedList takes the item in use and keeps it on a closed row in its own place, and the button counts only what is really hidden ('+2 more' with Kit kept, no button when the one member past the cap is the one selected). components/family/capped-list.tsx plus a two-line wiring change in its only caller, components/modules/chores-module.tsx (passes the filtered member). Four tests added to the same file (two on the real ChoresModule, two on the real hook and chip); all four failed on the unfixed component and pass after.",
+   "commit": "dde6a23f3"
+  }
+ ],
+ "notes": "tests_passed is the count at the branch head (14 in the test-only commit 7e668456a, 18 after the fix commit dde6a23f3). One unrelated failure in the tests/*i18n* run, in all three zones: tests/mobile-assistant-i18n.test.ts > 'is reproducibly generated and mirrors all seven source catalogues' (scripts/generate-mobile-assistant-messages.mjs --check says mobile/src/lib/assistant-messages.json is stale against the catalogues). It reads only the catalogues and that generated file, none of which either commit here touches, so it is the branch's own state, not this change; the other 11 i18n files pass."
+}

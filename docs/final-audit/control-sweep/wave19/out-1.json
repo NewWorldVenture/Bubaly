@@ -1,0 +1,50 @@
+{
+ "file": "components/billing/selected-plan-review.tsx",
+ "test": "tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C2199F7AD72D",
+   "status": "defect",
+   "it": "CONTROL-C2199F7AD72D the tier buttons switch between Family Basic and Family+ and keep the interval",
+   "note": "Tier buttons covered (aria-pressed, data-review-plan, price text, onConfirm with switched plan; fieldset locked while pending/syncPending). Defect: in one-plan mode the picker still offers a 'Family Basic' button that is not sold and is a dead no-op (stripePlanFor(1) maps to plus), names the plan 'Family+' instead of 'Bubaly', and a basic_* URL hint is confirmed as Basic."
+  },
+  {
+   "id": "CONTROL-A98DB8BC25B0",
+   "status": "covered",
+   "it": "CONTROL-A98DB8BC25B0 the interval buttons switch between monthly and yearly billing and keep the tier",
+   "note": "Both directions land on different plans (plus_monthly <-> plus_annual); asserts aria-pressed, totals, annual equivalent and onConfirm argument."
+  },
+  {
+   "id": "CONTROL-90C54CE5E065",
+   "status": "covered",
+   "it": "CONTROL-90C54CE5E065 Confirm hands the reviewed plan to the billing module once, and only on an explicit tap",
+   "note": "Also: disabled 'Current plan' no-op on the current plan, resume when canceling, disabled+loading while pending, disabled with role=status message while sync pending. Not a form submit (no form)."
+  },
+  {
+   "id": "CONTROL-4C282E98A276",
+   "status": "covered",
+   "it": "CONTROL-4C282E98A276 Check subscription status appears only while sync is behind and asks the billing module to re-read",
+   "note": "Absent when not syncPending; click calls onRefresh once; disabled+loading while pending."
+  },
+  {
+   "id": "CONTROL-FB1F3141A969",
+   "status": "covered",
+   "it": "CONTROL-FB1F3141A969 Dismiss plan review is a named link back to the plain billing manage view",
+   "note": "Single link, accessible name 'Dismiss plan review', href /dashboard/billing?view=manage (drops the reviewPlan hint)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "In one-plan mode (NEXT_PUBLIC_BUBALY_SINGLE_PLAN=on) the selected-plan review still shows a Family Basic tier button that is not sold and does nothing when tapped, names the one plan 'Family+' instead of 'Bubaly', and a basic_* review hint is shown and confirmed as Family Basic.",
+   "evidence": "components/billing/selected-plan-review.tsx:32 name() ignores SINGLE_PLAN.name; lines 44-55 always render both tier buttons though stripePlanFor(1, \u2026) returns plus_* in one-plan mode; line 25 useState(initialPlan) keeps basic_* so onConfirm('basic_annual'). Tests in describe 'the selected plan review in one-plan mode' fail against the unfixed component."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "One-plan mode: the selected-plan review no longer offers the unsold Family Basic tier (a dead button), names the plan Bubaly, and confirms the one plan for a Basic hint",
+   "commit": "cb28d4c9aa8de9c25eef0af7734d2bf8975643ba"
+  }
+ ]
+}

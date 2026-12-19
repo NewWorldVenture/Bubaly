@@ -1,0 +1,10 @@
+{
+ "file": "components/admin/set-plan-control.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5389AAD75C05",
+   "desc": "select at line 48",
+   "then": "\n  return (\n    <select\n      aria-label={`Plan for ${familyName}`}\n      value={value}\n      onChange={(e) => change(e.target.value)}"
+  }
+ ]
+}

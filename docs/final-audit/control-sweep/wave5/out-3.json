@@ -1,0 +1,200 @@
+{
+ "file": "components/modules/insurance-module.tsx",
+ "test": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+ "tests_passed": 35,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C538D4BA6D2F",
+   "status": "covered",
+   "it": "CONTROL-C538D4BA6D2F a failed read shows the error with a retry that re-reads the policies",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7FAAC7E5366B",
+   "status": "covered",
+   "it": "CONTROL-7FAAC7E5366B Add policy opens the Add a policy dialog, and is offered to a parent only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-862898E308C2",
+   "status": "covered",
+   "it": "CONTROL-862898E308C2 a card names its policy and opens the detail of that policy, not another",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4AEF5AF07847",
+   "status": "defect",
+   "it": "CONTROL-4AEF5AF07847 a saved policy closes the dialog and says Policy added, written for this family by this user",
+   "note": "The mount closes the dialog and toasts Policy added, but onSaved never re-reads the list: family_insurance_policies is not in the realtime publication, so the new policy does not appear on the page until a reload. The it covers the close, the toast and the row; the screen update is the defect."
+  },
+  {
+   "id": "CONTROL-E203135AF3D2",
+   "status": "covered",
+   "it": "CONTROL-E203135AF3D2 the detail shows the policy’s own figures and who it covers",
+   "note": "Detail rows, covers name and notes asserted for two different policies; Remove is withheld from a non-manager (separate it)."
+  },
+  {
+   "id": "CONTROL-484BAA1DDCCA",
+   "status": "covered",
+   "it": "CONTROL-484BAA1DDCCA the dialog is titled Add a policy and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-49440E6AD6BC",
+   "status": "covered",
+   "it": "CONTROL-49440E6AD6BC the form saves a policy with its defaults, and blanks as nothing rather than empty text",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6ABC8B571A8B",
+   "status": "covered",
+   "it": "CONTROL-6ABC8B571A8B the Type select offers every policy type, starts on Auto, and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-97D483168A6B",
+   "status": "covered",
+   "it": "CONTROL-97D483168A6B the Insurer input is required: a blank one is refused before anything is written, a typed one is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-904387541EDC",
+   "status": "covered",
+   "it": "CONTROL-904387541EDC the Policy number input saves the number typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7894AD42167C",
+   "status": "covered",
+   "it": "CONTROL-7894AD42167C the Covers select lists the whole family and each member, and saves the member picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DACF27AC4BF",
+   "status": "covered",
+   "it": "CONTROL-4DACF27AC4BF the Premium input saves the amount typed, as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-09A1A84E27E8",
+   "status": "covered",
+   "it": "CONTROL-09A1A84E27E8 the Billed select offers the four frequencies, starts on Monthly, and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-72202CC7970D",
+   "status": "covered",
+   "it": "CONTROL-72202CC7970D the Coverage amount input saves the amount typed, as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7124D5621A5E",
+   "status": "covered",
+   "it": "CONTROL-7124D5621A5E the Deductible input saves the amount typed, as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8B8DB130D1C1",
+   "status": "covered",
+   "it": "CONTROL-8B8DB130D1C1 the Effective date input saves the day picked, as written",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-12B41B72CC90",
+   "status": "covered",
+   "it": "CONTROL-12B41B72CC90 the Renewal date input saves the day picked, as written",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4651CCA5C599",
+   "status": "covered",
+   "it": "CONTROL-4651CCA5C599 the Agent name input saves the name typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-395D4DAE0965",
+   "status": "covered",
+   "it": "CONTROL-395D4DAE0965 the Agent phone input saves the number typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07369196F7AD",
+   "status": "covered",
+   "it": "CONTROL-07369196F7AD the Claims phone input saves the number typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AA921A33A754",
+   "status": "covered",
+   "it": "CONTROL-AA921A33A754 the Notes box saves the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43E35F2C57CB",
+   "status": "covered",
+   "it": "CONTROL-43E35F2C57CB Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A825130E20B",
+   "status": "covered",
+   "it": "CONTROL-9A825130E20B Add policy is the form’s submit, and is disabled while the save is on its way",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-83E78B581E1B",
+   "status": "covered",
+   "it": "CONTROL-83E78B581E1B the dialog is titled for the policy’s type and its own close dismisses it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CE9FA44D4E7F",
+   "status": "covered",
+   "it": "CONTROL-CE9FA44D4E7F the agent’s number is a link that calls the agent",
+   "note": "href tel: asserted. The unnamed-agent fallback label \"Agent\" is hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-5612F5B57564",
+   "status": "covered",
+   "it": "CONTROL-5612F5B57564 the claims number is a link that calls the claims line",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FFC3271E5D41",
+   "status": "defect",
+   "it": "CONTROL-FFC3271E5D41 Remove asks first, then retires that policy and no other, and a decline changes nothing",
+   "note": "Remove asks (native confirm with a translated question), retires the row and closes the dialog, but the list is not re-read and the table is unpublished, so the removed policy card and its premium stay on the page. The it covers the confirm, the write, the toast and the close; the stale card is the defect."
+  },
+  {
+   "id": "CONTROL-DD3D57AB7769",
+   "status": "covered",
+   "it": "CONTROL-DD3D57AB7769 Close dismisses the detail and changes nothing",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A policy added in the Add a policy dialog does not appear on the page",
+   "evidence": "components/modules/insurance-module.tsx onSaved (line 227) only closes the dialog and toasts; it never calls policies.refresh(). family_insurance_policies is absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so no event re-reads the list: the page keeps showing the old list, summary and coverage gaps until a reload."
+  },
+  {
+   "summary": "A removed policy stays on the page",
+   "evidence": "removePolicy (lines 95-104) sets is_active=false, closes the detail and toasts Policy removed, but never re-reads; the table is unpublished, so the card, its premium in the annual total and its renewal line remain until a reload."
+  },
+  {
+   "summary": "Hard-coded English on the insurance page (not fixed: text only)",
+   "evidence": "insurance-module.tsx line 128 \"/mo across N policy|policies\"; lines 211 and 356 \"Lapsed\", \"Renews <date>\", \"Renewing soon\"; line 376 fallback \"Agent\"; and summary.text from lib/insurance/policies.ts insuranceSummary (\"1 lapsed · 1 renewing soon · 2 coverage gaps\", \"All policies active\") are rendered untranslated in every locale."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A policy added in the dialog now appears on the page at once (onSaved re-reads the unpublished list)",
+   "commit": "23ecacc34"
+  },
+  {
+   "summary": "A removed policy now leaves the page and the premium total at once (removePolicy re-reads the list)",
+   "commit": "23ecacc34"
+  }
+ ]
+}

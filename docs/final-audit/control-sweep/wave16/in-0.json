@@ -1,0 +1,40 @@
+{
+ "file": "components/family/child-access-manager.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-65D52616BD06",
+   "desc": "button at line 43",
+   "then": "  if (!open) {\n    return (\n      <button onClick={() => setOpen(true)}\n        className=\"flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-brand-text transition hover:bg-brand/10\">\n        <KeyRound className=\"h-3.5 w-3.5\" /> {t('childAccessManager.createLogin')}\n      </button>"
+  },
+  {
+   "id": "CONTROL-D4B6411773B6",
+   "desc": "input at line 51",
+   "then": "  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder=\"username\"\n        autoCapitalize=\"none\" autoCorrect=\"off\" spellCheck={false}\n        className=\"h-9 w-32 rounded-lg border border-border bg-bg px-2.5 text-sm focus-ring\" />\n      <input value={pin} onChange={(e) => setPin(normalizePin(e.target.value))} inputMode=\"numeric\" placeholder=\"PIN\""
+  },
+  {
+   "id": "CONTROL-2D46BFCED830",
+   "desc": "input at line 54",
+   "then": "        autoCapitalize=\"none\" autoCorrect=\"off\" spellCheck={false}\n        className=\"h-9 w-32 rounded-lg border border-border bg-bg px-2.5 text-sm focus-ring\" />\n      <input value={pin} onChange={(e) => setPin(normalizePin(e.target.value))} inputMode=\"numeric\" placeholder=\"PIN\"\n        className=\"h-9 w-20 rounded-lg border border-border bg-bg px-2.5 text-center text-sm tracking-[0.3em] focus-ring\" />\n      <Button onClick={create} disabled={!valid || busy} className=\"h-9 px-3 text-xs\">\n        {busy ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />}"
+  },
+  {
+   "id": "CONTROL-67B120CDC38F",
+   "desc": "Button at line 56",
+   "then": "      <input value={pin} onChange={(e) => setPin(normalizePin(e.target.value))} inputMode=\"numeric\" placeholder=\"PIN\"\n        className=\"h-9 w-20 rounded-lg border border-border bg-bg px-2.5 text-center text-sm tracking-[0.3em] focus-ring\" />\n      <Button onClick={create} disabled={!valid || busy} className=\"h-9 px-3 text-xs\">\n        {busy ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />}\n      </Button>\n    </div>"
+  },
+  {
+   "id": "CONTROL-5E27FA0E7028",
+   "desc": "input at line 84",
+   "then": "      {open ? (\n        <>\n          <input value={pin} onChange={(e) => setPin(normalizePin(e.target.value))} inputMode=\"numeric\" placeholder={t('childAccessManager.newPin')}\n            className=\"h-9 w-24 rounded-lg border border-border bg-bg px-2.5 text-center text-sm tracking-[0.3em] focus-ring\" />\n          <Button onClick={reset} disabled={!isValidPin(pin) || busy} className=\"h-9 px-3 text-xs\">\n            {busy ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : 'Save'}"
+  },
+  {
+   "id": "CONTROL-7690ABE9BA73",
+   "desc": "Button at line 86",
+   "then": "          <input value={pin} onChange={(e) => setPin(normalizePin(e.target.value))} inputMode=\"numeric\" placeholder={t('childAccessManager.newPin')}\n            className=\"h-9 w-24 rounded-lg border border-border bg-bg px-2.5 text-center text-sm tracking-[0.3em] focus-ring\" />\n          <Button onClick={reset} disabled={!isValidPin(pin) || busy} className=\"h-9 px-3 text-xs\">\n            {busy ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : 'Save'}\n          </Button>\n        </>"
+  },
+  {
+   "id": "CONTROL-4ACE6EE8163E",
+   "desc": "button at line 91",
+   "then": "        </>\n      ) : (\n        <button onClick={() => setOpen(true)}\n          className=\"flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-brand-text\">\n          <RefreshCw className=\"h-3.5 w-3.5\" /> {t('childAccessManager.resetPin')}\n        </button>"
+  }
+ ]
+}

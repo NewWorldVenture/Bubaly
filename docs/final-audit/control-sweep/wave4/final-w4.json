@@ -1,0 +1,1043 @@
+{
+ "close": {
+  "CONTROL-AE192AA6E15F": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-AC4992053D55": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-6172E53D34CC": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-4A977AB3A294": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-A65D3214EFAD": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-59A133FEA9C0": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-04AC761B7F54": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-266493CE891C": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-B0775F008A5E": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-66F7C2AFF6C3": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-1CE0F7B4B5AD": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-C6058D2CED4D": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-F3AE01C5BD73": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-FE0A04DC5118": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-B651850A8269": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-6566FE830F24": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-F53E948C256C": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-E547EBAD5727": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-5482122F0614": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-6ADF9C072411": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-494DE3A39023": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-AFC5B452EC64": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-C1ED63C90B78": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-24B41C73E97D": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-8F8B449234DF": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-7F97976D787A": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-5DF13F9E41C2": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-7045D3EEA1A1": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-728FDC792A10": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-487A67536286": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-0413AE9D9D90": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-EF6572FC2E3A": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-DA719FCFE9F0": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-4F931316911B": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-3AD8C1DC074C": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-EC615CDA61FD": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-9F34EE0682EB": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-436B25118654": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-EBACC49C6BAF": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "CONTROL-54A9EA7777E1": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-645547ADF56E": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-6287C8C7552F": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-AC9E85DE3440": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-E42E7676DD8B": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-D775E9B33824": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-5A49E56A2373": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-75A5CB9FDBC9": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-6FE1A0D4C00B": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-B4A3E966AA72": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-D2D636EBFDD7": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-870E41BEFA26": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-0F0DD90DBAFC": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-B39EC9E0A807": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-E83531ED50E5": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-BB22C2ED7A9A": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-54C4D6CAD755": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-F2B767678347": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-FC7F7D5B05E9": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-464B4BEE0022": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-327211C13F30": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-49129E564734": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-649E3A600AB6": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-02D3651E2C22": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "CONTROL-44AF099D388A": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-40BB2045370C": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-A06830F68B36": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-113281D3AF98": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-B0F2831E7B75": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-A667954B36AC": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-1EFAA31C3738": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-636100623FBC": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-273C59C7FC94": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-F3563A2F3A7B": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-7746C3B7CD89": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-E09045B383DD": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-278D60850E17": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-827027504C16": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-EE2277B952C2": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-590DC9B3D843": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-C2F8E12B178F": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-2FD2219A31EF": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-BAD8D0DECEB9": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-D31449F01E18": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-F9294502FB93": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-704EE828F901": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-831507FB8A10": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-1F160E96C44C": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-9B7A3361C6E7": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-57A6ECEEECD0": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-B9D538FE93C9": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-4AB3F5BD83E8": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-B19DB0AEFE52": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-AC655503C761": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-95CD33121A9B": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-B33387593DAE": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-13334E482EDD": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+  "CONTROL-CF64F0269092": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-E72B9DED03E4": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-92778D85233A": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-25C9AE075EB3": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-10BB23FB2EAC": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-E1871EC78906": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-1C7927E75F04": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-E87B6CC8C433": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-267C9ED42826": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-E8F8F474D217": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-246DDF4FB0B9": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-14ADCD00AE63": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-E4CE165D62E9": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-05FC450C08E3": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-732DB81C5889": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-6FF3169C07E4": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-EDB815212F08": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-B2F98FE997BB": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-7598637064F0": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-66CE6EB5E73F": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-F674F7C1AA53": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-F9F1A00D4765": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-42D7DB95036D": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-8F3C0E4F497A": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-7ADBE8BB5AA7": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "CONTROL-4CE7518734D4": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-B01A6B13A90F": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-ABDB4C5B59E8": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-2D2FDB917C29": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-31744E6C7138": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-1D658EE2D93B": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-4693CB74DE0C": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-D96BE17A25BE": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-5F6C2101F288": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-F93DC0DD2687": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-04B110FE1CEC": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-117EE47C230F": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-CB572D425CBE": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-0016A3255C87": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-4BAE4B75639B": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-B8B18F45D2EF": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-9C6F2AB7C2DF": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-A0A82EE21C0D": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-701F2D461206": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-8B2628D3337B": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-151B75BA5172": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-D9A9761D418A": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-8008DFF74B9D": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-DA499676E35A": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-3D58F291FBB7": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+  "CONTROL-0664E0DC97A4": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-79B3219763E7": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-FE17ED7D78D1": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-34321C5D1385": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-143028A2EA2F": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-57BFE35B703A": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-F237ABD1DA18": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-43754830AAA2": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-20716AC33043": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-EC63BC300F2C": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-0D755FC7233D": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-75C4F1BADC5A": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-668236EACF06": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-DD20218C205E": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-57065EA2AE19": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-A40C4D1EAA9F": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-1E56FE7FCD24": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-FB63DE81098D": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-0249BDB3E040": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-2F8044AEE890": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-EF46C67289EB": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-0796467A5130": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-59E09D3D5D04": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-0D08F274B31F": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-6BD043F08BE2": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-A4095A67B0C9": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-E1AE1ECF8BB6": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-1D9E32C9EC5D": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-F9BE5376A912": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "CONTROL-E0584E397DEF": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-16EC03487CEF": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-2E575CF4E003": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-72B2864CD446": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-775140D39BD1": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-893EDE7E870F": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-E52B288717CA": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-4DA8FB6E54D4": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-14163C060570": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-A7561D0FC4E0": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-2B1AE2912CEC": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-44E64DCCBB0D": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-8D3A0E69DBC8": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-AF88A61A45C5": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-535F1AFC3AC7": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-EB3E2A2C33EC": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-695733238A81": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-14920A21EAB7": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-63210403BA0B": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-2CED7323974A": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-6B46054A19C1": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-17E5940BCCC4": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-0BC8B8B463CF": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-634F4337E20A": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-B0126AA85BCF": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-4C705F944EAE": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-4984EB852E93": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "CONTROL-C1E34550D488": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-1D7B9212671D": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-33941AC47423": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-69F369C38B3B": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-D8081AB06BEF": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-299AFFB601E0": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-7C35A5DF2926": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-B521AE360FAA": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-E9559C33651E": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-B30AE80556CC": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-AD666F9627F2": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-BB327867A7F6": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-68E186EE76F1": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-12F254C7548B": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-762FDC88C8C1": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-9464463C8832": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-1B5A937EA4C3": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-CE3EE39D91C8": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-7A089210FD73": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-132C1F879798": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-4465556C7C68": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-487BF51E4F91": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-A4B0C60AC072": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-E09FBF52DA1F": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+  "CONTROL-9852E9482EA5": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-30D87B1BF777": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-D4FA46DCEDDE": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-3720F897EB75": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-5226504384CC": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-35BCE8A5FA9E": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-BBE0C2857EF2": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-7985A88D60F6": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-AEEE63CEAC10": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-5BF55AB40CA1": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-18419ADD1994": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-640E38E16D6F": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-29414E8D2E8B": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-D98D7BE1A023": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-6CC75B6CEF0E": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-99651D443387": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-6A972DD406F3": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-F68F9692C41F": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-61202455AFB0": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-F1BA082206A6": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-64B9ACC50682": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-822F5487329F": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-2E650924BF3D": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-51E9321ACE60": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-C8E9C8D9CA4E": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-FA5D22E0210E": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-F968C351E494": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-A6EB91A14291": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "CONTROL-9876AEDE3AD5": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-A96D998DE75F": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-10E16B82E33C": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-5EA48EA23F17": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-DEC3812493B8": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-FD85D9B9ADDD": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-47278E7F3EEE": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-CDE86FDEB447": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-EF53CD0FE240": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-626CA3FEC934": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-9258924ECBF0": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-77E96506CB9A": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-EE3D2A1323AB": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-7A9DD9C867F0": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-C8E05443FA1F": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-BDD959FADC19": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-94656FA9E574": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-32A2A4087E17": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-0703B6FD2EB3": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-CE8B52C3BE65": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-9B8B8318A376": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-38808E9D1514": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-152F95BF6959": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-4B355CCE53F5": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-19DEFE187914": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-1E4AE02E7864": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "CONTROL-BA8016D70FEC": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-F90AB96A51F5": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-6AC2A4301DEF": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-8A75F0F75240": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-E96B06F1932A": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-64FD384FEB36": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-13671027B450": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-C3C12F39537B": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-4A556F1221BE": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-D0118823ECC5": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-0B372D4661A6": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-F04E3A3A3EC2": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-D807FA003C55": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-11E11A2F3D6B": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-A007E503EA8F": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-9A88358A58BF": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-7EA4BFB3E8CF": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-D013FE8AAB37": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-FAE9082981B9": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-D4E084523A55": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-E1E9AA6AFF03": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-2E6ED3C3618A": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-D1B9E97A1461": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+  "CONTROL-9F6D01E456E4": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts"
+ },
+ "hold": {
+  "CONTROL-DD3D77390D64": {
+   "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The fixture's family zone, the process zone and the clock are all UTC at midday, so 'opens on the family's month / marks the family's today' is not told apart from the device's month and day (a calendar built from new Date() would pass), and the overdue-over-upcoming-over-paid precedence for two bills on one day is never exercised."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-AF574A6CE4B8": {
+   "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title claims 'left empty it is zero' but the it only submits 815.4; no test in the file asserts that an empty Balance is stored as 0, so breaking the `|| 0` fallback (NaN/null balance) would stay green."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The title claims 'left empty it is zero' but neither this it nor any other in the file submits an empty balance and asserts 0, so that half of the claim is checked by nothing (only the 815.4 path is asserted)."
+   }
+  },
+  "CONTROL-C072591042F7": {
+   "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title claims 'left empty it is stored as none' but this it only submits a filled Institution; the empty-to-null case is asserted only incidentally in the CONTROL-4F931316911B it, not here."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "The named it asserts only the filled value; the 'left empty is stored as none' half is asserted in the sibling 4F931316911B submit test (institution: null), not here."
+   }
+  },
+  "CONTROL-8AAA60F73887": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test pins href /dashboard/settings#families and that the settings page file exists, but that hash only opens the settings Family tab (rename family, members, referral link) which has no way to create a family, so the asserted destination is not correct behaviour for a link labelled 'New family'; the test locks in a link that does not deliver what it names."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-A5D3885FEB3F": {
+   "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test asserts only the option values of the Type select, never the text the user reads (the sibling Vehicle and Result tests assert it), so blank or wrong option labels (today the raw untranslated enum) would stay green."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Named it exists, runs unskipped, and its assertions fail if the control or its handler is removed."
+   }
+  },
+  "CONTROL-812FB9BA9C7D": {
+   "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The no-submit claim rests on a type=button check that the harness Button stub may supply by default; the empty-database assertion cannot fail in this harness."
+   }
+  },
+  "CONTROL-653AFD35FB2E": {
+   "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test pins the toast 'Username copied' after pressing Copy Number on a card entry, so it asserts a known-wrong message (recorded defect) as the expected behaviour rather than the correct one."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-D5E0E052DE6B": {
+   "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The confirm stub discards its arguments, so the prompt that must name the trip (confirm.deleteNamed + trips.deleteTripBody) is never asserted; a wrong or missing prompt text would stay green, and a delete matching no row is not exercised."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-B8A863BE1F69": {
+   "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The confirm stub discards its arguments, so the prompt naming the item (confirm.removeNamed) is never asserted, and the zero-rows refusal branch of this delete is not exercised."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-FF2B12118DE7": {
+   "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Minor: the toggle is found by position and its own state is never asserted (no aria-expanded, and the 'Full policy details'/'Hide' label swap is unchecked), so a toggle whose label stayed wrong or blank would pass; only the details panel is asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-C9C71741BBC4": {
+   "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Minor: the submit button's accessible name is never asserted in either mode ('Add policy' when adding, 'Save' when editing), so a blank or wrong label passes; only type=submit, not-disabled and the form action's effect are checked."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-D030D8ECF09F": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Minor: the dialog is opened from a clean state only, so the test cannot tell openNewPlace from a bare setPlaceModal(true); after an edit this item could reopen the edited place and the test would stay green (only the header Add Place button's reset is proven, in the BDD959FADC19 test)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-1F2D2717BA6A": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Only the dialog title is asserted, from a clean state, so a Manage that failed to reset the form after an edit would pass; the asserted behaviour (a button named Manage opening a blank Add place dialog) is itself the recorded defect and is pinned as-is."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-65BDFAB5303E": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title claims a blank dialog but the Name is read from a clean state where it is blank regardless; no edit is left behind first, so a handler that opened the dialog without resetting the form would pass."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-BCCF1ED34BFF": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-725C17D6F0A2": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-8FD8C3A1768D": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. It has the same ignored-refusal bug as the account menu's family buttons."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-C7A3A7052534": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-61141C78B73C": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-E1D32BCDEFD6": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-90A4739A27DE": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-FEE03E0A8DC5": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-E835E177088A": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Not exercisable: Decorative Menu icon inside the Open menu button (CONTROL-E83531ED50E5); the button carries the name and the click."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Not rendered by the test."
+   }
+  },
+  "CONTROL-2CD7E70ED422": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-8D231D95F2ED": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-FEFF6AE0E46B": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-8D006A398515": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-EC20109295F8": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-09F76C0B8304": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-FBBC8ADD8F0C": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-FF04EC8C57B9": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-4B546ABBB599": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-66204E6F6556": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-9C3A8B54741B": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-F0C07856C556": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-6BA7D6F2201F": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-BB0E606D8FF9": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-3425D74508E6": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-6EE85B515D93": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-364532BA2C71": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-3F09ABED64F7": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-7AF2CE706DD3": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-39A7E42A7BD9": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-0B0F4DD33234": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-AD15E8A064D8": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-34552350AA19": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-60FDF28A42CE": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-C7E6BF00C9BA": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-CC12FA6D5992": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-8EB4C1B937AE": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-E19BFF4006C4": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-28F6D79E72C6": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-7CE05618D8CD": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-7ED7C8CB0EFC": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-EE34665929EB": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  },
+  "CONTROL-5A8D4F37638F": {
+   "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Unmounted component; a test of it proves nothing a user sees."
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-70C7F8A102A5": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "note": "Happy path and the current-family no-op are driven and pass. Defect: a refused switch ({ok:false}) is treated as success, and a thrown one puts its message inside the menu the click just closed. The pending disabled state cannot be observed (the harness runs transitions synchronously)."
+  },
+  "CONTROL-EFFCB77BFAC4": {
+   "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+   "note": "With all five tabs present the FAB is driven and passes. Defect: the FAB is chosen by position, so when a tab before it is switched Off the wrong tab becomes 'Capture'."
+  },
+  "CONTROL-D1230093440D": {
+   "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+   "note": "Filtering works and is asserted. Defect: when the search (or the Pinned tab) matches nothing, the board says \"No notes yet\" and invites the family to create notes, although it has notes. Also minor: the input has only a placeholder, no accessible label."
+  },
+  "CONTROL-62FBA64947CE": {
+   "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+   "note": "The swatch names and aria-pressed are asserted. Defect: the picked colour is never sent to saveNoteAction and never shown on a card (public.notes has no color column; documented in the source and docs/SPEC_GAP_LEDGER.md section 7). Needs a migration, so not fixed here."
+  },
+  "CONTROL-035C6C54934B": {
+   "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+   "note": "Request, pending state, result and the server-refusal toast are asserted. Defect: a non-JSON reply (a platform 502/504 page) makes res.json() throw and the family is shown the JSON parser message. Labels \"AI Assist\"/\"Thinking\u2026\" and the two toasts are hard-coded English."
+  },
+  "CONTROL-337943DFEBB6": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "note": "The link itself works (href, preventDefault, smooth scroll are asserted), but its target, the right rail, is `hidden xl:flex` while the card is `xl:hidden`: at every width the card is shown, it scrolls to a display:none element. See defects[0]."
+  },
+  "CONTROL-59F310F866C3": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "note": "\"View all\" only calls scrollIntoView on the rail that already contains it; it never shows more than the six newest arrivals. No test encodes that. See defects[1]. The named it was added with the fix commit."
+  },
+  "CONTROL-58861B04AB63": {
+   "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+   "note": "Happy paths, validation and refusal are covered by three passing its; but a blank Latitude/Longitude passes validation (Number(\"\") is 0) and the place is saved at 0. See defects[2]."
+  },
+  "CONTROL-0BFF4EB3CD80": {
+   "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+   "note": "The chip itself works and is driven by 'CONTROL-0BFF4EB3CD80 a category chip appears for each category in use, shows only that category, and a second click shows everything again'. Defect: a filter on a category whose last entry was deleted or re-filed stayed in force with no chip to clear it. Fixed in the second commit; the named it failed before the fix."
+  },
+  "CONTROL-06B94F173468": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "Driven and saved row asserted in the named it; the board did not show the edit until a reload (defect 1, fixed in the second commit)."
+  },
+  "CONTROL-9C1F93313645": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "RPC arguments and toasts asserted in the named it; the withdrawn listing stayed on the board (defect 1, fixed)."
+  },
+  "CONTROL-6D46156D5DB4": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "Delete, photo removal and confirm asserted in the named it; the removed listing stayed on the board (defect 1, fixed)."
+  },
+  "CONTROL-1C82E3ECFE01": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "Insert, pending state and toasts asserted in the named it; the button stayed and \"Interest sent\" never appeared (defect 1, fixed)."
+  },
+  "CONTROL-6B1E8FF8AB08": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "Insert and validation asserted in the named it; the posted listing did not appear on the board (defect 1, fixed)."
+  },
+  "CONTROL-B9158280D96D": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "RPC, held state, toast and dialog close asserted in the named it; the card still read \"2 offers\" and not claimed (defect 1, fixed)."
+  },
+  "CONTROL-5426F2E46F41": {
+   "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+   "note": "RPC, held state and toasts asserted in the named it; the declined offer stayed in the dialog with live buttons (defect 1, fixed)."
+  },
+  "CONTROL-E869D525E972": {
+   "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+   "note": "As first tested the delete worked but asked nothing: one tap blanked the policy for good. Fixed in the second commit; 'the Delete button asks first...' fails before it."
+  },
+  "CONTROL-4199B254A034": {
+   "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+   "note": "The save itself is driven through the form's own action. A refused save's reason was rendered on the page behind the open dialog, not on the form. Fixed in the second commit; this it now asserts the alert is inside the form and fails before the fix."
+  },
+  "CONTROL-16B48FF983E8": {
+   "test": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+   "note": "Submit is driven and the preview request, review, 403, mismatched answer, network failure and offset validation are asserted. Defects: raw validator text shown for blank inputs, and a refused re-preview leaves the old review saveable."
+  },
+  "CONTROL-8F085F86AD2C": {
+   "test": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+   "note": "Click fills the six fields and lists warnings; asserted. Defect: with an empty text box it shows the raw validator message \"Too small: expected string to have >=1 characters\"."
+  },
+  "CONTROL-AFE0540DE9B5": {
+   "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+   "note": "Deleted on one click with no confirmation, although the delete blanks the plate and notes for good. The it drives the button and asserts the action and the refused-delete message; fixed in the second commit (asks first)."
+  },
+  "CONTROL-089E035C066E": {
+   "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+   "note": "Deleted on one click with no confirmation, although the delete blanks the station and notes for good. Fixed in the second commit (asks first)."
+  },
+  "CONTROL-CA47E5021730": {
+   "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+   "note": "A refused save left its reason on the page behind the open dialog (outside the aria-modal dialog, under the blurred scrim), and it stayed after Cancel. Fixed in the second commit."
+  },
+  "CONTROL-283180E772E5": {
+   "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+   "note": "Same as the registration form: the refused-save reason was rendered behind the open dialog and outlived Cancel. Fixed in the second commit."
+  },
+  "CONTROL-EA3DFD77D471": {
+   "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+   "note": "The field itself saves and shows the date, but an end date before the start date is accepted and saved (see defects)."
+  },
+  "CONTROL-A644803C9084": {
+   "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+   "note": "Save, success and refusal are driven by the named it. Defects: the save renames the member on the server but the Family tab roster keeps the old first name (no refreshMembers); and a rejected action leaves Save profile spinning for ever with no error."
+  },
+  "CONTROL-E0BC123ABD50": {
+   "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+   "note": "Choosing, the in-flight lock, the revert on refusal and both directions are driven by the named it. Defect: a rejected action (network) leaves the unsaved choice ticked, both buttons disabled for good and no error shown. Minor: selection is visual only (no aria-pressed)."
+  },
+  "CONTROL-1B46D94302E1": {
+   "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+   "note": "The write, its toasts and the refusals are driven by the named it. Defect: after a successful save nothing on screen takes the new name (family.name from app context is never refreshed), so the box shows the old name again on returning to the Family tab and the sidebar keeps the old name."
+  },
+  "CONTROL-2AC70C7D05DC": {
+   "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+   "note": "onClose is invoked and the dialog is gone. Defect (hard-coded English, not fixed): the self-edit description \"Changing your own role can affect your admin access.\" is not translated."
+  },
+  "CONTROL-F05E167371B4": {
+   "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+   "note": "Located as the form submit; disabled and relabelled while saving. Defect (hard-coded English, not fixed): the labels \"Save changes\" / \"Saving\u2026\" are not translated, so the test does not assert their text."
+  }
+ }
+}

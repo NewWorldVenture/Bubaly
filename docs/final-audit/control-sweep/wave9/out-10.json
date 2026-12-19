@@ -1,0 +1,149 @@
+{
+ "file": "components/modules/tax-vault-module.tsx",
+ "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+ "tests_passed": 19,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-30BC92731C14",
+   "status": "covered",
+   "it": "CONTROL-30BC92731C14 a failed read shows the error with a retry that re-reads the documents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9CE701C636CF",
+   "status": "covered",
+   "it": "CONTROL-9CE701C636CF the Add document button opens a blank dialog on the family's current tax year",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0BB03AA31B5F",
+   "status": "covered",
+   "it": "CONTROL-0BB03AA31B5F the download button opens the stored file in the tab it pre-opened, and reports a file that cannot be opened",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-88FCF02392F7",
+   "status": "not_exercisable",
+   "it": "CONTROL-88FCF02392F7 the download icon is decoration inside the named download button",
+   "note": "Decorative lucide icon inside the download button; the button itself is CONTROL-0BB03AA31B5F."
+  },
+  {
+   "id": "CONTROL-81FB8EECBBCD",
+   "status": "defect",
+   "it": "CONTROL-81FB8EECBBCD the delete button asks first, then removes the file and the row, and keeps both when the file or the row cannot be removed",
+   "note": "Confirm, file removal, row removal and failures are driven and pass; but the deleted document stays on screen (tax_documents is not realtime-published and the handler never re-reads)."
+  },
+  {
+   "id": "CONTROL-E5AD5953DE8D",
+   "status": "covered",
+   "it": "CONTROL-E5AD5953DE8D closing the dialog dismisses it without saving",
+   "note": "Modal's own onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-DBD4E750C6D3",
+   "status": "defect",
+   "it": "CONTROL-DBD4E750C6D3 submitting the form files the document with everything typed, closes the dialog and says so",
+   "note": "Row, file, toast and dialog close are asserted and pass; but the saved document never appears on screen until a reload, and a blank name is dropped silently."
+  },
+  {
+   "id": "CONTROL-5154689EE678",
+   "status": "covered",
+   "it": "CONTROL-5154689EE678 the name field takes what is typed and is saved trimmed",
+   "note": "Controlled field with no name attribute; located by its label."
+  },
+  {
+   "id": "CONTROL-E3B9B92A3C70",
+   "status": "covered",
+   "it": "CONTROL-E3B9B92A3C70 the tax year field files the document under the year typed and refuses a year outside 1900 to next year",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-010133B579E6",
+   "status": "covered",
+   "it": "CONTROL-010133B579E6 the category select offers every tax category and saves the one picked",
+   "note": "Option labels come from a hard-coded English table (lib/finance/tax.ts)."
+  },
+  {
+   "id": "CONTROL-6B032350D8CB",
+   "status": "covered",
+   "it": "CONTROL-6B032350D8CB the amount field takes dollars and cents, saves them as cents, and refuses more than the column holds",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C0F469F69DAD",
+   "status": "covered",
+   "it": "CONTROL-C0F469F69DAD the member select offers nobody and each family member and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D238CFACFA6A",
+   "status": "covered",
+   "it": "CONTROL-D238CFACFA6A the file field uploads the chosen file under the tax year and stores its path, and a file too large is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-03EE24129EED",
+   "status": "covered",
+   "it": "CONTROL-03EE24129EED the note field takes what is typed and is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1646B781B184",
+   "status": "covered",
+   "it": "CONTROL-1646B781B184 the Cancel button closes the dialog, saves nothing and forgets what was typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-81972A770DD3",
+   "status": "covered",
+   "it": "CONTROL-81972A770DD3 the Save button is the form's submit and is busy and disabled while the document is being saved",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A saved tax document does not appear in the vault until the page is reloaded.",
+   "evidence": "save() ends with success(...) and setForm(null) and never calls refresh(); tax_documents is absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel and re-reads only on mount."
+  },
+  {
+   "summary": "A deleted tax document stays on screen after the 'Deleted' toast.",
+   "evidence": "remove() reports success without refresh()/setData; same unpublished table. A second tap on the stale row then answers 'That change was not saved'."
+  },
+  {
+   "summary": "Submitting the dialog with a blank name does nothing and says nothing.",
+   "evidence": "save(): `if (!form || !form.name.trim()) return;` and the Name Input has no `required`, so the browser does not prompt either."
+  },
+  {
+   "summary": "The filed date on each row has no year ('Tue, Feb 3'), in a vault that keeps documents for years.",
+   "evidence": "fmtDate(d.created_at) uses the default 'EEE, MMM d' pattern."
+  },
+  {
+   "summary": "Hard-coded English (not fixed): the year heading's '\u00b7 N docs', the category labels from lib/finance/tax.ts, and the download fallback 'Could not open'.",
+   "evidence": "tax-vault-module.tsx lines 118 and 158; LABELS in lib/finance/tax.ts."
+  },
+  {
+   "summary": "Minor a11y (not fixed): every row's icon buttons are named just 'Download' / 'Delete', not for which document; the delete question ('Delete this document?') does not name it either and is asked through window.confirm rather than the shared useConfirm dialog.",
+   "evidence": "aria-label={t('taxVault.download')} / {t('taxVault.delete')}; confirm(t('taxVaultModule.deleteThisDocument'))."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A saved tax document now appears in the vault at once (the list is re-read after the save).",
+   "commit": "edbf56990"
+  },
+  {
+   "summary": "A deleted tax document now leaves the screen at once (the list is re-read after the delete).",
+   "commit": "edbf56990"
+  },
+  {
+   "summary": "Saving with a blank name now says 'Enter a name.' instead of doing nothing.",
+   "commit": "edbf56990"
+  },
+  {
+   "summary": "Each document's filed date now carries its year ('Feb 3, 2026').",
+   "commit": "edbf56990"
+  }
+ ],
+ "tests_passed_after_fix": 20
+}

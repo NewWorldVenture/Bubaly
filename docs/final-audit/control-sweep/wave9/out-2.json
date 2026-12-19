@@ -1,0 +1,140 @@
+{
+ "file": "components/admin/users-toolbar.tsx",
+ "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8AF629D95115",
+   "status": "covered",
+   "it": "CONTROL-8AF629D95115 the Export button downloads the listed rows as a CSV named for Greenwich's date, with typed cells written as text",
+   "note": "Clicked; asserts file name, blob type, CSV lines (formula cell guarded), anchor click and URL revoke. CSV header and role/status cells are hard-coded English (not fixed: English-only item)."
+  },
+  {
+   "id": "CONTROL-17A6EF69699B",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Download icon inside the Export button."
+  },
+  {
+   "id": "CONTROL-797AD5A962C1",
+   "status": "covered",
+   "it": "CONTROL-797AD5A962C1 the Create Family button opens the family dialog, with its fields and nothing created yet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A4CE19E57F02",
+   "status": "covered",
+   "it": "CONTROL-A4CE19E57F02 the Add User button opens the invite dialog, with its fields and nothing sent yet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BE44A5569258",
+   "status": "covered",
+   "it": "CONTROL-BE44A5569258 the Add new user dialog closes through the Modal's own onClose",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8891E92B94D6",
+   "status": "defect",
+   "it": "CONTROL-8891E92B94D6 submitting the invite form sends the invite, says so, closes the dialog and refreshes the list",
+   "note": "Happy path and refused path covered and passing. Defects in onCreateUser: a thrown action leaves Send invite loading for good with no message; a failed answer never refreshes the list although the account may already exist."
+  },
+  {
+   "id": "CONTROL-BE369F3B499E",
+   "status": "covered",
+   "it": "CONTROL-BE369F3B499E the Email field is an email input named email, and the address typed is the one invited",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F4A6437E2E1B",
+   "status": "covered",
+   "it": "CONTROL-F4A6437E2E1B the family picker offers \"not yet\" and every family, and the family picked is the one the invited user joins",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CD11EB8D3934",
+   "status": "covered",
+   "it": "CONTROL-CD11EB8D3934 the role picker offers the invitable roles by name, and the role picked is the one the user joins the family with",
+   "note": "Role labels now come from t(ROLE_LABEL_KEYS[r])."
+  },
+  {
+   "id": "CONTROL-3DA6DEF1BD72",
+   "status": "covered",
+   "it": "CONTROL-3DA6DEF1BD72 the invite dialog's Cancel button closes it without sending an invite",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14DAFA5CB05A",
+   "status": "covered",
+   "it": "CONTROL-14DAFA5CB05A the Send invite button is the invite form's submit, and is disabled and loading while the invite is being sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CF5C46B56FD2",
+   "status": "covered",
+   "it": "CONTROL-CF5C46B56FD2 the Create a family dialog closes through the Modal's own onClose",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-899B36BE73A2",
+   "status": "defect",
+   "it": "CONTROL-899B36BE73A2 submitting the family form creates the family, says so, closes the dialog and refreshes the list",
+   "note": "Happy path and refused path covered and passing. Defect in onCreateFamily: a thrown action leaves Create Family loading for good with no message."
+  },
+  {
+   "id": "CONTROL-5F0E3A74AF7B",
+   "status": "covered",
+   "it": "CONTROL-5F0E3A74AF7B the Family name field is named name, and the name typed is the family's name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-15AA09E2289A",
+   "status": "covered",
+   "it": "CONTROL-15AA09E2289A the Owner's email field is an email input named ownerEmail, and the address typed is the owner looked up",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E14E95A5C892",
+   "status": "covered",
+   "it": "CONTROL-E14E95A5C892 the Time zone field is named timezone and starts at New York, and the zone typed is the family's zone",
+   "note": "Free-text zone; the server action refuses an unknown zone."
+  },
+  {
+   "id": "CONTROL-640A1E2DACB8",
+   "status": "covered",
+   "it": "CONTROL-640A1E2DACB8 the family dialog's Cancel button closes it without creating a family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-826D88DF845A",
+   "status": "covered",
+   "it": "CONTROL-826D88DF845A the dialog's Create Family button is the family form's submit, and is disabled and loading while the family is being created",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A thrown server action (lost connection, expired session, server error) leaves the dialog's submit button disabled and loading for good and shows no error, in both the Add user and Create family dialogs.",
+   "evidence": "components/admin/users-toolbar.tsx onCreateUser/onCreateFamily: setLoading(true); const res = await action(...); setLoading(false) with no try/catch/finally, so a rejection skips setLoading(false) and toastError."
+  },
+  {
+   "summary": "When the invite answers with a failure the Users list is never refreshed, although the account can already exist (the action returns 'User created, but joining the family failed.' after inviting), so the new user is missing from the screen and a retry is refused as already registered.",
+   "evidence": "onCreateUser: if (!res.ok) return toastError(res.error) before router.refresh(); app/(app)/admin/actions.ts adminCreateUserAction returns actionFailure(memberError, t('actions.userCreatedButJoiningThe')) after inviteUserByEmail succeeded and without revalidatePath."
+  },
+  {
+   "summary": "The exported CSV's header row (Name, Email, Family, Role, Plan, Status, Joined) is hard-coded English. Not fixed (English-only item).",
+   "evidence": "downloadCsv: const header = ['Name', 'Email', ...]."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A thrown invite or create-family call now shows 'No answer came back...' (new key usersToolbar.noAnswer in 7 catalogues), clears the loading state and re-reads the list, instead of leaving the submit button loading for good with no message.",
+   "commit": "8ce218572"
+  },
+  {
+   "summary": "A failed invite answer now re-reads the Users list, so an account that was created before the family join failed shows without a reload.",
+   "commit": "8ce218572"
+  }
+ ]
+}

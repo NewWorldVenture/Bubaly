@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/journal-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EEDD6A475D13",
+   "desc": "ErrorState at line 65",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-6E8DC2BC303D",
+   "desc": "Button at line 72",
+   "then": "        title={t('journal.journal')}\n        description={t('journalModule.aPrivateSpaceToReflect')}\n        action={<Button onClick={() => setComposer({ entry: null, prompt: null })}><Plus className=\"h-4 w-4\" /> {t('journal.newEntry')}</Button>}\n      />\n\n      <PromptCard onWrite={(prompt) => setComposer({ entry: null, prompt })} />"
+  },
+  {
+   "id": "CONTROL-1083F8EADA11",
+   "desc": "PromptCard at line 75",
+   "then": "      />\n\n      <PromptCard onWrite={(prompt) => setComposer({ entry: null, prompt })} />\n\n      {data.length === 0 ? (\n        <EmptyState icon={BookHeart} title={t('journal.yourJournalIsEmpty')}"
+  },
+  {
+   "id": "CONTROL-5238359AA215",
+   "desc": "Button at line 80",
+   "then": "        <EmptyState icon={BookHeart} title={t('journal.yourJournalIsEmpty')}\n          description={t('journalModule.reflectionBuildsSelfAwarenessStart')}\n          action={<Button onClick={() => setComposer({ entry: null, prompt: null })}><Plus className=\"h-4 w-4\" /> {t('journal.writeYourFirstEntry')}</Button>} />\n      ) : (\n        <div className=\"space-y-3\">\n          {data.map((e) => {"
+  },
+  {
+   "id": "CONTROL-75D0039250A7",
+   "desc": "button at line 96",
+   "then": "                  </div>\n                  <div className=\"flex gap-0.5 opacity-0 transition group-hover:opacity-100\">\n                    <button onClick={() => setComposer({ entry: e, prompt: e.prompt })} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => { if (confirm(t('journalModule.deleteThisEntry'))) remove(e.id); }} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-FFE949726AEE",
+   "desc": "button at line 97",
+   "then": "                  <div className=\"flex gap-0.5 opacity-0 transition group-hover:opacity-100\">\n                    <button onClick={() => setComposer({ entry: e, prompt: e.prompt })} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => { if (confirm(t('journalModule.deleteThisEntry'))) remove(e.id); }} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>\n                {e.prompt && ("
+  },
+  {
+   "id": "CONTROL-76AF64B4F4D1",
+   "desc": "EntryModal at line 113",
+   "then": "\n      {composer && (\n        <EntryModal entry={composer.entry} initialPrompt={composer.prompt}\n          familyId={familyId} userId={userId} memberId={memberId}\n          onClose={() => setComposer(null)}\n          onSaved={() => { setComposer(null); void refresh(); }} />"
+  },
+  {
+   "id": "CONTROL-8E6C3B750F29",
+   "desc": "Button at line 149",
+   "then": "      <p className=\"mt-2 text-base font-semibold leading-relaxed\">{prompt}</p>\n      <div className=\"mt-3 flex items-center gap-2\">\n        <Button onClick={() => onWrite(prompt)}><Pencil className=\"h-4 w-4\" /> {t('journal.writeAboutThis')}</Button>\n        <Button variant=\"ghost\" onClick={personalize} loading={loading}>\n          <Sparkles className=\"h-4 w-4\" /> {t('journal.personalize')}\n        </Button>"
+  },
+  {
+   "id": "CONTROL-6348D20FC4BA",
+   "desc": "Button at line 150",
+   "then": "      <div className=\"mt-3 flex items-center gap-2\">\n        <Button onClick={() => onWrite(prompt)}><Pencil className=\"h-4 w-4\" /> {t('journal.writeAboutThis')}</Button>\n        <Button variant=\"ghost\" onClick={personalize} loading={loading}>\n          <Sparkles className=\"h-4 w-4\" /> {t('journal.personalize')}\n        </Button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-8BCE1EC0CE88",
+   "desc": "Modal at line 202",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={entry ? 'Edit Entry' : 'New Entry'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        {initialPrompt && (\n          <p className=\"flex items-start gap-1.5 rounded-xl bg-surface/60 p-3 text-sm italic text-muted\">"
+  },
+  {
+   "id": "CONTROL-E13F1A719B97",
+   "desc": "form at line 203",
+   "then": "  return (\n    <Modal open onClose={onClose} title={entry ? 'Edit Entry' : 'New Entry'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        {initialPrompt && (\n          <p className=\"flex items-start gap-1.5 rounded-xl bg-surface/60 p-3 text-sm italic text-muted\">\n            <Quote className=\"mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-brand-text\" /> {initialPrompt}"
+  },
+  {
+   "id": "CONTROL-024C7EDE6977",
+   "desc": "label at line 211",
+   "then": "\n        <div>\n          <label className=\"mb-1.5 block text-sm font-medium\">{t('journal.howAreYouFeeling')}</label>\n          <div className=\"flex gap-2\">\n            {MOODS.map((m) => (\n              <button key={m.id} type=\"button\" onClick={() => setMood(mood === m.id ? null : m.id)}"
+  },
+  {
+   "id": "CONTROL-E620BD5B4B1D",
+   "desc": "button at line 214",
+   "then": "          <div className=\"flex gap-2\">\n            {MOODS.map((m) => (\n              <button key={m.id} type=\"button\" onClick={() => setMood(mood === m.id ? null : m.id)}\n                className={cn('flex flex-1 flex-col items-center gap-1 rounded-xl border-2 py-2 text-xs transition',\n                  mood === m.id ? 'border-brand bg-brand/10' : 'border-border text-muted hover:border-brand/40')}>\n                <span className=\"text-xl\">{m.emoji}</span>{m.label}"
+  },
+  {
+   "id": "CONTROL-2C67E90059E1",
+   "desc": "Input at line 224",
+   "then": "\n        <Field label={t('journal.titleOptional')}>\n          {(id) => <Input id={id} name=\"title\" defaultValue={entry?.title ?? ''} placeholder={t('journal.aLineToRememberThisBy')} />}\n        </Field>\n\n        <div>"
+  },
+  {
+   "id": "CONTROL-06712DB42177",
+   "desc": "label at line 229",
+   "then": "        <div>\n          <div className=\"mb-1.5 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{t('journal.yourEntry')}</label>\n            {speech.supported && (\n              <button type=\"button\" onClick={toggleMic}\n                className={cn('flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition',"
+  },
+  {
+   "id": "CONTROL-991992B5352D",
+   "desc": "button at line 231",
+   "then": "            <label className=\"text-sm font-medium\">{t('journal.yourEntry')}</label>\n            {speech.supported && (\n              <button type=\"button\" onClick={toggleMic}\n                className={cn('flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition',\n                  speech.listening ? 'bg-rose-500/10 text-rose-500' : 'text-brand-text hover:bg-brand/10')}>\n                {speech.listening ? <><MicOff className=\"h-3 w-3\" /> {t('journal.stop')}</> : <><Mic className=\"h-3 w-3\" /> {t('journal.speak')}</>}"
+  },
+  {
+   "id": "CONTROL-483327DBD9DB",
+   "desc": "Textarea at line 238",
+   "then": "            )}\n          </div>\n          <Textarea value={body} onChange={(e) => setBody(e.target.value)}\n            placeholder={t('journal.letItOutWriteFreelyNo')} className=\"min-h-[200px]\" autoFocus />\n          {speech.listening && <p className=\"mt-1 text-xs text-rose-500\">Listening\u2026 {speech.transcript}</p>}\n          {speech.error && <p className=\"mt-1 text-xs text-danger\">{speech.error}</p>}"
+  },
+  {
+   "id": "CONTROL-A06E8A8E18F2",
+   "desc": "Button at line 245",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('journal.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{entry ? 'Save' : 'Add Entry'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-4D1762E4B356",
+   "desc": "Button at line 246",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('journal.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{entry ? 'Save' : 'Add Entry'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

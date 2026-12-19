@@ -1,0 +1,15 @@
+{
+ "file": "components/dashboard/insight-hero.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FF7CDF8E0F1F",
+   "desc": "Link at line 68",
+   "then": "          <p className=\"mt-0.5 text-xs text-muted\">{insight.detail}</p>\n          <div className=\"mt-3 flex flex-wrap items-center gap-3\">\n            <Link href={insight.href}\n              className=\"inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand/90\">\n              {meta.cta} <ArrowRight className=\"h-3.5 w-3.5\" />\n            </Link>"
+  },
+  {
+   "id": "CONTROL-C0AB714C06A9",
+   "desc": "button at line 85",
+   "then": "        </div>\n      </div>\n      <button type=\"button\" onClick={dismiss} disabled={pending} aria-label={t('insightHero.dismissInsight')}\n        className={cn('absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg', pending && 'opacity-50')}>\n        <X className=\"h-4 w-4\" />\n      </button>"
+  }
+ ]
+}

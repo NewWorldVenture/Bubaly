@@ -1,0 +1,94 @@
+{
+ "file": "components/wallet/public-gift-form.tsx",
+ "test": "tests/a-relative-picks-an-amount-adds-a-note-and-sends-a-gift-from-the-public-gift-link.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-12BB237D0D7D",
+   "status": "covered",
+   "it": "CONTROL-12BB237D0D7D submitting the form sends the pledge with the link token and replaces the form with a thank-you naming the amount and child",
+   "note": "Also covered by the name/amount validation it. Public form: no role; the link token is the only authority and is passed through untouched."
+  },
+  {
+   "id": "CONTROL-B8E0CC9A560E",
+   "status": "covered",
+   "it": "CONTROL-B8E0CC9A560E the \"Choose an amount\" caption names the group of suggested amount buttons",
+   "note": "Now a span that labels role=group via aria-labelledby."
+  },
+  {
+   "id": "CONTROL-DB66439304FD",
+   "status": "covered",
+   "it": "CONTROL-DB66439304FD a suggested amount button selects that amount, clears a typed amount, and is what gets sent",
+   "note": "Non-default $100 sent as 10000 cents."
+  },
+  {
+   "id": "CONTROL-8B9DEAFDB42C",
+   "status": "defect",
+   "it": "CONTROL-8B9DEAFDB42C typing a custom amount deselects the suggestions and sends that amount in cents",
+   "note": "Works for whole dollars; step=\"1\" makes the browser refuse an amount with cents (e.g. 12.50) despite inputMode=decimal and the handler's Math.round(x*100)."
+  },
+  {
+   "id": "CONTROL-92930CF79467",
+   "status": "covered",
+   "it": "CONTROL-92930CF79467 the name field carries the giver's name to the pledge",
+   "note": "Located by placeholder (its accessible name); controlled field, no name attribute or FormData involved."
+  },
+  {
+   "id": "CONTROL-B64998A11776",
+   "status": "covered",
+   "it": "CONTROL-B64998A11776 an assistant-suggested amount button selects that amount and is what gets sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CB9F0D23A08",
+   "status": "covered",
+   "it": "CONTROL-1CB9F0D23A08 the \"Add a message (optional)\" label is tied to the note field",
+   "note": "htmlFor matches the textarea id."
+  },
+  {
+   "id": "CONTROL-CB7E04B3CEB9",
+   "status": "covered",
+   "it": "CONTROL-CB7E04B3CEB9 \"Help me write something\" asks the gift assistant with the link token and the giver's name, shows its ideas, and is disabled while it works",
+   "note": "Error paths in the sibling it."
+  },
+  {
+   "id": "CONTROL-55598E3F80C8",
+   "status": "covered",
+   "it": "CONTROL-55598E3F80C8 the note field carries what the giver writes to the pledge",
+   "note": "Placeholder now translated (publicGift.writeANoteFor)."
+  },
+  {
+   "id": "CONTROL-196C8A030F43",
+   "status": "covered",
+   "it": "CONTROL-196C8A030F43 an idea button puts that idea in the note field, and it is sent as the message",
+   "note": "Two ideas clicked in turn land different text."
+  },
+  {
+   "id": "CONTROL-69439B635AE4",
+   "status": "defect",
+   "it": "CONTROL-69439B635AE4 the Send gift button is the form's submit, shows Sending… and is disabled while the pledge is in flight",
+   "note": "Refusals are shown and Send re-enables; but a thrown/rejected server action call (network loss) escapes submit, leaving the button disabled on Sending… with no error."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A pledge whose server action call throws (offline, deploy skew) leaves Send disabled on 'Sending…' forever with no error shown.",
+   "evidence": "components/wallet/public-gift-form.tsx submit(): setLoading(true); await submitGiftPledgeAction(...) has no try/finally, so a rejection skips setLoading(false) and setError; test 'a pledge that cannot reach the server...' rejected with 'Failed to fetch'."
+  },
+  {
+   "summary": "The custom amount field has step=\"1\", so the browser blocks submitting an amount with cents (12.50) although the field shows a decimal keypad and the handler and server accept cents.",
+   "evidence": "components/wallet/public-gift-form.tsx custom <input type=\"number\" ... step=\"1\" inputMode=\"decimal\">; effectiveCents = Math.round(Number(custom)*100); clampGiftAmountCents accepts any cent value from 100 to 100000."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A pledge whose server action call throws now shows 'Could not send your gift.' and re-enables Send instead of sticking on 'Sending…'.",
+   "commit": "fd9bf1259ee4e45b231b9d4c03f869bb6a231fb5"
+  },
+  {
+   "summary": "The custom amount field's step is 0.01, so amounts with cents (e.g. 12.50) can be submitted.",
+   "commit": "fd9bf1259ee4e45b231b9d4c03f869bb6a231fb5"
+  }
+ ]
+}

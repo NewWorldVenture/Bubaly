@@ -1,0 +1,73 @@
+[
+ {
+  "file": "components/modules/signups-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3A99E4CD0CBA",
+    "file": "components/modules/signups-module.tsx",
+    "control": "button at line 238",
+    "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+    "defect": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Also gives no success feedback at all."
+   },
+   {
+    "id": "CONTROL-7A1C012CBC17",
+    "file": "components/modules/signups-module.tsx",
+    "control": "button at line 241",
+    "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+    "defect": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Confirmation (by name, translated) is present and tested: decline, failure, success, no-row."
+   },
+   {
+    "id": "CONTROL-E4A3B8F2C22B",
+    "file": "components/modules/signups-module.tsx",
+    "control": "form at line 257",
+    "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+    "defect": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Insert (family_id, created_by, defaults) and scoped update are asserted."
+   },
+   {
+    "id": "CONTROL-300F757955F3",
+    "file": "components/modules/signups-module.tsx",
+    "control": "Button at line 306",
+    "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+    "defect": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. type=submit, names, Saving\u2026/disabled while pending and re-enabled after a failure are asserted. \"Saving\u2026\", \"Save changes\", \"Add signup\" on this button are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/sleep-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C91DB5C6AA50",
+    "file": "components/modules/sleep-module.tsx",
+    "control": "button at line 171",
+    "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+    "defect": "Delete itself is correct and tested (confirm, error, zero-row, screen update); the button is display:none until the bar is hovered, so keyboard and touch users cannot reach it (see defects)."
+   },
+   {
+    "id": "CONTROL-318FF66AC1FA",
+    "file": "components/modules/sleep-module.tsx",
+    "control": "Input at line 277",
+    "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+    "defect": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+   },
+   {
+    "id": "CONTROL-A88EF7A32C47",
+    "file": "components/modules/sleep-module.tsx",
+    "control": "Input at line 328",
+    "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+    "defect": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/sports-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BC67716CA95C",
+    "file": "components/modules/sports-module.tsx",
+    "control": "Input at line 455",
+    "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+    "defect": "The it types into the field and asserts the saved row, but the note is never shown anywhere on the screen, so the screen effect cannot be asserted. Recorded as a defect."
+   }
+  ]
+ }
+]

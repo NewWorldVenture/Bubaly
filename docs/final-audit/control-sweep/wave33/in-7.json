@@ -1,0 +1,10 @@
+{
+ "file": "app/(app)/admin/wallet/admin-wallet-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-66F7797A4B5A",
+   "desc": "button at line 103",
+   "then": "                  {flag.description && <div className=\"mt-0.5 text-[11px] text-muted\">{flag.description}</div>}\n                </div>\n                <button onClick={() => toggle(flag)} disabled={busyKey === flag.key}\n                  className={cn('relative h-6 w-11 flex-shrink-0 rounded-full transition disabled:opacity-50',\n                    flag.enabled ? (isStripe ? 'bg-amber-500' : 'bg-brand') : 'bg-elevated')}>\n                  <div className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all', flag.enabled ? 'left-[22px]' : 'left-0.5')} />"
+  }
+ ]
+}

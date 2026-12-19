@@ -1,0 +1,57 @@
+{
+ "CONTROL-49CD654D7C8A": {
+  "test": "tests/the-push-button-turns-this-browsers-notifications-on-and-off-and-sends-a-test.test.ts",
+  "status": "defect",
+  "note": "Send test push (now line 144). Covered: POST /api/push/test, delivered message, disabled+spinner while sending, route error shown, network error. Defect: /api/push/test answers an undelivered test with 502/503/409 and a `result` but no `error`, so the button always shows the generic 'Could not send test.' and its 'no deliverable device' / 'no active subscription' branches are unreachable; the result messages were also hard-coded English."
+ },
+ "CONTROL-29F69975976F": {
+  "test": "tests/the-home-moment-card-shows-the-next-moment-to-get-ready-for-and-sets-its-reminder-in-one-tap.test.ts",
+  "status": "defect",
+  "note": "Now line 164. Covered for success (args, saving/disabled, 'Reminder set' label, toast), the packing-step fallback and a refused write. Defect: a rejected server action (network failure) leaves the button stuck disabled in 'saving' with no error shown."
+ },
+ "CONTROL-652F3416CA07": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-8DB6F2BBA18B": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-A3513DD47ED2": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-07A7EDB98BFE": {
+  "test": "tests/completed-by-bubaly-lists-what-bubaly-finished-and-links-each-to-its-result.test.ts",
+  "status": "defect",
+  "note": "Now line 75. Link href, name (title, detail, deduplicated 'Done with' sources, 'Why' reason), 'Partly done' label and date/Yesterday are covered; the row's time label is computed in the server host's zone (see defect), which the test does not encode."
+ },
+ "CONTROL-8B2791C0CF81": {
+  "test": "tests/the-closed-account-gate-lets-a-parent-reopen-and-anyone-log-out.test.ts",
+  "status": "defect",
+  "note": "Now at line 109 (guarded by canReopen). Also driven by the pending/notice/refusal/step-up its. Defect: a reopenAccountAction that rejects (network/server failure) is not caught, so the button stays 'Reopening\u2026' and disabled forever with no error shown."
+ },
+ "CONTROL-BFAE88377F89": {
+  "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+  "status": "defect",
+  "note": "Now at line 95. Happy path covered (action args, thanks on screen, answers gone). Defect: when the action refuses, the thanks silently reverts and res.error is never shown; when the action throws (network), the rejection is unhandled and the optimistic thanks stays although nothing was saved. Visible label is hard-coded English 'Yes' (aria-label is translated)."
+ },
+ "CONTROL-7957C3BDFB30": {
+  "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+  "status": "defect",
+  "note": "Now at line 102. Same lost-error defect as Helpful (shared send()). Visible label is hard-coded English 'No'."
+ },
+ "CONTROL-6B27F7391224": {
+  "test": "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts",
+  "status": "defect",
+  "note": "Now line 107. Driven: POST body {}, disabled + analyzing text while pending, briefing drawn and cached in sessionStorage, re-read on revisit; failure path in 'a failed Generate shows an error...'. Defect: its visible label and accessible name ('Generate Weekly Briefing' / 'Planning your week\u2026') are hard-coded English, not translated; test locates the button structurally rather than asserting the English literal."
+ },
+ "CONTROL-E10A8B69E976": {
+  "test": "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts",
+  "status": "defect",
+  "note": "Now line 410. CTA shown with no data, replaced by the rendered briefing after a successful generate. Defect: generate() discards the endpoint's translated error body (429 rate limit, 503 AI not configured, 404 feature off, 402 plan) and shows a hard-coded English 402 line or a generic 'Failed to generate' message."
+ }
+}

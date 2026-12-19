@@ -1,0 +1,30 @@
+{
+ "file": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9C4F0B3D2C16",
+   "desc": "button at line 22",
+   "then": "    <div className=\"flex flex-wrap items-center gap-2\">\n      {status !== 'active' && (\n        <button onClick={() => setStatus('active')} disabled={pending} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg bg-success px-3 text-sm font-medium text-white disabled:opacity-60\">\n          {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Play className=\"h-4 w-4\" />} {t('adminMarketingSurveysSurveyControls.activate')}\n        </button>\n      )}"
+  },
+  {
+   "id": "CONTROL-A82CBEC8FD3E",
+   "desc": "button at line 27",
+   "then": "      )}\n      {status === 'active' && (\n        <button onClick={() => setStatus('closed')} disabled={pending} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg bg-warning px-3 text-sm font-medium text-white disabled:opacity-60\">\n          <Square className=\"h-4 w-4\" /> {t('adminMarketingSurveysSurveyControls.close')}\n        </button>\n      )}"
+  },
+  {
+   "id": "CONTROL-9A4A7BD1B2D0",
+   "desc": "button at line 32",
+   "then": "      )}\n      {status !== 'draft' && (\n        <button onClick={() => setStatus('draft')} disabled={pending} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60\">\n          <FileEdit className=\"h-4 w-4\" /> {t('adminMarketingSurveysSurveyControls.backToDraft')}\n        </button>\n      )}"
+  },
+  {
+   "id": "CONTROL-699D8A885113",
+   "desc": "button at line 36",
+   "then": "        </button>\n      )}\n      <button onClick={copy} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated\">\n        {copied ? <Check className=\"h-4 w-4 text-success\" /> : <Copy className=\"h-4 w-4\" />} {copied ? 'Copied' : 'Copy share link'}\n      </button>\n      <button"
+  },
+  {
+   "id": "CONTROL-90179AA3E3E3",
+   "desc": "button at line 39",
+   "then": "        {copied ? <Check className=\"h-4 w-4 text-success\" /> : <Copy className=\"h-4 w-4\" />} {copied ? 'Copied' : 'Copy share link'}\n      </button>\n      <button\n        onClick={() => { if (confirm(t('surveyControls.deleteThisSurveyAndIts'))) start(async () => { await deleteSurveyAction(id); }); }}\n        disabled={pending}\n        className=\"ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted hover:text-danger\""
+  }
+ ]
+}

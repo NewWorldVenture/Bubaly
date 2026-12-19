@@ -1,0 +1,10 @@
+{
+ "file": "components/home/time-of-day-focus.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CFB8E9DC0349",
+   "desc": "Link at line 46",
+   "then": "          const Icon = ICONS[it.icon] ?? Sparkles;\n          return (\n            <Link\n              key={it.key}\n              href={it.href}\n              className={cn("
+  }
+ ]
+}

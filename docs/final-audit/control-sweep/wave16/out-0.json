@@ -1,0 +1,66 @@
+{
+ "file": "components/family/child-access-manager.tsx",
+ "test": "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-65D52616BD06",
+   "status": "covered",
+   "it": "CONTROL-65D52616BD06 Create login opens the username and PIN row for a child with no login, prefilled with a suggested username",
+   "note": "Now line 43; opens the create row (username prefilled 'milo'), submit disabled until valid."
+  },
+  {
+   "id": "CONTROL-D4B6411773B6",
+   "status": "covered",
+   "it": "CONTROL-D4B6411773B6 the Username field takes what the parent types, and the login is created under it normalized",
+   "note": "Now line 51, aria-label 'Username'. Typed '  Milo_Star ' -> createChildLoginAction got 'milo_star'; invalid 'm' disables create. No name attr (not a form)."
+  },
+  {
+   "id": "CONTROL-2D46BFCED830",
+   "status": "covered",
+   "it": "CONTROL-2D46BFCED830 the PIN field keeps only four digits and enables the create button once it holds four",
+   "note": "Now line 55, aria-label '4-digit PIN', inputMode numeric; non-digits stripped, capped at 4, PIN 7391 reaches the action."
+  },
+  {
+   "id": "CONTROL-67B120CDC38F",
+   "status": "covered",
+   "it": "CONTROL-67B120CDC38F the named create button saves the login, shows pending, toasts, and refreshes the list; a refusal is shown",
+   "note": "Now line 60, named 'Create a login for Milo'. Not inside a form (onClick, type=button). Error toast on refusal, disabled while pending, success toast + router.refresh, re-rendered list shows @username."
+  },
+  {
+   "id": "CONTROL-5E27FA0E7028",
+   "status": "covered",
+   "it": "CONTROL-5E27FA0E7028 the new-PIN field keeps only digits, at most four",
+   "note": "Now line 101, aria-label 'New PIN for Zoe'; '98761' -> '9876' sent to resetChildPinAction."
+  },
+  {
+   "id": "CONTROL-7690ABE9BA73",
+   "status": "covered",
+   "it": "CONTROL-7690ABE9BA73 Save sets the child's new PIN, shows pending, toasts and closes the row; a refusal is shown and the row stays",
+   "note": "Now line 104, named \"Save Zoe's new PIN\", text from catalogue. Error toast on refusal, spinner+disabled while pending, success toast 'PIN reset', row closes."
+  },
+  {
+   "id": "CONTROL-4ACE6EE8163E",
+   "status": "defect",
+   "it": "CONTROL-4ACE6EE8163E Reset PIN opens a new-PIN field for that child only",
+   "note": "Now line 110; opens the new-PIN row for that child only (covered). Defect: once open there is no way to close it without saving a new PIN, and the Remove login control is hidden meanwhile."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Reset PIN (and Create login) open an inline row with no Cancel: a parent who opens it by mistake cannot back out without saving a new PIN or reloading, and while the reset row is open the child's Remove login control is hidden.",
+   "evidence": "components/family/child-access-manager.tsx: ResetRow sets open only true via the Reset PIN button and false only after a successful reset (line 93); CreateRow never sets open back to false. No cancel control in either row."
+  },
+  {
+   "summary": "The per-member status line is hard-coded English and shows the raw role key: ' \u00b7 has a login' / ' \u00b7 no login yet' after {m.role}.",
+   "evidence": "components/family/child-access-manager.tsx line 144. Minor i18n, not fixed in this wave."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Reset PIN and Create login rows had no Cancel; added a translated, named Cancel to each that closes the row and clears the typed PIN (Remove login reappears).",
+   "commit": "5305e32447b9216aba1e04a490d0dec3eb840e2f"
+  }
+ ]
+}

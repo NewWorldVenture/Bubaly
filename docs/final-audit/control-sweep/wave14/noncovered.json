@@ -1,0 +1,97 @@
+{
+ "CONTROL-F5CA22355A0D": {
+  "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Opens the dialog for a parent, hidden for adult/teen/child/guest. Its label 'Add' is hard-coded English (also the dialog submit)."
+ },
+ "CONTROL-EE556B1FE718": {
+  "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Confirm, decline, failure and zero-row paths work (line 131 now). After a successful delete the row stays on screen: family_dates is not in the realtime publication and remove() never re-reads."
+ },
+ "CONTROL-757920F1AEA9": {
+  "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Insert carries family_id, trimmed title, kind, event_date, created_by; toast; dialog closes and resets. The new date does not appear on screen: add() never re-reads and family_dates has no realtime events."
+ },
+ "CONTROL-1E19A9892C53": {
+  "test": "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts",
+  "status": "defect",
+  "note": "Form (line 93) submits through a function `action`; React 19 resets every uncontrolled field of such a form on submit (startHostTransition -> requestFormReset), so a refused save shows the error over an emptied form. Success/error paths are covered; also a server action that rejects (offline) escapes the transition to the route error page."
+ },
+ "CONTROL-8EF9E13CD282": {
+  "test": "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts",
+  "status": "defect",
+  "note": "Now line 234. Pending, success and refused paths covered (also 'Save Settings shows the server error and is usable again when the save is refused'). Defect: a save whose action call throws leaves the button stuck on 'Saving\u2026' with no error. 'Save Settings'/'Saving\u2026' hard-coded English."
+ },
+ "CONTROL-C974A9F31DF2": {
+  "test": "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts",
+  "status": "defect",
+  "note": "Now a SubmitButton (type=submit, disabled+aria-busy while pending; covered). Its labels 'Save settings' / 'Saved \u2713' are hard-coded English, not from the catalogue."
+ },
+ "CONTROL-B1CD5D749EFA": {
+  "test": "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative ExternalLink icon inside the link; its presence is asserted but it is not a control."
+ },
+ "CONTROL-D667F2FD7B12": {
+  "test": "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts",
+  "status": "defect",
+  "note": "Standalone button (no form; acts by onClick, so not type=submit by design). Covered: no-rating refusal, server refusal text, generic fallback, disabled+spinner while pending, low-rating thank-you. Defect: an action call that throws (offline, new deploy) escapes the transition to the error boundary instead of showing an error on the form."
+ },
+ "CONTROL-5CA021348C8F": {
+  "test": "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts",
+  "status": "defect",
+  "note": "Now line 245. Request body, pending/disabled state, success toast, new rows on screen, refusal and network-failure toasts all asserted. Defect: one new recommendation toasts '1 recommendations' (no singular form)."
+ },
+ "CONTROL-B82E686109A5": {
+  "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+  "status": "defect",
+  "note": "Now line 136. Typing is upper-cased (covered), but the input has no label, aria-label or aria-labelledby: only a placeholder. Recorded, not fixed (a11y-only)."
+ },
+ "CONTROL-33B4C67E1C01": {
+  "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+  "status": "defect",
+  "note": "Now line 142. Applies the trimmed upper-cased code, Applying\u2026 while pending, success toast and cleared box; server refusal shows reason (covered). Defect: an action call that rejects (server unreachable) is not caught."
+ },
+ "CONTROL-F88179FAB1A0": {
+  "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+  "status": "defect",
+  "note": "Label located by caption 'How late, in minutes' wrapping one number input. See defect: the input's min/step make its own default unsubmittable in a browser."
+ },
+ "CONTROL-8C4A25D415D1": {
+  "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+  "status": "defect",
+  "note": "Typed 135 (non-default) is reported as delayMinutes 135 in the harness, but in a real browser min={1} step={5} makes the step base 1, so 60, 90, 135 and every other round value fail constraint validation and the form will not submit."
+ },
+ "CONTROL-1B8C1C05FBB3": {
+  "test": "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts",
+  "status": "defect",
+  "note": "Delete icon button (now line 55, aria-label a11y.delete): deletes a customer review on one tap with no confirmation, and stays enabled while a delete is in flight."
+ },
+ "CONTROL-DEDE7C083B45": {
+  "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+  "status": "defect",
+  "note": "Form action posts provider/model/openaiKey and toasts success (covered). Defect: onSubmit has no try/catch, so a save that cannot reach the server rejects out of the form action (React rethrows it to the route error boundary) and leaves Saving stuck with no message."
+ },
+ "CONTROL-44881791372C": {
+  "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+  "status": "unmapped",
+  "note": "The orphan <label> with no control is now a <p> heading (line 42); no label control remains. Its text is asserted in the form test."
+ },
+ "CONTROL-CC8DBFDA845B": {
+  "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+  "status": "defect",
+  "note": "Covered: Testing\u2026 disabled while running, success reply, failure message/code/detail, thrown-action fallback. Defect: a Connection OK result stays on screen after a new key or model is saved, though it described the previous config."
+ },
+ "CONTROL-0C4287C37889": {
+  "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+  "status": "defect",
+  "note": "onSubmit prevents default, starts 1440 min (24:00:00) and ignores 0 / 1441. Defect: for 0 or >1440 the Start button stays enabled and the submit silently does nothing, no feedback."
+ },
+ "CONTROL-84F4087BA812": {
+  "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+  "status": "defect",
+  "note": "Named 'Dismiss Tea timer'; finished timer chimes once, shows Done!, dismiss removes it from screen and localStorage. Defect: on a RUNNING timer the same button cancels the countdown in one tap with no confirmation."
+ }
+}

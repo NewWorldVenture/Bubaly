@@ -1,0 +1,192 @@
+{
+ "file": "components/modules/life-events-module.tsx",
+ "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+ "tests_passed": 38,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1EDF7B23F70F",
+   "status": "covered",
+   "it": "CONTROL-1EDF7B23F70F a failed read shows the error with a retry that re-reads facts, playbooks and steps",
+   "note": "retry re-reads all three lists and the page heals"
+  },
+  {
+   "id": "CONTROL-6F154536E97F",
+   "status": "covered",
+   "it": "CONTROL-6F154536E97F CONTROL-D0EB4655D90A Add opens an empty \"Tell Bubaly something\" dialog",
+   "note": "opens the empty add dialog; the visible label \"Add\" is hard-coded English"
+  },
+  {
+   "id": "CONTROL-D61F0B4980FE",
+   "status": "defect",
+   "it": "CONTROL-D61F0B4980FE Pin pins an unpinned fact and Unpin releases a pinned one",
+   "note": "Pin/Unpin: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  {
+   "id": "CONTROL-B01CA3614918",
+   "status": "covered",
+   "it": "CONTROL-B01CA3614918 Edit opens the dialog on that fact, and saving changes that fact alone",
+   "note": "opens the dialog prefilled with that fact and saves to that fact only"
+  },
+  {
+   "id": "CONTROL-7499F804453B",
+   "status": "defect",
+   "it": "CONTROL-7499F804453B Remove asks first, and a declined question removes nothing",
+   "note": "Remove: asks first (native confirm), but the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  {
+   "id": "CONTROL-DB5C08A878A1",
+   "status": "covered",
+   "it": "CONTROL-DB5C08A878A1 when the proposals could not be worked out, the section says so and its retry asks the server again",
+   "note": "retry calls window.location.reload()"
+  },
+  {
+   "id": "CONTROL-4BAA9B1F1E63",
+   "status": "covered",
+   "it": "CONTROL-4BAA9B1F1E63 a proposal's Start playbook opens that playbook on the date the proposal implies",
+   "note": "two proposals, each opening a different playbook with its own date"
+  },
+  {
+   "id": "CONTROL-58923FFA0DCB",
+   "status": "covered",
+   "it": "CONTROL-58923FFA0DCB CONTROL-4FB2648ABDA8 a playbook tile opens the Start dialog for that playbook, dated its lead time from the family's today",
+   "note": "tile opens the Start dialog with the family-day default date"
+  },
+  {
+   "id": "CONTROL-356B57298FCD",
+   "status": "defect",
+   "it": "CONTROL-356B57298FCD Complete marks that playbook complete",
+   "note": "Complete: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  {
+   "id": "CONTROL-5237D4E6FBEA",
+   "status": "defect",
+   "it": "CONTROL-5237D4E6FBEA Reopen puts a completed playbook back to active",
+   "note": "Reopen: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  {
+   "id": "CONTROL-4C84E3337A68",
+   "status": "defect",
+   "it": "CONTROL-4C84E3337A68 Archive asks first, naming the playbook, and a declined question archives nothing",
+   "note": "Archive acts on one tap with no confirmation, and an archived playbook cannot be brought back from any screen; also the card stays on screen afterwards. No test was written for the one-tap behaviour; the it named here was added with the fix."
+  },
+  {
+   "id": "CONTROL-4694AA215035",
+   "status": "defect",
+   "it": "CONTROL-4694AA215035 a step's tick marks an open step done and a done step open again",
+   "note": "Tick: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit). The tick also exposes no checked/pressed state to assistive tech (minor, not fixed)."
+  },
+  {
+   "id": "CONTROL-4FB2648ABDA8",
+   "status": "covered",
+   "it": "CONTROL-58923FFA0DCB CONTROL-4FB2648ABDA8 a playbook tile opens the Start dialog for that playbook, dated its lead time from the family's today",
+   "note": "StartModal mounts for the chosen template"
+  },
+  {
+   "id": "CONTROL-D0EB4655D90A",
+   "status": "covered",
+   "it": "CONTROL-6F154536E97F CONTROL-D0EB4655D90A Add opens an empty \"Tell Bubaly something\" dialog",
+   "note": "FactModal mounts empty for Add"
+  },
+  {
+   "id": "CONTROL-688073782FFB",
+   "status": "covered",
+   "it": "CONTROL-688073782FFB closing the Start dialog from the modal itself dismisses it and starts nothing",
+   "note": "the Modal's own onClose dismisses it"
+  },
+  {
+   "id": "CONTROL-0024138B459E",
+   "status": "covered",
+   "it": "CONTROL-0024138B459E the date field sets the day the playbook is started for, and cleared it starts with no date",
+   "note": "located by its label, type=date; a non-default date and a cleared date both reach the launcher (the field has no name attribute, it is controlled)"
+  },
+  {
+   "id": "CONTROL-7E2DF4C9F553",
+   "status": "covered",
+   "it": "CONTROL-7E2DF4C9F553 Cancel in the Start dialog dismisses it and starts nothing",
+   "note": "type=button; dismisses"
+  },
+  {
+   "id": "CONTROL-2421755E5491",
+   "status": "defect",
+   "it": "CONTROL-2421755E5491 Start playbook launches it, is held while launching, then says what was created and closes",
+   "note": "Start playbook: the launch is sent and reported, but the new playbook does not appear under Your playbooks until a reload (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit))"
+  },
+  {
+   "id": "CONTROL-88ACE8753043",
+   "status": "covered",
+   "it": "CONTROL-88ACE8753043 closing the fact dialog from the modal itself dismisses it and saves nothing",
+   "note": "the Modal's own onClose dismisses it"
+  },
+  {
+   "id": "CONTROL-9F293B2CB39D",
+   "status": "covered",
+   "it": "CONTROL-9F293B2CB39D the form refuses a fact with no label or no value, and says which is needed",
+   "note": "blank label or value is refused with a message and nothing is saved"
+  },
+  {
+   "id": "CONTROL-4BFDB0D1DC4A",
+   "status": "covered",
+   "it": "CONTROL-4BFDB0D1DC4A the Label field is what the new fact is called",
+   "note": "located by label; trimmed non-default value reaches saveFactAction and the row (controlled field, no name attribute)"
+  },
+  {
+   "id": "CONTROL-C8C86686F170",
+   "status": "covered",
+   "it": "CONTROL-C8C86686F170 the Value field is what the new fact says",
+   "note": "located by label; trimmed non-default value reaches saveFactAction and the row"
+  },
+  {
+   "id": "CONTROL-23B82F0DBD7E",
+   "status": "covered",
+   "it": "CONTROL-23B82F0DBD7E the Kind select offers Preference, About us and Important, and files the fact under the one picked",
+   "note": "three options asserted; non-default \"about\" saved"
+  },
+  {
+   "id": "CONTROL-34066214656A",
+   "status": "covered",
+   "it": "CONTROL-34066214656A the Notes field is saved with the fact, and left empty it saves no note",
+   "note": "non-default note saved; empty saves null"
+  },
+  {
+   "id": "CONTROL-98FE36BB7022",
+   "status": "covered",
+   "it": "CONTROL-98FE36BB7022 Cancel in the fact dialog dismisses it and saves nothing",
+   "note": "type=button; dismisses and saves nothing"
+  },
+  {
+   "id": "CONTROL-18BECEE0BD32",
+   "status": "defect",
+   "it": "CONTROL-18BECEE0BD32 the submit button saves the fact, is held while saving, then the dialog closes with a confirmation",
+   "note": "Submit: saves and closes, but the new or edited fact is not shown afterwards (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)). Its labels Add / Save / Saving… are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After every write on Life & Milestones (tick a step, Complete, Reopen, Archive, Pin/Unpin, Remove, add or edit a fact, start a playbook) the screen keeps showing the old state until the page is reloaded.",
+   "evidence": "family_facts, life_event_plans and life_event_plan_items are absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel for them; components/modules/life-events-module.tsx toggleItem, setPlanStatus, togglePin, removeFact, launch and FactModal onSaved never call refreshFacts/refreshPlans/refreshItems. The toast says \"Marked complete\" / \"Removed\" / \"Saved\" while the card is unchanged."
+  },
+  {
+   "summary": "Archive removes a playbook from the page on one tap with no confirmation, and nothing in the app can un-archive it.",
+   "evidence": "life-events-module.tsx: <button onClick={() => setPlanStatus(p.id, 'archived')}>; activePlans filters status !== 'archived' and no screen lists archived plans or offers to restore one."
+  },
+  {
+   "summary": "Hard-coded English on a translated page (not fixed).",
+   "evidence": "'Add', 'Saving…', 'Save', toasts 'Updated', 'Saved', 'Archived', 'Marked complete', 'Reopened', 'Could not update', plan line `Target …` / 'No date set' / 'done', the 'complete' badge, 'Bubaly kept this' / 'Bubaly worked this out', and the raw category value on each fact chip."
+  },
+  {
+   "summary": "A checklist tick does not expose its done/not-done state to assistive technology (minor a11y, not fixed).",
+   "evidence": "the tick is a plain <button> with no aria-pressed or role=checkbox/aria-checked; done is conveyed only by colour and a strikethrough."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Every write on Life & Milestones (tick, Complete, Reopen, Archive, Pin/Unpin, Remove, add/edit a fact, start a playbook) now re-reads what it changed before it reports, so the screen shows the result without a reload; Start stays held until the new playbook is on the page.",
+   "commit": "6d43bc390b3dafe8bdd00c3e2f703a09049fa24b"
+  },
+  {
+   "summary": "Archive now asks first through useConfirm, naming the playbook and saying it cannot be brought back (new keys lifeEventsModule.archiveNamed / archiveBody in all 7 catalogues).",
+   "commit": "6d43bc390b3dafe8bdd00c3e2f703a09049fa24b"
+  }
+ ]
+}

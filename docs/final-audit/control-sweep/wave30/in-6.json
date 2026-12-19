@@ -1,0 +1,10 @@
+{
+ "file": "components/metrics/automatic-capture-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F711FF96DC21",
+   "desc": "a at line 14",
+   "then": "      {!result.ok ? <>\n        <p role=\"status\" className=\"mt-2 text-sm text-muted\">{t('automaticCapture.unavailable')}</p>\n        <a href=\"/dashboard/intelligence\" className=\"mt-2 inline-block text-sm font-semibold underline\">{t('timeSaved.tryAgain')}</a>\n      </>\n        : result.data.total === 0 ? <p className=\"mt-2 text-sm text-muted\">{t('automaticCapture.noData')}</p>\n          : <>"
+  }
+ ]
+}

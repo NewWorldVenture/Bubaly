@@ -1,0 +1,594 @@
+{
+ "CONTROL-1508B3966B23": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BB9F3AB696FA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-365822685745": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E7809AB5C73D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-863F3B326946": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-80B68C2D5A31": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-751192F696CF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-96CFF2ADCD72": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-90B2B10F6AB5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B90DFA5D013B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5F9762C733B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A834DEDE2A3C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-261424400154": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-41B4DA1ACF3B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-248EECD24F8E": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit project opens the form filled in')."
+ },
+ "CONTROL-E7DA8C02B696": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C9E76FF8487C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9906E40BD8B3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DBD0C20FBB45": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BFA9D222171E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C031F255A03E": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-ABB62AAAEF8E": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'labor' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-C271DE470229": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9DE7B11DF834": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'target_end' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-8D44071EEF30": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0CBD8B508D10": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-3A451B0D7F1D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-70637B72DDA9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-800F3194418C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB0F02A8CA18": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DE3F0921806": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-91C7EBCACF33": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A84E711BF19F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A23AE1343B69": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2676DE62ACAE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D62A2FA24B0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B5CE2DE20BE8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B3945553AB95": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EEFF99BF89D7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1603EB606D79": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1C24BD79989E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C1DF95010129": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-36A9A0B4ED3E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4BC79C3D43F0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B42643473764": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1572F674876": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C9DF0C3817D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-247C1CECDE50": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-76AED331A087": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB60886531AA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1A00868B6657": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form')."
+ },
+ "CONTROL-98FF6E443FF9": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'quantity' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form')."
+ },
+ "CONTROL-A4FD560C1FC7": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'unit' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-AAAB1296D481": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'est' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit on a material opens its form filled in')."
+ },
+ "CONTROL-E1F8C5462BB6": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'actual' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-040BC36A6474": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'store' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-9B74B3AF6969": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'url' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-EE4F234B5C3A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3E7053BB2AA7": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-984DB8528F54": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-19B4998C42FA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B079D7F1DF73": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A48FA324910D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-36007C255EF9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-22519BB8C461": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3961CFC48AF5": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'amount' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in')."
+ },
+ "CONTROL-3FEAA8E37E30": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EBB4046C1B5E": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'lead_time_days' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in')."
+ },
+ "CONTROL-D577C7CB8DE8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E9FFAD810E9E": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'valid_until' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-32FCEF2052C5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1922FB2DF157": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-A5B5F31893FE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9F8FECC600E8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2EBF1AE3392D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11F31B2A8FBE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA846844DFE6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-62D2C199CE3D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B5AA925A568B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FDDE8E5C626C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A8D30098F94A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2F3587DA1DA7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-00F8888A8E11": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8B6014D2E1BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC728CB3539E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ACCE19A8C4C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4EBE2E7A522E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FDFC65BE278A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DE4039D1555": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1489775B6348": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-034D3816B2F6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-41505486771F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E71F8850436E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C523A584B7AB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC4591937035": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A1370404E193": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C137289506AA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BC89709A9FAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B7DCDCC970F2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2AD30BB83F4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EFCF34C95F5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-45F365D6F722": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CE54EB07556D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6B524E55C5FF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DA4D3C051D4F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-06C3650BDCEA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6607D5539AB7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1E72AB8F0AD": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form')."
+ },
+ "CONTROL-7FCA3D925260": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'move_date' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form')."
+ },
+ "CONTROL-7E7596159154": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'from_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move')."
+ },
+ "CONTROL-3A581EFE1DED": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'to_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-7263AD0BA91E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC5B8F29E268": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB754BA38769": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-27A4513D1FD2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2DF205C26AD7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1C0FF0EF20BD": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move')."
+ },
+ "CONTROL-8623F45256AF": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'spent' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-874D5B439F12": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'mover_quote' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-677669E48282": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'mover_name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-97CD19C9C76D": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'mover_phone' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-949BC1F6086D": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-851373210B0D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-156F8340FE19": {
+  "verdict": "concern",
+  "reason": "The named it calls the form's onSubmit directly and never references the 'Save move' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+ },
+ "CONTROL-6C0C488347A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-01082A3DF3DC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A5D5EBCE4982": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Task button opens the Add a task form')."
+ },
+ "CONTROL-E26154D1DCCA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3D52FCE0A13D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E0916F0F409": {
+  "verdict": "concern",
+  "reason": "The named it finds the checkbox by type inside the dialog and never references the label or its 'Follow the move date' text, so it passes if the label is removed or mislabelled."
+ },
+ "CONTROL-6C62CD7DAF8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BF333B1BC75E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9A9028E96539": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-2D19AD621544": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11A66AA80AD1": {
+  "verdict": "concern",
+  "reason": "The named it calls the form's onSubmit directly and never references the 'Save task' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+ },
+ "CONTROL-0FE65B5FE2A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3192645DAA09": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7775D50381E3": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'box_number' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form')."
+ },
+ "CONTROL-76E70B365199": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'label' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box')."
+ },
+ "CONTROL-9BDF64DE787C": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'from_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-7D5F66C838C7": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'to_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-1F9E75B5FFF0": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'contents' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box')."
+ },
+ "CONTROL-BB34F846E14A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B3BCA794AA8C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E21D302729D0": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'packed_by' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form')."
+ },
+ "CONTROL-9A3E58706CB8": {
+  "verdict": "concern",
+  "reason": "The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field)."
+ },
+ "CONTROL-495FAF26BD7F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FD5149F0C6DD": {
+  "verdict": "concern",
+  "reason": "The named it calls the form's onSubmit directly and never references the 'Save box' button (no type=submit or presence check), so it passes with the button removed or turned into type=button."
+ }
+}

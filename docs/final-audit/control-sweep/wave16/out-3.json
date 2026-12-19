@@ -1,0 +1,12 @@
+{"file":"components/marketing/site-footer.tsx","test":"tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts","tests_passed":8,"zones_ok":true,"commit":"72b477808",
+"controls":[
+{"id":"CONTROL-501C67E138DF","status":"covered","it":"CONTROL-501C67E138DF each social icon is a named link that opens the saved profile, or the brand handle, in a new tab","note":"Social <a> at current line 101; asserts aria-label per platform, admin-saved href wins, a javascript: saved value falls back to the brand handle, target=_blank, rel=me noopener noreferrer, svg-only content."},
+{"id":"CONTROL-5B76E08A2C42","status":"covered","it":"CONTROL-5B76E08A2C42 the four link groups name every public page and point at a route that exists","note":"Group Link at current line 122; asserts all 17 labels (translated, none raw keys), hrefs and that each route's page.tsx exists."},
+{"id":"CONTROL-EFD1CC233B80","status":"covered","it":"CONTROL-EFD1CC233B80 the legal bar Privacy link goes to the privacy policy","note":"Current line 138, inside the nav named 'Legal and privacy links'."},
+{"id":"CONTROL-D389C957DAA9","status":"covered","it":"CONTROL-D389C957DAA9 the legal bar Terms link goes to the terms of service","note":"Current line 139."},
+{"id":"CONTROL-99ABB3C6948C","status":"covered","it":"CONTROL-99ABB3C6948C the legal bar Acceptable Use link goes to the acceptable use policy","note":"Current line 140."},
+{"id":"CONTROL-6BC497513F9A","status":"covered","it":"CONTROL-6BC497513F9A the legal bar Cookies link goes to the cookie policy","note":"Current line 141."},
+{"id":"CONTROL-05E81AAF2142","status":"covered","it":"CONTROL-05E81AAF2142 Privacy choices is a button that asks the consent manager to reopen the preference centre","note":"Current line 142; real ConsentReopenLink clicked, asserts type=button, accessible name, and the bubaly:open-consent window event fires once. The preference centre opening on that event is covered by tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts."}
+],
+"defects":[],
+"fixed":[]}

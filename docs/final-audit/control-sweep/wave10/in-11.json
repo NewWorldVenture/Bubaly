@@ -1,0 +1,75 @@
+{
+ "file": "components/modules/expenses-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E1D4629586B4",
+   "desc": "ErrorState at line 141",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('expensesModule.couldNotLoadSharedExpenses')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-F31AA67B61C0",
+   "desc": "Button at line 149",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"expenses\" />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {tr('expenses.splitAnExpense')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-22050C3B1B85",
+   "desc": "button at line 189",
+   "then": "                  <p className=\"text-xs text-muted\">{sp.category ?? 'Other'} {tr('expenses.paidBy')} {memberName(sp.paid_by)} \u00b7 {fmtDate(sp.spent_on)}</p>\n                </div>\n                <button onClick={() => removeSplit(sp.id)} disabled={isPending(`remove:${sp.id}`)} className=\"text-muted transition hover:text-danger disabled:opacity-50\" aria-label={tr('expenses.delete')}>\n                  {isPending(`remove:${sp.id}`) ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Trash2 className=\"h-4 w-4\" />}\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-53E9A158407B",
+   "desc": "button at line 195",
+   "then": "              <div className=\"mt-2 flex flex-wrap gap-1.5\">\n                {sh.map((s) => (\n                  <button\n                    key={s.id}\n                    onClick={() => toggleSettled(s)}\n                    disabled={isPending(`settle:${s.id}`)}"
+  },
+  {
+   "id": "CONTROL-E482F69646C7",
+   "desc": "Modal at line 212",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('expenses.splitAnExpense')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('expenses.description')}>{(id) => <Input id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={tr('expenses.dinnerGroceries')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8BC3B91F0F7D",
+   "desc": "form at line 213",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('expenses.splitAnExpense')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('expenses.description')}>{(id) => <Input id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={tr('expenses.dinnerGroceries')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F580FB9056B5",
+   "desc": "Input at line 214",
+   "then": "        <Modal open onClose={() => setForm(null)} title={tr('expenses.splitAnExpense')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('expenses.description')}>{(id) => <Input id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={tr('expenses.dinnerGroceries')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={tr('expenses.date')}>{(id) => <Input id={id} type=\"date\" value={form.spent_on} onChange={(e) => setForm({ ...form, spent_on: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-EDBA2F8876FC",
+   "desc": "Input at line 216",
+   "then": "            <Field label={tr('expenses.description')}>{(id) => <Input id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={tr('expenses.dinnerGroceries')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={tr('expenses.date')}>{(id) => <Input id={id} type=\"date\" value={form.spent_on} onChange={(e) => setForm({ ...form, spent_on: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-3F0F173C8076",
+   "desc": "Input at line 217",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={tr('expenses.date')}>{(id) => <Input id={id} type=\"date\" value={form.spent_on} onChange={(e) => setForm({ ...form, spent_on: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-148C44856225",
+   "desc": "Select at line 220",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n              <Field label={tr('expenses.paidBy')}>{(id) => <Select id={id} value={form.paid_by} onChange={(e) => setForm({ ...form, paid_by: e.target.value })}><option value=\"\">{tr('expenses.select')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={tr('expenses.splitBetweenDefaultEveryone')}>"
+  },
+  {
+   "id": "CONTROL-16FBBB3095C6",
+   "desc": "Select at line 221",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('expenses.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n              <Field label={tr('expenses.paidBy')}>{(id) => <Select id={id} value={form.paid_by} onChange={(e) => setForm({ ...form, paid_by: e.target.value })}><option value=\"\">{tr('expenses.select')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={tr('expenses.splitBetweenDefaultEveryone')}>\n              {() => ("
+  },
+  {
+   "id": "CONTROL-57A5F1EBA740",
+   "desc": "button at line 229",
+   "then": "                    const on = form.participants.includes(m.id);\n                    return (\n                      <button type=\"button\" key={m.id} onClick={() => toggleParticipant(m.id)}\n                        className={`rounded-full px-2.5 py-1 text-xs ${on ? 'bg-brand text-white' : 'bg-border/40 text-muted hover:bg-border/70'}`}>\n                        {m.display_name}\n                      </button>"
+  },
+  {
+   "id": "CONTROL-D5C50C22A48A",
+   "desc": "Button at line 239",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('expenses.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{tr('expenses.splitIt')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-6622B7F55071",
+   "desc": "Button at line 240",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('expenses.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{tr('expenses.splitIt')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

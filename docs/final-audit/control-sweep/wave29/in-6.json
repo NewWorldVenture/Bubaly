@@ -1,0 +1,10 @@
+{
+ "file": "components/theme/theme-toggle.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0586505756C3",
+   "desc": "button at line 20",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={toggle}\n      aria-label={`Switch to ${resolved === 'dark' ? 'light' : 'dark'} mode`}"
+  }
+ ]
+}

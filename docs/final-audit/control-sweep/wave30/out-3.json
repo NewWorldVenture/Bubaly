@@ -1,0 +1,30 @@
+{
+  "file": "components/concierge/run-timeline.tsx",
+  "test": "tests/the-run-timeline-lists-each-step-with-its-outcome-and-folds-the-activity-log-under-a-counted-disclosure.test.ts",
+  "tests_passed": 8,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-DAA2B0987077",
+      "status": "not_exercisable",
+      "it": "CONTROL-DAA2B0987077 the Activity summary is the one toggle of a closed disclosure, named with the number of lines it reveals",
+      "note": "Now at line 252. A native <summary> with no handler of its own: the open/close is the browser's, and this suite has no DOM (no jsdom/happy-dom installed), so the toggle itself cannot be clicked. The named it asserts everything the component contributes: the summary is the first child of the only <details>, the disclosure starts closed and the click is not intercepted, the name is 'Activity (3)' counting only events with a message, the clock icon is aria-hidden, and the list it reveals holds one line per counted event with its time in the family zone. A second it proves the disclosure is absent when showActivity is false or no event has a message."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The activity log inside the disclosure has a broken accessible name: 'Activity (' in every language.",
+      "evidence": "run-timeline.tsx:255 `<ol ... aria-label={t('runTimeline.activity')}>` reuses the summary's prefix key, whose value is 'Activity (' (en-US.json:13570; 'Aktivität (' etc. in the other six catalogues). The summary only reads correctly because line 253 concatenates `{activity.length})` after it."
+    },
+    {
+      "summary": "Hard-coded English on the timeline (not fixed: pure untranslated text).",
+      "evidence": "run-timeline.tsx: glyph aria-labels 'Done'/'Not started'/'Needs a look'/'In progress'/'Waiting'/'Skipped' (lines 143-148); the progress sentence and its English-only plural `step${total === 1 ? '' : 's'} complete` and 'Getting started' (line 170); the three empty-state sentences (lines 228-231); 'Thinking' for a model_call line (line 260)."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The activity log's accessible name is now the whole word 'Activity' in all 7 catalogues, and the summary's 'Activity (n)' is one translated sentence (new key runTimeline.activityCount) instead of a prefix concatenated with the count. Test file now has 9 passing tests.",
+      "commit": "e31722578"
+    }
+  ]
+}

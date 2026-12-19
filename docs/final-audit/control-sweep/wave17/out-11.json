@@ -1,0 +1,60 @@
+{
+ "file": "components/marketplace/alert-composer.tsx",
+ "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7CC019B173A5",
+   "status": "defect",
+   "it": "CONTROL-7CC019B173A5 submitting the form saves the alert, clears every field, says so and refreshes the alert list",
+   "note": "Form submit covered for success (action args, cleared fields on screen, toast, router.refresh) and for a refused save (reason toasted, criteria kept). Defect: an action that throws escapes the transition with no toast."
+  },
+  {
+   "id": "CONTROL-C868C09FF8AC",
+   "status": "covered",
+   "it": "CONTROL-C868C09FF8AC the Keyword box, under its label, sends what the member types as the query",
+   "note": "Controlled input with no name (form does not read FormData); located by label, changed via onChange, value asserted in the action args."
+  },
+  {
+   "id": "CONTROL-DE5C187E6D8B",
+   "status": "covered",
+   "it": "CONTROL-DE5C187E6D8B the Type picker offers Any type plus every listing kind and sends the chosen kind",
+   "note": "Options and labels asserted; 'swap' chosen and sent."
+  },
+  {
+   "id": "CONTROL-17C33A1E5B92",
+   "status": "covered",
+   "it": "CONTROL-17C33A1E5B92 the Category picker offers Any category plus every category and sends the chosen one",
+   "note": "Options and labels asserted; 'electronics' chosen and sent."
+  },
+  {
+   "id": "CONTROL-AB1122AFDF30",
+   "status": "covered",
+   "it": "CONTROL-AB1122AFDF30 the Max price box is a whole-dollar number field and sends the typed cap",
+   "note": "type=number min=0 step=1; '120' sent. Placeholder \"any\" is hard-coded English (minor, recorded)."
+  },
+  {
+   "id": "CONTROL-4219F9A067E2",
+   "status": "covered",
+   "it": "CONTROL-4219F9A067E2 the Create alert button is the form's named, enabled submit button",
+   "note": "type=submit, named, enabled, inside the form. Harness useTransition never reports pending, so the pending-disabled state is not observable here; BellPlus icon is decorative."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A createSavedSearchAction that throws (dropped connection, expired session) is not caught: the async transition rejects, no error toast is shown, and React sends the error to the route boundary so the member loses the typed alert.",
+   "evidence": "components/marketplace/alert-composer.tsx lines 27-33: start(async () => { const res = await createSavedSearchAction(...); ... }) with no try/catch."
+  },
+  {
+   "summary": "The Max price placeholder \"any\" is hard-coded English, not translated.",
+   "evidence": "components/marketplace/alert-composer.tsx line 52: placeholder=\"any\"."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A createSavedSearchAction that throws is now caught: the error is toasted (message or translated generic fallback), the typed criteria stay, and the page no longer falls to the route error boundary.",
+   "commit": "401d3c6601a0fb5a7c85703c09089538aa6a5387"
+  }
+ ]
+}

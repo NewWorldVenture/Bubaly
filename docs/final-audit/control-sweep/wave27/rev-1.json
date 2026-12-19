@@ -1,0 +1,29 @@
+[
+ {
+  "component": "components/family/shell.tsx",
+  "test": "tests/the-module-page-shell-links-a-stat-tile-and-a-section-cards-view-all-to-their-pages.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-239DE0AEEB9C",
+    "it": "CONTROL-239DE0AEEB9C a stat tile with an href is one link to that page, named by its value, label and sublabel",
+    "note": "StatTile Link (now line 29); also 'a stat tile without an href is a plain card, not a link'. Purely navigational, no handler."
+   },
+   {
+    "id": "CONTROL-CC09276C32F5",
+    "it": "CONTROL-CC09276C32F5 a section card with viewAllHref shows a translated View all link to that page beside its action",
+    "note": "SectionCard ViewAllLink (now line 49), rendered through the real components/family/view-all-link.tsx with the shell.viewAll translation; absent case also tested."
+   }
+  ]
+ },
+ {
+  "component": "components/finance/payments-view.tsx",
+  "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2201592084D7",
+    "it": "CONTROL-2201592084D7 the type filter buttons narrow the list to income, expense or transfer, and All brings every row back",
+    "note": "Now at line 156-158. Each of the four buttons clicked; list narrows to that type, selected style moves, tiles stay on the month. Labels are the raw untranslated keys and there is no aria-pressed (recorded as a minor defect, not fixed)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,179 @@
+{
+ "file": "components/migrate/migrate-wizard.tsx",
+ "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+ "tests_passed": 26,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0C43281CF2AB",
+   "status": "covered",
+   "it": "CONTROL-0C43281CF2AB CONTROL-66EC6FF8DA1D the Belongs to select on an event shows the proposed member and sends the reviewer’s choice",
+   "note": "MemberSelect's <select>: aria-label 'Belongs to', options Whole family + members, value follows the proposal and then the reviewer's choice; the choice is asserted on screen and in the commitImport payload. Contact and task rows are driven in 'the Belongs to select on a contact and on a task sends the reviewer’s choice for that row only'."
+  },
+  {
+   "id": "CONTROL-66EC6FF8DA1D",
+   "status": "covered",
+   "it": "CONTROL-0C43281CF2AB CONTROL-66EC6FF8DA1D the Belongs to select on an event shows the proposed member and sends the reviewer’s choice",
+   "note": "Two event rows are given different choices (proposal cleared on one, a member set on the other) and each lands on its own row."
+  },
+  {
+   "id": "CONTROL-0CDF17CE9A76",
+   "status": "covered",
+   "it": "CONTROL-0CDF17CE9A76 each app card is a button that opens that app’s own export steps",
+   "note": "Five cards, type=button; Google Calendar and Apple Calendar land on different export steps."
+  },
+  {
+   "id": "CONTROL-29D6F5187853",
+   "status": "defect",
+   "it": "",
+   "note": "'Another app?' opened the wizard as Cozi: Cozi's name and export steps, 'Imported from Cozi' on the summary, and source 'cozi' sent to prepareImport/commitImport (so the audit log and Recent imports say Cozi). No test encodes that; the test added with the fix is 'CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi’s, and the import is recorded as coming from another app'."
+  },
+  {
+   "id": "CONTROL-A00CDB8C7B3A",
+   "status": "covered",
+   "it": "CONTROL-A00CDB8C7B3A each tally is a link to the page that now holds those items",
+   "note": "Five links, each href, count and label asserted with five different-looking tallies; every target route has a page.tsx."
+  },
+  {
+   "id": "CONTROL-0E8EF6E19A76",
+   "status": "covered",
+   "it": "CONTROL-0E8EF6E19A76 Import more starts the wizard over with nothing carried across",
+   "note": "Back to the app list; a second import starts with no file, the proposal restored, a new submission id and the newly picked source."
+  },
+  {
+   "id": "CONTROL-31E47D23FB07",
+   "status": "covered",
+   "it": "CONTROL-31E47D23FB07 Go to dashboard is one link to the dashboard",
+   "note": "One <a href=/dashboard>, no nested button."
+  },
+  {
+   "id": "CONTROL-E94A422D8107",
+   "status": "covered",
+   "it": "CONTROL-E94A422D8107 Back to your files returns to the upload step with the files kept and the error cleared",
+   "note": "Upload step again with the file still listed and the commit error gone."
+  },
+  {
+   "id": "CONTROL-94C154529CCC",
+   "status": "covered",
+   "it": "CONTROL-94C154529CCC CONTROL-7FE816F505E1 the Skip box on an event is labelled, starts ticked only on what is already here, and decides what is sent",
+   "note": "The <label> wraps the checkbox and reads 'Skip'."
+  },
+  {
+   "id": "CONTROL-7FE816F505E1",
+   "status": "covered",
+   "it": "CONTROL-94C154529CCC CONTROL-7FE816F505E1 the Skip box on an event is labelled, starts ticked only on what is already here, and decides what is sent",
+   "note": "Starts ticked only on the duplicate; both rows are reversed and the Import count, the screen and the payload's skip flags follow."
+  },
+  {
+   "id": "CONTROL-9C2AAD9F5A4C",
+   "status": "covered",
+   "it": "CONTROL-9C2AAD9F5A4C CONTROL-A0E4ABF04E20 the Skip box on a contact is labelled, starts ticked only on who is already here, and decides who is sent",
+   "note": "The <label> wraps the checkbox and reads 'Skip'."
+  },
+  {
+   "id": "CONTROL-A0E4ABF04E20",
+   "status": "covered",
+   "it": "CONTROL-9C2AAD9F5A4C CONTROL-A0E4ABF04E20 the Skip box on a contact is labelled, starts ticked only on who is already here, and decides who is sent",
+   "note": "Starts ticked only on the duplicate contact; both rows reversed, payload follows. Task, grocery and note boxes are driven in 'the Skip boxes on tasks, grocery items and notes each decide their own row'."
+  },
+  {
+   "id": "CONTROL-A75FA976D262",
+   "status": "defect",
+   "it": "CONTROL-A75FA976D262 Import sends what was agreed under one submission id, shows a refusal in place, and lands on the summary once it is saved",
+   "note": "The answered paths are covered by the named it (payload, submission id, refusal shown in place, summary, router.refresh; disabled at 0 items in 'Import is disabled once every row is skipped…'). Defect: a commitImport call that THROWS (connection lost) showed nothing in place and dropped the held submission id. The harness's useTransition never reports pending, so the spinner/disabled-while-sending state is not observable."
+  },
+  {
+   "id": "CONTROL-FBFE8C65BD33",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Upload icon inside the Import button."
+  },
+  {
+   "id": "CONTROL-A1D272E97D1E",
+   "status": "covered",
+   "it": "CONTROL-A1D272E97D1E Choose a different app returns to the app list and forgets the files and the error",
+   "note": "App list again; files and error forgotten; another app then opens clean."
+  },
+  {
+   "id": "CONTROL-C1F16256E149",
+   "status": "covered",
+   "it": "CONTROL-C1F16256E149 the drop zone is a keyboard-reachable button that opens the file dialog, and takes dropped files",
+   "note": "role=button, tabIndex 0; click, Enter and Space open the hidden input's dialog (Tab does not); dragover is allowed; a dropped file is read and listed."
+  },
+  {
+   "id": "CONTROL-84F5424151DF",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Upload icon inside the drop zone."
+  },
+  {
+   "id": "CONTROL-CB1ACC9C49E8",
+   "status": "defect",
+   "it": "CONTROL-CB1ACC9C49E8 the file input takes several .ics, .vcf and .csv files, lists what each holds and says which could not be read",
+   "note": "The named it covers what the input does (multiple, accept, the three formats, per-file errors, adding to the list). Defect: the input kept its value, so choosing the same file again after removing it fired no change event and nothing happened."
+  },
+  {
+   "id": "CONTROL-013A54E2CADC",
+   "status": "covered",
+   "it": "CONTROL-013A54E2CADC the “What is in this file” select on a CSV decides which list its rows join, file by file",
+   "note": "aria-label 'What is in this file', four options, only on CSV rows; two files given two different non-default targets, the third left alone; tallies and the prepareImport payload follow. Contacts target in 'a CSV marked as contacts is read as people, with their email'."
+  },
+  {
+   "id": "CONTROL-E29B38087FE8",
+   "status": "covered",
+   "it": "CONTROL-E29B38087FE8 Remove takes that one file off the list and out of the tallies",
+   "note": "Removes only that row (the second of two), tallies follow; removing the last hides Ready to import. Not a write, so no confirmation is needed. Minor a11y: every row's button is named just 'Remove', without the file name."
+  },
+  {
+   "id": "CONTROL-056864238947",
+   "status": "defect",
+   "it": "CONTROL-056864238947 Review asks the server about exactly what was parsed, shows a refusal in place, and opens the review once it answers",
+   "note": "The answered paths are covered by the named it (exact payload, refusal shown in place with files kept, review opens). Defect: a prepareImport call that THROWS showed nothing in place."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "'Another app?' opens the wizard as Cozi and records the import as Cozi.",
+   "evidence": "migrate-wizard.tsx: onClick={() => { setSource(competitorByKey('cozi')!); setStep('upload'); }}. The upload step then renders 'Export from Cozi' with Cozi's four steps, the summary says 'Imported from Cozi into your family.', and source:'cozi' goes to prepareImport/commitImport, which writes it to audit_logs.metadata.source (shown as 'Cozi' under Recent imports)."
+  },
+  {
+   "summary": "A Review or Import whose server call throws (connection lost, deploy mid-request) shows no message in place, and the Import retry is not recognised as the same save.",
+   "evidence": "loadReview/runImport await prepareImport/commitImport inside start(async …) with no try/catch. With prepareImport/commitImport rejecting, no role=alert is rendered (the rejection is unhandled; in the browser it goes to the route error page, which remounts the wizard and loses the parsed files and submissionRef, although the comment on submissionRef says the id is 'held across a retry whose answer never arrived')."
+  },
+  {
+   "summary": "A file that was removed from the list cannot be chosen again: nothing happens.",
+   "evidence": "<input type=file … onChange={(e) => addFiles(e.target.files)} /> never clears e.target.value, and a browser fires no change event when the same path is picked twice running. Driven with a target object: value is still 'C:\\\\fakepath\\\\family.ics' after the handler."
+  },
+  {
+   "summary": "An all-day event is shown a day early (sample list and review row) for a family west of UTC.",
+   "evidence": "parseICS gives DTSTART;VALUE=DATE:20260704 the instant 2026-07-04T00:00:00.000Z, and the wizard renders fmtDate(e.startsAt, 'P') in the family's zone: with the family zone America/Los_Angeles the row reads 'Lake day7/3/2026'."
+  },
+  {
+   "summary": "A one-column notes CSV headed 'Note' imports every note with its text twice (title and body identical). Not fixed here.",
+   "evidence": "The wizard calls csvToItems(table, CSV_NAME_COLUMNS[t], ['notes','note',…]); for target 'notes' the name column and the extra column both resolve to 'Note', so prepareImport receives { name: 'Plumber comes Tuesday', extra: 'Plumber comes Tuesday' } and commitImport stores body = extra. Left alone: itemKey(name, extra) is the de-dupe identity of notes already imported, so changing it in the component would make a re-import of an old file add second copies; it needs a decision in lib/migrate, not a component edit."
+  },
+  {
+   "summary": "Minor, not fixed: competitor names, blurbs, 'transfers' chips and export steps are hard-coded English (lib/migrate/competitors.ts); 'Export from' + name and 'Imported from' + name + 'into your family.' are sentences assembled from fragments; each file row's remove button is named only 'Remove'; 'Import 1 items' / 'Review 1 items' have no singular.",
+   "evidence": "lib/migrate/competitors.ts; migrate-wizard.tsx tr('migrateWizard.exportFrom') {source?.name}; aria-label={tr('migrateWizard.remove')}; en-US 'migrateWizard.importCount': 'Import {count} items'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "'Another app?' no longer opens the wizard as Cozi: it is its own source ('other') with its own heading, export steps and summary sentence (6 new strings in all 7 catalogues).",
+   "commit": "3f47a0d21"
+  },
+  {
+   "summary": "A Review or Import whose server call throws now shows 'Could not reach Bubaly…' in place and keeps the files; the Import retry keeps its submission id.",
+   "commit": "3f47a0d21"
+  },
+  {
+   "summary": "The file input is emptied after every pick, so a file removed from the list can be chosen again.",
+   "commit": "3f47a0d21"
+  },
+  {
+   "summary": "An all-day event shows the day the export gave it (sample list and review row) in every family zone.",
+   "commit": "3f47a0d21"
+  }
+ ],
+ "notes": "tests_passed is the count after the fix commit (21 in the test-only commit 8cfe1dd10, 5 added with the fixes; each of the 5 failed against the unfixed component). Follow-up outside this component: app/(app)/dashboard/migrate/page.tsx Recent imports prints the raw source key, so an 'Another app' import now reads 'other' there (it read 'Cozi' before); it should map 'other' to dashboardMigrate.anImport. The notes-CSV title/body duplication is recorded but not fixed (see defects)."
+}

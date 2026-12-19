@@ -1,0 +1,34 @@
+{
+ "file": "components/family/memory-timeline.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "dead_code": true,
+ "controls": [
+  {
+   "id": "CONTROL-C656B234144C",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-A7A4CEB794BE",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-1E342D6E8533",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-24EF24248C6F",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  }
+ ],
+ "defects": []
+}

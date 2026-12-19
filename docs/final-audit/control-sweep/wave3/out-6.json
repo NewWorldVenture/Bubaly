@@ -1,0 +1,276 @@
+{
+ "file": "components/modules/sports-module.tsx",
+ "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+ "tests_passed": 41,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DA845F068581",
+   "status": "covered",
+   "it": "CONTROL-DA845F068581 the header Add Event button opens the add-event dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6C669A081EBC",
+   "status": "covered",
+   "it": "CONTROL-6C669A081EBC each tab shows its own sections, and Overview shows them all",
+   "note": "All four tabs driven; see defect on missing tab semantics."
+  },
+  {
+   "id": "CONTROL-BCEB11F0E12E",
+   "status": "covered",
+   "it": "CONTROL-BCEB11F0E12E the \"View full schedule\" link in the card header switches to the Schedule tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D70090FCCD3B",
+   "status": "covered",
+   "it": "CONTROL-D70090FCCD3B with no events, the empty state says so and its Add Event button opens the add-event dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-78234F2BD75D",
+   "status": "covered",
+   "it": "CONTROL-78234F2BD75D the row button, named for the event, deletes that event once confirmed and reports a refusal",
+   "note": "The handler-less \"more options\" button is now the row delete button (Trash2, aria-label Delete “<title>”?); covered as that."
+  },
+  {
+   "id": "CONTROL-3C50493AADF7",
+   "status": "covered",
+   "it": "CONTROL-3C50493AADF7 the \"View full schedule\" link under the table switches to the Schedule tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-492D65AE3C3B",
+   "status": "covered",
+   "it": "CONTROL-492D65AE3C3B the Add Team button in the My Teams header opens the add-team dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11C5FD3C6A33",
+   "status": "covered",
+   "it": "CONTROL-11C5FD3C6A33 with no teams, the empty state says so and its Add Team button opens the add-team dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F0C224A20F45",
+   "status": "covered",
+   "it": "CONTROL-F0C224A20F45 the Add Result button in the Recent Results header opens the log-result dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6EC4F419D26D",
+   "status": "covered",
+   "it": "CONTROL-6EC4F419D26D with no results, the empty state says so and its Add Result button opens the log-result dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1A097B5CB3C",
+   "status": "covered",
+   "it": "CONTROL-A1A097B5CB3C \"View schedule\" above the upcoming games switches to the Schedule tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A76BF778496B",
+   "status": "covered",
+   "it": "CONTROL-A76BF778496B \"View all\" above the standings switches to the Standings tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-17D4D01F5180",
+   "status": "covered",
+   "it": "CONTROL-17D4D01F5180 the four quick actions open the event, team and result dialogs and the Schedule tab",
+   "note": "One mapped button, four quick actions; all four driven."
+  },
+  {
+   "id": "CONTROL-B182B6000DBF",
+   "status": "covered",
+   "it": "CONTROL-B182B6000DBF Ask AI opens the sports assistant, sends the question typed, and shows the answer or the error",
+   "note": "The plain Button is now <AiInsight kind=\"sports\" label=\"Ask AI\">; the real AiInsight is rendered and driven, fetch mocked. See defect on its accessible name."
+  },
+  {
+   "id": "CONTROL-E1DB75AF2963",
+   "status": "covered",
+   "it": "CONTROL-E1DB75AF2963 closing the dialog takes it off the screen and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A58B776816B8",
+   "status": "covered",
+   "it": "CONTROL-A58B776816B8 the Title typed is the event saved and the name on its row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AEA3B507E04A",
+   "status": "covered",
+   "it": "CONTROL-AEA3B507E04A the Type picked is saved and shown on the row, and a tournament counts as an upcoming game",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-72F19F1748D1",
+   "status": "covered",
+   "it": "CONTROL-72F19F1748D1 the Sport typed is saved and shown on the row with its emoji",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8B6B08EC5150",
+   "status": "covered",
+   "it": "CONTROL-8B6B08EC5150 the Team Name typed is saved and shown under the event title",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9E72C95E73AE",
+   "status": "covered",
+   "it": "CONTROL-9E72C95E73AE the Athlete picked from the family is saved and shown on the row",
+   "note": "Blank option is the hardcoded English \"All\" (see i18n defect)."
+  },
+  {
+   "id": "CONTROL-66691230D5C7",
+   "status": "covered",
+   "it": "CONTROL-66691230D5C7 the Date & Time entered is a time on the family clock, saved as that instant and shown as entered",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1481E873F0D6",
+   "status": "covered",
+   "it": "CONTROL-1481E873F0D6 the Location typed is saved and shown on the row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-478F979B22D1",
+   "status": "covered",
+   "it": "CONTROL-478F979B22D1 Add Event is disabled until a title and a time are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+   "note": "Not a form submit: a type=button with onClick inside a div (no <form>), so the type===submit check does not apply; disabled, pending, failure and success states asserted."
+  },
+  {
+   "id": "CONTROL-AAF7C681DDCB",
+   "status": "covered",
+   "it": "CONTROL-AAF7C681DDCB closing the dialog takes it off the screen and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6D64E0C9F66",
+   "status": "covered",
+   "it": "CONTROL-A6D64E0C9F66 the Sport typed is saved and shown on the team line with its emoji",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5FF07BE2F791",
+   "status": "covered",
+   "it": "CONTROL-5FF07BE2F791 the Team Name typed is the team saved, active, and listed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9ED021C656C7",
+   "status": "covered",
+   "it": "CONTROL-9ED021C656C7 the Season typed is saved and shown on the team line",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FDC46F497EB8",
+   "status": "covered",
+   "it": "CONTROL-FDC46F497EB8 the Coach typed is saved and shown beside the team record",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DA0BC942A48E",
+   "status": "covered",
+   "it": "CONTROL-DA0BC942A48E the Athlete picked from the family is saved and named on the team line",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C659905B1D0E",
+   "status": "covered",
+   "it": "CONTROL-C659905B1D0E Add Team is disabled until a sport and a name are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+   "note": "Not a form submit (type=button onClick, no <form>); disabled, pending, failure and success states asserted."
+  },
+  {
+   "id": "CONTROL-E1D792AC149E",
+   "status": "covered",
+   "it": "CONTROL-E1D792AC149E closing the dialog takes it off the screen and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7AE9E5D7A159",
+   "status": "covered",
+   "it": "CONTROL-7AE9E5D7A159 the Team picked from the active teams is the team the result and the standings count for",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F7A93CB14850",
+   "status": "covered",
+   "it": "CONTROL-F7A93CB14850 the Opponent typed is saved and named on the result line",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DF9A1B7AAD0F",
+   "status": "covered",
+   "it": "CONTROL-DF9A1B7AAD0F Our Score entered is saved as a number and shown first in the score",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9AE39C4E60A5",
+   "status": "covered",
+   "it": "CONTROL-9AE39C4E60A5 Their Score entered is saved as a number and shown second in the score",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EE3C4D8D9212",
+   "status": "covered",
+   "it": "CONTROL-EE3C4D8D9212 the Date picked is saved as that calendar day and shown as that day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3EFB5B4162FB",
+   "status": "covered",
+   "it": "CONTROL-3EFB5B4162FB the Result picked is saved, badged on the result line and counted in the standings",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC67716CA95C",
+   "status": "defect",
+   "it": "CONTROL-BC67716CA95C the Notes typed are saved with the result",
+   "note": "The it types into the field and asserts the saved row, but the note is never shown anywhere on the screen, so the screen effect cannot be asserted. Recorded as a defect."
+  },
+  {
+   "id": "CONTROL-9050792F14E9",
+   "status": "covered",
+   "it": "CONTROL-9050792F14E9 Log Result is disabled until a team, an opponent and a date are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+   "note": "Not a form submit (type=button onClick, no <form>); disabled, pending, failure and success states asserted."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Schedule tab and every \"View full schedule\" link show at most five upcoming events; a sixth or later event, and any past event, cannot be seen or deleted anywhere.",
+   "evidence": "components/modules/sports-module.tsx: `const upcoming = useMemo(() => events.filter((e) => e.starts_at >= now).slice(0, 5), ...)` is the only list the events table renders, on Overview and on the Schedule tab alike. saveEvent toasts 'Event added!' for an event dated in the past or beyond the fifth, and the row never appears."
+  },
+  {
+   "summary": "The \"Upcoming Events\" stat is captioned \"Next 14 days\" but counts any future event, capped at 5.",
+   "evidence": "Stats grid: `{ label: tr('sports.upcomingEvents'), value: upcoming.length, sub: tr('familySports.next14Days') }`; `upcoming` has no 14-day bound and is sliced to 5."
+  },
+  {
+   "summary": "Game-result Notes are write-only: saved to game_results.notes and shown nowhere.",
+   "evidence": "saveGameResult inserts `notes: gameForm.notes || null`; neither the Recent Results card nor any other part of the component reads `r.notes`. Test CONTROL-BC67716CA95C can only assert the row."
+  },
+  {
+   "summary": "The tab bar has no tab semantics or selected state: four plain buttons whose active tab is conveyed by a CSS class only.",
+   "evidence": "`<button key={t} onClick={() => setTab(t)} className={cn('tab-item', tab === t ? 'tab-item-active' : 'tab-item-inactive')}>` has no role=tab/tablist, aria-selected, aria-pressed or aria-current; they also lack type=\"button\"."
+  },
+  {
+   "summary": "The sidebar \"Ask AI\" button's accessible name does not contain its visible label.",
+   "evidence": "components/ai/ai-insight.tsx sets `aria-label={meta.label}` ('AI sports coach') on a button whose visible text is the `label` prop ('Ask AI'): a WCAG 2.5.3 Label in Name failure, so a voice user saying 'click Ask AI' misses it. The header icon-only instance carries the same name."
+  },
+  {
+   "summary": "Untranslated text in an otherwise translated component.",
+   "evidence": "Hardcoded English: save buttons `{saving ? 'Saving…' : 'Add Event'}` / 'Add Team' / 'Log Result'; the event Athlete blank option `<option value=\"\">All</option>`; 'Coach: {team.coach}'; 'Unknown' and 'Sports' fallbacks; result options built with charAt(0).toUpperCase(); event Type options and the row badge show raw enum values ('game', 'tryout'). AiInsight: 'Thinking…', 'Generate', 'Regenerate'."
+  },
+  {
+   "summary": "The three dialogs are not forms: Enter in a field does nothing, and the save buttons are type=button.",
+   "evidence": "Each Modal wraps a `<div className=\"space-y-4\">` with `<Button onClick={saveEvent}>`; there is no <form onSubmit>, so the keyboard cannot submit from a field."
+  },
+  {
+   "summary": "Result is independent of the scores and defaults to Win, so a 1-4 game is logged and counted in the standings as a win unless the member changes the select; blank scores are saved as 0-0.",
+   "evidence": "gameForm initial `result: 'win'`; saveGameResult writes `result: gameForm.result` and `our_score: gameForm.our_score ? Number(...) : 0` with no cross-check; standings count g.result only."
+  }
+ ]
+}

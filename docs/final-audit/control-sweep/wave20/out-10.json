@@ -1,0 +1,9 @@
+{"file":"components/marketing/legal.tsx","test":"tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts","tests_passed":6,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-CEB01E3ABEA7","status":"covered","it":"CONTROL-CEB01E3ABEA7 the On this page summary is the toggle of a collapsed phone menu, named in the reader language","note":"Native <details>/<summary> with no handler (line 72); toggling is browser-native, so the test asserts the summary is the details' first child (its toggle), details starts collapsed, lg:hidden, named 'On this page' / German in de-DE, chevron aria-hidden, coarse touch target, and absent for a one-section document."},
+{"id":"CONTROL-2AEB8B9EE5A0","status":"covered","it":"CONTROL-2AEB8B9EE5A0 each phone menu link jumps to its own section, in document order, named by that section heading","note":"Line 77. Each link located by its translated heading; href #id matches the rendered <section id> whose h2 is that heading."},
+{"id":"CONTROL-7D74515F888B","status":"covered","it":"CONTROL-7D74515F888B each desktop sidebar link jumps to its own section, named by that section heading","note":"Line 96. Rendered in fr-FR; distinct links lead to distinct sections."},
+{"id":"CONTROL-3668C5A799EC","status":"covered","it":"CONTROL-3668C5A799EC the support email link opens a mail to support, inside the translated question line","note":"Line 133. mailto:support@bubaly.com, placed inside the interpolated question line."},
+{"id":"CONTROL-A96A6A5D4A6D","status":"covered","it":"CONTROL-A96A6A5D4A6D the contact page link goes to /contact and is named in the reader language","note":"Line 136. Checked in all 7 real catalogues: link named by legal.contactPage, href /contact, no raw placeholder left; /contact page exists."}
+],
+"defects":[]}

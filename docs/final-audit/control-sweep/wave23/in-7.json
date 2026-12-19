@@ -1,0 +1,20 @@
+{
+ "file": "components/sync/provider-controls.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D700B6379039",
+   "desc": "button at line 43",
+   "then": "    <div className=\"space-y-3\">\n      <div className=\"flex flex-wrap gap-2\">\n        <button\n          onClick={syncNow}\n          disabled={busy}\n          className=\"inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg shadow-glow transition hover:opacity-90 disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-04293D5189DE",
+   "desc": "form at line 50",
+   "then": "          <RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} /> {busy ? 'Syncing\u2026' : 'Sync now'}\n        </button>\n        <form action={`/api/sync/${provider}/disconnect`} method=\"post\">\n          <button\n            type=\"submit\"\n            className=\"inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-0F571B368CDC",
+   "desc": "button at line 51",
+   "then": "        </button>\n        <form action={`/api/sync/${provider}/disconnect`} method=\"post\">\n          <button\n            type=\"submit\"\n            className=\"inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated\"\n          >"
+  }
+ ]
+}

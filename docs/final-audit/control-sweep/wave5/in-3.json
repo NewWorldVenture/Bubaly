@@ -1,0 +1,145 @@
+{
+ "file": "components/modules/insurance-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C538D4BA6D2F",
+   "desc": "ErrorState at line 70",
+   "then": "\n  if (policies.loading) return <SkeletonList />;\n  if (policies.error) return <ErrorState message={tr('insuranceModule.couldNotLoadInsurancePolicies')} onRetry={policies.refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-7FAAC7E5366B",
+   "desc": "Button at line 77",
+   "then": "        title={tr('insurance.insuranceHub')}\n        description={tr('insuranceModule.everyHouseholdPolicyInOne')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"insurance\" iconOnly /><Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('insurance.addPolicy')}</Button></div>}\n      />\n\n      {policies.data.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-862898E308C2",
+   "desc": "button at line 152",
+   "then": "            const covers = memberName(p.member_id);\n            return (\n              <button\n                key={p.id}\n                onClick={() => setSelected(p)}\n                className=\"flex items-center gap-4 rounded-2xl border border-border bg-surface/40 p-4 text-left transition hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-4AEF5AF07847",
+   "desc": "PolicyForm at line 182",
+   "then": "\n      {addOpen && (\n        <PolicyForm\n          familyId={familyId} userId={userId} members={members}\n          onClose={() => setAddOpen(false)}\n          onSaved={() => { setAddOpen(false); success(tr('insuranceModule.policyAdded')); }}"
+  },
+  {
+   "id": "CONTROL-E203135AF3D2",
+   "desc": "PolicyDetail at line 190",
+   "then": "\n      {selected && (\n        <PolicyDetail\n          policy={selected}\n          coversName={memberName(selected.member_id)}\n          onClose={() => setSelected(null)}"
+  },
+  {
+   "id": "CONTROL-484BAA1DDCCA",
+   "desc": "Modal at line 239",
+   "then": "\n  return (\n    <Modal open title={tr('insurance.addAPolicy')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.type')}>{(id) => <Select id={id} name=\"policy_type\" defaultValue=\"auto\">{POLICY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.emoji} {t.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-49440E6AD6BC",
+   "desc": "form at line 240",
+   "then": "  return (\n    <Modal open title={tr('insurance.addAPolicy')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.type')}>{(id) => <Select id={id} name=\"policy_type\" defaultValue=\"auto\">{POLICY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.emoji} {t.label}</option>)}</Select>}</Field>\n          <Field label={tr('insurance.insurer')} required>{(id) => <Input id={id} name=\"insurer\" autoFocus placeholder={tr('insurance.stateFarm')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-6ABC8B571A8B",
+   "desc": "Select at line 242",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.type')}>{(id) => <Select id={id} name=\"policy_type\" defaultValue=\"auto\">{POLICY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.emoji} {t.label}</option>)}</Select>}</Field>\n          <Field label={tr('insurance.insurer')} required>{(id) => <Input id={id} name=\"insurer\" autoFocus placeholder={tr('insurance.stateFarm')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-97D483168A6B",
+   "desc": "Input at line 243",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.type')}>{(id) => <Select id={id} name=\"policy_type\" defaultValue=\"auto\">{POLICY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.emoji} {t.label}</option>)}</Select>}</Field>\n          <Field label={tr('insurance.insurer')} required>{(id) => <Input id={id} name=\"insurer\" autoFocus placeholder={tr('insurance.stateFarm')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.policyNumber')}>{(id) => <Input id={id} name=\"policy_number\" placeholder={tr('insurance.optional')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-904387541EDC",
+   "desc": "Input at line 246",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.policyNumber')}>{(id) => <Input id={id} name=\"policy_number\" placeholder={tr('insurance.optional')} />}</Field>\n          <Field label={tr('insurance.covers')}>{(id) => <Select id={id} name=\"member_id\" defaultValue=\"\"><option value=\"\">{tr('insurance.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-7894AD42167C",
+   "desc": "Select at line 247",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.policyNumber')}>{(id) => <Input id={id} name=\"policy_number\" placeholder={tr('insurance.optional')} />}</Field>\n          <Field label={tr('insurance.covers')}>{(id) => <Select id={id} name=\"member_id\" defaultValue=\"\"><option value=\"\">{tr('insurance.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.premium')}>{(id) => <Input id={id} name=\"premium_amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"150\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-4DACF27AC4BF",
+   "desc": "Input at line 250",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.premium')}>{(id) => <Input id={id} name=\"premium_amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"150\" />}</Field>\n          <Field label={tr('insurance.billed')}>{(id) => <Select id={id} name=\"premium_frequency\" defaultValue=\"monthly\">{PREMIUM_FREQUENCIES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-09A1A84E27E8",
+   "desc": "Select at line 251",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.premium')}>{(id) => <Input id={id} name=\"premium_amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"150\" />}</Field>\n          <Field label={tr('insurance.billed')}>{(id) => <Select id={id} name=\"premium_frequency\" defaultValue=\"monthly\">{PREMIUM_FREQUENCIES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.coverageAmount')}>{(id) => <Input id={id} name=\"coverage_amount\" type=\"number\" step=\"1\" min=\"0\" placeholder=\"250000\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-72202CC7970D",
+   "desc": "Input at line 254",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.coverageAmount')}>{(id) => <Input id={id} name=\"coverage_amount\" type=\"number\" step=\"1\" min=\"0\" placeholder=\"250000\" />}</Field>\n          <Field label={tr('insurance.deductible')}>{(id) => <Input id={id} name=\"deductible\" type=\"number\" step=\"1\" min=\"0\" placeholder=\"1000\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-7124D5621A5E",
+   "desc": "Input at line 255",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.coverageAmount')}>{(id) => <Input id={id} name=\"coverage_amount\" type=\"number\" step=\"1\" min=\"0\" placeholder=\"250000\" />}</Field>\n          <Field label={tr('insurance.deductible')}>{(id) => <Input id={id} name=\"deductible\" type=\"number\" step=\"1\" min=\"0\" placeholder=\"1000\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.effectiveDate')}>{(id) => <Input id={id} name=\"effective_date\" type=\"date\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-8B8DB130D1C1",
+   "desc": "Input at line 258",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.effectiveDate')}>{(id) => <Input id={id} name=\"effective_date\" type=\"date\" />}</Field>\n          <Field label={tr('insurance.renewalDate')} hint={tr('insuranceModule.powersRenewalReminders')}>{(id) => <Input id={id} name=\"renewal_date\" type=\"date\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-12B41B72CC90",
+   "desc": "Input at line 259",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.effectiveDate')}>{(id) => <Input id={id} name=\"effective_date\" type=\"date\" />}</Field>\n          <Field label={tr('insurance.renewalDate')} hint={tr('insuranceModule.powersRenewalReminders')}>{(id) => <Input id={id} name=\"renewal_date\" type=\"date\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.agentName')}>{(id) => <Input id={id} name=\"agent_name\" placeholder={tr('insurance.optional')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-4651CCA5C599",
+   "desc": "Input at line 262",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.agentName')}>{(id) => <Input id={id} name=\"agent_name\" placeholder={tr('insurance.optional')} />}</Field>\n          <Field label={tr('insurance.agentPhone')}>{(id) => <Input id={id} name=\"agent_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={tr('insurance.claimsPhone')}>{(id) => <Input id={id} name=\"claim_phone\" type=\"tel\" placeholder={tr('insurance.optional')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-395D4DAE0965",
+   "desc": "Input at line 263",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('insurance.agentName')}>{(id) => <Input id={id} name=\"agent_name\" placeholder={tr('insurance.optional')} />}</Field>\n          <Field label={tr('insurance.agentPhone')}>{(id) => <Input id={id} name=\"agent_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={tr('insurance.claimsPhone')}>{(id) => <Input id={id} name=\"claim_phone\" type=\"tel\" placeholder={tr('insurance.optional')} />}</Field>\n        <Field label={tr('insurance.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={tr('insurance.coverageDetailsRiders')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-07369196F7AD",
+   "desc": "Input at line 265",
+   "then": "          <Field label={tr('insurance.agentPhone')}>{(id) => <Input id={id} name=\"agent_phone\" type=\"tel\" placeholder=\"(555) 000-0000\" />}</Field>\n        </div>\n        <Field label={tr('insurance.claimsPhone')}>{(id) => <Input id={id} name=\"claim_phone\" type=\"tel\" placeholder={tr('insurance.optional')} />}</Field>\n        <Field label={tr('insurance.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={tr('insurance.coverageDetailsRiders')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('insurance.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-AA921A33A754",
+   "desc": "Textarea at line 266",
+   "then": "        </div>\n        <Field label={tr('insurance.claimsPhone')}>{(id) => <Input id={id} name=\"claim_phone\" type=\"tel\" placeholder={tr('insurance.optional')} />}</Field>\n        <Field label={tr('insurance.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={tr('insurance.coverageDetailsRiders')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('insurance.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('insurance.addPolicy')}</Button>"
+  },
+  {
+   "id": "CONTROL-43E35F2C57CB",
+   "desc": "Button at line 268",
+   "then": "        <Field label={tr('insurance.notes')}>{(id) => <Textarea id={id} name=\"notes\" placeholder={tr('insurance.coverageDetailsRiders')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('insurance.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('insurance.addPolicy')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-9A825130E20B",
+   "desc": "Button at line 269",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('insurance.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('insurance.addPolicy')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-83E78B581E1B",
+   "desc": "Modal at line 296",
+   "then": "\n  return (\n    <Modal open title={`${meta.label} insurance`} onClose={onClose}>\n      <div className=\"space-y-5\">\n        <div className=\"flex items-center gap-4\">\n          <span className=\"grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-brand/10 text-4xl\">{meta.emoji}</span>"
+  },
+  {
+   "id": "CONTROL-CE9FA44D4E7F",
+   "desc": "a at line 325",
+   "then": "                <ShieldCheck className=\"h-4 w-4 text-brand-text\" />\n                <span>{policy.agent_name || 'Agent'}</span>\n                {policy.agent_phone && <a href={`tel:${policy.agent_phone}`} className=\"ml-auto inline-flex items-center gap-1 text-brand-text\"><Phone className=\"h-3.5 w-3.5\" /> {policy.agent_phone}</a>}\n              </div>\n            )}\n            {policy.claim_phone && ("
+  },
+  {
+   "id": "CONTROL-5612F5B57564",
+   "desc": "a at line 332",
+   "then": "                <AlertTriangle className=\"h-4 w-4 text-amber-300\" />\n                <span>{tr('insurance.claims')}</span>\n                <a href={`tel:${policy.claim_phone}`} className=\"ml-auto inline-flex items-center gap-1 text-brand-text\"><Phone className=\"h-3.5 w-3.5\" /> {policy.claim_phone}</a>\n              </div>\n            )}\n          </div>"
+  },
+  {
+   "id": "CONTROL-FFC3271E5D41",
+   "desc": "Button at line 341",
+   "then": "\n        <div className=\"flex justify-between border-t border-border pt-3\">\n          <Button variant=\"ghost\" onClick={onRemove} className=\"text-rose-400 hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /> {tr('insurance.remove')}</Button>\n          <Button variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('insurance.close')}</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-DD3D57AB7769",
+   "desc": "Button at line 342",
+   "then": "        <div className=\"flex justify-between border-t border-border pt-3\">\n          <Button variant=\"ghost\" onClick={onRemove} className=\"text-rose-400 hover:text-rose-300\"><Trash2 className=\"h-4 w-4\" /> {tr('insurance.remove')}</Button>\n          <Button variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('insurance.close')}</Button>\n        </div>\n      </div>\n    </Modal>"
+  }
+ ]
+}

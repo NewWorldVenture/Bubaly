@@ -1,0 +1,36 @@
+{
+ "file": "components/finance/payments-view.tsx",
+ "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+ "tests_passed": 2,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2201592084D7",
+   "status": "covered",
+   "it": "CONTROL-2201592084D7 the type filter buttons narrow the list to income, expense or transfer, and All brings every row back",
+   "note": "Now at line 156-158. Each of the four buttons clicked; list narrows to that type, selected style moves, tiles stay on the month. Labels are the raw untranslated keys and there is no aria-pressed (recorded as a minor defect, not fixed)."
+  },
+  {
+   "id": "CONTROL-162B92E83533",
+   "status": "defect",
+   "it": "CONTROL-162B92E83533 typing in the search box narrows the list by name or category, case-insensitively, and says when nothing matches",
+   "note": "Now at line 163. Name/category search, case-insensitivity, combination with a filter and the no-match empty state are covered. Defect: the search ignores the merchant, which is the name the row actually shows (t.merchant || t.name)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Payments search does not match the merchant, the name each row displays",
+   "evidence": "components/finance/payments-view.tsx:83 filters on t.name and t.category only, while line 195 renders {t.merchant || t.name}. A row shown as 'Bean There' (merchant) with name 'Coffee' disappears when the user searches 'Bean'."
+  },
+  {
+   "summary": "Filter buttons render untranslated English keys and expose no selected state",
+   "evidence": "components/finance/payments-view.tsx:157-158 renders {f} ('all','income','expense','transfer') with CSS capitalize and no tr() call, and no aria-pressed; the EmptyState descriptions at line 171 are also hard-coded English. Minor/hard-coded English, not fixed."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Payments search does not match the merchant, the name each row displays",
+   "commit": "b4692bb2a4f9c2510848a85544dbdc641d2786f9"
+  }
+ ]
+}

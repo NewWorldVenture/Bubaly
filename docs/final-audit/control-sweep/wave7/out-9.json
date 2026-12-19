@@ -1,0 +1,146 @@
+{
+ "file": "components/vacations/vacations-list.tsx",
+ "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+ "tests_passed": 25,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4D1A8C26EC60",
+   "status": "covered",
+   "it": "CONTROL-4D1A8C26EC60 the Calendar link goes to the trip calendar",
+   "note": "Now a ButtonLink (a link, not a link around a button); href and accessible name asserted."
+  },
+  {
+   "id": "CONTROL-1F5475E54EE3",
+   "status": "unmapped",
+   "it": "",
+   "note": "The Button nested inside the Calendar Link no longer exists: the pair became one ButtonLink (A11Y-001). The link is covered under CONTROL-4D1A8C26EC60, which also asserts no button is nested in it."
+  },
+  {
+   "id": "CONTROL-619C6C709DE3",
+   "status": "covered",
+   "it": "CONTROL-619C6C709DE3 the New trip button opens an empty New trip dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-03D75FD281B9",
+   "status": "covered",
+   "it": "CONTROL-03D75FD281B9 the hero card links to the next trip and shows its place, countdown and readiness",
+   "note": "\"Next trip\"/\"Current trip\" are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-26FE91730827",
+   "status": "covered",
+   "it": "CONTROL-26FE91730827 a failed read shows the error, not \"No trips yet\", and Try again re-reads trips, travellers and scores",
+   "note": "Retry clicked; all three lists re-read and the screen heals."
+  },
+  {
+   "id": "CONTROL-BED2E049F82A",
+   "status": "covered",
+   "it": "CONTROL-BED2E049F82A each trip card links to its own trip and shows its status, travellers and readiness",
+   "note": "Two cards with different hrefs. \"Readiness\", \"No dates\" and kind labels are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-76C1AD3E7954",
+   "status": "covered",
+   "it": "CONTROL-76C1AD3E7954 closing the dialog (Escape, the X, the backdrop) removes it and saves nothing",
+   "note": "The Modal's own onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-C17C8E1C1019",
+   "status": "covered",
+   "it": "CONTROL-C17C8E1C1019 submitting the form creates the trip for this family and member, says so, closes the dialog and opens the new trip",
+   "note": "Row, toast, dialog closed and router.push asserted; a refused save is covered by a separate it."
+  },
+  {
+   "id": "CONTROL-CA1A50366113",
+   "status": "covered",
+   "it": "CONTROL-CA1A50366113 the Trip name box is required, is trimmed on save, and a name of only spaces is refused",
+   "note": "Controlled field with no name attribute: located by its label and driven through onChange."
+  },
+  {
+   "id": "CONTROL-A2C6E3543BC8",
+   "status": "defect",
+   "it": "CONTROL-A2C6E3543BC8 the Type list offers every kind of trip and the one picked is saved",
+   "note": "The pick is saved (covered by the named it), but Type \"International\" saved is_international=false. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-4793CFC20413",
+   "status": "covered",
+   "it": "CONTROL-4793CFC20413 the Destination box is saved trimmed, and left empty it saves none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-52EB6A4343D6",
+   "status": "covered",
+   "it": "CONTROL-52EB6A4343D6 the Start date picker saves the day picked, and none when left empty",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E720E1F0250",
+   "status": "defect",
+   "it": "CONTROL-2E720E1F0250 the End date picker saves the day picked alongside the start",
+   "note": "The day is saved (covered by the named it), but an end date before the start was accepted and stored. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-A46AEF356571",
+   "status": "covered",
+   "it": "CONTROL-A46AEF356571 the Budget box takes dollars and cents and saves whole cents, or none when empty",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-263DA967D23E",
+   "status": "covered",
+   "it": "CONTROL-263DA967D23E the International label wraps its tick box, so its words name the box and a tap on them ticks it",
+   "note": "A label, not a control of its own: asserts it wraps exactly the tick box and reads \"International\"."
+  },
+  {
+   "id": "CONTROL-1675FBCFE545",
+   "status": "covered",
+   "it": "CONTROL-1675FBCFE545 the International tick box is saved ticked, and can be unticked again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-260333221816",
+   "status": "covered",
+   "it": "CONTROL-260333221816 the Notes box is saved trimmed as the trip description, and none when empty",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0A9C8FFBDF3",
+   "status": "covered",
+   "it": "CONTROL-E0A9C8FFBDF3 Cancel closes the dialog without saving, and a reopened dialog is blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1A24EFD5E7B6",
+   "status": "covered",
+   "it": "CONTROL-1A24EFD5E7B6 Create trip is the form's submit button, shows it is working while the save runs, and a second Enter does not save twice",
+   "note": "type=submit asserted; pending/disabled state and the re-entrance guard observed mid-save."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A new trip whose Type is \"International\" was saved with is_international=false unless the separate International box was also ticked.",
+   "evidence": "components/vacations/vacations-list.tsx create(): `is_international: form.is_international`, and the Type select only set `kind`. lib/services/trips/index.ts uses `input.isInternational ?? input.kind === 'international'`; is_international drives the passport check (app/api/vacations/ai/route.ts:113, lib/services/trips/index.ts:720) and the packing suggestions."
+  },
+  {
+   "summary": "The New trip dialog accepted an end date before the start date and stored it.",
+   "evidence": "create() inserted start_date/end_date with no comparison and the table has no check (supabase/migrations/0070_vacations.sql). isOver() reads the end date, so such a future trip is 'finished' at once, never the Next trip, and dateRange() gives it no days. trips-module.tsx already refuses this with tripsModule.endDateBeforeStart."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed: text only).",
+   "evidence": "'Current trip' / 'Next trip', 'No dates', 'Readiness', the empty-state description \"Create your first vacation — or let the AI builder plan one for you.\", and the VACATION_KINDS labels in the Type list and on cards are literals, not catalogue keys."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Picking the International type ticks and locks the International box, so the trip is saved as international.",
+   "commit": "8e3e76872"
+  },
+  {
+   "summary": "An end date before the start date is refused with the existing translated message (tripsModule.endDateBeforeStart); nothing is saved and the dialog stays.",
+   "commit": "8e3e76872"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "file": "components/admin/document-row-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6AF405BB1374",
+   "desc": "button at line 38",
+   "then": "  return (\n    <div className=\"flex items-center gap-1\">\n      <button onClick={view} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text disabled:opacity-50\" aria-label={t('documentRowActions.viewDocument')} title={t('documentRowActions.view')}>\n        <ExternalLink className=\"h-4 w-4\" />\n      </button>\n      <button onClick={remove} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={t('documentRowActions.deleteDocument')} title={t('documentRowActions.delete')}>"
+  },
+  {
+   "id": "CONTROL-B86173766E1C",
+   "desc": "ExternalLink at line 39",
+   "then": "    <div className=\"flex items-center gap-1\">\n      <button onClick={view} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text disabled:opacity-50\" aria-label={t('documentRowActions.viewDocument')} title={t('documentRowActions.view')}>\n        <ExternalLink className=\"h-4 w-4\" />\n      </button>\n      <button onClick={remove} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={t('documentRowActions.deleteDocument')} title={t('documentRowActions.delete')}>\n        <Trash2 className=\"h-4 w-4\" />"
+  },
+  {
+   "id": "CONTROL-4ECB82ADE868",
+   "desc": "button at line 41",
+   "then": "        <ExternalLink className=\"h-4 w-4\" />\n      </button>\n      <button onClick={remove} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={t('documentRowActions.deleteDocument')} title={t('documentRowActions.delete')}>\n        <Trash2 className=\"h-4 w-4\" />\n      </button>\n    </div>"
+  }
+ ]
+}

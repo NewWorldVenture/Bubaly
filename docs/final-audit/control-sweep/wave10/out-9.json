@@ -1,0 +1,124 @@
+{
+  "file": "components/modules/security-module.tsx",
+  "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+  "tests_passed": 18,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-163FECDE1039",
+      "status": "covered",
+      "it": "a read that fails says so, and Try again re-reads the log and shows it",
+      "note": "ErrorState now at line 113; retry re-reads with the component's own fetcher and the log is shown."
+    },
+    {
+      "id": "CONTROL-2454F96047A9",
+      "status": "covered",
+      "it": "Log event opens the form with an info alert at the family's current time",
+      "note": "Line 119; defaults asserted, When prefilled on the family's New York clock."
+    },
+    {
+      "id": "CONTROL-ECC2823BF771",
+      "status": "covered",
+      "it": "All, Open and Resolved each show only their events, and Open carries the open count",
+      "note": "Line 159. Tab labels are hard-coded English ('all', 'open', 'resolved') - recorded as a minor i18n defect."
+    },
+    {
+      "id": "CONTROL-33CF7A6B982D",
+      "status": "defect",
+      "it": "Resolve on an open event marks it resolved now; Reopen on a resolved one opens it again",
+      "note": "Line 181. The write is correct and a refusal is reported, but the screen does not change after a successful resolve/reopen (no re-read; table is not in the realtime publication)."
+    },
+    {
+      "id": "CONTROL-359B0000228B",
+      "status": "defect",
+      "it": "asks first, and deletes the event only when the person agrees",
+      "note": "Line 182. Asks via native confirm and deletes, but the deleted event stays on screen (no re-read)."
+    },
+    {
+      "id": "CONTROL-D7020210E2B6",
+      "status": "covered",
+      "it": "closing the dialog closes it and logs nothing",
+      "note": "Line 191; Modal's own onClose invoked, dialog gone, nothing inserted."
+    },
+    {
+      "id": "CONTROL-CA35412BB6C4",
+      "status": "defect",
+      "it": "Log it is the form's submit and saves the event for this family, then closes the form",
+      "note": "Line 192. Insert is correct, but the new event does not appear on screen; a blank title is dropped silently; an emptied When box throws instead of saying so."
+    },
+    {
+      "id": "CONTROL-5BEFD29EB94A",
+      "status": "covered",
+      "it": "the Type select saves the kind chosen",
+      "note": "Line 194; located by label, water_leak saved."
+    },
+    {
+      "id": "CONTROL-2AB77D125FD9",
+      "status": "covered",
+      "it": "the Severity select saves the severity chosen, offered by its label",
+      "note": "Line 195; located by label, critical saved."
+    },
+    {
+      "id": "CONTROL-DF6FFE96CEAB",
+      "status": "covered",
+      "it": "the Title box saves what was typed, trimmed",
+      "note": "Line 197; located by label, trimmed title saved."
+    },
+    {
+      "id": "CONTROL-7DCB7A679A75",
+      "status": "covered",
+      "it": "the When box saves the moment typed, read on the family's clock",
+      "note": "Line 198; 22:15 New York saved as 02:15Z next day in all three device zones."
+    },
+    {
+      "id": "CONTROL-207F4869D191",
+      "status": "covered",
+      "it": "the Detail box saves what was typed, trimmed",
+      "note": "Line 199; located by label, trimmed detail saved."
+    },
+    {
+      "id": "CONTROL-CFA84C530948",
+      "status": "covered",
+      "it": "Cancel closes the form and logs nothing",
+      "note": "Line 201; type=button asserted."
+    },
+    {
+      "id": "CONTROL-0A78C0ADCAFE",
+      "status": "covered",
+      "it": "Log it is pending while the save is on its way, and a second submit does not log twice",
+      "note": "Line 202; type=submit asserted in the save test, loading/disabled while held, one row only."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A logged, resolved/reopened or deleted security event does not change the screen until a reload.",
+      "evidence": "save/toggleResolved/remove never call refresh() or setData(); home_security_events is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so no realtime event re-reads the list."
+    },
+    {
+      "summary": "Log it with a blank title does nothing and says nothing.",
+      "evidence": "save(): `if (!form || !form.title.trim()) return;` with no message; the Title input is not required."
+    },
+    {
+      "summary": "Log it with the When box emptied throws a RangeError and shows nothing.",
+      "evidence": "save(): fromLocalInput('') returns undefined, so `new Date('').toISOString()` throws inside the handler; no toast, form left open."
+    },
+    {
+      "summary": "Hard-coded English on the page (minor i18n).",
+      "evidence": "'All clear', the tab labels all/open/resolved, ' · resolved' on resolved rows, the kind option labels, and severity labels from lib/home/security.ts severityMeta."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A logged, resolved/reopened or deleted security event now shows on the screen at once (re-read after each successful write).",
+      "commit": "7073a9737"
+    },
+    {
+      "summary": "Log it with a blank title now says a title is needed (securityModule.titleRequired, 7 catalogues).",
+      "commit": "7073a9737"
+    },
+    {
+      "summary": "Log it with the When box emptied now says when is needed instead of throwing a RangeError (securityModule.whenRequired, 7 catalogues).",
+      "commit": "7073a9737"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "file": "components/admin/admin-row-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C1C6F40845BD",
+   "desc": "button at line 33",
+   "then": "  return (\n    <div className=\"relative\">\n      <button\n        onClick={() => setOpen((v) => !v)}\n        disabled={isPending}\n        className=\"flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated focus-ring disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-5479DFE7DC5D",
+   "desc": "div at line 42",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-44 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {status === 'active' ? (\n              <button"
+  },
+  {
+   "id": "CONTROL-9DE98771795E",
+   "desc": "button at line 45",
+   "then": "          <div className=\"absolute right-0 top-full z-20 mt-1 w-44 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {status === 'active' ? (\n              <button\n                onClick={() => act(deactivateAdminAction)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-warning hover:bg-elevated\"\n              >"
+  },
+  {
+   "id": "CONTROL-27791EA987B1",
+   "desc": "button at line 52",
+   "then": "              </button>\n            ) : (\n              <button\n                onClick={() => act(activateAdminAction)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-success hover:bg-elevated\"\n              >"
+  },
+  {
+   "id": "CONTROL-656B65EABAF3",
+   "desc": "button at line 59",
+   "then": "              </button>\n            )}\n            <button\n              onClick={() => {\n                if (confirm(`Remove admin access for ${email}?`)) act(revokeAdminAction);\n              }}"
+  }
+ ]
+}

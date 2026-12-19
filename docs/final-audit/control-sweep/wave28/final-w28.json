@@ -1,0 +1,104 @@
+{
+ "close": [
+  [
+   "CONTROL-F02984FDBAD7",
+   "tests/the-marketing-closing-band-invites-the-visitor-to-start-a-free-trial-at-signup.test.ts"
+  ],
+  [
+   "CONTROL-2530E41400C6",
+   "tests/the-marketing-closing-band-invites-the-visitor-to-start-a-free-trial-at-signup.test.ts"
+  ],
+  [
+   "CONTROL-B71EBBD54320",
+   "tests/the-phone-list-row-shows-a-title-and-subtitle-and-is-a-labelled-button-only-when-it-can-be-tapped.test.ts"
+  ],
+  [
+   "CONTROL-16E157E2BC45",
+   "tests/the-phone-tab-bar-offers-today-calendar-chores-grocery-and-the-assistant-in-the-theme-colours.test.ts"
+  ],
+  [
+   "CONTROL-81B87A7069F7",
+   "tests/the-in-app-error-card-keeps-the-app-shell-and-offers-a-retry-and-a-way-home.test.ts"
+  ],
+  [
+   "CONTROL-116C78EC6138",
+   "tests/the-phone-button-presses-once-shows-a-spinner-while-busy-and-refuses-presses-when-disabled.test.ts"
+  ],
+  [
+   "CONTROL-F0856AEEBC8B",
+   "tests/the-lead-scores-page-recomputes-every-contacts-score-and-opens-a-lead-to-show-why-it-scored.test.ts"
+  ],
+  [
+   "CONTROL-B2B513F6D461",
+   "tests/the-lead-scores-page-recomputes-every-contacts-score-and-opens-a-lead-to-show-why-it-scored.test.ts"
+  ],
+  [
+   "CONTROL-EC4FEE4271B5",
+   "tests/the-wallet-subnav-links-every-wallet-page-and-marks-the-one-you-are-on.test.ts"
+  ],
+  [
+   "CONTROL-51B15E123BDF",
+   "tests/the-mobile-screen-frame-titles-a-page-and-refreshes-it-on-a-pull.test.ts"
+  ],
+  [
+   "CONTROL-972904023FC3",
+   "tests/the-reconnecting-screen-holds-a-saved-session-and-offers-a-device-sign-out.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-23B8E5FA8D76",
+   {
+    "test": "tests/the-in-app-error-card-keeps-the-app-shell-and-offers-a-retry-and-a-way-home.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The click-calls-reset-once assertion is real and would fail if the handler broke, but the type=button and disabled=false assertions only check the harness Button stub, which injects type 'button'; the real components/ui/button.tsx sets no type, so the test asserts a property production does not have."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The click really reaches the component's own onClick={reset}, but the type='button' and disabled=false checks only test the harness Button stub, which adds both itself; the real components/ui/button.tsx sets no type, so those two checks pass whatever AppError does."
+    }
+   }
+  ],
+  [
+   "CONTROL-77CF45C5D937",
+   {
+    "test": "tests/the-card-reveal-dialog-shows-a-childs-card-number-through-stripe-and-closes.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "Close is tested only by calling onClose on the harness Modal stub, so the real close button, Escape and scrim are never pressed; the harness never runs effect cleanups and leaves refs null, so the test never checks that closing destroys the mounted Stripe card Elements, and its 'mounted' check accepts mount(null) instead of mounting into the dialog's own boxes."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The named it exists and ran green; the Modal stub only passes through the component's real onClose, which the test calls after asserting there is exactly one dialog, then asserts zero dialogs, and the reveal chain is checked with concrete call arguments and a three-Element kind list, so nothing can pass empty."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-EE23D0871AEC",
+   {
+    "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+    "status": "defect",
+    "note": "Reset button (line 57). Confirm, decline, success+reload and failure are covered. Defect: a failed reset discards the action's error and always shows 'Could not reset'. The pending-disabled state cannot be driven (the harness useTransition never reports pending)."
+   }
+  ],
+  [
+   "CONTROL-209B9B8433CD",
+   {
+    "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+    "status": "defect",
+    "note": "Per-row tier buttons (line 80). Save, highlight, no-op on the current tier and rollback on refusal are covered. Defect: a refused change discards the action's error (step-up needed, conflict, save failure) and always says 'Could not update \u2014 admin only'. Minor a11y: the selected tier has no aria-pressed, so it shows only by colour."
+   }
+  ],
+  [
+   "CONTROL-59306FD9C607",
+   {
+    "test": "tests/the-phone-text-field-names-itself-by-its-label-passes-typing-through-and-shows-its-error.test.ts",
+    "status": "defect",
+    "note": "TextInput still at the same place. Covered: accessible name from label (and caller override in 'keeps a caller-given accessible name'), typing via onChangeText, return-key onSubmitEditing, error caption and danger border ('shows its error under it'). Defect: the error caption has no alert role / live region, so a sign-in failure shown under the Password field is never announced to VoiceOver/TalkBack."
+   }
+  ]
+ ]
+}

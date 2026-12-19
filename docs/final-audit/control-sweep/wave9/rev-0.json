@@ -1,0 +1,230 @@
+[
+ {
+  "component": "components/modules/timetable-module.tsx",
+  "test": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EE2C839F1B02",
+    "it": "the Add class button in the header opens a blank Add class form, also after a class was open for editing",
+    "note": "header Add class button; opens a blank form even after an edit form was open"
+   },
+   {
+    "id": "CONTROL-2DE8BDD26AF5",
+    "it": "the student filter narrows the grid to one student's classes and back to everyone's",
+    "note": "located by aria-label Student; options, three students and back to all asserted on the grid"
+   },
+   {
+    "id": "CONTROL-EC4619BC1BF8",
+    "it": "the A weeks and B weeks buttons switch the grid between the two weeks, opening on the family's current one",
+    "note": "A and B land on different classes (Swimming vs Chess); the (now) marker is read on the family's clock"
+   },
+   {
+    "id": "CONTROL-F14191C660C8",
+    "it": "the empty state's Add class button opens a blank Add class form",
+    "note": "second of two Add buttons on an empty timetable"
+   },
+   {
+    "id": "CONTROL-4DF7DBA55AEE",
+    "it": "the pencil on a class opens the Edit class form filled in with that class",
+    "note": "two different classes open with their own values"
+   },
+   {
+    "id": "CONTROL-08011A1A6FAD",
+    "it": "asks by the class's name, then removes it from the family's timetable and from the grid",
+    "note": "confirm text, database row, toast and grid asserted; no / database failure / zero-row cases in sibling its"
+   },
+   {
+    "id": "CONTROL-0D6998B6CFD6",
+    "it": "closes from the dialog's own close without saving what was typed",
+    "note": "Modal onClose invoked; dialog gone, nothing written"
+   },
+   {
+    "id": "CONTROL-EE2C54F11564",
+    "it": "submitting the form adds the class for this family and shows it on the grid",
+    "note": "onSubmit driven; inserted row, toast, closed dialog and new card asserted"
+   },
+   {
+    "id": "CONTROL-5D72B7FDF5A6",
+    "it": "the Student picker lists the family and decides whose class it is",
+    "note": "controlled field with no name attribute, located by its label; non-default student saved and shown"
+   },
+   {
+    "id": "CONTROL-0C9D39D2B860",
+    "it": "the Subject box names the class, without the spaces typed around it",
+    "note": "located by label; blank-subject refusal in a sibling it"
+   },
+   {
+    "id": "CONTROL-6A12124E2E5D",
+    "it": "the Day picker puts the class under the chosen weekday, or under every day",
+    "note": "Thursday and Every day both saved and shown in the right columns"
+   },
+   {
+    "id": "CONTROL-BCBFCEB6D218",
+    "it": "the Time box sets when the class starts, which is where it sits in its day",
+    "note": "saved trimmed; card sorts between two existing classes"
+   },
+   {
+    "id": "CONTROL-72F451C2091C",
+    "it": "the Teacher box records who teaches the class",
+    "note": "saved trimmed and read back in the edit form (the card does not show the teacher)"
+   },
+   {
+    "id": "CONTROL-CAD5E90FFD53",
+    "it": "the Room box records where the class is, shown on its card",
+    "note": "saved trimmed and shown on the card"
+   },
+   {
+    "id": "CONTROL-FCD29F568B9D",
+    "it": "the Repeats picker makes a class every week, A weeks only or B weeks only",
+    "note": "B weeks saved; class absent from the A week and present in the B week"
+   },
+   {
+    "id": "CONTROL-700FA36A1BF1",
+    "it": "the Cancel button closes the form without saving what was typed",
+    "note": "type=button asserted; dialog gone, nothing written"
+   },
+   {
+    "id": "CONTROL-4D1DCE8F4109",
+    "it": "reads Add class, and is switched off and reads Saving\u2026 while the class is being added",
+    "note": "type=submit asserted; pending state with a held insert; Save changes / failures / zero-row cases in sibling its"
+   }
+  ]
+ },
+ {
+  "component": "components/concierge/run-controls.tsx",
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CDAB36DC8242",
+    "it": "CONTROL-CDAB36DC8242 the Pause button pauses the run, holds every control while it waits, then toasts the answer and refreshes the page",
+    "note": "Also the refused-pause it. A REJECTED action is a recorded defect (see defects)."
+   },
+   {
+    "id": "CONTROL-B1DAD80A5DB4",
+    "it": "CONTROL-B1DAD80A5DB4 the Resume button appears only on a paused run, resumes it, and reports a refusal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-31E9D046744C",
+    "it": "CONTROL-31E9D046744C the Cancel button asks first: it opens the confirmation and cancels nothing by itself",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-30F2935BAC46",
+    "it": "CONTROL-30F2935BAC46 each Edit button is named for its step and opens that step in the edit dialog",
+    "note": "A second it opens the other step, so the two buttons land on different steps."
+   },
+   {
+    "id": "CONTROL-1172C03522D7",
+    "it": "CONTROL-1172C03522D7 Keep going closes the confirmation and leaves the run alone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4719CB32924A",
+    "it": "CONTROL-4719CB32924A Cancel the run cancels it, closes the confirmation, toasts the answer and refreshes; a refusal is shown instead",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-80DE4282BEEC",
+    "it": "CONTROL-80DE4282BEEC a saved edit closes the dialog, says how many steps Bubaly will redo, and refreshes the page",
+    "note": "Also the refused-edit it. A REJECTED edit action is a recorded defect."
+   },
+   {
+    "id": "CONTROL-D8E5296E2388",
+    "it": "CONTROL-D8E5296E2388 the edit dialog closes through its own close without saving, but not while the save is being sent",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F5B8B80B6FBE",
+    "it": "CONTROL-F5B8B80B6FBE the form sends only the fields that were changed, each in its own type",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DADDEAB82F5F",
+    "it": "CONTROL-DADDEAB82F5F CONTROL-94BE41886F94 a yes/no field is a checkbox inside the label that names it, and ticking it is saved as true",
+    "note": "The label is located by its text and must contain exactly one input."
+   },
+   {
+    "id": "CONTROL-94BE41886F94",
+    "it": "CONTROL-DADDEAB82F5F CONTROL-94BE41886F94 a yes/no field is a checkbox inside the label that names it, and ticking it is saved as true",
+    "note": "The checkbox has no name attribute; the form is state-driven (no FormData), so it is located by its label and driven through onChange."
+   },
+   {
+    "id": "CONTROL-AADFE7449658",
+    "it": "CONTROL-AADFE7449658 a text field shows the step value, takes what is typed, and is saved as text",
+    "note": "Number variant in the following it (decimal keypad, saved as a number, blank keeps the stored value). Inputs carry no name: the form is state-driven, located by label."
+   },
+   {
+    "id": "CONTROL-5DC5E195C849",
+    "it": "CONTROL-5DC5E195C849 the dialog Cancel button closes the edit without saving anything",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/family/driving-safety-view.tsx",
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DDE736C56022",
+    "it": "CONTROL-DDE736C56022 the header's Log trip button opens the Log a Trip dialog",
+    "note": "Header button found by name, clicked; the Log a Trip dialog opens and nothing is written."
+   },
+   {
+    "id": "CONTROL-EBC8401E9456",
+    "it": "CONTROL-EBC8401E9456 a failed read shows the error with a retry that re-reads the trips",
+    "note": "Read error shows the translated alert, not the empty state; Try again re-reads driving_trips and the list returns."
+   },
+   {
+    "id": "CONTROL-D9B6E844A92A",
+    "it": "CONTROL-D9B6E844A92A with no trips, the empty state's own Log trip button opens the dialog",
+    "note": "The second Log trip button (the empty state's) is the one clicked."
+   },
+   {
+    "id": "CONTROL-24162064B701",
+    "it": "CONTROL-24162064B701 opens with an empty trip, timed now on the family's clock, scoring 100",
+    "note": "The dialog mounts from the header button with every field at its default and When prefilled on the family clock (Tokyo fixture)."
+   },
+   {
+    "id": "CONTROL-96D4BFDCF495",
+    "it": "CONTROL-96D4BFDCF495 the dialog's own close dismisses it and saves nothing",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-60E6362B3B51",
+    "it": "CONTROL-60E6362B3B51 the optional Label box names the trip, trimmed, and a blank one saves no label",
+    "note": "Located by label (no name attribute); trimmed value saved, whitespace-only saves null."
+   },
+   {
+    "id": "CONTROL-E118478BCFDE",
+    "it": "CONTROL-E118478BCFDE the Max speed box saves the top speed, and every mph over 75 costs a point and a half",
+    "note": "Located by label; 85 saved, preview and saved score 85."
+   },
+   {
+    "id": "CONTROL-DC5382867AA4",
+    "it": "CONTROL-DC5382867AA4 the Hard brakes box saves the count, and each costs four points",
+    "note": "Located by label; 3 saved, score 88, rapid accels untouched."
+   },
+   {
+    "id": "CONTROL-876BC98A1C59",
+    "it": "CONTROL-876BC98A1C59 the Rapid accels box saves the count, and each costs three points",
+    "note": "Located by label; 5 saved, score 85, hard brakes untouched."
+   },
+   {
+    "id": "CONTROL-1D1338537652",
+    "it": "CONTROL-1D1338537652 the Phone box saves the seconds of phone use, and every thirty cost two points",
+    "note": "Located by label; 90 saved, score 94."
+   },
+   {
+    "id": "CONTROL-108EDB22405B",
+    "it": "CONTROL-108EDB22405B Cancel is a plain button that closes the dialog without saving what was typed",
+    "note": "type === button; click closes the dialog, nothing inserted."
+   },
+   {
+    "id": "CONTROL-A30AA804C330",
+    "it": "CONTROL-A30AA804C330 Log trip is the form's submit button, busy while the save is in flight, and a failed save keeps the dialog and what was typed",
+    "note": "Button located inside the form, type === submit; disabled and loading while the insert is in flight; a failed insert shows the error, keeps the dialog and the typed label; a second submit saves."
+   }
+  ]
+ }
+]

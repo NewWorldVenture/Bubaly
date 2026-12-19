@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/marketplace/report-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9605561B2287",
+    "file": "components/marketplace/report-button.tsx",
+    "control": "label at line 50",
+    "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+    "defect": "Now line 50; label text and highlight switch asserted. Titles and hints come from REPORT_REASONS in lib/marketplace/reports.ts as hard-coded English, so non-English members read them in English."
+   },
+   {
+    "id": "CONTROL-A55C2F1441C5",
+    "file": "components/marketplace/report-button.tsx",
+    "control": "textarea at line 58",
+    "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+    "defect": "Now line 58; typed text reaches reportListingAction. The textarea has no label or aria-label (placeholder only), so it has no accessible name, and no name attribute."
+   },
+   {
+    "id": "CONTROL-165E8225C517",
+    "file": "components/marketplace/report-button.tsx",
+    "control": "button at line 62",
+    "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+    "defect": "Now line 62; success, pending (disabled + spinner) and refusal paths covered by three its. Not in a form (plain onClick button). Defect: an action that throws escapes the transition with no toast."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/store-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-DE77AC9191DE",
+    "file": "components/marketplace/store-form.tsx",
+    "control": "form at line 31",
+    "test": "tests/the-store-form-opens-or-updates-a-members-marketplace-storefront.test.ts",
+    "defect": "Create, edit and refused-save paths covered (also 'submitting the form for a member with a store saves the edit...' and 'a refused save shows the server reason...'). Defect: an upsertStoreAction that throws escapes the transition, so no toast is shown and the error goes to the route boundary, losing the typed store."
+   },
+   {
+    "id": "CONTROL-E8F9BD455655",
+    "file": "components/marketplace/store-form.tsx",
+    "control": "Button at line 50",
+    "test": "tests/the-store-form-opens-or-updates-a-members-marketplace-storefront.test.ts",
+    "defect": "type=submit, inside the form, disabled for blank/whitespace name, accessible name per mode. Defect: its label ('Create store'/'Save changes'), the heading and both success toasts are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/meals/favorites-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-80927D316688",
+    "file": "components/meals/favorites-view.tsx",
+    "control": "Chip at line 62",
+    "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+    "defect": "now line 70. Filtering works, but when the last favorite of the filtered kind is removed the chip disappears while the filter stays on that kind: the grid goes blank with no chip active although other favorites exist. Kind labels are hard-coded English (FAVORITE_KIND_META)"
+   },
+   {
+    "id": "CONTROL-5544EDB82105",
+    "file": "components/meals/favorites-view.tsx",
+    "control": "button at line 83",
+    "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+    "defect": "now line 91. It asks and removes correctly, but asks in the browser's native confirm() with a question that does not name the favorite (\"Remove this favorite?\"), unlike the sibling nutrition view which uses the app dialog with confirm.removeNamed; every card's button has the same accessible name \"Remove\""
+   },
+   {
+    "id": "CONTROL-DD25F9CC0041",
+    "file": "components/meals/favorites-view.tsx",
+    "control": "a at line 91",
+    "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+    "defect": "now line 99. A web link opens correctly in a new tab; but a stored link that is not a safe web URL still renders the \"Open\" anchor with no href: a link that does nothing"
+   },
+   {
+    "id": "CONTROL-5951D9643661",
+    "file": "components/meals/favorites-view.tsx",
+    "control": "Input at line 138",
+    "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+    "defect": "now line 154. A web link is saved and shown; but the field accepts anything (plain input, no validation): \"www.luigis.example\" or free text is saved as-is and then shows as a dead Open link on the card"
+   }
+  ]
+ }
+]

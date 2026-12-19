@@ -1,0 +1,216 @@
+{
+ "file": "components/auto/registration-client.tsx",
+ "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+ "tests_passed": 37,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CF64F0269092",
+   "status": "covered",
+   "it": "CONTROL-CF64F0269092 the Add button opens a blank Add registration dialog, even after an edit was open",
+   "note": "Label \"Add\" is hard-coded English and shared with the inspections Add button (see defects)."
+  },
+  {
+   "id": "CONTROL-E72B9DED03E4",
+   "status": "covered",
+   "it": "CONTROL-E72B9DED03E4 the Edit button on a registration opens the Edit registration dialog filled with that registration",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AFE0540DE9B5",
+   "status": "defect",
+   "it": "CONTROL-AFE0540DE9B5 the Delete button on a registration deletes that registration, and shows the reason when the delete is refused",
+   "note": "Deleted on one click with no confirmation, although the delete blanks the plate and notes for good. The it drives the button and asserts the action and the refused-delete message; fixed in the second commit (asks first)."
+  },
+  {
+   "id": "CONTROL-92778D85233A",
+   "status": "covered",
+   "it": "CONTROL-92778D85233A the Add button opens a blank Add inspection dialog, even after an edit was open",
+   "note": "Label \"Add\" is hard-coded English and shared with the registrations Add button (see defects)."
+  },
+  {
+   "id": "CONTROL-25C9AE075EB3",
+   "status": "covered",
+   "it": "CONTROL-25C9AE075EB3 the Edit button on an inspection opens the Edit inspection dialog filled with that inspection",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-089E035C066E",
+   "status": "defect",
+   "it": "CONTROL-089E035C066E the Delete button on an inspection deletes that inspection, and shows the reason when the delete is refused",
+   "note": "Deleted on one click with no confirmation, although the delete blanks the station and notes for good. Fixed in the second commit (asks first)."
+  },
+  {
+   "id": "CONTROL-10BB23FB2EAC",
+   "status": "covered",
+   "it": "CONTROL-10BB23FB2EAC the dialog is titled for adding or editing and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CA47E5021730",
+   "status": "defect",
+   "it": "CONTROL-CA47E5021730 submitting the form saves the registration and closes the dialog, and a refused save keeps it open with the reason",
+   "note": "A refused save left its reason on the page behind the open dialog (outside the aria-modal dialog, under the blurred scrim), and it stayed after Cancel. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-E1871EC78906",
+   "status": "covered",
+   "it": "CONTROL-E1871EC78906 the hidden id sends the registration being edited, and is absent when adding",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C7927E75F04",
+   "status": "covered",
+   "it": "CONTROL-1C7927E75F04 the Vehicle select offers every vehicle by its label and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E87B6CC8C433",
+   "status": "covered",
+   "it": "CONTROL-E87B6CC8C433 the Plate input sends the plate typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-267C9ED42826",
+   "status": "covered",
+   "it": "CONTROL-267C9ED42826 the State input takes two letters and sends them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E8F8F474D217",
+   "status": "covered",
+   "it": "CONTROL-E8F8F474D217 the Registered date input sends the day picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-246DDF4FB0B9",
+   "status": "covered",
+   "it": "CONTROL-246DDF4FB0B9 the Expires date input sends the day picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14ADCD00AE63",
+   "status": "covered",
+   "it": "CONTROL-14ADCD00AE63 the Fee number input sends the amount typed",
+   "note": "Label \"Fee\" is hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-E4CE165D62E9",
+   "status": "covered",
+   "it": "CONTROL-E4CE165D62E9 the Notes box sends the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-05FC450C08E3",
+   "status": "covered",
+   "it": "CONTROL-05FC450C08E3 the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-732DB81C5889",
+   "status": "covered",
+   "it": "CONTROL-732DB81C5889 the Save button is the form submit and is busy and disabled while the save is in flight",
+   "note": "Pending state driven through a useTransition stand-in that is pending while the save runs."
+  },
+  {
+   "id": "CONTROL-6FF3169C07E4",
+   "status": "covered",
+   "it": "CONTROL-6FF3169C07E4 the dialog is titled for adding or editing and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-283180E772E5",
+   "status": "defect",
+   "it": "CONTROL-283180E772E5 submitting the form saves the inspection and closes the dialog, and a refused save keeps it open with the reason",
+   "note": "Same as the registration form: the refused-save reason was rendered behind the open dialog and outlived Cancel. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-EDB815212F08",
+   "status": "covered",
+   "it": "CONTROL-EDB815212F08 the hidden id sends the inspection being edited, and is absent when adding",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B2F98FE997BB",
+   "status": "covered",
+   "it": "CONTROL-B2F98FE997BB the Vehicle select offers every vehicle by its label and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5D3885FEB3F",
+   "status": "covered",
+   "it": "CONTROL-A5D3885FEB3F the Type select offers safety, emissions or both and sends the one picked",
+   "note": "Option text is the raw value (safety/emissions/both), untranslated (see defects)."
+  },
+  {
+   "id": "CONTROL-7598637064F0",
+   "status": "covered",
+   "it": "CONTROL-7598637064F0 the Result select offers pass, fail or advisory and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66CE6EB5E73F",
+   "status": "covered",
+   "it": "CONTROL-66CE6EB5E73F the Station input sends the station typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F674F7C1AA53",
+   "status": "covered",
+   "it": "CONTROL-F674F7C1AA53 the Inspected date input sends the day picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F9F1A00D4765",
+   "status": "covered",
+   "it": "CONTROL-F9F1A00D4765 the Sticker expires date input sends the day picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-42D7DB95036D",
+   "status": "covered",
+   "it": "CONTROL-42D7DB95036D the Notes box sends the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F3C0E4F497A",
+   "status": "covered",
+   "it": "CONTROL-8F3C0E4F497A the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7ADBE8BB5AA7",
+   "status": "covered",
+   "it": "CONTROL-7ADBE8BB5AA7 the Save button is the form submit and is busy and disabled while the save is in flight",
+   "note": "Pending state driven through a useTransition stand-in that is pending while the save runs."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A refused save is reported behind the open dialog, not in it, and the message outlives the dialog.",
+   "evidence": "registration-client.tsx rendered <ActionError> only at the top of the page; both Modals are aria-modal with a blurred scrim over the page, so after saveRegistrationAction/saveInspectionAction throws the dialog just stays open. The message was never cleared on Cancel/close or when another dialog opened, so a failed delete read as that dialog's failure."
+  },
+  {
+   "summary": "Delete on a registration or inspection card runs on a single click with no confirmation.",
+   "evidence": "onClick called deleteRegistrationAction/deleteInspectionAction directly; softDelete scrubs plate/station/notes (SCRUBBED_ON_DELETE) and there is no undo. The button sits beside Edit."
+  },
+  {
+   "summary": "Hard-coded English and raw values on the page (not fixed).",
+   "evidence": "Both \"Add\" buttons (same accessible name for two different actions), the \"Fee\" label, the \" \u00b7 exp \" prefix, the renewalStatus badge text (\"Renew in 20d\", \"Expired 9d ago\", \"No date\"), the inspection Type options and the card line showing inspection_type/result as stored values."
+  },
+  {
+   "summary": "Editing a registration or inspection whose vehicle is no longer in the vehicles list silently clears its vehicle on Save (not fixed).",
+   "evidence": "The Vehicle <select> has defaultValue={row.vehicle_id} but only options for the current vehicles; with no matching option the browser selects \"\u2014\" and posts vehicle_id=\"\". Not exercised by a test."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A refused registration or inspection save now says why inside the open dialog, once; the message is cleared on Cancel/close and when a dialog opens.",
+   "commit": "86f5f0194"
+  },
+  {
+   "summary": "Delete on a registration or inspection now asks first (\"Delete this registration?\" / \"Delete this inspection?\", new keys in all 7 catalogues) and deletes nothing on No.",
+   "commit": "86f5f0194"
+  }
+ ]
+}

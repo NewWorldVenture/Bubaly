@@ -1,0 +1,110 @@
+{
+ "file": "components/migrate/migrate-wizard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0C43281CF2AB",
+   "desc": "select at line 35",
+   "then": "}) {\n  return (\n    <select\n      aria-label={label}\n      value={value}\n      onChange={(e) => onChange(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-66EC6FF8DA1D",
+   "desc": "MemberSelect at line 167",
+   "then": "   *  select is not remounted (and does not lose focus) on every state change. */\n  const memberSelect = (kind: 'event' | 'task' | 'contact', index: number, proposed: string | null) => (\n    <MemberSelect\n      members={members}\n      value={memberFor(kind, index, proposed) ?? ''}\n      label={tr('migrateWizard.reviewBelongsTo')}"
+  },
+  {
+   "id": "CONTROL-0CDF17CE9A76",
+   "desc": "button at line 182",
+   "then": "        <div className=\"grid gap-3 sm:grid-cols-2 lg:grid-cols-3\">\n          {COMPETITORS.map((c) => (\n            <button key={c.key} type=\"button\" onClick={() => { setSource(c); setStep('upload'); }}\n              className=\"group flex flex-col rounded-2xl border border-border bg-surface/40 p-5 text-left transition hover:border-brand/40 hover:bg-elevated\">\n              <div className=\"flex items-center gap-3\">\n                <span className={cn('grid h-11 w-11 place-items-center rounded-xl text-lg font-black text-white', c.accent)}>{c.name[0]}</span>"
+  },
+  {
+   "id": "CONTROL-29D6F5187853",
+   "desc": "button at line 195",
+   "then": "            </button>\n          ))}\n          <button type=\"button\" onClick={() => { setSource(competitorByKey('cozi')!); setStep('upload'); }}\n            className=\"flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-5 text-center text-muted transition hover:border-brand/40 hover:text-fg\">\n            <FileUp className=\"h-7 w-7\" />\n            <p className=\"mt-2 text-sm font-medium\">{tr('migrateWizard.anotherApp')}</p>"
+  },
+  {
+   "id": "CONTROL-A00CDB8C7B3A",
+   "desc": "Link at line 222",
+   "then": "            { key: 'contacts' as const, value: counts.contacts, href: '/dashboard/contacts', icon: Users },\n          ].map((s) => (\n            <Link key={s.key} href={s.href} className=\"rounded-2xl border border-border bg-surface/40 p-3 transition hover:bg-elevated\">\n              <s.icon className=\"mx-auto h-5 w-5 text-brand-text\" />\n              <p className=\"mt-1 text-xl font-bold tabular-nums\">{s.value}</p>\n              <p className=\"text-[11px] text-muted\">{tr(TARGET_LABELS[s.key].labelKey)}</p>"
+  },
+  {
+   "id": "CONTROL-0E8EF6E19A76",
+   "desc": "button at line 232",
+   "then": "        {result.skipped > 0 && <p className=\"mt-1 text-xs text-muted\">{tr('migrateWizard.skippedDuplicates', { count: result.skipped })}</p>}\n        <div className=\"mt-6 flex justify-center gap-2\">\n          <button type=\"button\" onClick={resetAll} className=\"rounded-xl border border-border bg-surface/40 px-4 py-2 text-sm font-medium hover:bg-elevated\">{tr('migrateWizard.importMore')}</button>\n          <Link href=\"/dashboard\" className=\"btn-cta\">{tr('migrateWizard.goToDashboard')}</Link>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-31E47D23FB07",
+   "desc": "Link at line 233",
+   "then": "        <div className=\"mt-6 flex justify-center gap-2\">\n          <button type=\"button\" onClick={resetAll} className=\"rounded-xl border border-border bg-surface/40 px-4 py-2 text-sm font-medium hover:bg-elevated\">{tr('migrateWizard.importMore')}</button>\n          <Link href=\"/dashboard\" className=\"btn-cta\">{tr('migrateWizard.goToDashboard')}</Link>\n        </div>\n      </div>\n    );"
+  },
+  {
+   "id": "CONTROL-E94A422D8107",
+   "desc": "button at line 246",
+   "then": "    return (\n      <div className=\"space-y-4\">\n        <button type=\"button\" onClick={() => { setStep('upload'); setError(null); }} className=\"inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg\">\n          <ArrowLeft className=\"h-4 w-4\" /> {tr('migrateWizard.reviewBackToFiles')}\n        </button>\n"
+  },
+  {
+   "id": "CONTROL-94C154529CCC",
+   "desc": "label at line 275",
+   "then": "                    {row?.duplicate && <span className=\"shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] text-amber-600\">{tr('migrateWizard.reviewAlreadyHere')}</span>}\n                    {memberSelect('event', i, row?.memberId ?? null)}\n                    <label className=\"flex shrink-0 items-center gap-1 text-[11px] text-muted\">\n                      <input type=\"checkbox\" checked={isSkipped} onChange={(ev) => setSkips((s) => ({ ...s, [`event:${i}`]: ev.target.checked }))} />\n                      {tr('migrateWizard.reviewSkip')}\n                    </label>"
+  },
+  {
+   "id": "CONTROL-7FE816F505E1",
+   "desc": "input at line 276",
+   "then": "                    {memberSelect('event', i, row?.memberId ?? null)}\n                    <label className=\"flex shrink-0 items-center gap-1 text-[11px] text-muted\">\n                      <input type=\"checkbox\" checked={isSkipped} onChange={(ev) => setSkips((s) => ({ ...s, [`event:${i}`]: ev.target.checked }))} />\n                      {tr('migrateWizard.reviewSkip')}\n                    </label>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-9C2AAD9F5A4C",
+   "desc": "label at line 302",
+   "then": "                    {row?.duplicate && <span className=\"shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] text-amber-600\">{tr('migrateWizard.reviewAlreadyHere')}</span>}\n                    {memberSelect('contact', i, row?.memberId ?? null)}\n                    <label className=\"flex shrink-0 items-center gap-1 text-[11px] text-muted\">\n                      <input type=\"checkbox\" checked={isSkipped} onChange={(ev) => setSkips((s) => ({ ...s, [`contact:${i}`]: ev.target.checked }))} />\n                      {tr('migrateWizard.reviewSkip')}\n                    </label>"
+  },
+  {
+   "id": "CONTROL-A0E4ABF04E20",
+   "desc": "input at line 303",
+   "then": "                    {memberSelect('contact', i, row?.memberId ?? null)}\n                    <label className=\"flex shrink-0 items-center gap-1 text-[11px] text-muted\">\n                      <input type=\"checkbox\" checked={isSkipped} onChange={(ev) => setSkips((s) => ({ ...s, [`contact:${i}`]: ev.target.checked }))} />\n                      {tr('migrateWizard.reviewSkip')}\n                    </label>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-A75FA976D262",
+   "desc": "button at line 337",
+   "then": "        )}\n\n        <button type=\"button\" disabled={pending || included === 0} onClick={runImport} className=\"btn-cta w-full justify-center\">\n          {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Upload className=\"h-4 w-4\" />} {tr('migrateWizard.importCount', { count: included })}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-FBFE8C65BD33",
+   "desc": "Upload at line 338",
+   "then": "\n        <button type=\"button\" disabled={pending || included === 0} onClick={runImport} className=\"btn-cta w-full justify-center\">\n          {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Upload className=\"h-4 w-4\" />} {tr('migrateWizard.importCount', { count: included })}\n        </button>\n      </div>\n    );"
+  },
+  {
+   "id": "CONTROL-A1D272E97D1E",
+   "desc": "button at line 347",
+   "then": "  return (\n    <div className=\"space-y-4\">\n      <button type=\"button\" onClick={() => { setStep('pick'); setFiles([]); setError(null); }} className=\"inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg\"><ArrowLeft className=\"h-4 w-4\" /> {tr('migrateWizard.chooseADifferentApp')}</button>\n\n      <div className=\"grid gap-4 lg:grid-cols-[1fr_1.2fr]\">\n        {/* Instructions */}"
+  },
+  {
+   "id": "CONTROL-C1F16256E149",
+   "desc": "div at line 369",
+   "then": "        {/* Upload + preview */}\n        <div className=\"space-y-4\">\n          <div\n            onDragOver={(e) => e.preventDefault()}\n            onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}\n            onClick={() => inputRef.current?.click()}"
+  },
+  {
+   "id": "CONTROL-84F5424151DF",
+   "desc": "Upload at line 375",
+   "then": "            className=\"flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border bg-surface/30 p-8 text-center transition hover:border-brand/40 hover:bg-elevated\"\n          >\n            <Upload className=\"h-8 w-8 text-muted\" />\n            <p className=\"mt-2 text-sm font-medium\">{tr('migrateWizard.dropFilesHereOrClickTo')}</p>\n            <p className=\"text-xs text-muted\">{tr('migrateWizard.icsCsvOrVcf')}</p>\n            <input ref={inputRef} type=\"file\" accept=\".ics,.csv,.vcf,text/calendar,text/csv,text/vcard\" multiple className=\"hidden\""
+  },
+  {
+   "id": "CONTROL-CB1ACC9C49E8",
+   "desc": "input at line 378",
+   "then": "            <p className=\"mt-2 text-sm font-medium\">{tr('migrateWizard.dropFilesHereOrClickTo')}</p>\n            <p className=\"text-xs text-muted\">{tr('migrateWizard.icsCsvOrVcf')}</p>\n            <input ref={inputRef} type=\"file\" accept=\".ics,.csv,.vcf,text/calendar,text/csv,text/vcard\" multiple className=\"hidden\"\n              onChange={(e) => addFiles(e.target.files)} />\n          </div>\n"
+  },
+  {
+   "id": "CONTROL-013A54E2CADC",
+   "desc": "select at line 398",
+   "then": "                  </div>\n                  {f.kind === 'csv' && (\n                    <select value={f.target} onChange={(e) => setFiles((arr) => arr.map((x) => x.id === f.id ? { ...x, target: e.target.value as ImportTarget } : x))}\n                      aria-label={tr('migrateWizard.whatIsInThisFile')}\n                      className=\"rounded-lg border border-border bg-bg px-2 py-1 text-xs outline-none focus:border-brand\">\n                      {CSV_TARGETS.map((t) => <option key={t} value={t}>{tr(TARGET_LABELS[t].labelKey)}</option>)}"
+  },
+  {
+   "id": "CONTROL-E29B38087FE8",
+   "desc": "button at line 404",
+   "then": "                    </select>\n                  )}\n                  <button type=\"button\" aria-label={tr('migrateWizard.remove')} onClick={() => setFiles((arr) => arr.filter((x) => x.id !== f.id))} className=\"text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n                </li>\n              ))}\n            </ul>"
+  },
+  {
+   "id": "CONTROL-056864238947",
+   "desc": "button at line 434",
+   "then": "                </div>\n              )}\n              <button type=\"button\" disabled={pending} onClick={loadReview} className=\"btn-cta mt-4 w-full justify-center\">\n                {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <ArrowRight className=\"h-4 w-4\" />} {tr('migrateWizard.reviewCount', { count: total })}\n              </button>\n            </div>"
+  }
+ ]
+}

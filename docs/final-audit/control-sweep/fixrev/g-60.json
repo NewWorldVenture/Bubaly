@@ -1,0 +1,83 @@
+[
+ {
+  "file": "components/moments/moments-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-56DB48A8B679",
+    "file": "components/moments/moments-view.tsx",
+    "control": "button at line 244",
+    "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+    "defect": "Now line 311. Covered: name 'Mark \"...\" done', aria-pressed, setMomentPrepDoneAction({eventId, stepId, done}) both ways, the 1/5 count, and the rollback plus server error toast on failure. Defect: toggle() writes over the session's ticks with the `taps` snapshot from the render it was started in, so a tick made while an earlier Add/Remind/tick is still running vanishes from the screen."
+   },
+   {
+    "id": "CONTROL-BEB759F625AE",
+    "file": "components/moments/moments-view.tsx",
+    "control": "button at line 262",
+    "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+    "defect": "Now line 335. Covered: addMomentGroceryAction({familyId, items}), disabled while in flight, 'Added 3 to your grocery list' with Undo, the tick, Undo calling removeMomentGroceryAction({ids}); plus 'Already on your list' and the failure toast in two more its. Defect: Undo removes the groceries but leaves the step ticked on screen and in the saved prep, because its check reads `done` from the render before the tick."
+   }
+  ]
+ },
+ {
+  "file": "components/native/enable-push-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-49CD654D7C8A",
+    "file": "components/native/enable-push-button.tsx",
+    "control": "button at line 99",
+    "test": "tests/the-push-button-turns-this-browsers-notifications-on-and-off-and-sends-a-test.test.ts",
+    "defect": "Send test push (now line 144). Covered: POST /api/push/test, delivered message, disabled+spinner while sending, route error shown, network error. Defect: /api/push/test answers an undelivered test with 502/503/409 and a `result` but no `error`, so the button always shows the generic 'Could not send test.' and its 'no deliverable device' / 'no active subscription' branches are unreachable; the result messages were also hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/onboarding/complete-setup.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CFCC6BE0B3A6",
+    "file": "components/onboarding/complete-setup.tsx",
+    "control": "Button at line 157",
+    "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+    "defect": "Covered for success (payload, pending spinner/disabled, toast, push /dashboard, refresh) and refusal (CONTROL-CFCC6BE0B3A6 a refused save says why and stays on the form). Defect: a save that rejects (offline / new deploy) leaves the button disabled with a spinner forever and says nothing."
+   },
+   {
+    "id": "CONTROL-5A702CC71AF6",
+    "file": "components/onboarding/complete-setup.tsx",
+    "control": "Button at line 161",
+    "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+    "defect": "Covered for success (no-arg call, pending, toast, refresh) and refusal (CONTROL-5A702CC71AF6 a refused reset says so and does not refresh). Defect: a rejected reset leaves the button stuck and silent. No confirm added: the reset only clears the onboardingComplete flag and keeps every answer, so it is not destructive."
+   }
+  ]
+ },
+ {
+  "file": "components/referrals/referral-home-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2E6757ADB1BF",
+    "file": "components/referrals/referral-home-card.tsx",
+    "control": "button at line 55",
+    "test": "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts",
+    "defect": "Button at current line 55: action called once, disabled while pending, card gone on ok; refused save toasts the reason and keeps the card (second it). Defect: a rejected request escapes the transition to the error boundary."
+   }
+  ]
+ },
+ {
+  "file": "components/referrals/referral-panel.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-B82E686109A5",
+    "file": "components/referrals/referral-panel.tsx",
+    "control": "input at line 133",
+    "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+    "defect": "Now line 136. Typing is upper-cased (covered), but the input has no label, aria-label or aria-labelledby: only a placeholder. Recorded, not fixed (a11y-only)."
+   },
+   {
+    "id": "CONTROL-33B4C67E1C01",
+    "file": "components/referrals/referral-panel.tsx",
+    "control": "button at line 139",
+    "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+    "defect": "Now line 142. Applies the trimmed upper-cased code, Applying\u2026 while pending, success toast and cleared box; server refusal shows reason (covered). Defect: an action call that rejects (server unreachable) is not caught."
+   }
+  ]
+ }
+]

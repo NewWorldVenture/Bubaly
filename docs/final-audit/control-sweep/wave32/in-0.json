@@ -1,0 +1,10 @@
+{
+ "file": "components/auth/legal-consent.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6C9F4962D9C3",
+   "desc": "Link at line 45",
+   "then": "        if (!link) return <Fragment key={i}>{part}</Fragment>;\n        return (\n          <Link key={i} href={link.href} className={LINK_CLASS}>{t(link.key)}</Link>\n        );\n      })}\n    </p>"
+  }
+ ]
+}

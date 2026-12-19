@@ -1,0 +1,44 @@
+{
+ "file": "components/ui/input.tsx",
+ "test": "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8F2443973057",
+   "status": "covered",
+   "it": "CONTROL-8F2443973057 the text box shows what a user types under its label, forwards its ref and submits the typed name",
+   "note": "Input (line 9-14): real forwardRef render reached through its label's htmlFor; name, ref forwarding, merged classes, typed value shown and submitted."
+  },
+  {
+   "id": "CONTROL-57CD06D405FC",
+   "status": "covered",
+   "it": "CONTROL-57CD06D405FC the note box takes a several-line note and submits it",
+   "note": "Textarea (line 16-22): multi-line value shown and submitted."
+  },
+  {
+   "id": "CONTROL-30F07B996D59",
+   "status": "defect",
+   "it": "CONTROL-30F07B996D59 the dropdown offers its options, switches to the one picked and submits it",
+   "note": "Select (line 24-30) works (options, pick, submit) but its classes set appearance-none and pr-10 with no replacement arrow: the native dropdown arrow is removed and nothing is drawn in the reserved space, so every Select in the app (95 files) looks like a plain text box."
+  },
+  {
+   "id": "CONTROL-4458A110602C",
+   "status": "covered",
+   "it": "CONTROL-4458A110602C the label names its control, marks it required for a screen reader and points it at the hint",
+   "note": "Field label (line 126) htmlFor matches the wired control id; asterisk aria-hidden, aria-required on control, hint described. Error path covered by 'CONTROL-4458A110602C a refused save shows its error under the label, in the reader language, and marks the control invalid'."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Select removes the native dropdown arrow (appearance-none) and draws none in its place, so dropdowns look like text boxes",
+   "evidence": "components/ui/input.tsx:28 className 'h-11 appearance-none pr-10' with no background image or icon; no global CSS or Tailwind plugin draws a select arrow (tailwind.config.ts plugins: [], app/globals.css has no select background-image); of 95 app/components files using <Select>, none add an arrow over it."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Select draws its own dropdown arrow (background-image chevron in the pr-10 space) since appearance-none removes the native one",
+   "commit": "111e2a2d9"
+  }
+ ]
+}

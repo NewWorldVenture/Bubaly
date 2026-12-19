@@ -1,0 +1,174 @@
+{
+ "file": "components/modules/subscriptions-module.tsx",
+ "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+ "tests_passed": 30,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B09C9902F495",
+   "status": "covered",
+   "it": "CONTROL-B09C9902F495 a failed read shows the error with a retry that re-reads the subscriptions",
+   "note": "Read error shows the translated message; the retry calls the hook's refresh and the list appears."
+  },
+  {
+   "id": "CONTROL-E3A589D01503",
+   "status": "covered",
+   "it": "CONTROL-E3A589D01503 the Add subscription button opens a blank Add dialog",
+   "note": "Opens the Add dialog with blank defaults and no draft description."
+  },
+  {
+   "id": "CONTROL-4AEC4CB13854",
+   "status": "covered",
+   "it": "CONTROL-4AEC4CB13854 a candidate handed to the form is a marked draft that saves as a new subscription, and Add subscription starts clean again",
+   "note": "Real SubscriptionCandidateReview; its onPrefill opens a marked draft that saves as a new row. Draft description and 'Save subscription' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-58634276C8C5",
+   "status": "covered",
+   "it": "CONTROL-58634276C8C5 a recorded charge picked in the price-history review opens Edit with that cost, and Save re-prices only the cost",
+   "note": "Real SubscriptionPriceHistoryReview with fetch stubbed; onPrefill opens Edit with the observed cost and the evidence note; Save changes only the cost."
+  },
+  {
+   "id": "CONTROL-3F9C67C5879A",
+   "status": "defect",
+   "it": "CONTROL-3F9C67C5879A the check button records today, on the family's calendar, as the last use",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Also the icon-only button is named only by `title` (no aria-label). Write, family-day date, toast, hidden-on-canceled and both failure paths are asserted."
+  },
+  {
+   "id": "CONTROL-35FA055BF685",
+   "status": "defect",
+   "it": "CONTROL-35FA055BF685 Cancel marks a running subscription canceled and Reactivate brings a canceled one back",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Cancel/Reactivate has no toast either, so a tap shows nothing at all. Labels 'Cancel'/'Reactivate' are hard-coded English. Status write per row and both failure paths are asserted."
+  },
+  {
+   "id": "CONTROL-1A6E873D74C1",
+   "status": "covered",
+   "it": "CONTROL-1A6E873D74C1 Edit opens the Edit dialog holding that subscription's own values",
+   "note": "Second of two rows: every field holds that row's values; a saved change writes only that row."
+  },
+  {
+   "id": "CONTROL-F994D7B0BFEB",
+   "status": "defect",
+   "it": "CONTROL-F994D7B0BFEB the bin asks first, and deletes only that subscription on a yes",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. The deleted subscription stays on the list under a 'Deleted' toast. It does ask first (translated, via the browser confirm); decline, accept and both failure paths are asserted."
+  },
+  {
+   "id": "CONTROL-7FCF0B26990B",
+   "status": "covered",
+   "it": "CONTROL-7FCF0B26990B the dialog is titled for what it does and its own close dismisses it without saving",
+   "note": "Modal's own onClose invoked for Add and for Edit; dialog gone, nothing written, draft discarded."
+  },
+  {
+   "id": "CONTROL-963029CD5E2C",
+   "status": "defect",
+   "it": "CONTROL-963029CD5E2C submitting the form adds the subscription to this family, says so, and closes",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Separately, a blank or spaces-only name is dropped silently: no message, dialog just sits there. Insert/update arguments, toasts, close, and failed/refused saves are asserted."
+  },
+  {
+   "id": "CONTROL-74763D9DE754",
+   "status": "covered",
+   "it": "CONTROL-74763D9DE754 the Name field names the subscription, without stray spaces",
+   "note": "Located by label (the field is state-controlled and has no name attribute); typed value shown, saved trimmed."
+  },
+  {
+   "id": "CONTROL-4F5A62088AE6",
+   "status": "covered",
+   "it": "CONTROL-4F5A62088AE6 the Cost field is a dollars-and-cents number saved as cents",
+   "note": "Located by label; number/decimal attributes; 12.34 saved as 1234 cents."
+  },
+  {
+   "id": "CONTROL-93E99AD3FEEB",
+   "status": "covered",
+   "it": "CONTROL-93E99AD3FEEB the Billing select offers the four cadences in words and saves the one picked",
+   "note": "Located by label; options asserted; 'quarterly' saved."
+  },
+  {
+   "id": "CONTROL-7099A8D2C96A",
+   "status": "covered",
+   "it": "CONTROL-7099A8D2C96A the Category select offers the nine categories and saves the one picked",
+   "note": "Located by label; options asserted; 'Gaming' saved."
+  },
+  {
+   "id": "CONTROL-661C6CC248D8",
+   "status": "covered",
+   "it": "CONTROL-661C6CC248D8 the Status select offers the four statuses in words and saves the one picked",
+   "note": "Located by label; options asserted; 'trial' saved."
+  },
+  {
+   "id": "CONTROL-F440F43A463B",
+   "status": "covered",
+   "it": "CONTROL-F440F43A463B the Next charge date is saved as the day picked",
+   "note": "Located by label; date input; 2026-11-20 saved."
+  },
+  {
+   "id": "CONTROL-9E4B08A42514",
+   "status": "covered",
+   "it": "CONTROL-9E4B08A42514 the Last used date is saved as the day picked",
+   "note": "Located by label; date input; 2026-10-01 saved."
+  },
+  {
+   "id": "CONTROL-AE230A1FF21C",
+   "status": "covered",
+   "it": "CONTROL-AE230A1FF21C the Note is saved with the subscription, trimmed",
+   "note": "Located by label; textarea; saved trimmed."
+  },
+  {
+   "id": "CONTROL-63C45972E510",
+   "status": "covered",
+   "it": "CONTROL-63C45972E510 the dialog's Cancel button dismisses the draft without saving and never submits",
+   "note": "type=button; closes the dialog; no write, no toast."
+  },
+  {
+   "id": "CONTROL-6CAA3D613C32",
+   "status": "covered",
+   "it": "CONTROL-6CAA3D613C32 the submit button is the form's own, waits while a save is in flight, and a second Enter does not save twice",
+   "note": "type=submit located in the form; disabled+loading captured mid-insert; a second submit mid-flight inserts nothing. Labels 'Add'/'Save'/'Save subscription' and toasts 'Added'/'Updated' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-950B95617F4C",
+   "status": "covered",
+   "it": "CONTROL-950B95617F4C Find candidates reads the recorded expenses, shows it is working, then lists what is not already tracked",
+   "note": "Fetch URL/options, loading state, result line, tracked-name filter; refused/mismatched answers and the non-manager disabled state are in the two sibling CONTROL-950B95617F4C cases. Button labels and fallback errors are hard-coded English."
+  },
+  {
+   "id": "CONTROL-025CA14D1EA8",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "A native <summary> inside <details> with no handler of its own: the toggle is the browser's. Its text (name, USD amount, cadence) is asserted in the CONTROL-950B95617F4C case."
+  },
+  {
+   "id": "CONTROL-C3D91D399D7A",
+   "status": "covered",
+   "it": "CONTROL-C3D91D399D7A Use in Add form opens the Add dialog pre-filled from the candidate it sits under, and a superseded review cannot pre-fill",
+   "note": "Two candidates land on two different drafts; a button from a superseded review opens nothing."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Nothing the user does on the Subscriptions screen shows up until the page is reloaded: add, edit, mark used, cancel/reactivate and delete all write (and most toast success) while the list stays as it was.",
+   "evidence": "components/modules/subscriptions-module.tsx save/markUsed/setStatus/remove never call the hook's `refresh`; 'subscriptions_tracked' is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so useRealtimeQuery opens no channel. With the screen-after-write assertions in place 7 cases fail against the unfixed component (e.g. deleted 'Netflix' still on screen; Cancel leaves the row showing Cancel)."
+  },
+  {
+   "summary": "Saving the Add/Edit form with a blank or spaces-only name does nothing and says nothing.",
+   "evidence": "save(): `if (!form || !form.name.trim()) return;` with no toast, and the Name input is not `required`."
+  },
+  {
+   "summary": "Hard-coded English on a translated screen (recorded, not fixed): row buttons 'Cancel'/'Reactivate'; submit labels 'Add'/'Save'/'Save subscription'; toasts 'Added'/'Updated'; the candidate-draft dialog description; 'Reviewing...'/'Refresh candidates'/'Find candidates'; the candidate review's fallback error sentences; 'to' and 'USD' joins in the review lines.",
+   "evidence": "String literals at subscriptions-module.tsx lines 112, 210, 221, 239, 278, 282, 286, 299, 306, 312, 315."
+  },
+  {
+   "summary": "Minor a11y (recorded, not fixed): the icon-only 'mark used today' button is named only by `title`, with no aria-label.",
+   "evidence": "subscriptions-module.tsx line 209."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The list now re-reads after every successful add, edit, mark-used, cancel/reactivate and delete, so the change is on screen at once (the table has no realtime channel). 7 screen-after-write assertions failed before the fix and pass after.",
+   "commit": "abe359a0bd8dbaca359ec8b6e155a4ded4891136"
+  },
+  {
+   "summary": "Saving with a blank or spaces-only name now says 'Name is required.' (existing translated key actions.nameIsRequired) instead of silently doing nothing.",
+   "commit": "abe359a0bd8dbaca359ec8b6e155a4ded4891136"
+  }
+ ]
+}

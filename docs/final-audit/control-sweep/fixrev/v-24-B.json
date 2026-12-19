@@ -1,0 +1,56 @@
+{
+ "CONTROL-AB086F0AB7FB": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:57-59 `// marketplace_questions is not in the realtime publication ... void refresh();` (the only success exit of ask(), after setAsking('') and the toast)",
+  "test_case": "CONTROL-AB086F0AB7FB the ask form saves the question for this listing as this member, says it was sent, and clears the box",
+  "reason": "ask() now re-reads after a successful insert, and it has one success path. The test submits the real form; the harness hook changes the screen only when the component calls refresh (with the component's own fetcher), so the assertions that the question, 'Questions (1)' and 'Awaiting the seller's reply' are on screen (test lines 131-134) fail on the old code."
+ },
+ "CONTROL-F505139534DA": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:106 `<AnswerForm question={q} onAnswered={() => { success(t('listingQuestions.answerPosted')); void refresh(); }} ...>` (the only place AnswerForm is rendered)",
+  "test_case": "CONTROL-8D99060B8DAD the answer form saves the answer, who answered and when, and says it was posted",
+  "reason": "onAnswered now refreshes the list, so the posted answer shows and the form goes. Note the test named for this row id only asserts owner-only rendering and would pass on the old code; the assertion that fails without the fix (answer on screen, zero answer boxes, zero forms, test lines 246-249) sits in the sibling row's test, which drives this same AnswerForm through the real parent."
+ },
+ "CONTROL-8D99060B8DAD": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/listing-questions.tsx:137 `onAnswered();` -> :106 `onAnswered={() => { success(...); void refresh(); }}`; error and zero-row exits (:135-136) return before it",
+  "test_case": "CONTROL-8D99060B8DAD the answer form saves the answer, who answered and when, and says it was posted",
+  "reason": "After a successful answer the parent re-reads, so the screen updates. The test submits the real answer form against the in-memory database and then asserts the answer text is shown and no answer box or form remains; the harness screen only changes through the component's refresh, so this fails on the old code."
+ },
+ "CONTROL-C24F3F77AC31": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/marketplace-nav.tsx:72 `if (it.href.includes('#')) return false;` and :88 `aria-current={active ? 'page' : undefined}`",
+  "test_case": "CONTROL-C24F3F77AC31 only one section is marked as the page in view, and it says so to assistive tech",
+  "reason": "The anchor item (My Listings) is never active, no two remaining item paths prefix one another, and aria-current is driven by the same `active` flag as the highlight. The test renders the real rail at /marketplace/store and expects highlighted names and aria-current='page' links to equal ['My Store']; the old code gives two highlighted and no aria-current, so both assertions fail. Only next/link and the route hooks are mocked."
+ },
+ "CONTROL-5829CBD787D5": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/matches-strip.tsx:43 `success(status === 'actioned' ? 'Nice — marked as connected.' : 'Match dismissed.');` and :77-79 `aria-label={t('matchesStrip.markAsConnected')}` over visible `{t('matchesStrip.gotIt')}`",
+  "test_case": "CONTROL-5829CBD787D5 a Got it that never reaches the server puts the match back and says the match could not be updated",
+  "reason": "Only the uncaught-rejection half is fixed (try/catch at :32-38, and the named test fails on the old code). The success toast is still a hard-coded English literal, which the test pins at line 135, and the accessible name 'Mark as connected' still does not contain the visible text 'Got it'."
+ },
+ "CONTROL-B16D4CB9E454": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/matches-strip.tsx:43 `success(status === 'actioned' ? 'Nice — marked as connected.' : 'Match dismissed.');`",
+  "test_case": "CONTROL-B16D4CB9E454 a Dismiss that never reaches the server puts the match back and says the match could not be updated",
+  "reason": "The uncaught-rejection half is fixed and tested (try/catch at :32-38; the named test would fail on the old code). The hard-coded English success toast 'Match dismissed.' is still there, and the test asserts that literal at line 156."
+ },
+ "CONTROL-D284CFA39A40": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/negotiation-panel.tsx:162 `<input value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={500} placeholder={tr('negotiation.addANoteOptional')}` (no aria-label, no label element)",
+  "test_case": null,
+  "reason": "The note input is unchanged: its only name is the placeholder, while the amount inputs beside it carry aria-label. The test finds it by placeholder and asserts no accessible name, so nothing would notice either way."
+ },
+ "CONTROL-38D428D0CA6D": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/negotiation-panel.tsx:262 `<button onClick={() => endThread('decline')} disabled={pending}` and :201-210 `const ok = await askConfirm({...}); if (!ok) return; respond(action);`",
+  "test_case": "CONTROL-38D428D0CA6D Decline asks first, and a cancelled ask declines nothing and keeps the buyer’s card",
+  "reason": "Decline now goes through endThread, which asks and returns on a refusal; respond('decline') has no other caller. The test clicks the real Decline button with the confirm answering false and expects the ask to carry Ben's name and amount and respondToOfferAction not to be called, which fails on the old one-tap code; the confirm keys exist in the en-US catalogue and the real useConfirm has the same call shape."
+ },
+ "CONTROL-23C9AF29D2D4": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/negotiation-panel.tsx:268 `<button onClick={() => endThread('withdraw')} disabled={pending}` and :201-210 `const ok = await askConfirm({...}); if (!ok) return; respond(action);`",
+  "test_case": "CONTROL-23C9AF29D2D4 Withdraw asks first, and a cancelled ask withdraws nothing and keeps the thread",
+  "reason": "Withdraw now asks before acting and respond('withdraw') is reachable only through endThread. The test clicks the real Withdraw button with the confirm answering false and expects one ask and no respondToOfferAction call, toast or refresh, which fails on the old code; the companion test also pins the ask's title, body and button label."
+ }
+}

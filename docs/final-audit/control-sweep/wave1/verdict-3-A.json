@@ -1,0 +1,482 @@
+{
+ "CONTROL-5F182E9C70AB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-55C7D946F9D2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BB1F169F00D5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4E5750AD95B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D5B4CAC57DEA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3A39B99760CB": {
+  "verdict": "concern",
+  "reason": "Delete policy: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ "CONTROL-8B36C61BBEB0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E71E037A381C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-393DBF32FB48": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-56B44B5422B1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-626A19ECCE39": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2A3A6CE85432": {
+  "verdict": "concern",
+  "reason": "Delete doctor: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ "CONTROL-CF87F7843175": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BD6857A7E44E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-305499454DC4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F1D6D1E1F034": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-923CBB319F56": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-425FBEAA3ABC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2CDC9BBFFF57": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-135561781119": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5ADE96A62E99": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CCBDF54C2151": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D31DCAFDC3A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-81EE8D63BD5E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F067E7D98ED0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F92D54D6405E": {
+  "verdict": "concern",
+  "reason": "Add Doctor / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ "CONTROL-8DA7DF35B5C7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FE0635D9C270": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-09DE0B84EB94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CB7028B7A365": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F22B4D3BFBEF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D1D1365EAE74": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0793428E46ED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5AE6D3AE3240": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F6BD84A3D658": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5F5047B6B677": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F61EFF03912E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-712AD949D668": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8012781C5831": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5B73DE71B524": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7DDF3A6CF503": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F62433AEA1E4": {
+  "verdict": "concern",
+  "reason": "Add Insurance / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ "CONTROL-F2DFF0BEAF67": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-02F605DD90FA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1F4905B7D9DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7E2B02BACC9A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-15192B170454": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5F20BB7AA8FF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3E076D2FE74F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BE573F83A6CB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-293D7B49E566": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DFA2C96922E5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2EE818130BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-09CC791D2CA4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DD150F902435": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0DA96258852A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B72E1EC9A0E2": {
+  "verdict": "concern",
+  "reason": "Save Profile: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ "CONTROL-692D6C648744": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C5593D4DB6DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9D084022CB3D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9D8C788706B5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-42854FDAA630": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1E672165F15E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C3D8A5C3F2B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D67AC3A50D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D596D84DE29A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-453707466767": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CFA2B14DFE83": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C14A48E8698": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-789FF9A462D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-95D2F59B8143": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6B96AFD66EB6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-006EE12E3435": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E7B6392DC63A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D075DBB86226": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC27137E2265": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-734CFB85C7C6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-051C6D0D9AAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-256B95BA9640": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4A7FBB8A4C95": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C86CAEDBA7BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0EE9B4E8B00B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4F5AD0EA4D6B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C57243CE75F3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F9087F5CD784": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BCBE70B26292": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0E400BC06BE6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-626403D5B502": {
+  "verdict": "concern",
+  "reason": "The goal Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+ },
+ "CONTROL-B713511E2CA1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DFBA66E62F15": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9B6F26096E1C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8FA82C108197": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-300F0E9CF145": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7231248E822D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C3BF189EA188": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8B3BDB5765F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-18473DC66E2B": {
+  "verdict": "concern",
+  "reason": "Goal notes is only submitted blank and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank goal note."
+ },
+ "CONTROL-A513B6913CA5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E2397A5FA8D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5691405DB985": {
+  "verdict": "concern",
+  "reason": "The card Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+ },
+ "CONTROL-88E5A7DF31CD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BB7F3A629449": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CBECC9572493": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6EB7B70F9BC6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DB38030912C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-82DBB701C9D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-67E75D6C9CDB": {
+  "verdict": "concern",
+  "reason": "Card notes is only submitted as '' and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank card note."
+ },
+ "CONTROL-6219FF1091CC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-41B59EA69E84": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F6B67A84725": {
+  "verdict": "concern",
+  "reason": "The practice Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test."
+ },
+ "CONTROL-C1380D9C55A1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7759646F09B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1AA5C85C05FB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC8B2FF0A0CB": {
+  "verdict": "concern",
+  "reason": "Only the default date is checked; no test submits a picked date other than today, and the handler falls back to clock.todayKey(), so a handler that ignored practiced_on would still pass."
+ },
+ "CONTROL-0135AE5EF242": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-39F061F9D971": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8C037BFC4FD8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CA94E9A5B033": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8A51F26EABEB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EF88C777DF0B": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

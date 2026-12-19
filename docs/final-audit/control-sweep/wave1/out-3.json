@@ -1,0 +1,465 @@
+{
+ "file": "components/modules/moving-module.tsx",
+ "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+ "tests_passed": 41,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2EBF1AE3392D",
+   "status": "covered",
+   "it": "a failed read shows the error with a Try again button that re-reads moves, tasks and boxes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11F31B2A8FBE",
+   "status": "covered",
+   "it": "Complete marks a task done, stamps it and says so",
+   "note": "Reopen path also driven in 'Show done reveals finished tasks, and Reopen puts one back to do'; refused write in 'Complete reports a refused write instead of calling it done'"
+  },
+  {
+   "id": "CONTROL-BA846844DFE6",
+   "status": "covered",
+   "it": "Mark in progress moves a to-do task to doing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62D2C199CE3D",
+   "status": "covered",
+   "it": "Skip sets a task aside",
+   "note": "aria-label now tr('itemAction.skip')"
+  },
+  {
+   "id": "CONTROL-B5AA925A568B",
+   "status": "covered",
+   "it": "Restore brings a skipped task back to do",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FDDE8E5C626C",
+   "status": "covered",
+   "it": "Edit opens the task form filled with the task",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A8D30098F94A",
+   "status": "covered",
+   "it": "Delete asks first, then removes the task from the database and the screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2F3587DA1DA7",
+   "status": "covered",
+   "it": "the next-status button advances a box and records who packed it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-00F8888A8E11",
+   "status": "covered",
+   "it": "Edit box opens the box form filled with the box",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8B6014D2E1BB",
+   "status": "covered",
+   "it": "Delete box asks first, then removes the box from the database and the screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC728CB3539E",
+   "status": "covered",
+   "it": "the header Box button opens a new box form numbered after the move's last box",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ACCE19A8C4C4",
+   "status": "covered",
+   "it": "the header Task button opens the Add a task form for the selected move",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4EBE2E7A522E",
+   "status": "covered",
+   "it": "the header New move button opens a blank Plan a move form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FDFC65BE278A",
+   "status": "covered",
+   "it": "with no move, Plan a move opens the empty Plan a move form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DE4039D1555",
+   "status": "covered",
+   "it": "the move tabs switch which move is shown and mark the selected one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1489775B6348",
+   "status": "covered",
+   "it": "the status shortcut marks the move with the status its date suggests",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-034D3816B2F6",
+   "status": "covered",
+   "it": "Change date opens the date review, and a reviewed, applied change shows its receipt and re-reads the move",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41505486771F",
+   "status": "covered",
+   "it": "Edit move opens the move form filled with the move, its date read-only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E71F8850436E",
+   "status": "covered",
+   "it": "Delete move asks first, then removes the move with its tasks and boxes from the screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C523A584B7AB",
+   "status": "covered",
+   "it": "the Timeline and Boxes tabs switch between the checklist and the box inventory",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC4591937035",
+   "status": "covered",
+   "it": "Show done reveals finished tasks, and Reopen puts one back to do",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1370404E193",
+   "status": "covered",
+   "it": "Show done reveals finished tasks, and Reopen puts one back to do",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C137289506AA",
+   "status": "covered",
+   "it": "the Add the N-step checklist button adds only the steps still missing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC89709A9FAA",
+   "status": "covered",
+   "it": "Add the checklist on an empty timeline inserts every template step for the move",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B7DCDCC970F2",
+   "status": "covered",
+   "it": "the box search finds a box by what is inside it, and says when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F2AD30BB83F4",
+   "status": "covered",
+   "it": "with no boxes, Add box #1 opens the form for box 1",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1EFCF34C95F5",
+   "status": "covered",
+   "it": "Change date opens the date review, and a reviewed, applied change shows its receipt and re-reads the move",
+   "note": "onSaved driven via stubbed fetch to /api/moving/recalculate; onClose in 'the date review closes on Cancel without changing anything'"
+  },
+  {
+   "id": "CONTROL-45F365D6F722",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-CE54EB07556D",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6B524E55C5FF",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DA4D3C051D4F",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-06C3650BDCEA",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the move form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6607D5539AB7",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-B1E72AB8F0AD",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-7FCA3D925260",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-7E7596159154",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-3A581EFE1DED",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-7263AD0BA91E",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-EC5B8F29E268",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-FB754BA38769",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-27A4513D1FD2",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-2DF205C26AD7",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-1C0FF0EF20BD",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-8623F45256AF",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-874D5B439F12",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-677669E48282",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-97CD19C9C76D",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-949BC1F6086D",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-851373210B0D",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the move form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-156F8340FE19",
+   "status": "covered",
+   "it": "saving a first move writes every field and toggle, closes the form and selects the move",
+   "note": "uncontrolled fields: defaults asserted, values supplied at submit via harness submit() overrides; validation/edit/failure paths in sibling its"
+  },
+  {
+   "id": "CONTROL-6C0C488347A4",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the task form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-01082A3DF3DC",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5D5EBCE4982",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E26154D1DCCA",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3D52FCE0A13D",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9E0916F0F409",
+   "status": "covered",
+   "it": "Follow the move date saves a deadline that moves with the move",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6C62CD7DAF8D",
+   "status": "covered",
+   "it": "Follow the move date saves a deadline that moves with the move",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BF333B1BC75E",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A9028E96539",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2D19AD621544",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the task form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11A66AA80AD1",
+   "status": "covered",
+   "it": "saving a new task writes its title, category, date, assignee and notes, and closes the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0FE65B5FE2A3",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the box form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3192645DAA09",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7775D50381E3",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-76E70B365199",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9BDF64DE787C",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7D5F66C838C7",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F9E75B5FFF0",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0A356BF2454C",
+   "status": "defect",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": "toggle behaviour (aria-pressed, is_fragile saved) works, but its visible/accessible name is 'fragile \u00b7' (see defects); test finds it by position, not by name"
+  },
+  {
+   "id": "CONTROL-BB34F846E14A",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B3BCA794AA8C",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E21D302729D0",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A3E58706CB8",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-495FAF26BD7F",
+   "status": "covered",
+   "it": "Cancel and the dialog close both close the box form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FD5149F0C6DD",
+   "status": "covered",
+   "it": "saving a new box writes its number, label, rooms, contents, flags, status and packer",
+   "note": ""
+  }
+ ],
+ "note": "File is .test.ts, not .test.tsx: vitest.config include is tests/**/*.test.ts and the repo's rendered tests use tests/helpers/module-harness.tsx (no @testing-library/react installed).",
+ "defects": [
+  {
+   "summary": "BoxForm's Fragile toggle is labelled 'fragile \u00b7' (stray bullet, lowercase): it reuses the box-summary key moving.fragile, so its visible text and accessible name read 'fragile \u00b7'.",
+   "evidence": "components/modules/moving-module.tsx:597 renders {tr('moving.fragile')} inside the aria-pressed toggle; the same key is used at :328 in the summary line '{n} fragile \u00b7 {m} essentials'; SOURCE_MESSAGES moving.fragile = \"fragile \u00b7\"."
+  }
+ ]
+}

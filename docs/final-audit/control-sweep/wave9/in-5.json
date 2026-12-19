@@ -1,0 +1,90 @@
+{
+ "file": "components/modules/paperwork-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-24B0649E4A04",
+   "desc": "button at line 129",
+   "then": "          <p className=\"mt-1 max-w-xl text-sm text-muted\">{t('paperworkModule.pasteAnySlipFormOr')}</p>\n        </div>\n        <button\n          onClick={() => setComposerOpen((v) => !v)}\n          className=\"inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:opacity-90\"\n        >"
+  },
+  {
+   "id": "CONTROL-CEE70B9AF7CA",
+   "desc": "DocumentCapture at line 140",
+   "then": "      {/* Composer */}\n      {composerOpen && <div className=\"mt-4 space-y-4\">\n        <DocumentCapture onSaved={() => { setFilter('needs_action'); router.refresh(); }} />\n        <a className=\"my-3 block text-sm text-brand-text underline\" href=\"/capture/link\">{t('documentLink.title')}</a>\n        <Composer onDone={() => setComposerOpen(false)} />\n      </div>}"
+  },
+  {
+   "id": "CONTROL-8C49CB5B7108",
+   "desc": "a at line 141",
+   "then": "      {composerOpen && <div className=\"mt-4 space-y-4\">\n        <DocumentCapture onSaved={() => { setFilter('needs_action'); router.refresh(); }} />\n        <a className=\"my-3 block text-sm text-brand-text underline\" href=\"/capture/link\">{t('documentLink.title')}</a>\n        <Composer onDone={() => setComposerOpen(false)} />\n      </div>}\n"
+  },
+  {
+   "id": "CONTROL-51AD11069174",
+   "desc": "Composer at line 142",
+   "then": "        <DocumentCapture onSaved={() => { setFilter('needs_action'); router.refresh(); }} />\n        <a className=\"my-3 block text-sm text-brand-text underline\" href=\"/capture/link\">{t('documentLink.title')}</a>\n        <Composer onDone={() => setComposerOpen(false)} />\n      </div>}\n\n      {/* Filter chips */}"
+  },
+  {
+   "id": "CONTROL-93D4549D53FA",
+   "desc": "button at line 148",
+   "then": "      <div className=\"mt-5 flex flex-wrap gap-2\">\n        {FILTERS.map((f) => (\n          <button\n            key={f.key}\n            onClick={() => setFilter(f.key)}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-5DA20C91336C",
+   "desc": "summary at line 216",
+   "then": "                      {it.raw_text && (\n                        <details className=\"mt-2\">\n                          <summary className=\"cursor-pointer font-semibold\">{t('paperwork.viewCapturedExcerpt')}</summary>\n                          <p className=\"mt-2 whitespace-pre-wrap break-words text-fg/90\">{it.raw_text}</p>\n                        </details>\n                      )}"
+  },
+  {
+   "id": "CONTROL-5FDBA326D012",
+   "desc": "button at line 240",
+   "then": "                              </span>\n                            ) : (\n                              <button\n                                onClick={() => materialize(it.id, i)}\n                                disabled={pending && busy}\n                                className=\"inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-brand/15 px-2.5 text-[11px] font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-C237036DF7EA",
+   "desc": "button at line 262",
+   "then": "                    return (\n                      <div className=\"mt-3\">\n                        <button\n                          onClick={() => (draft && openDraft !== it.id ? setOpenDraft(it.id) : draft ? setOpenDraft(null) : draftReply(it.id))}\n                          disabled={drafting}\n                          className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 text-xs font-bold text-violet-300 transition hover:bg-violet-500/20 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-19AA12358CF9",
+   "desc": "button at line 273",
+   "then": "                          <div className=\"mt-2 rounded-xl border border-violet-400/20 bg-violet-500/[0.04] p-3\">\n                            <p className=\"whitespace-pre-wrap text-xs leading-relaxed text-fg/90\">{draft}</p>\n                            <button onClick={() => copyDraft(draft)}\n                              className=\"mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-violet-300 hover:underline\">\n                              <Copy className=\"h-3 w-3\" /> {t('paperwork.copyReply')}\n                            </button>"
+  },
+  {
+   "id": "CONTROL-1F42E5CD9655",
+   "desc": "button at line 286",
+   "then": "                  <div className=\"mt-3 flex items-center gap-2\">\n                    {it.status !== 'done' && it.status !== 'archived' && (\n                      <button onClick={() => setStatus(it.id, 'done')} disabled={busyItem}\n                        className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\">\n                        <Check className=\"h-3.5 w-3.5\" /> {t('paperwork.markDone')}\n                      </button>"
+  },
+  {
+   "id": "CONTROL-8A0377F468AE",
+   "desc": "button at line 292",
+   "then": "                    )}\n                    {it.status !== 'archived' ? (\n                      <button onClick={() => setStatus(it.id, 'archived')} disabled={busyItem}\n                        className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\">\n                        <Archive className=\"h-3.5 w-3.5\" /> {t('paperwork.archive')}\n                      </button>"
+  },
+  {
+   "id": "CONTROL-AD6900CC3321",
+   "desc": "button at line 297",
+   "then": "                      </button>\n                    ) : (\n                      <button onClick={() => setStatus(it.id, 'needs_action')} disabled={busyItem}\n                        className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\">\n                        <RotateCcw className=\"h-3.5 w-3.5\" /> {t('paperwork.reopen')}\n                      </button>"
+  },
+  {
+   "id": "CONTROL-DEFAF64551BC",
+   "desc": "form at line 318",
+   "then": "\n  return (\n    <form\n      action={(fd) => startTransition(async () => { await addPaperworkAction(fd); onDone(); })}\n      className=\"mt-4 rounded-2xl border border-brand/30 bg-brand/[0.05] p-4\"\n    >"
+  },
+  {
+   "id": "CONTROL-BD7C8A661887",
+   "desc": "label at line 322",
+   "then": "      className=\"mt-4 rounded-2xl border border-brand/30 bg-brand/[0.05] p-4\"\n    >\n      <label htmlFor=\"pw-text\" className=\"text-xs font-bold uppercase tracking-wide text-muted\">\n        {t('paperwork.pasteThePaperworkText')}\n      </label>\n      <textarea"
+  },
+  {
+   "id": "CONTROL-BB7C137075C1",
+   "desc": "textarea at line 325",
+   "then": "        {t('paperwork.pasteThePaperworkText')}\n      </label>\n      <textarea\n        id=\"pw-text\"\n        name=\"text\"\n        required"
+  },
+  {
+   "id": "CONTROL-649557B55535",
+   "desc": "input at line 334",
+   "then": "      />\n      <div className=\"mt-2 flex flex-col gap-2 sm:flex-row\">\n        <input\n          name=\"sender\"\n          placeholder={t('paperwork.fromSchoolCoachClinicOptional')}\n          className=\"h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\""
+  },
+  {
+   "id": "CONTROL-C945166AEBB3",
+   "desc": "button at line 339",
+   "then": "          className=\"h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\"\n        />\n        <button\n          type=\"submit\"\n          disabled={pending}\n          className=\"inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-60\""
+  }
+ ]
+}

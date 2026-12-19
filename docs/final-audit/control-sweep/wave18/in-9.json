@@ -1,0 +1,30 @@
+{
+ "file": "components/wallet/activity-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-799F8289ADC2",
+   "desc": "select at line 58",
+   "then": "        <h2 className=\"flex items-center gap-2 text-lg font-bold\"><Receipt className=\"h-5 w-5 text-brand-text\" /> {tr('activity.activity')}</h2>\n        <div className=\"flex flex-wrap gap-2\">\n          <select value={child} onChange={(e) => setChild(e.target.value)} className={selCls} aria-label={tr('activity.child')}>\n            <option value=\"\">{tr('activity.allChildren')}</option>\n            {childOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}\n          </select>"
+  },
+  {
+   "id": "CONTROL-80EFA6D54555",
+   "desc": "select at line 62",
+   "then": "            {childOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}\n          </select>\n          <select value={type} onChange={(e) => setType(e.target.value)} className={selCls} aria-label={tr('activity.type')}>\n            {TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}\n          </select>\n          <select value={direction} onChange={(e) => setDirection(e.target.value)} className={selCls} aria-label={tr('activity.direction')}>"
+  },
+  {
+   "id": "CONTROL-05BEE8712B7D",
+   "desc": "select at line 65",
+   "then": "            {TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}\n          </select>\n          <select value={direction} onChange={(e) => setDirection(e.target.value)} className={selCls} aria-label={tr('activity.direction')}>\n            <option value=\"\">{tr('activity.inAmpOut')}</option>\n            <option value=\"credit\">{tr('activity.moneyIn')}</option>\n            <option value=\"debit\">{tr('activity.moneyOut')}</option>"
+  },
+  {
+   "id": "CONTROL-E58219DBD3D7",
+   "desc": "button at line 70",
+   "then": "            <option value=\"debit\">{tr('activity.moneyOut')}</option>\n          </select>\n          <button\n            type=\"button\"\n            onClick={downloadStatement}\n            disabled={filtered.length === 0}"
+  },
+  {
+   "id": "CONTROL-988183B295EE",
+   "desc": "Download at line 77",
+   "then": "            aria-label={tr('activity.downloadStatementAsCsv')}\n          >\n            <Download className=\"h-4 w-4\" /> {tr('activity.statement')}\n          </button>\n        </div>\n      </div>"
+  }
+ ]
+}

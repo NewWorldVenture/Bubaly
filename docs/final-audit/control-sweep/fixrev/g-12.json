@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/auto/rentals-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-ECA86176479F",
+    "file": "components/auto/rentals-client.tsx",
+    "control": "button at line 52",
+    "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "deleted on one tap with no confirmation; fixed in the second commit (now asks, naming the rental)"
+   },
+   {
+    "id": "CONTROL-0071CFC4CAA8",
+    "file": "components/auto/rentals-client.tsx",
+    "control": "form at line 60",
+    "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "save path works, but a refused save printed its reason on the page behind the open dialog; fixed in the second commit (shown inside the dialog)"
+   },
+   {
+    "id": "CONTROL-10ED4064A2A7",
+    "file": "components/auto/rentals-client.tsx",
+    "control": "Input at line 76",
+    "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "number box had no step, so a browser refuses cents (45.99) on a new rental; fixed in the second commit (step 0.01, min 0)"
+   },
+   {
+    "id": "CONTROL-E92C32B815D9",
+    "file": "components/auto/rentals-client.tsx",
+    "control": "Input at line 77",
+    "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "same missing step as Daily rate; fixed in the second commit"
+   }
+  ]
+ },
+ {
+  "file": "components/auto/service-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F1194D1D1E8F",
+    "file": "components/auto/service-client.tsx",
+    "control": "button at line 51",
+    "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+    "defect": "Driven and asserted (action called with the row id, refusal shown), but the delete runs on one tap with no confirmation. Its accessible name is a bare \"Delete\" on every row (minor a11y)."
+   },
+   {
+    "id": "CONTROL-BECBBE731C8B",
+    "file": "components/auto/service-client.tsx",
+    "control": "form at line 61",
+    "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+    "defect": "Save path driven and asserted with every field non-default. Defect: a refused save shows its reason on the page behind the open dialog, not in the dialog; and a stale delete refusal survives opening the dialog."
+   },
+   {
+    "id": "CONTROL-DA0C83B74F4F",
+    "file": "components/auto/service-client.tsx",
+    "control": "Input at line 69",
+    "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+    "defect": "Located by label, name asserted, value saved. Defect: type=number with no step, so the browser rejects a cost with cents (e.g. 45.99); no min, so a negative cost is accepted; no decimal keypad on iOS."
+   }
+  ]
+ },
+ {
+  "file": "components/auto/vehicles-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8CA8E7AE1DDA",
+    "file": "components/auto/vehicles-client.tsx",
+    "control": "button at line 56",
+    "test": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "Deletes on one tap with no confirmation; the delete also blanks VIN, plate and notes for good. The it drives the button and asserts the action argument and the refusal message."
+   },
+   {
+    "id": "CONTROL-6C627D71364E",
+    "file": "components/auto/vehicles-client.tsx",
+    "control": "form at line 64",
+    "test": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "Save posts and closes correctly, but a refused save shows its reason on the page BEHIND the open dialog, and the message stays after Cancel. Also the form sends no trim or purchase_date, so the action nulls both on every edit."
+   }
+  ]
+ }
+]

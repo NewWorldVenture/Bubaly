@@ -1,0 +1,25 @@
+{
+ "file": "app/(app)/admin/wallet/reconciliation/reconciliation-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AC46E9CAB57E",
+   "desc": "SeverityCard at line 75",
+   "then": "      {/* Anomaly severity summary */}\n      <div className=\"grid grid-cols-3 gap-3\">\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.critical')} count={highCount} active={filter === 'high'} onClick={() => setFilter(filter === 'high' ? 'all' : 'high')} tone=\"high\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.warnings')} count={medCount} active={filter === 'medium'} onClick={() => setFilter(filter === 'medium' ? 'all' : 'medium')} tone=\"medium\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.info')} count={lowCount} active={filter === 'low'} onClick={() => setFilter(filter === 'low' ? 'all' : 'low')} tone=\"low\" />\n      </div>"
+  },
+  {
+   "id": "CONTROL-C1A432EC8433",
+   "desc": "SeverityCard at line 76",
+   "then": "      <div className=\"grid grid-cols-3 gap-3\">\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.critical')} count={highCount} active={filter === 'high'} onClick={() => setFilter(filter === 'high' ? 'all' : 'high')} tone=\"high\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.warnings')} count={medCount} active={filter === 'medium'} onClick={() => setFilter(filter === 'medium' ? 'all' : 'medium')} tone=\"medium\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.info')} count={lowCount} active={filter === 'low'} onClick={() => setFilter(filter === 'low' ? 'all' : 'low')} tone=\"low\" />\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-31805E9EA9E5",
+   "desc": "SeverityCard at line 77",
+   "then": "        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.critical')} count={highCount} active={filter === 'high'} onClick={() => setFilter(filter === 'high' ? 'all' : 'high')} tone=\"high\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.warnings')} count={medCount} active={filter === 'medium'} onClick={() => setFilter(filter === 'medium' ? 'all' : 'medium')} tone=\"medium\" />\n        <SeverityCard label={t('adminWalletReconciliationReconciliationClient.info')} count={lowCount} active={filter === 'low'} onClick={() => setFilter(filter === 'low' ? 'all' : 'low')} tone=\"low\" />\n      </div>\n\n      {/* Anomaly list */}"
+  },
+  {
+   "id": "CONTROL-A3D241781B1C",
+   "desc": "button at line 154",
+   "then": "  const toneCls = tone === 'high' ? 'text-danger' : tone === 'medium' ? 'text-amber-500' : 'text-muted';\n  return (\n    <button type=\"button\" onClick={onClick}\n      className={cn('rounded-2xl border p-4 text-left transition',\n        active ? 'border-brand bg-brand/5' : 'border-border bg-surface/40 hover:border-brand/30')}>\n      <div className={cn('text-2xl font-black', count > 0 ? toneCls : 'text-muted')}>{count}</div>"
+  }
+ ]
+}

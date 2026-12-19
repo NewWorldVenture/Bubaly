@@ -1,0 +1,38 @@
+{
+ "file": "components/services/service-category.tsx",
+ "test": "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-42865F5119E3",
+   "status": "covered",
+   "it": "CONTROL-42865F5119E3 the back arrow is a named link back to All Services",
+   "note": "Asserts the accessible name 'Back to All Services', href /services, single instance, first link on the page."
+  },
+  {
+   "id": "CONTROL-8F5310E7D8BF",
+   "status": "defect",
+   "it": "CONTROL-8F5310E7D8BF each feature links through, locks above the plan and opens the upgrade prompt for it, and Off features are gone",
+   "note": "Plan gating covered (Off hidden, in-plan link active on its route, above-plan lock button opens the prompt naming the feature and Family+/Family Basic; empty-category message). Defect: the entries ignore the member's role, so a guest is offered links to pages withheld from guests (billing, wallet, expenses, health, medications, inbox, ...) that the sidebar hides."
+  },
+  {
+   "id": "CONTROL-FD66128C995A",
+   "status": "covered",
+   "it": "CONTROL-FD66128C995A closes on its own onClose and on Maybe later, and reopens for the next locked feature",
+   "note": "Real UpgradeModal: opens titled 'Unlock <feature>' with checkout for a parent, Modal onClose removes the dialog, reopens for the next feature with that feature's plan, Maybe later closes it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Services category page offers guests (and would offer non-managers manager-only items) the destinations the sidebar withholds from them.",
+   "evidence": "components/services/service-category.tsx:27 calls resolveItems(navItemsForHrefs(category.hrefs), featureTiers, planLevel, isSuperAdmin) without the isManager/isGuest arguments, so they default to true/false; app-shell.tsx:322 and free-tier-sidebar.tsx pass isManager(role), role === 'guest'. With role 'guest', /services/finances lists /dashboard/billing, /wallet, /dashboard/expenses, /dashboard/subscriptions, /dashboard/insurance, /dashboard/family-cfo (all isWithheldFromGuest), and health-wellness lists /dashboard/health, /dashboard/medical, /dashboard/medications, etc. The same omission is in components/services/services-hub.tsx:35 (category counts), out of this component's scope."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Services category page now passes isManager(role) and role === 'guest' to resolveItems, so a guest is no longer offered guest-withheld pages (billing, wallet, expenses, health, medications, ...) and non-managers no manager-only items; regression test added.",
+   "commit": "27048b4e268aedb51ff6714df77dd2c89b2589f1"
+  }
+ ]
+}

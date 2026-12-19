@@ -1,0 +1,30 @@
+{
+ "file": "components/app/command-bar.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-10E0D346A43D",
+   "desc": "div at line 195",
+   "then": "  return createPortal(\n    <div className=\"fixed inset-0 z-[95] flex items-start justify-center p-4 pt-[12vh]\">\n      <div className=\"overlay-scrim absolute inset-0 backdrop-blur-sm animate-fade-in\" onClick={() => setOpen(false)} aria-hidden />\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\""
+  },
+  {
+   "id": "CONTROL-07ECE0524409",
+   "desc": "div at line 196",
+   "then": "    <div className=\"fixed inset-0 z-[95] flex items-start justify-center p-4 pt-[12vh]\">\n      <div className=\"overlay-scrim absolute inset-0 backdrop-blur-sm animate-fade-in\" onClick={() => setOpen(false)} aria-hidden />\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-label={t('commandBar.commandBar')}"
+  },
+  {
+   "id": "CONTROL-69D6C60F8A7F",
+   "desc": "input at line 205",
+   "then": "        <div className=\"flex items-center gap-2 border-b border-border px-4\">\n          <Search className=\"h-4 w-4 shrink-0 text-muted\" />\n          <input\n            ref={inputRef}\n            value={query}\n            onChange={(e) => setQuery(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-EF1653A3E33A",
+   "desc": "MicButton at line 213",
+   "then": "            className=\"h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted\"\n          />\n          <MicButton size=\"sm\" disabled={busy} onTranscript={onTranscript} onError={(m) => { if (m) toastError(m); }} />\n          <kbd className=\"hidden shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] text-muted sm:block\">esc</kbd>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-AA569E839DF0",
+   "desc": "button at line 236",
+   "then": "                return (\n                  <li key={`${r.kind}-${i}`}>\n                    <button\n                      type=\"button\"\n                      onMouseEnter={() => setActive(i)}\n                      onClick={() => void run(r)}"
+  }
+ ]
+}

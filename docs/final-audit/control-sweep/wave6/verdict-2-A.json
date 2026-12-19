@@ -1,0 +1,254 @@
+{
+ "CONTROL-CE82BE8181DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8E72D658861": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5A29D6AF7390": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-16DD74D1FF85": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-69EEDE839F38": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7EB711A9AA43": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1A951D1AE372": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-21ED889DA810": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-408AA8E2451D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FFBABD9891EB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-46FE26551372": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3161D62E6CAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2BDCF518F739": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57B7D618A974": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9AF9044FE861": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E479555498BD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C986036C1CE1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EF0C5143C2D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FDAB85711B77": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C9F6674848DE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EBA524A19733": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1086EE25C92D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BD5D0A6B17D5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3D89BD18E8C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1747B732CB6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DBB709D69E04": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2691F4C6DA25": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-04601765C864": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B5E1CC51C907": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CA769B8EC1B7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-650B3DB2F277": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-786947F95EC8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3C0C1EF36778": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1FF24174CB80": {
+  "verdict": "concern",
+  "reason": "The test types '120.50' and asserts 12050 cents, but the real input is type=number min=0 with no step and the form has no noValidate, so a browser refuses any non-whole amount (step mismatch) before onSubmit runs; the harness calls onSubmit directly, so the asserted cents behaviour is unreachable for a user and the missing step is not caught."
+ },
+ "CONTROL-46FBB2069C97": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C33BF60D687E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-79BE16CAA1AD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ABD0C9799075": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C7FEC424A74D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-784F62068293": {
+  "verdict": "concern",
+  "reason": "The test types '45.5' and asserts 4550 cents, but the option cost input is type=number min=0 with no step in a form without noValidate, so a browser blocks a fractional cost before onSubmit; the harness bypasses constraint validation, so the test asserts behaviour a user cannot reach and does not pin a step."
+ },
+ "CONTROL-1C8A1F68032E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-053E71F77957": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B6DAF82D973F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E4DF89EB0AEA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4640F47775FB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7C663AE6AC5E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B05CB647F8D2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A75E7CC1E2CF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-433BF01C5631": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-07C73ECC52E3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-68551557D7AD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37BA64FC5966": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-69DDFBB0B3BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-082D646FF562": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BF29755369B9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F4CF9603E842": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-931C1F6D34D6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F5165F6E4349": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-912E31DF4E30": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EB583B05DFAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9F7443F3717D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FFD99B3CB02B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2002A8AC10B7": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

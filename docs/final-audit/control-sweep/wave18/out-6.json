@@ -1,0 +1,64 @@
+{
+ "file": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx",
+ "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8B4789817BE5",
+   "status": "covered",
+   "it": "CONTROL-8B4789817BE5 submitting the form uploads each photo to the child’s own proof folder, sends only the paths, shows Sent and returns to /kids",
+   "note": "Form at current line 97. Submit prevents default, uploads to chore-proof under <family>/<member>/<uuid>-name with the file's content type, sends assignment_id + media_path + typed note (never the files), shows the Sent panel and pushes /kids after 2200 ms. A second it covers the client-side refusals (more than 4 files, SVG, over 50 MB) with nothing uploaded."
+  },
+  {
+   "id": "CONTROL-CBA000DA4861",
+   "status": "covered",
+   "it": "CONTROL-CBA000DA4861 the proof picker is labelled Your proof, says photo or video by the chore’s proof kind, and is absent when no proof is needed",
+   "note": "Label at current line 99 wraps the file input; caption 'Your proof', hint 'Tap to take a photo' vs '... or video' for video/before_after; not rendered for proofKind none."
+  },
+  {
+   "id": "CONTROL-E23644B1ABA5",
+   "status": "defect",
+   "it": "CONTROL-E23644B1ABA5 the file input takes the camera, accepts the right media, previews each chosen photo and its files are what get uploaded",
+   "note": "Input at current line 104: name media, capture environment, accept/multiple by proof kind, previews image picks only, picked files are uploaded in order and their paths sent. Defect: className 'hidden' (display:none) takes the only proof control out of the tab order, so a keyboard user cannot attach the proof a photo/video chore requires."
+  },
+  {
+   "id": "CONTROL-C2012DD9DB88",
+   "status": "covered",
+   "it": "CONTROL-C2012DD9DB88 the note box is labelled Add a note (optional) and asks what to tell the grown-up",
+   "note": "Label at current line 118 wrapping the note textarea."
+  },
+  {
+   "id": "CONTROL-CE58825CFED7",
+   "status": "covered",
+   "it": "CONTROL-CE58825CFED7 what the child types in the note box reaches the action as the note, and a chore with no proof sends no paths",
+   "note": "Textarea name=note located by its label; a typed non-default note reaches submitProofAction."
+  },
+  {
+   "id": "CONTROL-95EDDB568DF9",
+   "status": "defect",
+   "it": "CONTROL-95EDDB568DF9 the Submit my work button is the form’s submit, is disabled and says Sending… while the proof goes, and the screen shows why when it fails",
+   "note": "Button at current line 125 (implicit type submit inside the form). Disabled + 'Sending…' while pending; refusal text, upload failure and lost answer each shown; release called on refusal. Defect: its two labels 'Submit my work' / 'Sending…' are hard-coded English, not translated (not fixed: hard-coded English)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The proof file input is display:none (className 'hidden'), so it is out of the tab order and a keyboard-only child cannot attach the photo/video the chore requires.",
+   "evidence": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx:104 <input type=\"file\" name=\"media\" ... className=\"hidden\" />; the wrapping label is not focusable, so nothing on the form opens the picker from the keyboard."
+  },
+  {
+   "summary": "The submit button's labels are hard-coded English.",
+   "evidence": "submit-form.tsx:126 {pending ? 'Sending…' : 'Submit my work'}; every other string on the form goes through t()."
+  },
+  {
+   "summary": "The error message is not announced (no role=alert / aria-live).",
+   "evidence": "submit-form.tsx:123 {error && <p className=\"rounded-lg bg-danger/10 ...\">{error}</p>}"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The proof file input was display:none, out of the tab order, so a keyboard-only child could not attach required proof; it is now sr-only and the drop zone shows focus-within.",
+   "commit": "7a989a9ff1bc0d591df2f7c9458c73b136ff1a0e"
+  }
+ ]
+}

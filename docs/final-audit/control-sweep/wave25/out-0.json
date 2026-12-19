@@ -1,0 +1,38 @@
+{
+ "file": "components/admin/document-row-actions.tsx",
+ "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-6AF405BB1374",
+   "status": "defect",
+   "it": "CONTROL-6AF405BB1374 View opens a tab inside the tap and points it at the signed link for this row’s own document",
+   "note": "Covered (line 38 now): pre-opens tab in gesture, calls adminGetDocumentUrlAction(documentId, storagePath), both buttons disabled while pending, tab navigated to signed URL; refusal closes tab and toasts the server reason; blocked pre-open falls back to same-tab. Defect: an action that throws leaves busy set (both row buttons disabled forever), leaves the blank tab open, and shows no error."
+  },
+  {
+   "id": "CONTROL-B86173766E1C",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the View button; the button carries the accessible name."
+  },
+  {
+   "id": "CONTROL-4ECB82ADE868",
+   "status": "defect",
+   "it": "CONTROL-4ECB82ADE868 Delete asks first, deletes this row’s document, says so and refreshes the table",
+   "note": "Covered (line 41 now): translated confirm asked first, adminDeleteDocumentAction(documentId, storagePath), both buttons disabled while pending, 'Document deleted' toast and router.refresh (server-rendered table); No cancels; refusal toasts reason without refresh. Defect: an action that throws leaves both row buttons disabled forever with no error shown."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A View or Delete whose server action throws (dropped connection, refused session) leaves the row stuck: busy is never reset so both buttons stay disabled, no error is shown, and for View the pre-opened blank tab is left open.",
+   "evidence": "components/admin/document-row-actions.tsx view()/remove(): `const res = await adminGetDocumentUrlAction(...)` / `await adminDeleteDocumentAction(...)` with no try/finally; setBusy(null) and tab.cancel() are skipped on rejection. Tests with mockRejectedValue failed: tab.close called 0 times, error toasts [] instead of ['Failed to fetch']."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A View or Delete whose server action throws now toasts the error, releases both row buttons, and View closes its blank tab",
+   "commit": "807df719ba2de93e2890e8c66be1b6fc647e8b85"
+  }
+ ]
+}

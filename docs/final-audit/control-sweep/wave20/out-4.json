@@ -1,0 +1,78 @@
+{
+ "file": "components/family/record-actions.tsx",
+ "test": "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B40BA5E4F3A0",
+   "status": "defect",
+   "it": "CONTROL-B40BA5E4F3A0 the delete button is named, deletes that record of that table, disables itself while it runs and refreshes the page",
+   "note": "DeleteButton (line 19). Name, table/id passed, pending spinner/disabled and refresh covered. Defects: deletes on one tap with no confirmation; the action's {ok:false,error} (e.g. a child refused on family_routines, which family-coo draws without a manager gate) is discarded so nothing is shown; default aria-label 'Delete' is an English literal."
+  },
+  {
+   "id": "CONTROL-6AA6223923E2",
+   "status": "defect",
+   "it": "CONTROL-6AA6223923E2 the Accept button marks the recommendation accepted, disables both buttons while it runs and refreshes",
+   "note": "RecommendationActions Accept (line 39). Call, pending and refresh covered. Defect: a refused or failed accept ({ok:false,error}) is discarded; the card stays and nothing says why."
+  },
+  {
+   "id": "CONTROL-47CEF8F631CE",
+   "status": "defect",
+   "it": "CONTROL-47CEF8F631CE the Dismiss button marks the recommendation dismissed and refreshes",
+   "note": "RecommendationActions Dismiss (line 45). Call and refresh covered. Same discarded-error defect as Accept (shared act())."
+  },
+  {
+   "id": "CONTROL-1CDA1725C09E",
+   "status": "covered",
+   "it": "CONTROL-1CDA1725C09E the Approve button approves that run, spins and disables both buttons while it runs, and says the note the action returns",
+   "note": "AutomationApproval Approve (now line 75). Also the refusal-alert path in 'CONTROL-1CDA1725C09E a refused Approve shows the refusal as an alert, and a later approval clears it'. A thrown action (network) still loses the error and is recorded as a defect."
+  },
+  {
+   "id": "CONTROL-CB8447A76FE8",
+   "status": "covered",
+   "it": "CONTROL-CB8447A76FE8 the Skip button skips that run, refreshes, and shows a refusal as an alert",
+   "note": "AutomationApproval Skip (now line 81)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "DeleteButton deletes a family record on a single tap with no confirmation.",
+   "evidence": "components/family/record-actions.tsx:23 onClick calls deleteFamilyRecord immediately; used for routines, emergency contacts, automation rules and memories."
+  },
+  {
+   "summary": "DeleteButton discards the delete result, so a refused or failed delete shows nothing.",
+   "evidence": "record-actions.tsx:23 awaits deleteFamilyRecord(table,id) and ignores {ok:false,error}; lib/family/actions.ts:202-213 returns 'Only parents and adults can change this.' / 'Could not delete that record.'; app/(app)/dashboard/family-coo/page.tsx:137 draws DeleteButton for family_routines without a manager gate."
+  },
+  {
+   "summary": "RecommendationActions discards the action result, so a refused or failed Accept/Dismiss shows nothing.",
+   "evidence": "record-actions.tsx:35-36 ignores setRecommendationStatus's {ok:false,error} (lib/family/actions.ts:228-239 refuses non-managers and returns 'Could not update that recommendation.')."
+  },
+  {
+   "summary": "A thrown server action (network failure) in any of the three handlers leaves the buttons re-enabled with no message.",
+   "evidence": "record-actions.tsx:23, 36, 65-71: no try/catch around the awaited action."
+  },
+  {
+   "summary": "DeleteButton's default accessible name is the English literal 'Delete' and no caller passes a label.",
+   "evidence": "record-actions.tsx:15 label = 'Delete'; callers in family-automation, family-coo, family-emergency and memory-timeline pass none. (Minor i18n.)"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "DeleteButton deletes a family record on a single tap with no confirmation.",
+   "commit": "c1b70425b4ad1a9942216a4c7a2d4db84a9fa8dd"
+  },
+  {
+   "summary": "DeleteButton discards the delete result, so a refused or failed delete shows nothing.",
+   "commit": "c1b70425b4ad1a9942216a4c7a2d4db84a9fa8dd"
+  },
+  {
+   "summary": "RecommendationActions discards the action result, so a refused or failed Accept/Dismiss shows nothing.",
+   "commit": "c1b70425b4ad1a9942216a4c7a2d4db84a9fa8dd"
+  },
+  {
+   "summary": "A thrown server action (network failure) in any of the three handlers leaves the buttons re-enabled with no message.",
+   "commit": "c1b70425b4ad1a9942216a4c7a2d4db84a9fa8dd"
+  }
+ ]
+}

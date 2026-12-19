@@ -1,0 +1,65 @@
+{
+ "file": "components/modules/contact-center-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-35755D1779E0",
+   "desc": "input at line 89",
+   "then": "            <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n              <div className=\"flex min-w-0 flex-1 items-center rounded-lg border border-border bg-bg px-2\">\n                <input\n                  value={local}\n                  onChange={(e) => setLocal(normalizeEmailLocal(e.target.value))}\n                  placeholder=\"smith-family\""
+  },
+  {
+   "id": "CONTROL-8A433A5EB547",
+   "desc": "button at line 98",
+   "then": "                <span className=\"shrink-0 text-sm text-muted\">@{BUBALY_DOMAIN}</span>\n              </div>\n              <button\n                type=\"button\" disabled={pending || !isValidEmailLocal(local) || local === channel?.email_local}\n                onClick={() => run(() => assignEmailAction(local))}\n                className=\"inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-9DDE4642F54C",
+   "desc": "input at line 121",
+   "then": "          {canManage && !phone && (\n            <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n              <input\n                value={areaCode} onChange={(e) => setAreaCode(e.target.value.replace(/\\D/g, '').slice(0, 3))}\n                placeholder={t('contactCenter.areaCode')} inputMode=\"numeric\" aria-label={t('contactCenter.preferredAreaCode')}\n                className=\"h-9 w-28 rounded-lg border border-border bg-bg px-3 text-sm outline-none\" />"
+  },
+  {
+   "id": "CONTROL-F21B24576A3B",
+   "desc": "button at line 125",
+   "then": "                placeholder={t('contactCenter.areaCode')} inputMode=\"numeric\" aria-label={t('contactCenter.preferredAreaCode')}\n                className=\"h-9 w-28 rounded-lg border border-border bg-bg px-3 text-sm outline-none\" />\n              <button\n                type=\"button\" disabled={pending}\n                onClick={() => run(() => provisionNumberAction(areaCode))}\n                className=\"inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-F8F8C24D54E9",
+   "desc": "button at line 145",
+   "then": "          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <div className=\"flex items-center gap-2\"><Bot className=\"h-4 w-4 text-brand-text\" /><h2 className=\"text-sm font-bold\">{t('contactCenter.aiConcierge')}</h2></div>\n            <button\n              type=\"button\" disabled={pending}\n              onClick={() => run(() => updateConciergeAction({ enabled: !conciergeOn }))}\n              className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition',"
+  },
+  {
+   "id": "CONTROL-6FA749283ECE",
+   "desc": "label at line 155",
+   "then": "          <p className=\"mt-1 text-xs text-muted\">{t('contactCenter.answersCallsTextsSummarizesThemFor')}</p>\n          <div className=\"mt-3 grid gap-3 sm:grid-cols-2\">\n            <label className=\"block\">\n              <span className=\"mb-1 block text-xs font-semibold text-muted\">{t('contactCenter.greeting')}</span>\n              <textarea\n                value={greeting} onChange={(e) => setGreeting(e.target.value)} rows={2}"
+  },
+  {
+   "id": "CONTROL-509413DAD018",
+   "desc": "textarea at line 157",
+   "then": "            <label className=\"block\">\n              <span className=\"mb-1 block text-xs font-semibold text-muted\">{t('contactCenter.greeting')}</span>\n              <textarea\n                value={greeting} onChange={(e) => setGreeting(e.target.value)} rows={2}\n                placeholder={tr('contactCenter.hiYouveReachedTheSmithsI')}\n                className=\"w-full resize-y rounded-lg border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-brand\" />"
+  },
+  {
+   "id": "CONTROL-65722FE51488",
+   "desc": "label at line 162",
+   "then": "                className=\"w-full resize-y rounded-lg border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-brand\" />\n            </label>\n            <label className=\"block\">\n              <span className=\"mb-1 block text-xs font-semibold text-muted\">{t('contactCenter.urgentFallbackNumber')}</span>\n              <input\n                value={forwardTo} onChange={(e) => setForwardTo(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-E9ACBDDCA8D1",
+   "desc": "input at line 164",
+   "then": "            <label className=\"block\">\n              <span className=\"mb-1 block text-xs font-semibold text-muted\">{t('contactCenter.urgentFallbackNumber')}</span>\n              <input\n                value={forwardTo} onChange={(e) => setForwardTo(e.target.value)}\n                placeholder=\"+1 555 123 4567\"\n                className=\"h-9 w-full rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-brand\" />"
+  },
+  {
+   "id": "CONTROL-1C2298E2BF9B",
+   "desc": "button at line 170",
+   "then": "            </label>\n          </div>\n          <button\n            type=\"button\" disabled={pending}\n            onClick={() => run(() => updateConciergeAction({ greeting, forwardTo: forwardTo.trim() || null }))}\n            className=\"mt-3 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-semibold transition hover:bg-elevated disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-41208E513D9A",
+   "desc": "button at line 211",
+   "then": "                        <div className=\"mt-2 flex items-center gap-3\">\n                          {m.status !== 'read' && (\n                            <button type=\"button\" disabled={pending} onClick={() => run(() => setMessageStatusAction(m.id, 'read'))}\n                              className=\"inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-fg disabled:opacity-50\"><Circle className=\"h-3 w-3\" /> {t('contactCenter.markRead')}</button>\n                          )}\n                          {m.status !== 'archived' && ("
+  },
+  {
+   "id": "CONTROL-387EE936D56F",
+   "desc": "button at line 215",
+   "then": "                          )}\n                          {m.status !== 'archived' && (\n                            <button type=\"button\" disabled={pending} onClick={() => run(() => setMessageStatusAction(m.id, 'archived'))}\n                              className=\"inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-fg disabled:opacity-50\"><Archive className=\"h-3 w-3\" /> {t('contactCenter.archive')}</button>\n                          )}\n                        </div>"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "file": "components/family/memory-timeline.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C656B234144C",
+   "desc": "input at line 41",
+   "then": "        <div className=\"relative flex-1 min-w-[180px]\">\n          <Search className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input\n            value={query} onChange={(e) => setQuery(e.target.value)}\n            placeholder={t('memoryTimeline.searchMemoriesTitleWhoDate')}\n            className=\"w-full rounded-xl border border-border bg-surface/60 py-2 pl-9 pr-8 text-sm outline-none transition focus:border-brand/50\""
+  },
+  {
+   "id": "CONTROL-A7A4CEB794BE",
+   "desc": "button at line 47",
+   "then": "          />\n          {query && (\n            <button onClick={() => setQuery('')} aria-label={t('memoryTimeline.clearSearch')}\n              className=\"absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted hover:text-fg\">\n              <X className=\"h-4 w-4\" />\n            </button>"
+  },
+  {
+   "id": "CONTROL-1E342D6E8533",
+   "desc": "button at line 53",
+   "then": "          )}\n        </div>\n        <button\n          onClick={() => setFavoritesOnly((f) => !f)} aria-pressed={favoritesOnly}\n          className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${\n            favoritesOnly ? 'border-amber-400/60 bg-amber-400/10 text-amber-500' : 'border-border bg-surface/60 text-muted hover:text-fg'"
+  },
+  {
+   "id": "CONTROL-24EF24248C6F",
+   "desc": "DeleteButton at line 77",
+   "then": "                  <p className=\"mt-1 text-xs text-muted\">{[fmtDate(m.memory_date), m.member_id ? nameById[m.member_id] : null].filter(Boolean).join(' \u00b7 ')}</p>\n                </div>\n                <DeleteButton table=\"family_memories\" id={m.id} />\n              </li>\n            );\n          })}"
+  }
+ ]
+}

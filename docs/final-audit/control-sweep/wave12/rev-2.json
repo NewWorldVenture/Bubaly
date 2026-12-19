@@ -1,0 +1,160 @@
+[
+ {
+  "component": "components/modules/contact-center-module.tsx",
+  "test": "tests/the-contact-center-assigns-the-familys-address-and-number-tunes-the-concierge-and-files-inbox-messages.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8A433A5EB547",
+    "it": "CONTROL-8A433A5EB547 the Update button claims the typed address, refreshes, and is held back while the name is unchanged or invalid",
+    "note": "Also 'CONTROL-8A433A5EB547 with no address yet the button reads Assign, and a refusal is shown in the alert without a refresh'. Labels 'Update'/'Assign' are hard-coded English."
+   },
+   {
+    "id": "CONTROL-9DDE4642F54C",
+    "it": "CONTROL-9DDE4642F54C the preferred area code field is named, numeric, and keeps at most three digits",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F21B24576A3B",
+    "it": "CONTROL-F21B24576A3B the Get a number button requests a number in the typed area code and refreshes",
+    "note": "Also 'CONTROL-F21B24576A3B a refused number request is shown in the alert'."
+   },
+   {
+    "id": "CONTROL-F8F8C24D54E9",
+    "it": "CONTROL-F8F8C24D54E9 the On/Off switch turns the concierge off when on, and on when off",
+    "note": "Works; its accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed, does not say what it switches) - recorded as a minor a11y/i18n defect, not fixed."
+   },
+   {
+    "id": "CONTROL-6FA749283ECE",
+    "it": "CONTROL-6FA749283ECE CONTROL-509413DAD018 the Greeting label names its textarea, which starts at the saved greeting and takes a new one",
+    "note": "Wrapping label."
+   },
+   {
+    "id": "CONTROL-509413DAD018",
+    "it": "CONTROL-6FA749283ECE CONTROL-509413DAD018 the Greeting label names its textarea, which starts at the saved greeting and takes a new one",
+    "note": "Value reaches the save in 'CONTROL-1C2298E2BF9B Save concierge settings sends the typed greeting and trimmed fallback, and a blank fallback as null'."
+   },
+   {
+    "id": "CONTROL-65722FE51488",
+    "it": "CONTROL-65722FE51488 CONTROL-E9ACBDDCA8D1 the Urgent fallback number label names its input, which starts at the saved number and takes a new one",
+    "note": "Wrapping label."
+   },
+   {
+    "id": "CONTROL-E9ACBDDCA8D1",
+    "it": "CONTROL-65722FE51488 CONTROL-E9ACBDDCA8D1 the Urgent fallback number label names its input, which starts at the saved number and takes a new one",
+    "note": "Value reaches the save in the CONTROL-1C2298E2BF9B tests."
+   },
+   {
+    "id": "CONTROL-1C2298E2BF9B",
+    "it": "CONTROL-1C2298E2BF9B Save concierge settings sends the typed greeting and trimmed fallback, and a blank fallback as null",
+    "note": "Also 'CONTROL-1C2298E2BF9B a refused fallback number is shown in the alert, and the next attempt clears it'."
+   },
+   {
+    "id": "CONTROL-41208E513D9A",
+    "it": "CONTROL-41208E513D9A Mark read files that one message as read, and is not offered on a message already read",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-387EE936D56F",
+    "it": "CONTROL-387EE936D56F Archive files that one message away, and a refusal is shown in the alert",
+    "note": "Archive is a status change, reversible from this screen (Mark read is offered on an archived message), so no confirm required."
+   }
+  ]
+ },
+ {
+  "component": "components/settings/ai-memory.tsx",
+  "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-740892817CE9",
+    "it": "CONTROL-740892817CE9 Try again re-reads after a failed load and shows what the second read returned",
+    "note": "Load fails, error shown (not the empty message), Try again re-calls loadAiMemoryAction and the facts appear."
+   },
+   {
+    "id": "CONTROL-209C3882B028",
+    "it": "CONTROL-209C3882B028 Yes, forget it all clears every learned fact and suggestion and the list empties on screen",
+    "note": "Also covered for the failure path by 'CONTROL-209C3882B028 a refused clear shows the error and keeps the list'."
+   },
+   {
+    "id": "CONTROL-E8F9EEAAFF5A",
+    "it": "CONTROL-E8F9EEAAFF5A Cancel closes the clear question and leaves everything as it was",
+    "note": "No clear call; Clear button back; items still on screen."
+   },
+   {
+    "id": "CONTROL-419E61F36F1A",
+    "it": "CONTROL-419E61F36F1A Clear does not clear on its own: it opens a yes/cancel question described by the hint",
+    "note": "Asserts aria-describedby points at the hint element and that the click opens the inline question without calling clear."
+   },
+   {
+    "id": "CONTROL-EFB9D6145EEB",
+    "it": "CONTROL-EFB9D6145EEB That\u2019s right saves the named suggestion as a fact and it moves to the facts on screen",
+    "note": "Pending/disabled state and refused-write toast covered by 'CONTROL-EFB9D6145EEB every button waits while one write is in flight, and a refused confirm shows its error'."
+   },
+   {
+    "id": "CONTROL-879A8FD7FCF0",
+    "it": "CONTROL-879A8FD7FCF0 No dismisses the named suggestion and it leaves the screen",
+    "note": "forgetAiMemoryAction({id, kind:'suggestion'}); suggestion gone from screen."
+   },
+   {
+    "id": "CONTROL-A93295CBF35F",
+    "it": "CONTROL-A93295CBF35F Open Family Memory links to the family memory page",
+    "note": "href /dashboard/knowledge."
+   },
+   {
+    "id": "CONTROL-6E2CBDEA63B5",
+    "it": "CONTROL-6E2CBDEA63B5 Open the playbook links to the playbook page",
+    "note": "href /dashboard/playbook."
+   },
+   {
+    "id": "CONTROL-7F651A33B78B",
+    "it": "CONTROL-7F651A33B78B Open the calendar routines links to the calendar page",
+    "note": "href /dashboard/calendar."
+   }
+  ]
+ },
+ {
+  "component": "components/approvals/approval-card.tsx",
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-820F061DF8A9",
+    "it": "CONTROL-820F061DF8A9 Decline is named for the request, locks the card while it declines, then reports the outcome and refreshes",
+    "note": "Also: a refused decline shows the service error; expired request disables it; non-manager has no buttons. Visible text 'Decline'/'Declining\u2026' is hard-coded English (recorded); the accessible name is translated."
+   },
+   {
+    "id": "CONTROL-5E4DE7F9194A",
+    "it": "CONTROL-5E4DE7F9194A Edit is named for the request and opens the edit dialog; it is absent when there is nothing to edit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6AA37AE79714",
+    "it": "CONTROL-6AA37AE79714 Approve is named for the request, shows Approving\u2026 while it runs, then reports the outcome and the resumed run",
+    "note": "Also: two-approver count label and pending result; failed approve shows error. Visible text 'Approve'/'Approving\u2026'/'Approve (n of m)' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-FDBE85DBE7E0",
+    "it": "CONTROL-FDBE85DBE7E0 the edit dialog is mounted only for an editable request, titled for the request, and prefilled with its current values",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ADD71C2BC246",
+    "it": "CONTROL-ADD71C2BC246 submitting the form sends the corrected values, closes the dialog and reports the approval",
+    "note": "Also: a refused edit shows the error and keeps the dialog open with what was typed. Success toast 'Approved with your changes \u2014 Bubaly is on it.' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-FF9BFDAC3485",
+    "it": "CONTROL-FF9BFDAC3485 CONTROL-7B32A65E8B8D the All day row is a label around its checkbox, and ticking it sends true",
+    "note": "The label wraps the checkbox, so it names it."
+   },
+   {
+    "id": "CONTROL-7B32A65E8B8D",
+    "it": "CONTROL-FF9BFDAC3485 CONTROL-7B32A65E8B8D the All day row is a label around its checkbox, and ticking it sends true",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C19DF19D0743",
+    "it": "CONTROL-C19DF19D0743 the text and number inputs are labelled; a number is parsed and a blank number keeps the original value",
+    "note": "Inputs are controlled and carry no name attribute (the form reads component state, not FormData); located by their Field labels."
+   }
+  ]
+ }
+]

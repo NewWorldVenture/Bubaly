@@ -1,0 +1,70 @@
+[
+ {
+  "component": "app/not-found.tsx",
+  "test": "tests/the-not-found-page-says-the-page-is-missing-and-links-back-to-the-dashboard-or-home.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-65C8C8AE6D99",
+    "it": "CONTROL-65C8C8AE6D99 CONTROL-465464A408D6 the Go to dashboard control is one named primary link to the dashboard route, not a button inside a link",
+    "note": "Link+Button pair is now one ButtonLink <a href=/dashboard>; asserts name, href, route exists, primary look, no nested button."
+   },
+   {
+    "id": "CONTROL-465464A408D6",
+    "it": "CONTROL-65C8C8AE6D99 CONTROL-465464A408D6 the Go to dashboard control is one named primary link to the dashboard route, not a button inside a link",
+    "note": "The inner Button merged into ButtonLink (A11Y-001); the same single element is asserted."
+   },
+   {
+    "id": "CONTROL-5FEE13575870",
+    "it": "CONTROL-5FEE13575870 CONTROL-83A956B60DC3 the Back to home control is one named outline link to the home page, not a button inside a link",
+    "note": "ButtonLink <a href=/> with outline variant; asserts name, href, home page exists, outline look, no nested button."
+   },
+   {
+    "id": "CONTROL-83A956B60DC3",
+    "it": "CONTROL-5FEE13575870 CONTROL-83A956B60DC3 the Back to home control is one named outline link to the home page, not a button inside a link",
+    "note": "The inner outline Button merged into ButtonLink; the same single element is asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/medical/print-sheet.tsx",
+  "test": "tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7D5EE005F111",
+    "it": "CONTROL-7D5EE005F111 the Close button is named Close and closes the sheet back to the records page",
+    "note": "SheetShell toolbar close button (now line 79): aria-label 'Close', first toolbar button; click calls onClose once and the host (mirroring medical-records-module's state) unmounts the sheet. X icon is decorative."
+   },
+   {
+    "id": "CONTROL-C1A5F8C84424",
+    "it": "CONTROL-C1A5F8C84424 the Print / Save as PDF button opens the browser print dialog and leaves the sheet open",
+    "note": "Now line 84: named 'Print / Save as PDF'; click calls window.print once (stubbed global) and does not close the sheet."
+   },
+   {
+    "id": "CONTROL-F07BDA351EC7",
+    "it": "CONTROL-F07BDA351EC7 the provider sheet is titled by kind, counts the providers, lists each one, and its Close returns to the page",
+    "note": "ProviderInfoSheet's SheetShell (now line 128): title/subtitle now translated ('Dental providers', 'Sam Rivera \u00b7 2 providers'), providers listed, close wired to onClose; whole-family variant covered by a second it."
+   },
+   {
+    "id": "CONTROL-B5170BE29613",
+    "it": "CONTROL-B5170BE29613 the check-in sheet is titled by kind, names the member with their age, fills every section, and its Close returns to the page",
+    "note": "CheckInSheet's SheetShell (now line 190): 'Dental check-in', 'Sam Rivera \u00b7 Age 11', every section filled, close wired to onClose; medical variant omits dental notes."
+   }
+  ]
+ },
+ {
+  "component": "components/meals/fridge-chef.tsx",
+  "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-954335CE479F",
+    "it": "the Snap your fridge button opens the photo picker, says it is reading while a scan runs, then offers another photo",
+    "note": "Now line 146. Clicks open the input via its ref; disabled 'Reading your photo\u2026' during scan; 'Try another photo' after. Labels are hard-coded English (backlog, not fixed)."
+   },
+   {
+    "id": "CONTROL-CD24D19B8A2C",
+    "it": "Plan for dinner puts that card on tonight's plan, and planning another card moves tonight to it",
+    "note": "Now line 200. Asserts addToPlan body, success/replacing toast, 'On tonight's plan' disabled on the planned card only, all plan buttons disabled while saving; refusal toast tested separately. 'On tonight's plan' is hard-coded English."
+   }
+  ]
+ }
+]

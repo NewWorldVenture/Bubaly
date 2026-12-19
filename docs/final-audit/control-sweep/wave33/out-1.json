@@ -1,0 +1,16 @@
+{
+ "file": "components/marketing/kitchen-mode-band.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "dead_code": true,
+ "controls": [
+  {
+   "id": "CONTROL-16A13036F8B8",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  }
+ ],
+ "defects": []
+}

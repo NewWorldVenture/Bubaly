@@ -1,0 +1,50 @@
+[
+ {
+  "component": "components/modules/trust-activity-tab.tsx",
+  "test": "tests/the-trust-activity-tab-shows-what-bubaly-did-may-do-and-read-and-links-to-settings-and-runs.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7DA8F8388C09",
+    "it": "CONTROL-7DA8F8388C09 a failed read shows the error with a Try again button that refreshes the route, and no ledger",
+    "note": "Real ErrorState rendered; the single Try again button is clicked and router.refresh is called once; no section or link renders beside the error. A second it covers the null-activity fallback message."
+   },
+   {
+    "id": "CONTROL-3841092CEB48",
+    "it": "CONTROL-3841092CEB48 the Change these in Settings link opens the settings page that holds the autonomy dials",
+    "note": "Now at line 144. Located by accessible name, unique, href /dashboard/settings and the route file exists; dial section content (enabled-policy counts, behaviour, off warning) asserted."
+   },
+   {
+    "id": "CONTROL-8F9096C4C517",
+    "it": "CONTROL-8F9096C4C517 each ledger row from a concierge run has an Open run link to that run, and a row with no run has none",
+    "note": "Now at line 243. Two rows with different runIds produce two links with their own hrefs; the row without runId has none; the runs/[id] route exists."
+   }
+  ]
+ },
+ {
+  "component": "components/concierge/completed-by-bubaly.tsx",
+  "test": "tests/completed-by-bubaly-lists-what-bubaly-finished-and-links-each-to-its-result.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-BECAF8A98F6A",
+    "it": "CONTROL-BECAF8A98F6A the All runs link in the header is named and opens the finished-run history",
+    "note": "Now line 53. Asserts accessible name 'All runs', href to the run history, chevron aria-hidden, and no link when historyHref is absent."
+   },
+   {
+    "id": "CONTROL-D6BA4E2F1CBC",
+    "it": "CONTROL-D6BA4E2F1CBC the Try again link under a failed read reloads the page the section sits on, and the failure is not called \"nothing finished\"",
+    "note": "Now line 62. Asserts the error message shows instead of the empty-state copy, 'Try again' links to the given page (/home, /dashboard), and is absent without retryHref."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/weekly-briefing-module.tsx",
+  "test": "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4FECAB2FFDA2",
+    "it": "CONTROL-4FECAB2FFDA2 the header Refresh button asks for a new briefing, is disabled while it runs, and replaces the one on screen",
+    "note": "Now line 397. Located by its translated name; disabled while pending; screen and Generated stamp replaced; cache updated. Failure path: 'a failed Refresh keeps the briefing already on screen and shows the error'."
+   }
+  ]
+ }
+]

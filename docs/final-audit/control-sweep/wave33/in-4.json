@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/back-to-top.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4E76E41F23F7",
+   "desc": "button at line 53",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={toTop}\n      aria-label={t('backToTop.backToTop')}"
+  }
+ ]
+}

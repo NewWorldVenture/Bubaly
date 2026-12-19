@@ -1,0 +1,154 @@
+{
+ "file": "components/modules/journal-module.tsx",
+ "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+ "tests_passed": 31,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EEDD6A475D13",
+   "status": "covered",
+   "it": "CONTROL-EEDD6A475D13 a failed read shows the error with a Try again button that re-reads the member's own entries",
+   "note": "Real ErrorState rendered; retry re-runs the module's own fetcher and the list replaces the error."
+  },
+  {
+   "id": "CONTROL-6E8DC2BC303D",
+   "status": "covered",
+   "it": "CONTROL-6E8DC2BC303D the New Entry button in the header opens a blank composer with no prompt",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1083F8EADA11",
+   "status": "covered",
+   "it": "CONTROL-1083F8EADA11 the prompt card shows the prompt of the day under its heading",
+   "note": "Its onWrite wiring is driven by the Write about this row. See defects: the prompt rotates on the UTC day."
+  },
+  {
+   "id": "CONTROL-5238359AA215",
+   "status": "covered",
+   "it": "CONTROL-5238359AA215 an empty journal offers Write your first entry, which opens the composer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-75D0039250A7",
+   "status": "covered",
+   "it": "CONTROL-75D0039250A7 the Edit button opens that entry in the composer and saves the change to it alone",
+   "note": "Two entries; the two Edit buttons open different entries. Accessible name is the generic 'Edit'."
+  },
+  {
+   "id": "CONTROL-FFE949726AEE",
+   "status": "covered",
+   "it": "CONTROL-FFE949726AEE the Delete button asks first, then removes that entry from the database and the screen",
+   "note": "Asks through the browser's window.confirm with translated text (not the app's useConfirm dialog); decline, accept, error and filtered-delete paths asserted."
+  },
+  {
+   "id": "CONTROL-76AF64B4F4D1",
+   "status": "covered",
+   "it": "CONTROL-76AF64B4F4D1 saving a new entry files it under the member on the family's day, closes the composer and re-reads the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8E6C3B750F29",
+   "status": "covered",
+   "it": "CONTROL-8E6C3B750F29 Write about this opens the composer quoting the prompt and saves the prompt with the entry",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6348D20FC4BA",
+   "status": "covered",
+   "it": "CONTROL-6348D20FC4BA Personalize asks the journal AI route, waits disabled, then shows the personal prompt and writes about it",
+   "note": "Evergreen fallback, 429 refusal and empty reply have their own its."
+  },
+  {
+   "id": "CONTROL-8BCE1EC0CE88",
+   "status": "covered",
+   "it": "CONTROL-8BCE1EC0CE88 the dialog is titled for a new or an edited entry and its own close dismisses it without saving",
+   "note": "Modal's own onClose invoked for both new and edit."
+  },
+  {
+   "id": "CONTROL-E13F1A719B97",
+   "status": "covered",
+   "it": "CONTROL-E13F1A719B97 the form refuses an entry with no body and no title, and saves a title on its own",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-024C7EDE6977",
+   "status": "covered",
+   "it": "CONTROL-024C7EDE6977 the mood question names the group of five mood buttons",
+   "note": "Now a span that labels a role=group via aria-labelledby."
+  },
+  {
+   "id": "CONTROL-E620BD5B4B1D",
+   "status": "covered",
+   "it": "CONTROL-E620BD5B4B1D a mood button picks that mood, another replaces it, the same one clears it, and the pick is saved",
+   "note": "Selected state is asserted through the class; there is no aria-pressed (see defects, minor a11y)."
+  },
+  {
+   "id": "CONTROL-2C67E90059E1",
+   "status": "covered",
+   "it": "CONTROL-2C67E90059E1 the Title field is labelled, starts blank and its text becomes the entry's heading",
+   "note": "Located by its label, name asserted, non-default value submitted and shown on screen."
+  },
+  {
+   "id": "CONTROL-06712DB42177",
+   "status": "covered",
+   "it": "CONTROL-06712DB42177 the Your entry label points at the body field",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-991992B5352D",
+   "status": "defect",
+   "it": "CONTROL-991992B5352D the Speak button starts listening and Stop folds what was heard into the entry",
+   "note": "Speak/Stop themselves work (real speech hook over a fake SpeechRecognition). Dictated words were lost on save-while-listening and when the browser ended recognition by itself; fixed in the second commit with three failing-before tests."
+  },
+  {
+   "id": "CONTROL-483327DBD9DB",
+   "status": "covered",
+   "it": "CONTROL-483327DBD9DB the body field holds what is typed and saves it trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A06E8A8E18F2",
+   "status": "covered",
+   "it": "CONTROL-A06E8A8E18F2 Cancel closes the composer and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D1762E4B356",
+   "status": "defect",
+   "it": "CONTROL-4D1762E4B356 the form's one submit button is disabled while the save is in flight and enabled again after",
+   "note": "Behaviour is covered (type=submit, single, pending state). Its label is the hard-coded English 'Save' / 'Add Entry', so the test does not assert the label. Not fixed (pure hard-coded English)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Saving while the microphone is still on dropped the dictated words: only the typed text was saved, and an entry that was only dictated was refused with 'Write something first'.",
+   "evidence": "onSubmit called setBody(appendTranscript(...)) and then read the stale `body` closure for finalBody. FIXED."
+  },
+  {
+   "summary": "When the browser ends speech recognition by itself (a pause), the words heard vanished from the screen and were discarded by the next Speak.",
+   "evidence": "The transcript was folded into the body only in toggleMic's Stop branch; the hook's onend sets listening=false, the 'Listening…' line is hidden, and the Speak branch calls speech.reset(). FIXED."
+  },
+  {
+   "summary": "The composer's submit button label ('Save' / 'Add Entry') and the 'Listening…' line are hard-coded English; the speech error sentences (lib/voice/transcript.ts speechErrorMessage) and 'Voice capture is not supported in this browser.' are English too.",
+   "evidence": "journal-module.tsx: `{entry ? 'Save' : 'Add Entry'}` and `Listening… {speech.transcript}`. Not fixed (pure hard-coded English)."
+  },
+  {
+   "summary": "Minor a11y: the selected mood is shown by colour only (no aria-pressed); the per-entry Edit/Delete buttons are all named just 'Edit'/'Delete'.",
+   "evidence": "Mood buttons toggle only className; aria-label={t('a11y.edit')} / t('a11y.delete') carry no entry name. Not fixed (minor a11y)."
+  },
+  {
+   "summary": "'Today's reflection' rotates on the UTC day, not the family's day: in Los Angeles the prompt changes at 4-5pm local.",
+   "evidence": "PromptCard: useState(promptOfTheDay()) and lib/journal/prompts.ts dayOfYear use UTC. The /api/ai/journal evergreen fallback uses the same helper, so a correct fix spans the route and the lib, outside the component; not fixed."
+  },
+  {
+   "summary": "Delete asks through the browser's window.confirm rather than the app's useConfirm dialog (the question is translated, so it does ask first); entry dates carry no year ('Fri, Oct 9'), so entries from different years read alike.",
+   "evidence": "`if (confirm(t('journalModule.deleteThisEntry'))) remove(e.id)`; fmtDate(e.entry_date) output. Recorded only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The journal composer saves dictated words when saved while listening, and keeps them when the browser ends recognition by itself (also made the neighbouring family-life test's speech mock stable).",
+   "commit": "6716cf53a"
+  }
+ ]
+}

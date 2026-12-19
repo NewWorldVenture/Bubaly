@@ -1,0 +1,130 @@
+{
+ "file": "components/modules/utilities-module.tsx",
+ "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+ "tests_passed": 18,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-301FCED12B8C",
+   "status": "covered",
+   "it": "CONTROL-301FCED12B8C a failed read shows the error with a retry that re-reads the bills",
+   "note": "ErrorState rendered with its retry button; retry re-reads utility_bills and the bills replace the error."
+  },
+  {
+   "id": "CONTROL-C0B933E1505E",
+   "status": "covered",
+   "it": "CONTROL-C0B933E1505E the AI Savings button asks for an analysis, shows itself busy, and lists what it found",
+   "note": "POST /api/ai/home/utility-savings, disabled while pending, findings/recommendations/annual total shown. Failure paths and hidden-without-bills in a second it. Minor: '\u00b7 AI' / '\u00b7 data-based' / '/yr' suffixes are hard-coded English."
+  },
+  {
+   "id": "CONTROL-2DA5EE47C565",
+   "status": "covered",
+   "it": "CONTROL-2DA5EE47C565 Add bill opens an empty add-bill dialog dated to the family's current month",
+   "note": "Default month follows the family zone (LA), not UTC."
+  },
+  {
+   "id": "CONTROL-DF7B41C81510",
+   "status": "defect",
+   "it": "CONTROL-DF7B41C81510 Delete asks first, and removes the bill only when the user agrees",
+   "note": "Confirm (translated, window.confirm) and delete work, but the deleted bill stays on screen: utility_bills is not in the realtime publication and remove() never refreshes."
+  },
+  {
+   "id": "CONTROL-2DEEFBAC89EB",
+   "status": "covered",
+   "it": "CONTROL-2DEEFBAC89EB the add-bill dialog closes through its own close control without saving",
+   "note": "Modal onClose invoked; dialog gone, nothing inserted."
+  },
+  {
+   "id": "CONTROL-EB2C539C012A",
+   "status": "defect",
+   "it": "CONTROL-EB2C539C012A the add-bill form saves every field the user filled, trimmed, for the family",
+   "note": "Row saved correctly and failure keeps the dialog open with the error, but the new bill never appears on screen (no refresh, table not realtime-published)."
+  },
+  {
+   "id": "CONTROL-C3097D535E18",
+   "status": "covered",
+   "it": "CONTROL-C3097D535E18 the Utility select offers every utility and saves the one picked",
+   "note": "Controlled field with no name attribute; located by label, value read from state. Option labels come from utilityLabel(), English capitalisation of the kind (not translated)."
+  },
+  {
+   "id": "CONTROL-8D257866F673",
+   "status": "covered",
+   "it": "CONTROL-8D257866F673 the Month field saves the month the user picked, not the default",
+   "note": "Located by label; controlled, no name attribute."
+  },
+  {
+   "id": "CONTROL-C268A6F78BDA",
+   "status": "defect",
+   "it": "CONTROL-C268A6F78BDA the Amount field saves dollars and cents as whole cents",
+   "note": "Dollars to cents works, but a blank amount silently saves a $0.00 bill (parseFloat(form.amount || '0'))."
+  },
+  {
+   "id": "CONTROL-72BB45B6A8F1",
+   "status": "covered",
+   "it": "CONTROL-72BB45B6A8F1 the Provider field saves the provider trimmed, and nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0DD321D00E25",
+   "status": "covered",
+   "it": "CONTROL-0DD321D00E25 the Usage field saves the reading as a number, and nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-29D48D8436AE",
+   "status": "covered",
+   "it": "CONTROL-29D48D8436AE the Unit field saves the unit trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-059A39118102",
+   "status": "covered",
+   "it": "CONTROL-059A39118102 the Note field saves the note trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-35E504EF26B7",
+   "status": "covered",
+   "it": "CONTROL-35E504EF26B7 Cancel closes the add-bill dialog and saves nothing",
+   "note": "type=button; reopening starts blank."
+  },
+  {
+   "id": "CONTROL-36D56F194171",
+   "status": "defect",
+   "it": "CONTROL-36D56F194171 the Add button submits the form, and shows itself busy while the bill saves",
+   "note": "type=submit, disabled while saving, Enter re-submit guarded (one insert). Its label 'Add' is hard-coded English, not a t() lookup."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A bill added through the dialog never appears on the screen until a reload.",
+   "evidence": "utility_bills is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel; save() inserts, toasts 'Bill added' and closes the dialog without calling refresh."
+  },
+  {
+   "summary": "A deleted bill stays on the screen until a reload.",
+   "evidence": "remove() deletes and toasts 'Deleted' but never calls refresh; with no realtime channel the list, cards and monthly run-rate keep showing it."
+  },
+  {
+   "summary": "A blank amount silently saves a $0.00 bill.",
+   "evidence": "save(): Math.round(parseFloat(form.amount || '0') * 100) -> amount_cents 0 is inserted with a 'Bill added' toast; the field has no required attribute."
+  },
+  {
+   "summary": "The dialog's submit button label 'Add' is hard-coded English.",
+   "evidence": "<Button type=\"submit\" loading={saving}>Add</Button>; also '/mo', '/yr', '\u00b7 AI', '\u00b7 data-based' and utilityLabel() kind names are English-only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A bill added through the dialog now appears on the screen at once (save re-reads the list).",
+   "commit": "e3796761aa91d73ba15f8c53f305b5890e8890c3"
+  },
+  {
+   "summary": "A deleted bill now leaves the screen at once (remove re-reads the list).",
+   "commit": "e3796761aa91d73ba15f8c53f305b5890e8890c3"
+  },
+  {
+   "summary": "A blank amount is refused with a translated toast instead of saving a $0.00 bill.",
+   "commit": "e3796761aa91d73ba15f8c53f305b5890e8890c3"
+  }
+ ]
+}

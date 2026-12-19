@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/outcomes/do-one-thing-card.tsx",
+  "test": "tests/the-do-one-thing-card-is-one-link-to-the-step-the-familys-own-data-picked.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2CF02BCCC7D2",
+    "it": "CONTROL-2CF02BCCC7D2 the card is one link, named by its heading and the picked step, that opens that step",
+    "note": "Real DoOneThingCard fed by the real pickFirstThing. The single <a> is asserted for href (route file exists), its three text lines as the accessible name, no nested control, and the two icons as decoration. Two further its cover all five pick reasons (distinct href/copy) and the className override. Navigation only: no write, role or pending state exists. Mounted in app/(app)/home/page.tsx and components/onboarding/onboarding-wizard.tsx."
+   }
+  ]
+ },
+ {
+  "component": "components/metric/time-saved-banner.tsx",
+  "test": "tests/the-planning-time-banner-shows-the-weeks-recorded-completed-plans-or-a-retry-link-when-they-cannot-be-read.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0CEB664B66FB",
+    "it": "CONTROL-0CEB664B66FB the Try again link is the one control of the failed-read alert and reloads the page it was mounted on",
+    "note": "Server component, real translator; only next/headers stubbed. The link is the alert's only control, named 'Try again' ('Erneut versuchen' under a de-DE cookie), href is the retryHref prop for both mount sites (/home, /dashboard/experience), plain anchor so following it re-runs the read."
+   }
+  ]
+ }
+]

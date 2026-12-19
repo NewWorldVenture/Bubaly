@@ -1,0 +1,15 @@
+{
+ "file": "components/family/shell.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-239DE0AEEB9C",
+   "desc": "Link at line 29",
+   "then": "  );\n  const klass = 'flex flex-col rounded-2xl border border-border bg-surface/40 p-5 transition hover:bg-elevated';\n  return href ? <Link href={href} className={klass}>{inner}</Link> : <div className={klass}>{inner}</div>;\n}\n\nexport function SectionCard({"
+  },
+  {
+   "id": "CONTROL-CC09276C32F5",
+   "desc": "ViewAllLink at line 47",
+   "then": "        <div className=\"flex shrink-0 items-center gap-3\">\n          {action}\n          {viewAllHref && <ViewAllLink href={viewAllHref} />}\n        </div>\n      </div>\n      {children}"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "file": "components/migrate/migrate-wizard.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-29D6F5187853",
+    "file": "components/migrate/migrate-wizard.tsx",
+    "control": "button at line 195",
+    "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+    "defect": "'Another app?' opened the wizard as Cozi: Cozi's name and export steps, 'Imported from Cozi' on the summary, and source 'cozi' sent to prepareImport/commitImport (so the audit log and Recent imports say Cozi). No test encodes that; the test added with the fix is 'CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi\u2019s, and the import is recorded as coming from another app'."
+   },
+   {
+    "id": "CONTROL-A75FA976D262",
+    "file": "components/migrate/migrate-wizard.tsx",
+    "control": "button at line 337",
+    "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+    "defect": "The answered paths are covered by the named it (payload, submission id, refusal shown in place, summary, router.refresh; disabled at 0 items in 'Import is disabled once every row is skipped\u2026'). Defect: a commitImport call that THROWS (connection lost) showed nothing in place and dropped the held submission id. The harness's useTransition never reports pending, so the spinner/disabled-while-sending state is not observable."
+   },
+   {
+    "id": "CONTROL-CB1ACC9C49E8",
+    "file": "components/migrate/migrate-wizard.tsx",
+    "control": "input at line 378",
+    "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+    "defect": "The named it covers what the input does (multiple, accept, the three formats, per-file errors, adding to the list). Defect: the input kept its value, so choosing the same file again after removing it fired no change event and nothing happened."
+   },
+   {
+    "id": "CONTROL-056864238947",
+    "file": "components/migrate/migrate-wizard.tsx",
+    "control": "button at line 434",
+    "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+    "defect": "The answered paths are covered by the named it (exact payload, refusal shown in place with files kept, review opens). Defect: a prepareImport call that THROWS showed nothing in place."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/announcements-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-54EE0FB83BBA",
+    "file": "components/modules/announcements-module.tsx",
+    "control": "Button at line 111",
+    "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+    "defect": "Opens the dialog for a parent, absent for a child (driven and asserted). Its label 'New' is hard-coded English, not translated (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-D0EFA36AB737",
+    "file": "components/modules/announcements-module.tsx",
+    "control": "button at line 148",
+    "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+    "defect": "Writes is_pinned and reports error/zero-row; but the screen never re-reads, so the pin icon and pinned-first order stay stale (family_announcements is not in the realtime publication)."
+   },
+   {
+    "id": "CONTROL-F1747A905880",
+    "file": "components/modules/announcements-module.tsx",
+    "control": "button at line 151",
+    "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+    "defect": "Confirms first and deletes the row, but the deleted announcement stays on screen until a reload."
+   },
+   {
+    "id": "CONTROL-8CAA72E13206",
+    "file": "components/modules/announcements-module.tsx",
+    "control": "form at line 164",
+    "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+    "defect": "Insert, toast, close, clear and failure path all asserted; but the posted announcement does not appear in the list until a reload."
+   }
+  ]
+ }
+]

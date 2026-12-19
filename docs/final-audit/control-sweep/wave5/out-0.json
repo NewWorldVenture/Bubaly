@@ -1,0 +1,216 @@
+{
+ "file": "components/dashboard/quick-actions.tsx",
+ "test": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+ "tests_passed": 29,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-87A5AA4B12F3",
+   "status": "covered",
+   "it": "CONTROL-87A5AA4B12F3 the Family button opens the family dashboard settings, and only a parent whose settings were read gets it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-227830BE3056",
+   "status": "covered",
+   "it": "CONTROL-227830BE3056 the Customize button opens the editor, and a member who may not customize sees \"Set by a parent\" instead",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF4F785B3772",
+   "status": "covered",
+   "it": "CONTROL-EF4F785B3772 the Set family default button publishes the edited tiles as the family default, for a parent only, and reports a refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5D0D3239E81A",
+   "status": "defect",
+   "it": "CONTROL-5D0D3239E81A the Reset button asks the server to drop the personal layout, and reports a reset that failed",
+   "note": "Reset deletes the personal layout on one tap with no confirmation, and after it the screen keeps showing the unsaved draft / old tiles instead of the default. The it covers the action call, toasts, refresh and failure only."
+  },
+  {
+   "id": "CONTROL-304C02D61BA2",
+   "status": "covered",
+   "it": "CONTROL-304C02D61BA2 the Cancel button throws the edits away and closes the editor without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4907952E170B",
+   "status": "covered",
+   "it": "CONTROL-4907952E170B the Save button saves the edited layout, shows it, and keeps the editor open with the error when the save is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D7112368DD2B",
+   "status": "covered",
+   "it": "CONTROL-D7112368DD2B the fixed Add and AI tiles are links to capture and the assistant, and stay links in the editor marked Fixed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7BE2987AFB55",
+   "status": "covered",
+   "it": "CONTROL-7BE2987AFB55 the remove button on a tile is named for it and takes that tile out of the layout that Save sends",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EA634107D2ED",
+   "status": "covered",
+   "it": "CONTROL-EA634107D2ED the icon button on a tile is named \"Replace shortcut\" and opens the replace picker for that tile",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E2BD78495EAF",
+   "status": "covered",
+   "it": "CONTROL-E2BD78495EAF the move up button swaps a tile with the one before it and is disabled on the first tile",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AD1FCB570D34",
+   "status": "covered",
+   "it": "CONTROL-AD1FCB570D34 the move down button swaps a tile with the one after it and is disabled on the last tile",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF8D97AAD8BE",
+   "status": "covered",
+   "it": "CONTROL-EF8D97AAD8BE each shortcut tile is a link to its own feature, in the saved order",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F4931DD03A56",
+   "status": "covered",
+   "it": "CONTROL-F4931DD03A56 the pinned Social Feed tile links to the social feed and is marked Pinned in the editor",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F7D1F4DF4725",
+   "status": "covered",
+   "it": "CONTROL-F7D1F4DF4725 the Add tile opens the add picker, whose choice goes on the end, and is hidden once the layout is full or nothing is left to add",
+   "note": "The tile label \"Add\" is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-60CE6D196C1E",
+   "status": "covered",
+   "it": "CONTROL-60CE6D196C1E the picker opened from a tile replaces that tile in place, and closing it changes nothing",
+   "note": "onPick in replace mode and onClose both driven."
+  },
+  {
+   "id": "CONTROL-F9143730C44C",
+   "status": "covered",
+   "it": "CONTROL-F9143730C44C the dialog opens showing the family's saved rules",
+   "note": "Opened with non-default settings and the prefill asserted."
+  },
+  {
+   "id": "CONTROL-E2872B89E64E",
+   "status": "covered",
+   "it": "CONTROL-E2872B89E64E each rule is a button that flips its switch on every press",
+   "note": "Flip is asserted on the painted track; the button exposes no switch role or checked state (recorded defect)."
+  },
+  {
+   "id": "CONTROL-449398E52311",
+   "status": "covered",
+   "it": "CONTROL-449398E52311 the dialog is titled \"Family dashboard settings\" and its own close dismisses it without saving",
+   "note": "Modal onClose invoked and the dialog asserted gone."
+  },
+  {
+   "id": "CONTROL-278FA2817C4A",
+   "status": "covered",
+   "it": "CONTROL-278FA2817C4A the \"Allow children to customize\" switch turns child customization off in what Save sends",
+   "note": "Drives the Allow switch, then Save, and asserts the action arguments."
+  },
+  {
+   "id": "CONTROL-A32BCDDEDCE1",
+   "status": "covered",
+   "it": "CONTROL-A32BCDDEDCE1 the \"Use the family default for everyone\" switch turns the lock on in what Save sends",
+   "note": "Drives the Lock switch, then Save, and asserts the action arguments. Its hint is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-4530C675DB93",
+   "status": "covered",
+   "it": "CONTROL-4530C675DB93 \"Reset all members' dashboards\" asks first, resets everyone only on a yes, and reports a reset that failed",
+   "note": "Uses the browser confirm(), stubbed: declined, failed and accepted paths."
+  },
+  {
+   "id": "CONTROL-0D0B96AE507B",
+   "status": "covered",
+   "it": "CONTROL-0D0B96AE507B the Cancel button closes the dialog and saves nothing, even after a switch was flipped",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-181DDF272481",
+   "status": "covered",
+   "it": "CONTROL-181DDF272481 the Save button saves both rules and closes the dialog, and keeps it open with the error when the save is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-633467338B5A",
+   "status": "covered",
+   "it": "CONTROL-633467338B5A a locked feature shows the plan it needs, leads to pricing and never to the feature, and logs the click",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-67AE42D01503",
+   "status": "covered",
+   "it": "CONTROL-67AE42D01503 \"See upgrade options\" leads to pricing and logs the click, and the whole area is absent when nothing is locked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8578EC5A0EE",
+   "status": "covered",
+   "it": "CONTROL-C8578EC5A0EE the picker dialog is titled for adding or replacing and its own close dismisses it",
+   "note": "Modal onClose invoked for both modes. Titles are hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-406F9A838104",
+   "status": "covered",
+   "it": "CONTROL-406F9A838104 typing in the search box narrows the choices by name, whatever the case, and says when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-00FFA9007A86",
+   "status": "covered",
+   "it": "CONTROL-00FFA9007A86 a category chip narrows the choices to that category and \"all\" brings them back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F35372677225",
+   "status": "covered",
+   "it": "CONTROL-F35372677225 a feature button in the picker picks that feature and closes the picker",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Reset in the editor deletes the member's saved layout on a single tap, with no confirmation.",
+   "evidence": "components/dashboard/quick-actions.tsx reset(): calls resetDashboardLayoutAction({}) straight from onClick; the action deletes the dashboard_layouts row. The family-wide reset beside it does ask."
+  },
+  {
+   "summary": "After Reset (and after any refresh that changes the layout: reset everyone, turning the family lock on) the tiles on screen do not change until a full reload.",
+   "evidence": "keys = useState(primaryKeys) is never re-synced: reset() leaves the unsaved draft in `keys` and closes the editor, and router.refresh() delivers new primaryKeys that the state ignores. A member who removed a tile then pressed Reset sees the tile still gone under a \"Reset to default\" toast."
+  },
+  {
+   "summary": "The two family rule switches expose no state to assistive technology.",
+   "evidence": "Toggle renders a plain <button type=\"button\"> with no role=\"switch\"/aria-checked/aria-pressed; on/off is only the track colour."
+  },
+  {
+   "summary": "Hard-coded English in a translated component (not fixed).",
+   "evidence": "\"Add\" on the add tile; the lock switch hint \"Everyone sees the shared default; only parents can change it.\"; picker titles \"Replace button\"/\"Add a button\"; TIER_LABEL Free/Basic/Plus; feature labels and category chips from lib/dashboard/registry.ts; fallback errors \"Could not save layout\", \"Could not reset\", \"Could not set family default\", \"Could not save settings\"."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Reset in the editor now asks first (useConfirm, translated in all 7 catalogues) before deleting the saved layout.",
+   "commit": "ce4b794adf0a704cda4db36f53d6f6e9494d6b4f"
+  },
+  {
+   "summary": "After Reset the abandoned edits are dropped, and a layout the page is refreshed with (reset, reset everyone, family lock) replaces the tiles on screen instead of waiting for a reload.",
+   "commit": "ce4b794adf0a704cda4db36f53d6f6e9494d6b4f"
+  },
+  {
+   "summary": "The two family rule switches expose role=\"switch\" and aria-checked.",
+   "commit": "ce4b794adf0a704cda4db36f53d6f6e9494d6b4f"
+  }
+ ],
+ "tests_passed_after_fix": 32,
+ "notes": "Shared-stash incident: a `git stash push/pop` in this worktree collided with other wave-5 agents (git stashes are shared across worktrees). The pop delivered another agent's uncommitted components/modules/graph-module.tsx change here; it was reverted in this worktree and saved as /tmp/claude-0/s/151868435629/scratchpad/wave5/w5-0/foreign-graph-module.patch. It belongs to the graph-module agent (in-2.json, worktree /home/user/w/c2), whose worktree at that moment held a trip-intel-module change instead; c6 and c8 both held a life-events-module change. Those worktrees should be checked for foreign edits before their fix commits are trusted."
+}

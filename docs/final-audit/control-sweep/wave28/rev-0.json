@@ -1,0 +1,40 @@
+[
+ {
+  "component": "components/marketing/cta.tsx",
+  "test": "tests/the-marketing-closing-band-invites-the-visitor-to-start-a-free-trial-at-signup.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F02984FDBAD7",
+    "it": "\"Start your free trial\" is one link to /signup, styled as a large button, named by its words with a hidden arrow",
+    "note": "The Link wrapping a Button is now a single ButtonLink (A11Y-001). Test renders the real server component and asserts exactly one anchor, href /signup (a real page), accessible name from the translated words, no nested <button>."
+   },
+   {
+    "id": "CONTROL-2530E41400C6",
+    "it": "\"Start your free trial\" is one link to /signup, styled as a large button, named by its words with a hidden arrow",
+    "note": "The Button inside the Link was merged into the same ButtonLink anchor; asserted its large primary button look (h-[3.25rem], bg-brand, focus-ring) and its label. Translation of the label also driven in German by: the trial button reads in the visitor's language, as do the default heading and paragraph."
+   }
+  ]
+ },
+ {
+  "component": "mobile/src/components/ListRow.tsx",
+  "test": "tests/the-phone-list-row-shows-a-title-and-subtitle-and-is-a-labelled-button-only-when-it-can-be-tapped.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B71EBBD54320",
+    "it": "is a button named by its title that runs onPress when tapped and dims while held",
+    "note": "Pressable unchanged at line 30. Rendered the real ListRow (real AppText, real design tokens; react-native primitives and useTheme stubbed): asserts one Pressable with role button, label = title, onPress called once on tap, opacity 0.7 pressed / 1 released, 44pt touch target. Sibling its cover the explicit accessibilityLabel override and no Pressable when onPress is absent."
+   }
+  ]
+ },
+ {
+  "component": "mobile/app/(tabs)/_layout.tsx",
+  "test": "tests/the-phone-tab-bar-offers-today-calendar-chores-grocery-and-the-assistant-in-the-theme-colours.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-16E157E2BC45",
+    "it": "offers exactly the five tabs, in order, each labelled and each reaching a screen that exists",
+    "note": "Expo Router file-based layout (mounted for every signed-in screen via app/_layout.tsx Stack.Screen name=\"(tabs)\"). Rendered the real layout with expo-router Tabs and Ionicons mocked at the module boundary. Also covered by 'lays out the tab navigator with no header and the theme colours for active, inactive, bar and scene' (screenOptions in dark and light palettes) and 'draws each tab icon filled when the tab is focused and outlined when it is not, in the colour and size the bar passes' (tabBarIcon focused/unfocused). Native tab presses cannot be driven without the native navigator; the test asserts each tab names an existing route file and no route file is left without a tab."
+   }
+  ]
+ }
+]

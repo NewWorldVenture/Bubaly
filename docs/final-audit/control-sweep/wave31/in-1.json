@@ -1,0 +1,10 @@
+{
+ "file": "components/modules/savings-coach-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DF0428458B64",
+   "desc": "Button at line 34",
+   "then": "      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"flex items-center gap-2 text-sm font-semibold\"><Sparkles className=\"h-4 w-4 text-brand-text\" /> {t('savingsCoach.aiSavingsSuggestions')}</p>\n        <Button variant=\"secondary\" onClick={run} loading={state?.loading}>{t('savingsCoach.analyzeMyFinances')}</Button>\n      </div>\n      {state && !state.loading && (\n        <div className=\"mt-3 space-y-2 text-sm\">"
+  }
+ ]
+}

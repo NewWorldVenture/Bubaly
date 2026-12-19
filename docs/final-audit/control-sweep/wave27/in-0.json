@@ -1,0 +1,15 @@
+{
+ "file": "components/assistant/workspace.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3CC91E175C42",
+   "desc": "button at line 62",
+   "then": "        const count = counts?.[key] ?? 0;\n        return (\n          <button\n            key={key}\n            type=\"button\"\n            role=\"tab\""
+  },
+  {
+   "id": "CONTROL-E83F6F1990BD",
+   "desc": "SegmentedControl at line 114",
+   "then": "      {/* Phone / tablet: one pane at a time. */}\n      <div className=\"lg:hidden\">\n        <SegmentedControl value={pane} onChange={onPaneChange} counts={counts} className=\"sticky top-0 z-10 mb-4\" />\n        <section id=\"assistant-pane-chat\" role=\"tabpanel\" aria-labelledby=\"assistant-tab-chat\" hidden={pane !== 'chat'} className=\"min-h-0\">\n          {hero ?? conversation}\n        </section>"
+  }
+ ]
+}

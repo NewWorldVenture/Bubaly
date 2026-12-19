@@ -1,0 +1,66 @@
+{
+ "file": "components/marketplace/listing-questions.tsx",
+ "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AB086F0AB7FB",
+   "status": "defect",
+   "it": "CONTROL-AB086F0AB7FB the ask form saves the question for this listing as this member, says it was sent, and clears the box",
+   "note": "Now line 68 (also gated on canAsk). Insert args, toast, cleared box and failure path asserted; but the sent question never appears on screen: marketplace_questions is not in the realtime publication and ask() never calls refresh()."
+  },
+  {
+   "id": "CONTROL-7496AD199FD3",
+   "status": "covered",
+   "it": "CONTROL-7496AD199FD3 the question box takes what the buyer types, and sends exactly that question, trimmed",
+   "note": "Now line 69. Controlled textarea with no name attribute (state, not FormData); located by its placeholder, typed into, saved value asserted trimmed."
+  },
+  {
+   "id": "CONTROL-84854FB47B63",
+   "status": "covered",
+   "it": "CONTROL-84854FB47B63 the Ask button is the form's submit, named Ask, off for a blank question and while sending",
+   "note": "Now line 75. type=submit, inside the form, disabled when blank/whitespace and while the insert is in flight. Label 'Ask' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-F505139534DA",
+   "status": "defect",
+   "it": "CONTROL-F505139534DA an unanswered question gets an answer box for the owner only; a buyer sees it is awaiting the seller, and an answer is shown",
+   "note": "Now line 103. Owner-only rendering asserted; onAnswered only toasts and does not refresh the list, so the posted answer never shows and the form stays."
+  },
+  {
+   "id": "CONTROL-8D99060B8DAD",
+   "status": "defect",
+   "it": "CONTROL-8D99060B8DAD the answer form saves the answer, who answered and when, and says it was posted",
+   "note": "Now line 137. Update args, toast, DB error and zero-row refusal (errors.thatChangeWasNotSaved) asserted; screen does not update after a successful answer (see defect)."
+  },
+  {
+   "id": "CONTROL-C487BAFD2AFE",
+   "status": "covered",
+   "it": "CONTROL-C487BAFD2AFE each answer box keeps its own text, and the typed answer is the one saved",
+   "note": "Now line 138. Per-question state, trimmed answer saved to the right row. Placeholder 'Answer\u2026' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-A84F93903620",
+   "status": "covered",
+   "it": "CONTROL-A84F93903620 the Reply button is the answer form's submit, off for a blank answer and while saving",
+   "note": "Now line 142. type=submit in its form, disabled when blank and while saving."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A question the buyer sends and an answer the seller posts never appear on the listing: the component relies on realtime, but marketplace_questions is not in the realtime publication and neither write refreshes the list. The seller's answer box also stays open with the text in it.",
+   "evidence": "lib/realtime/published-tables.ts REALTIME_TABLES lacks marketplace_questions; listing-questions.tsx ask() ends with setAsking('')+success() and AnswerForm onAnswered only calls success(); refresh from useRealtimeQuery is used only by the ErrorState retry."
+  },
+  {
+   "summary": "Hard-coded English on the Q&A: the 'Ask' button, the 'Answer\u2026' placeholder, 'Someone' for an unknown asker, and ' \u2014 buyers can ask here.' / '. Be the first to ask.' appended to the translated empty message.",
+   "evidence": "listing-questions.tsx lines 39, 75, 84, 139."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A sent question and a posted answer now appear on the listing: ask() and AnswerForm's onAnswered re-read the list (marketplace_questions has no realtime events).",
+   "commit": "7d9d68c8a"
+  }
+ ]
+}

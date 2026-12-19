@@ -1,0 +1,154 @@
+{
+ "file": "components/modules/contact-timeline-module.tsx",
+ "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+ "tests_passed": 35,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9F2A668E57AE",
+   "status": "covered",
+   "it": "CONTROL-9F2A668E57AE says the history could not be loaded and its Try again refreshes the route",
+   "note": "ContactTimelineReadError; retry calls router.refresh once"
+  },
+  {
+   "id": "CONTROL-5B72021927B6",
+   "status": "covered",
+   "it": "CONTROL-5B72021927B6 the All contacts link goes back to the contacts list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DD946B1A9FF",
+   "status": "covered",
+   "it": "CONTROL-4DD946B1A9FF the Log a touch button opens the composer, turns into Close, and closes it again",
+   "note": "minor a11y, not fixed: no aria-expanded"
+  },
+  {
+   "id": "CONTROL-0E3B13079452",
+   "status": "defect",
+   "it": "CONTROL-0E3B13079452 submitting the form logs the touch and closes the composer",
+   "note": "Form drives logInteractionAction with the real FormData and closes; refusal shown inline. Defect: an earlier failure's error stayed on screen after a later successful log. Fixed in second commit; regression it: 'CONTROL-0E3B13079452 a log that succeeds on the second try takes the first try’s error off the screen'. The new timeline row arrives by the action's revalidatePath (server props), not client state."
+  },
+  {
+   "id": "CONTROL-45C7C605250F",
+   "status": "covered",
+   "it": "CONTROL-45C7C605250F the hidden contact field files the touch under the contact on screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B5FF4D356959",
+   "status": "covered",
+   "it": "CONTROL-B5FF4D356959 each kind is a label a member can read, wrapping its own radio, with Visit chosen to start",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-552B2D363A99",
+   "status": "covered",
+   "it": "CONTROL-552B2D363A99 the kind radios are one group named kind, and the one picked is the kind logged",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-34366635601F",
+   "status": "defect",
+   "it": "CONTROL-34366635601F the What happened field is required and what is typed there is the title logged",
+   "note": "Defect: a title of only spaces passes `required`, the action returns without saving, and the composer closed as if saved. Fixed in second commit; regression it: 'CONTROL-34366635601F a title of only spaces is refused on the screen instead of closing the composer with nothing saved'. Minor a11y, not fixed: named by placeholder only."
+  },
+  {
+   "id": "CONTROL-AABC3DAA6ACD",
+   "status": "covered",
+   "it": "CONTROL-AABC3DAA6ACD the Date field starts on the family’s today and the day picked is the day logged",
+   "note": "default is the family zone's day (LA 10 Oct while UTC is 11 Oct)"
+  },
+  {
+   "id": "CONTROL-92251B3E0A74",
+   "status": "covered",
+   "it": "CONTROL-92251B3E0A74 the gift amount field takes dollars and cents and sends the amount typed",
+   "note": "minor a11y, not fixed: named by placeholder only"
+  },
+  {
+   "id": "CONTROL-93A1A9B4E81D",
+   "status": "covered",
+   "it": "CONTROL-93A1A9B4E81D the optional note field sends the note typed",
+   "note": "minor a11y, not fixed: named by placeholder only"
+  },
+  {
+   "id": "CONTROL-36C7C2A5E4E7",
+   "status": "covered",
+   "it": "CONTROL-36C7C2A5E4E7 Log it is the form’s submit button and is disabled while the log is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C57610C1DAB",
+   "status": "covered",
+   "it": "CONTROL-1C57610C1DAB Delete entry asks first, naming the entry, then deletes that entry of this contact",
+   "note": "Also: decline, per-row pending, refusal shown, only logged entries have it. Already confirms via useConfirm. Row removal arrives by the action's revalidatePath."
+  },
+  {
+   "id": "CONTROL-4E3492FFF496",
+   "status": "defect",
+   "it": "CONTROL-4E3492FFF496 Draft a message with AI asks for a warm draft for this contact and shows it",
+   "note": "Defect: a rejected draft request (offline/dropped) was uncaught in the transition, which sends the user to the route error page. Fixed in second commit; regression it: 'CONTROL-4E3492FFF496 a draft request that never reaches the server shows an error with Try again, not the route’s error page'."
+  },
+  {
+   "id": "CONTROL-6C5C31B9577C",
+   "status": "covered",
+   "it": "CONTROL-6C5C31B9577C each tone button redrafts in its own tone and shows that tone’s message",
+   "note": "minor a11y, not fixed: selected tone is colour only (no aria-pressed)"
+  },
+  {
+   "id": "CONTROL-9E88FC3D4E21",
+   "status": "covered",
+   "it": "CONTROL-9E88FC3D4E21 Close draft puts the draft away and brings the draft button back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-18EE655FCA4D",
+   "status": "covered",
+   "it": "CONTROL-18EE655FCA4D a refused draft shows the reason with a Try again that asks again in the same tone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CD6623F73A08",
+   "status": "covered",
+   "it": "CONTROL-CD6623F73A08 Copy puts the drafted message on the clipboard and says Copied for a moment",
+   "note": "A blocked clipboard is swallowed silently (button just never says Copied); minor, not fixed, failure path not asserted."
+  },
+  {
+   "id": "CONTROL-245F42C331BE",
+   "status": "covered",
+   "it": "CONTROL-245F42C331BE Regenerate asks for a fresh draft in the tone showing and replaces the message",
+   "note": "Same uncaught-rejection path as the draft button; covered by the fix and its own regression it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A failed log's error stays on screen after a later log succeeds",
+   "evidence": "contact-timeline-module.tsx composer form action never called setActionError(null); after reject then resolve, the role=alert paragraph still showed the first reason with the composer closed."
+  },
+  {
+   "summary": "A whitespace-only title closes the composer as if saved, but nothing is saved",
+   "evidence": "input name=title has only `required`; logInteractionAction does `if (!contactId || !title) return;` after trim, returning void; the component then ran setComposerOpen(false) with no message."
+  },
+  {
+   "summary": "A draft/regenerate request that rejects is uncaught and takes the user to the route error page",
+   "evidence": "ReconnectDrafter.draft awaited draftReconnectMessageAction inside startTransition with no try/catch, unlike the log and delete handlers in the same file; a rejected promise escaped the transition."
+  },
+  {
+   "summary": "Minor, not fixed: placeholder-only names on title/amount/note inputs; tone selection is colour only; Log a touch toggle has no aria-expanded; blocked clipboard copy is silent",
+   "evidence": "component source; no aria-label / aria-pressed / aria-expanded; `catch { /* clipboard blocked */ }`."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A failed log's error stays on screen after a later log succeeds",
+   "commit": "1535d5e8d"
+  },
+  {
+   "summary": "A whitespace-only title closes the composer as if saved, but nothing is saved",
+   "commit": "1535d5e8d"
+  },
+  {
+   "summary": "A draft/regenerate request that rejects is uncaught and takes the user to the route error page",
+   "commit": "1535d5e8d"
+  }
+ ]
+}

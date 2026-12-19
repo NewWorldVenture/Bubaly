@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/theme/theme-toggle.tsx",
+  "test": "tests/the-theme-toggle-switches-between-dark-and-light-saves-the-choice-and-names-where-it-will-take-you.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0586505756C3",
+    "it": "CONTROL-0586505756C3 the button flips the site from dark to light and back, saves each choice, applies it to the page and renames itself",
+    "note": "The aria-label is now translated (root.switchToLightMode / root.switchToDarkMode) instead of the 2026-09-12 template string. Clicked through the real useTheme: localStorage 'bubaly-theme', <html> class and color-scheme, the new accessible name and the Moon/Sun icon are all asserted after each tap. Defects recorded below are in the hook it calls (components/theme/use-theme.ts), not in the happy path."
+   }
+  ]
+ },
+ {
+  "component": "components/reasoning/relationship-insights.tsx",
+  "test": "tests/the-relationship-insights-card-links-each-graph-finding-to-its-page.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CA0B18ED2985",
+    "it": "CONTROL-CA0B18ED2985 each finding is one named link that goes to that finding's own page",
+    "note": "Real async server component awaited and rendered; four findings with two distinct hrefs, each link located by its accessible name (title + detail) and its href asserted against its own finding; both target routes exist. A link has no handler to click in this harness, so the href is the asserted outcome."
+   }
+  ]
+ }
+]

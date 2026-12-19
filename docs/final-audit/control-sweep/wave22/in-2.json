@@ -1,0 +1,25 @@
+{
+ "file": "components/modules/calm-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7D5305685812",
+   "desc": "Link at line 40",
+   "then": "    </div>\n  );\n  return item.href ? <Link href={item.href}>{inner}</Link> : inner;\n}\n\nexport function CalmModule({ inbox }: { inbox: CalmInbox }) {"
+  },
+  {
+   "id": "CONTROL-0D7B0F500ED2",
+   "desc": "button at line 101",
+   "then": "      {/* Quieted \u2014 deliberately collapsed so the surface stays calm */}\n      {inbox.quieted > 0 && (\n        <button\n          onClick={() => setShowQuiet((v) => !v)}\n          className=\"mt-6 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-border py-3 text-xs text-muted transition hover:text-fg\"\n        >"
+  },
+  {
+   "id": "CONTROL-FB4D0AC3315F",
+   "desc": "Link at line 112",
+   "then": "        <p className=\"mt-2 px-2 text-center text-xs text-muted\">\n          {t('calm.bubalyIsTrackingTheseAcrossYour')}\n          {' '}<Link href=\"/dashboard/family-operating-index\" className=\"text-brand-text hover:underline\">{t('calm.operatingIndex')}</Link>{' '}\n          or <Link href=\"/dashboard/agents\" className=\"text-brand-text hover:underline\">{t('calm.familyAssistant')}</Link> {t('calm.toSeeTheFullPicture')}\n        </p>\n      )}"
+  },
+  {
+   "id": "CONTROL-ECF4AFEB5D64",
+   "desc": "Link at line 113",
+   "then": "          {t('calm.bubalyIsTrackingTheseAcrossYour')}\n          {' '}<Link href=\"/dashboard/family-operating-index\" className=\"text-brand-text hover:underline\">{t('calm.operatingIndex')}</Link>{' '}\n          or <Link href=\"/dashboard/agents\" className=\"text-brand-text hover:underline\">{t('calm.familyAssistant')}</Link> {t('calm.toSeeTheFullPicture')}\n        </p>\n      )}\n    </div>"
+  }
+ ]
+}

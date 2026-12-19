@@ -1,0 +1,220 @@
+[
+ {
+  "component": "components/finance/bills-view.tsx",
+  "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6FBDD3F59083",
+    "it": "CONTROL-6FBDD3F59083 the Mark paid button closes a one-off bill, and its Reopen button puts it back",
+    "note": "Database row, toast, row badge, total and the button's new title are asserted; failure, stale-row, recurring roll and unknown-schedule paths have their own its. Title is hard-coded English ('Mark paid'/'Reopen') and the toasts too."
+   },
+   {
+    "id": "CONTROL-1BE89D1D3CCD",
+    "it": "CONTROL-1BE89D1D3CCD the Add bill button in the header opens the Add bill dialog",
+    "note": "Hidden for non-managers (separate it)."
+   },
+   {
+    "id": "CONTROL-2B37B21BF43F",
+    "it": "CONTROL-2B37B21BF43F with no bills the empty state says so and its own Add bill button opens the dialog",
+    "note": "Empty-state titles/descriptions are hard-coded English."
+   },
+   {
+    "id": "CONTROL-62036E420ADE",
+    "it": "CONTROL-62036E420ADE the dialog opens blank on the family's today, monthly and recurring, and starts over each time it is opened",
+    "note": "defaultAutopay on the Auto Pay page has its own it."
+   },
+   {
+    "id": "CONTROL-7E9AB1CEB8DE",
+    "it": "CONTROL-7E9AB1CEB8DE the dialog's own close dismisses it without saving",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-B6B7EE12270C",
+    "it": "CONTROL-B6B7EE12270C the Bill name field is required and its text, trimmed, is the name saved",
+    "note": "Controlled input with no name attribute: located by its label, typed through onChange."
+   },
+   {
+    "id": "CONTROL-02B045D60B25",
+    "it": "CONTROL-02B045D60B25 the Amount field is a required decimal number and what is typed is the amount saved",
+    "note": "Controlled input with no name attribute: located by its label. Label reads 'Amount ($)' whatever the currency."
+   },
+   {
+    "id": "CONTROL-89C1F9BA7E51",
+    "it": "CONTROL-89C1F9BA7E51 the Due date field sets the date saved, and the day of the month follows it",
+    "note": "Controlled input with no name attribute: located by its label."
+   },
+   {
+    "id": "CONTROL-EFA32C612787",
+    "it": "CONTROL-EFA32C612787 the Category list offers the eight categories and the one picked is saved",
+    "note": "Category option labels are hard-coded English."
+   },
+   {
+    "id": "CONTROL-1580E38CC77B",
+    "it": "CONTROL-1580E38CC77B the Recurring label wraps its tick box, so the word itself is the target",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8D43CCED1A77",
+    "it": "CONTROL-8D43CCED1A77 unticking Recurring hides the schedule fields and saves a one-off bill",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AFFB7EFA5609",
+    "it": "CONTROL-AFFB7EFA5609 the Auto Pay label wraps its tick box, so the words themselves are the target",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ED0A53363D89",
+    "it": "CONTROL-ED0A53363D89 ticking Auto Pay saves the bill as an Auto Pay bill",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A645B0B99A01",
+    "it": "CONTROL-A645B0B99A01 the Cancel button closes the dialog and saves nothing",
+    "note": "type=button asserted."
+   },
+   {
+    "id": "CONTROL-4176D45C20EB",
+    "it": "CONTROL-4176D45C20EB the Add button is the form's submit, waits for a name and an amount, and locks while the bill is saving",
+    "note": "type=submit, disabled states, pending lock and no double save asserted. Its label 'Add' is hard-coded English."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/users-toolbar.tsx",
+  "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8AF629D95115",
+    "it": "CONTROL-8AF629D95115 the Export button downloads the listed rows as a CSV named for Greenwich's date, with typed cells written as text",
+    "note": "Clicked; asserts file name, blob type, CSV lines (formula cell guarded), anchor click and URL revoke. CSV header and role/status cells are hard-coded English (not fixed: English-only item)."
+   },
+   {
+    "id": "CONTROL-797AD5A962C1",
+    "it": "CONTROL-797AD5A962C1 the Create Family button opens the family dialog, with its fields and nothing created yet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A4CE19E57F02",
+    "it": "CONTROL-A4CE19E57F02 the Add User button opens the invite dialog, with its fields and nothing sent yet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BE44A5569258",
+    "it": "CONTROL-BE44A5569258 the Add new user dialog closes through the Modal's own onClose",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BE369F3B499E",
+    "it": "CONTROL-BE369F3B499E the Email field is an email input named email, and the address typed is the one invited",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F4A6437E2E1B",
+    "it": "CONTROL-F4A6437E2E1B the family picker offers \"not yet\" and every family, and the family picked is the one the invited user joins",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CD11EB8D3934",
+    "it": "CONTROL-CD11EB8D3934 the role picker offers the invitable roles by name, and the role picked is the one the user joins the family with",
+    "note": "Role labels now come from t(ROLE_LABEL_KEYS[r])."
+   },
+   {
+    "id": "CONTROL-3DA6DEF1BD72",
+    "it": "CONTROL-3DA6DEF1BD72 the invite dialog's Cancel button closes it without sending an invite",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-14DAFA5CB05A",
+    "it": "CONTROL-14DAFA5CB05A the Send invite button is the invite form's submit, and is disabled and loading while the invite is being sent",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CF5C46B56FD2",
+    "it": "CONTROL-CF5C46B56FD2 the Create a family dialog closes through the Modal's own onClose",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5F0E3A74AF7B",
+    "it": "CONTROL-5F0E3A74AF7B the Family name field is named name, and the name typed is the family's name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-15AA09E2289A",
+    "it": "CONTROL-15AA09E2289A the Owner's email field is an email input named ownerEmail, and the address typed is the owner looked up",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E14E95A5C892",
+    "it": "CONTROL-E14E95A5C892 the Time zone field is named timezone and starts at New York, and the zone typed is the family's zone",
+    "note": "Free-text zone; the server action refuses an unknown zone."
+   },
+   {
+    "id": "CONTROL-640A1E2DACB8",
+    "it": "CONTROL-640A1E2DACB8 the family dialog's Cancel button closes it without creating a family",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-826D88DF845A",
+    "it": "CONTROL-826D88DF845A the dialog's Create Family button is the family form's submit, and is disabled and loading while the family is being created",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/goals-module.tsx",
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C0CA65E5B422",
+    "it": "a goal list that could not be read shows the error, and Try again reads it",
+    "note": "ErrorState: message shown, onRetry re-reads and the list appears."
+   },
+   {
+    "id": "CONTROL-E63D6D1DEC1A",
+    "it": "its card opens it for editing, steps it forward, and (for a parent) removes it",
+    "note": "Active card: onEdit, onProgress and onDelete each land on that goal and not its neighbour."
+   },
+   {
+    "id": "CONTROL-1BDF55966F9F",
+    "it": "its card opens it for editing and removes it, and offers no progress steps",
+    "note": "Completed card: edit, delete, no steps."
+   },
+   {
+    "id": "CONTROL-031BF3DA6384",
+    "it": "closing the dialog itself takes the form away, and the next one opens blank",
+    "note": "GoalModal mount: edit opens on the goal, close unmounts, next opens blank (keyed remount)."
+   },
+   {
+    "id": "CONTROL-C22FA9416C0C",
+    "it": "closing the dialog itself takes the form away, and the next one opens blank",
+    "note": "Modal onClose invoked, dialog gone; titles asserted in 'is titled \"New family goal\" for a new goal and \"Edit goal\" for an existing one'."
+   },
+   {
+    "id": "CONTROL-C508A00EF768",
+    "it": "the Goal field is the title: what is typed there is saved as the goal, and it shows on the page",
+    "note": "Form submit: creates through the real saveGoalAction; blank, too-long, past-date, refused and offline submits each have their own it."
+   },
+   {
+    "id": "CONTROL-241582BBC4F5",
+    "it": "the Goal field is the title: what is typed there is saved as the goal, and it shows on the page",
+    "note": "Located by label, name=title, non-default value saved (trimmed) and shown."
+   },
+   {
+    "id": "CONTROL-F5C86BC6B0CC",
+    "it": "the Description field is saved with the goal and shown on its card",
+    "note": "Located by label, name=description, non-default value saved and shown."
+   },
+   {
+    "id": "CONTROL-A13938C90C6E",
+    "it": "Cancel is a plain button that closes the form and saves nothing",
+    "note": "type=button, closes, no write."
+   },
+   {
+    "id": "CONTROL-290571E24143",
+    "it": "Create goal is the form\u2019s submit button, and it is busy and saves once while a save is on its way",
+    "note": "type=submit, loading/disabled while saving, one insert; edit variant in 'Save is the edit form\u2019s submit button, and it stores the changed goal and shows it on the card'. Labels 'Save'/'Create goal' are hard-coded English."
+   }
+  ]
+ }
+]

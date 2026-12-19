@@ -1,0 +1,30 @@
+{
+ "file": "components/concierge/autopilot-panel.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D5E0F900B702",
+   "desc": "button at line 156",
+   "then": "  return (\n    <div className={cn('rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-600/10 to-transparent p-4', className)}>\n      <button type=\"button\" onClick={() => setOpen((v) => !v)} className=\"flex w-full items-center gap-3 text-left\">\n        <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-blue-600\">\n          <Bot className=\"h-5 w-5 text-white\" />\n        </span>"
+  },
+  {
+   "id": "CONTROL-0AF0950A8E46",
+   "desc": "button at line 193",
+   "then": "              <AlertTriangle className=\"mt-0.5 h-3.5 w-3.5 shrink-0 text-danger\" />\n              <span className=\"min-w-0 flex-1 text-danger\">{t('autopilotPanel.couldNotReadTheAutopilotQueue')}</span>\n              <button type=\"button\" onClick={() => void load()} className=\"font-semibold text-danger underline\">\n                {t('autopilotPanel.tryAgain')}\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-2E5FD7016186",
+   "desc": "button at line 206",
+   "then": "            <div className=\"grid grid-cols-3 gap-1.5\">\n              {LEVELS.map((l) => (\n                <button\n                  key={l.key}\n                  type=\"button\"\n                  onClick={() => changeLevel(l.key)}"
+  },
+  {
+   "id": "CONTROL-C3B0FFF33BE3",
+   "desc": "button at line 237",
+   "then": "                    {manager && (\n                      <>\n                        <button\n                          type=\"button\" onClick={() => approve(r.id)} disabled={pending}\n                          className=\"inline-flex h-7 items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500/25 disabled:opacity-50\"\n                        >"
+  },
+  {
+   "id": "CONTROL-74DA02EE0705",
+   "desc": "button at line 243",
+   "then": "                          {busyId === r.id ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <Check className=\"h-3 w-3\" />} {t('autopilotPanel.doIt')}\n                        </button>\n                        <button\n                          type=\"button\" onClick={() => dismiss(r.id)} disabled={pending}\n                          aria-label={t('autopilotPanel.dismiss')} title={t('autopilotPanel.dismiss')}\n                          className=\"grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50\""
+  }
+ ]
+}

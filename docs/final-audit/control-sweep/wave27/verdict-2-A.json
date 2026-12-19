@@ -1,0 +1,5 @@
+{
+  "CONTROL-6FA73F9BCE69": {"verdict": "sound", "reason": "The real band is server-rendered and the test finds the single link by its catalogue text, asserts href /security#ai-trust, checks that the security page really has section id ai-trust (line 220), and checks the icon is aria-hidden and the link carries focus-ring and min-h-11, so a wrong or missing href fails it."},
+  "CONTROL-0BC2AA067DB0": {"verdict": "sound", "reason": "The real band is server-rendered and the test finds the single link by its catalogue text, asserts href /ai, checks that app/(marketing)/ai/page.tsx exists and renders <AiActionDemo />, and checks the aria-hidden icon, focus-ring and min-h-11, so a wrong or missing href fails it."},
+  "CONTROL-AE2149913E9E": {"verdict": "sound", "reason": "The test calls the real button's onClick and asserts one POST to /api/ai/home/forecast whose body lists every asset's fields, then asserts the returned text renders, and the sibling tests cover busy/disabled, the route's refusal in text-danger, the network error and the no-assets case, so breaking the handler or its rendering fails it."}
+}

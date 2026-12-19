@@ -1,0 +1,96 @@
+{
+ "file": "components/memories/create-memory.tsx",
+ "test": "tests/create-memory-saves-a-family-moment-as-captioned-photos-and-can-undo-it.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C9721FB9BB76",
+   "status": "covered",
+   "it": "CONTROL-C9721FB9BB76 View memories goes to the Memories timeline and refreshes it",
+   "note": "Now line 244; asserts router.push('/dashboard/memories') and one router.refresh()."
+  },
+  {
+   "id": "CONTROL-1CC03DF8735E",
+   "status": "covered",
+   "it": "CONTROL-1CC03DF8735E Create another clears the photos, title and note and returns to an empty form, keeping the saved memory",
+   "note": "Now line 247; also resets failed picks."
+  },
+  {
+   "id": "CONTROL-F99B239F654B",
+   "status": "defect",
+   "it": "CONTROL-F99B239F654B Undo removes the saved rows and files and returns to the form with what was picked",
+   "note": "Now line 255. Works (rows+files removed, form restored; refused delete keeps the memory and screen), but it deletes the just-saved memory on one tap with no confirmation; its label is also hard-coded English."
+  },
+  {
+   "id": "CONTROL-77B5C1EC14E4",
+   "status": "covered",
+   "it": "CONTROL-77B5C1EC14E4 the back arrow is a named link back to the Memories timeline",
+   "note": "Now line 273; aria-label 'Back to memories', href /dashboard/memories."
+  },
+  {
+   "id": "CONTROL-D36D48428B9E",
+   "status": "covered",
+   "it": "CONTROL-D36D48428B9E the Remove photo button drops exactly that photo",
+   "note": "Now line 288; removes the first of two and revokes its preview URL."
+  },
+  {
+   "id": "CONTROL-B8446FC74F81",
+   "status": "covered",
+   "it": "CONTROL-B8446FC74F81 the Take photo tile opens the camera",
+   "note": "Now line 298."
+  },
+  {
+   "id": "CONTROL-D9495AA5FE51",
+   "status": "covered",
+   "it": "CONTROL-D9495AA5FE51 the Upload tile opens the hidden image file picker",
+   "note": "Now line 306; asserts the hidden input's click() is called via its ref."
+  },
+  {
+   "id": "CONTROL-B7C368AE4148",
+   "status": "covered",
+   "it": "CONTROL-B7C368AE4148 the file picker adds the chosen images as thumbnails, refuses non-images, and clears itself",
+   "note": "Now line 314."
+  },
+  {
+   "id": "CONTROL-4765A511020A",
+   "status": "covered",
+   "it": "CONTROL-4765A511020A the camera adds each captured shot as a photo and its close button dismisses it",
+   "note": "Now line 319; CameraCapture is a browser-device boundary, stubbed with its onCapture/onClose props driven."
+  },
+  {
+   "id": "CONTROL-29CBBD9AA8D9",
+   "status": "covered",
+   "it": "CONTROL-29CBBD9AA8D9 the Title field is labelled, capped at 120, and becomes the saved caption",
+   "note": "Now line 325; no form and no name attribute (saved via onClick), located by its Field label; trimmed value saved as caption and shown on the done screen."
+  },
+  {
+   "id": "CONTROL-73C7CCCCB8F6",
+   "status": "covered",
+   "it": "CONTROL-73C7CCCCB8F6 the Note field is labelled, capped at 1000, and is folded into the caption after the title",
+   "note": "Now line 328; no name attribute, located by its Field label."
+  },
+  {
+   "id": "CONTROL-552FAEB0F96B",
+   "status": "covered",
+   "it": "CONTROL-552FAEB0F96B Save memory waits for a title and a photo, shows its progress while saving, then saves each photo as a favorite and shows the confirmation",
+   "note": "Now line 332; not in a form (type=button, onClick). Disabled/pending/success asserted; refused insert covered by 'CONTROL-552FAEB0F96B a refused save stays on the form with the error and the picks kept'."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Undo — remove this memory deletes the just-saved photo rows and storage files on one tap with no confirmation.",
+   "evidence": "components/memories/create-memory.tsx undo() (line 163) goes straight to supabase.from('family_photos').delete(); the button at line 255 is onClick={undo} with no useConfirm."
+  },
+  {
+   "summary": "Hard-coded English on the done and progress UI: the Undo button ('Undo — remove this memory', 'Undoing…'), the progress bar label ('Uploading: n of total') and '{done} of {total} uploaded'.",
+   "evidence": "components/memories/create-memory.tsx lines 261, 346, 354 render literal English instead of t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Undo — remove this memory now asks first (useConfirm with confirm.deleteNamed / confirm.cannotBeUndone / a11y.delete); saying no keeps the rows, files and the Created screen.",
+   "commit": "48ececfc674a0037c684ab1489c6529643b7350a"
+  }
+ ]
+}

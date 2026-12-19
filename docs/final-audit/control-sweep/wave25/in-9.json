@@ -1,0 +1,15 @@
+{
+ "file": "components/social/posts-list.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AE10930C7CDC",
+   "desc": "Link at line 39",
+   "then": "            <tr key={p.id} className=\"border-t border-border hover:bg-elevated/50\">\n              <td className=\"px-3 py-2\">\n                <Link href={`/dashboard/social/posts/${p.id}`} className=\"font-medium hover:underline\">\n                  {p.title || p.body.slice(0, 60) || 'Untitled'}\n                </Link>\n              </td>"
+  },
+  {
+   "id": "CONTROL-74ADC5EA0AC0",
+   "desc": "Link at line 71",
+   "then": "    <div className=\"flex flex-wrap gap-2\">\n      {POST_TABS.map((t) => (\n        <Link\n          key={t.href}\n          href={t.href}\n          className={`rounded-lg px-3 py-1 text-sm font-medium ${active === t.href ? 'bg-elevated text-fg' : 'text-muted hover:text-fg'}`}"
+  }
+ ]
+}

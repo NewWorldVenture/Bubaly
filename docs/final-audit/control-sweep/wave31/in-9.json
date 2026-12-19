@@ -1,0 +1,10 @@
+{
+ "file": "components/a11y/skip-link.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-96C6439565EB",
+   "desc": "a at line 19",
+   "then": "  const t = useTranslations();\n  return (\n    <a\n      href=\"#main-content\"\n      className=\"sr-only rounded-lg font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:text-brand-fg focus:shadow-glow focus:outline-none focus:ring-2 focus:ring-brand/60\"\n    >{t('skipLink.skipToContent')}</a>"
+  }
+ ]
+}

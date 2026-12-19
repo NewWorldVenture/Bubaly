@@ -1,0 +1,15 @@
+{
+ "file": "components/modules/readiness-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B458FB6E4FB2",
+   "desc": "Link at line 95",
+   "then": "                  {card.gaps.map((g, i) => (\n                    <li key={i}>\n                      <Link href={g.href} className=\"flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-sm hover:bg-muted/5\">\n                        <span className=\"flex items-center gap-2\">\n                          <span className={cn('size-1.5 rounded-full', g.severity === 'blocker' ? 'bg-rose-400' : 'bg-amber-400')} />\n                          {g.label}"
+  },
+  {
+   "id": "CONTROL-F2CB65146EAE",
+   "desc": "HandleItButton at line 111",
+   "then": "                  planner has something to work from. */}\n              <div className=\"mt-auto pt-3\">\n                <HandleItButton\n                  request={card.handleIt}\n                  label={card.gaps.length > 0 ? 'Let Bubaly handle it' : 'Anything I am missing?'}\n                />"
+  }
+ ]
+}

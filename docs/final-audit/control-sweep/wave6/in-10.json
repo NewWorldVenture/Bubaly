@@ -1,0 +1,120 @@
+{
+ "file": "components/modules/signups-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7C663AE6AC5E",
+   "desc": "Button at line 157",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"signups\" iconOnly />\n            {canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('signups.addSignup')}</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-B05CB647F8D2",
+   "desc": "button at line 186",
+   "then": "        <div className=\"flex max-h-24 flex-1 flex-wrap items-center gap-1.5 overflow-y-auto\">\n          {[{ id: 'all', label: 'Everyone' }, ...members.map((m) => ({ id: m.id, label: m.display_name }))].map((opt) => (\n            <button key={opt.id} onClick={() => setMemberFilter(opt.id)}\n              className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', memberFilter === opt.id ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>\n              {opt.label}\n            </button>"
+  },
+  {
+   "id": "CONTROL-A75E7CC1E2CF",
+   "desc": "label at line 192",
+   "then": "          ))}\n        </div>\n        <label className=\"flex shrink-0 items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('signups.showDecided')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-433BF01C5631",
+   "desc": "input at line 193",
+   "then": "        </div>\n        <label className=\"flex shrink-0 items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('signups.showDecided')}\n        </label>\n      </div>"
+  },
+  {
+   "id": "CONTROL-07C73ECC52E3",
+   "desc": "Button at line 201",
+   "then": "        <EmptyState icon={CalendarClock} title={t('signups.noSignupsTracked')}\n          description={canEdit ? 'Add camp, school, and activity registrations to track their deadlines.' : 'No signups have been added yet.'}\n          action={canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('signups.addSignup')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {buckets.map((bucket) => {"
+  },
+  {
+   "id": "CONTROL-68551557D7AD",
+   "desc": "a at line 231",
+   "then": "                              {o.deadline && <span className={cn('inline-flex items-center gap-1', missed && 'text-rose-400')}><CalendarClock className=\"h-3.5 w-3.5\" />{t('signups.deadline')} {fmtDate(o.deadline)} \u00b7 {countdownLabel(o)}</span>}\n                              {o.cost != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{o.cost}</span>}\n                              {o.url && <a href={o.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('signups.register')}</a>}\n                            </div>\n                            {o.notes && <p className=\"mt-1.5 text-sm text-fg/80\">{o.notes}</p>}\n                          </div>"
+  },
+  {
+   "id": "CONTROL-EC98C4E3CA13",
+   "desc": "ExternalLink at line 231",
+   "then": "                              {o.deadline && <span className={cn('inline-flex items-center gap-1', missed && 'text-rose-400')}><CalendarClock className=\"h-3.5 w-3.5\" />{t('signups.deadline')} {fmtDate(o.deadline)} \u00b7 {countdownLabel(o)}</span>}\n                              {o.cost != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{o.cost}</span>}\n                              {o.url && <a href={o.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('signups.register')}</a>}\n                            </div>\n                            {o.notes && <p className=\"mt-1.5 text-sm text-fg/80\">{o.notes}</p>}\n                          </div>"
+  },
+  {
+   "id": "CONTROL-3A99E4CD0CBA",
+   "desc": "button at line 238",
+   "then": "                            <div className=\"flex items-center gap-1 flex-shrink-0\">\n                              {o.status !== 'registered' && (\n                                <button onClick={() => setStatus(o, 'registered')} aria-label={t('signups.markRegistered')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><Check className=\"h-4 w-4\" /></button>\n                              )}\n                              <button onClick={() => openEdit(o)} aria-label={t('signups.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(o)} aria-label={t('signups.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-37BA64FC5966",
+   "desc": "button at line 240",
+   "then": "                                <button onClick={() => setStatus(o, 'registered')} aria-label={t('signups.markRegistered')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><Check className=\"h-4 w-4\" /></button>\n                              )}\n                              <button onClick={() => openEdit(o)} aria-label={t('signups.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(o)} aria-label={t('signups.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                            </div>\n                          )}"
+  },
+  {
+   "id": "CONTROL-7A1C012CBC17",
+   "desc": "button at line 241",
+   "then": "                              )}\n                              <button onClick={() => openEdit(o)} aria-label={t('signups.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(o)} aria-label={t('signups.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                            </div>\n                          )}\n                        </div>"
+  },
+  {
+   "id": "CONTROL-69DDFBB0B3BB",
+   "desc": "Modal at line 256",
+   "then": "\n      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit signup' : 'Add signup'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('signups.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('signups.eGSummerSoccerCamp')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-E4A3B8F2C22B",
+   "desc": "form at line 257",
+   "then": "      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit signup' : 'Add signup'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('signups.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('signups.eGSummerSoccerCamp')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-082D646FF562",
+   "desc": "Input at line 259",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('signups.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('signups.eGSummerSoccerCamp')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('signups.category')}>"
+  },
+  {
+   "id": "CONTROL-BF29755369B9",
+   "desc": "Select at line 264",
+   "then": "            <Field label={t('signups.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>\n                  {CATEGORIES.map((c) => <option key={c} value={c}>{c[0].toUpperCase() + c.slice(1)}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-F4CF9603E842",
+   "desc": "Select at line 271",
+   "then": "            <Field label=\"For\">\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n                  <option value=\"\">{t('signups.wholeFamily')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-931C1F6D34D6",
+   "desc": "Input at line 280",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('signups.registrationOpens')}>\n              {(id) => <Input id={id} type=\"date\" value={form.opens_at} onChange={(e) => setForm((f) => ({ ...f, opens_at: e.target.value }))} />}\n            </Field>\n            <Field label={t('signups.deadline')}>\n              {(id) => <Input id={id} type=\"date\" value={form.deadline} onChange={(e) => setForm((f) => ({ ...f, deadline: e.target.value }))} />}"
+  },
+  {
+   "id": "CONTROL-F5165F6E4349",
+   "desc": "Input at line 283",
+   "then": "            </Field>\n            <Field label={t('signups.deadline')}>\n              {(id) => <Input id={id} type=\"date\" value={form.deadline} onChange={(e) => setForm((f) => ({ ...f, deadline: e.target.value }))} />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-912E31DF4E30",
+   "desc": "Input at line 288",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('signups.cost')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={form.cost} onChange={(e) => setForm((f) => ({ ...f, cost: e.target.value }))} placeholder=\"0.00\" />}\n            </Field>\n            <Field label={t('signups.status')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-EB583B05DFAA",
+   "desc": "Select at line 292",
+   "then": "            <Field label={t('signups.status')}>\n              {(id) => (\n                <Select id={id} value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as OpportunityStatus }))}>\n                  {(Object.keys(OPPORTUNITY_STATUS_LABELS) as OpportunityStatus[]).map((s) => <option key={s} value={s}>{OPPORTUNITY_STATUS_LABELS[s]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-9F7443F3717D",
+   "desc": "Input at line 299",
+   "then": "          </div>\n          <Field label={t('signups.registrationLink')}>\n            {(id) => <Input id={id} type=\"url\" value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"https://\u2026\" />}\n          </Field>\n          <Field label={t('signups.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('signups.spotsLimitedBringForms')} />}"
+  },
+  {
+   "id": "CONTROL-FFD99B3CB02B",
+   "desc": "Textarea at line 302",
+   "then": "          </Field>\n          <Field label={t('signups.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('signups.spotsLimitedBringForms')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('signups.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-2002A8AC10B7",
+   "desc": "Button at line 305",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('signups.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add signup'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-300F757955F3",
+   "desc": "Button at line 306",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('signups.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add signup'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

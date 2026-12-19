@@ -1,0 +1,20 @@
+{"file":"components/capture/document-capture.tsx",
+ "test":"tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts",
+ "tests_passed":9,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-77364917B44E","status":"covered","it":"CONTROL-77364917B44E the hidden file input is named, accepts documents and photos, and selecting a file shows it ready to capture","note":"Asserts aria-label, accept list, capture only in photo mode, value reset, file name and Capture button after selection; a second it covers the 4 MB refusal."},
+  {"id":"CONTROL-9D2B4CE0DFC4","status":"covered","it":"CONTROL-9D2B4CE0DFC4 the Choose a file button opens the hidden file picker","note":"Attaches a stand-in to the input's own ref and asserts the button's click opens it; type=button, enabled."},
+  {"id":"CONTROL-5E765400FCCC","status":"not_exercisable","it":"","note":"Decorative Upload icon inside the Choose a file button."},
+  {"id":"CONTROL-4189C021AE83","status":"covered","it":"CONTROL-4189C021AE83 CONTROL-70BD50A1D148 Take a photo opens the camera, closing it removes the dialog, and a captured photo becomes the selection","note":"Click opens the real CameraCapture dialog."},
+  {"id":"CONTROL-70BD50A1D148","status":"covered","it":"CONTROL-4189C021AE83 CONTROL-70BD50A1D148 Take a photo opens the camera, closing it removes the dialog, and a captured photo becomes the selection","note":"Real CameraCapture: its Close camera button runs onClose and the dialog is gone; its file fallback runs onCapture, the dialog closes and the photo is the selection."},
+  {"id":"CONTROL-7A272B66456B","status":"covered","it":"CONTROL-7A272B66456B CONTROL-5669AB2E9AEE the From field, named by its label, sends what the member typed with the upload","note":"The field is located through the label's text (implicit wrapping label)."},
+  {"id":"CONTROL-5669AB2E9AEE","status":"covered","it":"CONTROL-7A272B66456B CONTROL-5669AB2E9AEE the From field, named by its label, sends what the member typed with the upload","note":"Typed 'Lincoln Elementary' reaches the multipart upload's sender field; maxLength 200; disabled while pending (asserted in the Capture it). The field has no name attribute because it is not in a form; the value travels through state."},
+  {"id":"CONTROL-8509C87D6BAA","status":"covered","it":"CONTROL-8509C87D6BAA Capture paperwork uploads the selected file for this household, shows it is reading, then reports it saved","note":"type=button (not a form submit). Asserts probe+upload to /api/paperwork/capture with family/user context, the pending 'Reading document…' disabled state, the saved status, partial warning and onSaved; a second it covers failure alert and Try again reusing the captureId."},
+  {"id":"CONTROL-8DF45487A644","status":"covered","it":"CONTROL-8DF45487A644 a capture that needs a fresh sign-in links to the step-up page the server named","note":"Alert text and the step-up link href from the server reply."},
+  {"id":"CONTROL-72F3597C83AE","status":"covered","it":"CONTROL-72F3597C83AE Review paperwork links to the item that was just saved","note":"href /dashboard/paperwork#paperwork-<id> inside the status region."}
+ ],
+ "defects":[
+  {"summary":"Minor a11y (not fixed): the hidden file input uses sr-only, so it stays in the tab order as a second, invisible 'Choose a file' stop next to the visible button.","evidence":"components/capture/document-capture.tsx:50-55: <input type=\"file\" className=\"sr-only\" aria-label={t('documentCapture.choose')}> followed by <button>{t('documentCapture.choose')}</button>; no tabIndex={-1} on the input."}
+ ],
+ "fixed":[]
+}

@@ -1,0 +1,14 @@
+{"file":"components/admin/admin-row-actions.tsx",
+ "test":"tests/the-admin-row-menu-lets-a-super-admin-deactivate-reactivate-or-remove-an-admin.test.ts",
+ "tests_passed":9,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-C1C6F40845BD","status":"covered","it":"CONTROL-C1C6F40845BD the More actions button opens and closes the panel it controls, Escape closes it back onto the button, and it is disabled while an update runs","note":"Trigger now at line 41; asserts accessible name, aria-expanded/aria-controls, open/close toggle, Escape returns focus, disabled while the transition is pending."},
+  {"id":"CONTROL-5479DFE7DC5D","status":"covered","it":"CONTROL-5479DFE7DC5D a click outside the panel closes it without touching the admin","note":"Backdrop div now at line 53 (aria-hidden); click closes the panel, no action or confirm fires."},
+  {"id":"CONTROL-9DE98771795E","status":"covered","it":"CONTROL-9DE98771795E Deactivate marks this admin inactive, takes away their console grant, says so, closes the menu, and the refreshed row offers Activate","note":"Real deactivateAdminAction on InMemorySupabase: roster inactive, super_admins grant removed, audit rows, revalidatePath, success toast, panel closed, re-rendered row offers Activate. Self-deactivation refusal also covered."},
+  {"id":"CONTROL-27791EA987B1","status":"covered","it":"CONTROL-27791EA987B1 Activate puts an inactive admin back, restores their console grant, says so, and the refreshed row offers Deactivate","note":"Real activateAdminAction: status active, grant restored, revalidatePath, toast, row offers Deactivate. Thrown-error path shows translated error."},
+  {"id":"CONTROL-656B65EABAF3","status":"covered","it":"CONTROL-656B65EABAF3 Remove Access, once confirmed, deletes this roster entry and its grant, says so and closes the menu","note":"window.confirm replaced by translated useConfirm since 2026-09-12. Separate its cover the cancel path (asks with the email-named title, nothing deleted) and the gate refusal."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English fallback error toast in a client component","evidence":"components/admin/admin-row-actions.tsx:28 toastError(result.error ?? 'Could not update admin access.') - untranslated literal (the catch branch uses t('adminRowActions.couldNotUpdateAdminAccess')). Unreachable from the current actions, which always return an error string when ok is false; minor i18n, not fixed under the wave rules."}
+ ],
+ "fixed":[]}

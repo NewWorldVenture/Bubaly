@@ -1,0 +1,50 @@
+{
+ "file": "app/reviews/new/review-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-04F6C5653A61",
+   "desc": "a at line 52",
+   "then": "          <div className=\"mt-4 space-y-2\">\n            {p.publicLinks.map((l) => (\n              <a key={l.url} href={l.url} target=\"_blank\" rel=\"noreferrer\"\n                className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-brand-fg\">\n                Review us on {l.label} <ExternalLink className=\"h-4 w-4\" />\n              </a>"
+  },
+  {
+   "id": "CONTROL-B1CD5D749EFA",
+   "desc": "ExternalLink at line 54",
+   "then": "              <a key={l.url} href={l.url} target=\"_blank\" rel=\"noreferrer\"\n                className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-brand-fg\">\n                Review us on {l.label} <ExternalLink className=\"h-4 w-4\" />\n              </a>\n            ))}\n          </div>"
+  },
+  {
+   "id": "CONTROL-A5B6AC63B28E",
+   "desc": "div at line 70",
+   "then": "      </div>\n\n      <div className=\"flex justify-center gap-1.5\" onMouseLeave={() => setHover(0)}>\n        {[1, 2, 3, 4, 5].map((v) => (\n          <button key={v} type=\"button\" onClick={() => setRating(v)} onMouseEnter={() => setHover(v)} aria-label={`${v} star${v === 1 ? '' : 's'}`}>\n            <Star className={`h-9 w-9 transition ${(hover || rating) >= v ? 'fill-amber-400 text-amber-400' : 'text-border'}`} />"
+  },
+  {
+   "id": "CONTROL-2D4C5E3C5811",
+   "desc": "button at line 72",
+   "then": "      <div className=\"flex justify-center gap-1.5\" onMouseLeave={() => setHover(0)}>\n        {[1, 2, 3, 4, 5].map((v) => (\n          <button key={v} type=\"button\" onClick={() => setRating(v)} onMouseEnter={() => setHover(v)} aria-label={`${v} star${v === 1 ? '' : 's'}`}>\n            <Star className={`h-9 w-9 transition ${(hover || rating) >= v ? 'fill-amber-400 text-amber-400' : 'text-border'}`} />\n          </button>\n        ))}"
+  },
+  {
+   "id": "CONTROL-FB429FF6B6D5",
+   "desc": "input at line 78",
+   "then": "      </div>\n\n      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('reviewsNewReviewForm.titleOptional')}\n        className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />\n      <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('reviewsNewReviewForm.tellUsAboutYourExperience')}\n        className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-33C5FF106D14",
+   "desc": "textarea at line 80",
+   "then": "      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('reviewsNewReviewForm.titleOptional')}\n        className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />\n      <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} placeholder={t('reviewsNewReviewForm.tellUsAboutYourExperience')}\n        className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n      <div className=\"grid grid-cols-2 gap-3\">\n        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('reviewsNewReviewForm.yourNameOptional')}"
+  },
+  {
+   "id": "CONTROL-5F18B3473555",
+   "desc": "input at line 83",
+   "then": "        className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n      <div className=\"grid grid-cols-2 gap-3\">\n        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('reviewsNewReviewForm.yourNameOptional')}\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />\n        <input value={email} onChange={(e) => setEmail(e.target.value)} type=\"email\" placeholder={t('reviewsNewReviewForm.emailOptional')}\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-E49FEF63BA47",
+   "desc": "input at line 85",
+   "then": "        <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('reviewsNewReviewForm.yourNameOptional')}\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />\n        <input value={email} onChange={(e) => setEmail(e.target.value)} type=\"email\" placeholder={t('reviewsNewReviewForm.emailOptional')}\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" />\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-D667F2FD7B12",
+   "desc": "button at line 90",
+   "then": "\n      {error && <p className=\"text-sm text-danger\">{error}</p>}\n      <button onClick={submit} disabled={pending}\n        className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-brand-fg disabled:opacity-60\">\n        {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : null} {t('reviewsNewReviewForm.submitReview')}\n      </button>"
+  }
+ ]
+}

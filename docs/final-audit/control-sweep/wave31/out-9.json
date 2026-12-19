@@ -1,0 +1,22 @@
+{
+ "file": "components/a11y/skip-link.tsx",
+ "test": "tests/the-skip-link-takes-a-keyboard-user-past-the-header-to-the-page-content.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "test_commit": "3a63a5dfc0062d4ea28c43731f0025cc283ed4a5",
+ "controls": [
+  {
+   "id": "CONTROL-96C6439565EB",
+   "status": "covered",
+   "it": "CONTROL-96C6439565EB Skip to content is the first tab stop on a marketing page and lands on the main region that holds the page, past the header",
+   "note": "Mapped to the <a href=\"#main-content\"> at line 19 of the current source (only change since 2026-09-12: focus:ring-brand/60 became focus:ring-brand). The real SkipLink is rendered inside the real app/(marketing)/layout.tsx: it is located by its name, is the first tab stop, and following its fragment lands on the one <main id=\"main-content\"> that holds the page, skipping exactly the header's three controls; the next tab stop is the page's own link. Four more its cover: the bare anchor (href, same-page URL, no onClick/onKeyDown/target/tabIndex/aria-hidden); hidden-until-focus, read from the CSS the repo's Tailwind config emits for its class string (resting: absolute 1px clipped; focused: fixed top-left, z-index 100 above the z-50 and z-30 sticky headers, brand fill with a label at >=4.5:1 in both themes); its name in all 11 locales through MARKETING_SCOPE and through 'all' (and the raw key when a scope omits skipLink); and a source-order guard that the only two mounts (marketing layout, app shell) each put it before the header and carry exactly one id=\"main-content\". A link has no handler, so 'click' is modelled as the browser's fragment navigation. No defect found in the component. Mutations checked by hand (wrong href, tabIndex=-1, onClick preventDefault, sr-only or focus:not-sr-only removed, z-10, unknown class, wrong key, link moved after the header, main id removed, skipLink dropped from MARKETING_SCOPE, German translation removed): each fails at least one it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Minor a11y, outside this component (not fixed; the control itself is covered): the admin studio frame has no skip link and its main region has no id, although skip-link.tsx says to render it at the top of each layout.",
+   "evidence": "components/admin/admin-shell.tsx renders its own frame for app/(app)/admin/layout.tsx (not inside AppShell): an <aside> with the ADMIN_NAV links and a sticky top bar, then <main className=\"flex-1 px-4 py-6 sm:px-6 lg:px-8\"> with no id; `git grep '<SkipLink'` finds only app/(marketing)/layout.tsx and components/app/app-shell.tsx. A keyboard user in the admin studio tabs through the whole sidebar on every page. The landmarks (<nav>, <main>) are present, so this is a consistency gap rather than a hard WCAG 2.4.1 failure."
+  }
+ ],
+ "fixed": []
+}

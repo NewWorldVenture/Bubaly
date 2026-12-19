@@ -1,0 +1,10 @@
+{
+ "file": "components/auto/auto-subnav.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3F1B0B8F8E01",
+   "desc": "Link at line 27",
+   "then": "        const active = item.href === '/dashboard/auto' ? pathname === item.href : pathname.startsWith(item.href);\n        return (\n          <Link\n            key={item.href}\n            href={item.href}\n            aria-current={active ? 'page' : undefined}"
+  }
+ ]
+}

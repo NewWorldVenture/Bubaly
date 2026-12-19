@@ -1,0 +1,182 @@
+{
+ "file": "components/economy/economy-view.tsx",
+ "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+ "tests_passed": 30,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5E8C63DE2516",
+   "status": "covered",
+   "it": "CONTROL-5E8C63DE2516 each tab button shows its own panel, and a child is offered only Balances and Store",
+   "note": "Current line 81. Minor, recorded not fixed: labels are hard-coded English, no type=\"button\", selected tab not exposed (no aria-pressed/role=tab)."
+  },
+  {
+   "id": "CONTROL-CC723825C084",
+   "status": "covered",
+   "it": "CONTROL-CC723825C084 each reward card redeems its own reward, and a child redeems for themselves",
+   "note": "Current line 128 (kids is now `requestable`)."
+  },
+  {
+   "id": "CONTROL-2FA02176ED19",
+   "status": "defect",
+   "it": "CONTROL-2FA02176ED19 Approve approves that request, holds both of its buttons while it is sent, and reports the outcome",
+   "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. Not treated as destructive-without-confirm: a decision, not a delete."
+  },
+  {
+   "id": "CONTROL-3F0483D7E2F5",
+   "status": "defect",
+   "it": "CONTROL-3F0483D7E2F5 Reject rejects that request, holds both of its buttons while it is sent, and reports the outcome",
+   "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown."
+  },
+  {
+   "id": "CONTROL-673DBC6DD2A5",
+   "status": "covered",
+   "it": "CONTROL-673DBC6DD2A5 the Manage tab offers a new currency, an award and a new reward, and only what the family can use yet",
+   "note": "All three callbacks reach their own action; sections appear only when usable."
+  },
+  {
+   "id": "CONTROL-5ACDD3E8519F",
+   "status": "defect",
+   "it": "CONTROL-5ACDD3E8519F the Family member picker on a reward lists each child with their balance, and picking one decides whether they can afford it",
+   "note": "Driven by that it. Defect (fixed): a pick no longer in the re-read list kept being sent while the select showed another child."
+  },
+  {
+   "id": "CONTROL-73D5D2429EBB",
+   "status": "defect",
+   "it": "CONTROL-73D5D2429EBB the Redeem button sends the request for the chosen child, shows it is working, and reports the outcome",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. And a reward with stock 0 was still offered as Redeem. Label Redeem/Not enough is hard-coded English (recorded only)."
+  },
+  {
+   "id": "CONTROL-2467CF1824EC",
+   "status": "covered",
+   "it": "CONTROL-2467CF1824EC the Emoji field sets the new currency’s emoji",
+   "note": "aria-label Emoji; non-default value reaches the action."
+  },
+  {
+   "id": "CONTROL-0A29A2AE57BD",
+   "status": "covered",
+   "it": "CONTROL-0A29A2AE57BD the Name field names the new currency, and Add waits for it",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-318B29851546",
+   "status": "covered",
+   "it": "CONTROL-318B29851546 the Unit field sends the new currency’s unit label",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-AE74CBFC6276",
+   "status": "defect",
+   "it": "CONTROL-AE74CBFC6276 the Add button creates the currency, shows it is working, and reports the outcome",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. Label \"Add\" and toast are hard-coded English (recorded only)."
+  },
+  {
+   "id": "CONTROL-9DE03851F864",
+   "status": "covered",
+   "it": "CONTROL-9DE03851F864 the Family member picker chooses which child is awarded",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C15A5746B9CA",
+   "status": "covered",
+   "it": "CONTROL-C15A5746B9CA the Amount field sets how many tokens are awarded, as a number, and Award waits for it",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-7A1344FC6B09",
+   "status": "defect",
+   "it": "CONTROL-7A1344FC6B09 the Currency picker chooses which currency is awarded",
+   "note": "Driven by that it. Defect (fixed): after the first currency was created the picker showed it but held \"\", so Award stayed disabled until the tab was left and reopened."
+  },
+  {
+   "id": "CONTROL-141EE8076F9C",
+   "status": "covered",
+   "it": "CONTROL-141EE8076F9C the Reason field sends why the tokens were awarded",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-F50D730427F6",
+   "status": "defect",
+   "it": "CONTROL-F50D730427F6 the Award button awards the tokens, shows it is working, and reports the outcome",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. (a second tap awarded the same tokens again)."
+  },
+  {
+   "id": "CONTROL-F4204E2D4513",
+   "status": "covered",
+   "it": "CONTROL-F4204E2D4513 the Emoji field sets the new reward’s emoji",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-401B81533DE2",
+   "status": "covered",
+   "it": "CONTROL-401B81533DE2 the Reward field titles the new reward, and Add waits for it",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-370244CE0CDA",
+   "status": "covered",
+   "it": "CONTROL-370244CE0CDA the Cost field prices the new reward, as a number, and Add waits for it",
+   "note": "Named only by its placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-FB0AE2A684EA",
+   "status": "defect",
+   "it": "CONTROL-FB0AE2A684EA the Currency picker chooses which currency the new reward costs",
+   "note": "Driven by that it. Defect (fixed): same stale \"\" pick as the award currency picker, so the first reward could not be added."
+  },
+  {
+   "id": "CONTROL-1354EE23D1C0",
+   "status": "defect",
+   "it": "CONTROL-1354EE23D1C0 the Add button creates the reward, shows it is working, and reports the outcome",
+   "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A server action that never answers leaves the button spinning forever and shows no error",
+   "evidence": "economy-view.tsx run(): `const res = await fn()` with no try/catch; a rejected action skipped setBusy(null) and the toast. Affects Redeem, Approve, Reject, both Adds and Award. Test: \"a request that never gets an answer\" (3 its) failed with TypeError: Failed to fetch before the fix."
+  },
+  {
+   "summary": "The first currency a parent creates cannot be awarded or priced until they leave the Manage tab",
+   "evidence": "ManagePanel useState(currencies[0]?.id ?? \"\") is set once at mount; with no currency it is \"\", the panel stays mounted across router.refresh(), the select shows the new currency but aCur/rCur stay \"\" so Award and Add are disabled (!aCur / !rCur). Test \"the first currency a parent creates can be awarded and priced straight away\" failed: expected \"\" to be \"cur-stars\"."
+  },
+  {
+   "summary": "A reward card keeps redeeming for a child who is no longer in the list",
+   "evidence": "RewardCard `who` state is never reconciled with `kids`; test \"a child who has left the family...\" failed: expected kid-ada to be kid-ben."
+  },
+  {
+   "summary": "A saved currency, award or reward leaves its form filled, so a second tap repeats the write (a double award)",
+   "evidence": "ManagePanel never cleared cName/aAmt/rTitle etc. after success. Test \"a saved currency, award or reward empties its box\" failed: expected \"Coins\" to be \"\"."
+  },
+  {
+   "summary": "A reward with stock 0 is still offered as \"Redeem\"",
+   "evidence": "RewardCard disabled={!affordable} ignored reward.stock; the server refuses with \"That reward is out of stock.\" Test \"a reward with none left\" failed before the fix."
+  },
+  {
+   "summary": "Hard-coded English (recorded, not fixed)",
+   "evidence": "Tab labels Balances/Store/Requests/Manage; \"Redeem\"/\"Not enough\"; \"Add\"; \"{name} wants {title}\"; \"{n} left\"; toasts \"Request sent for approval\", \"Approved\", \"Rejected\", \"Currency created\", \"Tokens awarded\", \"Reward created\", \"Something went wrong\"."
+  },
+  {
+   "summary": "Minor accessibility (recorded, not fixed)",
+   "evidence": "Tab buttons have no type=\"button\" and do not expose which tab is selected; six inputs (currency name, unit, amount, reason, reward title, cost) are named only by placeholder."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A request that never answers now shows the network error toast and releases the button",
+   "commit": "90c07a114"
+  },
+  {
+   "summary": "Currency and member picks follow the re-read lists, so the first currency can be awarded and priced at once and a reward is never redeemed for a child no longer listed",
+   "commit": "90c07a114"
+  },
+  {
+   "summary": "A saved currency, award or reward empties its form",
+   "commit": "90c07a114"
+  },
+  {
+   "summary": "A reward with none left is disabled and labelled \"Out of stock\" (new key economyView.outOfStock in all 7 catalogues)",
+   "commit": "90c07a114"
+  }
+ ]
+}

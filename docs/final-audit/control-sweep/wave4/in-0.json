@@ -1,0 +1,215 @@
+{
+ "file": "components/modules/finances-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AE192AA6E15F",
+   "desc": "ErrorState at line 170",
+   "then": "  const readError = accountsError || txnsError || budgetsError || billsError || goalsError;\n  if (loading) return <SkeletonList count={6} />;\n  if (readError) return <ErrorState message={tr('financesModule.couldNotLoadFinancialData')} onRetry={() => { void refreshAccounts(); void refreshTxns(); void refreshBudgets(); void refreshBills(); void refreshGoals(); }} />;\n\n  const STATS = [\n    { label: 'Total Balance', value: usd(totalBalance), sub: netThisMonth >= 0 ? `${usd(Math.abs(netThisMonth))} this month` : `${usd(Math.abs(netThisMonth))} this month`, up: netThisMonth >= 0, icon: Wallet, tint: 'bg-brand text-brand-fg' },"
+  },
+  {
+   "id": "CONTROL-AC4992053D55",
+   "desc": "Button at line 187",
+   "then": "          action={\n            <div className=\"flex items-center gap-2\">\n              <Button size=\"sm\" onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('finances.addTransaction')}</Button>\n              <Button variant=\"outline\" size=\"sm\" onClick={() => setLinkOpen(true)}><Link2 className=\"h-4 w-4\" /> {tr('finances.linkAccount')}</Button>\n              <div className=\"relative\">\n                <Button variant=\"outline\" size=\"sm\" onClick={() => setMoreOpen((v) => !v)} aria-label={tr('finances.more')}><MoreHorizontal className=\"h-4 w-4\" /> {tr('finances.more')}</Button>"
+  },
+  {
+   "id": "CONTROL-6172E53D34CC",
+   "desc": "Button at line 188",
+   "then": "            <div className=\"flex items-center gap-2\">\n              <Button size=\"sm\" onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('finances.addTransaction')}</Button>\n              <Button variant=\"outline\" size=\"sm\" onClick={() => setLinkOpen(true)}><Link2 className=\"h-4 w-4\" /> {tr('finances.linkAccount')}</Button>\n              <div className=\"relative\">\n                <Button variant=\"outline\" size=\"sm\" onClick={() => setMoreOpen((v) => !v)} aria-label={tr('finances.more')}><MoreHorizontal className=\"h-4 w-4\" /> {tr('finances.more')}</Button>\n                {moreOpen && ("
+  },
+  {
+   "id": "CONTROL-4A977AB3A294",
+   "desc": "Button at line 190",
+   "then": "              <Button variant=\"outline\" size=\"sm\" onClick={() => setLinkOpen(true)}><Link2 className=\"h-4 w-4\" /> {tr('finances.linkAccount')}</Button>\n              <div className=\"relative\">\n                <Button variant=\"outline\" size=\"sm\" onClick={() => setMoreOpen((v) => !v)} aria-label={tr('finances.more')}><MoreHorizontal className=\"h-4 w-4\" /> {tr('finances.more')}</Button>\n                {moreOpen && (\n                  <>\n                    <div className=\"fixed inset-0 z-10\" onClick={() => setMoreOpen(false)} />"
+  },
+  {
+   "id": "CONTROL-A65D3214EFAD",
+   "desc": "div at line 193",
+   "then": "                {moreOpen && (\n                  <>\n                    <div className=\"fixed inset-0 z-10\" onClick={() => setMoreOpen(false)} />\n                    <div className=\"absolute right-0 z-20 mt-1 w-56 rounded-xl border border-border bg-elevated p-1 shadow-lg\">\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.manageBudgetsBillsAmpReports')}</Link>\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.planAmpSubscription')}</Link>"
+  },
+  {
+   "id": "CONTROL-59A133FEA9C0",
+   "desc": "Link at line 195",
+   "then": "                    <div className=\"fixed inset-0 z-10\" onClick={() => setMoreOpen(false)} />\n                    <div className=\"absolute right-0 z-20 mt-1 w-56 rounded-xl border border-border bg-elevated p-1 shadow-lg\">\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.manageBudgetsBillsAmpReports')}</Link>\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.planAmpSubscription')}</Link>\n                      <div className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm\"><AiInsight kind=\"billing\" /> {tr('finances.aiInsight')}</div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-04AC761B7F54",
+   "desc": "Link at line 196",
+   "then": "                    <div className=\"absolute right-0 z-20 mt-1 w-56 rounded-xl border border-border bg-elevated p-1 shadow-lg\">\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.manageBudgetsBillsAmpReports')}</Link>\n                      <Link href={MANAGE} className=\"block rounded-lg px-3 py-2 text-sm hover:bg-surface\">{tr('finances.planAmpSubscription')}</Link>\n                      <div className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm\"><AiInsight kind=\"billing\" /> {tr('finances.aiInsight')}</div>\n                    </div>\n                  </>"
+  },
+  {
+   "id": "CONTROL-266493CE891C",
+   "desc": "Link at line 207",
+   "then": "\n        {/* Financial Copilot \u2014 the schedule\u2194money timeline (deepens the linkage). */}\n        <Link\n          href=\"/dashboard/money-timeline\"\n          className=\"mb-4 flex items-center gap-3 rounded-2xl border border-brand/30 bg-gradient-to-r from-brand/[0.12] to-transparent p-4 transition hover:border-brand/50\"\n        >"
+  },
+  {
+   "id": "CONTROL-B0775F008A5E",
+   "desc": "Link at line 221",
+   "then": "        </Link>\n        {/* Family CFO \u2014 the forecast with plan-linked commitments, coverage and \"Can we afford it?\". */}\n        <Link\n          href=\"/dashboard/family-cfo\"\n          className=\"mb-4 flex items-center gap-3 rounded-2xl border border-border bg-surface/30 px-4 py-3 text-sm transition hover:border-brand/40\"\n        >"
+  },
+  {
+   "id": "CONTROL-66F7C2AFF6C3",
+   "desc": "Link at line 236",
+   "then": "          <div className=\"mb-3 flex items-center justify-between\">\n            <h2 className=\"text-base font-semibold\">{tr('finances.overview')}</h2>\n            <Link href={MANAGE} className=\"text-xs font-medium text-brand-text hover:underline\">{tr('finances.viewFullReport')}</Link>\n          </div>\n          <div className=\"grid gap-3 sm:grid-cols-2 xl:grid-cols-4\">\n            {STATS.map((s) => ("
+  },
+  {
+   "id": "CONTROL-1CE0F7B4B5AD",
+   "desc": "Link at line 304",
+   "then": "            <div className=\"mb-3 flex items-center justify-between\">\n              <h2 className=\"text-base font-semibold\">{tr('finances.recentTransactions')}</h2>\n              <Link href={MANAGE} className=\"text-xs font-medium text-brand-text hover:underline\">{tr('finances.viewAll')}</Link>\n            </div>\n            {recent.length === 0 ? <p className=\"text-xs text-muted\">{tr('finances.noTransactionsYet')}</p> : (\n              <div className=\"space-y-1\">"
+  },
+  {
+   "id": "CONTROL-C6058D2CED4D",
+   "desc": "Link at line 338",
+   "then": "            <div className=\"mb-3 flex items-center justify-between\">\n              <h2 className=\"text-base font-semibold\">{tr('finances.billsAmpReminders')}</h2>\n              <Link href=\"/dashboard/calendar\" className=\"text-xs font-medium text-brand-text hover:underline\">{tr('finances.viewCalendar')}</Link>\n            </div>\n            <div className=\"grid gap-4 sm:grid-cols-2\">\n              <BillsCalendar month={calMonth} bills={bills} onPrev={() => setCalMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))} onNext={() => setCalMonth((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))} />"
+  },
+  {
+   "id": "CONTROL-DD3D77390D64",
+   "desc": "BillsCalendar at line 341",
+   "then": "            </div>\n            <div className=\"grid gap-4 sm:grid-cols-2\">\n              <BillsCalendar month={calMonth} bills={bills} onPrev={() => setCalMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))} onNext={() => setCalMonth((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))} />\n              <div>\n                <p className=\"mb-2 text-sm font-semibold\">{tr('finances.upcomingBills')}</p>\n                {upcomingBills.length === 0 ? <p className=\"text-xs text-muted\">{tr('finances.noUpcomingBills')}</p> : ("
+  },
+  {
+   "id": "CONTROL-F3AE01C5BD73",
+   "desc": "Link at line 398",
+   "then": "              </div>\n            )}\n            <Link href={MANAGE} className=\"mt-3 block text-center text-xs font-medium text-brand-text hover:underline\">{tr('finances.viewFullBreakdown')}</Link>\n          </div>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-FE0A04DC5118",
+   "desc": "Link at line 409",
+   "then": "            <p className=\"text-xs text-muted\">{tip}</p>\n          </div>\n          <Link href={MANAGE} className=\"shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-elevated\">{tr('finances.viewInsights')}</Link>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-B651850A8269",
+   "desc": "Link at line 419",
+   "then": "          <div className=\"mb-3 flex items-center justify-between\">\n            <h3 className=\"text-sm font-bold\">{tr('finances.accounts')}</h3>\n            <Link href={MANAGE} className=\"text-[11px] font-medium text-brand-text hover:underline\">{tr('finances.viewAll')}</Link>\n          </div>\n          {accounts.length === 0 ? (\n            <div className=\"text-center\">"
+  },
+  {
+   "id": "CONTROL-6566FE830F24",
+   "desc": "Button at line 424",
+   "then": "            <div className=\"text-center\">\n              <p className=\"text-xs text-muted\">{tr('finances.noAccountsLinkedYet')}</p>\n              <Button variant=\"outline\" size=\"sm\" className=\"mt-2\" onClick={() => setLinkOpen(true)}><Link2 className=\"h-4 w-4\" /> {tr('finances.linkAccount')}</Button>\n            </div>\n          ) : (\n            <div className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-F53E948C256C",
+   "desc": "Link at line 450",
+   "then": "          <div className=\"mb-3 flex items-center justify-between\">\n            <h3 className=\"text-sm font-bold\">{tr('finances.savingsGoals')}</h3>\n            <Link href={MANAGE} className=\"text-[11px] font-medium text-brand-text hover:underline\">{tr('finances.viewAll')}</Link>\n          </div>\n          {goals.length === 0 ? <p className=\"text-xs text-muted\">{tr('finances.noSavingsGoalsYet')}</p> : (\n            <div className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-E547EBAD5727",
+   "desc": "AddTransactionModal at line 479",
+   "then": "\n      {addOpen && (\n        <AddTransactionModal familyId={familyId} userId={userId} selfId={selfId} accounts={accounts} members={members}\n          onClose={() => setAddOpen(false)} onSaved={() => { setAddOpen(false); void refreshTxns(); success(tr('financesModule.transactionAdded')); }}\n          onError={toastError} />\n      )}"
+  },
+  {
+   "id": "CONTROL-5482122F0614",
+   "desc": "LinkAccountModal at line 484",
+   "then": "      )}\n      {linkOpen && (\n        <LinkAccountModal familyId={familyId} userId={userId}\n          onClose={() => setLinkOpen(false)} onSaved={() => { setLinkOpen(false); void refreshAccounts(); success(tr('financesModule.accountLinked')); }}\n          onError={toastError} />\n      )}"
+  },
+  {
+   "id": "CONTROL-6ADF9C072411",
+   "desc": "button at line 516",
+   "then": "    <div>\n      <div className=\"mb-2 flex items-center justify-between\">\n        <button onClick={onPrev} aria-label={tr('finances.previousMonth')} className=\"rounded p-1 hover:bg-elevated\"><ChevronLeft className=\"h-3.5 w-3.5\" /></button>\n        <span className=\"text-sm font-semibold\">{month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>\n        <button onClick={onNext} aria-label={tr('finances.nextMonth')} className=\"rounded p-1 hover:bg-elevated\"><ChevronRight className=\"h-3.5 w-3.5\" /></button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-494DE3A39023",
+   "desc": "button at line 518",
+   "then": "        <button onClick={onPrev} aria-label={tr('finances.previousMonth')} className=\"rounded p-1 hover:bg-elevated\"><ChevronLeft className=\"h-3.5 w-3.5\" /></button>\n        <span className=\"text-sm font-semibold\">{month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>\n        <button onClick={onNext} aria-label={tr('finances.nextMonth')} className=\"rounded p-1 hover:bg-elevated\"><ChevronRight className=\"h-3.5 w-3.5\" /></button>\n      </div>\n      <div className=\"grid grid-cols-7 gap-0.5 text-center\">\n        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <div key={i} className=\"py-1 text-[10px] font-semibold text-muted\">{d}</div>)}"
+  },
+  {
+   "id": "CONTROL-AFC5B452EC64",
+   "desc": "Modal at line 567",
+   "then": "\n  return (\n    <Modal open title={tr('finances.addTransaction')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.description')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.wholeFoodsMarket')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C1ED63C90B78",
+   "desc": "form at line 568",
+   "then": "  return (\n    <Modal open title={tr('finances.addTransaction')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.description')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.wholeFoodsMarket')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.amount')} required>{(id) => <Input id={id} name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"0.00\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-24B41C73E97D",
+   "desc": "Input at line 569",
+   "then": "    <Modal open title={tr('finances.addTransaction')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.description')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.wholeFoodsMarket')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.amount')} required>{(id) => <Input id={id} name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"0.00\" />}</Field>\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"expense\"><option value=\"expense\">{tr('finances.expense')}</option><option value=\"income\">{tr('finances.income')}</option><option value=\"transfer\">{tr('finances.transfer')}</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-8F8B449234DF",
+   "desc": "Input at line 571",
+   "then": "        <Field label={tr('finances.description')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.wholeFoodsMarket')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.amount')} required>{(id) => <Input id={id} name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"0.00\" />}</Field>\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"expense\"><option value=\"expense\">{tr('finances.expense')}</option><option value=\"income\">{tr('finances.income')}</option><option value=\"transfer\">{tr('finances.transfer')}</option></Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-7F97976D787A",
+   "desc": "Select at line 572",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.amount')} required>{(id) => <Input id={id} name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder=\"0.00\" />}</Field>\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"expense\"><option value=\"expense\">{tr('finances.expense')}</option><option value=\"income\">{tr('finances.income')}</option><option value=\"transfer\">{tr('finances.transfer')}</option></Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.category')}>{(id) => <Select id={id} name=\"category\"><option value=\"\">\u2014</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-5DF13F9E41C2",
+   "desc": "Select at line 575",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.category')}>{(id) => <Select id={id} name=\"category\"><option value=\"\">\u2014</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n          <Field label={tr('finances.date')}>{(id) => <Input id={id} name=\"date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-7045D3EEA1A1",
+   "desc": "Input at line 576",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.category')}>{(id) => <Select id={id} name=\"category\"><option value=\"\">\u2014</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n          <Field label={tr('finances.date')}>{(id) => <Input id={id} name=\"date\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.account')}>{(id) => <Select id={id} name=\"account_id\"><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-728FDC792A10",
+   "desc": "Select at line 579",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.account')}>{(id) => <Select id={id} name=\"account_id\"><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>\n          <Field label={tr('finances.person')}>{(id) => <Select id={id} name=\"member_id\" defaultValue={selfId ?? ''}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-487A67536286",
+   "desc": "Select at line 580",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.account')}>{(id) => <Select id={id} name=\"account_id\"><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>\n          <Field label={tr('finances.person')}>{(id) => <Select id={id} name=\"member_id\" defaultValue={selfId ?? ''}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-0413AE9D9D90",
+   "desc": "Button at line 583",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('finances.addTransaction')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-EF6572FC2E3A",
+   "desc": "Button at line 584",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('finances.addTransaction')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-DA719FCFE9F0",
+   "desc": "Modal at line 615",
+   "then": "  }\n  return (\n    <Modal open title={tr('finances.linkAccount')} description={tr('financesModule.addAnAccountToTrack')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.accountName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.jointChecking')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-4F931316911B",
+   "desc": "form at line 616",
+   "then": "  return (\n    <Modal open title={tr('finances.linkAccount')} description={tr('financesModule.addAnAccountToTrack')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.accountName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.jointChecking')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"checking\"><option value=\"checking\">{tr('finances.checking')}</option><option value=\"savings\">{tr('finances.savings')}</option><option value=\"credit\">{tr('finances.credit')}</option><option value=\"investment\">{tr('finances.investment')}</option><option value=\"retirement\">{tr('finances.retirement')}</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-3AD8C1DC074C",
+   "desc": "Input at line 617",
+   "then": "    <Modal open title={tr('finances.linkAccount')} description={tr('financesModule.addAnAccountToTrack')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('finances.accountName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.jointChecking')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"checking\"><option value=\"checking\">{tr('finances.checking')}</option><option value=\"savings\">{tr('finances.savings')}</option><option value=\"credit\">{tr('finances.credit')}</option><option value=\"investment\">{tr('finances.investment')}</option><option value=\"retirement\">{tr('finances.retirement')}</option></Select>}</Field>\n          <Field label={tr('finances.balance')}>{(id) => <Input id={id} name=\"balance\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" placeholder=\"0.00\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-EC615CDA61FD",
+   "desc": "Select at line 619",
+   "then": "        <Field label={tr('finances.accountName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('finances.jointChecking')} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"checking\"><option value=\"checking\">{tr('finances.checking')}</option><option value=\"savings\">{tr('finances.savings')}</option><option value=\"credit\">{tr('finances.credit')}</option><option value=\"investment\">{tr('finances.investment')}</option><option value=\"retirement\">{tr('finances.retirement')}</option></Select>}</Field>\n          <Field label={tr('finances.balance')}>{(id) => <Input id={id} name=\"balance\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" placeholder=\"0.00\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-AF574A6CE4B8",
+   "desc": "Input at line 620",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.type')}>{(id) => <Select id={id} name=\"type\" defaultValue=\"checking\"><option value=\"checking\">{tr('finances.checking')}</option><option value=\"savings\">{tr('finances.savings')}</option><option value=\"credit\">{tr('finances.credit')}</option><option value=\"investment\">{tr('finances.investment')}</option><option value=\"retirement\">{tr('finances.retirement')}</option></Select>}</Field>\n          <Field label={tr('finances.balance')}>{(id) => <Input id={id} name=\"balance\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" placeholder=\"0.00\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.institution')} hint={tr('financesModule.optional')}>{(id) => <Input id={id} name=\"institution\" placeholder={tr('finances.chase')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C072591042F7",
+   "desc": "Input at line 623",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.institution')} hint={tr('financesModule.optional')}>{(id) => <Input id={id} name=\"institution\" placeholder={tr('finances.chase')} />}</Field>\n          <Field label={tr('finances.last4')} hint={tr('financesModule.optional')}>{(id) => <Input id={id} name=\"last_four\" maxLength={4} placeholder=\"4567\" />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-9F34EE0682EB",
+   "desc": "Input at line 624",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('finances.institution')} hint={tr('financesModule.optional')}>{(id) => <Input id={id} name=\"institution\" placeholder={tr('finances.chase')} />}</Field>\n          <Field label={tr('finances.last4')} hint={tr('financesModule.optional')}>{(id) => <Input id={id} name=\"last_four\" maxLength={4} placeholder=\"4567\" />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-436B25118654",
+   "desc": "Button at line 627",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('finances.linkAccount')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-EBACC49C6BAF",
+   "desc": "Button at line 628",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('finances.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('finances.linkAccount')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

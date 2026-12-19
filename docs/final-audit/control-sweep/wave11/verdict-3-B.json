@@ -1,0 +1,90 @@
+{
+ "CONTROL-AA4D2897AF3D": {
+  "verdict": "sound"
+ },
+ "CONTROL-6AF2031D90B0": {
+  "verdict": "sound"
+ },
+ "CONTROL-87265832EBEA": {
+  "verdict": "sound"
+ },
+ "CONTROL-BF777A058287": {
+  "verdict": "sound"
+ },
+ "CONTROL-B387F82E6F33": {
+  "verdict": "sound"
+ },
+ "CONTROL-2020D6774266": {
+  "verdict": "sound"
+ },
+ "CONTROL-774EF764C2DA": {
+  "verdict": "sound"
+ },
+ "CONTROL-81FDF65F47C3": {
+  "verdict": "sound"
+ },
+ "CONTROL-2F7D84F5B9E0": {
+  "verdict": "sound"
+ },
+ "CONTROL-59718E16D462": {
+  "verdict": "sound"
+ },
+ "CONTROL-9CB75041D0EC": {
+  "verdict": "sound"
+ },
+ "CONTROL-22D8D0D4ED06": {
+  "verdict": "sound"
+ },
+ "CONTROL-CC07AA9DE051": {
+  "verdict": "sound"
+ },
+ "CONTROL-9995E83BB743": {
+  "verdict": "sound"
+ },
+ "CONTROL-5BEEFDC1BE86": {
+  "verdict": "sound"
+ },
+ "CONTROL-5541DA97FF28": {
+  "verdict": "sound"
+ },
+ "CONTROL-57D35557232E": {
+  "verdict": "sound"
+ },
+ "CONTROL-CF072B1DDA15": {
+  "verdict": "sound"
+ },
+ "CONTROL-281D57454725": {
+  "verdict": "sound"
+ },
+ "CONTROL-91F6F870C96A": {
+  "verdict": "sound"
+ },
+ "CONTROL-5FC5FE256968": {
+  "verdict": "sound"
+ },
+ "CONTROL-B2061B3EDF4F": {
+  "verdict": "concern",
+  "reason": "The test's type==='button' check is satisfied by the harness Button stub's own default type 'button' (the real Button has no default and would submit inside the form), and the click calls onClick directly, so removing type=\"button\" from Cancel would leave the test green while in a browser Cancel would submit the add form."
+ },
+ "CONTROL-C4D93D403E23": {
+  "verdict": "sound"
+ },
+ "CONTROL-BC2C968AA8BB": {
+  "verdict": "sound"
+ },
+ "CONTROL-9AFFCFDA016B": {
+  "verdict": "sound"
+ },
+ "CONTROL-B022B0D3DA14": {
+  "verdict": "sound"
+ },
+ "CONTROL-7B2727799908": {
+  "verdict": "sound"
+ },
+ "CONTROL-FBFCD40E18AF": {
+  "verdict": "sound"
+ },
+ "CONTROL-1B5827B47392": {
+  "verdict": "sound"
+ }
+}

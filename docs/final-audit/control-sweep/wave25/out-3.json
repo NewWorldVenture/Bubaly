@@ -1,0 +1,38 @@
+{
+ "file": "components/marketing/ai-showcase.tsx",
+ "test": "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B1D7553417BD",
+   "status": "covered",
+   "it": "CONTROL-B1D7553417BD pointing at the prompt rail stops the rotation so the visitor can read and choose",
+   "note": "Prompt rail div (current line 100). Its onMouseEnter is driven here; its onFocusCapture is driven in 'CONTROL-B1D7553417BD tabbing into the prompt rail stops the rotation for a keyboard visitor'. Both assert the active prompt stays put across several 4.2s ticks."
+  },
+  {
+   "id": "CONTROL-EB39FA1737BA",
+   "status": "defect",
+   "it": "CONTROL-EB39FA1737BA pressing a sample prompt marks it pressed and shows that prompt, its reply and the records it creates",
+   "note": "Prompt button (current line 114): type=button, accessible name is the translated prompt, aria-pressed and the chat panel follow the pressed prompt (covered). Defect: the click itself does not pause the rotation, contrary to the component's own contract, so a click that arrives without a hover or focus (voice control, switch access, a scripted click) is replaced by the next prompt within 4.2s."
+  },
+  {
+   "id": "CONTROL-BE3CFDF5812E",
+   "status": "covered",
+   "it": "CONTROL-BE3CFDF5812E pointing at the chat panel stops the rotation so the visitor can read the reply",
+   "note": "Chat panel div (current line 143); onMouseEnter pauses the rotation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Pressing a sample prompt on the /ai demo does not pause the auto-rotation; the chosen prompt is replaced by the next one on the following 4.2s tick unless the pointer happened to hover, or focus happened to land in, the rail.",
+   "evidence": "components/marketing/ai-showcase.tsx: header comment says 'clicking a prompt selects it and pauses the rotation', but the button's handler is onClick={() => setActive(i)} and only the rail's onMouseEnter/onFocusCapture and the panel's onMouseEnter call setPaused(true). Driving onClick alone and advancing timers 4200ms moves aria-pressed to the next prompt."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Pressing a sample prompt now pauses the auto-rotation, so the chosen prompt stays on screen (test: 'CONTROL-EB39FA1737BA pressing a sample prompt keeps it on screen even when no hover or focus reached the rail first').",
+   "commit": "436285b63"
+  }
+ ]
+}

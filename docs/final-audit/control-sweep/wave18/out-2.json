@@ -1,0 +1,60 @@
+{
+ "file": "components/marketplace/order-controls.tsx",
+ "test": "tests/the-orders-page-moves-an-exchange-to-its-next-step-and-takes-a-review-once-it-is-done.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B83B01ED5AFF",
+   "status": "defect",
+   "it": "CONTROL-B83B01ED5AFF a step button moves the order to the status it names and says so, and a refused step shows the action's error",
+   "note": "Now lines 46-59. Confirm and Start driven: setOrderStatusAction(orderId, step) called, success toast and refusal error toast asserted; per-role filtering asserted in a sibling it. Defect: the Cancel step cancels the order (and its pickup and calendar event) on one tap with no confirmation. Pending/disabled state not observable (harness useTransition is never pending). Step labels and the success toast are hard-coded English."
+  },
+  {
+   "id": "CONTROL-088E043C962A",
+   "status": "covered",
+   "it": "CONTROL-088E043C962A the Leave a review button opens the rating and comment form",
+   "note": "Now line 77."
+  },
+  {
+   "id": "CONTROL-7213263C6048",
+   "status": "covered",
+   "it": "CONTROL-7213263C6048 a star radio picks that rating: it alone is checked and the review carries it",
+   "note": "Now line 99. Names 1 star..5 stars, aria-checked moves from 5 to 2, leaveReviewAction receives rating 2."
+  },
+  {
+   "id": "CONTROL-423322AF9B4C",
+   "status": "covered",
+   "it": "CONTROL-423322AF9B4C the comment box keeps what is typed and the review carries it",
+   "note": "Now line 112. Located as the form's only textarea (placeholder 'How did it go?'; it has no label element, placeholder is its only accessible name). Typed non-default text reaches leaveReviewAction."
+  },
+  {
+   "id": "CONTROL-83C5307BAC2D",
+   "status": "covered",
+   "it": "CONTROL-83C5307BAC2D Post review sends the rating and comment, then thanks the reviewer; a refusal keeps the form and shows why",
+   "note": "Now line 114. Refusal: error toast, typed comment kept. Success: success toast and the screen shows 'Review sent — thanks!'. Not a form, so no submit type; pending disabled not observable in the harness."
+  },
+  {
+   "id": "CONTROL-14737C07A98C",
+   "status": "covered",
+   "it": "CONTROL-14737C07A98C the form's Cancel closes it without posting, back to Leave a review",
+   "note": "Now line 115."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The order Cancel step cancels a marketplace order on a single tap with no confirmation.",
+   "evidence": "components/marketplace/order-controls.tsx:50 onClick={() => advance(s.status, s.label)} calls setOrderStatusAction(orderId, 'cancelled') directly; the action also takes down the order's pickup and calendar event (cancelOrderPickup) and a cancelled order has no way back (ORDER_TRANSITIONS.cancelled = [])."
+  },
+  {
+   "summary": "Order step labels and their success toast are hard-coded English (minor i18n).",
+   "evidence": "order-controls.tsx STEP table: 'Confirm', 'Start', 'Mark returned', 'Complete', 'Cancel'; success(`${label} ✓`)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The order Cancel step now asks for confirmation (translated title, cannot-be-undone body, Cancel order / Keep order buttons) before cancelling; covered by 'the Cancel step asks before it cancels the order, and a no leaves the order as it was', which failed before the fix.",
+   "commit": "9adc7e5843cd0bc5b1cfc388f94e0d8657814af6"
+  }
+ ]
+}

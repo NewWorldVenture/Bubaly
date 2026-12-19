@@ -1,0 +1,22 @@
+{
+  "file": "components/modules/notifications-module.tsx",
+  "test": "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts",
+  "tests_passed": 14,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-4BAECBEA4551", "status": "covered", "it": "the error state shows the failure and its \"Try again\" re-reads the list onto the screen", "note": "ErrorState now renders inline under the header (line 203). Real ErrorState used; its Try again button calls refresh and the list replaces the error."},
+    {"id": "CONTROL-C5A7319107A0", "status": "defect", "it": "\"Scan for updates\" posts to the generator, shows its pending state, reports what it added and re-reads the list", "note": "Works: POST to /api/notifications/generate, disabled while running, toast, list re-read. Also driven by the refused/network-error it. Defect: its success toasts and the 'Could not scan.' fallback are hard-coded English (not fixed: pure i18n)."},
+    {"id": "CONTROL-87A94199CDD2", "status": "covered", "it": "\"Mark all read\" marks every one of the reader's unread notices read and the screen stops offering it", "note": "All four unread rows written is_read=true; button disappears and the header line changes to 'You're all caught up.'"},
+    {"id": "CONTROL-98FA549C517A", "status": "covered", "it": "\"Needs you now\" lists the notices that interrupt, above the quiet ones", "note": "Section holds the 'now' rows only and sits above Also today."},
+    {"id": "CONTROL-2291893F2E5D", "status": "covered", "it": "\"Also today\" lists the digest notices under the hint that they are in the brief, not the bell", "note": "Digest rows and the hint subheading."},
+    {"id": "CONTROL-0AD83785464E", "status": "covered", "it": "the row link goes to the place the notice is about and marks an unread notice read", "note": "href /dashboard/chores, accessible name 'Open: <title>', mark-read written and screen re-read. Companion it covers read-row no-write and fallback rows not being links."},
+    {"id": "CONTROL-FE89E71ADB9E", "status": "covered", "it": "\"Mark done\" signs the chore off through the chores board's action, says it was submitted, and marks the notice read", "note": "setChoreStatusAction(assignmentId,'submitted'); disabled-while-busy, 'done' wording and failure covered in the following it."},
+    {"id": "CONTROL-13707991EDC3", "status": "covered", "it": "\"Approve\" records an approval on the request the notice names and marks the notice read", "note": "decideApproval({id: uuid parsed from composite related_id, decision:'approved'})."},
+    {"id": "CONTROL-CB0D79016D7F", "status": "covered", "it": "\"Decline\" records a rejection, and a refused decision is said and leaves the notice unread", "note": "decideApproval(... 'rejected'); refusal and thrown error toasts."},
+    {"id": "CONTROL-403FC90B0F74", "status": "covered", "it": "the bin dismisses the notice through the server action and the notice leaves the screen", "note": "dismissNotificationAction({id}); the notice disappears after the re-read. No confirm: it is a dismissal of a notice (the row is kept, the item it refers to is untouched), not a record delete, so not treated as destructive. Refusal/throw covered in the next it."}
+  ],
+  "defects": [
+    {"summary": "Scan-for-updates toasts and the empty state description are hard-coded English", "evidence": "components/modules/notifications-module.tsx:51 'Could not scan.', :56-57 `Added ${n} new notification(s).` / \"You're all caught up — nothing new.\", :204 EmptyState description 'No notifications at the moment...'; also the header line from notificationsLine() (lib/tone/partner-phrasing.ts) is English-only. Not fixed: pure hard-coded English."}
+  ],
+  "fixed": []
+}

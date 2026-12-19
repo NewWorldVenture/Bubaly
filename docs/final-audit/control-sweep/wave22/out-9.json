@@ -1,0 +1,60 @@
+{
+ "file": "components/guardian/call-history.tsx",
+ "test": "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4458DACB6925",
+   "status": "covered",
+   "it": "CONTROL-4458DACB6925 the search box narrows the log to rows whose name, number, summary or text match what is typed",
+   "note": "Located as the only input by its placeholder; typing matches body case-insensitively and raw number; no-match shows the filter message; clearing restores all rows."
+  },
+  {
+   "id": "CONTROL-2E296EB2ABEC",
+   "status": "covered",
+   "it": "CONTROL-2E296EB2ABEC the filter chips show only calls, only texts, only scams, only blocked, or everything again",
+   "note": "Each of the five chips clicked; rows on screen and the active chip style asserted; combined with search. Chip labels are raw English ids ('all','calls','sms') - see defects."
+  },
+  {
+   "id": "CONTROL-EE566C07099A",
+   "status": "covered",
+   "it": "CONTROL-EE566C07099A a row opens its details on a tap, closes on a second tap, and opening another row closes the first",
+   "note": "Expands scam row (reasoning, translated scam type + confidence), switches to another row, collapses on second tap, text body shows under Message."
+  },
+  {
+   "id": "CONTROL-A52A0BC3D13A",
+   "status": "covered",
+   "it": "CONTROL-A52A0BC3D13A the Play Recording link opens the call's recording in a new tab, safely",
+   "note": "href via safeWebLink, target _blank, rel noopener noreferrer; absent when no recording. Unsafe URL case: see defects."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Day headings group rows by the device's calendar day, not the family's, so a call can sit under the wrong day next to a time printed in the family's zone.",
+   "evidence": "components/guardian/call-history.tsx groups with new Date(comm.started_at).toDateString() (device zone) and prints the heading from that string, while each row's time is fmtDate(comm.started_at,'hh:mm a') in the family zone. Family zone Pacific/Kiritimati, call 2026-12-18T12:00Z: row reads 02:00 AM (Dec 19 family time) under 'Friday, December 18'."
+  },
+  {
+   "summary": "A recording URL that is not a safe web link still renders a 'Play Recording' link with no href - a dead control.",
+   "evidence": "href={safeWebLink(comm.call_recording_url) ?? undefined} inside {comm.call_recording_url && <a ...>}: for 'javascript:alert(1)' an <a> without href showing 'Play Recording' is drawn. lib/utils/safe-link.ts says callers should render no anchor."
+  },
+  {
+   "summary": "Hard-coded English: filter chip labels are the raw ids ('all','calls','sms','scams','blocked'), COMM_LABELS ('Inbound Call', ...), the 'SCAM n%' badge and the 'Communication' fallback are not translated.",
+   "evidence": "call-history.tsx lines 47-54, 114, 161, 166."
+  },
+  {
+   "summary": "Minor a11y: the row toggle has no aria-expanded and the filter chips have no aria-pressed; the search box is named only by its placeholder.",
+   "evidence": "call-history.tsx lines 97-102, 106-115, 142-145."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Day headings now group by the family's day (useFamilyClock().dayKeyOf) and print from the row's instant, matching the printed times.",
+   "commit": "2c1ec736d"
+  },
+  {
+   "summary": "A recording URL that is not a safe web link no longer draws an href-less 'Play Recording' link.",
+   "commit": "2c1ec736d"
+  }
+ ]
+}

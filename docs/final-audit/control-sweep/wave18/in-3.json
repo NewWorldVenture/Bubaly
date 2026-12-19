@@ -1,0 +1,35 @@
+{
+ "file": "components/guardian/guardian-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-00E060160776",
+   "desc": "button at line 167",
+   "then": "                </p>\n              </div>\n              <button\n                onClick={() => handleAcknowledge(esc.id)}\n                className=\"shrink-0 rounded-lg bg-red-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-600 transition\"\n              >{t('guardianDashboard.acknowledge')}</button>"
+  },
+  {
+   "id": "CONTROL-1B496EED8DCB",
+   "desc": "button at line 201",
+   "then": "              <div className=\"flex flex-wrap gap-2\">\n                {CONTEXT_OPTIONS.map((opt) => (\n                  <button\n                    key={opt.value}\n                    onClick={() => handleContextChange(profile.member_id, opt.value)}\n                    disabled={contextLoading === profile.member_id}"
+  },
+  {
+   "id": "CONTROL-487F845FD98B",
+   "desc": "button at line 229",
+   "then": "            <h3 className=\"text-sm font-semibold text-purple-300\">{t('guardianDashboard.bubalySuggestions')}</h3>\n          </div>\n          <button\n            onClick={handleScan}\n            disabled={scanning}\n            className=\"flex items-center gap-1.5 rounded-lg bg-purple-500/15 px-2.5 py-1.5 text-xs font-semibold text-purple-300 hover:bg-purple-500/25 transition disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-0DB70ECAF7C6",
+   "desc": "button at line 257",
+   "then": "                </div>\n                <div className=\"flex gap-1.5 shrink-0\">\n                  <button\n                    onClick={() => handleSuggestion(s.id, 'approved')}\n                    disabled={suggestionLoading === s.id}\n                    className=\"rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-brand-text hover:bg-brand/20 transition disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-854ABB439278",
+   "desc": "button at line 262",
+   "then": "                    className=\"rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-brand-text hover:bg-brand/20 transition disabled:opacity-50\"\n                  >{t('guardianDashboard.apply')}</button>\n                  <button\n                    onClick={() => handleSuggestion(s.id, 'dismissed')}\n                    disabled={suggestionLoading === s.id}\n                    className=\"rounded-lg bg-surface px-2.5 py-1.5 text-xs font-medium text-muted hover:text-fg transition disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-80149897FF6B",
+   "desc": "a at line 278",
+   "then": "        <div className=\"flex items-center justify-between border-b border-border px-4 py-3\">\n          <h3 className=\"text-sm font-semibold\">{t('guardianDashboard.recentCommunications')}</h3>\n          <a href=\"/guardian/history\" className=\"text-xs text-brand-text hover:underline\">{t('guardianDashboard.viewAll')}</a>\n        </div>\n        {recentComms.length === 0 ? (\n          <div className=\"px-4 py-8 text-center text-sm text-muted\">"
+  }
+ ]
+}

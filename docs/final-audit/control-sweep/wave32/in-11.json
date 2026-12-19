@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/switching-band.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DC255954BD53",
+   "desc": "Link at line 81",
+   "then": "      <div className=\"mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between\">\n        {privacy}\n        <Link href=\"/signup\" className=\"focus-visible:focus-ring inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-violet-600 px-7 text-sm font-semibold text-brand-fg shadow-glow transition hover:-translate-y-0.5 hover:brightness-110\">\n          {t('switching.cta')}\n        </Link>\n      </div>"
+  }
+ ]
+}

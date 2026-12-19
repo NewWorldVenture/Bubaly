@@ -1,0 +1,88 @@
+[
+ {
+  "file": "components/capture/capture-shortcuts.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BED192A743CF",
+    "file": "components/capture/capture-shortcuts.tsx",
+    "control": "button at line 242",
+    "test": "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts",
+    "defect": "Remove works and is refused (with toast) when the layout could not be read; but a save the server refuses leaves the removal on screen and in the device cache while the toast says 'Could not save shortcuts. Please try again.' (same for pick). Single-tap removal of a navigation shortcut judged not destructive (no record lost, re-addable in two taps; repo's destructive-click guard targets records)."
+   }
+  ]
+ },
+ {
+  "file": "components/capture/document-link-capture.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9E6CDDB07E19",
+    "file": "components/capture/document-link-capture.tsx",
+    "control": "input at line 67",
+    "test": "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts",
+    "defect": "typed link is sent and saved; but a typed link that is not a public HTTPS URL silently disables Import with no explanation"
+   }
+  ]
+ },
+ {
+  "file": "components/concierge/autopilot-panel.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2E5FD7016186",
+    "file": "components/concierge/autopilot-panel.tsx",
+    "control": "button at line 206",
+    "test": "tests/the-autopilot-panel-sets-how-accepted-plans-run-and-approves-or-dismisses-queued-ones.test.ts",
+    "defect": "Dial buttons (current line 216). Covered for set/rollback/no-op and non-manager disabled state ('... a member who is not a parent or guardian sees the dial disabled ...'). Defect: when the trust_policies read failed the dial showed the default 'Ask first' as in force and swallowed a tap on Ask first. Fixed in the second commit."
+   }
+  ]
+ },
+ {
+  "file": "components/concierge/completed-by-bubaly.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-07A7EDB98BFE",
+    "file": "components/concierge/completed-by-bubaly.tsx",
+    "control": "Link at line 73",
+    "test": "tests/completed-by-bubaly-lists-what-bubaly-finished-and-links-each-to-its-result.test.ts",
+    "defect": "Now line 75. Link href, name (title, detail, deduplicated 'Done with' sources, 'Why' reason), 'Partly done' label and date/Yesterday are covered; the row's time label is computed in the server host's zone (see defect), which the test does not encode."
+   }
+  ]
+ },
+ {
+  "file": "components/concierge/plan-write-backs.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F2405784000F",
+    "file": "components/concierge/plan-write-backs.tsx",
+    "control": "button at line 67",
+    "test": "tests/the-plan-write-backs-turn-a-saved-concierge-plan-into-a-calendar-event-a-reminder-and-a-prep-task.test.ts",
+    "defect": "The one mapped button renders three times (calendar, reminder, prep task). All three are driven by passing tests: action arguments, success toast, done label and disabled state, pending spinner, refused apply and retry, already-applied, no-date calendar, ledger read, failed ledger read. Status is defect because the handler loses a thrown action (see defects[0]); the hard-coded English is recorded only."
+   }
+  ]
+ },
+ {
+  "file": "components/concierge/run-controls.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CBBC6DDDD0B7",
+    "file": "components/concierge/run-controls.tsx",
+    "control": "Button at line 134",
+    "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+    "defect": "Name, arguments, toast, refresh and refusal are covered by this it. Defects: every failed step row spins while one is retried; the visible \"Try again\" is hard-coded English; a rejected action leaves the buttons held."
+   },
+   {
+    "id": "CONTROL-5E35118F3FA4",
+    "file": "components/concierge/run-controls.tsx",
+    "control": "Modal at line 164",
+    "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+    "defect": "onClose is driven and the dialog is asserted gone. Defect: the dialog description is a hard-coded English sentence (not translated)."
+   },
+   {
+    "id": "CONTROL-CA7E52C8A713",
+    "file": "components/concierge/run-controls.tsx",
+    "control": "Button at line 245",
+    "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+    "defect": "type=submit, pending state and the double-submit guard are covered. Defect: both labels (\"Save & continue\", \"Saving\u2026\") are hard-coded English."
+   }
+  ]
+ }
+]

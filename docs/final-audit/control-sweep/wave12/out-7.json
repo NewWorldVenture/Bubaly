@@ -1,0 +1,116 @@
+{
+ "file": "components/marketplace/community-module.tsx",
+ "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FC9FD8C79417",
+   "status": "defect",
+   "it": "CONTROL-FC9FD8C79417 CONTROL-7ABDD501A496 CONTROL-91FF53B9E476 the start-a-circle form creates a circle with the typed name",
+   "note": "Submits createCircleAction(name), success toast, blank ignored, error toast on refusal. Defect: the handler empties the name box before the action answers, so a refused create loses what was typed."
+  },
+  {
+   "id": "CONTROL-7ABDD501A496",
+   "status": "defect",
+   "it": "CONTROL-FC9FD8C79417 CONTROL-7ABDD501A496 CONTROL-91FF53B9E476 the start-a-circle form creates a circle with the typed name",
+   "note": "Located by placeholder inside the form, typed a non-default name, asserted it reached createCircleAction. Defect (minor a11y, not fixed): the input has no label or aria-label, only a placeholder."
+  },
+  {
+   "id": "CONTROL-91FF53B9E476",
+   "status": "covered",
+   "it": "CONTROL-FC9FD8C79417 CONTROL-7ABDD501A496 CONTROL-91FF53B9E476 the start-a-circle form creates a circle with the typed name",
+   "note": "The form's only button, type=submit, named Create; disabled before migration (separate it)."
+  },
+  {
+   "id": "CONTROL-D227A23C6562",
+   "status": "defect",
+   "it": "CONTROL-D227A23C6562 CONTROL-38943D64F67D CONTROL-D43FE4CB1D75 the join form joins the circle whose code was typed",
+   "note": "Submits joinCircleAction(code), success toast, error toast for an unknown code. Defect: the code box is emptied before the action answers, so a mistyped or unknown code is lost and must be retyped."
+  },
+  {
+   "id": "CONTROL-38943D64F67D",
+   "status": "defect",
+   "it": "CONTROL-D227A23C6562 CONTROL-38943D64F67D CONTROL-D43FE4CB1D75 the join form joins the circle whose code was typed",
+   "note": "Located by placeholder, typed a code, asserted it reached joinCircleAction. Defect (minor a11y, not fixed): no label or aria-label."
+  },
+  {
+   "id": "CONTROL-D43FE4CB1D75",
+   "status": "covered",
+   "it": "CONTROL-D227A23C6562 CONTROL-38943D64F67D CONTROL-D43FE4CB1D75 the join form joins the circle whose code was typed",
+   "note": "The form's only button, type=submit, named Join."
+  },
+  {
+   "id": "CONTROL-07C01E4B1DFE",
+   "status": "covered",
+   "it": "CONTROL-07C01E4B1DFE the circle picker switches the page to the chosen circle",
+   "note": "Two circles with different names, codes and feeds; clicking each switches header, code, feed and highlighted chip."
+  },
+  {
+   "id": "CONTROL-B0F32330659D",
+   "status": "covered",
+   "it": "CONTROL-B0F32330659D the invite code button copies the circle’s code in its display form",
+   "note": "Writes ABCD-EFGH to the clipboard with success toast; failure toast when the clipboard throws."
+  },
+  {
+   "id": "CONTROL-A67A0B5AFDD0",
+   "status": "defect",
+   "it": "CONTROL-A67A0B5AFDD0 Leave asks, then leaves the circle a member family joined",
+   "note": "Cancel does nothing; confirm calls leaveCircleAction(circle id), toasts; Dissolve offered only to the founding family's manager (second it). Defects: asks through window.confirm with hard-coded English and the Leave/Dissolve labels and toasts are English (not fixed); the selection is cleared before the action answers, so a failed leave hides the circle the family is still in (fixed)."
+  },
+  {
+   "id": "CONTROL-6217A37331D8",
+   "status": "covered",
+   "it": "CONTROL-6217A37331D8 CONTROL-BB792F502756 the share picker shares the chosen listing into the selected circle",
+   "note": "Located by aria-label; options are only own available unshared listings, with price; picking sets value."
+  },
+  {
+   "id": "CONTROL-BB792F502756",
+   "status": "defect",
+   "it": "CONTROL-6217A37331D8 CONTROL-BB792F502756 the share picker shares the chosen listing into the selected circle",
+   "note": "Disabled until a listing is picked; calls shareListingAction(listing, circle) for the selected circle (second it uses the other circle). Defect: the pick is cleared before the action answers, so a refused share loses it."
+  },
+  {
+   "id": "CONTROL-B6502DD0D6F2",
+   "status": "defect",
+   "it": "CONTROL-B6502DD0D6F2 Stop sharing takes my own listing back out of the circle",
+   "note": "Only on my own shares; calls unshareListingAction(listing, circle) with toast; error toast on failure. Defect: pulls the listing out of the circle on one tap with no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Stop sharing removes a listing from a circle on one tap with no confirmation",
+   "evidence": "components/marketplace/community-module.tsx line 254: onClick={() => run(() => unshareListingAction(f.listing.id, f.circleId), ...)} with no ask."
+  },
+  {
+   "summary": "Create, Join and Share clear the typed name, code or picked listing before the action answers, so a refused request loses the input",
+   "evidence": "lines 102, 118, 209: setName('') / setCode('') / setShareId('') run synchronously right after run(...), regardless of res.ok."
+  },
+  {
+   "summary": "Leave/Dissolve clears the selected circle before the action answers; a failed leave hides a circle the family is still in",
+   "evidence": "line 179: setSelected(null) right after run(() => leaveCircleAction(...)), regardless of the result."
+  },
+  {
+   "summary": "Leave/Dissolve asks through window.confirm with hard-coded English, and several strings are English literals (toasts, Leave/Dissolve, 'Unavailable:', famil(y|ies), plural 's')",
+   "evidence": "lines 62-63 toasts passed as English literals at 102/118/178/209/254; line 177 confirm(...); line 185; line 88; line 159."
+  },
+  {
+   "summary": "The circle-name and join-code inputs have no accessible name (placeholder only)",
+   "evidence": "lines 104-110 and 120-126: no aria-label, no <label>."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Stop sharing now asks first (useConfirm, confirm.removeNamed with the listing title) before pulling a listing out of a circle",
+   "commit": "8d7a8071c"
+  },
+  {
+   "summary": "Create, Join and Share clear the typed name, code or picked listing only after the action succeeds",
+   "commit": "8d7a8071c"
+  },
+  {
+   "summary": "Leave/Dissolve clears the selected circle only after the action succeeds",
+   "commit": "8d7a8071c"
+  }
+ ]
+}

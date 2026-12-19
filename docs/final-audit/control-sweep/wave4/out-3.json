@@ -1,0 +1,258 @@
+{
+ "file": "components/modules/locator-module.tsx",
+ "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+ "tests_passed": 36,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9876AEDE3AD5",
+   "status": "covered",
+   "it": "CONTROL-9876AEDE3AD5 a failed read shows the error with a retry that re-reads locations, places and history",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3CF6F02E0BEB",
+   "status": "unmapped",
+   "it": "",
+   "note": "The page wrapper no longer has an onClick; each menu now has its own aria-hidden scrim plus Escape. The scrims and Escape are driven in the More options and map style tests."
+  },
+  {
+   "id": "CONTROL-A96D998DE75F",
+   "status": "covered",
+   "it": "CONTROL-A96D998DE75F the Add Place button opens a blank Add place dialog, and only a parent or adult is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-10E16B82E33C",
+   "status": "covered",
+   "it": "CONTROL-10E16B82E33C the Share Location button posts the device position, is disabled while it does, then becomes Stop Sharing, which clears it",
+   "note": "Two its: share/pending/stop with the screen read back, and the three failure paths. Labels \"Share Location\"/\"Stop Sharing\" are hard-coded English (defects[3])."
+  },
+  {
+   "id": "CONTROL-5EA48EA23F17",
+   "status": "covered",
+   "it": "CONTROL-5EA48EA23F17 the More options button is named and opens and closes its menu; a click away or Escape closes it too",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D4E46EA8D411",
+   "status": "unmapped",
+   "it": "",
+   "note": "The More menu panel no longer carries a stopPropagation onClick (removed with the wrapper handler)."
+  },
+  {
+   "id": "CONTROL-DEC3812493B8",
+   "status": "covered",
+   "it": "CONTROL-DEC3812493B8 Refresh locations closes the menu, re-reads all three lists and shows what changed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FD85D9B9ADDD",
+   "status": "covered",
+   "it": "CONTROL-FD85D9B9ADDD the menu’s Location history item closes the menu and scrolls to the history rail",
+   "note": "Scroll target is hidden below xl (defects[0]); the control itself is driven and asserted."
+  },
+  {
+   "id": "CONTROL-D030D8ECF09F",
+   "status": "covered",
+   "it": "CONTROL-D030D8ECF09F the menu’s Add geofence item closes the menu and opens the Add place dialog, for a parent or adult only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-47278E7F3EEE",
+   "status": "covered",
+   "it": "CONTROL-47278E7F3EEE a member chip shows where they are and focuses the map and the list on that member; a second click lets go",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CDE86FDEB447",
+   "status": "covered",
+   "it": "CONTROL-CDE86FDEB447 All Family is the selected chip until a member is focused, and clears the focus",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF53CD0FE240",
+   "status": "covered",
+   "it": "CONTROL-EF53CD0FE240 the map style button shows the current style and opens and closes the style list; a click away or Escape closes it too",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8EDCA4036FD",
+   "status": "unmapped",
+   "it": "",
+   "note": "The style list panel no longer carries a stopPropagation onClick (removed with the wrapper handler)."
+  },
+  {
+   "id": "CONTROL-626CA3FEC934",
+   "status": "covered",
+   "it": "CONTROL-626CA3FEC934 a style option repaints the map in that style, marks itself current and closes the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9258924ECBF0",
+   "status": "covered",
+   "it": "CONTROL-9258924ECBF0 Zoom in is named and enlarges the pins a step at a time, up to double",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-77E96506CB9A",
+   "status": "covered",
+   "it": "CONTROL-77E96506CB9A Zoom out is named and shrinks the pins a step at a time, never below the whole map",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EE3D2A1323AB",
+   "status": "covered",
+   "it": "CONTROL-EE3D2A1323AB Locate me is named, posts the device position, waits while it does, and puts the member on the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-337943DFEBB6",
+   "status": "defect",
+   "it": "CONTROL-337943DFEBB6 the Location history card is a link to the history rail and scrolls to it",
+   "note": "The link itself works (href, preventDefault, smooth scroll are asserted), but its target, the right rail, is `hidden xl:flex` while the card is `xl:hidden`: at every width the card is shown, it scrolls to a display:none element. See defects[0]."
+  },
+  {
+   "id": "CONTROL-59F310F866C3",
+   "status": "defect",
+   "it": "CONTROL-59F310F866C3 View all shows every arrival instead of the newest six, and Show fewer goes back",
+   "note": "\"View all\" only calls scrollIntoView on the rail that already contains it; it never shows more than the six newest arrivals. No test encodes that. See defects[1]. The named it was added with the fix commit."
+  },
+  {
+   "id": "CONTROL-1F2D2717BA6A",
+   "status": "covered",
+   "it": "CONTROL-1F2D2717BA6A Manage opens the place dialog, for a parent or adult only",
+   "note": "\"Manage\" opens the same blank Add place dialog as \"Add geofence\" directly below it (noted in defects[4])."
+  },
+  {
+   "id": "CONTROL-7A9DD9C867F0",
+   "status": "covered",
+   "it": "CONTROL-7A9DD9C867F0 the pencil on a place is named for it and opens Edit place filled with that place",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8E05443FA1F",
+   "status": "covered",
+   "it": "CONTROL-C8E05443FA1F a geofence switch is named for its place, reports its state, and arms or silences that place",
+   "note": "Two its: arm/silence with aria-checked read back from the screen; pending, refusal and the inert child switch."
+  },
+  {
+   "id": "CONTROL-65BDFAB5303E",
+   "status": "covered",
+   "it": "CONTROL-65BDFAB5303E the rail’s Add geofence button opens a blank Add place dialog, for a parent or adult only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BDD959FADC19",
+   "status": "covered",
+   "it": "CONTROL-BDD959FADC19 the dialog’s own close dismisses it and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-58861B04AB63",
+   "status": "defect",
+   "it": "CONTROL-58861B04AB63 submitting the form saves the new place, says so, closes the dialog and lists the place",
+   "note": "Happy paths, validation and refusal are covered by three passing its; but a blank Latitude/Longitude passes validation (Number(\"\") is 0) and the place is saved at 0. See defects[2]."
+  },
+  {
+   "id": "CONTROL-94656FA9E574",
+   "status": "covered",
+   "it": "CONTROL-94656FA9E574 the Name field takes what is typed and is what the place is saved as",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32A2A4087E17",
+   "status": "covered",
+   "it": "CONTROL-32A2A4087E17 the Type select offers each kind of place and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0703B6FD2EB3",
+   "status": "covered",
+   "it": "CONTROL-0703B6FD2EB3 the Address field takes what is typed and saves it, or nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CE8B52C3BE65",
+   "status": "covered",
+   "it": "CONTROL-CE8B52C3BE65 the Latitude field takes what is typed and saves it as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B8B8318A376",
+   "status": "covered",
+   "it": "CONTROL-9B8B8318A376 the Longitude field takes what is typed and saves it as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-38808E9D1514",
+   "status": "covered",
+   "it": "CONTROL-38808E9D1514 Use my current location fills both coordinates from the device, or says why it could not",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-152F95BF6959",
+   "status": "covered",
+   "it": "CONTROL-152F95BF6959 the Radius field is a named number input in metres and saves the radius typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4B355CCE53F5",
+   "status": "covered",
+   "it": "CONTROL-4B355CCE53F5 Delete is offered only on a saved place, asks first, then removes the place from the rail",
+   "note": "Two its: confirmed delete; declined and refused delete. Uses window.confirm (stubbed)."
+  },
+  {
+   "id": "CONTROL-19DEFE187914",
+   "status": "covered",
+   "it": "CONTROL-19DEFE187914 Cancel closes the dialog without saving what was typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1E4AE02E7864",
+   "status": "covered",
+   "it": "CONTROL-1E4AE02E7864 the submit button is the form’s submit, named for adding or saving, and waits while the place is saved",
+   "note": "Located inside the form and asserted type === submit; pending label \"Saving…\" and disabled while saving."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Below the xl breakpoint the whole right rail (place alerts, geofence list with its edit and arm/silence switches, location history) is display:none, and the \"Location history\" card shown only below xl scrolls to that hidden rail, so it does nothing.",
+   "evidence": "components/modules/locator-module.tsx: <aside className=\"module-sidebar hidden xl:flex xl:flex-col gap-4\" ref={historyRef} id=\"geofence-history\"> versus the card <a href=\"#geofence-history\" ... className=\"... xl:hidden\">. The More menu's \"Location history\" item has the same dead target below xl."
+  },
+  {
+   "summary": "The Place Alerts \"View all\" button shows nothing more: it scrolls to the rail it already sits in, and the list stays capped at the six newest arrivals.",
+   "evidence": "onClick={() => historyRef.current?.scrollIntoView({ behavior: 'smooth' })} on a button inside the <aside ref={historyRef}>; alerts = arrivalAlerts(visibleEvents, 6) has no other path."
+  },
+  {
+   "summary": "A place submitted with Latitude or Longitude left blank is saved at coordinate 0 instead of being refused.",
+   "evidence": "submitPlace: const lat = Number(placeForm.latitude) — Number('') and Number('   ') are 0, which passes Number.isFinite and the range check; Field `required` only sets aria-required, so nothing blocks the submit. savePlace is called with latitude: 0."
+  },
+  {
+   "summary": "Hard-coded English in an otherwise translated screen (not fixed: pure i18n).",
+   "evidence": "\"Share Location\"/\"Stop Sharing\", \"Saving…\"/\"Save changes\"/\"Add place\" on the submit button, the Type option labels, map style labels, \"Not sharing\"/\"No location\"/\"On the move\", \"(You)\", \"arrived\", \"A place\", \"place\"/\"places\", \" — Now\", \"Someone\", and every geoErrorMessage string."
+  },
+  {
+   "summary": "Minor accessibility and labelling items (not fixed).",
+   "evidence": "Member chips and \"All Family\" have no aria-pressed; the map style and More options triggers have no aria-expanded/aria-haspopup; \"Manage\" opens the blank Add place dialog, same as \"Add geofence\"; Stop Sharing has no pending/disabled state while setLocationSharing runs."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The right rail (place alerts, geofences, history) is no longer display:none below xl, so the Location history card and menu item have somewhere to scroll and the geofence switches are reachable on phones and tablets.",
+   "commit": "bf7525275",
+   "test": "CONTROL-337943DFEBB6 the rail the Location history card scrolls to is on the page at every width the card is"
+  },
+  {
+   "summary": "Place Alerts \"View all\" now shows every arrival (toggling to \"Show fewer\", with aria-expanded) and is offered only when there are more than six.",
+   "commit": "bf7525275",
+   "test": "CONTROL-59F310F866C3 View all shows every arrival instead of the newest six, and Show fewer goes back"
+  },
+  {
+   "summary": "A place with Latitude or Longitude left blank is refused with \"Valid coordinates are required\" instead of being saved at 0.",
+   "commit": "bf7525275",
+   "test": "CONTROL-58861B04AB63 a place with a coordinate left blank is not saved at latitude or longitude zero"
+  }
+ ],
+ "tests_passed_after_fix": 40
+}

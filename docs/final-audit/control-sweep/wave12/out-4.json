@@ -1,0 +1,82 @@
+{
+ "file": "components/modules/find-time-modal.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "codex_area": true,
+ "controls": [
+  {
+   "id": "CONTROL-2F0686C27E15",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-420223F16D23",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-3FA11477D96D",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-C97D3B9E15AB",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-33581E322460",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-3568B319FBC6",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-2D5E4ACC4245",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-F8F9EB2F75A5",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-8437EC70B460",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-9E0613FCA10D",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-7A400769CA9F",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  },
+  {
+   "id": "CONTROL-0D583D2129CB",
+   "status": "unmapped",
+   "it": "",
+   "note": "codex area"
+  }
+ ],
+ "defects": []
+}

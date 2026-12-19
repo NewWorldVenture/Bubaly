@@ -1,0 +1,15 @@
+{
+ "file": "app/(app)/error.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-23B8E5FA8D76",
+   "desc": "Button at line 35",
+   "then": "      </p>\n      <div className=\"mt-6 flex flex-wrap items-center justify-center gap-2\">\n        <Button onClick={reset}>\n          <RotateCw className=\"h-4 w-4\" /> {t('root.tryAgain')}\n        </Button>\n        <Link"
+  },
+  {
+   "id": "CONTROL-81B87A7069F7",
+   "desc": "Link at line 38",
+   "then": "          <RotateCw className=\"h-4 w-4\" /> {t('root.tryAgain')}\n        </Button>\n        <Link\n          href=\"/dashboard\"\n          className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-semibold transition hover:bg-elevated\"\n        >"
+  }
+ ]
+}

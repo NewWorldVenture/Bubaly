@@ -1,0 +1,12 @@
+{"file":"components/marketplace/market-assistant.tsx","test":"tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts","tests_passed":8,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-C8424E9F1624","status":"covered","it":"CONTROL-C8424E9F1624 a suggestion chip asks that exact question and shows it with the reply","note":"Clicks the 'Find toys under $20' chip; asserts the action gets that question with empty history, the chips give way to the question then the reply on screen."},
+{"id":"CONTROL-488AB6286C6F","status":"covered","it":"CONTROL-488AB6286C6F the reply links are named links to the marketplace pages the action returned","note":"Two links from the action render as anchors with their labels and hrefs, in order."},
+{"id":"CONTROL-0C29A459C27B","status":"covered","it":"CONTROL-997F6E6070AE CONTROL-0C29A459C27B typing a question and submitting the form asks it trimmed and clears the box","note":"Form submit prevents default, sends the trimmed typed question, clears the box and shows both turns; further its cover history, blank-question refusal and the action error shown as the reply turn."},
+{"id":"CONTROL-997F6E6070AE","status":"covered","it":"CONTROL-997F6E6070AE CONTROL-0C29A459C27B typing a question and submitting the form asks it trimmed and clears the box","note":"Input located by its aria-label 'Ask the marketplace assistant' (it has no name attribute: controlled state, no FormData); typed non-default value is what the action receives; maxLength 500 and placeholder asserted."},
+{"id":"CONTROL-2744DBFEDF1F","status":"covered","it":"CONTROL-2744DBFEDF1F the Send button is the form submit, named, and disabled when empty or while an answer is pending","note":"type=submit inside the form, aria-label Send, disabled when empty, enabled with text, disabled and no second call while the answer is pending (Checking the board shown), re-enabled after the reply."}
+],
+"defects":[
+{"summary":"The four suggestion chips are hard-coded English and are sent to the assistant in English whatever the member's locale.","evidence":"components/marketplace/market-assistant.tsx lines 24-29: const SUGGESTIONS = ['What should I charge for a kids bike?', ...] rendered at line 78 and passed to askMarketAssistantAction at line 74, while every other string in the panel goes through tr('marketAssistant.*'). Hard-coded English only, so not fixed this wave."}
+],
+"fixed":[]}

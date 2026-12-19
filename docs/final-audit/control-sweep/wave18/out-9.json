@@ -1,0 +1,15 @@
+{"file":"components/wallet/activity-view.tsx",
+ "test":"tests/the-wallet-activity-page-filters-the-family-ledger-and-downloads-what-is-in-view-as-a-statement.test.ts",
+ "tests_passed":6,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-799F8289ADC2","status":"covered","it":"CONTROL-799F8289ADC2 the Child filter narrows the ledger and the net to one child","note":"Located by aria-label 'Child'; options asserted; picking Mia then Leo (different rows) changes listed rows, count and net; back to All restores 4."},
+  {"id":"CONTROL-80EFA6D54555","status":"covered","it":"CONTROL-80EFA6D54555 the Type filter offers every type in the reader's language and narrows to one","note":"Located by aria-label 'Type'; labels translated (no raw keys); card_spend narrows to one row with net -$3. Now at line 71 with an 'All types' option."},
+  {"id":"CONTROL-05BEE8712B7D","status":"covered","it":"CONTROL-05BEE8712B7D the Direction filter shows money in or money out only","note":"Located by aria-label 'Direction'; debit and credit land on different rows and nets."},
+  {"id":"CONTROL-E58219DBD3D7","status":"covered","it":"CONTROL-E58219DBD3D7 the Statement button downloads exactly the rows in view as a CSV file","note":"type=button, named 'Download statement as CSV'; with Child=Mia the Blob CSV holds only Mia's rows; anchor download name, click, remove and revokeObjectURL asserted. Disabled state covered by 'CONTROL-E58219DBD3D7 the Statement button is disabled when the filters leave nothing to download'."},
+  {"id":"CONTROL-988183B295EE","status":"not_exercisable","it":"","note":"Decorative Download icon inside the Statement button; the button itself is covered."}
+ ],
+ "defects":[
+  {"summary":"The net line's transaction count is hard-coded English ('N transaction'/'transactions') appended after a translated prefix, so non-English readers see e.g. 'Netto fuer diese Ansicht (3 transactions)'.","evidence":"components/wallet/activity-view.tsx:93 `{tr('activity.netForThisView')}{filtered.length} transaction{filtered.length === 1 ? '' : 's'})`; de-DE activity.netForThisView = 'Netto für diese Ansicht ('. Hard-coded English only, so not fixed in this wave."}
+ ],
+ "fixed":[]
+}

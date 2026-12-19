@@ -1,0 +1,60 @@
+{
+ "file": "components/admin/set-plan-control.tsx",
+ "test": "tests/a-super-admin-sets-a-familys-plan-from-the-admin-families-table-after-being-asked.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5389AAD75C05",
+   "status": "defect",
+   "it": "CONTROL-5389AAD75C05 picking a plan asks first, saves it for that family only, shows it, says so and refreshes the table",
+   "note": "The select is now at line 50 of components/admin/set-plan-control.tsx (its aria-label is t('setPlanControl.planFor') instead of the 2026-09-12 template literal; value/onChange unchanged). It is mounted once per family on the Families tab of app/(app)/admin/users/page.tsx:571. The test renders the REAL SetPlanControl and, behind a spy, the REAL adminSetFamilyPlanAction writing to an in-memory database; only who is signed in, the database, router, toast, window.confirm and React's hooks (slots, with a useTransition that is pending until the action settles) are stand-ins. The named `it` locates the one select by its accessible name 'Plan for The Okafors', picks Family+, and asserts: window.confirm asked 'Set The Okafors to Family+?'; the action called once with {familyId, plan:'plus'}; the family's one subscriptions row is plus/active and the neighbouring family's row is untouched; the audit row (actor, previous_plan basic, via site_admin); both admin paths revalidated; the select then shows Family+ and is enabled; the toast 'The Okafors → Family+'; router.refresh once. Other passing its on the same control: the accessible name, the five options and the shown plan; each of the other four options saved and shown (it.each) plus basic from Family+; a family with no subscription gets its one active row; answering no sends nothing; re-picking the shown plan asks nothing; the in-flight state (disabled, shows the pick, a second change sends nothing, enabled after); the real action's refusals for a non-super-admin ('Not authorized.') and for a super admin who owes a two-step code, each shown, nothing saved, select back, and the same pick saving once allowed; a failed subscriptions read ('Could not check that just now…', no second row). Mutation-checked against seven breaks of the component (no confirm, no rollback, not disabled, no refresh, no pending guard, no same-plan guard, no optimistic value): each fails at least one case. Status is 'defect' because four real defects were found on this control (see defects); the cases that assert the corrected behaviour were written first and fail on the unfixed component. After the fix commit the file holds 28 passing cases (14 in the test commit c0ce153ca, 14 added with the fix a4a820577, all 14 failing on the pre-fix sources); it passes in TZ=UTC, America/Los_Angeles and Asia/Tokyo."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A plan change whose request itself fails (offline, a deploy mid-flight) is lost: nothing is caught, so the select keeps showing the plan that was never saved, no message is shown, and under React 19 the rejected transition action is thrown to the admin error boundary, replacing the whole Users page.",
+   "evidence": "components/admin/set-plan-control.tsx:37-46: `start(async () => { const res = await adminSetFamilyPlanAction(...)` has no try/catch; the optimistic `setValue(plan)` at :36 is rolled back only on `!res.ok`. With the action rejecting TypeError('Failed to fetch'): the error reaches the transition (`io.crashed` = [TypeError], which React rethrows at app/(app)/admin/error.tsx), `h.toasts.error` is [], and the select still reads 'Family+' while the subscriptions row is still basic. Failing case on the unfixed component: 'a pick whose request never reaches the server says the plan could not be changed, puts the select back, and can be made again' (expected [TypeError: Failed to fetch] to deeply equal [])."
+  },
+  {
+   "summary": "A family on a plan the select does not list is shown as Free, and cannot be set to Free. That includes the two legacy slugs 'family' and 'family_annual', which lib/constants/plans.ts treats as Family Basic (planLevel 1, PLAN_NAMES 'Family Basic'), and any other value of the free-text subscriptions.plan column.",
+   "evidence": "components/admin/set-plan-control.tsx:27 `const initial = currentPlan && PLAN_OPTIONS.some((p) => p.id === currentPlan) ? currentPlan : 'free'`; :32 `if (plan === value || pending) return;` then makes picking Free a no-op for such a family, so a paying legacy family cannot be downgraded from this control and reads Free to the operator. supabase/migrations/0002_tables.sql:479 `plan text not null default 'free', -- free, family, family_plus` (no check constraint); PlanId in lib/constants/plans.ts:15 still carries 'family' | 'family_annual'. Failing cases on the unfixed component: the two it.each cases 'a family still on the older %s plan is shown as %s, not as Free, and can be moved down to Free' (expected 'Free' to be 'Family Basic' / 'Family Basic (Annual)') and 'a family on a plan the list does not carry is shown under that plan, never as Free…' (expected 'Free' to be 'family_plus')."
+  },
+  {
+   "summary": "The select does not follow the plan the server reports after a refresh: it keeps whatever it showed first (or the last pick), so when another admin or a Stripe event changes the family's plan and the table refreshes, this control still shows the old plan, and picking the plan it wrongly shows does nothing.",
+   "evidence": "components/admin/set-plan-control.tsx:28 `const [value, setValue] = useState(initial)` reads currentPlan once; router.refresh() keeps client state, and the row is keyed by family id (app/(app)/admin/users/page.tsx:566), so a new `currentPlan` prop is ignored. Failing cases on the unfixed component: 'the select follows the plan a refreshed table brings, and a pick is then a change from that plan' (rendered with currentPlan 'basic' then 'plus': expected 'Family Basic' to be 'Family+') and 'a pick that was saved does not come back over a plan the server reports later' (expected 'Family+' to be 'Family Basic')."
+  },
+  {
+   "summary": "When the plan update fails in the database, the admin is told 'Could not update the Family Wallet.' The message the action returns for a failed plan update carries wallet wording in all seven catalogues, and the control shows it verbatim.",
+   "evidence": "app/(app)/admin/actions.ts:390-391 return t('actions.couldNotUpdateTheFamily') for a failed or zero-row subscriptions update; that key is used nowhere else (git grep) and reads 'Could not update the Family Wallet.' in lib/i18n/messages/en-US.json:357 (de-DE 'Die Family Wallet konnte nicht aktualisiert werden.', and the same wallet wording in es-ES, fr-FR, it-IT, nl-NL, pt-PT), while the sibling insert failure reads 'Could not create the family plan.' (actions.couldNotCreateTheFamily2). Failing cases on the unfixed tree: 'a pick the database refuses to write says the family plan was not updated, saves nothing and puts the select back' (toast was 'Could not update the Family Wallet.') and the seven it.each cases 'the %s message for a plan that could not be updated names the family plan'."
+  },
+  {
+   "summary": "Hard-coded English in the control (recorded, not fixed): the five option labels, the success toast and an unreachable fallback error. The labels also drift from the product's plan names: 'free' reads 'Free' here and 'Bubaly Free' in the All tab (planName), and in one-plan mode the plus slugs are still called 'Family+' here while PLAN_NAMES calls them by the single plan's name.",
+   "evidence": "components/admin/set-plan-control.tsx:13-19 PLAN_OPTIONS labels are literals; :44 success(`${familyName} → ${label}`); :41 `res.error ?? 'Could not update the plan.'` (unreachable: the action's failure type always carries `error: string`). lib/constants/plans.ts:70-78 PLAN_NAMES ('Bubaly Free'; plus: isSinglePlanMode() ? SINGLE_PLAN.name : 'Family+'). The admin console names plans in English elsewhere too, so this is left as a hard-coded-English item."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A plan change whose request itself fails is caught: the select goes back to the plan the family is on, a toast says 'Could not change the plan. Please try again.' (existing key changePlan.couldNotChangeThePlan), nothing reaches the error boundary, and the pick can be made again.",
+   "commit": "a4a820577"
+  },
+  {
+   "summary": "A family on a plan the list does not carry is no longer shown as Free: the legacy slugs family / family_annual show as Family Basic / Family Basic (Annual), any other value is shown under its own name as a disabled option, and Free (or any of the five) can be picked for it and is saved.",
+   "commit": "a4a820577"
+  },
+  {
+   "summary": "The select follows the plan the server reports: a pick stands only while the server still reports the plan it was made over, so a refreshed table's plan replaces what the control showed, a saved pick does not come back later, and a refusal goes back to the server's current plan.",
+   "commit": "a4a820577"
+  },
+  {
+   "summary": "The message for a plan update the database refused names the family plan instead of the Family Wallet, in all seven catalogues (actions.couldNotUpdateTheFamily: en-US, de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT). Catalogue text only; app/(app)/admin/actions.ts is unchanged.",
+   "commit": "a4a820577"
+  }
+ ],
+ "notes": [
+  "Commit trailers use 'Co-Authored-By: Claude Fable 5.2' (the session's attribution rule and the earlier commits on this branch), not the 'Claude Opus 5.5' line in the task text.",
+  "tests/mobile-assistant-i18n.test.ts > 'is reproducibly generated and mirrors all seven source catalogues including placeholders' fails on this branch before and after these commits: at c0ce153ca (no catalogue change yet) de-DE mobileAssistant.timedOut already differs between lib/i18n/messages/de-DE.json and mobile/src/lib/assistant-messages.json. Not touched here. Every other tests/*i18n* case passes in the three zones.",
+  "Guards run after the fix (UTC, 314 files, 5365 of 5366 cases pass, the one failure being the mobile catalogue case above): the hover/focus guard, mobile-numeric-inputmode, medications-fixture-module-graph, a-destructive-click-asks-first, an-empty-locale-says-it-is-a-placeholder, every test naming set-plan-control or the two message keys, and the source-scanning tests that walk components/. A first, wider run of 1,158 files was stopped at its 10-minute limit before finishing and was replaced by this narrower one.",
+  "Not fixed, by the rules: the hard-coded English labels, toast and unreachable fallback (fifth defect)."
+ ]
+}

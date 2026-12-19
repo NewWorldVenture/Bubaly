@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/admin/admin-shell.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-364086DC4BB5",
+    "file": "components/admin/admin-shell.tsx",
+    "control": "Link at line 76",
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "defect": "Links, hrefs, routes and active highlighting (incl. sub-page and /admin/usersx prefix boundary) all asserted. Defect: labels render ADMIN_NAV English raw instead of navLabel(t, label); test asserts navLabel text (equal in en-US) so it does not encode the bug."
+   },
+   {
+    "id": "CONTROL-AD958FDE6B79",
+    "file": "components/admin/admin-shell.tsx",
+    "control": "button at line 126",
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "defect": "Opens/closes the menu as asserted. Defect (a11y): no aria-label and no aria-expanded/aria-haspopup; its name is initials + a first-name span that is display:none below sm, so on a phone a screen reader hears only 'GH'. The family app's equivalent is named 'Account menu' (nav.accountMenu)."
+   },
+   {
+    "id": "CONTROL-53124FF2FEF7",
+    "file": "components/admin/admin-shell.tsx",
+    "control": "Link at line 160",
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "defect": "hrefs and single active tab on a sub-page asserted. Same defect as the sidebar: English ADMIN_NAV labels rendered raw instead of navLabel(t, label)."
+   }
+  ]
+ },
+ {
+  "file": "components/admin/document-row-actions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6AF405BB1374",
+    "file": "components/admin/document-row-actions.tsx",
+    "control": "button at line 38",
+    "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+    "defect": "Covered (line 38 now): pre-opens tab in gesture, calls adminGetDocumentUrlAction(documentId, storagePath), both buttons disabled while pending, tab navigated to signed URL; refusal closes tab and toasts the server reason; blocked pre-open falls back to same-tab. Defect: an action that throws leaves busy set (both row buttons disabled forever), leaves the blank tab open, and shows no error."
+   },
+   {
+    "id": "CONTROL-4ECB82ADE868",
+    "file": "components/admin/document-row-actions.tsx",
+    "control": "button at line 41",
+    "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+    "defect": "Covered (line 41 now): translated confirm asked first, adminDeleteDocumentAction(documentId, storagePath), both buttons disabled while pending, 'Document deleted' toast and router.refresh (server-rendered table); No cancels; refusal toasts reason without refresh. Defect: an action that throws leaves both row buttons disabled forever with no error shown."
+   }
+  ]
+ },
+ {
+  "file": "components/admin/invite-row-actions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-189FCB2E5F0E",
+    "file": "components/admin/invite-row-actions.tsx",
+    "control": "button at line 33",
+    "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+    "defect": "Covered for success, refusal and pending state (also 'CONTROL-189FCB2E5F0E the Resend invite button shows the server refusal and frees the row again'). Defect: a rejected call (offline, new deploy) leaves both buttons disabled forever and shows no error."
+   },
+   {
+    "id": "CONTROL-1425D26CE693",
+    "file": "components/admin/invite-row-actions.tsx",
+    "control": "button at line 36",
+    "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+    "defect": "Covered for translated confirm, cancel, success, refusal and pending state. Defect: a rejected call leaves both buttons disabled forever and shows no error."
+   }
+  ]
+ }
+]

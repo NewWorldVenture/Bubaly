@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/social-proof-band.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C266BB00E829",
+   "desc": "Link at line 75",
+   "then": "                <div className=\"flex items-start justify-between gap-3\">\n                  <h4 className=\"text-base font-semibold\">{isCaseStudySlug(study.slug)\n                    ? <Link href={caseStudyPath(study.slug)} className=\"underline decoration-white/30 underline-offset-4 hover:decoration-white focus-ring\">{study.title}</Link>\n                    : study.title}</h4>\n                  {study.verifiedAt && (\n                    <span className=\"inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-white/85\">"
+  }
+ ]
+}

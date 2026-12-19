@@ -1,0 +1,85 @@
+[
+ {
+  "file": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F88179FAB1A0",
+    "file": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx",
+    "control": "label at line 122",
+    "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+    "defect": "Label located by caption 'How late, in minutes' wrapping one number input. See defect: the input's min/step make its own default unsubmittable in a browser."
+   },
+   {
+    "id": "CONTROL-8C4A25D415D1",
+    "file": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx",
+    "control": "input at line 124",
+    "test": "tests/the-travel-disruption-form-re-flows-a-trips-itinerary-after-a-delayed-or-cancelled-booking.test.ts",
+    "defect": "Typed 135 (non-default) is reported as delayMinutes 135 in the harness, but in a real browser min={1} step={5} makes the step base 1, so 60, 90, 135 and every other round value fail constraint validation and the form will not submit."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E23644B1ABA5",
+    "file": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx",
+    "control": "input at line 55",
+    "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+    "defect": "Input at current line 104: name media, capture environment, accept/multiple by proof kind, previews image picks only, picked files are uploaded in order and their paths sent. Defect: className 'hidden' (display:none) takes the only proof control out of the tab order, so a keyboard user cannot attach the proof a photo/video chore requires."
+   },
+   {
+    "id": "CONTROL-95EDDB568DF9",
+    "file": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx",
+    "control": "button at line 76",
+    "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+    "defect": "Button at current line 125 (implicit type submit inside the form). Disabled + 'Sending\u2026' while pending; refusal text, upload failure and lost answer each shown; release called on refusal. Defect: its two labels 'Submit my work' / 'Sending\u2026' are hard-coded English, not translated (not fixed: hard-coded English)."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/missions/review-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F9824AA4C6A7",
+    "file": "app/(app)/missions/review-card.tsx",
+    "control": "input at line 104",
+    "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+    "defect": "Override number input at line 124. Covered for points (37) and cash cents (325, see the cash it). Defect: no lower bound, so a negative amount is submitted and saved as the awarded reward."
+   },
+   {
+    "id": "CONTROL-6E8E72471E1C",
+    "file": "app/(app)/missions/review-card.tsx",
+    "control": "button at line 110",
+    "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+    "defect": "Toggle at line 130, outside both forms; toggles the override field and its label. Defect (not fixed, hard-coded English): its labels 'Adjust amount' / 'Use AI amount' are English literals in every locale."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/missions/new/plan-generator.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3FE56D83165C",
+    "file": "app/(app)/missions/new/plan-generator.tsx",
+    "control": "input at line 53",
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "defect": "The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+   },
+   {
+    "id": "CONTROL-B1E04ADBCE6C",
+    "file": "app/(app)/missions/new/plan-generator.tsx",
+    "control": "button at line 78",
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "defect": "Behaviour is correct and asserted: createChoreAction gets the suggestion's fields (cash and points variants, auto_approve_score only when eligible); a refusal is shown and the row stays 'Add'; only after ok the row shows 'Added \u2713' and is disabled; other row untouched; a new draft resets. Defect: the button's name 'Add' / 'Added \u2713' is hard-coded English (line 86), as are the row's 'pts', 'Parent', 'Caution', 'min', 'proof:', 'age ~' and the ' Kids: ' prefix (line 58)."
+   },
+   {
+    "id": "CONTROL-9C02DE13EDE5",
+    "file": "app/(app)/missions/new/plan-generator.tsx",
+    "control": "input at line 53",
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "defect": "Duplicate of CONTROL-3FE56D83165C (same input at old line 53). The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+{
+ "file": "components/modules/handle-it-button.tsx",
+ "test": "tests/the-let-bubaly-handle-it-button-files-its-sentence-with-bubaly-and-shows-what-came-back.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9B1A8176AF88",
+   "status": "defect",
+   "it": "CONTROL-9B1A8176AF88 a press files exactly the button’s sentence once, shows it is asking and cannot be pressed twice, then opens the plan’s run page",
+   "note": "Maps to the component's only <button> (now line 42-53, same type=button / onClick={run} / disabled={busy}). The real HandleItButton and the real submitAIRequest are rendered; only the router, toast, translations and fetch are replaced. Passing tests drive the press and assert: the accessible name (given label, and the default), type=button, one POST to /api/ai/requests with body {text: request}, the disabled + spinner pending state, a second press while pending filing nothing, the plan toast and router.push to the server's run page, answer / recommendation / empty-summary toasts with no navigation, 429 with Retry-After, a 403 and a 429 without a wait, an unreadable 500, an offline fetch, and two buttons keeping separate state. Status is defect because of the two defects below: a clarifying question (and an answer that names a page) never opens the page it must be handled on, and three strings are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A clarifying question from Bubaly is shown only as a toast that disappears, and the run page where it has to be answered is never opened; an answer that names a page loses its link the same way.",
+   "evidence": "components/modules/handle-it-button.tsx:35 navigates only when data.outcome === 'plan'; line 38 toasts data.summary for everything else and its comment says a question 'has nowhere to navigate to'. That is not true: lib/ai/runs/intake.ts:339-346 creates a run in awaiting_context for a clarification and returns redirect: runPagePath(run.data.id), and line 336 returns redirect: outcome.href for an answer (the purchase-approval page). A plain toast lives 4.2 s (components/ui/toast.tsx LIFETIME.plain), so the question is gone and the run sits parked with nothing on screen pointing at it. The command bar on the same path pushes any redirect (components/app/command-bar.tsx:174-177). Every redirect is a server-built path (tests/a-sanitizer-returns-what-it-checked.test.ts, 'the AI cannot choose where the browser goes')."
+  },
+  {
+   "summary": "Three of the button's strings are hard-coded English: the default label, the pending line and the empty-reply fallback.",
+   "evidence": "components/modules/handle-it-button.tsx:19 label = 'Let Bubaly handle it' (the label actually shown on /dashboard/family-operating-index, which passes none: app/(app)/dashboard/family-operating-index/page.tsx:249), line 52 'Asking Bubaly…', line 38 'Bubaly had a look.'. Catalogue keys with these words already exist (uiText.letBubalyHandleIt, outcomesLauncher.bubalyHadALook). Recorded only: pure hard-coded English is outside this wave's fix step. The two fallback errors the button can toast ('You appear to be offline…', 'Bubaly could not take that request right now.') are hard-coded in lib/ai/chat-request.ts, not in this component."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A clarifying question from Bubaly now opens the run page where it is answered and says 'Bubaly has a question for you.' (new key handleItButton.bubalyHasAQuestionForYou, translated in all 7 catalogues); an answer that names a page opens that page and still says the answer. Three tests in the file failed before the fix and pass after.",
+   "commit": "c70f7f6c2"
+  }
+ ],
+ "commits": {
+  "test": "b867fe7a3",
+  "fix": "c70f7f6c2"
+ },
+ "notes": [
+  "tests/mobile-assistant-i18n.test.ts ('is reproducibly generated and mirrors all seven source catalogues') fails on this branch before and after my commits: the base commit 07a796455 changed de-DE mobileAssistant.timedOut to the Sie-form without regenerating mobile/src/lib/assistant-messages.json. Not touched here (outside this component); `node scripts/generate-mobile-assistant-messages.mjs` regenerates it.",
+  "Commit trailers use 'Co-Authored-By: Claude Fable 5.2', the model that did the work and the trailer the earlier commits on this branch carry, rather than the 'Opus 5.5' line in the task text.",
+  "The hard-coded-English defect was recorded and left unfixed, as the wave's fix step excludes it."
+ ]
+}

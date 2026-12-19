@@ -1,0 +1,25 @@
+{
+ "file": "components/marketing/exit-intent.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DC7BB45BD812",
+   "desc": "div at line 114",
+   "then": "\n  return (\n    <div className=\"fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4\" onClick={() => setOpen(false)}>\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\""
+  },
+  {
+   "id": "CONTROL-DA4FE7535EC0",
+   "desc": "div at line 115",
+   "then": "  return (\n    <div className=\"fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4\" onClick={() => setOpen(false)}>\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby=\"exit-intent-title\""
+  },
+  {
+   "id": "CONTROL-56ACF45AF388",
+   "desc": "button at line 122",
+   "then": "        onClick={(e) => e.stopPropagation()}\n      >\n        <button onClick={() => setOpen(false)} aria-label={t('exitIntent.close')} className=\"absolute right-3 top-3 text-muted hover:text-fg\">\n          <X className=\"h-5 w-5\" />\n        </button>\n        <h2 id=\"exit-intent-title\" className=\"text-2xl font-bold\">{offer.headline}</h2>"
+  },
+  {
+   "id": "CONTROL-80486B058F29",
+   "desc": "a at line 128",
+   "then": "        {offer.body && <p className=\"mt-3 text-muted\">{offer.body}</p>}\n        {offer.cta_href && (\n          <a\n            href={offer.cta_href}\n            onClick={() => track(offer.id, 'conversion')}\n            className=\"mt-6 inline-flex rounded-xl bg-brand px-6 py-3 font-semibold text-brand-fg hover:bg-brand/90\""
+  }
+ ]
+}

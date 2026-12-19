@@ -1,0 +1,47 @@
+{
+ "file": "components/social/account-row.tsx",
+ "test": "tests/a-connected-social-account-row-shows-its-state-and-disconnects-the-account.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2EB230417231",
+   "status": "defect",
+   "it": "Disconnect disconnects this account, by its id, and reports nothing wrong",
+   "note": "The Disconnect button (now drawn only when canDisconnect). Its call with the account id, busy/disabled state, returned refusal, reasonless refusal, thrown refusal and its absence for a member without connect_accounts are each driven by a passing it. Held as defect because it disconnects the account and deletes its stored sign-in on one tap, with no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Disconnect acts on one tap with no confirmation, though it removes the account and deletes the sign-in Bubaly keeps for it.",
+   "evidence": "components/social/account-row.tsx onClick calls disconnectAccountAction(id) directly; the action sets status 'disconnected', deleted_at and clears X tokens (app/(app)/dashboard/social/actions.ts:143-167). No useConfirm in the component."
+  },
+  {
+   "summary": "An X account that needs reconnecting shows the raw translation key 'socialX.reconnectRequired' under its name instead of the sentence.",
+   "evidence": "lib/social/account-tokens.ts:381 writes last_error: 'socialX.reconnectRequired'; the accounts page passes last_error straight through and account-row.tsx prints `lastError ?? 'Not yet authorized'` untranslated."
+  },
+  {
+   "summary": "An account's last error is hidden whenever it has ever synced: the line shows 'Synced <time>' and drops lastError.",
+   "evidence": "account-row.tsx: {lastSyncedAt ? `Synced ${fmtDateTime(lastSyncedAt)}` : (lastError ?? 'Not yet authorized')}. A row with both set (status error/expired) loses the reason."
+  },
+  {
+   "summary": "Hard-coded English: 'Synced …', 'Not yet authorized', and the status badge prints the raw database status ('requires setup', 'connected') untranslated.",
+   "evidence": "account-row.tsx template literal `Synced ${...}`, 'Not yet authorized', and <Badge>{status.replace(/_/g, ' ')}</Badge>. Not fixed this wave (pure hard-coded English)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Disconnect now asks first (useConfirm, accountRow.disconnectQ / accountRow.disconnectBody in all 7 catalogues); cancel leaves the account connected.",
+   "commit": "0b5292e2d"
+  },
+  {
+   "summary": "An X account needing a reconnect shows the translated sentence instead of the raw key socialX.reconnectRequired.",
+   "commit": "0b5292e2d"
+  },
+  {
+   "summary": "An account's last error is shown ahead of its last sync time instead of being hidden by it.",
+   "commit": "0b5292e2d"
+  }
+ ],
+ "tests_passed_after_fix": 13
+}

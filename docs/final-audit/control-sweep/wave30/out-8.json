@@ -1,0 +1,30 @@
+{
+ "file": "components/app/notification-bell.tsx",
+ "test": "tests/the-notification-bell-links-to-the-notification-list-and-badges-the-unread-notices-that-are-due.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1123DB6C29D2",
+   "status": "defect",
+   "it": "CONTROL-1123DB6C29D2 the link is named with, and badges, the unread notices that are due, loud and addressed to this member",
+   "note": "The Link is now an IntentLink (same href, class, aria-label). Driven as the real component with the real IntentLink: href /dashboard/notifications (route exists), accessible name and title from the count, badge text, 9+ cap, prefetch off until hover, live re-read on the realtime change, failed read keeps the badge, unmount removes the channel and drops a late read. Held as defect because for a member who is not a manager the badge counts shared family-wide notices they cannot mark read (see defects). The name and title are also hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "For a member who does not manage the family (teen, child, caregiver, guest) the bell counts unread family-wide notices (user_id NULL) that this member cannot mark read, so the badge and its 'N updates waiting' name can never be cleared by them.",
+   "evidence": "components/app/notification-bell.tsx:42 counts `.or(user_id.eq.<me>,user_id.is.null)` for every role. components/modules/notifications-module.tsx:44 (readableRows) bounds mark-read and mark-all-read to `user_id.eq.<me>` unless isManager(role), deliberately ('what is left of the shared ones is a manager's to clear', same rule at app/api/ai/briefing/route.ts:573). Family-wide rows are still written (lib/guardian/escalate.ts:213, lib/contact-center/urgent-delivery.ts:157, lib/notifications/approval-reminders.ts:83, lib/notifications/deadline-reminders.ts:41). So a child opening the list and tapping the notice or Mark all read changes no row, and the bell keeps its number on every page until a parent reads it."
+  },
+  {
+   "summary": "The bell's accessible name and tooltip are hard-coded English (bellLabel in lib/tone/partner-phrasing.ts), so they are not translated in the six other locales.",
+   "evidence": "components/app/notification-bell.tsx:64-65 uses bellLabel(count) ('Notifications — all caught up' / 'Notifications — N updates waiting'); the component never calls useTranslations. Not fixed: hard-coded English only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The bell counts shared family-wide notices (user_id NULL) only for managers (parent, adult), so a teen, child, caregiver or guest no longer carries a badge they cannot clear. 6 new cases (4 failed before the fix); file now has 12 passing tests in all three zones. Left open: the notification list still shows those shared rows as unread to a non-manager, so its header line can differ from the bell for them (list is outside this component).",
+   "commit": "12feafb647fde1888f2359ad5ba37260bcf24012"
+  }
+ ]
+}

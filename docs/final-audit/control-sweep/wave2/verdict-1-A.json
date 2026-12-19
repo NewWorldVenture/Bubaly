@@ -1,0 +1,374 @@
+{
+ "CONTROL-2A126763B74A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8A23714FAFF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7DA42C700806": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ED1970A15B18": {
+  "verdict": "concern",
+  "reason": "The test asserts that after Dismiss no \"AI Money Coach\" text remains at all, which pins the Ask AI Money Coach entry button vanishing too (dismissed returns null for the whole card, and load()'s setDismissed(false) is unreachable), so the coach cannot be asked again until the page remounts; that is a likely product defect blessed as correct and not recorded in the note."
+ },
+ "CONTROL-4711A6E11643": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D863D70001A9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A8B1EC0C05F5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4932750D2DBA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-16C2B6F2145C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A9F136BDD9EF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB2B12FE107C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9A133A49CD8E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DE56B0603CB9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-25E9856C0392": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7278A583C7C9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F73DAF284684": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8441E4D5A72C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EEB731B82BE3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4D518CCA6E60": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-310EB4309229": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-600F7A44CF1F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43B3A0EADD75": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CC5064DD2746": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-719171619AB9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37007AF70961": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-48C7C7226F84": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DF4D54437E85": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B8B868A3C545": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-19C3285E5C3D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B8A4D47AE656": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-792580D95134": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-89A08AE6A0F4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5512E67CF4DD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-281B4E2C7553": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D0492727D53": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC653CDCC03F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C90A58CB67E8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BE4E1A6D7389": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-80B3062B9E5A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA5AAB941479": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C95A00B633D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CDEA8C1A6B03": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-12F658D6C812": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-843B42F138CD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2D148D090D60": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E45FCCE39F1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-74498E183183": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B6306BE1F66C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11A88E565959": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0F2507D17E46": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC5127A2E276": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34345B47DCF1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-989831B58E43": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3135CE3E0E9B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DD7E2FC72A92": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CD0FBC2F268B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-29B166DA6731": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-19AC1EBF58B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B37B3EFAAC6D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-805EB3D0A350": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-958DCAF6FB34": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-265AF525D1F6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EC32566B851": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7ADF6991EF79": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-528A42E231E0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B6CA5438271C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1C6B024C439": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0C847E30D3F0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-00A9D70B64D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CE922733647B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-21574AFBA7AF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-119542F8850E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-594FA78BFFF4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33AD8D11B2C6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34E62778AD47": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5E9B9F6506F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1C155AEA7087": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-379D6D69CDFE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2F88634D290": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC807F2246E1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E8E2BBCD0CC8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2DA935F382AB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E70C02B62E48": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-373BD0A36BE5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DDFEF6820B85": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B56B97C9C227": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F579705620A5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E314C16FE695": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4834EA2CAC08": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F67CA8C6FA19": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A1491B2190B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5E6FCE6AE567": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5D6D1CAEA107": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

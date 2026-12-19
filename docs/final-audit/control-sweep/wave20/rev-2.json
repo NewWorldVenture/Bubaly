@@ -1,0 +1,75 @@
+[
+ {
+  "component": "components/marketplace/market-assistant.tsx",
+  "test": "tests/the-marketplace-assistant-answers-questions-in-the-rail-with-links-into-the-market.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C8424E9F1624",
+    "it": "CONTROL-C8424E9F1624 a suggestion chip asks that exact question and shows it with the reply",
+    "note": "Clicks the 'Find toys under $20' chip; asserts the action gets that question with empty history, the chips give way to the question then the reply on screen."
+   },
+   {
+    "id": "CONTROL-488AB6286C6F",
+    "it": "CONTROL-488AB6286C6F the reply links are named links to the marketplace pages the action returned",
+    "note": "Two links from the action render as anchors with their labels and hrefs, in order."
+   },
+   {
+    "id": "CONTROL-0C29A459C27B",
+    "it": "CONTROL-997F6E6070AE CONTROL-0C29A459C27B typing a question and submitting the form asks it trimmed and clears the box",
+    "note": "Form submit prevents default, sends the trimmed typed question, clears the box and shows both turns; further its cover history, blank-question refusal and the action error shown as the reply turn."
+   },
+   {
+    "id": "CONTROL-997F6E6070AE",
+    "it": "CONTROL-997F6E6070AE CONTROL-0C29A459C27B typing a question and submitting the form asks it trimmed and clears the box",
+    "note": "Input located by its aria-label 'Ask the marketplace assistant' (it has no name attribute: controlled state, no FormData); typed non-default value is what the action receives; maxLength 500 and placeholder asserted."
+   },
+   {
+    "id": "CONTROL-2744DBFEDF1F",
+    "it": "CONTROL-2744DBFEDF1F the Send button is the form submit, named, and disabled when empty or while an answer is pending",
+    "note": "type=submit inside the form, aria-label Send, disabled when empty, enabled with text, disabled and no second call while the answer is pending (Checking the board shown), re-enabled after the reply."
+   }
+  ]
+ },
+ {
+  "component": "components/guardian/guardian-number-form.tsx",
+  "test": "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C8126696E115",
+    "it": "CONTROL-C8126696E115 the Change button opens the editor on the current number, and Save sends the new one",
+    "note": "Change button (now line 44): clicked, editor opens prefilled with the saved number, Cancel/Remove appear, new number saved and shown formatted."
+   },
+   {
+    "id": "CONTROL-487F17464349",
+    "it": "CONTROL-487F17464349 CONTROL-43339906726C typing a number and pressing Save sends that number for this member and shows it formatted",
+    "note": "Phone input (now line 76): typed a non-default value, sent verbatim to assignGuardianPhoneAction. The field has no name and no label (placeholder only), so it is located as the card's single tel input; the missing accessible name is recorded as a minor a11y defect."
+   },
+   {
+    "id": "CONTROL-43339906726C",
+    "it": "CONTROL-487F17464349 CONTROL-43339906726C typing a number and pressing Save sends that number for this member and shows it formatted",
+    "note": "Save button (now line 84): accessible name 'Save Guardian number', action args, screen shows formatted number; pending-disabled and refused-save error toast covered by the two other CONTROL-43339906726C its. Not a form submit: there is no form, the button acts by onClick."
+   },
+   {
+    "id": "CONTROL-A43E8602D48C",
+    "it": "CONTROL-A43E8602D48C the Cancel button leaves the editor without saving and throws the typed number away",
+    "note": "Cancel button (now line 93): aria-label Cancel, no action call, display restored, draft discarded."
+   }
+  ]
+ },
+ {
+  "component": "components/family/record-actions.tsx",
+  "test": "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1CDA1725C09E",
+    "it": "CONTROL-1CDA1725C09E the Approve button approves that run, spins and disables both buttons while it runs, and says the note the action returns",
+    "note": "AutomationApproval Approve (now line 75). Also the refusal-alert path in 'CONTROL-1CDA1725C09E a refused Approve shows the refusal as an alert, and a later approval clears it'. A thrown action (network) still loses the error and is recorded as a defect."
+   },
+   {
+    "id": "CONTROL-CB8447A76FE8",
+    "it": "CONTROL-CB8447A76FE8 the Skip button skips that run, refreshes, and shows a refusal as an alert",
+    "note": "AutomationApproval Skip (now line 81)."
+   }
+  ]
+ }
+]

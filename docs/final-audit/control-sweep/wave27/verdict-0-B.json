@@ -1,0 +1,5 @@
+{
+  "CONTROL-44F4EFDCF57C": {"verdict": "sound", "reason": "@/components/ui/states is not mocked, so the real ErrorState renders its own raw <button onClick={onRetry}>; the test finds exactly one button, clicks it and checks onRetry was called once, and checks that no button appears without onRetry, so nothing in the run can pass without checking something."},
+  "CONTROL-878B640375A5": {"verdict": "sound", "reason": "The real ResultCardView/MealPlanCardView render raw Swap buttons that no stub replaces; the test checks there are exactly 3 (so no loop can run zero times), clicks two of them and asserts the day-specific onAsk text, and the related its exercise the real approval flow and the highlight effect through the real ref."},
+  "CONTROL-00E65114B76D": {"verdict": "concern", "reason": "The link's href '/marketplace/browse?post=1' and its place outside the nav are asserted exactly, but the title's claim that it opens the post modal rests only on existsSync('app/(app)/marketplace/browse/page.tsx'), which stays green even if the browse page stopped reading ?post."}
+}

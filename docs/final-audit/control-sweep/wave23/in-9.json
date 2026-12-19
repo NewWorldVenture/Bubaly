@@ -1,0 +1,20 @@
+{
+ "file": "components/services/services-hub.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FABEACFFD242",
+   "desc": "Link at line 39",
+   "then": "          const Icon = cat.icon;\n          return (\n            <Link\n              key={cat.id}\n              href={`/services/${cat.id}`}\n              className=\"group flex flex-col gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:border-brand/40 hover:bg-surface/70\""
+  },
+  {
+   "id": "CONTROL-7D0FE7190964",
+   "desc": "Link at line 68",
+   "then": "      {/* Upgrade banner (hidden once on Plus) */}\n      {planLevel < 2 && !isSuperAdmin && (\n        <Link\n          href=\"/dashboard/billing?upgrade=1\"\n          className=\"mt-4 flex items-center gap-4 rounded-2xl border border-brand/30 bg-brand/5 p-4 transition hover:bg-brand/10\"\n        >"
+  },
+  {
+   "id": "CONTROL-149FAEF868EF",
+   "desc": "Link at line 90",
+   "then": "            const Icon = qa.icon;\n            return (\n              <Link\n                key={qa.href}\n                href={qa.href}\n                className=\"flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface/40 p-3 text-center transition hover:border-brand/40 hover:bg-surface/70\""
+  }
+ ]
+}

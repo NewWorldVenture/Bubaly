@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/outcomes-launcher.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E46F924F030B",
+   "desc": "button at line 99",
+   "then": "            const active = outcome.id === selectedId;\n            return (\n              <button\n                key={outcome.id}\n                aria-pressed={active}\n                onClick={() => setSelectedId(outcome.id)}"
+  },
+  {
+   "id": "CONTROL-421B30E9C497",
+   "desc": "Button at line 141",
+   "then": "              <div className=\"flex flex-wrap items-center justify-between gap-2\">\n                <p className=\"text-xs text-muted\">{t('outcomesLauncher.orHandTheWholeOutcomeToBubaly')}</p>\n                <Button\n                  size=\"sm\"\n                  onClick={() => void launchOutcome(selected.outcome.id)}\n                  loading={launchForSelected?.status === 'filing'}"
+  },
+  {
+   "id": "CONTROL-36D3914DED29",
+   "desc": "Link at line 162",
+   "then": "                    <p className=\"mt-2 text-xs text-brand-text\">\n                      {t('outcomesLauncher.bubalyIsWorkingOnIt')}{' '}\n                      <Link href={report.runHref} className=\"underline underline-offset-2\">\n                        {t('outcomesLauncher.followTheRun')}\n                      </Link>\n                    </p>"
+  },
+  {
+   "id": "CONTROL-1983DDFA4711",
+   "desc": "Link at line 175",
+   "then": "                      {report.question || t('outcomesLauncher.bubalyNeedsOneMoreDetail')}{' '}\n                      {report.runHref && (\n                        <Link href={report.runHref} className=\"underline underline-offset-2\">\n                          {t('outcomesLauncher.answerTheQuestion')}\n                        </Link>\n                      )}"
+  },
+  {
+   "id": "CONTROL-05923044C676",
+   "desc": "Link at line 197",
+   "then": "              {selected.steps.map((s) => (\n                <li key={s.href + s.label}>\n                  <Link href={s.href}\n                    className=\"group flex items-center gap-3 rounded-xl border border-border bg-bg/40 p-3 transition hover:border-brand/40 hover:bg-elevated\">\n                    <ChevronRight className=\"h-4 w-4 shrink-0 text-muted transition group-hover:text-brand-text\" />\n                    <div className=\"min-w-0 flex-1\">"
+  }
+ ]
+}

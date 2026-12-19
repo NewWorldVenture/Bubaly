@@ -1,0 +1,50 @@
+[
+ {
+  "file": "components/marketing/ai-showcase.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-EB39FA1737BA",
+    "file": "components/marketing/ai-showcase.tsx",
+    "control": "button at line 114",
+    "test": "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts",
+    "defect": "Prompt button (current line 114): type=button, accessible name is the translated prompt, aria-pressed and the chat panel follow the pressed prompt (covered). Defect: the click itself does not pause the rotation, contrary to the component's own contract, so a click that arrives without a hover or focus (voice control, switch access, a scripted click) is replaced by the next prompt within 4.2s."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/alert-actions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C7E800EC43A0",
+    "file": "components/marketplace/alert-actions.tsx",
+    "control": "button at line 31",
+    "test": "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts",
+    "defect": "Named, calls deleteSavedSearchAction(id), refreshes, toasts errors, disabled while pending; but deletes on one tap with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/alert-composer.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-7CC019B173A5",
+    "file": "components/marketplace/alert-composer.tsx",
+    "control": "form at line 37",
+    "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+    "defect": "Form submit covered for success (action args, cleared fields on screen, toast, router.refresh) and for a refused save (reason toasted, criteria kept). Defect: an action that throws escapes the transition with no toast."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/auction-panel.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C64A43393399",
+    "file": "components/marketplace/auction-panel.tsx",
+    "control": "button at line 173",
+    "test": "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts",
+    "defect": "Button named 'Buy it now for $50.00' calls buyNowAction(listingId) and toasts success; hidden once a bid lands. Defects: it buys on one tap with no confirmation, and after a successful purchase the panel keeps offering Buy it now and the bid controls (it never re-reads the listing)."
+   }
+  ]
+ }
+]

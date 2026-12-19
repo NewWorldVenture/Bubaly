@@ -1,0 +1,50 @@
+{
+ "file": "components/modules/outcomes-launcher.tsx",
+ "test": "tests/the-outcomes-launcher-picks-a-goal-shows-its-steps-and-hands-it-to-bubaly.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E46F924F030B",
+   "status": "covered",
+   "it": "CONTROL-E46F924F030B an outcome card selects that outcome: it becomes the pressed card and its plan replaces the last one",
+   "note": "Clicks Feed the Family then Plan a Trip; asserts aria-pressed moves, h2 and step links change. Minor a11y: the urgency badge number is part of the card's name with no words (e.g. '...thinking.1')."
+  },
+  {
+   "id": "CONTROL-421B30E9C497",
+   "status": "defect",
+   "it": "CONTROL-421B30E9C497 Have Bubaly do it files the selected outcome as a request, is disabled while it files, and then says the request is in flight",
+   "note": "Covered for the single-launch path (POST body text/context/idempotency key, disabled+loading while filing, result line). Defect: one shared launch state for all outcomes, so a second outcome's in-flight launch is overwritten when the first one answers (button re-enabled mid-flight, duplicate request possible, first outcome's result lost later)."
+  },
+  {
+   "id": "CONTROL-36D3914DED29",
+   "status": "covered",
+   "it": "CONTROL-36D3914DED29 Follow the run links to the run the server started for that outcome",
+   "note": "href derived from runId (encoded) and from the server's redirect."
+  },
+  {
+   "id": "CONTROL-1983DDFA4711",
+   "status": "covered",
+   "it": "CONTROL-1983DDFA4711 Answer the question links to the run that is parked on the clarifying question it shows",
+   "note": "Question text and generic fallback both shown with the run link."
+  },
+  {
+   "id": "CONTROL-05923044C676",
+   "status": "covered",
+   "it": "CONTROL-05923044C676 each step of the selected plan is a link to its module, named by its label, badge and detail",
+   "note": "Step labels/details/taglines are hard-coded English in lib/outcomes/launcher.ts (not recorded as a defect)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Launching a second outcome while the first is still filing: the first answer overwrites the shared launch state, so the second outcome's 'Have Bubaly do it' button is re-enabled while its request is still in flight (a press files a duplicate request), and when the second answers it replaces the first outcome's result so 'Follow the run' for the first is lost.",
+   "evidence": "components/modules/outcomes-launcher.tsx:55 one useState<LaunchState> for all outcomes; launchOutcome sets it unconditionally at lines 72 and 75. Failing test: 'a launch still filing for one outcome keeps its pending button when another outcome's launch answers first' (disabled expected true, got false)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Per-outcome launch state: a second outcome's in-flight launch keeps its disabled/loading button and its result when another outcome's launch answers first.",
+   "commit": "4808c43db1b43d1632ef9c1e7871af0fefd6d950"
+  }
+ ]
+}

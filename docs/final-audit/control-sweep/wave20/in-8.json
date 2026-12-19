@@ -1,0 +1,30 @@
+{
+ "file": "components/guardian/guardian-number-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C8126696E115",
+   "desc": "button at line 44",
+   "then": "        <h3 className=\"text-sm font-semibold\">{t('guardianNumber.yourGuardianNumber')}</h3>\n        {phone && !editing && (\n          <button\n            onClick={() => { setDraft(phone ?? ''); setEditing(true); }}\n            className=\"text-xs font-medium text-brand-text hover:underline\"\n          >"
+  },
+  {
+   "id": "CONTROL-487F17464349",
+   "desc": "input at line 76",
+   "then": "            <div className=\"relative flex-1\">\n              <Phone className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n              <input\n                value={draft}\n                onChange={(e) => setDraft(e.target.value)}\n                placeholder=\"(555) 123-4567\""
+  },
+  {
+   "id": "CONTROL-43339906726C",
+   "desc": "button at line 84",
+   "then": "              />\n            </div>\n            <button\n              onClick={save}\n              disabled={saving}\n              className=\"grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand text-white hover:bg-brand/90 disabled:opacity-50 transition\""
+  },
+  {
+   "id": "CONTROL-A43E8602D48C",
+   "desc": "button at line 93",
+   "then": "            </button>\n            {phone && (\n              <button\n                onClick={() => { setEditing(false); setDraft(phone ?? ''); }}\n                className=\"grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-muted hover:bg-surface transition\"\n                aria-label={t('guardianNumber.cancel')}"
+  },
+  {
+   "id": "CONTROL-7EEF46974488",
+   "desc": "button at line 103",
+   "then": "          </div>\n          {phone && (\n            <button\n              onClick={() => { setDraft(''); save(); }}\n              disabled={saving}\n              className=\"text-xs text-red-400 hover:underline disabled:opacity-50\""
+  }
+ ]
+}

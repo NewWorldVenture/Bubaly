@@ -1,0 +1,374 @@
+{
+ "file": "components/modules/declutter-module.tsx",
+ "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+ "tests_passed": 26,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5906DC1417A4",
+   "status": "covered",
+   "it": "CONTROL-5906DC1417A4 a failed read shows the error with a Try again that re-reads all three lists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D7F65324E8E",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F08ED53E3789",
+   "status": "covered",
+   "it": "CONTROL-F08ED53E3789 Skip, named for its mission, marks it skipped; a refused skip is reported, not called done",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5EE73F7CC308",
+   "status": "covered",
+   "it": "CONTROL-5EE73F7CC308 CONTROL-D573AA1F7EBF Edit, named for its mission, opens the mission form filled in and saves the change to that mission",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5B17D6741BE3",
+   "status": "covered",
+   "it": "CONTROL-5B17D6741BE3 Delete, named for its mission, removes it after a confirm and drops it from the list; a declined confirm keeps it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5DC4D48D6FBC",
+   "status": "covered",
+   "it": "CONTROL-5DC4D48D6FBC Reopen on a finished mission puts it back on the list as planned",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC3C5184D344",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F14F4DB7D823",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0F1DE6210615",
+   "status": "covered",
+   "it": "CONTROL-0F1DE6210615 Plan this week inserts one planned mission per zone that needs one, shows them, and toasts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43C5A3AB1026",
+   "status": "covered",
+   "it": "CONTROL-43C5A3AB1026 CONTROL-AB8ECA7F473E the archived toggle shows the archived zone, whose Restore makes it active again",
+   "note": "Works, but its label 'Show/Hide archived' is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-34C8F3CF0D02",
+   "status": "covered",
+   "it": "CONTROL-0F1DE6210615 CONTROL-34C8F3CF0D02 with no zones, Plan this week is disabled and Add a zone opens the zone form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5EE1F1A3B879",
+   "status": "covered",
+   "it": "CONTROL-5EE1F1A3B879 CONTROL-3A435347FBD4 Less and More cluttered move the zone score by one, and never past 5",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A435347FBD4",
+   "status": "covered",
+   "it": "CONTROL-5EE1F1A3B879 CONTROL-3A435347FBD4 Less and More cluttered move the zone score by one, and never past 5",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C49E24E0DE74",
+   "status": "covered",
+   "it": "CONTROL-C49E24E0DE74 a zone template chip opens a new mission for that zone with the template filled in",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-178A7B9DF091",
+   "status": "covered",
+   "it": "CONTROL-178A7B9DF091 Mark reset, named for its zone, sets the score to tidy and stamps the reset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7DC568B0D334",
+   "status": "covered",
+   "it": "CONTROL-7DC568B0D334 Edit, named for its zone, opens the zone form filled in and updates that zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-37BAE2BA725C",
+   "status": "covered",
+   "it": "CONTROL-37BAE2BA725C Archive, named for its zone, deactivates it and says so",
+   "note": "Works, but the toast '<name> archived' is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-AB8ECA7F473E",
+   "status": "covered",
+   "it": "CONTROL-43C5A3AB1026 CONTROL-AB8ECA7F473E the archived toggle shows the archived zone, whose Restore makes it active again",
+   "note": "Works, but the toast '<name> restored' is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-59A73ADFEF44",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F196E58957F3",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D573AA1F7EBF",
+   "status": "covered",
+   "it": "CONTROL-5EE73F7CC308 CONTROL-D573AA1F7EBF Edit, named for its mission, opens the mission form filled in and saves the change to that mission",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E273AB32BBDE",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D39319835C3",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-09185A0E0037",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1BFD5F4C7FF3",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8EC8B01419AD",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E30225C241E",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5A3B9B4BCB4",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-274B54BED6F1",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F7C1E0E0FD40",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A824F5D2938",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B9E0DA16338E",
+   "status": "covered",
+   "it": "CONTROL-B9E0DA16338E Cancel on the zone form closes it without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9F6521A3FCE5",
+   "status": "covered",
+   "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-26FB9E7F3EC1",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4B0CFFD4E184",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1547F7CA4E95",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-728AFA154F83",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0E8C6C6ED391",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2EF46683C217",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6D1145974258",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-510BBB00D77B",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": "Works (assignee saved), but the field label 'Who' is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-693C3940452D",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6B90FF596BAE",
+   "status": "covered",
+   "it": "CONTROL-6B90FF596BAE Cancel on the mission form closes it without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-70DB1454BFA0",
+   "status": "covered",
+   "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-98DF5AFD9BE2",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62796A88661F",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1E9C8100202A",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": "Works; the points line ('N points', bonus sentence) is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-8E21F3170547",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-277FF84428E0",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8CC25C084A64",
+   "status": "covered",
+   "it": "CONTROL-8CC25C084A64 Cancel on the finish form closes it without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B7E9EF45A024",
+   "status": "covered",
+   "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F426BEDCEF8",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-27B55EFB1CB8",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC934243447D",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6D5493D75FF9",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C48B930491A1",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E65B3C84075",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": "Works (member saved), but the field label 'Who' is hard-coded English (see defect)."
+  },
+  {
+   "id": "CONTROL-A2F8C371DD6C",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B20DC72728A1",
+   "status": "covered",
+   "it": "CONTROL-B20DC72728A1 Cancel on the session form closes it without logging",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-17B91DDDC468",
+   "status": "covered",
+   "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Untranslated user-visible strings on declutter controls: the 'Who' field label in MissionForm and SessionForm, the 'Show/Hide archived' toggle, the archive/restore toasts ('<name> archived' / '<name> restored'), and CompleteForm's 'N points' / bonus sentence are hard-coded English, while every neighbouring label goes through tr().",
+   "evidence": "components/modules/declutter-module.tsx:471 and :559 <Field label=\"Who\">; :249 {showArchived ? 'Hide' : 'Show'} archived; :165 success(active ? `${z.name} restored` : `${z.name} archived`); :519 '{points} points' and ' including a bonus for what left the house'. Other strings on the page (also MissionRow's 'No zone', 'pts', 'overdue, ', ' \u00b7 skipped') are hard-coded too. The tests do not assert this English text."
+  }
+ ]
+}

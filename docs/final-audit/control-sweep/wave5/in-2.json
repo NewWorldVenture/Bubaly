@@ -1,0 +1,150 @@
+{
+ "file": "components/modules/graph-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-10A39FE2AF5F",
+   "desc": "Button at line 109",
+   "then": "        action={\n          <>\n            <Button onClick={rebuildFromData} disabled={projecting}>\n              <Sparkles className=\"size-4\" /> {projecting ? 'Syncing\u2026' : 'Rebuild from data'}\n            </Button>\n            <Button variant=\"secondary\" onClick={() => setAddEntity(true)}><Plus className=\"size-4\" /> {t('graph.entity')}</Button>"
+  },
+  {
+   "id": "CONTROL-BB394A2DEE9C",
+   "desc": "Button at line 112",
+   "then": "              <Sparkles className=\"size-4\" /> {projecting ? 'Syncing\u2026' : 'Rebuild from data'}\n            </Button>\n            <Button variant=\"secondary\" onClick={() => setAddEntity(true)}><Plus className=\"size-4\" /> {t('graph.entity')}</Button>\n            <Button variant=\"secondary\" onClick={() => setAddEdge(true)} disabled={graph.entities.length < 2}>\n              <GitBranch className=\"size-4\" /> {t('graph.link')}\n            </Button>"
+  },
+  {
+   "id": "CONTROL-9DCDD628E698",
+   "desc": "Button at line 113",
+   "then": "            </Button>\n            <Button variant=\"secondary\" onClick={() => setAddEntity(true)}><Plus className=\"size-4\" /> {t('graph.entity')}</Button>\n            <Button variant=\"secondary\" onClick={() => setAddEdge(true)} disabled={graph.entities.length < 2}>\n              <GitBranch className=\"size-4\" /> {t('graph.link')}\n            </Button>\n          </>"
+  },
+  {
+   "id": "CONTROL-53C345587701",
+   "desc": "ErrorState at line 123",
+   "then": "        <SkeletonList count={4} />\n      ) : error ? (\n        <ErrorState message={t('graphModule.couldNotLoadTheKnowledge')} onRetry={refresh} />\n      ) : graph.entities.length === 0 ? (\n        <EmptyState onAdd={() => setAddEntity(true)} onRebuild={rebuildFromData} projecting={projecting} />\n      ) : ("
+  },
+  {
+   "id": "CONTROL-13F05F85B862",
+   "desc": "EmptyState at line 125",
+   "then": "        <ErrorState message={t('graphModule.couldNotLoadTheKnowledge')} onRetry={refresh} />\n      ) : graph.entities.length === 0 ? (\n        <EmptyState onAdd={() => setAddEntity(true)} onRebuild={rebuildFromData} projecting={projecting} />\n      ) : (\n        <div className=\"grid gap-6 lg:grid-cols-3\">\n          {/* Left: entity list + hubs */}"
+  },
+  {
+   "id": "CONTROL-FABF204EC18B",
+   "desc": "button at line 136",
+   "then": "              <div className=\"max-h-80 space-y-1 overflow-y-auto\">\n                {graph.entities.map((e) => (\n                  <button\n                    key={e.id}\n                    onClick={() => setSelectedId(e.id)}\n                    className={cn("
+  },
+  {
+   "id": "CONTROL-34F7C6F4C90C",
+   "desc": "button at line 162",
+   "then": "                  {topHubs.map((h) => (\n                    <li key={h.entity.id} className=\"flex items-center justify-between text-sm\">\n                      <button onClick={() => setSelectedId(h.entity.id)} className=\"truncate hover:underline\">{h.entity.name}</button>\n                      <span className=\"text-xs text-muted\">{h.degree} links</span>\n                    </li>\n                  ))}"
+  },
+  {
+   "id": "CONTROL-A5C7B94A2912",
+   "desc": "Select at line 179",
+   "then": "              </h3>\n              <div className=\"flex flex-wrap items-center gap-2\">\n                <Select aria-label={t('graph.relationshipFromEntity')} value={fromId} onChange={(e) => setFromId(e.target.value)} className=\"min-w-40 flex-1\">\n                  <option value=\"\">From\u2026</option>\n                  {graph.entities.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-913BCA7CB2E8",
+   "desc": "Select at line 184",
+   "then": "                </Select>\n                <ArrowRight className=\"size-4 text-muted\" />\n                <Select aria-label={t('graph.relationshipToEntity')} value={toId} onChange={(e) => setToId(e.target.value)} className=\"min-w-40 flex-1\">\n                  <option value=\"\">To\u2026</option>\n                  {graph.entities.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-85859FBA2A18",
+   "desc": "button at line 214",
+   "then": "                  <div className=\"mb-4 flex flex-wrap gap-2\">\n                    {selectedNeighbours.map((n, i) => (\n                      <button\n                        key={`${n.entity.id}-${i}`}\n                        onClick={() => setSelectedId(n.entity.id)}\n                        className=\"rounded-full border border-border px-3 py-1 text-xs hover:bg-muted/5\""
+  },
+  {
+   "id": "CONTROL-D38330D1B479",
+   "desc": "button at line 238",
+   "then": "                          <div className=\"h-full rounded-full bg-amber-400/70\" style={{ width: `${Math.round(imp.score * 100)}%` }} />\n                        </div>\n                        <button onClick={() => setSelectedId(imp.entity.id)} className=\"w-32 truncate text-right hover:underline\">{imp.entity.name}</button>\n                        <span className=\"w-10 text-right text-xs text-muted\">{Math.round(imp.score * 100)}%</span>\n                      </li>\n                    ))}"
+  },
+  {
+   "id": "CONTROL-41B72872318C",
+   "desc": "AddEntityModal at line 255",
+   "then": "\n      {addEntity && (\n        <AddEntityModal\n          familyId={familyId} userId={userId}\n          onClose={() => setAddEntity(false)}\n          onSaved={(name) => { success(`Added ${name}`); setAddEntity(false); }}"
+  },
+  {
+   "id": "CONTROL-1001FA0B2281",
+   "desc": "AddEdgeModal at line 263",
+   "then": "      )}\n      {addEdge && (\n        <AddEdgeModal\n          familyId={familyId} userId={userId} entities={graph.entities}\n          onClose={() => setAddEdge(false)}\n          onSaved={() => { success(t('graphModule.linked')); setAddEdge(false); }}"
+  },
+  {
+   "id": "CONTROL-9DF5AAE953E8",
+   "desc": "Button at line 282",
+   "then": "      <p className=\"mx-auto mb-4 max-w-md text-sm text-muted\">{t('graphModule.pullInThePeopleActivities')}</p>\n      <div className=\"flex justify-center gap-2\">\n        <Button onClick={onRebuild} disabled={projecting}>\n          <Sparkles className=\"size-4\" /> {projecting ? 'Syncing\u2026' : 'Build from my family data'}\n        </Button>\n        <Button variant=\"secondary\" onClick={onAdd}><Plus className=\"size-4\" /> {t('graph.addManually')}</Button>"
+  },
+  {
+   "id": "CONTROL-E40452E623D9",
+   "desc": "Button at line 285",
+   "then": "          <Sparkles className=\"size-4\" /> {projecting ? 'Syncing\u2026' : 'Build from my family data'}\n        </Button>\n        <Button variant=\"secondary\" onClick={onAdd}><Plus className=\"size-4\" /> {t('graph.addManually')}</Button>\n      </div>\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-071EE843A270",
+   "desc": "Modal at line 311",
+   "then": "  }\n  return (\n    <Modal open onClose={onClose} title={t('graph.addEntity')}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.name')}>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('graphModule.emmaSoccerGrandmaSHouse')} autoFocus />}</Field>\n        <Field label={t('graph.kind')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-37A611DDC902",
+   "desc": "form at line 312",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('graph.addEntity')}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.name')}>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('graphModule.emmaSoccerGrandmaSHouse')} autoFocus />}</Field>\n        <Field label={t('graph.kind')}>{(id) => (\n          <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as EntityKind)}>"
+  },
+  {
+   "id": "CONTROL-80609A3DBEDE",
+   "desc": "Input at line 313",
+   "then": "    <Modal open onClose={onClose} title={t('graph.addEntity')}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.name')}>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('graphModule.emmaSoccerGrandmaSHouse')} autoFocus />}</Field>\n        <Field label={t('graph.kind')}>{(id) => (\n          <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as EntityKind)}>\n            {KINDS.map((k) => <option key={k} value={k}>{k}</option>)}"
+  },
+  {
+   "id": "CONTROL-EB8F79B0E874",
+   "desc": "Select at line 315",
+   "then": "        <Field label={t('graph.name')}>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('graphModule.emmaSoccerGrandmaSHouse')} autoFocus />}</Field>\n        <Field label={t('graph.kind')}>{(id) => (\n          <Select id={id} value={kind} onChange={(e) => setKind(e.target.value as EntityKind)}>\n            {KINDS.map((k) => <option key={k} value={k}>{k}</option>)}\n          </Select>\n        )}</Field>"
+  },
+  {
+   "id": "CONTROL-C3DA66AB33AE",
+   "desc": "Button at line 320",
+   "then": "        )}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('graph.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Adding\u2026' : 'Add'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-24322D1C91C4",
+   "desc": "Button at line 321",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('graph.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Adding\u2026' : 'Add'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-D83578FCF2E2",
+   "desc": "Modal at line 355",
+   "then": "  }\n  return (\n    <Modal open onClose={onClose} title={t('graph.linkTwoEntities')}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.from')}>{(id) => (\n          <Select id={id} value={sourceId} onChange={(e) => setSourceId(e.target.value)}>"
+  },
+  {
+   "id": "CONTROL-D08DE5FAC586",
+   "desc": "form at line 356",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('graph.linkTwoEntities')}>\n      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.from')}>{(id) => (\n          <Select id={id} value={sourceId} onChange={(e) => setSourceId(e.target.value)}>\n            <option value=\"\">Choose\u2026</option>"
+  },
+  {
+   "id": "CONTROL-948FAB4BEF8C",
+   "desc": "Select at line 358",
+   "then": "      <form onSubmit={submit} className=\"space-y-3\">\n        <Field label={t('graph.from')}>{(id) => (\n          <Select id={id} value={sourceId} onChange={(e) => setSourceId(e.target.value)}>\n            <option value=\"\">Choose\u2026</option>\n            {entities.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}\n          </Select>"
+  },
+  {
+   "id": "CONTROL-FC79FD1B200D",
+   "desc": "Input at line 363",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={t('graph.relationship')}>{(id) => <Input id={id} value={relation} onChange={(e) => setRelation(e.target.value)} placeholder={t('graph.playsAtCoachedByNeedsAffects')} />}</Field>\n        <Field label=\"To\">{(id) => (\n          <Select id={id} value={targetId} onChange={(e) => setTargetId(e.target.value)}>\n            <option value=\"\">Choose\u2026</option>"
+  },
+  {
+   "id": "CONTROL-2DC00A9C62CD",
+   "desc": "Select at line 365",
+   "then": "        <Field label={t('graph.relationship')}>{(id) => <Input id={id} value={relation} onChange={(e) => setRelation(e.target.value)} placeholder={t('graph.playsAtCoachedByNeedsAffects')} />}</Field>\n        <Field label=\"To\">{(id) => (\n          <Select id={id} value={targetId} onChange={(e) => setTargetId(e.target.value)}>\n            <option value=\"\">Choose\u2026</option>\n            {entities.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}\n          </Select>"
+  },
+  {
+   "id": "CONTROL-23E65A6D3AC7",
+   "desc": "Input at line 371",
+   "then": "        )}</Field>\n        <Field label={t('graph.strength01HowStronglyA')}>{(id) => (\n          <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" max=\"1\" step=\"0.1\" value={weight} onChange={(e) => setWeight(e.target.value)} />\n        )}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('graph.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-A8EC2365A6A5",
+   "desc": "Button at line 374",
+   "then": "        )}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('graph.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Linking\u2026' : 'Link'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-E037234E0F52",
+   "desc": "Button at line 375",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('graph.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Linking\u2026' : 'Link'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "file": "app/(app)/missions/review-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-75E558167364",
+   "desc": "a at line 71",
+   "then": "        <div className=\"mt-3 flex flex-wrap gap-2\">\n          {item.mediaUrls.map((url, i) => (\n            <a key={i} href={url} target=\"_blank\" rel=\"noreferrer\">\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img src={url} alt={t('reviewCard.proof')} className=\"h-28 w-28 rounded-xl border border-border object-cover\" />\n            </a>"
+  },
+  {
+   "id": "CONTROL-D73699F03F39",
+   "desc": "form at line 100",
+   "then": "      {/* Actions */}\n      <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-3\">\n        <form action={(fd) => start(async () => { await approveSubmissionAction(fd); })}>\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          {item.aiScore != null && <input type=\"hidden\" name=\"score\" value={item.aiScore} />}\n          {override && ("
+  },
+  {
+   "id": "CONTROL-241F2DA70B14",
+   "desc": "input at line 101",
+   "then": "      <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-3\">\n        <form action={(fd) => start(async () => { await approveSubmissionAction(fd); })}>\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          {item.aiScore != null && <input type=\"hidden\" name=\"score\" value={item.aiScore} />}\n          {override && (\n            <input type=\"number\" name={isCash ? 'cash_cents' : 'points'} placeholder={isCash ? 'cents' : 'points'} className={inputCls + ' mr-2'} />"
+  },
+  {
+   "id": "CONTROL-CD5C65952734",
+   "desc": "input at line 102",
+   "then": "        <form action={(fd) => start(async () => { await approveSubmissionAction(fd); })}>\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          {item.aiScore != null && <input type=\"hidden\" name=\"score\" value={item.aiScore} />}\n          {override && (\n            <input type=\"number\" name={isCash ? 'cash_cents' : 'points'} placeholder={isCash ? 'cents' : 'points'} className={inputCls + ' mr-2'} />\n          )}"
+  },
+  {
+   "id": "CONTROL-F9824AA4C6A7",
+   "desc": "input at line 104",
+   "then": "          {item.aiScore != null && <input type=\"hidden\" name=\"score\" value={item.aiScore} />}\n          {override && (\n            <input type=\"number\" name={isCash ? 'cash_cents' : 'points'} placeholder={isCash ? 'cents' : 'points'} className={inputCls + ' mr-2'} />\n          )}\n          <button disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg bg-success px-3 text-sm font-medium text-white disabled:opacity-60\">\n            {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />} {t('missionsReviewCard.approve')}"
+  },
+  {
+   "id": "CONTROL-B7C184BB6633",
+   "desc": "button at line 106",
+   "then": "            <input type=\"number\" name={isCash ? 'cash_cents' : 'points'} placeholder={isCash ? 'cents' : 'points'} className={inputCls + ' mr-2'} />\n          )}\n          <button disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg bg-success px-3 text-sm font-medium text-white disabled:opacity-60\">\n            {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Check className=\"h-4 w-4\" />} {t('missionsReviewCard.approve')}\n          </button>\n        </form>"
+  },
+  {
+   "id": "CONTROL-6E8E72471E1C",
+   "desc": "button at line 110",
+   "then": "          </button>\n        </form>\n        <button onClick={() => setOverride((o) => !o)} className=\"text-xs text-muted hover:text-fg\">{override ? 'Use AI amount' : 'Adjust amount'}</button>\n\n        <form action={(fd) => start(async () => { await rejectSubmissionAction(fd); })} className=\"ml-auto flex items-center gap-2\">\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />"
+  },
+  {
+   "id": "CONTROL-7D25DE399D30",
+   "desc": "form at line 112",
+   "then": "        <button onClick={() => setOverride((o) => !o)} className=\"text-xs text-muted hover:text-fg\">{override ? 'Use AI amount' : 'Adjust amount'}</button>\n\n        <form action={(fd) => start(async () => { await rejectSubmissionAction(fd); })} className=\"ml-auto flex items-center gap-2\">\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          <button name=\"redo\" value=\"1\" disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg\">\n            <RotateCcw className=\"h-4 w-4\" /> {t('missionsReviewCard.askToRedo')}"
+  },
+  {
+   "id": "CONTROL-E7690CFBB180",
+   "desc": "input at line 113",
+   "then": "\n        <form action={(fd) => start(async () => { await rejectSubmissionAction(fd); })} className=\"ml-auto flex items-center gap-2\">\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          <button name=\"redo\" value=\"1\" disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg\">\n            <RotateCcw className=\"h-4 w-4\" /> {t('missionsReviewCard.askToRedo')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-5A8B185FD808",
+   "desc": "button at line 114",
+   "then": "        <form action={(fd) => start(async () => { await rejectSubmissionAction(fd); })} className=\"ml-auto flex items-center gap-2\">\n          <input type=\"hidden\" name=\"submission_id\" value={item.submissionId} />\n          <button name=\"redo\" value=\"1\" disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg\">\n            <RotateCcw className=\"h-4 w-4\" /> {t('missionsReviewCard.askToRedo')}\n          </button>\n          <button name=\"redo\" value=\"0\" disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-danger\">"
+  },
+  {
+   "id": "CONTROL-0F55CEF57314",
+   "desc": "button at line 117",
+   "then": "            <RotateCcw className=\"h-4 w-4\" /> {t('missionsReviewCard.askToRedo')}\n          </button>\n          <button name=\"redo\" value=\"0\" disabled={pending} className=\"inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-danger\">\n            <X className=\"h-4 w-4\" /> {t('missionsReviewCard.reject')}\n          </button>\n        </form>"
+  }
+ ]
+}

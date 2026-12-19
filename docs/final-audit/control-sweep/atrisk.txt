@@ -1,0 +1,12 @@
+components/app/command-bar.tsx
+components/app/upgrade-modal.tsx
+components/services/service-category.tsx
+components/services/services-hub.tsx
+components/onboarding/onboarding-wizard.tsx
+components/marketing/profile-nudge.tsx
+components/dashboard/insight-hero.tsx
+components/family/record-actions.tsx
+components/guardian/guardian-number-form.tsx
+components/billing/selected-plan-review.tsx
+components/modules/weekly-briefing-module.tsx
+components/app/free-tier-sidebar.tsx

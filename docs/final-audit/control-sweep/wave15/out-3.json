@@ -1,0 +1,12 @@
+{"file":"components/auth/kid-login-form.tsx","test":"tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts","tests_passed":8,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-FE8754BB2A3F","status":"covered","it":"CONTROL-FE8754BB2A3F submitting the form signs the child in with the normalised username and PIN and goes home","note":"form now has method=post; submit sends normalised username + PIN to childSignInAction, exchanges tokens, pushes /home and refreshes"},
+{"id":"CONTROL-3EC0584FBC22","status":"covered","it":"CONTROL-3EC0584FBC22 CONTROL-9A68A4B158A1 the Username field is labelled, takes what the child types and sends it","note":"label now carries htmlFor=kid-login-username matching the wrapped input id"},
+{"id":"CONTROL-9A68A4B158A1","status":"covered","it":"CONTROL-3EC0584FBC22 CONTROL-9A68A4B158A1 the Username field is labelled, takes what the child types and sends it","note":"located via its label, name=username; typed 'Leo_99' submitted as 'leo_99'"},
+{"id":"CONTROL-D9CDEDCFC232","status":"covered","it":"CONTROL-D9CDEDCFC232 CONTROL-9AEAEC38420B the 4-digit PIN field is labelled, numeric, masked, keeps only four digits and sends them","note":"label htmlFor=kid-login-pin"},
+{"id":"CONTROL-9AEAEC38420B","status":"covered","it":"CONTROL-D9CDEDCFC232 CONTROL-9AEAEC38420B the 4-digit PIN field is labelled, numeric, masked, keeps only four digits and sends them","note":"name=pin; '9a8-76 5' normalised to '9876' and submitted"},
+{"id":"CONTROL-5D018402685E","status":"covered","it":"CONTROL-5D018402685E the Show PIN button reveals the PIN and Hide PIN masks it again, in the reader's language","note":"aria-label now translated (kidLogin.showPin/hidePin); toggles input type password/text"},
+{"id":"CONTROL-1EDC198FFBCD","status":"covered","it":"CONTROL-1EDC198FFBCD the Sign in button is the form's submit, waits for a full username and PIN, and is busy while signing in","note":"type=submit; disabled until username>=3 and 4-digit PIN; spinner + disabled fields while pending; double submit ignored"},
+{"id":"CONTROL-7946F49E959D","status":"covered","it":"CONTROL-7946F49E959D the Sign in here link takes a grown-up to /login and retires a sign-in in flight","note":"Link replaced by plain <a href=/login onClick=retire>; clicking during a pending sign-in stops it adopting a session or navigating"}
+],
+"defects":[]}

@@ -1,0 +1,503 @@
+{
+ "CONTROL-C91DD4496281": {
+  "verdict": "sound"
+ },
+ "CONTROL-8F4D5C2DE79D": {
+  "verdict": "sound"
+ },
+ "CONTROL-FB3FA4522DB8": {
+  "verdict": "sound"
+ },
+ "CONTROL-00472A014D64": {
+  "verdict": "sound"
+ },
+ "CONTROL-C4F954944FD3": {
+  "verdict": "sound"
+ },
+ "CONTROL-95CA0E8DDFFD": {
+  "verdict": "sound"
+ },
+ "CONTROL-3F267AAECD8B": {
+  "verdict": "sound"
+ },
+ "CONTROL-8ECAD02C94D2": {
+  "verdict": "sound"
+ },
+ "CONTROL-1A1B86C8508B": {
+  "verdict": "sound"
+ },
+ "CONTROL-551B65A897B8": {
+  "verdict": "sound"
+ },
+ "CONTROL-369E0310689C": {
+  "verdict": "sound"
+ },
+ "CONTROL-C9C768F181E3": {
+  "verdict": "sound"
+ },
+ "CONTROL-20859B3AAA9B": {
+  "verdict": "sound"
+ },
+ "CONTROL-32D5F131E22B": {
+  "verdict": "sound"
+ },
+ "CONTROL-457EFE84916F": {
+  "verdict": "sound"
+ },
+ "CONTROL-EC02B5D3D0DD": {
+  "verdict": "sound"
+ },
+ "CONTROL-6AC24381C5C7": {
+  "verdict": "sound"
+ },
+ "CONTROL-F4A647BDBCBF": {
+  "verdict": "sound"
+ },
+ "CONTROL-41D556BE1FAD": {
+  "verdict": "sound"
+ },
+ "CONTROL-DC32E9E209B4": {
+  "verdict": "sound"
+ },
+ "CONTROL-2EF1F8333BC9": {
+  "verdict": "sound"
+ },
+ "CONTROL-43CF758A5DD0": {
+  "verdict": "sound"
+ },
+ "CONTROL-0BD474B8E9A7": {
+  "verdict": "sound"
+ },
+ "CONTROL-569A5D53B041": {
+  "verdict": "sound"
+ },
+ "CONTROL-D526D00A6844": {
+  "verdict": "sound"
+ },
+ "CONTROL-9C5E055D1111": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB9B1984E56E": {
+  "verdict": "sound"
+ },
+ "CONTROL-688428BC46D9": {
+  "verdict": "sound"
+ },
+ "CONTROL-DF4CBA05D5F7": {
+  "verdict": "sound"
+ },
+ "CONTROL-1B51B4EFA328": {
+  "verdict": "sound"
+ },
+ "CONTROL-D628C8E76F20": {
+  "verdict": "sound"
+ },
+ "CONTROL-455A08423305": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5F4FF20E435": {
+  "verdict": "sound"
+ },
+ "CONTROL-23D29AF9093E": {
+  "verdict": "sound"
+ },
+ "CONTROL-4AF7433E3049": {
+  "verdict": "sound"
+ },
+ "CONTROL-1C07D7652350": {
+  "verdict": "sound"
+ },
+ "CONTROL-C648DC21D044": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB29EC191489": {
+  "verdict": "sound"
+ },
+ "CONTROL-1C0825CA644D": {
+  "verdict": "sound"
+ },
+ "CONTROL-4F74B3B2A15C": {
+  "verdict": "sound"
+ },
+ "CONTROL-EF9C1EF51DC2": {
+  "verdict": "sound"
+ },
+ "CONTROL-94B33F373B1B": {
+  "verdict": "sound"
+ },
+ "CONTROL-EC3ADD3BE3D1": {
+  "verdict": "sound"
+ },
+ "CONTROL-910E374D760E": {
+  "verdict": "sound"
+ },
+ "CONTROL-E0409E1FA615": {
+  "verdict": "sound"
+ },
+ "CONTROL-A5995E2E9EB8": {
+  "verdict": "sound"
+ },
+ "CONTROL-0B4ADF1FA477": {
+  "verdict": "sound",
+  "reason": "The named it only shows the Modal opening and closing after a save; its onClose dismiss is driven in the sibling it carrying the same id ('a blank account name cannot be added, and dismissing the form closes it')."
+ },
+ "CONTROL-834769F6542D": {
+  "verdict": "sound"
+ },
+ "CONTROL-51275A60CDB8": {
+  "verdict": "sound"
+ },
+ "CONTROL-65CAFA4DF0E1": {
+  "verdict": "sound"
+ },
+ "CONTROL-22CBF446EADA": {
+  "verdict": "sound"
+ },
+ "CONTROL-59AD439CB2BB": {
+  "verdict": "sound"
+ },
+ "CONTROL-9C016D4C4A32": {
+  "verdict": "sound"
+ },
+ "CONTROL-C3E853C44B6F": {
+  "verdict": "sound"
+ },
+ "CONTROL-09D6EC94B867": {
+  "verdict": "concern",
+  "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+ },
+ "CONTROL-B50C244EBB0D": {
+  "verdict": "sound"
+ },
+ "CONTROL-37E2A8FA2B95": {
+  "verdict": "sound"
+ },
+ "CONTROL-6A8365B77641": {
+  "verdict": "sound"
+ },
+ "CONTROL-B2D475ACE7F1": {
+  "verdict": "sound"
+ },
+ "CONTROL-6B214FD0C0EF": {
+  "verdict": "sound"
+ },
+ "CONTROL-988C8FEBB11A": {
+  "verdict": "sound"
+ },
+ "CONTROL-82709555AEA6": {
+  "verdict": "sound"
+ },
+ "CONTROL-A72DE6DAC3AA": {
+  "verdict": "sound"
+ },
+ "CONTROL-732D43A550B7": {
+  "verdict": "concern",
+  "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+ },
+ "CONTROL-DCB8F5FA8D71": {
+  "verdict": "sound"
+ },
+ "CONTROL-7D45524C3179": {
+  "verdict": "sound"
+ },
+ "CONTROL-5548D4AD0BCA": {
+  "verdict": "sound"
+ },
+ "CONTROL-9EF01B10AD6C": {
+  "verdict": "sound"
+ },
+ "CONTROL-2802FEE3F4C1": {
+  "verdict": "sound"
+ },
+ "CONTROL-B80BAD129B33": {
+  "verdict": "sound"
+ },
+ "CONTROL-3A3CF8ED6D97": {
+  "verdict": "concern",
+  "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+ },
+ "CONTROL-D45A96104A5C": {
+  "verdict": "sound"
+ },
+ "CONTROL-C22B56539250": {
+  "verdict": "sound"
+ },
+ "CONTROL-3B1D99C81DF2": {
+  "verdict": "sound"
+ },
+ "CONTROL-A149BDF2FC85": {
+  "verdict": "sound"
+ },
+ "CONTROL-EF1BA69E7A8E": {
+  "verdict": "sound"
+ },
+ "CONTROL-E91A134690C2": {
+  "verdict": "sound"
+ },
+ "CONTROL-4C0BEB84190B": {
+  "verdict": "concern",
+  "reason": "The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven)."
+ },
+ "CONTROL-2897FBC34B1F": {
+  "verdict": "sound"
+ },
+ "CONTROL-5ADFBABC091C": {
+  "verdict": "sound"
+ },
+ "CONTROL-03ED03B32AF1": {
+  "verdict": "sound"
+ },
+ "CONTROL-378601726985": {
+  "verdict": "sound"
+ },
+ "CONTROL-D6085EC45D70": {
+  "verdict": "sound"
+ },
+ "CONTROL-4D562502D97A": {
+  "verdict": "sound"
+ },
+ "CONTROL-F2584CE49F14": {
+  "verdict": "sound"
+ },
+ "CONTROL-0E053B839EEA": {
+  "verdict": "sound"
+ },
+ "CONTROL-45FC166FB8F5": {
+  "verdict": "sound"
+ },
+ "CONTROL-7DEA6D5CB939": {
+  "verdict": "sound"
+ },
+ "CONTROL-8615A073C76B": {
+  "verdict": "sound"
+ },
+ "CONTROL-3EEDCE9496CF": {
+  "verdict": "sound"
+ },
+ "CONTROL-9F23E6F916BB": {
+  "verdict": "sound"
+ },
+ "CONTROL-9CFAEE583A05": {
+  "verdict": "sound"
+ },
+ "CONTROL-5D25AC77DAB2": {
+  "verdict": "sound"
+ },
+ "CONTROL-80CA8F37E856": {
+  "verdict": "sound"
+ },
+ "CONTROL-9B82C88038E0": {
+  "verdict": "sound"
+ },
+ "CONTROL-D986A4490304": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC4A74229742": {
+  "verdict": "sound"
+ },
+ "CONTROL-50B8BF35CDCF": {
+  "verdict": "sound"
+ },
+ "CONTROL-40DC5E9DD35B": {
+  "verdict": "sound"
+ },
+ "CONTROL-27D6D3F33A4E": {
+  "verdict": "sound"
+ },
+ "CONTROL-3DDAB8395776": {
+  "verdict": "sound"
+ },
+ "CONTROL-7937A8155A19": {
+  "verdict": "sound"
+ },
+ "CONTROL-1EE2AEFF4A5F": {
+  "verdict": "sound"
+ },
+ "CONTROL-D2207A99107C": {
+  "verdict": "sound"
+ },
+ "CONTROL-0A87F07FAA59": {
+  "verdict": "sound"
+ },
+ "CONTROL-86619C0D1140": {
+  "verdict": "sound"
+ },
+ "CONTROL-149E14090D5D": {
+  "verdict": "sound"
+ },
+ "CONTROL-C89CE736EB3D": {
+  "verdict": "sound"
+ },
+ "CONTROL-C61EB46279A4": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F1F653663DB": {
+  "verdict": "sound"
+ },
+ "CONTROL-D9506AB25B86": {
+  "verdict": "sound"
+ },
+ "CONTROL-27BDDE5226FE": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6B82EB2E52D": {
+  "verdict": "sound"
+ },
+ "CONTROL-B6B31CE0A7D9": {
+  "verdict": "sound"
+ },
+ "CONTROL-8E2DC6A3B7F9": {
+  "verdict": "sound"
+ },
+ "CONTROL-49C18E1DA2C4": {
+  "verdict": "sound"
+ },
+ "CONTROL-D18E93DDC3A0": {
+  "verdict": "sound"
+ },
+ "CONTROL-8B49987D7E50": {
+  "verdict": "sound"
+ },
+ "CONTROL-0BC15F716F26": {
+  "verdict": "sound"
+ },
+ "CONTROL-BEC9CD8126A7": {
+  "verdict": "sound"
+ },
+ "CONTROL-7B755492449E": {
+  "verdict": "sound"
+ },
+ "CONTROL-535E53F2E4E7": {
+  "verdict": "sound"
+ },
+ "CONTROL-38BECCEF0414": {
+  "verdict": "sound"
+ },
+ "CONTROL-1A7E3442B4A9": {
+  "verdict": "sound"
+ },
+ "CONTROL-9C9B8650696A": {
+  "verdict": "sound"
+ },
+ "CONTROL-C70953EABB2B": {
+  "verdict": "sound"
+ },
+ "CONTROL-43AE65B30D18": {
+  "verdict": "sound"
+ },
+ "CONTROL-0158F5A24D4E": {
+  "verdict": "sound"
+ },
+ "CONTROL-00AF9D98BD0C": {
+  "verdict": "concern",
+  "reason": "Retry is clicked and the error clears, but only savings_goals fails, so the title's 're-reads every list' is unproven: refreshAll could drop the accounts, transactions, budgets or bills re-read and the test would still pass (no per-list re-read assertion)."
+ },
+ "CONTROL-0AAF3017D095": {
+  "verdict": "sound"
+ },
+ "CONTROL-F5274435DA2E": {
+  "verdict": "sound"
+ },
+ "CONTROL-DA6F0EEB3902": {
+  "verdict": "sound"
+ },
+ "CONTROL-69E31E186F21": {
+  "verdict": "sound"
+ },
+ "CONTROL-F992EC860890": {
+  "verdict": "sound"
+ },
+ "CONTROL-23A5E82017DB": {
+  "verdict": "sound"
+ },
+ "CONTROL-6CF148A5A567": {
+  "verdict": "sound"
+ },
+ "CONTROL-927EA1F838F9": {
+  "verdict": "sound"
+ },
+ "CONTROL-3BE17F5DCAB0": {
+  "verdict": "sound"
+ },
+ "CONTROL-B9A8D5723481": {
+  "verdict": "sound"
+ },
+ "CONTROL-7A84B3F70B5D": {
+  "verdict": "sound"
+ },
+ "CONTROL-FFB3AA248A2B": {
+  "verdict": "sound"
+ },
+ "CONTROL-B504B813CC70": {
+  "verdict": "sound"
+ },
+ "CONTROL-E24541AF78D6": {
+  "verdict": "sound"
+ },
+ "CONTROL-1DF9F1D8ECA9": {
+  "verdict": "sound"
+ },
+ "CONTROL-4D075E920602": {
+  "verdict": "sound"
+ },
+ "CONTROL-5FC9DC614D3B": {
+  "verdict": "sound"
+ },
+ "CONTROL-229762A5B1E6": {
+  "verdict": "sound"
+ },
+ "CONTROL-6C7EB69ACD42": {
+  "verdict": "sound"
+ },
+ "CONTROL-3F8B0C00346C": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F4D5BC5A7C3": {
+  "verdict": "sound"
+ },
+ "CONTROL-A3A4DC5EAC9B": {
+  "verdict": "sound"
+ },
+ "CONTROL-118B90E147D7": {
+  "verdict": "sound"
+ },
+ "CONTROL-9941D3D82CA2": {
+  "verdict": "sound"
+ },
+ "CONTROL-1986DD0AC3A1": {
+  "verdict": "sound"
+ },
+ "CONTROL-C309D50062BA": {
+  "verdict": "sound"
+ },
+ "CONTROL-A087FEE3A07A": {
+  "verdict": "sound"
+ },
+ "CONTROL-80BD1324BD0B": {
+  "verdict": "sound"
+ },
+ "CONTROL-FCC1FC1B5671": {
+  "verdict": "sound"
+ },
+ "CONTROL-5C3160C01C9E": {
+  "verdict": "sound"
+ },
+ "CONTROL-5F5EAC1D5277": {
+  "verdict": "sound"
+ },
+ "CONTROL-D81D32DC69E4": {
+  "verdict": "sound"
+ },
+ "CONTROL-CED9F1364B1F": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6DD0C70F963": {
+  "verdict": "sound"
+ },
+ "CONTROL-094C5C8B91F0": {
+  "verdict": "sound"
+ },
+ "CONTROL-631AE440E484": {
+  "verdict": "sound"
+ }
+}

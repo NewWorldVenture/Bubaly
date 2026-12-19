@@ -1,0 +1,82 @@
+{
+ "CONTROL-F9824AA4C6A7": {
+  "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+  "status": "defect",
+  "note": "Override number input at line 124. Covered for points (37) and cash cents (325, see the cash it). Defect: no lower bound, so a negative amount is submitted and saved as the awarded reward."
+ },
+ "CONTROL-6E8E72471E1C": {
+  "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+  "status": "defect",
+  "note": "Toggle at line 130, outside both forms; toggles the override field and its label. Defect (not fixed, hard-coded English): its labels 'Adjust amount' / 'Use AI amount' are English literals in every locale."
+ },
+ "CONTROL-9D5EA5D31F54": {
+  "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+  "status": "defect",
+  "note": "current line 93; located by its label (htmlFor=id), 1.25 -> 125 cents, negative refused. Defect: the required field left blank is saved as a $0 fee (Number('') === 0)"
+ },
+ "CONTROL-7DDB9BB9DCCC": {
+  "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+  "status": "defect",
+  "note": "current line 120; type=submit inside the form, disabled while pending. Defect: if the server action rejects (offline/redeploy) the button stays on 'Saving\u2026' disabled forever with no error"
+ },
+ "CONTROL-24C6AAAC4A2C": {
+  "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+  "status": "defect",
+  "note": "current line 123; disabled while running, result line shown, refusal shown. Defect: if the action rejects the spinner never stops, the button stays disabled and nothing is shown"
+ },
+ "CONTROL-180BCB8E71F0": {
+  "test": "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative lucide icon inside the menu button; its swap is asserted but it is not a control."
+ },
+ "CONTROL-B983110C8045": {
+  "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+  "status": "defect",
+  "note": "Now line 211. Behaviour covered (save memoryEnabled false/true, text On/Off). Defect: accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed), so it neither names what it toggles nor whether it is state or action. Minor a11y/i18n, not fixed."
+ },
+ "CONTROL-7E7CE4F83D2D": {
+  "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+  "status": "defect",
+  "note": "Now line 245. Label htmlFor='quiet-end' resolves to the select (covered). Defect: the label text 'until' is hard-coded English while its sibling 'From' is translated. i18n only, not fixed."
+ },
+ "CONTROL-CFCC6BE0B3A6": {
+  "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+  "status": "defect",
+  "note": "Covered for success (payload, pending spinner/disabled, toast, push /dashboard, refresh) and refusal (CONTROL-CFCC6BE0B3A6 a refused save says why and stays on the form). Defect: a save that rejects (offline / new deploy) leaves the button disabled with a spinner forever and says nothing."
+ },
+ "CONTROL-5A702CC71AF6": {
+  "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+  "status": "defect",
+  "note": "Covered for success (no-arg call, pending, toast, refresh) and refusal (CONTROL-5A702CC71AF6 a refused reset says so and does not refresh). Defect: a rejected reset leaves the button stuck and silent. No confirm added: the reset only clears the onboardingComplete flag and keeps every answer, so it is not destructive."
+ },
+ "CONTROL-5E765400FCCC": {
+  "test": "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative Upload icon inside the Choose a file button."
+ },
+ "CONTROL-944F6627C742": {
+  "test": "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts",
+  "status": "defect",
+  "note": "Deletes and updates the screen correctly, but deletes a saved city on one tap with no confirmation."
+ },
+ "CONTROL-C5A7319107A0": {
+  "test": "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts",
+  "status": "defect",
+  "note": "Works: POST to /api/notifications/generate, disabled while running, toast, list re-read. Also driven by the refused/network-error it. Defect: its success toasts and the 'Could not scan.' fallback are hard-coded English (not fixed: pure i18n)."
+ },
+ "CONTROL-1837407D5B9B": {
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "status": "defect",
+  "note": "Now line 68. Confirm (translated, native confirm()), decline writes nothing, accept calls adminRemoveMemberAction('member-7'), item disabled while running, success toast, router.refresh; refused/warning paths covered in the sibling it. Defect: a rejected server action (unreachable server) leaves no error and never clears busy, so the item stays disabled."
+ },
+ "CONTROL-DE27F7AAE1CF": {
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "status": "defect",
+  "note": "Now line 77. Trimmed name and new role sent to adminUpdateMemberAction, success toast, refresh, dialog closes, reopened row shows saved values; refusal/warning in sibling it. Defect: a rejected server action leaves Save stuck on 'Saving\u2026' with no error."
+ },
+ "CONTROL-4F0C40797800": {
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "status": "defect",
+  "note": "Now line 90; type=submit, disabled with 'Saving\u2026' while pending. Defect: its text 'Save changes'/'Saving\u2026' is hard-coded English, not from the catalogue."
+ }
+}

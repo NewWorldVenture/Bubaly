@@ -1,0 +1,153 @@
+{
+ "file": "components/finance/bills-view.tsx",
+ "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+ "tests_passed": 35,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-22B98F6D8298",
+   "status": "defect",
+   "it": "CONTROL-22B98F6D8298 the Auto Pay button switches a bill onto Auto Pay and off again, and says which",
+   "note": "The write, toast and aria-pressed are asserted; but the row stays as it was after the switch (button not pressed, bill still on the Auto Pay page). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  {
+   "id": "CONTROL-6FBDD3F59083",
+   "status": "covered",
+   "it": "CONTROL-6FBDD3F59083 the Mark paid button closes a one-off bill, and its Reopen button puts it back",
+   "note": "Database row, toast, row badge, total and the button's new title are asserted; failure, stale-row, recurring roll and unknown-schedule paths have their own its. Title is hard-coded English ('Mark paid'/'Reopen') and the toasts too."
+  },
+  {
+   "id": "CONTROL-DDB4DC854DC7",
+   "status": "defect",
+   "it": "CONTROL-DDB4DC854DC7 the Delete button asks first, deletes only that bill on yes, and leaves it on no",
+   "note": "Asks through window.confirm with translated text; yes/no, failure and zero-row paths asserted. Defect: the deleted bill stays on screen. bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  {
+   "id": "CONTROL-1BE89D1D3CCD",
+   "status": "covered",
+   "it": "CONTROL-1BE89D1D3CCD the Add bill button in the header opens the Add bill dialog",
+   "note": "Hidden for non-managers (separate it)."
+  },
+  {
+   "id": "CONTROL-2B37B21BF43F",
+   "status": "covered",
+   "it": "CONTROL-2B37B21BF43F with no bills the empty state says so and its own Add bill button opens the dialog",
+   "note": "Empty-state titles/descriptions are hard-coded English."
+  },
+  {
+   "id": "CONTROL-62036E420ADE",
+   "status": "covered",
+   "it": "CONTROL-62036E420ADE the dialog opens blank on the family's today, monthly and recurring, and starts over each time it is opened",
+   "note": "defaultAutopay on the Auto Pay page has its own it."
+  },
+  {
+   "id": "CONTROL-7E9AB1CEB8DE",
+   "status": "covered",
+   "it": "CONTROL-7E9AB1CEB8DE the dialog's own close dismisses it without saving",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-9885E16A82A2",
+   "status": "defect",
+   "it": "CONTROL-9885E16A82A2 submitting the form saves the bill for this family, says so and closes the dialog",
+   "note": "Insert arguments, toast, close, refusal and blank guard asserted. Defect: the new bill is not on the list after the dialog closes (the empty state even stays up). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  {
+   "id": "CONTROL-B6B7EE12270C",
+   "status": "covered",
+   "it": "CONTROL-B6B7EE12270C the Bill name field is required and its text, trimmed, is the name saved",
+   "note": "Controlled input with no name attribute: located by its label, typed through onChange."
+  },
+  {
+   "id": "CONTROL-02B045D60B25",
+   "status": "covered",
+   "it": "CONTROL-02B045D60B25 the Amount field is a required decimal number and what is typed is the amount saved",
+   "note": "Controlled input with no name attribute: located by its label. Label reads 'Amount ($)' whatever the currency."
+  },
+  {
+   "id": "CONTROL-89C1F9BA7E51",
+   "status": "covered",
+   "it": "CONTROL-89C1F9BA7E51 the Due date field sets the date saved, and the day of the month follows it",
+   "note": "Controlled input with no name attribute: located by its label."
+  },
+  {
+   "id": "CONTROL-EFA32C612787",
+   "status": "covered",
+   "it": "CONTROL-EFA32C612787 the Category list offers the eight categories and the one picked is saved",
+   "note": "Category option labels are hard-coded English."
+  },
+  {
+   "id": "CONTROL-1580E38CC77B",
+   "status": "covered",
+   "it": "CONTROL-1580E38CC77B the Recurring label wraps its tick box, so the word itself is the target",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D43CCED1A77",
+   "status": "covered",
+   "it": "CONTROL-8D43CCED1A77 unticking Recurring hides the schedule fields and saves a one-off bill",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AFFB7EFA5609",
+   "status": "covered",
+   "it": "CONTROL-AFFB7EFA5609 the Auto Pay label wraps its tick box, so the words themselves are the target",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ED0A53363D89",
+   "status": "covered",
+   "it": "CONTROL-ED0A53363D89 ticking Auto Pay saves the bill as an Auto Pay bill",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A645B0B99A01",
+   "status": "covered",
+   "it": "CONTROL-A645B0B99A01 the Cancel button closes the dialog and saves nothing",
+   "note": "type=button asserted."
+  },
+  {
+   "id": "CONTROL-4176D45C20EB",
+   "status": "covered",
+   "it": "CONTROL-4176D45C20EB the Add button is the form's submit, waits for a name and an amount, and locks while the bill is saving",
+   "note": "type=submit, disabled states, pending lock and no double save asserted. Its label 'Add' is hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A bill just added does not appear on the list (the empty state stays up for a first bill).",
+   "evidence": "BillModal.submit calls success()+onClose() only; BillsView passes no onDone/refresh. 'bills' is absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery never re-reads on its own."
+  },
+  {
+   "summary": "Switching Auto Pay does not update the row: the button stays un-pressed (so a second tap writes the same value again and toasts 'Auto Pay on' twice), and on the Auto Pay page a bill switched off stays listed.",
+   "evidence": "toggleAutopay() in components/finance/bills-view.tsx toasts success without refresh(); markPaid() beside it does call refresh()."
+  },
+  {
+   "summary": "A deleted bill stays on the list and in the Total unpaid figure until the page is reloaded.",
+   "evidence": "remove() in components/finance/bills-view.tsx toasts 'Deleted' without refresh()."
+  },
+  {
+   "summary": "Hard-coded English (not fixed): page titles/descriptions (MODE_META), 'Due', 'recurring', 'Outstanding'/'Total unpaid', empty-state copy, the 'Mark paid'/'Reopen' titles, the 'Marked paid'/'Reopened'/'Auto Pay on'/'Auto Pay off' toasts, the 'Add' submit label, category names and DUE_META labels.",
+   "evidence": "String literals in components/finance/bills-view.tsx and lib/finance/hub.ts DUE_META."
+  },
+  {
+   "summary": "Minor (not fixed): the delete asks through window.confirm (translated, but not the shared useConfirm dialog and it does not name the bill); the Auto Pay and Mark paid icon buttons are named only by title, with no aria-label.",
+   "evidence": "remove(): confirm(t('billsView.deleteThisBill')); Row buttons at toggleAutopay/markPaid."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A bill just added now appears on the list (BillModal reports onDone and the view re-reads).",
+   "commit": "95a6c0004e87abf6f1f5714534d4483400f66fd9"
+  },
+  {
+   "summary": "Switching Auto Pay now re-reads the list: the button shows pressed, and a bill switched off leaves the Auto Pay page.",
+   "commit": "95a6c0004e87abf6f1f5714534d4483400f66fd9"
+  },
+  {
+   "summary": "A deleted bill now leaves the list and the total (re-read after delete; a refused switch/delete re-reads too).",
+   "commit": "95a6c0004e87abf6f1f5714534d4483400f66fd9"
+  }
+ ],
+ "tests_passed_after_fix": 42
+}

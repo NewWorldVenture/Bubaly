@@ -1,0 +1,391 @@
+{
+ "file": "components/modules/trust-module.tsx",
+ "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+ "tests_passed": 54,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4BC216F2E7A1",
+   "status": "covered",
+   "it": "CONTROL-4BC216F2E7A1 shows a manager one End button per open emergency, and a teen none",
+   "note": "One End per open session for a manager; none for a non-manager."
+  },
+  {
+   "id": "CONTROL-3800BD4264D6",
+   "status": "covered",
+   "it": "CONTROL-3800BD4264D6 each tab button shows its own panel, and Approvals carries the count waiting",
+   "note": "All seven tabs clicked in turn; active/inactive class and panel marker asserted; pending badge count asserted. Note: tabs carry no aria-selected/role=tab (state is class-only)."
+  },
+  {
+   "id": "CONTROL-6CD62A26773F",
+   "status": "covered",
+   "it": "CONTROL-6CD62A26773F lists what is waiting and what was recently decided, and says so when nothing waits",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14CA85D17F2F",
+   "status": "covered",
+   "it": "CONTROL-14CA85D17F2F shows the ledger, and a ledger that could not be read as an error with a retry",
+   "note": "Real TrustActivityTab: loaded ledger, translated error, null activity fallback and retry -> router.refresh."
+  },
+  {
+   "id": "CONTROL-17BE4FEED361",
+   "status": "covered",
+   "it": "CONTROL-17BE4FEED361 lists each policy with its effect, scope, subject and conditions, and says so when there are none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3D6C317477D0",
+   "status": "covered",
+   "it": "CONTROL-3D6C317477D0 shows the first member's matrix: eight domains by four capabilities, read-only for a non-manager",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8A11D9BF643D",
+   "status": "covered",
+   "it": "CONTROL-8A11D9BF643D lists who handed what to whom and until when, and says so when there are none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9F80664C2FC9",
+   "status": "covered",
+   "it": "CONTROL-9F80664C2FC9 shows each open emergency instead of the form, the form to a manager when none is open, and a lock to anyone else",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DCF79C078B16",
+   "status": "covered",
+   "it": "CONTROL-DCF79C078B16 lists each decision with who, where and when; a ledger that could not be read is an error with a retry, not an empty one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-828181E1D651",
+   "status": "covered",
+   "it": "CONTROL-828181E1D651 the \"everything that needs you\" link goes where the page pointed it, and is absent without a target",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E84AA7086EBA",
+   "status": "covered",
+   "it": "CONTROL-E84AA7086EBA a card approves or declines its own request and leaves the inbox only once the decision landed",
+   "note": "Real ApprovalCard with decideApproval mocked: refusal, pending (needs more), approved, declined, and the non-manager view."
+  },
+  {
+   "id": "CONTROL-C0FA5413682A",
+   "status": "covered",
+   "it": "CONTROL-C0FA5413682A the New Policy button opens an empty policy form, for a manager only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-286A651BF9DA",
+   "status": "covered",
+   "it": "CONTROL-286A651BF9DA the switch turns an enabled policy off and a disabled one on, and locks while it saves",
+   "note": "Accessible name comes from `title` only (Disable/Enable), identical for every policy row."
+  },
+  {
+   "id": "CONTROL-FA7659791F52",
+   "status": "covered",
+   "it": "CONTROL-FA7659791F52 the edit button opens that policy in the form, with every stored value filled in",
+   "note": "Accessible name comes from `title` only (Edit), identical for every policy row."
+  },
+  {
+   "id": "CONTROL-34E59B3C5B66",
+   "status": "covered",
+   "it": "CONTROL-34E59B3C5B66 the delete button removes that policy after a confirm that names it, and leaves it on a decline",
+   "note": "Uses window.confirm (stubbed global) rather than the app useConfirm dialog; decline and accept both driven."
+  },
+  {
+   "id": "CONTROL-A8870E7D80BE",
+   "status": "covered",
+   "it": "CONTROL-A8870E7D80BE a saved policy closes the form and re-reads the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CB0FA9E9D31",
+   "status": "covered",
+   "it": "CONTROL-1CB0FA9E9D31 the dialog is titled for a new policy and closes from its own close control without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9DEE3E715FCC",
+   "status": "defect",
+   "it": "CONTROL-9DEE3E715FCC submitting creates the policy from what the form holds, and a refusal keeps the form open with its reason",
+   "note": "Create/refusal paths are driven and pass. DEFECT (not encoded): saving the form rebuilds `conditions` from its four inputs only, so editing an Autopilot-accepted policy drops `source` and `tags` and widens it from one tool to its whole domain; and a window with only one of Time from/Time to is dropped with no error."
+  },
+  {
+   "id": "CONTROL-002DAA28D845",
+   "status": "covered",
+   "it": "CONTROL-002DAA28D845 the Name field names the policy, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FDDF9823F66C",
+   "status": "covered",
+   "it": "CONTROL-FDDF9823F66C the Description field is saved with the policy, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A39215E40A8B",
+   "status": "covered",
+   "it": "CONTROL-A39215E40A8B the Domain select offers every domain and \"all\", and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-756560B9ADAA",
+   "status": "covered",
+   "it": "CONTROL-756560B9ADAA the Capability select offers every action and \"all\", and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-39915E5B4D5D",
+   "status": "covered",
+   "it": "CONTROL-39915E5B4D5D the Applies-to select picks who the policy is about and shows the matching role or member picker",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ABFA24F9F3D1",
+   "status": "covered",
+   "it": "CONTROL-ABFA24F9F3D1 the Effect select sets what the policy does, and only \"require approval\" asks how many approvals",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AAFB9174BB7D",
+   "status": "covered",
+   "it": "CONTROL-AAFB9174BB7D the Role select names the role a role policy covers",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5AEC66FAF285",
+   "status": "covered",
+   "it": "CONTROL-5AEC66FAF285 the Member select names the one person a member policy covers",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B27EFC28CACC",
+   "status": "covered",
+   "it": "CONTROL-B27EFC28CACC the Approval model select offers the three models the engine enforces, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EFADFCD77E1A",
+   "status": "covered",
+   "it": "CONTROL-EFADFCD77E1A the \"at least this many\" field sets how many approvals are needed, between 1 and 5",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-54DAEDEBBF1D",
+   "status": "covered",
+   "it": "CONTROL-54DAEDEBBF1D the Max amount field becomes a ceiling in cents, and blank leaves no ceiling",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A92D1411B4D6",
+   "status": "covered",
+   "it": "CONTROL-A92D1411B4D6 the Min AI confidence field is saved as a share of one, capped at 100%",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1F9517A114F",
+   "status": "covered",
+   "it": "CONTROL-A1F9517A114F the Time from field opens the window a policy applies in",
+   "note": "Driven together with Time to, since the handler keeps the window only when both are set (see the form defect)."
+  },
+  {
+   "id": "CONTROL-010FF78B3568",
+   "status": "covered",
+   "it": "CONTROL-010FF78B3568 the Time to field closes the window a policy applies in",
+   "note": "Driven together with Time from, since the handler keeps the window only when both are set (see the form defect)."
+  },
+  {
+   "id": "CONTROL-D8FD3FAB13B4",
+   "status": "covered",
+   "it": "CONTROL-D8FD3FAB13B4 the Priority field sets which policy wins",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2F158E9CBEC8",
+   "status": "covered",
+   "it": "CONTROL-2F158E9CBEC8 Cancel closes the form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31B89A574783",
+   "status": "covered",
+   "it": "CONTROL-31B89A574783 the Create Policy button is the form's submit, and shows Saving and locks while the save runs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9497AD78C8B1",
+   "status": "covered",
+   "it": "CONTROL-9497AD78C8B1 a member chip switches the matrix, and what is changed next, to that member",
+   "note": "Selected state is class-only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-ADB2C03AB740",
+   "status": "defect",
+   "it": "CONTROL-ADB2C03AB740 a cell steps that grant from role default to allow, to deny, and back to the default",
+   "note": "The allow -> deny -> clear cycle, pending lock, busy guard, failure toasts and refresh are driven. DEFECT: the cell has no accessible name saying what it changes — only a `title` with the state; a needs-approval cell's content is the text '~', so its name is '~'. All 32 cells are otherwise named identically."
+  },
+  {
+   "id": "CONTROL-B281B53F8CA5",
+   "status": "covered",
+   "it": "CONTROL-B281B53F8CA5 the New Delegation button opens the delegation form, for a manager only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6AF2D3AB3042",
+   "status": "defect",
+   "it": "CONTROL-6AF2D3AB3042 the row button revokes that delegation, locks while it runs, and says so when it fails",
+   "note": "Revoke call, pending lock, toasts and refresh are driven (located by row). DEFECT: its text is the hardcoded English literal 'Revoke'."
+  },
+  {
+   "id": "CONTROL-0C000EFE7843",
+   "status": "covered",
+   "it": "CONTROL-0C000EFE7843 a created delegation closes the form and re-reads the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F93F767189B0",
+   "status": "covered",
+   "it": "CONTROL-F93F767189B0 the dialog is titled New Delegation and closes from its own close control without creating",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E4B4CAE54736",
+   "status": "covered",
+   "it": "CONTROL-E4B4CAE54736 submitting delegates from the first member to the second, and refuses without an expiry or with a refusal from the server",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6A02272FB052",
+   "status": "covered",
+   "it": "CONTROL-6A02272FB052 the From select names whose authority is handed over",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62D6F20B9CA6",
+   "status": "defect",
+   "it": "CONTROL-62D6F20B9CA6 the second member select names who receives it",
+   "note": "Default, options and the saved toMemberId are driven (located by position/name). DEFECT: its label is the hardcoded English literal \"To\", not a catalogue key."
+  },
+  {
+   "id": "CONTROL-F270257ACFDD",
+   "status": "covered",
+   "it": "CONTROL-F270257ACFDD a domain chip adds that domain to the delegation and a second press takes it out",
+   "note": "Selected state is class-only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-00BEEA16D76B",
+   "status": "covered",
+   "it": "CONTROL-00BEEA16D76B the Reason field is saved with the delegation, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5292FC7F33B4",
+   "status": "defect",
+   "it": "CONTROL-5292FC7F33B4 the expiry box is a date-and-time input whose value is sent as an instant",
+   "note": "Input type, name and that an instant is sent are driven. DEFECT (not encoded): its label is the catalogue's list fragment `trust.expires` = \"· expires\"; and the box is resolved in the device's zone (new Date(value)) while the console prints expiries in the family's zone, so the exact instant is not asserted."
+  },
+  {
+   "id": "CONTROL-56FE64A4C4D9",
+   "status": "covered",
+   "it": "CONTROL-56FE64A4C4D9 Cancel closes the form without creating",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0146238CDE24",
+   "status": "covered",
+   "it": "CONTROL-0146238CDE24 the Delegate button is the form's submit, and shows Creating and locks while it runs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-097A34AE6321",
+   "status": "covered",
+   "it": "CONTROL-097A34AE6321 End emergency mode ends that session, locks while it runs, and says so when it fails",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31F96F362A68",
+   "status": "covered",
+   "it": "CONTROL-31F96F362A68 the Type select picks the kind of emergency that is activated",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ADD56CC31171",
+   "status": "covered",
+   "it": "CONTROL-ADD56CC31171 a domain chip adds or removes a domain to elevate, and Activate waits for at least one",
+   "note": "Selected state is class-only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-7B6DD8B1378B",
+   "status": "covered",
+   "it": "CONTROL-7B6DD8B1378B Activate starts emergency mode with the kind and domains shown, locks while it runs, and says so when it fails",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6B036B86079D",
+   "status": "defect",
+   "it": "CONTROL-6B036B86079D the banner End button ends that emergency, locks while it runs, and says so when it fails",
+   "note": "End call, pending lock, toasts and refresh are driven (located by banner). DEFECT: its text is the hardcoded English literal 'End'."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Editing a policy in the Trust form silently strips conditions the form has no input for. An Autopilot-accepted, tag-scoped auto-approve policy loses `tags` and `source` on any edit (even changing only its priority), so it stops being limited to one tool and applies to its whole domain, and loses its 'Accepted from an Autopilot suggestion' badge.",
+   "severity": "high",
+   "controls": [
+    "CONTROL-9DEE3E715FCC",
+    "CONTROL-FA7659791F52"
+   ],
+   "evidence": "components/modules/trust-module.tsx PolicyModal.onSubmit (~l.385-411): `const conditions = {}` is filled only from maxAmount/minConfidence/timeStart/timeEnd and sent as `conditions`; app/(app)/dashboard/trust/actions.ts savePolicyAction writes `conditions: input.conditions ?? {}` over the row; lib/trust/engine.ts conditionsSatisfied scopes by `c.tags`. Probe through the real component: editing a policy with conditions {source:'autopilot', tags:['reminders.create','tool:reminders.create']} and pressing Save untouched called savePolicyAction with conditions {}."
+  },
+  {
+   "summary": "A policy time window with only one of 'Time from'/'Time to' filled is discarded without any message; the policy is saved applying at all hours.",
+   "severity": "medium",
+   "controls": [
+    "CONTROL-9DEE3E715FCC",
+    "CONTROL-A1F9517A114F",
+    "CONTROL-010FF78B3568"
+   ],
+   "evidence": "trust-module.tsx l.~394 `if (timeStart && timeEnd) {...}` with no else/toast. Probe: submitting name 'x' with timeStart '22:00' only called savePolicyAction with conditions {} and raised no toast."
+  },
+  {
+   "summary": "The New Delegation form's expiry field is labelled \"· expires\": it reuses the list-row fragment key `trust.expires` as a field label.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-5292FC7F33B4"
+   ],
+   "evidence": "trust-module.tsx l.714 `<Field label={tr('trust.expires')} required>`; en-US.json `\"trust.expires\": \"· expires\"` (the same key is used mid-sentence at l.651). Probe of the rendered form's labels: [\"From\",\"To\",\"Reason\",\"· expires\"]."
+  },
+  {
+   "summary": "A delegation's expiry is read in the device's time zone but shown in the family's zone, so a manager whose device is not in the family zone sets a different expiry than the one typed.",
+   "severity": "medium",
+   "controls": [
+    "CONTROL-5292FC7F33B4"
+   ],
+   "evidence": "trust-module.tsx l.688 `expiresAt: new Date(expiresAt).toISOString()` on a datetime-local value, while the row prints `fmtWhen(d.expires_at)` through useFormat (family zone, TIME-003). lib/time/local-input.ts fromLocalInput(value, timeZone) is the repo's helper for this and is used by behavior-module and security-module. With the family zone UTC, '2027-01-05T09:30' is sent as 00:30Z under TZ=Asia/Tokyo and 17:30Z under TZ=America/Los_Angeles."
+  },
+  {
+   "summary": "Hardcoded English in a translated console: the 'To' field label, the 'Revoke' and banner 'End' button texts, the permissions legend ('allowed', 'blocked', '(tap to change)'), the policy condition summary ('when', 'under', 'AI ≥ …% sure', 'between', 'always'), the raw capability identifier on a policy row, the raw status in 'Recently decided', and the audit fallback `${capability} · ${domain}`.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-62D6F20B9CA6",
+    "CONTROL-6AF2D3AB3042",
+    "CONTROL-6B036B86079D"
+   ],
+   "evidence": "trust-module.tsx l.699 `<Field label=\"To\">`, l.655 `'Revoke'`, l.881 `'End'`, l.606-609, conditionSummary l.~362-371 and l.349 `when {conditionSummary(...)}`, l.340 `{p.capability}`, l.263 `{a.status}`, l.830."
+  },
+  {
+   "summary": "Permission-matrix cells have no accessible name that says what they change: each is an icon (or the text '~') with only a `title` giving the state, so the 32 buttons are named 'Role default: allow' etc., and a needs-approval cell is named '~'. Selected/pressed state on the member chips, domain chips and tabs is conveyed by colour class only (no aria-pressed/aria-selected), although aria-pressed is used in 36 other component files.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-ADB2C03AB740",
+    "CONTROL-9497AD78C8B1",
+    "CONTROL-F270257ACFDD",
+    "CONTROL-ADD56CC31171",
+    "CONTROL-3800BD4264D6"
+   ],
+   "evidence": "trust-module.tsx l.582-595 (button with `title` only; content `'~'` for default-approval), l.555, l.705, l.794, l.147. Probe: Kim/medical/edit cell = {title:'Role default: needs approval', text:'~', aria-label:null, aria-pressed:null}."
+  }
+ ]
+}

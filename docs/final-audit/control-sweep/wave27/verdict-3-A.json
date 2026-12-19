@@ -1,0 +1,4 @@
+{
+  "CONTROL-E83F6F1990BD": {"verdict": "sound", "reason": "The test clicks the real tab buttons rendered inside AssistantWorkspace's lg:hidden switcher, checks onPaneChange gets each pane, and after re-rendering checks that the matching tabpanel is un-hidden, the others are hidden and aria-selected has moved, so it would fail if the switcher or its hidden wiring broke."},
+  "CONTROL-ACB84FF39899": {"verdict": "sound", "reason": "The test checks Mark seen is absent at newCount 0, clicks the real button at newCount 3, and checks markSearchSeenAction was called once with this alert's id, router.refresh ran once and no error toast appeared (sibling tests cover failure and in-flight disabling), which matches the component's correct behaviour."}
+}

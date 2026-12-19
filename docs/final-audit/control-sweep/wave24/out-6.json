@@ -1,0 +1,7 @@
+{"file":"components/app/ai-orb.tsx","test":"tests/the-ai-orb-opens-the-assistant-as-a-page-on-desktop-and-as-a-closable-sheet-on-mobile.test.ts","tests_passed":6,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-FA80466161D6","status":"covered","it":"CONTROL-FA80466161D6 the orb button is named, advertises a dialog, routes to the assistant page on desktop and opens the sheet on mobile","note":"Now at line 52. Asserts aria-label, aria-haspopup, aria-expanded false/true, router.push('/dashboard/assistant') on desktop, sheet with AI assistant dialog + assistant module on mobile."},
+{"id":"CONTROL-544E73099B15","status":"covered","it":"CONTROL-544E73099B15 tapping the dimmed backdrop (Close assistant) closes the sheet","note":"Now at line 68. Backdrop button inside the dialog; clicking it removes the dialog and resets aria-expanded."},
+{"id":"CONTROL-329F0677061C","status":"covered","it":"CONTROL-329F0677061C the sheet's own Close button closes the sheet","note":"Now at line 78. Distinct from the backdrop; clicking it removes the dialog."}
+],
+"defects":[]}

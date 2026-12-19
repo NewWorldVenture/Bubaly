@@ -1,0 +1,45 @@
+{
+ "file": "components/auth/kid-login-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FE8754BB2A3F",
+   "desc": "form at line 41",
+   "then": "      <p className=\"mt-1 text-center text-sm text-muted\">{t('kidLogin.enterYourUsernameAndPinNo')}</p>\n\n      <form onSubmit={onSubmit} className=\"mt-6 space-y-4\" noValidate>\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{t('kidLogin.username')}</span>\n          <input"
+  },
+  {
+   "id": "CONTROL-3EC0584FBC22",
+   "desc": "label at line 42",
+   "then": "\n      <form onSubmit={onSubmit} className=\"mt-6 space-y-4\" noValidate>\n        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{t('kidLogin.username')}</span>\n          <input\n            value={username}"
+  },
+  {
+   "id": "CONTROL-9A68A4B158A1",
+   "desc": "input at line 44",
+   "then": "        <label className=\"block\">\n          <span className=\"mb-1 block text-sm font-medium\">{t('kidLogin.username')}</span>\n          <input\n            value={username}\n            onChange={(e) => setUsername(e.target.value)}\n            autoFocus autoCapitalize=\"none\" autoCorrect=\"off\" spellCheck={false}"
+  },
+  {
+   "id": "CONTROL-D9CDEDCFC232",
+   "desc": "label at line 53",
+   "then": "        </label>\n        <div className=\"block\">\n          <label htmlFor=\"kid-login-pin\" className=\"mb-1 block text-sm font-medium\">{t('kidLogin.4DigitPin')}</label>\n          <div className=\"relative\">\n            <input\n              id=\"kid-login-pin\""
+  },
+  {
+   "id": "CONTROL-9AEAEC38420B",
+   "desc": "input at line 55",
+   "then": "          <label htmlFor=\"kid-login-pin\" className=\"mb-1 block text-sm font-medium\">{t('kidLogin.4DigitPin')}</label>\n          <div className=\"relative\">\n            <input\n              id=\"kid-login-pin\"\n              value={pin}\n              onChange={(e) => setPin(normalizePin(e.target.value))}"
+  },
+  {
+   "id": "CONTROL-5D018402685E",
+   "desc": "button at line 62",
+   "then": "              className=\"h-12 w-full rounded-xl border border-border bg-bg px-12 text-center text-lg tracking-[0.5em] focus-visible:focus-ring\"\n            />\n            <button type=\"button\" onClick={() => setShowPin((v) => !v)} aria-label={showPin ? 'Hide PIN' : 'Show PIN'}\n              className=\"focus-visible:focus-ring absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg\">\n              {showPin ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n            </button>"
+  },
+  {
+   "id": "CONTROL-1EDC198FFBCD",
+   "desc": "Button at line 68",
+   "then": "          </div>\n        </div>\n        <Button type=\"submit\" disabled={loading || username.trim().length < 3 || pin.length !== 4} className=\"w-full\">\n          {loading ? <Loader2 className=\"mr-1 h-4 w-4 animate-spin\" /> : null} {t('kidLogin.signIn')}\n        </Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-7946F49E959D",
+   "desc": "Link at line 75",
+   "then": "      <p className=\"mt-5 text-center text-sm text-muted\">\n        Grown-up?{' '}\n        <Link href=\"/login\" className=\"font-medium text-brand-text hover:underline\">{t('kidLogin.signInHere')}</Link>\n      </p>\n    </div>\n  );"
+  }
+ ]
+}

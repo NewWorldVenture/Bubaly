@@ -1,0 +1,365 @@
+{
+ "CONTROL-3A7E2D9BAB80": {
+  "verdict": "sound"
+ },
+ "CONTROL-C6B72D6F4C09": {
+  "verdict": "sound"
+ },
+ "CONTROL-D7B40D873503": {
+  "verdict": "sound"
+ },
+ "CONTROL-62EBF681785D": {
+  "verdict": "sound"
+ },
+ "CONTROL-E84B387FEA0B": {
+  "verdict": "sound"
+ },
+ "CONTROL-7C4C86D67BF0": {
+  "verdict": "sound"
+ },
+ "CONTROL-0F5026952AEF": {
+  "verdict": "sound"
+ },
+ "CONTROL-C4FAEAD2732D": {
+  "verdict": "sound"
+ },
+ "CONTROL-D02C2FE8DE42": {
+  "verdict": "sound"
+ },
+ "CONTROL-43BAF8529275": {
+  "verdict": "sound"
+ },
+ "CONTROL-B3616AAE845A": {
+  "verdict": "sound"
+ },
+ "CONTROL-6D870B5EBC5F": {
+  "verdict": "concern",
+  "reason": "the toggle and its save are well asserted, but 'without opening the recipe' is vacuous: the harness click never bubbles to the card and passes a no-op stopPropagation, so removing e.stopPropagation() would stay green"
+ },
+ "CONTROL-CFDE0EF2FB0C": {
+  "verdict": "sound"
+ },
+ "CONTROL-CFFEC35313B1": {
+  "verdict": "sound"
+ },
+ "CONTROL-2CCCA180B5CA": {
+  "verdict": "sound"
+ },
+ "CONTROL-615391F72BC8": {
+  "verdict": "sound"
+ },
+ "CONTROL-FF8329575011": {
+  "verdict": "sound"
+ },
+ "CONTROL-8130EBF7A6B6": {
+  "verdict": "sound"
+ },
+ "CONTROL-712F7C79BCBA": {
+  "verdict": "concern",
+  "reason": "href/target/rel are asserted for a web address, but for a javascript: source the it pins a still-visible 'View original' anchor with no href (a dead control) as the correct behaviour rather than the link being hidden"
+ },
+ "CONTROL-AEE115ADC5A8": {
+  "verdict": "concern",
+  "reason": "the ExternalLink icon is never located or asserted; the it would pass unchanged if the icon were removed"
+ },
+ "CONTROL-9A162F80500F": {
+  "verdict": "sound"
+ },
+ "CONTROL-D9CCB2702839": {
+  "verdict": "sound"
+ },
+ "CONTROL-34D2CCCA6D38": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5E983178F3E": {
+  "verdict": "sound"
+ },
+ "CONTROL-6AD69EA85D70": {
+  "verdict": "sound"
+ },
+ "CONTROL-453EB2B68DAF": {
+  "verdict": "sound"
+ },
+ "CONTROL-6F05CEC91994": {
+  "verdict": "sound"
+ },
+ "CONTROL-2DDB25E1C5EE": {
+  "verdict": "sound"
+ },
+ "CONTROL-FD90C09E5634": {
+  "verdict": "sound"
+ },
+ "CONTROL-DE2341830C20": {
+  "verdict": "sound"
+ },
+ "CONTROL-ED74434909C4": {
+  "verdict": "sound"
+ },
+ "CONTROL-503D99A5DCD1": {
+  "verdict": "sound"
+ },
+ "CONTROL-AFF2C7388349": {
+  "verdict": "sound"
+ },
+ "CONTROL-07803EC2444C": {
+  "verdict": "sound"
+ },
+ "CONTROL-FBDFF942361D": {
+  "verdict": "sound"
+ },
+ "CONTROL-2C926B77B72D": {
+  "verdict": "sound"
+ },
+ "CONTROL-8C37153431F0": {
+  "verdict": "sound"
+ },
+ "CONTROL-952A4B2B9EE0": {
+  "verdict": "sound"
+ },
+ "CONTROL-043C612D4B04": {
+  "verdict": "sound"
+ },
+ "CONTROL-4E55F33F0393": {
+  "verdict": "concern",
+  "reason": "Cuisine input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks up the cuisine field)"
+ },
+ "CONTROL-7F9B275E79C6": {
+  "verdict": "sound"
+ },
+ "CONTROL-2EC1C988D54F": {
+  "verdict": "sound"
+ },
+ "CONTROL-341F9F14819E": {
+  "verdict": "sound"
+ },
+ "CONTROL-401FAC6F466D": {
+  "verdict": "sound"
+ },
+ "CONTROL-77CCA63C9796": {
+  "verdict": "sound"
+ },
+ "CONTROL-35B683DE5FEC": {
+  "verdict": "sound"
+ },
+ "CONTROL-D87DBBFCEB54": {
+  "verdict": "sound"
+ },
+ "CONTROL-97E4C2189790": {
+  "verdict": "sound"
+ },
+ "CONTROL-9E4E9F57E7EF": {
+  "verdict": "sound"
+ },
+ "CONTROL-FEBBD38BF539": {
+  "verdict": "sound"
+ },
+ "CONTROL-DF746F946A07": {
+  "verdict": "sound"
+ },
+ "CONTROL-41A38AA30EE6": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5FF4C394762": {
+  "verdict": "sound"
+ },
+ "CONTROL-0B565BDDBF84": {
+  "verdict": "sound"
+ },
+ "CONTROL-FE1B75468ACE": {
+  "verdict": "sound"
+ },
+ "CONTROL-71FD1FF30CCF": {
+  "verdict": "sound"
+ },
+ "CONTROL-5906DC1417A4": {
+  "verdict": "sound"
+ },
+ "CONTROL-4D7F65324E8E": {
+  "verdict": "sound"
+ },
+ "CONTROL-F08ED53E3789": {
+  "verdict": "sound"
+ },
+ "CONTROL-5EE73F7CC308": {
+  "verdict": "sound"
+ },
+ "CONTROL-5B17D6741BE3": {
+  "verdict": "sound"
+ },
+ "CONTROL-5DC4D48D6FBC": {
+  "verdict": "sound"
+ },
+ "CONTROL-EC3C5184D344": {
+  "verdict": "sound"
+ },
+ "CONTROL-F14F4DB7D823": {
+  "verdict": "sound"
+ },
+ "CONTROL-0F1DE6210615": {
+  "verdict": "sound"
+ },
+ "CONTROL-43C5A3AB1026": {
+  "verdict": "sound"
+ },
+ "CONTROL-34C8F3CF0D02": {
+  "verdict": "sound"
+ },
+ "CONTROL-5EE1F1A3B879": {
+  "verdict": "sound"
+ },
+ "CONTROL-3A435347FBD4": {
+  "verdict": "sound"
+ },
+ "CONTROL-C49E24E0DE74": {
+  "verdict": "sound"
+ },
+ "CONTROL-178A7B9DF091": {
+  "verdict": "sound"
+ },
+ "CONTROL-7DC568B0D334": {
+  "verdict": "sound"
+ },
+ "CONTROL-37BAE2BA725C": {
+  "verdict": "sound"
+ },
+ "CONTROL-AB8ECA7F473E": {
+  "verdict": "sound"
+ },
+ "CONTROL-59A73ADFEF44": {
+  "verdict": "sound"
+ },
+ "CONTROL-F196E58957F3": {
+  "verdict": "sound"
+ },
+ "CONTROL-D573AA1F7EBF": {
+  "verdict": "sound"
+ },
+ "CONTROL-E273AB32BBDE": {
+  "verdict": "sound"
+ },
+ "CONTROL-8D39319835C3": {
+  "verdict": "sound"
+ },
+ "CONTROL-09185A0E0037": {
+  "verdict": "concern",
+  "reason": "zone-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+ },
+ "CONTROL-1BFD5F4C7FF3": {
+  "verdict": "sound"
+ },
+ "CONTROL-8EC8B01419AD": {
+  "verdict": "sound"
+ },
+ "CONTROL-6E30225C241E": {
+  "verdict": "concern",
+  "reason": "zone Room input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element"
+ },
+ "CONTROL-A5A3B9B4BCB4": {
+  "verdict": "sound"
+ },
+ "CONTROL-274B54BED6F1": {
+  "verdict": "sound"
+ },
+ "CONTROL-F7C1E0E0FD40": {
+  "verdict": "concern",
+  "reason": "zone target_state input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element"
+ },
+ "CONTROL-9A824F5D2938": {
+  "verdict": "concern",
+  "reason": "zone-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+ },
+ "CONTROL-B9E0DA16338E": {
+  "verdict": "sound"
+ },
+ "CONTROL-9F6521A3FCE5": {
+  "verdict": "sound"
+ },
+ "CONTROL-26FB9E7F3EC1": {
+  "verdict": "concern",
+  "reason": "mission-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+ },
+ "CONTROL-4B0CFFD4E184": {
+  "verdict": "sound"
+ },
+ "CONTROL-1547F7CA4E95": {
+  "verdict": "sound"
+ },
+ "CONTROL-728AFA154F83": {
+  "verdict": "concern",
+  "reason": "mission Title input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-mission and template-chip its bind the element"
+ },
+ "CONTROL-0E8C6C6ED391": {
+  "verdict": "sound"
+ },
+ "CONTROL-2EF46683C217": {
+  "verdict": "sound"
+ },
+ "CONTROL-6D1145974258": {
+  "verdict": "sound"
+ },
+ "CONTROL-510BBB00D77B": {
+  "verdict": "sound"
+ },
+ "CONTROL-693C3940452D": {
+  "verdict": "concern",
+  "reason": "mission-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+ },
+ "CONTROL-6B90FF596BAE": {
+  "verdict": "sound"
+ },
+ "CONTROL-70DB1454BFA0": {
+  "verdict": "sound"
+ },
+ "CONTROL-98DF5AFD9BE2": {
+  "verdict": "concern",
+  "reason": "finish-mission Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+ },
+ "CONTROL-62796A88661F": {
+  "verdict": "sound"
+ },
+ "CONTROL-1E9C8100202A": {
+  "verdict": "sound"
+ },
+ "CONTROL-8E21F3170547": {
+  "verdict": "sound"
+ },
+ "CONTROL-277FF84428E0": {
+  "verdict": "concern",
+  "reason": "finish-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+ },
+ "CONTROL-8CC25C084A64": {
+  "verdict": "sound"
+ },
+ "CONTROL-B7E9EF45A024": {
+  "verdict": "sound"
+ },
+ "CONTROL-4F426BEDCEF8": {
+  "verdict": "concern",
+  "reason": "log-a-session Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail"
+ },
+ "CONTROL-27B55EFB1CB8": {
+  "verdict": "sound"
+ },
+ "CONTROL-BC934243447D": {
+  "verdict": "sound"
+ },
+ "CONTROL-6D5493D75FF9": {
+  "verdict": "sound"
+ },
+ "CONTROL-C48B930491A1": {
+  "verdict": "sound"
+ },
+ "CONTROL-6E65B3C84075": {
+  "verdict": "sound"
+ },
+ "CONTROL-A2F8C371DD6C": {
+  "verdict": "concern",
+  "reason": "session-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up)"
+ },
+ "CONTROL-B20DC72728A1": {
+  "verdict": "sound"
+ },
+ "CONTROL-17B91DDDC468": {
+  "verdict": "sound"
+ }
+}

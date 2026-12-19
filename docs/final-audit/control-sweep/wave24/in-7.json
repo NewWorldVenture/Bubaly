@@ -1,0 +1,20 @@
+{
+ "file": "components/app/account-closed-gate.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8B2791C0CF81",
+   "desc": "Button at line 41",
+   "then": "          {t('accountClosedGate.everythingIsSafeWeHaventDeleted')}\n        </p>\n        <Button onClick={reopen} disabled={busy} aria-busy={busy} className=\"mt-6 w-full gap-1.5\">\n          <RotateCcw className=\"h-4 w-4\" /> {busy ? 'Reopening\u2026' : 'Reopen my account'}\n        </Button>\n        {/* POST, because /auth/signout only accepts POST \u2014 as a link this was a"
+  },
+  {
+   "id": "CONTROL-53D2BB673FA2",
+   "desc": "form at line 46",
+   "then": "        {/* POST, because /auth/signout only accepts POST \u2014 as a link this was a\n            405 and the gate had no working way to sign out. */}\n        <form action=\"/auth/signout\" method=\"post\" className=\"mt-4\">\n          <button type=\"submit\" className=\"text-sm text-muted hover:text-fg\">{t('accountClosedGate.logOut')}</button>\n        </form>\n      </div>"
+  },
+  {
+   "id": "CONTROL-C4DCD2804779",
+   "desc": "button at line 47",
+   "then": "            405 and the gate had no working way to sign out. */}\n        <form action=\"/auth/signout\" method=\"post\" className=\"mt-4\">\n          <button type=\"submit\" className=\"text-sm text-muted hover:text-fg\">{t('accountClosedGate.logOut')}</button>\n        </form>\n      </div>\n    </div>"
+  }
+ ]
+}

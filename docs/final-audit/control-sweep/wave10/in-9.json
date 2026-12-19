@@ -1,0 +1,75 @@
+{
+ "file": "components/modules/security-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-163FECDE1039",
+   "desc": "ErrorState at line 90",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('securityModule.couldNotLoadSecurityEvents')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-2454F96047A9",
+   "desc": "Button at line 96",
+   "then": "      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <h3 className=\"flex items-center gap-2 text-base font-semibold\"><ShieldAlert className=\"h-4 w-4 text-brand-text\" /> {tr('security.securityAlerts')}</h3>\n        <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {tr('security.logEvent')}</Button>\n      </div>\n\n      <div className={`flex items-center gap-3 rounded-2xl border p-4 ${stats.allClear ? 'border-success/30 bg-success/5' : 'border-amber-500/30 bg-amber-500/5'}`}>"
+  },
+  {
+   "id": "CONTROL-ECC2823BF771",
+   "desc": "button at line 136",
+   "then": "      <div className=\"tab-bar\">\n        {(['all', 'open', 'resolved'] as const).map(t => (\n          <button key={t} onClick={() => setTab(t)}\n            className={`tab-item capitalize ${tab === t ? 'tab-item-active' : 'tab-item-inactive'}`}>\n            {t}{t === 'open' && stats.open > 0 ? ` (${stats.open})` : ''}\n          </button>"
+  },
+  {
+   "id": "CONTROL-33CF7A6B982D",
+   "desc": "button at line 158",
+   "then": "                </div>\n                <div className=\"flex shrink-0 items-center gap-2\">\n                  <button onClick={() => toggleResolved(ev)} className=\"text-muted hover:text-fg\" title={ev.resolved ? 'Reopen' : 'Resolve'}>{ev.resolved ? <RotateCcw className=\"h-4 w-4\" /> : <Check className=\"h-4 w-4\" />}</button>\n                  <button onClick={() => remove(ev.id)} className=\"text-muted hover:text-danger\" aria-label={tr('security.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              </div>"
+  },
+  {
+   "id": "CONTROL-359B0000228B",
+   "desc": "button at line 159",
+   "then": "                <div className=\"flex shrink-0 items-center gap-2\">\n                  <button onClick={() => toggleResolved(ev)} className=\"text-muted hover:text-fg\" title={ev.resolved ? 'Reopen' : 'Resolve'}>{ev.resolved ? <RotateCcw className=\"h-4 w-4\" /> : <Check className=\"h-4 w-4\" />}</button>\n                  <button onClick={() => remove(ev.id)} className=\"text-muted hover:text-danger\" aria-label={tr('security.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              </div>\n            );"
+  },
+  {
+   "id": "CONTROL-D7020210E2B6",
+   "desc": "Modal at line 168",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('security.logSecurityEvent')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('security.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{SECURITY_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-CA35412BB6C4",
+   "desc": "form at line 169",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('security.logSecurityEvent')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('security.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{SECURITY_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</Select>}</Field>\n              <Field label={tr('security.severity')}>{(id) => <Select id={id} value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value })}>{SECURITY_SEVERITIES.map((s) => <option key={s} value={s}>{severityMeta(s).label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-5BEFD29EB94A",
+   "desc": "Select at line 171",
+   "then": "          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('security.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{SECURITY_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</Select>}</Field>\n              <Field label={tr('security.severity')}>{(id) => <Select id={id} value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value })}>{SECURITY_SEVERITIES.map((s) => <option key={s} value={s}>{severityMeta(s).label}</option>)}</Select>}</Field>\n            </div>\n            <Field label={tr('security.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('security.frontDoorOpenedAt2am')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-2AB77D125FD9",
+   "desc": "Select at line 172",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('security.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{SECURITY_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</Select>}</Field>\n              <Field label={tr('security.severity')}>{(id) => <Select id={id} value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value })}>{SECURITY_SEVERITIES.map((s) => <option key={s} value={s}>{severityMeta(s).label}</option>)}</Select>}</Field>\n            </div>\n            <Field label={tr('security.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('security.frontDoorOpenedAt2am')} />}</Field>\n            <Field label={tr('security.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-DF6FFE96CEAB",
+   "desc": "Input at line 174",
+   "then": "              <Field label={tr('security.severity')}>{(id) => <Select id={id} value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value })}>{SECURITY_SEVERITIES.map((s) => <option key={s} value={s}>{severityMeta(s).label}</option>)}</Select>}</Field>\n            </div>\n            <Field label={tr('security.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('security.frontDoorOpenedAt2am')} />}</Field>\n            <Field label={tr('security.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}</Field>\n            <Field label={tr('security.detail')}>{(id) => <Textarea id={id} value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-7DCB7A679A75",
+   "desc": "Input at line 175",
+   "then": "            </div>\n            <Field label={tr('security.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('security.frontDoorOpenedAt2am')} />}</Field>\n            <Field label={tr('security.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}</Field>\n            <Field label={tr('security.detail')}>{(id) => <Textarea id={id} value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('security.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-207F4869D191",
+   "desc": "Textarea at line 176",
+   "then": "            <Field label={tr('security.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('security.frontDoorOpenedAt2am')} />}</Field>\n            <Field label={tr('security.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}</Field>\n            <Field label={tr('security.detail')}>{(id) => <Textarea id={id} value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('security.cancel')}</Button>\n              <Button type=\"submit\">{tr('security.logIt')}</Button>"
+  },
+  {
+   "id": "CONTROL-CFA84C530948",
+   "desc": "Button at line 178",
+   "then": "            <Field label={tr('security.detail')}>{(id) => <Textarea id={id} value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('security.cancel')}</Button>\n              <Button type=\"submit\">{tr('security.logIt')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-0A78C0ADCAFE",
+   "desc": "Button at line 179",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('security.cancel')}</Button>\n              <Button type=\"submit\">{tr('security.logIt')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

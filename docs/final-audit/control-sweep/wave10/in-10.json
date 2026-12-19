@@ -1,0 +1,75 @@
+{
+ "file": "components/modules/front-desk-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1901DA0E53DA",
+   "desc": "Link at line 217",
+   "then": "            action={\n              <div className=\"flex items-center gap-2\">\n                <Link href=\"/dashboard/contact-center\"\n                  className=\"flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-xs font-semibold text-muted hover:text-fg hover:bg-elevated transition\">\n                  <SettingsIcon className=\"h-3.5 w-3.5\" /> {tr('frontDesk.manageNumberAndAddress')}\n                </Link>"
+  },
+  {
+   "id": "CONTROL-7F715D958AD5",
+   "desc": "Link at line 255",
+   "then": "                </p>\n              </div>\n              <Link href=\"/dashboard/contact-center\"\n                className={cn('flex-shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition',\n                  numberLive ? 'bg-green-500/15 text-green-400 hover:bg-green-500/25' : 'bg-amber-500/15 text-amber-400 hover:bg-amber-500/25')}>\n                {tr('frontDesk.manage')}"
+  },
+  {
+   "id": "CONTROL-A488E20E90F4",
+   "desc": "Link at line 319",
+   "then": "              </div>\n            )}\n            <Link href=\"/dashboard/inbox\"\n              className=\"flex items-center justify-between border-t border-border px-4 py-2.5 text-xs font-semibold text-brand-text transition hover:bg-surface/60\">\n              {tr('frontDesk.seeTheWholeHouseholdInbox')}\n              <ArrowRight className=\"h-3.5 w-3.5\" />"
+  },
+  {
+   "id": "CONTROL-4EE8927031AC",
+   "desc": "Link at line 327",
+   "then": "\n          {/* Outbound counterpart: Bubaly places calls FOR the family. */}\n          <Link href=\"/dashboard/concierge-calls\"\n            className=\"mb-4 flex items-center gap-3 rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/10 to-transparent p-4 transition hover:border-brand/40\">\n            <div className=\"grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-brand/15\">\n              <PhoneOutgoing className=\"h-5 w-5 text-brand-text\" />"
+  },
+  {
+   "id": "CONTROL-B213FEB8A9B5",
+   "desc": "Link at line 342",
+   "then": "\n          {/* The paper side of the front desk: slips, forms, flyers, bills. */}\n          <Link href=\"/dashboard/paperwork\"\n            className=\"mb-4 flex items-center gap-3 rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/10 to-transparent p-4 transition hover:border-brand/40\">\n            <div className=\"grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-brand/15\">\n              <FileText className=\"h-5 w-5 text-brand-text\" />"
+  },
+  {
+   "id": "CONTROL-CC76E51629B7",
+   "desc": "button at line 385",
+   "then": "          {/* The frozen half: what someone typed into the old call log before\n              the family had a number. Readable, never written. */}\n          <button type=\"button\" onClick={() => setShowHistory(v => !v)}\n            className=\"mt-2 flex w-full items-center gap-2 rounded-xl border border-border bg-surface/40 px-4 py-3 text-left transition hover:bg-surface/60\">\n            <Clock className=\"h-4 w-4 flex-shrink-0 text-muted\" />\n            <span className=\"min-w-0 flex-1\">"
+  },
+  {
+   "id": "CONTROL-2ABCAADB94FE",
+   "desc": "ErrorState at line 399",
+   "then": "          {showHistory && loading && <div className=\"mt-4\"><SkeletonList /></div>}\n          {showHistory && !loading && error && (\n            <div className=\"mt-4\"><ErrorState message={error} onRetry={refresh} /></div>\n          )}\n\n          {/* Search + tabs */}"
+  },
+  {
+   "id": "CONTROL-942F1766944F",
+   "desc": "input at line 408",
+   "then": "            <div className=\"relative\">\n              <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted pointer-events-none\" />\n              <input value={search} inputMode=\"search\" enterKeyHint=\"search\" onChange={e => setSearch(e.target.value)}\n                placeholder={tr('frontDesk.searchCallsNumbersSummaries')}\n                className=\"w-full rounded-xl border border-border bg-surface/60 py-2.5 pl-9 pr-4 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30\" />\n              {search && ("
+  },
+  {
+   "id": "CONTROL-6F03D8092B77",
+   "desc": "button at line 412",
+   "then": "                className=\"w-full rounded-xl border border-border bg-surface/60 py-2.5 pl-9 pr-4 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30\" />\n              {search && (\n                <button onClick={() => setSearch('')} className=\"absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg\">\n                  <X className=\"h-4 w-4\" />\n                </button>\n              )}"
+  },
+  {
+   "id": "CONTROL-90A5FA797200",
+   "desc": "button at line 419",
+   "then": "            <div className=\"tab-bar overflow-x-auto no-scrollbar\">\n              {TABS.map(t => (\n                <button key={t.key} onClick={() => setFilterTab(t.key)}\n                  className={cn('tab-item whitespace-nowrap', filterTab === t.key ? 'tab-item-active' : 'tab-item-inactive')}>\n                  {tr(t.labelKey)}\n                </button>"
+  },
+  {
+   "id": "CONTROL-9914894B612C",
+   "desc": "button at line 444",
+   "then": "                  const isSelected = selected?.id === call.id;\n                  return (\n                    <button key={call.id} onClick={() => openDetail(call)}\n                      className={cn('group w-full flex items-center gap-3 px-4 py-3.5 text-left transition hover:bg-surface/60',\n                        isSelected && 'bg-brand/5 border-l-2 border-brand')}>\n                      <div className={cn('flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl', st.color)}>"
+  },
+  {
+   "id": "CONTROL-92F3FEDF6C96",
+   "desc": "CallDetail at line 485",
+   "then": "      {selected && (\n        <div className=\"fixed inset-0 z-50 bg-background flex flex-col pt-[var(--safe-top)] pb-[var(--safe-bottom)] pl-[var(--safe-left)] pr-[var(--safe-right)] lg:pt-0 lg:pb-0 lg:pl-0 lg:pr-0 lg:static lg:inset-auto lg:z-auto lg:w-[400px] lg:rounded-2xl lg:border lg:border-border lg:bg-surface/30 lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto lg:self-start lg:sticky lg:top-4\">\n          <CallDetail call={selected} familyId={familyId} userId={userId} onClose={() => setSelected(null)} />\n        </div>\n      )}\n"
+  },
+  {
+   "id": "CONTROL-2F44DFF31DD6",
+   "desc": "button at line 577",
+   "then": "    <div className=\"flex flex-col h-full\">\n      <div className=\"flex items-center gap-3 border-b border-border px-4 py-3 flex-shrink-0\">\n        <button onClick={onClose} aria-label={tr('frontDesk.back')} className=\"rounded-lg p-1.5 hover:bg-surface/60 transition text-muted hover:text-fg\">\n          <ArrowLeft className=\"h-4 w-4\" />\n        </button>\n        <div className={cn('grid h-9 w-9 place-items-center rounded-xl flex-shrink-0', st.color)}>"
+  },
+  {
+   "id": "CONTROL-2C7CEB567A30",
+   "desc": "button at line 639",
+   "then": "                    <span className=\"h-1.5 w-1.5 rounded-full bg-amber-400 flex-shrink-0\" />\n                    <span className=\"flex-1 text-xs text-fg/90\">{a}</span>\n                    <button onClick={() => addReminder(a, i)} disabled={added || busyItem !== null}\n                      className={cn('flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-semibold transition flex-shrink-0',\n                        added ? 'text-green-400' : 'bg-amber-500/15 text-amber-400 hover:bg-amber-500/25')}>\n                      {added ? <><Check className=\"h-3 w-3\" /> {tr('frontDesk.added')}</>"
+  }
+ ]
+}

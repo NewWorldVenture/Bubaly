@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/screen-time-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-58D478B29193",
+   "desc": "ErrorState at line 102",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('screenTimeModule.couldNotLoadScreenTime')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-EEE3B56E17B5",
+   "desc": "Button at line 110",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"screen_time\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {t('screenTime.logTime')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-BF774EF349F1",
+   "desc": "button at line 131",
+   "then": "                <Avatar name={m?.display_name ?? 'Member'} size={28} />\n                <p className=\"font-semibold\">{m?.display_name ?? 'Member'}</p>\n                <button onClick={() => setLimitFor({ memberId: mid, minutes: String(limit || 120) })} className=\"ml-auto text-muted hover:text-fg\" title={t('screenTime.setDailyLimit')}>\n                  <Settings2 className=\"h-4 w-4\" />\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-2FA13722D792",
+   "desc": "button at line 187",
+   "then": "                <p className=\"mt-0.5 text-[11px] text-muted\">{fmtDate(e.entry_date)}</p>\n              </div>\n              <button onClick={() => remove(e.id)} className=\"text-muted hover:text-danger\" aria-label={t('screenTime.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n            </div>\n          );\n        })}"
+  },
+  {
+   "id": "CONTROL-01C9BCE2F140",
+   "desc": "Modal at line 194",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit screen time' : 'Log screen time'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('screenTime.child')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-D265E2D90A4B",
+   "desc": "form at line 195",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit screen time' : 'Log screen time'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('screenTime.child')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>"
+  },
+  {
+   "id": "CONTROL-6E7A808C6EE4",
+   "desc": "Select at line 198",
+   "then": "            <Field label={t('screenTime.child')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>\n                  <option value=\"\">{t('screenTime.select')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-6722760CB037",
+   "desc": "Input at line 205",
+   "then": "            </Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('screenTime.date')}>{(id) => <Input id={id} type=\"date\" value={form.entry_date} onChange={(ev) => setForm({ ...form, entry_date: ev.target.value })} />}</Field>\n              <Field label={t('screenTime.minutes')}>{(id) => <Input id={id} type=\"number\" min=\"0\" max=\"1440\" value={form.minutes} onChange={(ev) => setForm({ ...form, minutes: ev.target.value })} />}</Field>\n            </div>\n            <Field label={t('screenTime.category')}>"
+  },
+  {
+   "id": "CONTROL-6FC5151F5F52",
+   "desc": "Input at line 206",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('screenTime.date')}>{(id) => <Input id={id} type=\"date\" value={form.entry_date} onChange={(ev) => setForm({ ...form, entry_date: ev.target.value })} />}</Field>\n              <Field label={t('screenTime.minutes')}>{(id) => <Input id={id} type=\"number\" min=\"0\" max=\"1440\" value={form.minutes} onChange={(ev) => setForm({ ...form, minutes: ev.target.value })} />}</Field>\n            </div>\n            <Field label={t('screenTime.category')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-DD1B26460648",
+   "desc": "Select at line 210",
+   "then": "            <Field label={t('screenTime.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(ev) => setForm({ ...form, category: ev.target.value })}>\n                  {SCREEN_CATEGORIES.map((c) => <option key={c} value={c}>{categoryMeta(c).label}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-6E13D5FA69DD",
+   "desc": "Input at line 215",
+   "then": "              )}\n            </Field>\n            <Field label={t('screenTime.deviceOptional')}>{(id) => <Input id={id} value={form.device} onChange={(ev) => setForm({ ...form, device: ev.target.value })} placeholder={t('screenTime.ipadSwitchTv')} />}</Field>\n            <Field label={t('screenTime.noteOptional')}>{(id) => <Textarea id={id} value={form.note} onChange={(ev) => setForm({ ...form, note: ev.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('screenTime.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-161DEC9B2B2A",
+   "desc": "Textarea at line 216",
+   "then": "            </Field>\n            <Field label={t('screenTime.deviceOptional')}>{(id) => <Input id={id} value={form.device} onChange={(ev) => setForm({ ...form, device: ev.target.value })} placeholder={t('screenTime.ipadSwitchTv')} />}</Field>\n            <Field label={t('screenTime.noteOptional')}>{(id) => <Textarea id={id} value={form.note} onChange={(ev) => setForm({ ...form, note: ev.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('screenTime.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Log it'}</Button>"
+  },
+  {
+   "id": "CONTROL-D9B2EC599A9C",
+   "desc": "Button at line 218",
+   "then": "            <Field label={t('screenTime.noteOptional')}>{(id) => <Textarea id={id} value={form.note} onChange={(ev) => setForm({ ...form, note: ev.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('screenTime.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Log it'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-67B9135DF687",
+   "desc": "Button at line 219",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('screenTime.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Log it'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-A3CB1939A018",
+   "desc": "Modal at line 226",
+   "then": "\n      {limitFor && (\n        <Modal open onClose={() => setLimitFor(null)} title={t('screenTime.dailyScreenTimeLimit')}>\n          <form onSubmit={saveLimit} className=\"space-y-3\">\n            <Field label={t('screenTime.dailyLimitMinutes')}>\n              {(id) => <Input id={id} type=\"number\" min=\"0\" max=\"1440\" value={limitFor.minutes} onChange={(ev) => setLimitFor({ ...limitFor, minutes: ev.target.value })} />}"
+  },
+  {
+   "id": "CONTROL-E992731DAA06",
+   "desc": "form at line 227",
+   "then": "      {limitFor && (\n        <Modal open onClose={() => setLimitFor(null)} title={t('screenTime.dailyScreenTimeLimit')}>\n          <form onSubmit={saveLimit} className=\"space-y-3\">\n            <Field label={t('screenTime.dailyLimitMinutes')}>\n              {(id) => <Input id={id} type=\"number\" min=\"0\" max=\"1440\" value={limitFor.minutes} onChange={(ev) => setLimitFor({ ...limitFor, minutes: ev.target.value })} />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-F6B871C78719",
+   "desc": "Input at line 229",
+   "then": "          <form onSubmit={saveLimit} className=\"space-y-3\">\n            <Field label={t('screenTime.dailyLimitMinutes')}>\n              {(id) => <Input id={id} type=\"number\" min=\"0\" max=\"1440\" value={limitFor.minutes} onChange={(ev) => setLimitFor({ ...limitFor, minutes: ev.target.value })} />}\n            </Field>\n            <p className=\"text-xs text-muted\">{t('screenTime.set0ToRemoveTheLimit')}</p>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-6D7095E476C5",
+   "desc": "Button at line 233",
+   "then": "            <p className=\"text-xs text-muted\">{t('screenTime.set0ToRemoveTheLimit')}</p>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setLimitFor(null)}>{t('screenTime.cancel')}</Button>\n              <Button type=\"submit\">{t('screenTime.saveLimit')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-4BDD1C919D98",
+   "desc": "Button at line 234",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setLimitFor(null)}>{t('screenTime.cancel')}</Button>\n              <Button type=\"submit\">{t('screenTime.saveLimit')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

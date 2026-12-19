@@ -1,0 +1,100 @@
+[
+ {
+  "component": "components/marketing/site-footer.tsx",
+  "test": "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-501C67E138DF",
+    "it": "CONTROL-501C67E138DF each social icon is a named link that opens the saved profile, or the brand handle, in a new tab",
+    "note": "Social <a> at current line 101; asserts aria-label per platform, admin-saved href wins, a javascript: saved value falls back to the brand handle, target=_blank, rel=me noopener noreferrer, svg-only content."
+   },
+   {
+    "id": "CONTROL-5B76E08A2C42",
+    "it": "CONTROL-5B76E08A2C42 the four link groups name every public page and point at a route that exists",
+    "note": "Group Link at current line 122; asserts all 17 labels (translated, none raw keys), hrefs and that each route's page.tsx exists."
+   },
+   {
+    "id": "CONTROL-EFD1CC233B80",
+    "it": "CONTROL-EFD1CC233B80 the legal bar Privacy link goes to the privacy policy",
+    "note": "Current line 138, inside the nav named 'Legal and privacy links'."
+   },
+   {
+    "id": "CONTROL-D389C957DAA9",
+    "it": "CONTROL-D389C957DAA9 the legal bar Terms link goes to the terms of service",
+    "note": "Current line 139."
+   },
+   {
+    "id": "CONTROL-99ABB3C6948C",
+    "it": "CONTROL-99ABB3C6948C the legal bar Acceptable Use link goes to the acceptable use policy",
+    "note": "Current line 140."
+   },
+   {
+    "id": "CONTROL-6BC497513F9A",
+    "it": "CONTROL-6BC497513F9A the legal bar Cookies link goes to the cookie policy",
+    "note": "Current line 141."
+   },
+   {
+    "id": "CONTROL-05E81AAF2142",
+    "it": "CONTROL-05E81AAF2142 Privacy choices is a button that asks the consent manager to reopen the preference centre",
+    "note": "Current line 142; real ConsentReopenLink clicked, asserts type=button, accessible name, and the bubaly:open-consent window event fires once. The preference centre opening on that event is covered by tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/scan-module.tsx",
+  "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6D545D09DF15",
+    "it": "CONTROL-6D545D09DF15 the hidden file input takes a photo or PDF and posts it to the flyer route, then lists what it found",
+    "note": "Also driven by the 5 MB refusal and route-error its. Asserts accept/capture, the POST body {data, mediaType}, the listed events and the preview."
+   },
+   {
+    "id": "CONTROL-D8AD2E635A54",
+    "it": "CONTROL-D8AD2E635A54 the drop zone opens the picker on click or Enter, scans a dropped flyer, and is shut while it reads",
+    "note": "Click and Enter open the picker (via the input ref), drop posts the PDF, and while reading it is aria-disabled, tabIndex -1 and ignores click/key/drop."
+   },
+   {
+    "id": "CONTROL-7FF55E50EF0F",
+    "it": "CONTROL-7FF55E50EF0F each found event is a pressed toggle that the person can switch off and back on",
+    "note": "aria-pressed and the selected count follow each toggle."
+   },
+   {
+    "id": "CONTROL-ECB93A7591BC",
+    "it": "CONTROL-ECB93A7591BC Add to calendar posts only the chosen events, says how many were added, and clears the list",
+    "note": "Also: disabled with none chosen; refused save and network error keep the list and toast the reason."
+   },
+   {
+    "id": "CONTROL-46DDE429CAE6",
+    "it": "CONTROL-46DDE429CAE6 the Magic Import Inbox link goes to the inbox, and steps aside while events are listed",
+    "note": "href /dashboard/inbox exists as a route."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/playbook-module.tsx",
+  "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9F4FB116EE2B",
+    "it": "the header \"Find new insights\" button asks Bubaly to learn again, spins while it learns, and shows what it found",
+    "note": "Header refresh button (now line 94). Click calls refreshPlaybookAction(), button disabled with spinning icon while pending, toast foundMany and new cards on screen; failure path in the sibling it. Its label text ('Find new insights' / 'Learning\u2026') is hard-coded English, recorded as a defect."
+   },
+   {
+    "id": "CONTROL-489A51CC359E",
+    "it": "the Knowledge Base tile is a link that opens the Knowledge Base",
+    "note": "next/link to /dashboard/knowledge (now line 105); asserted href and its visible name."
+   },
+   {
+    "id": "CONTROL-2591D5EC851C",
+    "it": "the error state's retry re-reads the suggestions and shows them once the read succeeds",
+    "note": "ErrorState onRetry=refresh (now line 120); retry re-reads, alert gone, card shown."
+   },
+   {
+    "id": "CONTROL-686F4EA6DA9B",
+    "it": "the empty state's \"Find new insights\" button learns and puts the new cards on screen",
+    "note": "Empty-state refresh button (now line 127); also the added:0 honest-message path."
+   }
+  ]
+ }
+]

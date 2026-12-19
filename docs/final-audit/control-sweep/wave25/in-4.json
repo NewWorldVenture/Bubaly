@@ -1,0 +1,15 @@
+{
+ "file": "app/global-error.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5786845C3121",
+   "desc": "button at line 63",
+   "then": "        </p>\n        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>\n          <button\n            type=\"button\"\n            onClick={() => reset()}\n            style={{"
+  },
+  {
+   "id": "CONTROL-AE6FCECBA6B5",
+   "desc": "a at line 79",
+   "then": "            {t('globalError.tryAgain')}\n          </button>\n          <a\n            href=\"/home\"\n            style={{\n              display: 'inline-block',"
+  }
+ ]
+}

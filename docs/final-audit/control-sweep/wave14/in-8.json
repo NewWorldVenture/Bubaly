@@ -1,0 +1,50 @@
+{
+ "file": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-66360399F6E8",
+   "desc": "ErrorState at line 75",
+   "then": "  if (loading) return <LoadingBlock />;\n  if (!bookings || !bookings.ok) {\n    return <ErrorState message={bookings?.error ?? t('vacationDisruption.couldNotLoadBookings')} onRetry={load} />;\n  }\n\n  const hasBookings = bookings.flights.length > 0 || bookings.lodging.length > 0;"
+  },
+  {
+   "id": "CONTROL-5D7BF8479EC0",
+   "desc": "form at line 91",
+   "then": "        <p className=\"mt-4 text-sm text-muted\">{t('vacationDisruption.noBookings')}</p>\n      ) : (\n        <form onSubmit={submit} className=\"mt-4 space-y-3\">\n          <label className=\"block text-sm\">\n            <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.whichBooking')}</span>\n            <select className={INPUT} value={choice} onChange={(e) => setChoice(e.target.value)} required>"
+  },
+  {
+   "id": "CONTROL-06BEEAD23739",
+   "desc": "label at line 92",
+   "then": "      ) : (\n        <form onSubmit={submit} className=\"mt-4 space-y-3\">\n          <label className=\"block text-sm\">\n            <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.whichBooking')}</span>\n            <select className={INPUT} value={choice} onChange={(e) => setChoice(e.target.value)} required>\n              <option value=\"\">{t('vacationDisruption.selectABooking')}</option>"
+  },
+  {
+   "id": "CONTROL-7ABDA0C5B0A3",
+   "desc": "select at line 94",
+   "then": "          <label className=\"block text-sm\">\n            <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.whichBooking')}</span>\n            <select className={INPUT} value={choice} onChange={(e) => setChoice(e.target.value)} required>\n              <option value=\"\">{t('vacationDisruption.selectABooking')}</option>\n              {bookings.flights.length > 0 && (\n                <optgroup label={t('vacationDisruption.flightsGroup')}>"
+  },
+  {
+   "id": "CONTROL-938EB28644F9",
+   "desc": "label at line 114",
+   "then": "\n          <div className=\"grid gap-3 sm:grid-cols-2\">\n            <label className=\"block text-sm\">\n              <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.whatHappened')}</span>\n              <select className={INPUT} value={outcome} onChange={(e) => setOutcome(e.target.value === 'cancelled' ? 'cancelled' : 'delayed')}>\n                <option value=\"delayed\">{t('vacationDisruption.delayed')}</option>"
+  },
+  {
+   "id": "CONTROL-3030774A223C",
+   "desc": "select at line 116",
+   "then": "            <label className=\"block text-sm\">\n              <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.whatHappened')}</span>\n              <select className={INPUT} value={outcome} onChange={(e) => setOutcome(e.target.value === 'cancelled' ? 'cancelled' : 'delayed')}>\n                <option value=\"delayed\">{t('vacationDisruption.delayed')}</option>\n                <option value=\"cancelled\">{t('vacationDisruption.cancelled')}</option>\n              </select>"
+  },
+  {
+   "id": "CONTROL-F88179FAB1A0",
+   "desc": "label at line 122",
+   "then": "            </label>\n            {outcome === 'delayed' && (\n              <label className=\"block text-sm\">\n                <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.delayMinutes')}</span>\n                <input className={INPUT} type=\"number\" min={1} step={5} value={delay} onChange={(e) => setDelay(e.target.value)} />\n              </label>"
+  },
+  {
+   "id": "CONTROL-8C4A25D415D1",
+   "desc": "input at line 124",
+   "then": "              <label className=\"block text-sm\">\n                <span className=\"mb-1 block text-xs font-medium text-muted\">{t('vacationDisruption.delayMinutes')}</span>\n                <input className={INPUT} type=\"number\" min={1} step={5} value={delay} onChange={(e) => setDelay(e.target.value)} />\n              </label>\n            )}\n          </div>"
+  },
+  {
+   "id": "CONTROL-F12CFC5984DC",
+   "desc": "Button at line 129",
+   "then": "          </div>\n\n          <Button type=\"submit\" disabled={busy || !choice}>\n            {busy ? t('vacationDisruption.working') : t('vacationDisruption.submit')}\n          </Button>\n        </form>"
+  }
+ ]
+}

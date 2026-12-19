@@ -1,0 +1,14 @@
+{"file":"app/(marketing)/f/[id]/form-renderer.tsx",
+ "test":"tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts",
+ "tests_passed":7,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-8D02D3EA91C9","status":"covered","it":"CONTROL-8D02D3EA91C9 submitting the form posts the cleaned values to the form endpoint and replaces it with the thank-you card","note":"Also covered by the refused-submission (server field errors + toast) and non-JSON/network-failure its. Asserts POST url/method/body, trimmed values, blank optionals dropped, thank-you card + success message, conversion beacon only on success."},
+  {"id":"CONTROL-0254A1A95911","status":"covered","it":"CONTROL-0254A1A95911 the Message textarea is labelled, marked required, sends what was typed and says when it is left blank","note":"Located via its real Field label (htmlFor matches id), name asserted; blank shows 'Message is required' in role=alert with no request; multi-line value reaches the endpoint."},
+  {"id":"CONTROL-1EEE738A793C","status":"covered","it":"CONTROL-1EEE738A793C each input has the type and autofill hint of its field, sends its value and flags a bad email","note":"text/email/tel/number inputs located by label; name, type and autoComplete asserted; bad email and missing required name flagged before any request; non-default values sent."},
+  {"id":"CONTROL-AC8FB13DE092","status":"covered","it":"CONTROL-AC8FB13DE092 the submit button carries the form label, is the form submit, and is disabled while the submission is in flight","note":"type=submit, accessible name from submitLabel, disabled/loading while fetch pending, re-enabled after a 503 with the server message toasted. Default 'Submit' label covered by a second it. Default label and default success message are hard-coded English (recorded, not fixed)."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English fallbacks: the submit button reads 'Submit' and the thank-you card reads 'Your submission has been received.' when the form has no configured label/message, regardless of locale.","evidence":"app/(marketing)/f/[id]/form-renderer.tsx lines 67 and 82: `successMessage ?? 'Your submission has been received.'` and `submitLabel ?? 'Submit'` bypass t(). Minor i18n only; not fixed per wave rules."}
+ ],
+ "fixed":[]
+}

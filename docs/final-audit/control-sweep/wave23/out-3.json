@@ -1,0 +1,12 @@
+{"file":"components/wallet/treasury-view.tsx",
+ "test":"tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts",
+ "tests_passed":5, "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-8BB57F473C47","status":"covered","it":"CONTROL-8BB57F473C47 the View all goals link under the goals summary goes to the goals page","note":"Now line 148. Single link named 'View all goals' -> /wallet/goals (route exists); also asserted absent when no goal is active."},
+  {"id":"CONTROL-672AC8D82127","status":"defect","it":"CONTROL-672AC8D82127 the four quick links go to allowance, goals, gift links and activity, each named","note":"Now lines 197-207. All four hrefs and routes verified. Labels 'Allowance'/'Goals'/'Gift Links'/'Activity' are hard-coded English (catalogue keys walletSubnav.* exist) and the emoji is not aria-hidden, so it is part of the accessible name. Not fixed: pure hard-coded-English / minor a11y."},
+  {"id":"CONTROL-D990A4DE826A","status":"covered","it":"CONTROL-D990A4DE826A each child row is one link, named with that child, into that child's own wallet page","note":"Now line 273; href changed from /wallet/wallets/<id> (404) to /wallet/children/<child_wallets.id>, which exists. Two children with distinct ids each link to their own page; empty state renders no row link."}
+ ],
+ "defects":[
+  {"summary":"Quick-action link labels are hard-coded English and the emoji is read as part of each link's name","evidence":"components/wallet/treasury-view.tsx:198-206 labels 'Allowance','Goals','Gift Links','Activity' literal strings while walletSubnav.allowance/goals/gifts/activity exist in every catalogue; <span className=\"text-2xl\">{link.emoji}</span> has no aria-hidden."},
+  {"summary":"Other hard-coded English on the treasury page: 'Net' stat label, 'wallet(s)' plural, 'across N child(ren)', 'N% to goal' / 'N goal(s)', bucket names in the split bar","evidence":"components/wallet/treasury-view.tsx:69, 98, 135, 252, 296 build English text and English-only plurals by string concatenation instead of tr()/usePlural."}
+ ]}

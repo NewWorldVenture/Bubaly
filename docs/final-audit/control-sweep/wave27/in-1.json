@@ -1,0 +1,15 @@
+{
+ "file": "components/assistant/result-pane.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-44F4EFDCF57C",
+   "desc": "ErrorState at line 81",
+   "then": "  }, [highlightId]);\n\n  if (error) return <ErrorState message={error} onRetry={onRetry} />;\n\n  if (groups.length === 0 && !streaming) {\n    return ("
+  },
+  {
+   "id": "CONTROL-878B640375A5",
+   "desc": "ResultCardView at line 109",
+   "then": "              className={cn('rounded-2xl transition', highlightId === id && 'ring-2 ring-brand/60 ring-offset-2 ring-offset-bg')}\n            >\n              <ResultCardView card={card} compact={compact} canDecide={canDecide} onAsk={onAsk} />\n            </div>\n          ))}\n        </section>"
+  }
+ ]
+}

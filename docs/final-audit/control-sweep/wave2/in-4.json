@@ -1,0 +1,250 @@
+{
+ "file": "components/wallet/child-detail-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2A126763B74A",
+   "desc": "Link at line 165",
+   "then": "        <div>\n          <p className=\"text-[10px] uppercase tracking-widest text-muted\">{t('childDetail.cardSetup')}</p>\n          <Link href=\"/wallet/cards\" className=\"text-xs font-semibold text-brand-text underline-offset-2 transition hover:underline\">\n            {t('childDetail.openCardSetup')}\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-D8A23714FAFF",
+   "desc": "button at line 203",
+   "then": "  if (!coaching) {\n    return (\n      <button\n        onClick={load}\n        disabled={loading}\n        className=\"flex w-full items-center gap-3 rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/5 to-violet-500/5 px-4 py-3.5 text-left transition hover:border-brand/30 hover:from-brand/10 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-7DA42C700806",
+   "desc": "button at line 231",
+   "then": "        </span>\n        <div className=\"flex items-center gap-1.5\">\n          <button onClick={load} disabled={loading} className=\"rounded-md p-1 text-muted hover:text-brand-text disabled:opacity-50\" title={t('childDetail.refresh')}>\n            {loading\n              ? <div className=\"h-3.5 w-3.5 animate-spin rounded-full border-2 border-brand border-t-transparent\" />\n              : <Sparkles className=\"h-3.5 w-3.5\" />}"
+  },
+  {
+   "id": "CONTROL-ED1970A15B18",
+   "desc": "button at line 236",
+   "then": "              : <Sparkles className=\"h-3.5 w-3.5\" />}\n          </button>\n          <button onClick={() => setDismissed(true)} className=\"rounded-md p-1 text-muted hover:text-danger\" title={t('childDetail.dismiss')}>\n            <X className=\"h-3.5 w-3.5\" />\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-4711A6E11643",
+   "desc": "Modal at line 392",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Request to spend \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {formatCents(spendable)} {t('childDetail.availableInSpend')}"
+  },
+  {
+   "id": "CONTROL-D863D70001A9",
+   "desc": "form at line 393",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Request to spend \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {formatCents(spendable)} {t('childDetail.availableInSpend')}\n          {spendable < child.approvalThresholdCents"
+  },
+  {
+   "id": "CONTROL-A8B1EC0C05F5",
+   "desc": "Input at line 401",
+   "then": "        </p>\n        <Field label={t('childDetail.whatFor')}>\n          {(id) => <Input id={id} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t('childDetailView.eGLegoSet')} autoFocus maxLength={120} />}\n        </Field>\n        <Field label={t('childDetail.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"12.00\" />}"
+  },
+  {
+   "id": "CONTROL-4932750D2DBA",
+   "desc": "Input at line 404",
+   "then": "        </Field>\n        <Field label={t('childDetail.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"12.00\" />}\n        </Field>\n        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 20, 50].map((q) => ("
+  },
+  {
+   "id": "CONTROL-16C2B6F2145C",
+   "desc": "button at line 408",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 20, 50].map((q) => (\n            <button key={q} type=\"button\" onClick={() => setAmount(String(q))}\n              className=\"rounded-lg border border-border px-3 py-1.5 text-sm hover:border-brand/40 hover:text-brand-text transition\">\n              ${q}\n            </button>"
+  },
+  {
+   "id": "CONTROL-A9F136BDD9EF",
+   "desc": "Button at line 415",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><HandCoins className=\"h-4 w-4\" /> {t('childDetail.request')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-FB2B12FE107C",
+   "desc": "Button at line 416",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><HandCoins className=\"h-4 w-4\" /> {t('childDetail.request')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-9A133A49CD8E",
+   "desc": "Modal at line 452",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Send from ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {formatCents(spendable)} {t('childDetail.availableIn')} {child.name}{t('childDetail.aposSSpendBucket')}"
+  },
+  {
+   "id": "CONTROL-DE56B0603CB9",
+   "desc": "form at line 453",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Send from ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {formatCents(spendable)} {t('childDetail.availableIn')} {child.name}{t('childDetail.aposSSpendBucket')}\n        </p>"
+  },
+  {
+   "id": "CONTROL-25E9856C0392",
+   "desc": "select at line 459",
+   "then": "        <Field label=\"To\">\n          {(id) => (\n            <select id={id} value={to} onChange={(e) => setTo(e.target.value)} className={selectCls}>\n              {siblings.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}\n            </select>\n          )}"
+  },
+  {
+   "id": "CONTROL-7278A583C7C9",
+   "desc": "Input at line 465",
+   "then": "        </Field>\n        <Field label={t('childDetail.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"10.00\" autoFocus />}\n        </Field>\n        <Field label={t('childDetail.noteOptional')}>\n          {(id) => <Input id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('childDetailView.birthdayGift')} maxLength={120} />}"
+  },
+  {
+   "id": "CONTROL-F73DAF284684",
+   "desc": "Input at line 468",
+   "then": "        </Field>\n        <Field label={t('childDetail.noteOptional')}>\n          {(id) => <Input id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('childDetailView.birthdayGift')} maxLength={120} />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-8441E4D5A72C",
+   "desc": "Button at line 471",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Send className=\"h-4 w-4\" /> {t('childDetail.send')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-EEB731B82BE3",
+   "desc": "Button at line 472",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Send className=\"h-4 w-4\" /> {t('childDetail.send')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-4D518CCA6E60",
+   "desc": "Modal at line 502",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Add funds \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {t('childDetail.splitAcross')} {child.name}{t('childDetail.aposSBuckets')} {child.split.spend}{t('childDetail.spend')} {child.split.save}{t('childDetail.save')}"
+  },
+  {
+   "id": "CONTROL-310EB4309229",
+   "desc": "form at line 503",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Add funds \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {t('childDetail.splitAcross')} {child.name}{t('childDetail.aposSBuckets')} {child.split.spend}{t('childDetail.spend')} {child.split.save}{t('childDetail.save')}\n          {' '}{child.split.give}{t('childDetail.give')} {child.split.invest}{t('childDetail.invest')}"
+  },
+  {
+   "id": "CONTROL-600F7A44CF1F",
+   "desc": "Input at line 510",
+   "then": "        <Field label={t('childDetail.amountUsd')}>\n          {(id) => (\n            <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" autoFocus\n              value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"20.00\" />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-43B3A0EADD75",
+   "desc": "button at line 516",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 20, 50].map((q) => (\n            <button key={q} type=\"button\" onClick={() => setAmount(String(q))}\n              className=\"rounded-lg border border-border px-3 py-1.5 text-sm hover:border-brand/40 hover:text-brand-text transition\">\n              ${q}\n            </button>"
+  },
+  {
+   "id": "CONTROL-CC5064DD2746",
+   "desc": "Button at line 523",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Plus className=\"h-4 w-4\" /> {t('childDetail.addFunds')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-719171619AB9",
+   "desc": "Button at line 524",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Plus className=\"h-4 w-4\" /> {t('childDetail.addFunds')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-37007AF70961",
+   "desc": "Modal at line 555",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Request allowance \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {t('childDetail.aParentWillSeeYourRequest')}"
+  },
+  {
+   "id": "CONTROL-48C7C7226F84",
+   "desc": "form at line 556",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Request allowance \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"rounded-xl bg-surface/60 px-3 py-2 text-xs text-muted\">\n          {t('childDetail.aParentWillSeeYourRequest')}\n        </p>"
+  },
+  {
+   "id": "CONTROL-DF4D54437E85",
+   "desc": "Input at line 562",
+   "then": "        <Field label={t('childDetail.amountUsd')}>\n          {(id) => (\n            <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" autoFocus\n              value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"10.00\" />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-B8B868A3C545",
+   "desc": "button at line 568",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 20, 50].map((q) => (\n            <button key={q} type=\"button\" onClick={() => setAmount(String(q))}\n              className=\"rounded-lg border border-border px-3 py-1.5 text-sm hover:border-brand/40 hover:text-brand-text transition\">\n              ${q}\n            </button>"
+  },
+  {
+   "id": "CONTROL-19C3285E5C3D",
+   "desc": "Input at line 575",
+   "then": "        </div>\n        <Field label={t('childDetail.reasonOptional')}>\n          {(id) => <Input id={id} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t('childDetailView.birthdayMoneyExtraChores')} maxLength={120} />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-B8A4D47AE656",
+   "desc": "Button at line 578",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Banknote className=\"h-4 w-4\" /> {t('childDetail.sendRequest')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-792580D95134",
+   "desc": "Button at line 579",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('childDetail.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Banknote className=\"h-4 w-4\" /> {t('childDetail.sendRequest')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-89A08AE6A0F4",
+   "desc": "Link at line 627",
+   "then": "    <div className=\"module-page space-y-5\">\n      {/* Back nav */}\n      <Link href=\"/wallet\" className=\"inline-flex items-center gap-1 text-sm text-muted hover:text-fg transition\">\n        <ArrowLeft className=\"h-4 w-4\" /> {t('childDetail.allWallets')}\n      </Link>\n"
+  },
+  {
+   "id": "CONTROL-5512E67CF4DD",
+   "desc": "button at line 646",
+   "then": "        {/* Quick actions */}\n        <div className=\"mt-4 grid grid-cols-3 gap-2\">\n          <button\n            onClick={() => setRequesting(true)}\n            className=\"flex flex-col items-center gap-1 rounded-2xl border border-border bg-bg/40 py-3 text-xs font-semibold transition hover:border-brand/40 hover:text-brand-text\"\n          >"
+  },
+  {
+   "id": "CONTROL-281B4E2C7553",
+   "desc": "button at line 653",
+   "then": "          </button>\n          {canManage && (\n            <button\n              onClick={() => setAdding(true)}\n              className=\"flex flex-col items-center gap-1 rounded-2xl border border-brand/30 bg-brand/10 py-3 text-xs font-semibold text-brand-text transition hover:bg-brand/15\"\n            >"
+  },
+  {
+   "id": "CONTROL-0D0492727D53",
+   "desc": "button at line 661",
+   "then": "          )}\n          {siblings.length > 0 && canManage ? (\n            <button\n              onClick={() => setSending(true)}\n              className=\"flex flex-col items-center gap-1 rounded-2xl border border-border bg-bg/40 py-3 text-xs font-semibold transition hover:border-brand/40 hover:text-brand-text\"\n            >"
+  },
+  {
+   "id": "CONTROL-EC653CDCC03F",
+   "desc": "Link at line 668",
+   "then": "            </button>\n          ) : (\n            <Link href=\"/wallet/cards\"\n              className=\"flex flex-col items-center gap-1 rounded-2xl border border-border bg-bg/40 py-3 text-xs font-semibold text-muted transition hover:border-brand/40 hover:text-brand-text\">\n              <CreditCard className=\"h-5 w-5\" /> {t('childDetail.cards')}\n            </Link>"
+  },
+  {
+   "id": "CONTROL-C90A58CB67E8",
+   "desc": "button at line 676",
+   "then": "\n        {/* Secondary: request allowance (visible to all \u2014 child or parent can ask) */}\n        <button\n          onClick={() => setRequestingAllowance(true)}\n          className=\"mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/60 py-2 text-xs font-medium text-muted transition hover:border-brand/40 hover:text-brand-text\"\n        >"
+  },
+  {
+   "id": "CONTROL-BE4E1A6D7389",
+   "desc": "Link at line 690",
+   "then": "            <span className=\"inline-block h-2 w-2 rounded-full bg-brand\" /> {t('childDetail.smartSplit')}\n          </h2>\n          <Link href=\"/wallet/settings\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('childDetail.editSplit')}</Link>\n        </div>\n        <SmartSplitDonut buckets={child.buckets} total={child.total} />\n"
+  },
+  {
+   "id": "CONTROL-80B3062B9E5A",
+   "desc": "Link at line 715",
+   "then": "            {activeGoals.length > 0 && <span className=\"rounded-full bg-amber-500/15 px-1.5 text-[10px] font-bold text-amber-500\">{activeGoals.length}</span>}\n          </h2>\n          <Link href=\"/wallet/goals\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('childDetail.manage')}</Link>\n        </div>\n        {goals.length === 0 ? (\n          <p className=\"text-sm text-muted\">{t('childDetail.noGoalsYet')} <Link href=\"/wallet/goals\" className=\"text-brand-text hover:underline\">{t('childDetail.createOne')}</Link></p>"
+  },
+  {
+   "id": "CONTROL-BA5AAB941479",
+   "desc": "Link at line 718",
+   "then": "        </div>\n        {goals.length === 0 ? (\n          <p className=\"text-sm text-muted\">{t('childDetail.noGoalsYet')} <Link href=\"/wallet/goals\" className=\"text-brand-text hover:underline\">{t('childDetail.createOne')}</Link></p>\n        ) : (\n          <div className=\"space-y-2\">\n            {activeGoals.map((g) => <GoalCard key={g.id} goal={g} />)}"
+  },
+  {
+   "id": "CONTROL-B7E1AB3DBBD9",
+   "desc": "summary at line 724",
+   "then": "            {reachedGoals.length > 0 && (\n              <details className=\"group\">\n                <summary className=\"cursor-pointer list-none text-xs font-semibold text-muted hover:text-brand-text\">\n                  {reachedGoals.length} {t('childDetail.reachedGoal')}{reachedGoals.length !== 1 ? 's' : ''} \ud83c\udf89\n                </summary>\n                <div className=\"mt-1.5 space-y-2\">"
+  },
+  {
+   "id": "CONTROL-AF0C9E134306",
+   "desc": "button at line 774",
+   "then": "          <div className=\"flex items-center gap-3\">\n            {history.length > 0 && (\n              <button type=\"button\" onClick={downloadStatement} className=\"inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-fg\" aria-label={tr('childDetail.downloadThisChildsStatementAsCsv')}>\n                <Download className=\"h-3.5 w-3.5\" /> {t('childDetail.statement')}\n              </button>\n            )}"
+  },
+  {
+   "id": "CONTROL-B5CB5F313EE8",
+   "desc": "Download at line 775",
+   "then": "            {history.length > 0 && (\n              <button type=\"button\" onClick={downloadStatement} className=\"inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-fg\" aria-label={tr('childDetail.downloadThisChildsStatementAsCsv')}>\n                <Download className=\"h-3.5 w-3.5\" /> {t('childDetail.statement')}\n              </button>\n            )}\n            <Link href=\"/wallet/activity\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('childDetail.allActivity')}</Link>"
+  },
+  {
+   "id": "CONTROL-C95A00B633D1",
+   "desc": "Link at line 778",
+   "then": "              </button>\n            )}\n            <Link href=\"/wallet/activity\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('childDetail.allActivity')}</Link>\n          </div>\n        </div>\n        {history.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-483FD24B8040",
+   "desc": "button at line 796",
+   "then": "            ))}\n            {hasMore && (\n              <button\n                onClick={() => setActivityExpanded(!activityExpanded)}\n                className=\"flex w-full items-center justify-center gap-1 py-3 text-xs font-semibold text-muted hover:text-brand-text transition\"\n              >"
+  },
+  {
+   "id": "CONTROL-CDEA8C1A6B03",
+   "desc": "AddFundsModal at line 808",
+   "then": "\n      {/* \u2500\u2500 Modals \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      {adding && <AddFundsModal child={child} onClose={() => setAdding(false)} />}\n      {requesting && <RequestSpendModal child={child} onClose={() => setRequesting(false)} />}\n      {sending && siblings.length > 0 && <SendToSiblingModal child={child} siblings={siblings} onClose={() => setSending(false)} />}\n      {requestingAllowance && <RequestAllowanceModal child={child} onClose={() => setRequestingAllowance(false)} />}"
+  },
+  {
+   "id": "CONTROL-12F658D6C812",
+   "desc": "RequestSpendModal at line 809",
+   "then": "      {/* \u2500\u2500 Modals \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      {adding && <AddFundsModal child={child} onClose={() => setAdding(false)} />}\n      {requesting && <RequestSpendModal child={child} onClose={() => setRequesting(false)} />}\n      {sending && siblings.length > 0 && <SendToSiblingModal child={child} siblings={siblings} onClose={() => setSending(false)} />}\n      {requestingAllowance && <RequestAllowanceModal child={child} onClose={() => setRequestingAllowance(false)} />}\n    </div>"
+  },
+  {
+   "id": "CONTROL-843B42F138CD",
+   "desc": "SendToSiblingModal at line 810",
+   "then": "      {adding && <AddFundsModal child={child} onClose={() => setAdding(false)} />}\n      {requesting && <RequestSpendModal child={child} onClose={() => setRequesting(false)} />}\n      {sending && siblings.length > 0 && <SendToSiblingModal child={child} siblings={siblings} onClose={() => setSending(false)} />}\n      {requestingAllowance && <RequestAllowanceModal child={child} onClose={() => setRequestingAllowance(false)} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-2D148D090D60",
+   "desc": "RequestAllowanceModal at line 811",
+   "then": "      {requesting && <RequestSpendModal child={child} onClose={() => setRequesting(false)} />}\n      {sending && siblings.length > 0 && <SendToSiblingModal child={child} siblings={siblings} onClose={() => setSending(false)} />}\n      {requestingAllowance && <RequestAllowanceModal child={child} onClose={() => setRequestingAllowance(false)} />}\n    </div>\n  );\n}"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "file": "components/auto/licenses-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D615E45D4C8B",
+    "file": "components/auto/licenses-client.tsx",
+    "control": "button at line 55",
+    "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "Deletes on one tap with no confirmation (siblings vehicles/rentals/insurance/registration ask first). The it asserts the action argument and the refusal line only."
+   },
+   {
+    "id": "CONTROL-75E55CCC40EE",
+    "file": "components/auto/licenses-client.tsx",
+    "control": "form at line 64",
+    "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+    "defect": "Save is posted correctly and a refusal keeps the dialog open, but the refusal line is rendered on the page BEHIND the dialog, not inside it; a refused delete also stays on screen when a dialog is then opened."
+   }
+  ]
+ },
+ {
+  "file": "components/auto/registration-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AFE0540DE9B5",
+    "file": "components/auto/registration-client.tsx",
+    "control": "button at line 59",
+    "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+    "defect": "Deleted on one click with no confirmation, although the delete blanks the plate and notes for good. The it drives the button and asserts the action and the refused-delete message; fixed in the second commit (asks first)."
+   },
+   {
+    "id": "CONTROL-089E035C066E",
+    "file": "components/auto/registration-client.tsx",
+    "control": "button at line 88",
+    "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+    "defect": "Deleted on one click with no confirmation, although the delete blanks the station and notes for good. Fixed in the second commit (asks first)."
+   },
+   {
+    "id": "CONTROL-CA47E5021730",
+    "file": "components/auto/registration-client.tsx",
+    "control": "form at line 99",
+    "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+    "defect": "A refused save left its reason on the page behind the open dialog (outside the aria-modal dialog, under the blurred scrim), and it stayed after Cancel. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-283180E772E5",
+    "file": "components/auto/registration-client.tsx",
+    "control": "form at line 118",
+    "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+    "defect": "Same as the registration form: the refused-save reason was rendered behind the open dialog and outlived Cancel. Fixed in the second commit."
+   }
+  ]
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "file": "components/admin/users-toolbar.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8AF629D95115",
+   "desc": "Button at line 73",
+   "then": "  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Button variant=\"outline\" size=\"sm\" onClick={() => downloadCsv(exportRows)}>\n        <Download className=\"h-4 w-4\" /> {t('usersToolbar.export')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setModal('family')}>"
+  },
+  {
+   "id": "CONTROL-17A6EF69699B",
+   "desc": "Download at line 74",
+   "then": "    <div className=\"flex flex-wrap gap-2\">\n      <Button variant=\"outline\" size=\"sm\" onClick={() => downloadCsv(exportRows)}>\n        <Download className=\"h-4 w-4\" /> {t('usersToolbar.export')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setModal('family')}>\n        <Home className=\"h-4 w-4\" /> {t('usersToolbar.createFamily')}"
+  },
+  {
+   "id": "CONTROL-797AD5A962C1",
+   "desc": "Button at line 76",
+   "then": "        <Download className=\"h-4 w-4\" /> {t('usersToolbar.export')}\n      </Button>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setModal('family')}>\n        <Home className=\"h-4 w-4\" /> {t('usersToolbar.createFamily')}\n      </Button>\n      <Button size=\"sm\" onClick={() => setModal('user')}>"
+  },
+  {
+   "id": "CONTROL-A4CE19E57F02",
+   "desc": "Button at line 79",
+   "then": "        <Home className=\"h-4 w-4\" /> {t('usersToolbar.createFamily')}\n      </Button>\n      <Button size=\"sm\" onClick={() => setModal('user')}>\n        <Plus className=\"h-4 w-4\" /> {t('usersToolbar.addUser')}\n      </Button>\n"
+  },
+  {
+   "id": "CONTROL-BE44A5569258",
+   "desc": "Modal at line 84",
+   "then": "\n      {modal === 'user' && (\n        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.addNewUser')} description={t('usersToolbar.sendsARealSupabaseSign')}>\n          <form onSubmit={onCreateUser} className=\"space-y-4\">\n            <Field label={t('usersToolbar.email')} required>{(id) => <Input id={id} name=\"email\" type=\"email\" placeholder=\"person@example.com\" autoFocus />}</Field>\n            <Field label={t('usersToolbar.addDirectlyToAFamilyOptional')}>"
+  },
+  {
+   "id": "CONTROL-8891E92B94D6",
+   "desc": "form at line 85",
+   "then": "      {modal === 'user' && (\n        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.addNewUser')} description={t('usersToolbar.sendsARealSupabaseSign')}>\n          <form onSubmit={onCreateUser} className=\"space-y-4\">\n            <Field label={t('usersToolbar.email')} required>{(id) => <Input id={id} name=\"email\" type=\"email\" placeholder=\"person@example.com\" autoFocus />}</Field>\n            <Field label={t('usersToolbar.addDirectlyToAFamilyOptional')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-BE369F3B499E",
+   "desc": "Input at line 86",
+   "then": "        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.addNewUser')} description={t('usersToolbar.sendsARealSupabaseSign')}>\n          <form onSubmit={onCreateUser} className=\"space-y-4\">\n            <Field label={t('usersToolbar.email')} required>{(id) => <Input id={id} name=\"email\" type=\"email\" placeholder=\"person@example.com\" autoFocus />}</Field>\n            <Field label={t('usersToolbar.addDirectlyToAFamilyOptional')}>\n              {(id) => (\n                <Select id={id} name=\"familyId\" defaultValue=\"\">"
+  },
+  {
+   "id": "CONTROL-F4A6437E2E1B",
+   "desc": "Select at line 89",
+   "then": "            <Field label={t('usersToolbar.addDirectlyToAFamilyOptional')}>\n              {(id) => (\n                <Select id={id} name=\"familyId\" defaultValue=\"\">\n                  <option value=\"\">{t('usersToolbar.donTAddToA')}</option>\n                  {families.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-CD11EB8D3934",
+   "desc": "Select at line 97",
+   "then": "            <Field label={t('usersToolbar.roleInThatFamily')}>\n              {(id) => (\n                <Select id={id} name=\"role\" defaultValue=\"adult\">\n                  {INVITABLE_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-3DA6DEF1BD72",
+   "desc": "Button at line 103",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setModal(null)}>{t('usersToolbar.cancel')}</Button>\n              <Button type=\"submit\" loading={loading}>{t('usersToolbar.sendInvite')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-14DAFA5CB05A",
+   "desc": "Button at line 104",
+   "then": "            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setModal(null)}>{t('usersToolbar.cancel')}</Button>\n              <Button type=\"submit\" loading={loading}>{t('usersToolbar.sendInvite')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-CF5C46B56FD2",
+   "desc": "Modal at line 111",
+   "then": "\n      {modal === 'family' && (\n        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.createAFamily')} description={t('usersToolbar.createsTheFamilyWithAn')}>\n          <form onSubmit={onCreateFamily} className=\"space-y-4\">\n            <Field label={t('usersToolbar.familyName')} required>{(id) => <Input id={id} name=\"name\" placeholder={t('usersToolbar.theRiveraFamily')} autoFocus />}</Field>\n            <Field label={t('usersToolbar.ownersEmail')} hint={t('usersToolbar.theyMustAlreadyHaveAn')} required>"
+  },
+  {
+   "id": "CONTROL-899B36BE73A2",
+   "desc": "form at line 112",
+   "then": "      {modal === 'family' && (\n        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.createAFamily')} description={t('usersToolbar.createsTheFamilyWithAn')}>\n          <form onSubmit={onCreateFamily} className=\"space-y-4\">\n            <Field label={t('usersToolbar.familyName')} required>{(id) => <Input id={id} name=\"name\" placeholder={t('usersToolbar.theRiveraFamily')} autoFocus />}</Field>\n            <Field label={t('usersToolbar.ownersEmail')} hint={t('usersToolbar.theyMustAlreadyHaveAn')} required>\n              {(id) => <Input id={id} name=\"ownerEmail\" type=\"email\" placeholder=\"owner@example.com\" />}"
+  },
+  {
+   "id": "CONTROL-5F0E3A74AF7B",
+   "desc": "Input at line 113",
+   "then": "        <Modal open onClose={() => setModal(null)} title={t('usersToolbar.createAFamily')} description={t('usersToolbar.createsTheFamilyWithAn')}>\n          <form onSubmit={onCreateFamily} className=\"space-y-4\">\n            <Field label={t('usersToolbar.familyName')} required>{(id) => <Input id={id} name=\"name\" placeholder={t('usersToolbar.theRiveraFamily')} autoFocus />}</Field>\n            <Field label={t('usersToolbar.ownersEmail')} hint={t('usersToolbar.theyMustAlreadyHaveAn')} required>\n              {(id) => <Input id={id} name=\"ownerEmail\" type=\"email\" placeholder=\"owner@example.com\" />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-15AA09E2289A",
+   "desc": "Input at line 115",
+   "then": "            <Field label={t('usersToolbar.familyName')} required>{(id) => <Input id={id} name=\"name\" placeholder={t('usersToolbar.theRiveraFamily')} autoFocus />}</Field>\n            <Field label={t('usersToolbar.ownersEmail')} hint={t('usersToolbar.theyMustAlreadyHaveAn')} required>\n              {(id) => <Input id={id} name=\"ownerEmail\" type=\"email\" placeholder=\"owner@example.com\" />}\n            </Field>\n            <Field label={t('usersToolbar.timeZone')}>{(id) => <Input id={id} name=\"timezone\" defaultValue=\"America/New_York\" />}</Field>\n            <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-E14E95A5C892",
+   "desc": "Input at line 117",
+   "then": "              {(id) => <Input id={id} name=\"ownerEmail\" type=\"email\" placeholder=\"owner@example.com\" />}\n            </Field>\n            <Field label={t('usersToolbar.timeZone')}>{(id) => <Input id={id} name=\"timezone\" defaultValue=\"America/New_York\" />}</Field>\n            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setModal(null)}>{t('usersToolbar.cancel')}</Button>\n              <Button type=\"submit\" loading={loading}>{t('usersToolbar.createFamily')}</Button>"
+  },
+  {
+   "id": "CONTROL-640A1E2DACB8",
+   "desc": "Button at line 119",
+   "then": "            <Field label={t('usersToolbar.timeZone')}>{(id) => <Input id={id} name=\"timezone\" defaultValue=\"America/New_York\" />}</Field>\n            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setModal(null)}>{t('usersToolbar.cancel')}</Button>\n              <Button type=\"submit\" loading={loading}>{t('usersToolbar.createFamily')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-826D88DF845A",
+   "desc": "Button at line 120",
+   "then": "            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setModal(null)}>{t('usersToolbar.cancel')}</Button>\n              <Button type=\"submit\" loading={loading}>{t('usersToolbar.createFamily')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

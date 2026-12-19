@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/concierge/autopilot-panel.tsx",
+  "test": "tests/the-autopilot-panel-sets-how-accepted-plans-run-and-approves-or-dismisses-queued-ones.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D5E0F900B702",
+    "it": "CONTROL-D5E0F900B702 the header button opens and closes the panel and shows the level, the waiting count and the weekly total",
+    "note": "Header toggle (current line 166). Opens and closes the body; header shows level badge, N waiting and the weekly completed-plan count."
+   },
+   {
+    "id": "CONTROL-0AF0950A8E46",
+    "it": "CONTROL-0AF0950A8E46 Try again re-reads a queue that failed to load and then shows it",
+    "note": "Try again in the read-failure alert (current line 203). Faulted run feed read shows the alert and no queue; Try again re-reads and the queue appears."
+   },
+   {
+    "id": "CONTROL-C3B0FFF33BE3",
+    "it": "CONTROL-C3B0FFF33BE3 Do it approves that queued run, toasts the outcome and re-reads the queue",
+    "note": "Do it (current line 247). Calls executeQueuedRunAction with that row's id, toasts the summary, re-read removes it from the queue and shows it as done; refusal path in 'Do it shows the server refusal and leaves the run queued'. One-tap approve is the documented design."
+   },
+   {
+    "id": "CONTROL-74DA02EE0705",
+    "it": "CONTROL-74DA02EE0705 Dismiss is named, declines that queued run and removes it from the screen",
+    "note": "Dismiss (current line 253), aria-label/title 'Dismiss'. Calls dismissQueuedRunAction with the row's id and the row leaves the screen; refusal toasted. One tap with no confirm matches the documented one-tap Approve/Dismiss queue and the approval card's Decline, so not recorded as a destructive-click defect."
+   }
+  ]
+ },
+ {
+  "component": "components/billing/selected-plan-review.tsx",
+  "test": "tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A98DB8BC25B0",
+    "it": "CONTROL-A98DB8BC25B0 the interval buttons switch between monthly and yearly billing and keep the tier",
+    "note": "Both directions land on different plans (plus_monthly <-> plus_annual); asserts aria-pressed, totals, annual equivalent and onConfirm argument."
+   },
+   {
+    "id": "CONTROL-90C54CE5E065",
+    "it": "CONTROL-90C54CE5E065 Confirm hands the reviewed plan to the billing module once, and only on an explicit tap",
+    "note": "Also: disabled 'Current plan' no-op on the current plan, resume when canceling, disabled+loading while pending, disabled with role=status message while sync pending. Not a form submit (no form)."
+   },
+   {
+    "id": "CONTROL-4C282E98A276",
+    "it": "CONTROL-4C282E98A276 Check subscription status appears only while sync is behind and asks the billing module to re-read",
+    "note": "Absent when not syncPending; click calls onRefresh once; disabled+loading while pending."
+   },
+   {
+    "id": "CONTROL-FB1F3141A969",
+    "it": "CONTROL-FB1F3141A969 Dismiss plan review is a named link back to the plain billing manage view",
+    "note": "Single link, accessible name 'Dismiss plan review', href /dashboard/billing?view=manage (drops the reviewPlan hint)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/money-timeline-module.tsx",
+  "test": "tests/the-financial-copilot-lets-a-parent-clear-its-money-insights-and-open-each-week-of-the-forecast.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-31AD7003CB66",
+    "it": "CONTROL-31AD7003CB66 Refresh re-derives the insights on the server, is disabled while it runs, and says when it failed",
+    "note": "Header Refresh button (now line ~173, manager-only). Asserts syncMoneyInsightsAction() called with no args, button and card buttons disabled + spinning icon while pending, refused and thrown errors shown in role=alert, absent for a non-manager."
+   },
+   {
+    "id": "CONTROL-1FF545500BCF",
+    "it": "CONTROL-1FF545500BCF the Family CFO link is named and goes to the affordability check",
+    "note": "Only link on the page; accessible name from the catalogue; href /dashboard/family-cfo and that route exists."
+   },
+   {
+    "id": "CONTROL-88A828476560",
+    "it": "CONTROL-88A828476560 Got it saves the note as acknowledged for the family and marks the card Noted, and puts it back when the save is refused",
+    "note": "act(i,'acknowledged') now act(insight,...). Asserts action args, 'Noted' shown and Got it hidden on that card only, rollback + alert on refusal without undoing another card."
+   },
+   {
+    "id": "CONTROL-F32FCE4B99ED",
+    "it": "CONTROL-F32FCE4B99ED a week of the forecast opens to show its own money and calendar, one week at a time, and an empty week is not offered",
+    "note": "Two active weeks with different moments: opening one closes the other, re-click closes; empty week is disabled with no aria-expanded and opens nothing."
+   }
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+{"file":"components/modules/readiness-module.tsx",
+ "test":"tests/the-readiness-horizons-show-each-gap-as-a-link-to-fix-it-and-let-bubaly-handle-the-rest.test.ts",
+ "tests_passed":5,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-B458FB6E4FB2","status":"covered","it":"CONTROL-B458FB6E4FB2 each gap is a link, named by the gap, to the existing screen that closes it","note":"Gap Link now at line 95 inside ReadinessHorizons (mounted on app/(app)/dashboard/readiness/page.tsx; ReadinessModule itself is unmounted). Cards from the real assessReadiness: meals gap on tomorrow and bills gap on week land in their own cards with distinct hrefs; every href resolves to an existing app/(app) page."},
+  {"id":"CONTROL-F2CB65146EAE","status":"covered","it":"CONTROL-F2CB65146EAE the handle-it button files the card\u2019s gap sentence with Bubaly, shows it is asking, and opens the run page","note":"HandleItButton at line 111, label now translated (uiText.letBubalyHandleIt / uiText.anythingIAmMissing). Real HandleItButton and submitAIRequest; only fetch is stubbed. Covers POST body = card.handleIt, disabled+spinner while pending, success toast + router.push(redirect) on a plan; further its cover the clear-card answer toast and the 429 error toast with retry wait."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English in the readiness horizons and the handle-it button","evidence":"components/modules/readiness-module.tsx lines 13-15 (status labels 'Ready'/'At risk'/'Not ready') and line 57 (overall sentences) bypass t(); components/modules/handle-it-button.tsx lines 38 ('Bubaly had a look.') and 52 ('Asking Bubaly…'). Non-English families see English here. Pure hard-coded English: not fixed this wave."},
+  {"summary":"Gap severity (blocker vs watch) is conveyed by dot colour only","evidence":"components/modules/readiness-module.tsx line 97: the severity span is an empty coloured dot with no text or aria-label, so a screen-reader or colour-blind user cannot tell a blocker from a watch item; the ArrowRight icon (line 100) is also not aria-hidden. Minor a11y: not fixed."}
+ ]}

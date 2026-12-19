@@ -1,0 +1,192 @@
+{
+ "CONTROL-81E22083517D": {
+  "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "status": "defect",
+  "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+ },
+ "CONTROL-078883D1A8F0": {
+  "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "status": "defect",
+  "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+ },
+ "CONTROL-22B98F6D8298": {
+  "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "The write, toast and aria-pressed are asserted; but the row stays as it was after the switch (button not pressed, bill still on the Auto Pay page). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+ },
+ "CONTROL-DDB4DC854DC7": {
+  "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "Asks through window.confirm with translated text; yes/no, failure and zero-row paths asserted. Defect: the deleted bill stays on screen. bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+ },
+ "CONTROL-9885E16A82A2": {
+  "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "Insert arguments, toast, close, refusal and blank guard asserted. Defect: the new bill is not on the list after the dialog closes (the empty state even stays up). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+ },
+ "CONTROL-17A6EF69699B": {
+  "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative Download icon inside the Export button."
+ },
+ "CONTROL-8891E92B94D6": {
+  "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "status": "defect",
+  "note": "Happy path and refused path covered and passing. Defects in onCreateUser: a thrown action leaves Send invite loading for good with no message; a failed answer never refreshes the list although the account may already exist."
+ },
+ "CONTROL-899B36BE73A2": {
+  "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "status": "defect",
+  "note": "Happy path and refused path covered and passing. Defect in onCreateFamily: a thrown action leaves Create Family loading for good with no message."
+ },
+ "CONTROL-1D06F0321836": {
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "status": "defect",
+  "note": "Now at line 73. Driven and asserted (action args, toast, router.refresh, refusal path). Defect: no in-flight guard, so a double tap sends two approvals and the second shows an 'already applied' error after the success."
+ },
+ "CONTROL-61F917529F2A": {
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "status": "defect",
+  "note": "Now at line 74. Driven and asserted. Defect: declining a relative's gift is irreversible and happens on one tap of a small X with no confirmation."
+ },
+ "CONTROL-7ED40012EE5E": {
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "status": "defect",
+  "note": "Now at line 127. Driven and asserted (clipboard text, toast, Copied state, 1.5 s revert). Defect: a clipboard failure is swallowed, the user is told nothing. Labels 'Copy'/'Copied' are hard-coded English."
+ },
+ "CONTROL-D37CCC1E7D35": {
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "status": "defect",
+  "note": "Now at line 141. Same handler as the card's Copy: a clipboard failure is swallowed. Labels 'Copy link'/'Copied!' are hard-coded English."
+ },
+ "CONTROL-24B0649E4A04": {
+  "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "status": "defect",
+  "note": "Toggle is driven open and shut. Defects: it was offered to a view-only guest (fixed, see the guest it); its two labels are hard-coded English (not fixed); no aria-expanded (minor, not fixed)."
+ },
+ "CONTROL-51AD11069174": {
+  "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "status": "defect",
+  "note": "onDone closes the form and returns focus (covered). Defect: pasted while another chip was open, the form closed onto a list the new letter was not in (fixed; it 'a letter pasted while another chip is open is shown: the inbox comes back to Needs action')."
+ },
+ "CONTROL-5DA20C91336C": {
+  "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "status": "not_exercisable",
+  "note": "Native <details>/<summary> with no handler; no DOM in this suite to toggle it. Its structure, label and excerpt are asserted."
+ },
+ "CONTROL-C237036DF7EA": {
+  "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "status": "defect",
+  "note": "Defect: a draft call that throws left the button reading Drafting\u2026, disabled, with nothing said (fixed; it 'a draft that fails outright is said, and the button comes back instead of reading \"Drafting\u2026\" for good'). Labels hard-coded English (not fixed)."
+ },
+ "CONTROL-CBBC6DDDD0B7": {
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "status": "defect",
+  "note": "Name, arguments, toast, refresh and refusal are covered by this it. Defects: every failed step row spins while one is retried; the visible \"Try again\" is hard-coded English; a rejected action leaves the buttons held."
+ },
+ "CONTROL-2F55BD184982": {
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "status": "not_exercisable",
+  "note": "Native <details>/<summary> toggle with no handler; the DOM-less harness cannot toggle it. The it asserts the summary is the first child of the details, its name, its focus ring and the rows inside."
+ },
+ "CONTROL-5E35118F3FA4": {
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "status": "defect",
+  "note": "onClose is driven and the dialog is asserted gone. Defect: the dialog description is a hard-coded English sentence (not translated)."
+ },
+ "CONTROL-CA7E52C8A713": {
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "status": "defect",
+  "note": "type=submit, pending state and the double-submit guard are covered. Defect: both labels (\"Save & continue\", \"Saving\u2026\") are hard-coded English."
+ },
+ "CONTROL-154EE0B973D0": {
+  "test": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "status": "defect",
+  "note": "Insert with family_id and created_by, every field trimmed, list updated; failures covered in a second it. DEFECT: submitting with a blank name did nothing and said nothing (fixed in the second commit)."
+ },
+ "CONTROL-5B50BEA2E98C": {
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Decline, database error, success and a delete that removed nothing are all driven and asserted on the database and toasts; manager-only rendering is asserted in the teen test. Defect: the deleted trip stays on screen (no re-read; driving_trips is not in the realtime publication). Also asks through window.confirm, not the app's confirm dialog."
+ },
+ "CONTROL-656BAE652879": {
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Every field typed with a non-default value, the inserted row asserted column by column, toast and close asserted. Defect: the new trip does not appear in the list or the summary after saving (no re-read; table not published)."
+ },
+ "CONTROL-F6615A1EB7E2": {
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Located by label; the field is controlled and has no name attribute. Options and saved member_id asserted. Defect: for a reader who sees only their own trips (teen, child) the default is nobody, so their trip saves, toasts \"Trip logged\" and can never be shown to them."
+ },
+ "CONTROL-D03F8399D21E": {
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Located by label (no name attribute; type datetime-local). Typed value saved as the family-zone instant. Defects: an emptied box makes submit throw (RangeError) with the button left busy and no message; and the list prints the saved time on the device clock, not the family clock the box was typed on."
+ },
+ "CONTROL-AF08DC67D699": {
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Located by label (no name attribute); 12.6 saved. Defect: no minimum, so a negative distance is saved and lowers the Miles total (same for the other four number boxes)."
+ },
+ "CONTROL-F1194D1D1E8F": {
+  "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted (action called with the row id, refusal shown), but the delete runs on one tap with no confirmation. Its accessible name is a bare \"Delete\" on every row (minor a11y)."
+ },
+ "CONTROL-BECBBE731C8B": {
+  "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "status": "defect",
+  "note": "Save path driven and asserted with every field non-default. Defect: a refused save shows its reason on the page behind the open dialog, not in the dialog; and a stale delete refusal survives opening the dialog."
+ },
+ "CONTROL-DA0C83B74F4F": {
+  "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "status": "defect",
+  "note": "Located by label, name asserted, value saved. Defect: type=number with no step, so the browser rejects a cost with cents (e.g. 45.99); no min, so a negative cost is accepted; no decimal keypad on iOS."
+ },
+ "CONTROL-88FCF02392F7": {
+  "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative lucide icon inside the download button; the button itself is CONTROL-0BB03AA31B5F."
+ },
+ "CONTROL-81FB8EECBBCD": {
+  "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "status": "defect",
+  "note": "Confirm, file removal, row removal and failures are driven and pass; but the deleted document stays on screen (tax_documents is not realtime-published and the handler never re-reads)."
+ },
+ "CONTROL-DBD4E750C6D3": {
+  "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "status": "defect",
+  "note": "Row, file, toast and dialog close are asserted and pass; but the saved document never appears on screen until a reload, and a blank name is dropped silently."
+ },
+ "CONTROL-16CA0DC35458": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+ },
+ "CONTROL-7D9A05C92808": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+ },
+ "CONTROL-8CB56A7DB60F": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Click, Enter and Space open the edit form; Tab does not. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+ },
+ "CONTROL-25847F5E69E6": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Deletes on one tap with no confirmation. Name, effect, pending state, failure and role gating are driven in the delete tests."
+ },
+ "CONTROL-0592569B06C9": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Steps save and show progress; 100% completes; pending and failure driven. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+ },
+ "CONTROL-1890F48C6F14": {
+  "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "status": "defect",
+  "note": "Located by label, type=date, name=target_date, value saved. Defects: today's date is refused as past west of UTC (and the check uses the device's day, not the family's); the card shows the target day without its year."
+ }
+}

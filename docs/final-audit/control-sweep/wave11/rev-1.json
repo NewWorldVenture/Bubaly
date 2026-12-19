@@ -1,0 +1,180 @@
+[
+ {
+  "component": "components/home/service-client.tsx",
+  "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-668EAB5D1784",
+    "it": "CONTROL-668EAB5D1784 the header Log service button opens the Log a service dialog",
+    "note": "now line 46"
+   },
+   {
+    "id": "CONTROL-C324B58B0A81",
+    "it": "CONTROL-C324B58B0A81 with no history the empty state says so and its own Log service button opens the dialog",
+    "note": "now line 57"
+   },
+   {
+    "id": "CONTROL-3A5D31A1E276",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "now line 81; action called with FormData of every field, dialog closes"
+   },
+   {
+    "id": "CONTROL-B7D679B39445",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "title input (line 82), located by label What was done, name=title, required"
+   },
+   {
+    "id": "CONTROL-0BE2AD9AFA65",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "asset_id select (line 85), options asserted, non-default asset sent"
+   },
+   {
+    "id": "CONTROL-4715F034E342",
+    "it": "CONTROL-4715F034E342 the Date field starts on the family\u2019s today, not the device\u2019s or UTC\u2019s",
+    "note": "service_date (line 87); default is family-zone today (LA vs Tokyo differ); typed date also sent in the form test"
+   },
+   {
+    "id": "CONTROL-0F83A18546AF",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "provider input (line 90)"
+   },
+   {
+    "id": "CONTROL-7128B8B4D687",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "cost input (line 91), number/decimal"
+   },
+   {
+    "id": "CONTROL-CCF9FFD748A7",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "next_due_on date input (line 93)"
+   },
+   {
+    "id": "CONTROL-FDD86CADA315",
+    "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+    "note": "description textarea (line 94)"
+   },
+   {
+    "id": "CONTROL-47C265DE3C89",
+    "it": "CONTROL-47C265DE3C89 the Cancel button closes the dialog without saving and is not a submit",
+    "note": "Cancel (line 95)"
+   },
+   {
+    "id": "CONTROL-C9A49990710B",
+    "it": "CONTROL-C9A49990710B the Save button is the form\u2019s submit and spins while the save runs",
+    "note": "Save (line 95) type=submit, loading while pending; failure case in 'a refused save keeps the dialog open and says why'"
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/negotiation-panel.tsx",
+  "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9190BDF107F4",
+    "it": "CONTROL-9190BDF107F4 CONTROL-C6D755C15CF7 the Make an Offer button opens the offer box with a suggested amount, the note and the asking-price hint",
+    "note": "OfferOpener now at line 82; rendered for a buyer with canOffer and no thread, absent once a thread exists or canOffer is false."
+   },
+   {
+    "id": "CONTROL-8FFE8A1440D5",
+    "it": "CONTROL-8FFE8A1440D5 the buyer\u2019s thread shows each round with its note and the buyer\u2019s moves, and no opener",
+    "note": "Buyer ThreadView now at line 85."
+   },
+   {
+    "id": "CONTROL-E646272FF758",
+    "it": "CONTROL-E646272FF758 each buyer\u2019s thread is its own card with the buyer\u2019s name, status line and the seller\u2019s moves",
+    "note": "Seller ThreadView now at line 103; two threads with different turn states."
+   },
+   {
+    "id": "CONTROL-C6D755C15CF7",
+    "it": "CONTROL-9190BDF107F4 CONTROL-C6D755C15CF7 the Make an Offer button opens the offer box with a suggested amount, the note and the asking-price hint",
+    "note": "Now line 129."
+   },
+   {
+    "id": "CONTROL-130E0DC68E49",
+    "it": "CONTROL-130E0DC68E49 CONTROL-D284CFA39A40 CONTROL-1A5B83A0F8D7 Send makes the typed offer with the typed note, toasts, refreshes, and the refreshed page shows the thread",
+    "note": "Now line 153, located by aria-label 'Offer amount'; typed 72.35 sent as 7235 cents (suggestion was 85)."
+   },
+   {
+    "id": "CONTROL-1A5B83A0F8D7",
+    "it": "CONTROL-130E0DC68E49 CONTROL-D284CFA39A40 CONTROL-1A5B83A0F8D7 Send makes the typed offer with the typed note, toasts, refreshes, and the refreshed page shows the thread",
+    "note": "Now line 156; also validation and server-error its. Pending/disabled state not observable: the harness useTransition never reports pending. The success toast is hard-coded English (see defects), so the test asserts one toast without pinning its text."
+   },
+   {
+    "id": "CONTROL-AD20D1A30BD3",
+    "it": "CONTROL-AD20D1A30BD3 Accept agrees at the current amount, says so, refreshes, and the refreshed page shows the deal",
+    "note": "Now line 234; seller side and refusal covered by two more its."
+   },
+   {
+    "id": "CONTROL-B20686BCECCA",
+    "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer\u2019s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+    "note": "Now line 240; seller path in a second it."
+   },
+   {
+    "id": "CONTROL-5272E86F5E4F",
+    "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer\u2019s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+    "note": "Now line 263, located by aria-label 'Counteroffer amount'; typed 86.40 sent as 8640 (suggestion 95)."
+   },
+   {
+    "id": "CONTROL-01A672CE372B",
+    "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer\u2019s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+    "note": "Now line 266; buyer goes through makeOfferAction, seller through respondToOfferAction (separate it); client validation and server error covered."
+   },
+   {
+    "id": "CONTROL-52CD1EE30E60",
+    "it": "CONTROL-52CD1EE30E60 the counter box\u2019s Cancel closes it and brings the moves back without sending anything",
+    "note": "Now line 270."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/briefing-module.tsx",
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DB24F477BC16",
+    "it": "CONTROL-DB24F477BC16 each \"Needs attention today\" row is a link to the page that owns it, named by its title, detail and urgency",
+    "note": "medication and trip rows: href, title, detail and urgency label asserted; target routes exist on disk"
+   },
+   {
+    "id": "CONTROL-E5135A5A175E",
+    "it": "CONTROL-E5135A5A175E a money approval's title links to the approval, with the one-tap actions for that approval beside it when the viewer may decide",
+    "note": "link href/name, HomeApprovalActions handed the raw id and kind outside the link; canDecide=false falls back to a plain Review link with no buttons"
+   },
+   {
+    "id": "CONTROL-0FE2E4600446",
+    "it": "CONTROL-0FE2E4600446 a recommendation's title links to it, with Accept and Dismiss for that recommendation beside it when the viewer may decide",
+    "note": "link href/name, RecommendationActions handed the raw id; canDecide=false gives a plain View link"
+   },
+   {
+    "id": "CONTROL-FB811CE69A98",
+    "it": "CONTROL-FB811CE69A98 a run waiting on an answer is one link to its question, named with an Answer call to action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-050032156E76",
+    "it": "CONTROL-050032156E76 past six decisions the rest are one \"+N more on Home\" link to Home",
+    "note": "8 items -> 6 shown and '+2 more on Home' to /home; 6 items -> no link"
+   },
+   {
+    "id": "CONTROL-FA0079330784",
+    "it": "CONTROL-FA0079330784 each \"Also today\" notice links to the thing it is about, and a failed read says the list is incomplete instead",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A5F6F56DA0C3",
+    "it": "CONTROL-A5F6F56DA0C3 the Exit Kitchen Mode button returns to the Morning brief without asking for it again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-55562BEA75A7",
+    "it": "CONTROL-55562BEA75A7 the Kitchen Mode tab opens the family display: who is where now, what is coming up today and what not to forget",
+    "note": "member now/next statuses, upcoming list (excludes started and tomorrow's rows), today's reminders only"
+   },
+   {
+    "id": "CONTROL-BDDAF245715E",
+    "it": "CONTROL-BDDAF245715E the Refresh button asks the route again for the open tab and replaces the brief with the new one",
+    "note": ""
+   }
+  ]
+ }
+]

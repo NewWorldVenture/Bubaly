@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/settings/ai-memory.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1559DFCC4371",
+    "file": "components/settings/ai-memory.tsx",
+    "control": "Button at line 190",
+    "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+    "defect": "Works, but forgets a fact on one tap with no confirmation."
+   },
+   {
+    "id": "CONTROL-E10E655377FF",
+    "file": "components/settings/ai-memory.tsx",
+    "control": "Button at line 237",
+    "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+    "defect": "Works, but deletes a routine on one tap with no confirmation."
+   },
+   {
+    "id": "CONTROL-F86A4CF22BF3",
+    "file": "components/settings/ai-memory.tsx",
+    "control": "Button at line 273",
+    "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+    "defect": "Works, but resets a member's learned traits on one tap with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/settings/ai-settings.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-B983110C8045",
+    "file": "components/settings/ai-settings.tsx",
+    "control": "Button at line 191",
+    "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+    "defect": "Now line 211. Behaviour covered (save memoryEnabled false/true, text On/Off). Defect: accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed), so it neither names what it toggles nor whether it is state or action. Minor a11y/i18n, not fixed."
+   },
+   {
+    "id": "CONTROL-7E7CE4F83D2D",
+    "file": "components/settings/ai-settings.tsx",
+    "control": "label at line 225",
+    "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+    "defect": "Now line 245. Label htmlFor='quiet-end' resolves to the select (covered). Defect: the label text 'until' is hard-coded English while its sibling 'From' is translated. i18n only, not fixed."
+   }
+  ]
+ },
+ {
+  "file": "components/settings/navigation-choices.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C4CC0F9E201B",
+    "file": "components/settings/navigation-choices.tsx",
+    "control": "Button at line 215",
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "defect": "Header Reset button (line 254). Drives save with DEFAULT keys and {} children, success toast, default-layout note and disabled state. Defect: one tap discards the whole custom layout (order, removals and every sub-page change) with no confirmation."
+   },
+   {
+    "id": "CONTROL-9EC38849F3A1",
+    "file": "components/settings/navigation-choices.tsx",
+    "control": "button at line 248",
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "defect": "Group toggle (line 295) opens and closes the sub-page editor. Defects: label \"{n} sub-page(s)\" is hard-coded English, and the disclosure has no aria-expanded."
+   },
+   {
+    "id": "CONTROL-0BEE2A5BD4CF",
+    "file": "components/settings/navigation-choices.tsx",
+    "control": "button at line 305",
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "defect": "Line 352. Works; defect: label \"Reset {label} sub-pages\" is hard-coded English."
+   },
+   {
+    "id": "CONTROL-F93B3AD16935",
+    "file": "components/settings/navigation-choices.tsx",
+    "control": "button at line 320",
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "defect": "Line 367. Works; defect: \"Add a destination\"/\"Close\" and the \"{n} of {max} destinations \u00b7 loading\u2026\" counter beside it are hard-coded English."
+   }
+  ]
+ }
+]

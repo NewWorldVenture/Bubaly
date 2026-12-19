@@ -1,0 +1,66 @@
+{
+ "file": "components/vacations/trip-concierge.tsx",
+ "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A6673EB56BDB",
+   "status": "covered",
+   "it": "CONTROL-A6673EB56BDB the Auto-build trip button builds the plan, shows it is working, and reports what was added",
+   "note": "Also driven by 'asks before replacing a plan, rebuilds on yes and writes nothing on no' (replace vs add-alongside question, rebuild:true on yes, 409 to the rebuild is an error) and 'reports a refused build and a network failure, and frees the button'. Uses native window.confirm (translated text), not the repo useConfirm; not destructive-on-one-tap, left as is."
+  },
+  {
+   "id": "CONTROL-F38E3FA2CD01",
+   "status": "defect",
+   "it": "CONTROL-F38E3FA2CD01 a quick prompt button asks the concierge that question and shows the answer in a new conversation",
+   "note": "Drives the 2nd of 4 prompts; asserts the request body, both bubbles on screen, prompts gone, and the follow-up continuing the returned conversationId. Defect: a prompt (or typed question) sent while the history read is still in flight goes out with conversationId null, starting a second conversation, and the landing history then overwrites the screen. The 4 prompts are also hard-coded English (minor, not fixed)."
+  },
+  {
+   "id": "CONTROL-544A09EB5DEF",
+   "status": "defect",
+   "it": "CONTROL-544A09EB5DEF submitting the chat form sends the typed question in the existing conversation and shows the reply",
+   "note": "Also 'a refused or failed question is reported and taken off the screen' and 'a failed history read shows an alert and the form refuses to start a second conversation'. Defect: on a refused (non-2xx) or failed (network) send the typed question is removed from the screen AND the box was already cleared, so the user's text is lost and must be retyped. 'Thinking\u2026' and the 'Failed' toast fallback are hard-coded English (minor, not fixed)."
+  },
+  {
+   "id": "CONTROL-32E5E399ECFF",
+   "status": "defect",
+   "it": "CONTROL-32E5E399ECFF the chat box takes the typed question and is the field the form sends",
+   "note": "Located by its placeholder (it has no name, no <label> and no aria-label); typed a non-default question and asserted it is the exact message sent and shown. Minor a11y defect: its only accessible name is the placeholder 'Ask your concierge\u2026', which disappears once typing starts (not fixed: minor a11y)."
+  },
+  {
+   "id": "CONTROL-B2A17A7292F3",
+   "status": "covered",
+   "it": "CONTROL-B2A17A7292F3 the Send button is the form submit, named Send, disabled until something is typed and loading while it sends",
+   "note": "type=submit inside the form, aria-label 'Send' (a11y.send), disabled for empty/whitespace input (a whitespace submit sends nothing), loading+disabled while the request is in flight, cleared after the reply."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A question sent while the trip's conversation history is still loading starts a second conversation and the loaded history then replaces it on screen",
+   "evidence": "trip-concierge.tsx send() guards only `busy || loadFailed`; until the history read answers, conversationId is null and loadFailed is false, so a quick prompt or typed question posts {conversationId:null}. The route then creates a new conversation (newest by updated_at, so the old one is hidden on the next visit), and the history read landing afterwards runs setMessages(history), wiping the just-sent question/answer from the screen. Test 'a quick prompt pressed while the history is still loading waits for it\u2026' (gated conversation read) fails on the unfixed component: the prompt is not disabled and fetch is called."
+  },
+  {
+   "summary": "A refused or failed concierge question loses the typed text",
+   "evidence": "send() runs setInput('') before the fetch; on !res.ok or a thrown fetch it toasts and removes the user bubble (setMessages(m => m.slice(0,-1))) but never restores the input, so the question vanishes from both the chat and the box. Test 'a refused or failed question is reported, taken off the screen, and the typed text is kept to try again' fails on the unfixed component: input value is ''."
+  },
+  {
+   "summary": "The chat box's only accessible name is its placeholder (minor a11y, not fixed)",
+   "evidence": "<input value={input} \u2026 placeholder={t('tripConcierge.askYourConcierge')}> has no aria-label, label or name."
+  },
+  {
+   "summary": "Hard-coded English on screen: the four quick prompts, 'Thinking\u2026', and the 'Failed' / 'Build failed' toast fallbacks (minor i18n, not fixed)",
+   "evidence": "QUICK constant lines 14-19; line 124; lines 69 and 91."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A question sent while the trip's conversation history is still loading starts a second conversation and the loaded history then replaces it on screen",
+   "commit": "977a251dfa60909f004edb4410e274472524c21a"
+  },
+  {
+   "summary": "A refused or failed concierge question loses the typed text",
+   "commit": "977a251dfa60909f004edb4410e274472524c21a"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "file": "components/vacations/trip-itinerary.tsx",
+ "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+ "tests_passed": 26,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-686298302EA6",
+   "status": "covered",
+   "it": "CONTROL-686298302EA6 a failed read shows the error with a retry that re-reads the trip, its days and its plans",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C29EE00B3D12",
+   "status": "covered",
+   "it": "CONTROL-C29EE00B3D12 adds a day for every date of the trip that has none yet, and shows them in order",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-39CE4D80E315",
+   "status": "covered",
+   "it": "CONTROL-39CE4D80E315 the add button opens the add dialog for that day and that time of day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B319385D409C",
+   "status": "defect",
+   "it": "CONTROL-B319385D409C the edit button opens that plan in the edit dialog, and saving changes that plan only",
+   "note": "The click path is driven by the named it and passes, but the button is unreachable without a mouse: Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted."
+  },
+  {
+   "id": "CONTROL-EA7B0418D304",
+   "status": "defect",
+   "it": "",
+   "note": "No it drives it in the test commit. Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted. It also asks through the raw browser confirm() with 'Delete this item?', which does not name the plan and bypasses the app's shared confirm dialog. The delete test is added with the fix commit. Fix-commit it: 'CONTROL-EA7B0418D304 the delete button, once confirmed, deletes that plan only and takes it off the screen'."
+  },
+  {
+   "id": "CONTROL-7EB0C4CB1890",
+   "status": "covered",
+   "it": "CONTROL-7EB0C4CB1890 the dialog closes through its own close, and nothing is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B41BB91540F2",
+   "status": "covered",
+   "it": "CONTROL-B41BB91540F2 the form saves a new plan with everything typed, files it under its day and closes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-93D3F8E40777",
+   "status": "covered",
+   "it": "CONTROL-93D3F8E40777 the Title field is required, takes what is typed, and a blank title is refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6898910B64DC",
+   "status": "covered",
+   "it": "CONTROL-6898910B64DC the Type select offers every kind of plan and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC7C9DEA20F7",
+   "status": "covered",
+   "it": "CONTROL-BC7C9DEA20F7 the Time of day select moves the plan to another column of the same day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0694EB152155",
+   "status": "covered",
+   "it": "CONTROL-0694EB152155 the Start time field is a time input whose value is saved and shown on the plan",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AABD2C4513B4",
+   "status": "covered",
+   "it": "CONTROL-AABD2C4513B4 the End time field is a time input whose value is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1E5F3F304A91",
+   "status": "covered",
+   "it": "CONTROL-1E5F3F304A91 the Location field is saved trimmed and shown on the plan",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B47FF69CA049",
+   "status": "covered",
+   "it": "CONTROL-B47FF69CA049 the Cost field takes dollars and cents, saves cents, and shows the cost on the plan",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6F7C8F66EF6C",
+   "status": "covered",
+   "it": "CONTROL-6F7C8F66EF6C the Booked label names the checkbox it wraps",
+   "note": "The label wraps its checkbox, which gives the checkbox its name."
+  },
+  {
+   "id": "CONTROL-C01DC527846C",
+   "status": "covered",
+   "it": "CONTROL-C01DC527846C the Booked checkbox starts unticked, and ticking it saves the plan as booked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EEE98F328600",
+   "status": "covered",
+   "it": "CONTROL-EEE98F328600 the Notes box is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6AA383D90ADC",
+   "status": "covered",
+   "it": "CONTROL-6AA383D90ADC Cancel closes the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FA84D75F910A",
+   "status": "covered",
+   "it": "CONTROL-FA84D75F910A the submit button is the form’s submit, is busy while a save runs, and a second submit meanwhile adds nothing",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Edit and Delete on a plan are hidden until mouse hover, so they cannot be reached on touch devices or by keyboard",
+   "evidence": "components/vacations/trip-itinerary.tsx:188 <span className=\"hidden shrink-0 gap-0.5 group-hover:flex\"> wraps both buttons; display:none removes them from tap and tab order"
+  },
+  {
+   "summary": "Deleting a plan asks through the browser's own confirm() with a question that does not name the plan, not the app's confirm dialog",
+   "evidence": "components/vacations/trip-itinerary.tsx:133 if (!confirm(t('tripItinerary.deleteThisItem'))) return; every other composed-record delete uses useConfirm with confirm.deleteNamed (tests/a-destructive-click-asks-first.test.ts ADOPTED)"
+  },
+  {
+   "summary": "Hard-coded English on the screen (not fixed): the Save/Add submit label, the Saved/Added toasts, the \"Day N\" heading, the conflict count plural \"s\", and the kind and time-of-day labels from lib/vacations/meta.ts; \"Added 1 days\" for a one-day trip",
+   "evidence": "trip-itinerary.tsx:124 success(form.id ? 'Saved' : 'Added'); :229 {form.id ? 'Save' : 'Add'}; :172 Day {i + 1}; :158 conflicts.length > 1 ? 's' : ''; :92 t('trips.addedDays') has no singular"
+  },
+  {
+   "summary": "The empty state says \"or add days as you go\" but the screen has no control that adds a single day (not fixed: needs a product decision between adding the control and changing the copy)",
+   "evidence": "tripItinerary.setTripDatesThenClick = 'Set trip dates then click “Build days from dates”, or add days as you go.'; the only day-creating control is Build days from dates"
+  },
+  {
+   "summary": "Minor a11y (not fixed): every column add button is named just \"Add\" and every plan button just \"Edit\"/\"Delete\", so a screen reader cannot tell them apart",
+   "evidence": "trip-itinerary.tsx:181,189,190 aria-label={t('a11y.add')} / a11y.edit / a11y.delete with no day, column or plan name"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Edit and Delete on a plan are always shown, so a touch screen and a keyboard can reach them (were hidden until mouse hover)",
+   "commit": "8ce75bdf0"
+  },
+  {
+   "summary": "Deleting a plan now asks through the app's confirm dialog, naming the plan and saying it cannot be undone (was the raw browser confirm with 'Delete this item?')",
+   "commit": "8ce75bdf0"
+  }
+ ],
+ "tests_passed_after_fix": 30
+}

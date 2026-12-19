@@ -1,0 +1,10 @@
+{
+ "file": "components/outcomes/do-one-thing-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2CF02BCCC7D2",
+   "desc": "Link at line 16",
+   "then": "  const t = useTranslations();\n  return (\n    <Link\n      href={thing.href}\n      className={\n        className"
+  }
+ ]
+}

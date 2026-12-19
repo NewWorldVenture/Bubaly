@@ -1,0 +1,141 @@
+{
+ "file": "components/twin/activity-projection.tsx",
+ "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+ "tests_passed": 22,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1E475E14458D",
+   "status": "covered",
+   "it": "the member select is named Member, lists the household, and sends the member picked with their name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A745113170BE",
+   "status": "covered",
+   "it": "the activity input is named Activity, holds what is typed, and is required before a projection",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0A9146579B3F",
+   "status": "covered",
+   "it": "the First session label names a date-and-time input that is required and is sent as an instant",
+   "note": "label wraps the input; the input is located through it"
+  },
+  {
+   "id": "CONTROL-73B26F32CD59",
+   "status": "defect",
+   "it": "the First session label names a date-and-time input that is required and is sent as an instant",
+   "note": "typed time is resolved on the device clock, not the family clock; the test asserts only that a valid instant is sent"
+  },
+  {
+   "id": "CONTROL-F49FD002679B",
+   "status": "covered",
+   "it": "the Minutes / session label names a number input that starts at 90 and sends the minutes typed",
+   "note": "label wraps the input"
+  },
+  {
+   "id": "CONTROL-4430E074D71A",
+   "status": "covered",
+   "it": "the Minutes / session label names a number input that starts at 90 and sends the minutes typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-801BE755AA42",
+   "status": "covered",
+   "it": "the Sessions / week label names a number input that starts at 2 and sends the count typed",
+   "note": "label wraps the input"
+  },
+  {
+   "id": "CONTROL-75C84CF0F4D9",
+   "status": "covered",
+   "it": "the Sessions / week label names a number input that starts at 2 and sends the count typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-44D03998AE42",
+   "status": "covered",
+   "it": "the Weeks label names a number input that starts at 12 and sends the weeks typed",
+   "note": "label wraps the input"
+  },
+  {
+   "id": "CONTROL-38C1FA34D10F",
+   "status": "covered",
+   "it": "the Weeks label names a number input that starts at 12 and sends the weeks typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9D436BFAB40E",
+   "status": "covered",
+   "it": "the Travel each way label names a number input that starts at 20 and sends the minutes typed, or none for zero",
+   "note": "label wraps the input"
+  },
+  {
+   "id": "CONTROL-5C47265DEC1B",
+   "status": "covered",
+   "it": "the Travel each way label names a number input that starts at 20 and sends the minutes typed, or none for zero",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C181E7B9CDBF",
+   "status": "covered",
+   "it": "the Cost label names a number input that starts at 0, sends no cost until one is typed, then the dollars typed",
+   "note": "label wraps the input"
+  },
+  {
+   "id": "CONTROL-BB90681B004B",
+   "status": "covered",
+   "it": "the Cost label names a number input that starts at 0, sends no cost until one is typed, then the dollars typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3BE3B9AC81C5",
+   "status": "covered",
+   "it": "the budget category select is named, offers no check plus each category, and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D450819053BB",
+   "status": "covered",
+   "it": "sends the whole form to the server and shows the verdict, the weekly hours and each dimension",
+   "note": "refusal and pending state in the two following its"
+  },
+  {
+   "id": "CONTROL-7BAEE9F2A7DC",
+   "status": "defect",
+   "it": "is offered only once there is a result, keeps the projected input, says so and refreshes the list",
+   "note": "Save sends the form as it is NOW, not the input the shown result was projected from"
+  },
+  {
+   "id": "CONTROL-A350220C76EA",
+   "status": "covered",
+   "it": "the delete button asks first by the scenario's name, deletes that scenario and refreshes the list",
+   "note": "confirm already present (useConfirm); declined, refused and pending cases in the following its"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The first session's time is read on the device's clock, not the family's, so a parent whose device is in another zone projects (and saves) a different hour and weekday than they typed.",
+   "evidence": "components/twin/activity-projection.tsx:76 `new Date(startsAt).toISOString()` resolves the datetime-local value in the browser zone; the server (actions.ts runActivityProjection, `timeZone: tz`) judges school night, dinner and week on the family zone. Repo rule TIME-003 (lib/time/datetime-local.ts datetimeLocalToInstant with useFamilyClock, as sports-module.tsx:134 does)."
+  },
+  {
+   "summary": "Save this scenario keeps the form as it stands now, not the projection on screen: project soccer, edit the form, press Save, and a scenario the user never saw projected is saved while the old result stays displayed.",
+   "evidence": "activity-projection.tsx save() calls saveSimulationAction(currentInput()) and the result card is not cleared when a field changes; the server re-projects whatever it is sent."
+  },
+  {
+   "summary": "Minor, not fixed: hard-coded English (`They` fallback member name, `h/wk`), unused VERDICT labels; every saved row's delete button has the same accessible name \"Delete scenario\"; a saved row's verdict is a colour-only dot with no text; a blanked number field becomes 0.",
+   "evidence": "activity-projection.tsx:75, :157, :192, :194, :189-190, :127-139"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The first session is now read on the family's clock (datetimeLocalToInstant + useFamilyClock); a date that does not exist is sent blank instead of rolling forward.",
+   "commit": "4034e0157"
+  },
+  {
+   "summary": "Editing any field after a projection withdraws the result and the Save button, so Save can only keep the projection that is on screen.",
+   "commit": "4034e0157"
+  }
+ ],
+ "tests_passed_after_fix": 25
+}

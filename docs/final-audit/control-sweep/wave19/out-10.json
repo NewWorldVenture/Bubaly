@@ -1,0 +1,50 @@
+{
+ "file": "components/modules/inbox-queue.tsx",
+ "test": "tests/the-household-queue-ranks-what-arrived-and-files-a-message-with-bubaly.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-653C4853A164",
+   "status": "covered",
+   "it": "CONTROL-653C4853A164 the Retry button appears only when a source failed and re-reads the page",
+   "note": "Absent with all sources up; with paperwork unavailable the banner shows, the type=button Retry calls router.refresh once."
+  },
+  {
+   "id": "CONTROL-94B1C89E6372",
+   "status": "covered",
+   "it": "CONTROL-94B1C89E6372 Open the run links to the run a filing returned, on that row only",
+   "note": "After a filing returning runPath, the link appears on that row only with that href; absent before and when runPath is null."
+  },
+  {
+   "id": "CONTROL-E9E015B2051F",
+   "status": "covered",
+   "it": "CONTROL-E9E015B2051F Import linked document opens the link capture for that received email",
+   "note": "href is /capture/link?messageId=<encoded rowId>; shown only for canImportDocument rows; encoding checked with a reserved-character id."
+  },
+  {
+   "id": "CONTROL-99159BA972FD",
+   "status": "defect",
+   "it": "CONTROL-99159BA972FD Handle it files that row with a stable submission id, shows its pending state, and refreshes on success",
+   "note": "Success, refusal, pending/disabled state and stable submission id are covered. Defect: if the server action rejects (transport failure), handleIt has no try/finally, so busyId never clears: every Handle it button stays disabled with a spinner and no error is shown."
+  },
+  {
+   "id": "CONTROL-7D76FD76BF2E",
+   "status": "covered",
+   "it": "CONTROL-7D76FD76BF2E Open goes to each row's own surface",
+   "note": "Each row's Open link has the row's href (paperwork vs contact-center)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Handle it locks every row and shows nothing when the server action call rejects",
+   "evidence": "components/modules/inbox-queue.tsx handleIt: setBusyId(item.id); const result = await handleInboxMessageAction(...); setBusyId(null) - no try/catch/finally, so a rejected action (network failure, server crash) leaves busyId set, all Handle it buttons disabled (disabled={busyId !== null}) with a spinner until reload, and no toast."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Handle it locks every row and shows nothing when the server action call rejects: now catches, toasts inboxQueue.couldNotReachBubaly (7 catalogues), clears busy in finally; covered by 'CONTROL-99159BA972FD Handle it says so and frees every row when the action call itself fails'",
+   "commit": "6166dad0eb19560ca780a6d7588e7ebfdcec8987"
+  }
+ ]
+}

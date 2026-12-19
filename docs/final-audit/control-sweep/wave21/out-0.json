@@ -1,0 +1,66 @@
+{
+ "file": "app/(app)/dashboard/recipes/discover/discover-client.tsx",
+ "test": "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-197B29594C26",
+   "status": "covered",
+   "it": "CONTROL-197B29594C26 the back arrow is a named link to the Recipes page",
+   "note": "Now line 64; aria-label t('dashboardFood.recipes') = Recipes, href /dashboard/recipes. The ArrowLeft icon inside is decorative."
+  },
+  {
+   "id": "CONTROL-678BCE2F302D",
+   "status": "covered",
+   "it": "CONTROL-678BCE2F302D submitting the search form lays out a card per recipe, says when nothing matched, ignores a blank query and reports a failed search",
+   "note": "Now line 71. Results, empty, partial, 502 and network-failure outcomes asserted on screen and toasts. Defect: a non-JSON answer toasts the raw JSON parser error (see defects)."
+  },
+  {
+   "id": "CONTROL-9C35AD363EEA",
+   "status": "covered",
+   "it": "CONTROL-9C35AD363EEA the search box takes what the member types and that text, trimmed and encoded, is what is searched",
+   "note": "Now line 74. Controlled input with no name attribute (state-driven, not FormData); located by its placeholder. Its only accessible name is the placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-BCB140F1826E",
+   "status": "covered",
+   "it": "CONTROL-BCB140F1826E the Search button submits the form and is disabled, reading Searching\u2026, while a search runs",
+   "note": "Now line 80; type=submit inside the form, disabled with Searching\u2026 during an in-flight fetch. Label text is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-8C827580F0BE",
+   "status": "covered",
+   "it": "CONTROL-8C827580F0BE Save to vault saves that recipe by provider and id, shows it Saved, and reports a refusal",
+   "note": "Now line 113. Action called with {provider, sourceRecipeId}; pending disables only that card; success/already toasts and Saved state; refusal toasted and button re-enabled. Defect: a thrown action leaves the button spinning with no message (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A search answered with a non-JSON page (gateway 504, sign-in redirect HTML) toasts the raw JSON parser error instead of 'Search failed'.",
+   "evidence": "run(): `const json = await res.json()` throws SyntaxError before the res.ok check; describeDbError returns a codeless error's raw message, so the toast reads \"Unexpected token '<', \\\"<html>504 \\\"... is not valid JSON\"."
+  },
+  {
+   "summary": "When the saveDiscoveredRecipe server action throws (network drop), the Save to vault button stays disabled with a spinner and no error is shown; in React 19 the rejection goes to the route error boundary, replacing the results.",
+   "evidence": "save(): startTransition(async () => { const res = await saveDiscoveredRecipe(...); setSavingId(null); ... }) has no try/catch, so setSavingId(null) and toastError never run on a rejection."
+  },
+  {
+   "summary": "Minor: button labels and toasts are hard-coded English ('Search', 'Searching\u2026', 'Save to vault', 'Saved', 'Saved to your family vault', 'Already in your vault', 'N ingredients \u00b7 N steps').",
+   "evidence": "discover-client.tsx lines 56, 81, 111, 118 use literal strings instead of t()."
+  },
+  {
+   "summary": "Minor a11y: the search input's only accessible name is its placeholder; it has no label or aria-label.",
+   "evidence": "discover-client.tsx line 74-78: <input value={q} ... placeholder={...}> with no aria-label/id-linked label."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A non-JSON search answer now toasts 'Search failed' instead of the raw JSON parser error.",
+   "commit": "bc3041e9bd147c49c3e40b1bd831e2c6f1c9a93c"
+  },
+  {
+   "summary": "A thrown saveDiscoveredRecipe now toasts a save failure and re-enables the Save to vault button instead of leaving it spinning.",
+   "commit": "bc3041e9bd147c49c3e40b1bd831e2c6f1c9a93c"
+  }
+ ]
+}

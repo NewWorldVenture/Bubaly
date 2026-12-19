@@ -1,0 +1,135 @@
+[
+ {
+  "component": "components/guardian/routing-settings.tsx",
+  "test": "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E6CDF60C67CB",
+    "it": "CONTROL-E6CDF60C67CB the three tab buttons switch between Routing Rules, AI Persona and Context Modes",
+    "note": "Now line 108. Tab labels 'Routing Rules'/'AI Persona'/'Context Modes' are hard-coded English; no role=tab/aria-selected (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-B00978CF8C1A",
+    "it": "CONTROL-B00978CF8C1A a mode button in a trust tier row selects that mode for the tier, shows its description, and Save sends it",
+    "note": "Now line 136. Selected mode is conveyed only by colour, no aria-pressed (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-0BE3BD685A2A",
+    "it": "CONTROL-0BE3BD685A2A CONTROL-8288234E361B the AI Assistant Name caption names its input, and a typed name is shown, used in the greeting hint and saved",
+    "note": "Now line 163; label is wired with htmlFor to the input id. No form, so no name attribute; field located by its label."
+   },
+   {
+    "id": "CONTROL-8288234E361B",
+    "it": "CONTROL-0BE3BD685A2A CONTROL-8288234E361B the AI Assistant Name caption names its input, and a typed name is shown, used in the greeting hint and saved",
+    "note": "Now line 164."
+   },
+   {
+    "id": "CONTROL-04E5115F7CC2",
+    "it": "CONTROL-04E5115F7CC2 CONTROL-CA06C68FC4FB the Custom Greeting caption names its textarea, and the typed greeting is saved",
+    "note": "Now line 174."
+   },
+   {
+    "id": "CONTROL-CA06C68FC4FB",
+    "it": "CONTROL-04E5115F7CC2 CONTROL-CA06C68FC4FB the Custom Greeting caption names its textarea, and the typed greeting is saved",
+    "note": "Now line 175; placeholder is translated now."
+   },
+   {
+    "id": "CONTROL-E19DEEAAD3EF",
+    "it": "CONTROL-E19DEEAAD3EF CONTROL-EB37B43E64B3 the Voicemail Greeting caption names its textarea; a typed greeting is saved and a cleared one is saved as null",
+    "note": "Now line 184."
+   },
+   {
+    "id": "CONTROL-EB37B43E64B3",
+    "it": "CONTROL-E19DEEAAD3EF CONTROL-EB37B43E64B3 the Voicemail Greeting caption names its textarea; a typed greeting is saved and a cleared one is saved as null",
+    "note": "Now line 185."
+   },
+   {
+    "id": "CONTROL-F59001FE4A0F",
+    "it": "CONTROL-F59001FE4A0F a mode button in a context row overrides routing for that context only, and Save sends the override",
+    "note": "Now line 215. Context names (Driving, In a Meeting, ...) are hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/marketing/reviews/review-row.tsx",
+  "test": "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-52ED6C0E9AF1",
+    "it": "the Approve button approves the review, is disabled while the write is in flight, and the refreshed row shows it approved",
+    "note": "Approve button (now line 50): moderateReviewAction('review-7','approved'), all moderation buttons disabled while pending, refreshed row shows Approved and hides Approve."
+   },
+   {
+    "id": "CONTROL-8EDCE49499C5",
+    "it": "the Feature button features the review and the refreshed row shows it featured",
+    "note": "Feature button (now line 51), driven from an approved review."
+   },
+   {
+    "id": "CONTROL-DA3EDD4C8E52",
+    "it": "the Reject button rejects the review, and a refused write is not swallowed",
+    "note": "Reject button (now line 52); a rejected action reaches the transition (React rethrows to admin/error.tsx)."
+   },
+   {
+    "id": "CONTROL-48D9968A85AD",
+    "it": "the Reply button opens the reply form prefilled with the current reply, and closes it again",
+    "note": "Reply toggle (now line 53)."
+   },
+   {
+    "id": "CONTROL-B5999F784999",
+    "it": "the reply form saves the typed reply for this review, closes, and the refreshed row shows the reply",
+    "note": "Form action called with a FormData built from the form's own fields; form closes; refreshed row shows 'Your reply'. A refused save keeps the form open (separate it)."
+   },
+   {
+    "id": "CONTROL-70FFFC044BB9",
+    "it": "the hidden id field sends the id of the review the form belongs to",
+    "note": "Hidden input name=id value=review.id, located and asserted, with a non-default review id."
+   },
+   {
+    "id": "CONTROL-EE1A2770DC6F",
+    "it": "the reply form saves the typed reply for this review, closes, and the refreshed row shows the reply",
+    "note": "Textarea located by placeholder, name=reply asserted, non-default typed value reaches replyToReviewAction."
+   },
+   {
+    "id": "CONTROL-18705B11DBCC",
+    "it": "the Save reply button is the form's submit, named, and disabled while the form is in flight",
+    "note": "Now a SubmitButton: type=submit, disabled and aria-busy while useFormStatus is pending."
+   }
+  ]
+ },
+ {
+  "component": "components/display/kitchen-timers.tsx",
+  "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8B0D5F4BF0FC",
+    "it": "CONTROL-8B0D5F4BF0FC a preset button starts that named countdown at its own length and saves it on this device",
+    "note": "Rice preset clicked; screen shows Rice 18:00 then 16:59 after 61s; localStorage row has the preset's label, emoji, endsAt and totalSeconds. Preset labels come from lib/display/ambient.ts in hard-coded English (minor i18n, recorded)."
+   },
+   {
+    "id": "CONTROL-1D5D83C299FF",
+    "it": "CONTROL-1D5D83C299FF the minutes field keeps only digits and its value names the custom timer",
+    "note": "Located by aria-label 'Custom timer minutes' (controlled, no name attribute; handler reads state). Typing '4a2 ' keeps '42'; submit starts a '42 min' timer at 42:00. Placeholder 'Minutes\u2026' is hard-coded English (minor, recorded)."
+   },
+   {
+    "id": "CONTROL-D6B92FFECCCC",
+    "it": "CONTROL-D6B92FFECCCC Start is the form submit, disabled until minutes are typed, and starts the timer",
+    "note": "type=submit inside the form, disabled while empty, enabled after typing 7, starts '7 min' 7:00; field cleared afterwards."
+   },
+   {
+    "id": "CONTROL-3D87DBC72E41",
+    "it": "CONTROL-3D87DBC72E41 the close button leaves the picker without starting a timer",
+    "note": "Named 'Close' (a11y.close), type=button; click returns to the empty widget with nothing saved."
+   },
+   {
+    "id": "CONTROL-0FFB431F45AF",
+    "it": "CONTROL-0FFB431F45AF Start a timer, on an empty widget, opens the preset picker and the minutes form",
+    "note": "Only button on an empty widget; click shows the preset grid and minutes form, saves nothing."
+   },
+   {
+    "id": "CONTROL-2A6102D89676",
+    "it": "CONTROL-2A6102D89676 Add timer, beside running timers, opens the picker and the new timer joins the list",
+    "note": "With Pasta running, Add timer opens the picker; Cookies joins: both on screen with 10:00/11:00 and both saved."
+   }
+  ]
+ }
+]

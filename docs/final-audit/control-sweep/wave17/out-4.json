@@ -1,0 +1,60 @@
+{
+ "file": "components/admin/admin-notifications-list.tsx",
+ "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-37D8ADE4D373",
+   "status": "covered",
+   "it": "CONTROL-37D8ADE4D373 the All chip shows the whole feed count and clears a kind filter",
+   "note": "All chip (line 91): count from totals, locale-formatted; selected state; clears a kind filter"
+  },
+  {
+   "id": "CONTROL-1F15E742A46F",
+   "status": "covered",
+   "it": "CONTROL-1F15E742A46F a kind chip, one per kind the feed holds, narrows the list to that kind",
+   "note": "kind chips (line 104): only kinds with a count; two chips land on different rows"
+  },
+  {
+   "id": "CONTROL-028059C08E80",
+   "status": "covered",
+   "it": "CONTROL-028059C08E80 Unread only hides read notifications, combines with the kind filter, and toggles back off",
+   "note": "line 119"
+  },
+  {
+   "id": "CONTROL-A3109C5D3CCE",
+   "status": "defect",
+   "it": "CONTROL-A3109C5D3CCE Mark all read marks the whole feed read, refreshes, and shows a refusal",
+   "note": "line 130: called with no ids, refresh on success, refusal shown in role=alert; covered, but an action that throws is not caught (see defects)"
+  },
+  {
+   "id": "CONTROL-C9D6736FC6AC",
+   "status": "covered",
+   "it": "CONTROL-C9D6736FC6AC a row\u2019s Open link goes to the console its notification is about, and a row with no link has none",
+   "note": "line 178"
+  },
+  {
+   "id": "CONTROL-AF1CD7464757",
+   "status": "defect",
+   "it": "CONTROL-AF1CD7464757 a row\u2019s Mark read marks only that notification read, refreshes, and shows a refusal",
+   "note": "line 185: called with [id], only on unread rows, refusal shown; covered, but an action that throws is not caught (see defects)"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Mark all read / Mark read: a server action that throws (dropped connection, failed request) is not caught, so no error is shown in the list; inside an async transition React 19 rethrows it to the route error boundary, replacing the whole notification center",
+   "evidence": "components/admin/admin-notifications-list.tsx markRead(): start(async () => { const result = await markAdminNotesReadAction(ids); ... }) with no try/catch; only {ok:false} results reach setError"
+  },
+  {
+   "summary": "Hard-coded English on the screen (minor, not fixed): the 'All' chip, relative ages 'just now'/'Nm ago'/'Nh ago'/'Nd ago', and the empty states 'No notifications yet...' / 'Nothing matches these filters.'; kind labels come from English constants in lib/admin/notifications.ts",
+   "evidence": "components/admin/admin-notifications-list.tsx lines 38-41, 99, 150"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Mark all read / Mark read: a server action that throws is now caught and shown in the list's alert (notificationsActions.couldNotUpdateNotifications) instead of reaching the route error boundary",
+   "commit": "ca6d7dcb7"
+  }
+ ]
+}

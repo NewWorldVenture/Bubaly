@@ -1,0 +1,65 @@
+{
+ "file": "components/marketplace/community-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FC9FD8C79417",
+   "desc": "form at line 95",
+   "then": "      {/* Create + join */}\n      <section className=\"mt-5 grid gap-3 sm:grid-cols-2\">\n        <form\n          className=\"flex items-center gap-2 rounded-2xl border border-border bg-surface p-3\"\n          onSubmit={(e) => { e.preventDefault(); if (name.trim()) { run(() => createCircleAction(name), 'Circle created \u2014 share the invite code'); setName(''); } }}\n        >"
+  },
+  {
+   "id": "CONTROL-7ABDD501A496",
+   "desc": "input at line 99",
+   "then": "          onSubmit={(e) => { e.preventDefault(); if (name.trim()) { run(() => createCircleAction(name), 'Circle created \u2014 share the invite code'); setName(''); } }}\n        >\n          <input\n            value={name}\n            onChange={(e) => setName(e.target.value)}\n            maxLength={60}"
+  },
+  {
+   "id": "CONTROL-91FF53B9E476",
+   "desc": "button at line 106",
+   "then": "            className=\"h-10 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 text-sm outline-none focus:border-brand\"\n          />\n          <button type=\"submit\" disabled={pending || !migrated}\n            className=\"inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\">\n            <Plus className=\"h-4 w-4\" /> {t('community.create')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-D227A23C6562",
+   "desc": "form at line 111",
+   "then": "          </button>\n        </form>\n        <form\n          className=\"flex items-center gap-2 rounded-2xl border border-border bg-surface p-3\"\n          onSubmit={(e) => { e.preventDefault(); if (code.trim()) { run(() => joinCircleAction(code), 'Joined the circle \ud83c\udf89'); setCode(''); } }}\n        >"
+  },
+  {
+   "id": "CONTROL-38943D64F67D",
+   "desc": "input at line 115",
+   "then": "          onSubmit={(e) => { e.preventDefault(); if (code.trim()) { run(() => joinCircleAction(code), 'Joined the circle \ud83c\udf89'); setCode(''); } }}\n        >\n          <input\n            value={code}\n            onChange={(e) => setCode(e.target.value)}\n            maxLength={9}"
+  },
+  {
+   "id": "CONTROL-D43FE4CB1D75",
+   "desc": "button at line 122",
+   "then": "            className=\"h-10 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 font-mono text-sm uppercase outline-none focus:border-brand\"\n          />\n          <button type=\"submit\" disabled={pending || !migrated}\n            className=\"inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-brand/40 px-3.5 text-sm font-bold text-brand-text transition hover:bg-brand/10 disabled:opacity-50\">\n            {t('community.join')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-07C01E4B1DFE",
+   "desc": "button at line 133",
+   "then": "        <nav className=\"mt-5 flex flex-wrap gap-2\">\n          {circles.map((c) => (\n            <button\n              key={c.id}\n              onClick={() => setSelected(c.id)}\n              className={cn("
+  },
+  {
+   "id": "CONTROL-B0F32330659D",
+   "desc": "button at line 157",
+   "then": "              </p>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => void copyCode(circle.join_code)}\n              className=\"inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 font-mono text-xs font-bold transition hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-A67A0B5AFDD0",
+   "desc": "button at line 165",
+   "then": "              <Copy className=\"h-3.5 w-3.5\" /> {formatJoinCode(circle.join_code)}\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => {\n                const owner = myRole === 'owner';"
+  },
+  {
+   "id": "CONTROL-6217A37331D8",
+   "desc": "select at line 184",
+   "then": "          <div className=\"flex flex-col gap-2 rounded-2xl border border-brand/25 bg-brand/[0.04] p-3 sm:flex-row sm:items-center\">\n            <Share2 className=\"hidden h-4 w-4 shrink-0 text-brand-text sm:block\" />\n            <select\n              value={shareId}\n              onChange={(e) => setShareId(e.target.value)}\n              aria-label={t('community.pickOneOfYourListingsTo')}"
+  },
+  {
+   "id": "CONTROL-BB792F502756",
+   "desc": "button at line 197",
+   "then": "              ))}\n            </select>\n            <button\n              type=\"button\"\n              disabled={pending || !shareId}\n              onClick={() => { run(() => shareListingAction(shareId, circle.id), 'Shared with the circle'); setShareId(''); }}"
+  },
+  {
+   "id": "CONTROL-B6502DD0D6F2",
+   "desc": "button at line 238",
+   "then": "                    </p>\n                    {f.isMine && (\n                      <button\n                        type=\"button\"\n                        onClick={() => run(() => unshareListingAction(f.listing.id, f.circleId), 'Removed from the circle')}\n                        disabled={pending}"
+  }
+ ]
+}

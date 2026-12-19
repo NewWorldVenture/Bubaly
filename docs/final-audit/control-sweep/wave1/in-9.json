@@ -1,0 +1,305 @@
+{
+ "file": "components/modules/declutter-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5906DC1417A4",
+   "desc": "ErrorState at line 134",
+   "then": "  const refresh = () => { void zones.refresh(); void missions.refresh(); void sessions.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('declutterModule.couldNotLoadYourDeclutter')} onRetry={refresh} />;\n\n  const MissionRow = ({ m }: { m: Mission }) => {\n  const tr = useTranslations();"
+  },
+  {
+   "id": "CONTROL-4D7F65324E8E",
+   "desc": "Button at line 154",
+   "then": "        {m.status === 'planned' ? (\n          <div className=\"flex shrink-0 items-center gap-1\">\n            <Button size=\"sm\" onClick={() => setCompleting(m)}><Check className=\"h-3.5 w-3.5\" /> {tr('declutter.done')}</Button>\n            <button onClick={() => skipMission(m)} aria-label={`Skip ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><SkipForward className=\"h-4 w-4\" /></button>\n            <button onClick={() => setMissionForm({ open: true, mission: m })} aria-label={`Edit ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteMission(m)} aria-label={`Delete ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-F08ED53E3789",
+   "desc": "button at line 155",
+   "then": "          <div className=\"flex shrink-0 items-center gap-1\">\n            <Button size=\"sm\" onClick={() => setCompleting(m)}><Check className=\"h-3.5 w-3.5\" /> {tr('declutter.done')}</Button>\n            <button onClick={() => skipMission(m)} aria-label={`Skip ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><SkipForward className=\"h-4 w-4\" /></button>\n            <button onClick={() => setMissionForm({ open: true, mission: m })} aria-label={`Edit ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteMission(m)} aria-label={`Delete ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-5EE73F7CC308",
+   "desc": "button at line 156",
+   "then": "            <Button size=\"sm\" onClick={() => setCompleting(m)}><Check className=\"h-3.5 w-3.5\" /> {tr('declutter.done')}</Button>\n            <button onClick={() => skipMission(m)} aria-label={`Skip ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><SkipForward className=\"h-4 w-4\" /></button>\n            <button onClick={() => setMissionForm({ open: true, mission: m })} aria-label={`Edit ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteMission(m)} aria-label={`Delete ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-5B17D6741BE3",
+   "desc": "button at line 157",
+   "then": "            <button onClick={() => skipMission(m)} aria-label={`Skip ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><SkipForward className=\"h-4 w-4\" /></button>\n            <button onClick={() => setMissionForm({ open: true, mission: m })} aria-label={`Edit ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteMission(m)} aria-label={`Delete ${m.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>\n        ) : (\n          <button onClick={() => reopenMission(m)} className=\"shrink-0 text-xs text-muted hover:text-fg\">{tr('declutter.reopen')}</button>"
+  },
+  {
+   "id": "CONTROL-5DC4D48D6FBC",
+   "desc": "button at line 160",
+   "then": "          </div>\n        ) : (\n          <button onClick={() => reopenMission(m)} className=\"shrink-0 text-xs text-muted hover:text-fg\">{tr('declutter.reopen')}</button>\n        )}\n      </li>\n    );"
+  },
+  {
+   "id": "CONTROL-EC3C5184D344",
+   "desc": "Button at line 174",
+   "then": "          <div className=\"flex flex-wrap items-center gap-2\">\n            <AiInsight kind=\"declutter\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('declutter.logASession')}</Button>\n            <Button variant=\"secondary\" onClick={() => setZoneForm({ open: true, zone: null })}><Plus className=\"h-4 w-4\" /> {tr('declutter.zone')}</Button>\n            <Button onClick={planWeek} loading={planning} disabled={!activeZones.length}><Wand2 className=\"h-4 w-4\" /> {tr('declutter.planThisWeek')}{plan.length ? ` (${plan.length})` : ''}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-F14F4DB7D823",
+   "desc": "Button at line 175",
+   "then": "            <AiInsight kind=\"declutter\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('declutter.logASession')}</Button>\n            <Button variant=\"secondary\" onClick={() => setZoneForm({ open: true, zone: null })}><Plus className=\"h-4 w-4\" /> {tr('declutter.zone')}</Button>\n            <Button onClick={planWeek} loading={planning} disabled={!activeZones.length}><Wand2 className=\"h-4 w-4\" /> {tr('declutter.planThisWeek')}{plan.length ? ` (${plan.length})` : ''}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-0F1DE6210615",
+   "desc": "Button at line 176",
+   "then": "            <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('declutter.logASession')}</Button>\n            <Button variant=\"secondary\" onClick={() => setZoneForm({ open: true, zone: null })}><Plus className=\"h-4 w-4\" /> {tr('declutter.zone')}</Button>\n            <Button onClick={planWeek} loading={planning} disabled={!activeZones.length}><Wand2 className=\"h-4 w-4\" /> {tr('declutter.planThisWeek')}{plan.length ? ` (${plan.length})` : ''}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-43C5A3AB1026",
+   "desc": "button at line 210",
+   "then": "          <div className=\"flex items-center justify-between\">\n            <h2 className=\"text-sm font-semibold\">{tr('declutter.zones')}</h2>\n            {zones.data.some((z) => !z.is_active) && <button onClick={() => setShowArchived((v) => !v)} className=\"text-xs text-muted hover:text-fg\">{showArchived ? 'Hide' : 'Show'} archived</button>}\n          </div>\n          {activeZones.length === 0 ? (\n            <EmptyState icon={Sparkle} title={tr('declutter.noZonesYet')} description={tr('declutterModule.aZoneIsAnySpot')} action={<Button onClick={() => setZoneForm({ open: true, zone: null })}><Plus className=\"h-4 w-4\" /> {tr('declutter.addAZone')}</Button>} />"
+  },
+  {
+   "id": "CONTROL-34C8F3CF0D02",
+   "desc": "Button at line 213",
+   "then": "          </div>\n          {activeZones.length === 0 ? (\n            <EmptyState icon={Sparkle} title={tr('declutter.noZonesYet')} description={tr('declutterModule.aZoneIsAnySpot')} action={<Button onClick={() => setZoneForm({ open: true, zone: null })}><Plus className=\"h-4 w-4\" /> {tr('declutter.addAZone')}</Button>} />\n          ) : (\n            <ul className=\"space-y-2\">\n              {(showArchived ? zones.data : activeZones).map((z) => {"
+  },
+  {
+   "id": "CONTROL-5EE1F1A3B879",
+   "desc": "button at line 237",
+   "then": "                          {z.is_active && (\n                            <span className=\"ml-auto flex items-center gap-0.5\">\n                              <button onClick={() => bumpScore(z, -1)} aria-label={tr('declutter.lessCluttered')} className=\"rounded p-0.5 text-muted hover:text-fg\"><ChevronDown className=\"h-4 w-4\" /></button>\n                              <button onClick={() => bumpScore(z, 1)} aria-label={tr('declutter.moreCluttered')} className=\"rounded p-0.5 text-muted hover:text-fg\"><ChevronUp className=\"h-4 w-4\" /></button>\n                            </span>\n                          )}"
+  },
+  {
+   "id": "CONTROL-3A435347FBD4",
+   "desc": "button at line 238",
+   "then": "                            <span className=\"ml-auto flex items-center gap-0.5\">\n                              <button onClick={() => bumpScore(z, -1)} aria-label={tr('declutter.lessCluttered')} className=\"rounded p-0.5 text-muted hover:text-fg\"><ChevronDown className=\"h-4 w-4\" /></button>\n                              <button onClick={() => bumpScore(z, 1)} aria-label={tr('declutter.moreCluttered')} className=\"rounded p-0.5 text-muted hover:text-fg\"><ChevronUp className=\"h-4 w-4\" /></button>\n                            </span>\n                          )}\n                        </div>"
+  },
+  {
+   "id": "CONTROL-C49E24E0DE74",
+   "desc": "button at line 246",
+   "then": "                          <div className=\"mt-3 flex flex-wrap items-center gap-1.5\">\n                            {missionsForZone(z).slice(0, 2).map((t) => (\n                              <button key={t.title} onClick={() => setMissionForm({ open: true, mission: null, zoneId: z.id, preset: t })} className=\"rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-xs text-brand-text hover:bg-brand/20 coarse:min-h-9\">+ {t.title} \u00b7 {t.minutes}m</button>\n                            ))}\n                            {openHere > 0 && <span className=\"text-xs text-muted\">{openHere} open</span>}\n                          </div>"
+  },
+  {
+   "id": "CONTROL-178A7B9DF091",
+   "desc": "button at line 255",
+   "then": "                        {z.is_active ? (\n                          <>\n                            <button onClick={() => resetZone(z)} aria-label={`Mark ${z.name} reset`} title={tr('declutter.markResetTidy')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-400\"><RotateCcw className=\"h-4 w-4\" /></button>\n                            <button onClick={() => setZoneForm({ open: true, zone: z })} aria-label={`Edit ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => archiveZone(z, false)} aria-label={`Archive ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Archive className=\"h-4 w-4\" /></button>\n                          </>"
+  },
+  {
+   "id": "CONTROL-7DC568B0D334",
+   "desc": "button at line 256",
+   "then": "                          <>\n                            <button onClick={() => resetZone(z)} aria-label={`Mark ${z.name} reset`} title={tr('declutter.markResetTidy')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-400\"><RotateCcw className=\"h-4 w-4\" /></button>\n                            <button onClick={() => setZoneForm({ open: true, zone: z })} aria-label={`Edit ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => archiveZone(z, false)} aria-label={`Archive ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Archive className=\"h-4 w-4\" /></button>\n                          </>\n                        ) : ("
+  },
+  {
+   "id": "CONTROL-37BAE2BA725C",
+   "desc": "button at line 257",
+   "then": "                            <button onClick={() => resetZone(z)} aria-label={`Mark ${z.name} reset`} title={tr('declutter.markResetTidy')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-400\"><RotateCcw className=\"h-4 w-4\" /></button>\n                            <button onClick={() => setZoneForm({ open: true, zone: z })} aria-label={`Edit ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => archiveZone(z, false)} aria-label={`Archive ${z.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Archive className=\"h-4 w-4\" /></button>\n                          </>\n                        ) : (\n                          <button onClick={() => archiveZone(z, true)} className=\"text-xs text-muted hover:text-fg\">{tr('declutter.restore')}</button>"
+  },
+  {
+   "id": "CONTROL-AB8ECA7F473E",
+   "desc": "button at line 260",
+   "then": "                          </>\n                        ) : (\n                          <button onClick={() => archiveZone(z, true)} className=\"text-xs text-muted hover:text-fg\">{tr('declutter.restore')}</button>\n                        )}\n                      </div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-59A73ADFEF44",
+   "desc": "Button at line 275",
+   "then": "          <div className=\"flex items-center justify-between\">\n            <h2 className=\"text-sm font-semibold\">{tr('declutter.missions')}</h2>\n            <Button size=\"sm\" variant=\"secondary\" onClick={() => setMissionForm({ open: true, mission: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('declutter.mission')}</Button>\n          </div>\n          {open.length === 0 ? (\n            <div className=\"rounded-2xl border border-brand/20 bg-brand/5 p-5\">"
+  },
+  {
+   "id": "CONTROL-F196E58957F3",
+   "desc": "ZoneForm at line 317",
+   "then": "\n      {zoneForm.open && (\n        <ZoneForm familyId={familyId} userId={userId} zone={zoneForm.zone} onClose={() => setZoneForm({ open: false, zone: null })} onSaved={() => { setZoneForm({ open: false, zone: null }); success(tr('declutterModule.zoneSaved')); }} />\n      )}\n      {missionForm.open && (\n        <MissionForm familyId={familyId} userId={userId} zones={activeZones} members={members} mission={missionForm.mission} zoneId={missionForm.zoneId} preset={missionForm.preset} defaultAssignee={selfMember?.id ?? null}"
+  },
+  {
+   "id": "CONTROL-D573AA1F7EBF",
+   "desc": "MissionForm at line 320",
+   "then": "      )}\n      {missionForm.open && (\n        <MissionForm familyId={familyId} userId={userId} zones={activeZones} members={members} mission={missionForm.mission} zoneId={missionForm.zoneId} preset={missionForm.preset} defaultAssignee={selfMember?.id ?? null}\n          onClose={() => setMissionForm({ open: false, mission: null })} onSaved={() => { setMissionForm({ open: false, mission: null }); success(tr('declutterModule.missionSaved')); }} />\n      )}\n      {completing && ("
+  },
+  {
+   "id": "CONTROL-E273AB32BBDE",
+   "desc": "CompleteForm at line 324",
+   "then": "      )}\n      {completing && (\n        <CompleteForm familyId={familyId} userId={userId} mission={completing} memberId={completing.assignee_id ?? selfMember?.id ?? null} onClose={() => setCompleting(null)} onSaved={(pts) => { setCompleting(null); success(`Mission done \u00b7 +${pts} pts`); }} />\n      )}\n      {sessionOpen && (\n        <SessionForm familyId={familyId} userId={userId} zones={activeZones} members={members} defaultMember={selfMember?.id ?? null} onClose={() => setSessionOpen(false)} onSaved={() => { setSessionOpen(false); success(tr('declutterModule.sessionLogged')); }} />"
+  },
+  {
+   "id": "CONTROL-8D39319835C3",
+   "desc": "SessionForm at line 327",
+   "then": "      )}\n      {sessionOpen && (\n        <SessionForm familyId={familyId} userId={userId} zones={activeZones} members={members} defaultMember={selfMember?.id ?? null} onClose={() => setSessionOpen(false)} onSaved={() => { setSessionOpen(false); success(tr('declutterModule.sessionLogged')); }} />\n      )}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-09185A0E0037",
+   "desc": "Modal at line 359",
+   "then": "\n  return (\n    <Modal open title={zone ? 'Edit zone' : 'Add a zone'} description={tr('declutterModule.aZoneIsOneSpot')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.name')} required>{(id) => <Input id={id} name=\"name\" defaultValue={zone?.name ?? ''} placeholder={tr('declutter.kitchenCounter')} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-1BFD5F4C7FF3",
+   "desc": "form at line 360",
+   "then": "  return (\n    <Modal open title={zone ? 'Edit zone' : 'Add a zone'} description={tr('declutterModule.aZoneIsOneSpot')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.name')} required>{(id) => <Input id={id} name=\"name\" defaultValue={zone?.name ?? ''} placeholder={tr('declutter.kitchenCounter')} autoFocus />}</Field>\n          <Field label={tr('declutter.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={zone?.room ?? ''} placeholder={tr('declutter.kitchen')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-8EC8B01419AD",
+   "desc": "Input at line 362",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.name')} required>{(id) => <Input id={id} name=\"name\" defaultValue={zone?.name ?? ''} placeholder={tr('declutter.kitchenCounter')} autoFocus />}</Field>\n          <Field label={tr('declutter.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={zone?.room ?? ''} placeholder={tr('declutter.kitchen')} />}</Field>\n        </div>\n        <Field label={tr('declutter.kind')} hint={tr('declutterModule.picksTheMissionTemplates')}>{(id) => <Select id={id} name=\"kind\" defaultValue={zone?.kind ?? 'surface'}>{ZONE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-6E30225C241E",
+   "desc": "Input at line 363",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.name')} required>{(id) => <Input id={id} name=\"name\" defaultValue={zone?.name ?? ''} placeholder={tr('declutter.kitchenCounter')} autoFocus />}</Field>\n          <Field label={tr('declutter.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={zone?.room ?? ''} placeholder={tr('declutter.kitchen')} />}</Field>\n        </div>\n        <Field label={tr('declutter.kind')} hint={tr('declutterModule.picksTheMissionTemplates')}>{(id) => <Select id={id} name=\"kind\" defaultValue={zone?.kind ?? 'surface'}>{ZONE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n        <div>"
+  },
+  {
+   "id": "CONTROL-A5A3B9B4BCB4",
+   "desc": "Select at line 365",
+   "then": "          <Field label={tr('declutter.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={zone?.room ?? ''} placeholder={tr('declutter.kitchen')} />}</Field>\n        </div>\n        <Field label={tr('declutter.kind')} hint={tr('declutterModule.picksTheMissionTemplates')}>{(id) => <Select id={id} name=\"kind\" defaultValue={zone?.kind ?? 'surface'}>{ZONE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n        <div>\n          <p className=\"mb-1.5 text-xs font-medium text-muted\">{tr('declutter.howBadIsItRightNow')}</p>\n          <div className=\"flex gap-2\" role=\"radiogroup\" aria-label={tr('declutter.clutterScore')}>"
+  },
+  {
+   "id": "CONTROL-274B54BED6F1",
+   "desc": "button at line 369",
+   "then": "          <p className=\"mb-1.5 text-xs font-medium text-muted\">{tr('declutter.howBadIsItRightNow')}</p>\n          <div className=\"flex gap-2\" role=\"radiogroup\" aria-label={tr('declutter.clutterScore')}>\n            {[1, 2, 3, 4, 5].map((n) => <button type=\"button\" key={n} role=\"radio\" aria-checked={score === n} onClick={() => setScore(n)} className={cn('flex-1 rounded-xl border px-2 py-2 text-xs coarse:min-h-11', score === n ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{n}<br />{SCORE_LABELS[n]}</button>)}\n          </div>\n        </div>\n        <Field label={tr('declutter.whatDoneLooksLike')}>{(id) => <Input id={id} name=\"target_state\" defaultValue={zone?.target_state ?? ''} placeholder={tr('declutter.onlyTheFruitBowlAndCoffee')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F7C1E0E0FD40",
+   "desc": "Input at line 372",
+   "then": "          </div>\n        </div>\n        <Field label={tr('declutter.whatDoneLooksLike')}>{(id) => <Input id={id} name=\"target_state\" defaultValue={zone?.target_state ?? ''} placeholder={tr('declutter.onlyTheFruitBowlAndCoffee')} />}</Field>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={zone?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-9A824F5D2938",
+   "desc": "Textarea at line 373",
+   "then": "        </div>\n        <Field label={tr('declutter.whatDoneLooksLike')}>{(id) => <Input id={id} name=\"target_state\" defaultValue={zone?.target_state ?? ''} placeholder={tr('declutter.onlyTheFruitBowlAndCoffee')} />}</Field>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={zone?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveZone')}</Button>"
+  },
+  {
+   "id": "CONTROL-B9E0DA16338E",
+   "desc": "Button at line 375",
+   "then": "        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={zone?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveZone')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-9F6521A3FCE5",
+   "desc": "Button at line 376",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveZone')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-26FB9E7F3EC1",
+   "desc": "Modal at line 415",
+   "then": "\n  return (\n    <Modal open title={mission ? 'Edit mission' : 'New mission'} description={tr('declutterModule.keepItToOneTimer')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" value={zone} onChange={(e) => setZone(e.target.value)}><option value=\"\">{tr('declutter.noZone')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}{z.room ? ` \u00b7 ${z.room}` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.mission')} required>{(id) => <Input id={id} name=\"title\" list=\"mission-ideas\" defaultValue={mission?.title ?? preset?.title ?? ''} placeholder={tr('declutter.clearEverythingThatDoesntLiveHere')} autoFocus={!preset} />}</Field>"
+  },
+  {
+   "id": "CONTROL-4B0CFFD4E184",
+   "desc": "form at line 416",
+   "then": "  return (\n    <Modal open title={mission ? 'Edit mission' : 'New mission'} description={tr('declutterModule.keepItToOneTimer')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" value={zone} onChange={(e) => setZone(e.target.value)}><option value=\"\">{tr('declutter.noZone')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}{z.room ? ` \u00b7 ${z.room}` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.mission')} required>{(id) => <Input id={id} name=\"title\" list=\"mission-ideas\" defaultValue={mission?.title ?? preset?.title ?? ''} placeholder={tr('declutter.clearEverythingThatDoesntLiveHere')} autoFocus={!preset} />}</Field>\n        {templates.length > 0 && <datalist id=\"mission-ideas\">{templates.map((t) => <option key={t.title} value={t.title} />)}</datalist>}"
+  },
+  {
+   "id": "CONTROL-1547F7CA4E95",
+   "desc": "Select at line 417",
+   "then": "    <Modal open title={mission ? 'Edit mission' : 'New mission'} description={tr('declutterModule.keepItToOneTimer')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" value={zone} onChange={(e) => setZone(e.target.value)}><option value=\"\">{tr('declutter.noZone')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}{z.room ? ` \u00b7 ${z.room}` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.mission')} required>{(id) => <Input id={id} name=\"title\" list=\"mission-ideas\" defaultValue={mission?.title ?? preset?.title ?? ''} placeholder={tr('declutter.clearEverythingThatDoesntLiveHere')} autoFocus={!preset} />}</Field>\n        {templates.length > 0 && <datalist id=\"mission-ideas\">{templates.map((t) => <option key={t.title} value={t.title} />)}</datalist>}\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-728AFA154F83",
+   "desc": "Input at line 418",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" value={zone} onChange={(e) => setZone(e.target.value)}><option value=\"\">{tr('declutter.noZone')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}{z.room ? ` \u00b7 ${z.room}` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.mission')} required>{(id) => <Input id={id} name=\"title\" list=\"mission-ideas\" defaultValue={mission?.title ?? preset?.title ?? ''} placeholder={tr('declutter.clearEverythingThatDoesntLiveHere')} autoFocus={!preset} />}</Field>\n        {templates.length > 0 && <datalist id=\"mission-ideas\">{templates.map((t) => <option key={t.title} value={t.title} />)}</datalist>}\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('declutter.minutes')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={5} max={60} step={5} defaultValue={mission?.minutes ?? preset?.minutes ?? 15} />}</Field>"
+  },
+  {
+   "id": "CONTROL-0E8C6C6ED391",
+   "desc": "Input at line 421",
+   "then": "        {templates.length > 0 && <datalist id=\"mission-ideas\">{templates.map((t) => <option key={t.title} value={t.title} />)}</datalist>}\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('declutter.minutes')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={5} max={60} step={5} defaultValue={mission?.minutes ?? preset?.minutes ?? 15} />}</Field>\n          <Field label={tr('declutter.points')}>{(id) => <Input id={id} name=\"points\" type=\"number\" min={0} max={100} defaultValue={mission?.points ?? preset?.points ?? 5} />}</Field>\n          <Field label={tr('declutter.when')}>{(id) => <Input id={id} name=\"scheduled_for\" type=\"date\" defaultValue={mission?.scheduled_for ?? isoDate(new Date())} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-2EF46683C217",
+   "desc": "Input at line 422",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('declutter.minutes')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={5} max={60} step={5} defaultValue={mission?.minutes ?? preset?.minutes ?? 15} />}</Field>\n          <Field label={tr('declutter.points')}>{(id) => <Input id={id} name=\"points\" type=\"number\" min={0} max={100} defaultValue={mission?.points ?? preset?.points ?? 5} />}</Field>\n          <Field label={tr('declutter.when')}>{(id) => <Input id={id} name=\"scheduled_for\" type=\"date\" defaultValue={mission?.scheduled_for ?? isoDate(new Date())} />}</Field>\n        </div>\n        <Field label=\"Who\">{(id) => <Select id={id} name=\"assignee_id\" defaultValue={mission?.assignee_id ?? defaultAssignee ?? ''}><option value=\"\">{tr('declutter.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-6D1145974258",
+   "desc": "Input at line 423",
+   "then": "          <Field label={tr('declutter.minutes')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={5} max={60} step={5} defaultValue={mission?.minutes ?? preset?.minutes ?? 15} />}</Field>\n          <Field label={tr('declutter.points')}>{(id) => <Input id={id} name=\"points\" type=\"number\" min={0} max={100} defaultValue={mission?.points ?? preset?.points ?? 5} />}</Field>\n          <Field label={tr('declutter.when')}>{(id) => <Input id={id} name=\"scheduled_for\" type=\"date\" defaultValue={mission?.scheduled_for ?? isoDate(new Date())} />}</Field>\n        </div>\n        <Field label=\"Who\">{(id) => <Select id={id} name=\"assignee_id\" defaultValue={mission?.assignee_id ?? defaultAssignee ?? ''}><option value=\"\">{tr('declutter.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={mission?.notes ?? ''} rows={2} />}</Field>"
+  },
+  {
+   "id": "CONTROL-510BBB00D77B",
+   "desc": "Select at line 425",
+   "then": "          <Field label={tr('declutter.when')}>{(id) => <Input id={id} name=\"scheduled_for\" type=\"date\" defaultValue={mission?.scheduled_for ?? isoDate(new Date())} />}</Field>\n        </div>\n        <Field label=\"Who\">{(id) => <Select id={id} name=\"assignee_id\" defaultValue={mission?.assignee_id ?? defaultAssignee ?? ''}><option value=\"\">{tr('declutter.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={mission?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-693C3940452D",
+   "desc": "Textarea at line 426",
+   "then": "        </div>\n        <Field label=\"Who\">{(id) => <Select id={id} name=\"assignee_id\" defaultValue={mission?.assignee_id ?? defaultAssignee ?? ''}><option value=\"\">{tr('declutter.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={mission?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveMission')}</Button>"
+  },
+  {
+   "id": "CONTROL-6B90FF596BAE",
+   "desc": "Button at line 428",
+   "then": "        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={mission?.notes ?? ''} rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveMission')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-70DB1454BFA0",
+   "desc": "Button at line 429",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.saveMission')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-98DF5AFD9BE2",
+   "desc": "Modal at line 464",
+   "then": "\n  return (\n    <Modal open title={tr('declutter.missionDone')} description={mission.title} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.itemsOutDonatedTossedRehomed')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} value={items} onChange={(e) => setItems(Math.max(0, Number(e.target.value) || 0))} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-62796A88661F",
+   "desc": "form at line 465",
+   "then": "  return (\n    <Modal open title={tr('declutter.missionDone')} description={mission.title} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.itemsOutDonatedTossedRehomed')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} value={items} onChange={(e) => setItems(Math.max(0, Number(e.target.value) || 0))} autoFocus />}</Field>\n          <Field label={tr('declutter.minutesItTook')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={mission.minutes} />}</Field>"
+  },
+  {
+   "id": "CONTROL-1E9C8100202A",
+   "desc": "Input at line 467",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.itemsOutDonatedTossedRehomed')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} value={items} onChange={(e) => setItems(Math.max(0, Number(e.target.value) || 0))} autoFocus />}</Field>\n          <Field label={tr('declutter.minutesItTook')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={mission.minutes} />}</Field>\n        </div>\n        <p className=\"text-sm text-muted\">{tr('declutter.earns')} <span className=\"font-semibold text-brand-text\">{points} points</span>{items >= 5 ? ' including a bonus for what left the house' : ''}.</p>"
+  },
+  {
+   "id": "CONTROL-8E21F3170547",
+   "desc": "Input at line 468",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.itemsOutDonatedTossedRehomed')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} value={items} onChange={(e) => setItems(Math.max(0, Number(e.target.value) || 0))} autoFocus />}</Field>\n          <Field label={tr('declutter.minutesItTook')}>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={mission.minutes} />}</Field>\n        </div>\n        <p className=\"text-sm text-muted\">{tr('declutter.earns')} <span className=\"font-semibold text-brand-text\">{points} points</span>{items >= 5 ? ' including a bonus for what left the house' : ''}.</p>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} placeholder={tr('declutter.twoBagsToTheDonationBin')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-277FF84428E0",
+   "desc": "Textarea at line 471",
+   "then": "        </div>\n        <p className=\"text-sm text-muted\">{tr('declutter.earns')} <span className=\"font-semibold text-brand-text\">{points} points</span>{items >= 5 ? ' including a bonus for what left the house' : ''}.</p>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} placeholder={tr('declutter.twoBagsToTheDonationBin')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.finishMission')}</Button>"
+  },
+  {
+   "id": "CONTROL-8CC25C084A64",
+   "desc": "Button at line 473",
+   "then": "        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} placeholder={tr('declutter.twoBagsToTheDonationBin')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.finishMission')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-B7E9EF45A024",
+   "desc": "Button at line 474",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('declutter.finishMission')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-4F426BEDCEF8",
+   "desc": "Modal at line 502",
+   "then": "\n  return (\n    <Modal open title={tr('declutter.logASession')} description={tr('declutterModule.anyTimedTidyCountsMission')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={15} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-27B55EFB1CB8",
+   "desc": "form at line 503",
+   "then": "  return (\n    <Modal open title={tr('declutter.logASession')} description={tr('declutterModule.anyTimedTidyCountsMission')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={15} autoFocus />}</Field>\n          <Field label={tr('declutter.itemsOut')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} defaultValue={0} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BC934243447D",
+   "desc": "Input at line 505",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={15} autoFocus />}</Field>\n          <Field label={tr('declutter.itemsOut')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} defaultValue={0} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-6D5493D75FF9",
+   "desc": "Input at line 506",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={480} defaultValue={15} autoFocus />}</Field>\n          <Field label={tr('declutter.itemsOut')}>{(id) => <Input id={id} name=\"items_removed\" type=\"number\" min={0} max={999} defaultValue={0} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" defaultValue=\"\"><option value=\"\">{tr('declutter.wholeHouse')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-C48B930491A1",
+   "desc": "Select at line 509",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" defaultValue=\"\"><option value=\"\">{tr('declutter.wholeHouse')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}</option>)}</Select>}</Field>\n          <Field label=\"Who\">{(id) => <Select id={id} name=\"member_id\" defaultValue={defaultMember ?? ''}><option value=\"\">{tr('declutter.everyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>"
+  },
+  {
+   "id": "CONTROL-6E65B3C84075",
+   "desc": "Select at line 510",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('declutter.zone')}>{(id) => <Select id={id} name=\"zone_id\" defaultValue=\"\"><option value=\"\">{tr('declutter.wholeHouse')}</option>{zones.map((z) => <option key={z.id} value={z.id}>{zoneKindMeta(z.kind).emoji} {z.name}</option>)}</Select>}</Field>\n          <Field label=\"Who\">{(id) => <Select id={id} name=\"member_id\" defaultValue={defaultMember ?? ''}><option value=\"\">{tr('declutter.everyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-A2F8C371DD6C",
+   "desc": "Textarea at line 512",
+   "then": "          <Field label=\"Who\">{(id) => <Select id={id} name=\"member_id\" defaultValue={defaultMember ?? ''}><option value=\"\">{tr('declutter.everyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Timer className=\"h-4 w-4\" /> {tr('declutter.saveSession')}</Button>"
+  },
+  {
+   "id": "CONTROL-B20DC72728A1",
+   "desc": "Button at line 514",
+   "then": "        <Field label={tr('declutter.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Timer className=\"h-4 w-4\" /> {tr('declutter.saveSession')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-17B91DDDC468",
+   "desc": "Button at line 515",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('declutter.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Timer className=\"h-4 w-4\" /> {tr('declutter.saveSession')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

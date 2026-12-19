@@ -1,0 +1,90 @@
+{
+ "file": "components/modules/devices-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2BF3165DD126",
+   "desc": "ErrorState at line 64",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('devicesModule.couldNotLoadFamilyDevices')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-4CE60929B76C",
+   "desc": "Button at line 73",
+   "then": "          <p className=\"text-xs text-muted\">{tr('devices.unifiedRegistryOfEveryConnectedDevice')}</p>\n        </div>\n        <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {tr('devices.addDevice')}</Button>\n      </div>\n\n      <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-57734C98BD7F",
+   "desc": "button at line 92",
+   "then": "              return (\n                <div key={d.id} className=\"flex items-center gap-3 rounded-xl border border-border bg-surface/40 p-3\">\n                  <button onClick={() => cycleStatus(d)} title={tr('devices.cycleStatus')} className={d.status === 'online' ? 'text-success' : d.status === 'offline' ? 'text-danger' : 'text-muted'}><Icon className=\"h-4 w-4\" /></button>\n                  <div className=\"min-w-0 flex-1\">\n                    <p className=\"truncate text-sm font-medium\">{d.name}</p>\n                    <p className=\"text-xs text-muted\">{d.type}{d.brand ? ` \u00b7 ${d.brand}` : ''} \u00b7 {integrationLabel(d.integration)}{d.last_state ? ` \u00b7 ${d.last_state}` : ''}</p>"
+  },
+  {
+   "id": "CONTROL-CDE6CDDA3E71",
+   "desc": "button at line 97",
+   "then": "                    <p className=\"text-xs text-muted\">{d.type}{d.brand ? ` \u00b7 ${d.brand}` : ''} \u00b7 {integrationLabel(d.integration)}{d.last_state ? ` \u00b7 ${d.last_state}` : ''}</p>\n                  </div>\n                  <button onClick={() => edit(d)} className=\"text-muted hover:text-fg\" aria-label={tr('devices.edit')}><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => remove(d.id)} className=\"text-muted hover:text-danger\" aria-label={tr('devices.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              );"
+  },
+  {
+   "id": "CONTROL-FB98A1E69B4D",
+   "desc": "button at line 98",
+   "then": "                  </div>\n                  <button onClick={() => edit(d)} className=\"text-muted hover:text-fg\" aria-label={tr('devices.edit')}><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => remove(d.id)} className=\"text-muted hover:text-danger\" aria-label={tr('devices.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n              );\n            })}"
+  },
+  {
+   "id": "CONTROL-F736ABDAC79B",
+   "desc": "Modal at line 107",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit device' : 'Add device'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('devices.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-154EE0B973D0",
+   "desc": "form at line 108",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit device' : 'Add device'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('devices.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.type')}>{(id) => <Select id={id} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{DEVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-6DEB6D6571AC",
+   "desc": "Input at line 109",
+   "then": "        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit device' : 'Add device'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('devices.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.type')}>{(id) => <Select id={id} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{DEVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>}</Field>\n              <Field label={tr('devices.room')}>{(id) => <Input id={id} value={form.room} onChange={(e) => setForm({ ...form, room: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5B4A791FA390",
+   "desc": "Select at line 111",
+   "then": "            <Field label={tr('devices.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.type')}>{(id) => <Select id={id} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{DEVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>}</Field>\n              <Field label={tr('devices.room')}>{(id) => <Input id={id} value={form.room} onChange={(e) => setForm({ ...form, room: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-A199FCEB6583",
+   "desc": "Input at line 112",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.type')}>{(id) => <Select id={id} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{DEVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>}</Field>\n              <Field label={tr('devices.room')}>{(id) => <Input id={id} value={form.room} onChange={(e) => setForm({ ...form, room: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.brand')}>{(id) => <Input id={id} value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BC0C49B2E52C",
+   "desc": "Input at line 115",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.brand')}>{(id) => <Input id={id} value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />}</Field>\n              <Field label={tr('devices.integration')}>{(id) => <Select id={id} value={form.integration} onChange={(e) => setForm({ ...form, integration: e.target.value })}>{DEVICE_INTEGRATIONS.map((i) => <option key={i} value={i}>{integrationLabel(i)}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2FD6B28C99DD",
+   "desc": "Select at line 116",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.brand')}>{(id) => <Input id={id} value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />}</Field>\n              <Field label={tr('devices.integration')}>{(id) => <Select id={id} value={form.integration} onChange={(e) => setForm({ ...form, integration: e.target.value })}>{DEVICE_INTEGRATIONS.map((i) => <option key={i} value={i}>{integrationLabel(i)}</option>)}</Select>}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.status')}>{(id) => <Select id={id} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{DEVICE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-8FC44B67927B",
+   "desc": "Select at line 119",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.status')}>{(id) => <Select id={id} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{DEVICE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</Select>}</Field>\n              <Field label={tr('devices.lastState')}>{(id) => <Input id={id} value={form.last_state} onChange={(e) => setForm({ ...form, last_state: e.target.value })} placeholder={tr('devices.on72FLocked')} />}</Field>\n            </div>\n            <Field label={tr('devices.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-290EC8A666F2",
+   "desc": "Input at line 120",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('devices.status')}>{(id) => <Select id={id} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{DEVICE_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</Select>}</Field>\n              <Field label={tr('devices.lastState')}>{(id) => <Input id={id} value={form.last_state} onChange={(e) => setForm({ ...form, last_state: e.target.value })} placeholder={tr('devices.on72FLocked')} />}</Field>\n            </div>\n            <Field label={tr('devices.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-A2E399C57ED3",
+   "desc": "Textarea at line 122",
+   "then": "              <Field label={tr('devices.lastState')}>{(id) => <Input id={id} value={form.last_state} onChange={(e) => setForm({ ...form, last_state: e.target.value })} placeholder={tr('devices.on72FLocked')} />}</Field>\n            </div>\n            <Field label={tr('devices.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('devices.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-060D60FE221D",
+   "desc": "Button at line 124",
+   "then": "            <Field label={tr('devices.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('devices.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-E5F0FE031DFA",
+   "desc": "Button at line 125",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('devices.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

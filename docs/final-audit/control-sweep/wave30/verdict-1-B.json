@@ -1,0 +1,4 @@
+{
+  "CONTROL-2CF02BCCC7D2": {"verdict": "sound", "reason": "The named it exists and runs unskipped against the real DoOneThingCard and real pickFirstThing; next/link is the only stubbed element and it merely passes the component's own href/className to an <a>, every filter that could be empty is pinned by an exact toEqual/toHaveLength (one link, three lines, two icons, five cases), and there is no handler to bypass on a navigation-only control."},
+  "CONTROL-0CEB664B66FB": {"verdict": "sound", "reason": "The named it exists and runs unskipped, calling the real server component with the real translator (only next/headers stubbed); byName throws if the link is missing, the link count, alert membership and href for both retryHref values are exact assertions with no loop or early return, and the mount-site props are checked against the page sources, so a green run cannot be empty."}
+}

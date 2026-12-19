@@ -1,0 +1,286 @@
+{
+ "file": "components/modules/sleep-module.tsx",
+ "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+ "tests_passed": 48,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8ED5E1207444",
+   "status": "covered",
+   "it": "CONTROL-8ED5E1207444 a failed read shows the error with a retry that re-reads nights, routines and check-ins",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D17FB8D3D014",
+   "status": "covered",
+   "it": "CONTROL-D17FB8D3D014 the check-in button opens the two-minute check-in, and reads \"Edit check-in\" once today has one",
+   "note": "Both names are hardcoded English, not translated (see defects, minor)."
+  },
+  {
+   "id": "CONTROL-83B28B14A428",
+   "status": "covered",
+   "it": "CONTROL-83B28B14A428 the header's \"Log last night\" opens the night form for the selected member",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B7B276BE78EF",
+   "status": "covered",
+   "it": "CONTROL-B7B276BE78EF a member tab switches whose nights, target and routine the page shows",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8FAB5CBF27A6",
+   "status": "covered",
+   "it": "CONTROL-8FAB5CBF27A6 with no nights on the chart, its own \"Log last night\" opens the night form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C91DB5C6AA50",
+   "status": "defect",
+   "it": "CONTROL-C91DB5C6AA50 the bar's delete button asks first, then removes that night from the database and the chart",
+   "note": "Delete itself is correct and tested (confirm, error, zero-row, screen update); the button is display:none until the bar is hovered, so keyboard and touch users cannot reach it (see defects)."
+  },
+  {
+   "id": "CONTROL-A4E08CD101E2",
+   "status": "covered",
+   "it": "CONTROL-A4E08CD101E2 the routine card's pencil is \"Create routine\" with none and \"Edit routine\" with one, and opens the routine form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-86697C2A474D",
+   "status": "covered",
+   "it": "CONTROL-86697C2A474D the retire button asks first, then retires the routine and the card goes back to \"no routine\"",
+   "note": "Screen update after retire relies on the realtime UPDATE re-read (table is published); a second it covers the zero-row case."
+  },
+  {
+   "id": "CONTROL-5E019A4B18E6",
+   "status": "covered",
+   "it": "CONTROL-5E019A4B18E6 \"Set one up\" on an empty routine card opens the routine form for that member",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-193D8FF597EE",
+   "status": "covered",
+   "it": "CONTROL-193D8FF597EE opens on today's night when there is one, saves over it, closes and says \"Night logged\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BFF3D43AE042",
+   "status": "covered",
+   "it": "CONTROL-BFF3D43AE042 opens for the member on the tab with that age's defaults, saves under them, closes and says \"Routine saved\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-55814A88F8BE",
+   "status": "covered",
+   "it": "CONTROL-55814A88F8BE opens on today's check-in when there is one, saves over it, closes and says \"Check-in saved\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A67FC7C36FA3",
+   "status": "covered",
+   "it": "CONTROL-A67FC7C36FA3 the dialog is titled \"Log a night\" and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AB4F66FAFA9F",
+   "status": "covered",
+   "it": "CONTROL-AB4F66FAFA9F submitting files the night under the morning it ended, for this member, family and author",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-318FF66AC1FA",
+   "status": "defect",
+   "it": "CONTROL-318FF66AC1FA the lights-out box takes the bedtime, on the family's clock",
+   "note": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+  },
+  {
+   "id": "CONTROL-2EC6B6462028",
+   "status": "covered",
+   "it": "CONTROL-2EC6B6462028 the \"Woke up\" box takes the wake time, and the night is filed under that morning",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E952E778326C",
+   "status": "covered",
+   "it": "CONTROL-E952E778326C the quality select offers Skip and 5 to 1, and the pick is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8FC75F8492EE",
+   "status": "covered",
+   "it": "CONTROL-8FC75F8492EE the \"Woke up (times)\" box saves how often the sleeper woke, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7C1E100D4C8",
+   "status": "covered",
+   "it": "CONTROL-E7C1E100D4C8 the source select offers by hand, wearable and estimate, and the pick is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2BE101F55FAC",
+   "status": "covered",
+   "it": "CONTROL-2BE101F55FAC the notes box saves the trimmed note, and it is there when the night is opened again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3069E9AD040F",
+   "status": "covered",
+   "it": "CONTROL-3069E9AD040F Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F83B4BD245CB",
+   "status": "covered",
+   "it": "CONTROL-F83B4BD245CB \"Save night\" is the form's submit, and is disabled while the night is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3D7A7F9B7F02",
+   "status": "covered",
+   "it": "CONTROL-3D7A7F9B7F02 the dialog is titled for a new or an existing routine, and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A9CAEC3B1A40",
+   "status": "covered",
+   "it": "CONTROL-A9CAEC3B1A40 submitting a new routine inserts it for this member, family and author, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4613D7BA1EEE",
+   "status": "covered",
+   "it": "CONTROL-4613D7BA1EEE the Name box names the routine on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A88EF7A32C47",
+   "status": "defect",
+   "it": "CONTROL-A88EF7A32C47 the lights-out box sets the target bedtime shown on the card",
+   "note": "Works, but its visible label is the broken string '\u00b7 lights out' (see defects); the test locates it by name and does not assert the label."
+  },
+  {
+   "id": "CONTROL-F40D56C7306C",
+   "status": "covered",
+   "it": "CONTROL-F40D56C7306C the Wake box sets the target wake time shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-498E14357881",
+   "status": "covered",
+   "it": "CONTROL-498E14357881 the wind-down box sets the minutes shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A07C7614F5B7",
+   "status": "covered",
+   "it": "CONTROL-A07C7614F5B7 each night button switches that night on or off, and the saved nights follow",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CB7D959D5198",
+   "status": "covered",
+   "it": "CONTROL-CB7D959D5198 the steps box saves one step per non-empty line, in order, and the card lists them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-83C66FA3444D",
+   "status": "covered",
+   "it": "CONTROL-83C66FA3444D Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BBE434DCE90A",
+   "status": "covered",
+   "it": "CONTROL-BBE434DCE90A \"Save routine\" is the form's submit, and is disabled while the routine is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BA87FF9CD7E5",
+   "status": "covered",
+   "it": "CONTROL-BA87FF9CD7E5 a scale is a labelled radio group of 1 to 5, and picking a number checks that one alone",
+   "note": "Scale's inner radio button, driven on the Energy scale."
+  },
+  {
+   "id": "CONTROL-6A28AA4ED987",
+   "status": "covered",
+   "it": "CONTROL-6A28AA4ED987 a habit toggle is a pressed/unpressed button that flips on each click",
+   "note": "Toggle's inner button, driven on Screens in bed."
+  },
+  {
+   "id": "CONTROL-B37F15FA6D04",
+   "status": "covered",
+   "it": "CONTROL-B37F15FA6D04 the dialog is titled \"Two-minute check-in\" and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC7AC5A91A48",
+   "status": "covered",
+   "it": "CONTROL-BC7AC5A91A48 submitting saves today's check-in on the family's day, for this member, family and author",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F90640FFC6FE",
+   "status": "covered",
+   "it": "CONTROL-F90640FFC6FE the \"Energy today\" scale sets the energy that is saved, and leaves mood alone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C35CDFDA2F79",
+   "status": "covered",
+   "it": "CONTROL-C35CDFDA2F79 the \"Mood today\" scale sets the mood that is saved, and leaves energy alone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C2943026304E",
+   "status": "covered",
+   "it": "CONTROL-C2943026304E \"Caffeine after 2pm\" saves late caffeine, and only that habit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-670B5D97252B",
+   "status": "covered",
+   "it": "CONTROL-670B5D97252B \"Screens in bed\" saves screens in bed, and only that habit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-44FFD23F62FA",
+   "status": "covered",
+   "it": "CONTROL-44FFD23F62FA \"Exercised\" saves the exercise, and only that habit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5A1E9E3C7F35",
+   "status": "covered",
+   "it": "CONTROL-5A1E9E3C7F35 the notes box saves the trimmed note, and it is there when the check-in is opened again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-09FAA234601E",
+   "status": "covered",
+   "it": "CONTROL-09FAA234601E Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EE455F132F26",
+   "status": "covered",
+   "it": "CONTROL-EE455F132F26 \"Save check-in\" is the form's submit, and is disabled while the check-in is being saved",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The bedtime fields in both the 'Log a night' form and the routine form are labelled '\u00b7 lights out' (leading middle dot, lower case) instead of a proper label such as 'Lights out'.",
+   "evidence": "components/modules/sleep-module.tsx LogForm: <Field label={t('sleep.lightsOut')} required> around name=\"bedtime\"; RoutineForm: <Field label={t('sleep.lightsOut')}> around name=\"target_bedtime\". en-US 'sleep.lightsOut' is '\u00b7 lights out', a sentence fragment written for the routine card line '{name} \u00b7 lights out 22:30, up at 06:30', which uses the same key. Controls CONTROL-318FF66AC1FA and CONTROL-A88EF7A32C47."
+  },
+  {
+   "summary": "The per-night delete button on the 14-night chart is reachable only by mouse hover: keyboard and touch users cannot delete a night.",
+   "evidence": "sleep-module.tsx chart <button onClick={() => deleteLog(l)} ... className=\"absolute -top-1 right-0 hidden rounded p-0.5 ... group-hover:block\">: display:none unless the <li> is hovered, with no focus-within/focus-visible or coarse-pointer variant, so it is out of the tab order and never shown on touch. Its 12px icon target also has no coarse:min-h-11 as the page's other controls do. Control CONTROL-C91DB5C6AA50."
+  },
+  {
+   "summary": "Minor: several user-facing strings on the page are hardcoded English and bypass translation.",
+   "evidence": "sleep-module.tsx: header button {todaysCheckin ? 'Edit check-in' : '2-min check-in'}; DAYS = ['Sun',...] for the night buttons and routine card; 'every night'; default routine name 'School-night routine' and fallback 'Bedtime routine'; 'this member' / 'you'; summary fragments ` \u00b7 quality N/5`, ` \u00b7 woke N\u00d7`; SLEEP_SOURCES labels in lib/sleep/coach.ts. Everything else on the page goes through t()."
+  }
+ ]
+}

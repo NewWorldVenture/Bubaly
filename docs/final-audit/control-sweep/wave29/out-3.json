@@ -1,0 +1,26 @@
+{
+ "file": "components/ui/states-client.tsx",
+ "test": "tests/the-shared-error-state-shows-the-failure-and-offers-a-try-again-that-reruns-the-load.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-BC53B4862353",
+   "status": "defect",
+   "it": "CONTROL-BC53B4862353 the Try again button is one named button that calls the retry once per click",
+   "note": "Now line 92 of ErrorState. Covered: accessible name 'Try again' from states.tryAgain, one button, onRetry called once per click, absent without onRetry, and on its real mount (DisruptionForm) a click re-runs listDisruptableBookingsAction('trip-9') and the screen then shows the bookings. Defect: the <button> has no type, so it defaults to type=submit and would submit any enclosing form instead of only retrying."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "ErrorState's Try again button has no type attribute, so it is a submit button by default",
+   "evidence": "components/ui/states-client.tsx:92 `<button onClick={onRetry} ...>` with no type; ErrorState is a shared primitive re-exported from components/ui/states.tsx and used in 30+ screens; placed inside any <form>, clicking Try again would also submit that form. The sibling CardError (components/ai/cards/index.tsx:149) sets type=\"button\"."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "ErrorState's Try again button had no type, so it defaulted to submit; now type=\"button\"",
+   "commit": "4f5d46d7673ed3f5be19aa450b30bbde5adea535"
+  }
+ ]
+}

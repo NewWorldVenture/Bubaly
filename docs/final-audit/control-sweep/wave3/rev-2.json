@@ -1,0 +1,409 @@
+[
+ {
+  "component": "components/modules/contacts-module.tsx",
+  "test": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6C5AE4EF1A90",
+    "it": "CONTROL-6C5AE4EF1A90 a failed read shows the error with a retry that re-reads the contacts",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E6060A0F6B0",
+    "it": "CONTROL-6E6060A0F6B0 typing in the search box narrows the list by name, phone, email, relationship or organization",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-995B55B52D7C",
+    "it": "CONTROL-995B55B52D7C the Clear search button appears once something is typed and empties the search",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07E5A7E662E7",
+    "it": "CONTROL-07E5A7E662E7 CONTROL-AB22303CBDB7 the header Add Contact button opens a blank new-contact dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2F28CAAC34EC",
+    "it": "CONTROL-2F28CAAC34EC an emergency contact in the strip opens that contact in the detail panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EF1D48EB0214",
+    "it": "CONTROL-EF1D48EB0214 the All tab counts every contact and lifts the category filter",
+    "note": "Filtering is covered. The tab does not expose which filter is active (no aria-pressed/aria-selected) - see defects."
+   },
+   {
+    "id": "CONTROL-0FF5F973EEA1",
+    "it": "CONTROL-0FF5F973EEA1 a category tab is offered for each category in use and narrows the list to it",
+    "note": "Filtering is covered. The tab does not expose which filter is active (no aria-pressed/aria-selected) - see defects."
+   },
+   {
+    "id": "CONTROL-D16371B4697D",
+    "it": "CONTROL-D16371B4697D an empty contact book offers Add First Contact, which opens the new-contact dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1EF4540715C4",
+    "it": "CONTROL-1EF4540715C4 clicking a row opens its contact in the detail panel, and clicking it again closes the panel",
+    "note": "The row div is now role=\"presentation\" with the mouse onClick; a nested button[aria-expanded] is the keyboard control and has its own it."
+   },
+   {
+    "id": "CONTROL-9676622FDF87",
+    "it": "CONTROL-9676622FDF87 the row call button dials the contact without opening the panel, and is absent without a phone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FAE16F4288BF",
+    "it": "CONTROL-FAE16F4288BF the row email link is a named mailto link that does not open the panel, and is absent without an email",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1714E8BE85AB",
+    "it": "CONTROL-1714E8BE85AB the pencil button in the panel header opens that contact in the edit dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A70970970E0B",
+    "it": "CONTROL-A70970970E0B the Close button closes the detail panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DD5BF3BE1DAD",
+    "it": "CONTROL-DD5BF3BE1DAD the Relationship timeline link goes to the open contact's timeline page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-91A3A30DF6D9",
+    "it": "CONTROL-91A3A30DF6D9 the phone icon beside the number dials the open contact",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FE57F52E85A0",
+    "it": "CONTROL-FE57F52E85A0 the icon link beside the email address is a named mailto link to the open contact",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3548A0B44CCB",
+    "it": "CONTROL-3548A0B44CCB the Open in Maps button opens the address in a new tab that gets no handle back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-11B4A33EB569",
+    "it": "CONTROL-11B4A33EB569 the Call button dials the open contact, and is absent without a phone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-76A9FB7AF64D",
+    "it": "CONTROL-76A9FB7AF64D the Email link is a mailto link to the open contact, and is absent without an email",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C3450BBA51B8",
+    "it": "CONTROL-C3450BBA51B8 the Edit button opens the open contact in the edit dialog with its saved values",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-40DFE117987F",
+    "it": "CONTROL-40DFE117987F Delete asks first, removes the contact from the book and the screen on a yes, and leaves it on a no",
+    "note": "Uses the native confirm(); decline, accept, pending and failure are covered across three its in \"the Delete button\"."
+   },
+   {
+    "id": "CONTROL-AB22303CBDB7",
+    "it": "CONTROL-07E5A7E662E7 CONTROL-AB22303CBDB7 the header Add Contact button opens a blank new-contact dialog",
+    "note": "ContactModal mount: add path here; edit path in CONTROL-C3450BBA51B8 / CONTROL-1714E8BE85AB; onClose/onSaved in the dialog its."
+   },
+   {
+    "id": "CONTROL-AE6DAB20AA3D",
+    "it": "CONTROL-AE6DAB20AA3D the dialog is titled for a new or an edited contact, and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B93900DB9052",
+    "it": "CONTROL-B93900DB9052 submitting the new-contact form adds the contact to this family, closes the dialog and lists it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-441FB11D8839",
+    "it": "CONTROL-441FB11D8839 the Full name field names the contact, is required, and is capped at 120 characters",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-29076BCE56C9",
+    "it": "CONTROL-29076BCE56C9 the Relationship field is saved and shown under the contact's name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BAE7563FA626",
+    "it": "CONTROL-BAE7563FA626 CONTROL-43477B7A682B the category choices offer every category, start on Other, and the one picked is saved and shown",
+    "note": "Each radio is named by its wrapping label (covered). The group label \"Category\" is not associated with the group - see defects."
+   },
+   {
+    "id": "CONTROL-43477B7A682B",
+    "it": "CONTROL-BAE7563FA626 CONTROL-43477B7A682B the category choices offer every category, start on Other, and the one picked is saved and shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-37426330E919",
+    "it": "CONTROL-37426330E919 the Phone field is saved and shown, and a number that is not one is refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3A796F99E4B3",
+    "it": "CONTROL-3A796F99E4B3 the Alternate phone field is saved and shown as the alternate, and a number that is not one is refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-74B83A177D94",
+    "it": "CONTROL-74B83A177D94 the Email field is saved and shown, and an address that is not one is refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1F1803342968",
+    "it": "CONTROL-1F1803342968 the Organization field is saved and shown on the row and in the panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4C5C9A6EF853",
+    "it": "CONTROL-4C5C9A6EF853 the Specialty / role field is saved and shown in the panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3C187B096EFF",
+    "it": "CONTROL-3C187B096EFF the Address field is saved and shown with a map button for it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D9DDF5748299",
+    "it": "CONTROL-D9DDF5748299 the Birthday month select offers the twelve months by name and the one picked is saved and shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-722462EE074A",
+    "it": "CONTROL-722462EE074A the Birthday day field takes 1 to 31, and the day typed is saved and shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D4DA31C90365",
+    "it": "CONTROL-D4DA31C90365 the Notes box is saved and shown in the panel",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5C743FBBFB66",
+    "it": "CONTROL-5C743FBBFB66 CONTROL-1B2C1C06BB72 ticking Emergency contact saves the contact as one and puts them in the emergency strip; unticking takes them out",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1B2C1C06BB72",
+    "it": "CONTROL-5C743FBBFB66 CONTROL-1B2C1C06BB72 ticking Emergency contact saves the contact as one and puts them in the emergency strip; unticking takes them out",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5DD9503B1A85",
+    "it": "CONTROL-5DD9503B1A85 Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-36E4A7E004C8",
+    "it": "CONTROL-36E4A7E004C8 the submit button is the form's submit, is named for add or save, and marks itself busy and refuses a second submit while saving",
+    "note": "Current source uses aria-disabled while saving instead of loading={loading}; asserted, plus the second-submit guard."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/todos-module.tsx",
+  "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A7827959520B",
+    "it": "CONTROL-A7827959520B the round button ticks a task off, and un-ticks a finished one, moving it between the lists and the counts",
+    "note": "Also driven by a second it for the in-flight disabled state and a refused save."
+   },
+   {
+    "id": "CONTROL-B6D2C559D689",
+    "it": "CONTROL-B6D2C559D689 the pencil opens that task in the edit dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-62BC3EDC19D1",
+    "it": "CONTROL-62BC3EDC19D1 the bin deletes the task after a confirm, leaves it on a decline, and shows a refusal",
+    "note": "Confirmation is the browser's window.confirm (stubbed as a boundary). A second it covers the in-flight disabled state."
+   },
+   {
+    "id": "CONTROL-7CB38B265194",
+    "it": "CONTROL-7CB38B265194 a failed read shows the error with a retry that re-reads the categories and the tasks",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FEE5152C9B67",
+    "it": "CONTROL-FEE5152C9B67 the header Add Task opens a blank new task, filed under the first category",
+    "note": "A second it covers the no-category path (default \"Tasks\" list is created first). See defect 2: in the browser the dialog can mount before the new list is read."
+   },
+   {
+    "id": "CONTROL-551E95D6687C",
+    "it": "CONTROL-551E95D6687C each tab lists its own tasks and carries its own count",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5F99E7352052",
+    "it": "CONTROL-5F99E7352052 typing in the search narrows the list to matching titles, whatever the case",
+    "note": "Driven on the All tab (local filter). The server-side search of more than 200 finished tasks is not exercised here."
+   },
+   {
+    "id": "CONTROL-99D6F7BA1447",
+    "it": "CONTROL-99D6F7BA1447 the clear button appears once something is typed, empties the search and goes away",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-18E9E559F533",
+    "it": "CONTROL-18E9E559F533 with no tasks the empty state offers Add Task, which opens a new task; the empty Completed tab offers none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-19678D0A0C18",
+    "it": "CONTROL-19678D0A0C18 the dashed Add Task under the list opens a new task",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-32A5367C11B5",
+    "it": "CONTROL-32A5367C11B5 View all tasks under the summary returns to the All tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-790B55799F74",
+    "it": "CONTROL-790B55799F74 a top priority opens that task for editing, overdue first then by priority",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DDB1185D0C00",
+    "it": "CONTROL-DDB1185D0C00 View my tasks opens the My Tasks tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7ACBCC5BE3D4",
+    "it": "CONTROL-7ACBCC5BE3D4 View all beside Assigned to Others returns to the All tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DB7EE1A3A397",
+    "it": "CONTROL-DB7EE1A3A397 a task assigned to someone else is named for them and opens for editing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1EB46FD49BBA",
+    "it": "CONTROL-1EB46FD49BBA typing a task and pressing Enter adds it for today, assigned to me, and clears the box",
+    "note": "The box has no label, only a placeholder. A second it covers the empty box and a refused add."
+   },
+   {
+    "id": "CONTROL-DEA55FB8EE7D",
+    "it": "CONTROL-DEA55FB8EE7D Today, Tomorrow and This Week each add the typed task due on that day",
+    "note": "Further its cover the busy/disabled state with a retried submission id, and the no-category path."
+   },
+   {
+    "id": "CONTROL-97C27E4EA2D0",
+    "it": "CONTROL-97C27E4EA2D0 Pick Date opens the new task dialog, where a date can be chosen",
+    "note": "Covered for opening the new-task dialog. The title typed in the Quick Add box is not carried into the dialog (defect 4); the test does not assert that."
+   },
+   {
+    "id": "CONTROL-E5CCD841DC3A",
+    "it": "CONTROL-E5CCD841DC3A a created category closes its dialog and is offered in the task\u2019s Category select",
+    "note": "Asserts close + lists re-read + new option offered. Which option ends up selected is not asserted (defect 3)."
+   },
+   {
+    "id": "CONTROL-A63AB340C49B",
+    "it": "CONTROL-A63AB340C49B the dialog saves a new task and the list re-reads to show it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A074C8FFFCF3",
+    "it": "CONTROL-A074C8FFFCF3 dismissing the category dialog closes it, creates nothing and leaves the task dialog open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A75FBDA2B1ED",
+    "it": "CONTROL-A75FBDA2B1ED submitting creates a family-wide category by me, and a database refusal is shown with the dialog left open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D2FA9B7B5B69",
+    "it": "CONTROL-D2FA9B7B5B69 the Name box is required and capped at 80 characters",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-746C331E286A",
+    "it": "CONTROL-746C331E286A an icon button picks the category\u2019s icon, which is highlighted, saved and shown in the Category select",
+    "note": "Icon buttons are named only by their emoji and expose no aria-pressed (the colour swatches do); the selection is asserted through the highlight class and the saved row."
+   },
+   {
+    "id": "CONTROL-A009A2CA3362",
+    "it": "CONTROL-A009A2CA3362 a colour swatch is named, shows which is pressed, and the picked colour is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-44C2C02C3E6D",
+    "it": "CONTROL-44C2C02C3E6D Cancel closes the category dialog, creates nothing and leaves the task dialog open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-84BCBDA51C93",
+    "it": "CONTROL-84BCBDA51C93 Create is the form\u2019s submit button and is busy while the category is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1FB2A4AD91EE",
+    "it": "CONTROL-1FB2A4AD91EE dismissing the dialog closes it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A4497A505A30",
+    "it": "CONTROL-A4497A505A30 submitting a new task sends every field to the create action and shows the task under its day, person and category",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F3A75FCF705F",
+    "it": "CONTROL-F3A75FCF705F the Title box is required, trimmed and capped at 200 characters",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-37923AE5B56A",
+    "it": "CONTROL-37923AE5B56A the Notes box is saved trimmed, and saved as nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E7E673107EF4",
+    "it": "CONTROL-E7E673107EF4 the Category select offers the family\u2019s categories for a new task and is fixed on an existing one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-94A6ED79E1BD",
+    "it": "CONTROL-94A6ED79E1BD New beside the category opens the new category dialog over the task, and is not offered on an existing task",
+    "note": "Covered for opening the category dialog. The category created there is not selected in the task dialog afterwards (defect 3); not asserted."
+   },
+   {
+    "id": "CONTROL-FB0B350434DB",
+    "it": "CONTROL-FB0B350434DB the Priority select offers four levels and the chosen one is saved and badged",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A51A0B0591B6",
+    "it": "CONTROL-A51A0B0591B6 the Due date box takes a calendar date, saved as picked and shown on the row; left empty the task has no date",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D3A0D8D1FE65",
+    "it": "CONTROL-D3A0D8D1FE65 the Assign to select offers every member and Unassigned, and the chosen person is saved and named on the row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D750A8657F1C",
+    "it": "CONTROL-D750A8657F1C Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-953074F92994",
+    "it": "CONTROL-953074F92994 the submit button is the form\u2019s own, reads Add Task or Save, and is busy while the save is in flight",
+    "note": ""
+   }
+  ]
+ }
+]

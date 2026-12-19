@@ -1,0 +1,46 @@
+{
+ "file": "components/admin/reports-toolbar.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "dead_code": true,
+ "controls": [
+  {
+   "id": "CONTROL-4F1510627C9B",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-4BE7C7E4FBA1",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-81A766D74980",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-3DEA050879CB",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-13F206CC8B14",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  },
+  {
+   "id": "CONTROL-6596E197CAC0",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  }
+ ],
+ "defects": []
+}

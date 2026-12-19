@@ -1,0 +1,265 @@
+[
+ {
+  "component": "components/auto/rentals-client.tsx",
+  "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-91F3413C2F37",
+    "it": "CONTROL-91F3413C2F37 the Add rental button opens a blank Add rental dialog, even after an edit was open",
+    "note": "header Add rental button"
+   },
+   {
+    "id": "CONTROL-2977160124E7",
+    "it": "CONTROL-2977160124E7 with no rentals the empty state says so and its own Add rental button opens the Add rental dialog",
+    "note": "empty-state Add rental button; the empty-state description beside it is hard-coded English (recorded)"
+   },
+   {
+    "id": "CONTROL-3FA63A53ABBE",
+    "it": "CONTROL-3FA63A53ABBE the Edit button on a rental opens the Edit rental dialog filled with that rental",
+    "note": "two rentals, each Edit opens its own"
+   },
+   {
+    "id": "CONTROL-84F81A9BBE0D",
+    "it": "CONTROL-84F81A9BBE0D the dialog is titled for what it does, and closing it takes it off the screen without saving",
+    "note": "Modal onClose invoked for add and edit; title is now translated (dialogTitle.*)"
+   },
+   {
+    "id": "CONTROL-1D9C64D228D1",
+    "it": "CONTROL-1D9C64D228D1 an edit carries the id of the rental being edited so the save updates it, and a new rental carries none",
+    "note": "hidden id input"
+   },
+   {
+    "id": "CONTROL-1C3E8A67A52B",
+    "it": "CONTROL-1C3E8A67A52B the Company box sends the company typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0E4634FCFF74",
+    "it": "CONTROL-0E4634FCFF74 the Confirmation # box sends the confirmation number typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BAA3A4EBF334",
+    "it": "CONTROL-BAA3A4EBF334 the Vehicle box sends the car typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-45F3BBBD8B17",
+    "it": "CONTROL-45F3BBBD8B17 the Pickup box is a date and time box showing the family's clock and sends the time picked",
+    "note": "family zone New York, independent of process TZ"
+   },
+   {
+    "id": "CONTROL-1F32499283DC",
+    "it": "CONTROL-1F32499283DC the Return box is a date and time box showing the family's clock and sends the time picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B2AE455070A3",
+    "it": "CONTROL-B2AE455070A3 the Pickup location box sends the place typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6313B18B4A6",
+    "it": "CONTROL-A6313B18B4A6 the Dropoff location box sends the place typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-657DDA2B4DEC",
+    "it": "CONTROL-657DDA2B4DEC the Status list offers upcoming, active, returned and cancelled and sends the one picked",
+    "note": "option labels are the raw database words, untranslated (recorded, not fixed)"
+   },
+   {
+    "id": "CONTROL-53E226358196",
+    "it": "CONTROL-53E226358196 the Coverage box sends the cover typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F12EC026F195",
+    "it": "CONTROL-F12EC026F195 the Notes box sends the note typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A270033E03DF",
+    "it": "CONTROL-A270033E03DF the Cancel button closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D0DF33D4D248",
+    "it": "CONTROL-D0DF33D4D248 the Save button is the form submit and is busy and disabled while the save is in flight",
+    "note": "type === submit asserted"
+   }
+  ]
+ },
+ {
+  "component": "components/modules/screen-time-module.tsx",
+  "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-58D478B29193",
+    "it": "CONTROL-58D478B29193 a failed read shows the error with a retry that re-reads the entries and the limits",
+    "note": "Retry clicked; both tables re-read and the page heals."
+   },
+   {
+    "id": "CONTROL-EEE3B56E17B5",
+    "it": "CONTROL-EEE3B56E17B5 \"Log time\" opens the log dialog on the family's own today with the defaults filled in",
+    "note": "Now blank(clock.todayKey()); asserted in Pacific/Auckland."
+   },
+   {
+    "id": "CONTROL-BF774EF349F1",
+    "it": "CONTROL-BF774EF349F1 the gear on a member's card opens that member's limit, starting from the current one or two hours",
+    "note": "Manager-only now. Icon-only button named by title only (no aria-label): minor a11y, not fixed."
+   },
+   {
+    "id": "CONTROL-01C9BCE2F140",
+    "it": "CONTROL-01C9BCE2F140 the log dialog closes through the Modal's own onClose without writing",
+    "note": "form.id is never set, so the \"Edit screen time\" title and \"Save\"/\"Updated\" branches are unreachable."
+   },
+   {
+    "id": "CONTROL-6E7A808C6EE4",
+    "it": "CONTROL-6E7A808C6EE4 the Child select offers every member and saves the one picked",
+    "note": "No name attribute (controlled field); located by label. Was not required: see form defect."
+   },
+   {
+    "id": "CONTROL-6722760CB037",
+    "it": "CONTROL-6722760CB037 the Date input saves the day picked",
+    "note": "No name attribute; located by label, type=date asserted. Future dates are accepted."
+   },
+   {
+    "id": "CONTROL-6FC5151F5F52",
+    "it": "CONTROL-6FC5151F5F52 the Minutes input saves the number typed, held to a day's 1,440 minutes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DD1B26460648",
+    "it": "CONTROL-DD1B26460648 the Category select offers the seven categories and saves the one picked",
+    "note": "Category option labels come from categoryMeta() and are English in every locale (not fixed)."
+   },
+   {
+    "id": "CONTROL-6E13D5FA69DD",
+    "it": "CONTROL-6E13D5FA69DD the Device input saves what was typed, trimmed, and nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-161DEC9B2B2A",
+    "it": "CONTROL-161DEC9B2B2A the Note textarea saves what was typed, trimmed, and nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D9B2EC599A9C",
+    "it": "CONTROL-D9B2EC599A9C Cancel closes the log dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-67B9135DF687",
+    "it": "CONTROL-67B9135DF687 \"Log it\" is the form's submit, goes pending while the save runs, and a second submit does not log twice",
+    "note": "Label \"Log it\" is hard-coded English (not fixed)."
+   },
+   {
+    "id": "CONTROL-A3CB1939A018",
+    "it": "CONTROL-A3CB1939A018 the limit dialog closes through the Modal's own onClose without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F6B871C78719",
+    "it": "CONTROL-F6B871C78719 the limit input saves the minutes typed, held to 1,440, and 0 to remove the limit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6D7095E476C5",
+    "it": "CONTROL-6D7095E476C5 Cancel closes the limit dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4BDD1C919D98",
+    "it": "CONTROL-4BDD1C919D98 \"Save limit\" is the form's submit, goes pending while the save runs, and a second submit does not save twice",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/vacations-list.tsx",
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4D1A8C26EC60",
+    "it": "CONTROL-4D1A8C26EC60 the Calendar link goes to the trip calendar",
+    "note": "Now a ButtonLink (a link, not a link around a button); href and accessible name asserted."
+   },
+   {
+    "id": "CONTROL-619C6C709DE3",
+    "it": "CONTROL-619C6C709DE3 the New trip button opens an empty New trip dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-03D75FD281B9",
+    "it": "CONTROL-03D75FD281B9 the hero card links to the next trip and shows its place, countdown and readiness",
+    "note": "\"Next trip\"/\"Current trip\" are hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-26FE91730827",
+    "it": "CONTROL-26FE91730827 a failed read shows the error, not \"No trips yet\", and Try again re-reads trips, travellers and scores",
+    "note": "Retry clicked; all three lists re-read and the screen heals."
+   },
+   {
+    "id": "CONTROL-BED2E049F82A",
+    "it": "CONTROL-BED2E049F82A each trip card links to its own trip and shows its status, travellers and readiness",
+    "note": "Two cards with different hrefs. \"Readiness\", \"No dates\" and kind labels are hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-76C1AD3E7954",
+    "it": "CONTROL-76C1AD3E7954 closing the dialog (Escape, the X, the backdrop) removes it and saves nothing",
+    "note": "The Modal's own onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-C17C8E1C1019",
+    "it": "CONTROL-C17C8E1C1019 submitting the form creates the trip for this family and member, says so, closes the dialog and opens the new trip",
+    "note": "Row, toast, dialog closed and router.push asserted; a refused save is covered by a separate it."
+   },
+   {
+    "id": "CONTROL-CA1A50366113",
+    "it": "CONTROL-CA1A50366113 the Trip name box is required, is trimmed on save, and a name of only spaces is refused",
+    "note": "Controlled field with no name attribute: located by its label and driven through onChange."
+   },
+   {
+    "id": "CONTROL-4793CFC20413",
+    "it": "CONTROL-4793CFC20413 the Destination box is saved trimmed, and left empty it saves none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-52EB6A4343D6",
+    "it": "CONTROL-52EB6A4343D6 the Start date picker saves the day picked, and none when left empty",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A46AEF356571",
+    "it": "CONTROL-A46AEF356571 the Budget box takes dollars and cents and saves whole cents, or none when empty",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-263DA967D23E",
+    "it": "CONTROL-263DA967D23E the International label wraps its tick box, so its words name the box and a tap on them ticks it",
+    "note": "A label, not a control of its own: asserts it wraps exactly the tick box and reads \"International\"."
+   },
+   {
+    "id": "CONTROL-1675FBCFE545",
+    "it": "CONTROL-1675FBCFE545 the International tick box is saved ticked, and can be unticked again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-260333221816",
+    "it": "CONTROL-260333221816 the Notes box is saved trimmed as the trip description, and none when empty",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E0A9C8FFBDF3",
+    "it": "CONTROL-E0A9C8FFBDF3 Cancel closes the dialog without saving, and a reopened dialog is blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1A24EFD5E7B6",
+    "it": "CONTROL-1A24EFD5E7B6 Create trip is the form's submit button, shows it is working while the save runs, and a second Enter does not save twice",
+    "note": "type=submit asserted; pending/disabled state and the re-entrance guard observed mid-save."
+   }
+  ]
+ }
+]

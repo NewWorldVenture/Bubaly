@@ -1,0 +1,260 @@
+{
+ "file": "components/app/app-shell.tsx",
+ "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+ "tests_passed": 27,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-54A9EA7777E1",
+   "status": "covered",
+   "it": "CONTROL-54A9EA7777E1 submitting the search hands the trimmed question to the assistant and empties the box; a blank question goes nowhere",
+   "note": "Form found by role=search; submitted through its onSubmit with a typed non-blank and a blank value. The form has no submit button (Enter submits the single text box)."
+  },
+  {
+   "id": "CONTROL-645547ADF56E",
+   "status": "covered",
+   "it": "CONTROL-645547ADF56E the search box is named for the assistant and holds what is typed",
+   "note": "Located by its aria-label; it is a controlled input with no name attribute (the handler reads state, not FormData)."
+  },
+  {
+   "id": "CONTROL-BCCF1ED34BFF",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-725C17D6F0A2",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-8FD8C3A1768D",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. It has the same ignored-refusal bug as the account menu's family buttons."
+  },
+  {
+   "id": "CONTROL-C7A3A7052534",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-6287C8C7552F",
+   "status": "covered",
+   "it": "CONTROL-6287C8C7552F CONTROL-F2B767678347 the avatar button is named Account menu and opens and closes the menu, which shows who is signed in",
+   "note": "Minor a11y gap noted in defects: the trigger has no aria-expanded/aria-haspopup."
+  },
+  {
+   "id": "CONTROL-AC9E85DE3440",
+   "status": "covered",
+   "it": "CONTROL-AC9E85DE3440 a click outside the menu closes it, and so does Escape",
+   "note": "Click-away layer and the Escape listener both driven."
+  },
+  {
+   "id": "CONTROL-E42E7676DD8B",
+   "status": "covered",
+   "it": "CONTROL-E42E7676DD8B the Home entry goes to the home page, is ticked there and only there, and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D775E9B33824",
+   "status": "covered",
+   "it": "CONTROL-D775E9B33824 the two dashboard entries are named for the role, link to the default and the other view, tick the one on screen, and close the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-70C7F8A102A5",
+   "status": "defect",
+   "it": "CONTROL-70C7F8A102A5 a member of two families can switch: the other family is made active and the app reloads at home; the current one only closes the menu",
+   "note": "Happy path and the current-family no-op are driven and pass. Defect: a refused switch ({ok:false}) is treated as success, and a thrown one puts its message inside the menu the click just closed. The pending disabled state cannot be observed (the harness runs transitions synchronously)."
+  },
+  {
+   "id": "CONTROL-8AAA60F73887",
+   "status": "covered",
+   "it": "CONTROL-8AAA60F73887 New family goes to the families section of settings and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5A49E56A2373",
+   "status": "covered",
+   "it": "CONTROL-5A49E56A2373 Site Admin is offered to a super administrator only, goes to /admin and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-75A5CB9FDBC9",
+   "status": "covered",
+   "it": "CONTROL-75A5CB9FDBC9 Profile goes to the profile page and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6FE1A0D4C00B",
+   "status": "covered",
+   "it": "CONTROL-6FE1A0D4C00B Settings goes to the settings page and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B4A3E966AA72",
+   "status": "covered",
+   "it": "CONTROL-B4A3E966AA72 the theme switch in the menu applies and remembers Light, then Dark, and marks the one in force",
+   "note": "Real ThemeSwitch and useTheme against stubbed localStorage / documentElement."
+  },
+  {
+   "id": "CONTROL-D2D636EBFDD7",
+   "status": "covered",
+   "it": "CONTROL-D2D636EBFDD7 Sign out asks first: the dialog can be dismissed or cancelled, and confirming signs this browser out and goes to the login page",
+   "note": "Real SignOutButton and SignOutForm; Modal onClose, Cancel and the type=submit confirm are each driven; lib/auth/browser-signout is the mocked boundary."
+  },
+  {
+   "id": "CONTROL-61141C78B73C",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-E1D32BCDEFD6",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-90A4739A27DE",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-FEE03E0A8DC5",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code."
+  },
+  {
+   "id": "CONTROL-870E41BEFA26",
+   "status": "covered",
+   "it": "CONTROL-870E41BEFA26 CONTROL-B39EC9E0A807 the desktop sidebar holds the navigation body, whose locked entry opens the upgrade prompt for that feature and its plan; on the marketplace it holds the marketplace rail",
+   "note": "FreeTierSidebar itself is stubbed (it is a neighbouring component with its own controls); what is asserted is the shell's wiring of onLocked."
+  },
+  {
+   "id": "CONTROL-0F0DD90DBAFC",
+   "status": "covered",
+   "it": "CONTROL-0F0DD90DBAFC the skip link is the first link and jumps to the main region that holds the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B39EC9E0A807",
+   "status": "covered",
+   "it": "CONTROL-870E41BEFA26 CONTROL-B39EC9E0A807 the desktop sidebar holds the navigation body, whose locked entry opens the upgrade prompt for that feature and its plan; on the marketplace it holds the marketplace rail",
+   "note": "Desktop mount: sidebar body vs marketplace rail, and onLocked opening the upgrade prompt at the right plan."
+  },
+  {
+   "id": "CONTROL-E83531ED50E5",
+   "status": "covered",
+   "it": "CONTROL-E83531ED50E5 the menu button is named Open menu and opens the navigation drawer as a modal dialog",
+   "note": "Also drives the onClose the shell hands useDialogBehavior (Escape). The focus trap itself needs a DOM and is mocked."
+  },
+  {
+   "id": "CONTROL-E835E177088A",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Menu icon inside the Open menu button (CONTROL-E83531ED50E5); the button carries the name and the click."
+  },
+  {
+   "id": "CONTROL-BB22C2ED7A9A",
+   "status": "covered",
+   "it": "CONTROL-BB22C2ED7A9A the top-bar logo is a link named Home that goes to the home page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-54C4D6CAD755",
+   "status": "covered",
+   "it": "CONTROL-54C4D6CAD755 the gift link is named Share an idea and goes to the feedback page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F2B767678347",
+   "status": "covered",
+   "it": "CONTROL-6287C8C7552F CONTROL-F2B767678347 the avatar button is named Account menu and opens and closes the menu, which shows who is signed in",
+   "note": "The UserMenu mount in the top bar; same it as its trigger button."
+  },
+  {
+   "id": "CONTROL-FC7F7D5B05E9",
+   "status": "covered",
+   "it": "CONTROL-FC7F7D5B05E9 a tap on the scrim beside the drawer closes it, and so does moving to another page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-464B4BEE0022",
+   "status": "covered",
+   "it": "CONTROL-464B4BEE0022 the X in the drawer is named Close menu and closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-327211C13F30",
+   "status": "covered",
+   "it": "CONTROL-327211C13F30 a locked entry in the drawer closes the drawer and opens the upgrade prompt for it; on the marketplace the drawer holds the marketplace rail",
+   "note": "Drawer mount: onLocked closes the drawer and opens the prompt; marketplace variant too."
+  },
+  {
+   "id": "CONTROL-EFFCB77BFAC4",
+   "status": "defect",
+   "it": "CONTROL-EFFCB77BFAC4 the raised centre tab is a link named Capture that goes to the capture page",
+   "note": "With all five tabs present the FAB is driven and passes. Defect: the FAB is chosen by position, so when a tab before it is switched Off the wrong tab becomes 'Capture'."
+  },
+  {
+   "id": "CONTROL-49129E564734",
+   "status": "covered",
+   "it": "CONTROL-49129E564734 a tab above the family plan is a button that opens the upgrade prompt for that tab and its plan; a super administrator gets the link",
+   "note": "Two locked tabs on different plans, so the prompt's feature and plan are distinguishable."
+  },
+  {
+   "id": "CONTROL-649E3A600AB6",
+   "status": "covered",
+   "it": "CONTROL-649E3A600AB6 the four plain tabs are links named for their pages, and the one for the page on screen is highlighted",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-02D3651E2C22",
+   "status": "covered",
+   "it": "CONTROL-02D3651E2C22 the upgrade prompt is closed until a locked destination is chosen, and its own close and Maybe later both dismiss it",
+   "note": "Modal onClose, Maybe later and Compare all plans each dismiss it. Checkout buttons belong to UpgradeModal, not the shell."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Account menu family switch treats a refused switch as success: setActiveFamilyAction returns {ok:false,error} (not signed in, not a member, membership read or preference write failed) without throwing, but UserMenu.switchFamily only checks that the call did not throw, then reloads at /home. The member lands on the SAME family with no message.",
+   "evidence": "components/app/app-shell.tsx:155 `if (await runSwitch(() => setActiveFamilyAction(familyId))) window.location.assign('/home');` vs app/(app)/actions.ts:37-59 returning { ok: false, error } on every failure path. components/app/account-closed-gate.tsx:71 reads res.ok for the same action. The unreachable FamilySwitcher (line 90) has the same line."
+  },
+  {
+   "summary": "Account menu family switch hides a thrown failure: switchFamily closes the menu first, and the ActionError that carries the message is rendered inside the menu, so nothing is shown until the member happens to reopen the menu.",
+   "evidence": "components/app/app-shell.tsx:152 `setOpen(false)` then line 232 `<ActionError message={switchFamilyError} />` inside `{open && (...)}`."
+  },
+  {
+   "summary": "The raised Capture tab is picked by position, not by destination. When a tab before it is not shown (AI Assistant switched Off in Tier & Features), index 2 is Inbox: Inbox is drawn as the round FAB, announced as 'Capture', and is a plain link even when Inbox is locked for the plan, while the real Capture tab becomes an ordinary tab.",
+   "evidence": "components/app/app-shell.tsx:471 `const isCapture = idx === CAPTURE_TAB_INDEX;` over `mobileTabs`, which resolveItems has already filtered (hidden tiers dropped). featureTiers {'/dashboard/assistant':'off'} gives [home, capture, inbox, services]."
+  },
+  {
+   "summary": "Minor a11y (not fixed): the Account menu trigger does not expose aria-expanded or aria-haspopup, so a screen reader is not told the menu opened.",
+   "evidence": "components/app/app-shell.tsx:168-172."
+  },
+  {
+   "summary": "Dead code (not fixed, no user impact): FamilySwitcher, SidebarNav and SidebarDashboardLinks are defined in app-shell.tsx but never rendered; 8 inventory controls live in them.",
+   "evidence": "components/app/app-shell.tsx:75, 268, 301; SidebarBody (line 345) returns FreeTierSidebar only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Account menu family switch: a refusal the action returns ({ok:false}) no longer reloads at /home as if it worked; its reason (or a generic one) is shown.",
+   "commit": "a4ac39e3c"
+  },
+  {
+   "summary": "Account menu family switch: on any failure the menu reopens so the message, which is drawn inside it, is on screen.",
+   "commit": "a4ac39e3c"
+  },
+  {
+   "summary": "Bottom tabs: the raised Capture tab is chosen by destination (/capture), not position, so switching the Assistant tab Off no longer turns Inbox into 'Capture' or bypasses its plan lock.",
+   "commit": "a4ac39e3c"
+  }
+ ]
+}

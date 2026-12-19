@@ -1,0 +1,50 @@
+[
+ {
+  "component": "app/(app)/admin/settings/social-links/social-links-form.tsx",
+  "test": "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EBA530C47BC0",
+    "it": "CONTROL-EBA530C47BC0 each platform field is labelled by its platform name and shows what is stored",
+    "note": "Each of the six labels located by its visible platform text; its single input asserted by name, stored value, type=url, inputMode=url."
+   },
+   {
+    "id": "CONTROL-A21B70959F9F",
+    "it": "CONTROL-A21B70959F9F typing a URL into a field updates it, flags a non-https URL inline, and lights its preview icon once valid",
+    "note": "Types http then https URL into the X field (located by label, name asserted): inline https error and aria-invalid appear/disappear, preview icon undims; clearing a stored field is not flagged; typed value is what Save posts."
+   },
+   {
+    "id": "CONTROL-B0CC5401C933",
+    "it": "CONTROL-B0CC5401C933 the Save social links button is the form submit, and is disabled with a spinner while saving",
+    "note": "Located by its text, type=submit, inside the form; disabled with spinner while the action is pending, re-enabled after."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-weather.tsx",
+  "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8451F923F467",
+    "it": "CONTROL-8451F923F467 a failed read shows the error with a retry that re-reads the trip and its snapshots",
+    "note": "now line 59; read error renders the translated alert with no cards or fetch box; Try again re-reads vacations and vacation_weather_snapshots and the healed screen shows the forecast"
+   },
+   {
+    "id": "CONTROL-F3C85A9C10CB",
+    "it": "CONTROL-F3C85A9C10CB the Fetch button pulls the destination forecast, shows it pending, and puts the new days on screen",
+    "note": "now line 70; type=button named Fetch; busy/disabled while in flight; POST body with destination; success toast; re-read puts the cards on screen. Failure paths in 'CONTROL-F3C85A9C10CB a refused fetch shows the route error, a network failure says so, and the screen keeps its forecast'"
+   }
+  ]
+ },
+ {
+  "component": "components/sync/provider-controls.tsx",
+  "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0F571B368CDC",
+    "it": "CONTROL-0F571B368CDC the Disconnect button is the form's named submit and locks while the form is in flight",
+    "note": "SubmitButton: type=submit, named 'Disconnect', disabled + aria-busy while useFormStatus is pending."
+   }
+  ]
+ }
+]

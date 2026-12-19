@@ -1,0 +1,165 @@
+[
+ {
+  "component": "components/wallet/send-money-view.tsx",
+  "test": "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AA4D2897AF3D",
+    "it": "CONTROL-AA4D2897AF3D the header link is a named link back to the wallet, its arrow hidden",
+    "note": "Link now carries aria-label 'Back to Wallet' and href /wallet; arrow icon aria-hidden."
+   },
+   {
+    "id": "CONTROL-6AF2031D90B0",
+    "it": "CONTROL-6AF2031D90B0 tapping a sender wallet picks it and moves on to choosing who receives",
+    "note": "Sender buttons list every wallet with its Spend available; click moves to the recipient step with the sender card. Ignores canManage (see defects)."
+   },
+   {
+    "id": "CONTROL-87265832EBEA",
+    "it": "CONTROL-87265832EBEA Back on the recipient step returns to choosing the sender, and a different sender can be picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BF777A058287",
+    "it": "CONTROL-BF777A058287 the recipient list leaves out the sender, and tapping one moves on to the amount",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B387F82E6F33",
+    "it": "CONTROL-B387F82E6F33 Back on the amount step returns to choosing the recipient",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2020D6774266",
+    "it": "CONTROL-2020D6774266 a quick amount button sets the amount to that figure",
+    "note": "Labels now formatCents(d*100) in the reader's locale."
+   },
+   {
+    "id": "CONTROL-774EF764C2DA",
+    "it": "CONTROL-774EF764C2DA the keypad types digits and one decimal point, keeps two decimals, and \u232b deletes",
+    "note": "The \u232b key has no accessible name beyond the glyph (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-81FDF65F47C3",
+    "it": "CONTROL-81FDF65F47C3 the note field takes up to 80 characters and its text rides to the review and the transfer",
+    "note": "Field has no name/label, only a placeholder; located as the step's only input. Trimmed note reaches sendMoneyAction. Missing label recorded as minor a11y."
+   },
+   {
+    "id": "CONTROL-2F7D84F5B9E0",
+    "it": "CONTROL-2F7D84F5B9E0 Continue stays disabled for zero or more than the sender can send, and opens the review otherwise",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-59718E16D462",
+    "it": "CONTROL-59718E16D462 Back on the review returns to the amount step with the amount and note kept",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9CB75041D0EC",
+    "it": "CONTROL-9CB75041D0EC Send transfers the amount, shows it pending, then confirms and returns to the wallet",
+    "note": "Failure path covered by 'a refused send shows the reason, stays on the review and can be sent again'. 'Sending\u2026' / 'Send $X' label is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-22D8D0D4ED06",
+    "it": "CONTROL-22D8D0D4ED06 Cancel on the review leaves for the wallet without sending",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-packing.tsx",
+  "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CC07AA9DE051",
+    "it": "a failed read shows the error with a retry that reads every packing table again and then shows the list",
+    "note": "ErrorState now at line 198; retry re-reads all five tables and the list renders"
+   },
+   {
+    "id": "CONTROL-9995E83BB743",
+    "it": "Smart list writes the trip\u2019s suggestions into one master list, skips what is already listed, and shows them",
+    "note": "Smart list button (line 205): pending state, one master list, suggestions minus existing, success toast, screen updates; failure path in 'Smart list reports a refused write and adds nothing to the screen'"
+   },
+   {
+    "id": "CONTROL-5BEEFDC1BE86",
+    "it": "Add opens the add-item dialog with a blank item, quantity 1 and category Other",
+    "note": "header Add button (line 206) now calls openEditor; label is hard-coded English 'Add'"
+   },
+   {
+    "id": "CONTROL-5541DA97FF28",
+    "it": "ticking an item\u2019s box marks it packed, strikes it through and moves the packed count",
+    "note": "checkbox (line 227), found via its aria-labelledby; refusal in 'a refused tick is reported and the box stays unticked'"
+   },
+   {
+    "id": "CONTROL-57D35557232E",
+    "it": "the dialog\u2019s own close dismisses it without writing",
+    "note": "Modal onClose (closeEditor) invoked directly; dialog gone, nothing written, reopens blank"
+   },
+   {
+    "id": "CONTROL-CF072B1DDA15",
+    "it": "the dialog\u2019s Add button submits the form, is pending while saving, then closes the dialog and confirms",
+    "note": "form onSubmit=add: master list created, row written with typed values, dialog closes, item shown; refusal in 'a refused add is reported and the dialog stays open with what was typed'"
+   },
+   {
+    "id": "CONTROL-281D57454725",
+    "it": "the Item field takes the item\u2019s name, which is saved trimmed and shown in the list",
+    "note": "controlled input located by its label 'Item' (no name attribute: the form reads state, not FormData)"
+   },
+   {
+    "id": "CONTROL-91F6F870C96A",
+    "it": "the Category select files the item under the picked category",
+    "note": "select located by label 'Category'; picked 'electronics' (non-default) and the item lands in the Electronics card"
+   },
+   {
+    "id": "CONTROL-5FC5FE256968",
+    "it": "the Quantity field saves the count typed and the list shows it",
+    "note": "number input located by label 'Quantity'; typed 7 is saved and shown as \u00d77"
+   },
+   {
+    "id": "CONTROL-B2061B3EDF4F",
+    "it": "Cancel closes the add dialog without writing",
+    "note": "type=button; closes dialog, no write"
+   },
+   {
+    "id": "CONTROL-C4D93D403E23",
+    "it": "the dialog\u2019s Add button submits the form, is pending while saving, then closes the dialog and confirms",
+    "note": "asserted type === 'submit', disabled while saving; label is hard-coded English 'Add'"
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/invest-view.tsx",
+  "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-BC2C968AA8BB",
+    "it": "CONTROL-BC2C968AA8BB the Request button is disabled with no shares, busy while the order is sent, and shows the refusal",
+    "note": "type=button (no form), disabled at 0 shares, loading while the action is pending, refusal toasted, no refresh."
+   },
+   {
+    "id": "CONTROL-9AFFCFDA016B",
+    "it": "CONTROL-9AFFCFDA016B the Explain button asks the mentor about the picked investment, spins while waiting, and shows the explanation and tips",
+    "note": "POST /api/ai/invest with {childWalletId, assetId} for the picked asset, disabled while pending, explainer + tips shown on that card only; failures toasted in 'a refused or failed explanation shows the error and re-enables Explain'."
+   },
+   {
+    "id": "CONTROL-B022B0D3DA14",
+    "it": "CONTROL-B022B0D3DA14 the Start slider sets the starting amount, its label and the projection",
+    "note": "Range 0-500 step 10; moving to 230 updates label and the put-in/projection figures."
+   },
+   {
+    "id": "CONTROL-7B2727799908",
+    "it": "CONTROL-7B2727799908 the Each month slider sets the monthly amount, its label and the projection",
+    "note": "Range 0-100 step 5; moving to 35 updates label and figures."
+   },
+   {
+    "id": "CONTROL-FBFCD40E18AF",
+    "it": "CONTROL-FBFCD40E18AF the For slider sets the number of years, its label and the projection",
+    "note": "Range 1-18; moving to 17 updates label and figures."
+   },
+   {
+    "id": "CONTROL-1B5827B47392",
+    "it": "CONTROL-1B5827B47392 each projector slider sits inside a label that names it with its current value",
+    "note": "Field's <label> wraps exactly one range input and its span carries the live value; now translated (invest.startAmount etc.)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "file": "components/marketplace/matches-strip.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5829CBD787D5",
+   "desc": "button at line 62",
+   "then": "            </div>\n            <div className=\"flex shrink-0 items-center gap-1\">\n              <button\n                type=\"button\"\n                onClick={() => act(m.id, 'actioned')}\n                disabled={pending}"
+  },
+  {
+   "id": "CONTROL-B16D4CB9E454",
+   "desc": "button at line 70",
+   "then": "              >\n                <Check className=\"h-3 w-3\" />{' '}{t('matchesStrip.gotIt')}</button>\n              <button\n                type=\"button\"\n                onClick={() => act(m.id, 'dismissed')}\n                disabled={pending}"
+  }
+ ]
+}

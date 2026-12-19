@@ -1,0 +1,105 @@
+{
+ "file": "components/finance/savings-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2433998DFA57",
+   "desc": "Button at line 54",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('savings.savingsGoals')} description={t('savingsView.setTargetsAndWatchYour')}\n        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('savings.addGoal')}</Button>} />\n\n      {error ? <ErrorState message={error} onRetry={() => { void refresh(); }} /> : loading || stale ? <SkeletonList /> : rows.length === 0 ? (\n        <EmptyState icon={Target} title={t('savings.noSavingsGoals')} description={t('savingsView.createAGoalToStart')}"
+  },
+  {
+   "id": "CONTROL-2CF408C50938",
+   "desc": "Button at line 58",
+   "then": "      {error ? <ErrorState message={error} onRetry={() => { void refresh(); }} /> : loading || stale ? <SkeletonList /> : rows.length === 0 ? (\n        <EmptyState icon={Target} title={t('savings.noSavingsGoals')} description={t('savingsView.createAGoalToStart')}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('savings.addGoal')}</Button>} />\n      ) : (\n        <div className=\"grid gap-3 sm:grid-cols-2\">\n          {rows.map((g) => {"
+  },
+  {
+   "id": "CONTROL-FF26AB3FF1B4",
+   "desc": "button at line 73",
+   "then": "                    </div>\n                  </div>\n                  <button onClick={() => remove(g.id)} className=\"rounded-lg p-1 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('savingsView.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n                <div className=\"mb-1 flex items-baseline justify-between text-sm\">\n                  <span className=\"font-bold tabular-nums\">{usd(Number(g.current_amount))}</span>"
+  },
+  {
+   "id": "CONTROL-6A998D870847",
+   "desc": "Button at line 81",
+   "then": "                <div className=\"h-2 rounded-full bg-border\"><div className=\"h-2 rounded-full bg-brand transition-all\" style={{ width: `${p}%` }} /></div>\n                <div className=\"mt-3\">\n                  <Button size=\"sm\" variant=\"outline\" onClick={() => setContribute(g)}><TrendingUp className=\"h-4 w-4\" />{' '}{t('savingsView.addFunds')}</Button>\n                </div>\n              </div>\n            );"
+  },
+  {
+   "id": "CONTROL-443B9FBBEB17",
+   "desc": "GoalModal at line 89",
+   "then": "      )}\n\n      {form && <GoalModal familyId={familyId} userId={userId} onClose={() => setForm(false)} />}\n      {contribute && <ContributeModal goal={contribute} onAdd={(d) => addAmount(contribute, d)} onClose={() => setContribute(null)} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-BF40E93AE3A3",
+   "desc": "ContributeModal at line 90",
+   "then": "\n      {form && <GoalModal familyId={familyId} userId={userId} onClose={() => setForm(false)} />}\n      {contribute && <ContributeModal goal={contribute} onAdd={(d) => addAmount(contribute, d)} onClose={() => setContribute(null)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-831E1154BFA8",
+   "desc": "Modal at line 119",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('savings.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('savings.goalName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('savingsView.familyVacation')} required autoFocus />}</Field>\n        <div>"
+  },
+  {
+   "id": "CONTROL-D2D64510BEC9",
+   "desc": "form at line 120",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('savings.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('savings.goalName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('savingsView.familyVacation')} required autoFocus />}</Field>\n        <div>\n          <p className=\"mb-1.5 text-xs font-medium text-muted\">{t('savings.icon')}</p>"
+  },
+  {
+   "id": "CONTROL-F3BF684BE088",
+   "desc": "Input at line 121",
+   "then": "    <Modal open onClose={onClose} title={t('savings.addSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('savings.goalName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('savingsView.familyVacation')} required autoFocus />}</Field>\n        <div>\n          <p className=\"mb-1.5 text-xs font-medium text-muted\">{t('savings.icon')}</p>\n          <div className=\"flex flex-wrap gap-1.5\">{EMOJIS.map((e) => <button key={e} type=\"button\" onClick={() => setV({ ...v, emoji: e })} className={`rounded-lg p-1.5 text-lg transition hover:bg-elevated ${v.emoji === e ? 'bg-brand/15 ring-2 ring-brand/40' : ''}`}>{e}</button>)}</div>"
+  },
+  {
+   "id": "CONTROL-B99D7DB8D901",
+   "desc": "button at line 124",
+   "then": "        <div>\n          <p className=\"mb-1.5 text-xs font-medium text-muted\">{t('savings.icon')}</p>\n          <div className=\"flex flex-wrap gap-1.5\">{EMOJIS.map((e) => <button key={e} type=\"button\" onClick={() => setV({ ...v, emoji: e })} className={`rounded-lg p-1.5 text-lg transition hover:bg-elevated ${v.emoji === e ? 'bg-brand/15 ring-2 ring-brand/40' : ''}`}>{e}</button>)}</div>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('savings.target')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.target_amount} onChange={(e) => setV({ ...v, target_amount: e.target.value })} placeholder=\"3000\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-A43A58280DC1",
+   "desc": "Input at line 127",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('savings.target')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.target_amount} onChange={(e) => setV({ ...v, target_amount: e.target.value })} placeholder=\"3000\" required />}</Field>\n          <Field label={t('savings.saved')} hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.current_amount} onChange={(e) => setV({ ...v, current_amount: e.target.value })} placeholder=\"0\" />}</Field>\n          <Field label=\"By\" hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"date\" value={v.target_date} onChange={(e) => setV({ ...v, target_date: e.target.value })} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-DDDDBE531F8F",
+   "desc": "Input at line 128",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('savings.target')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.target_amount} onChange={(e) => setV({ ...v, target_amount: e.target.value })} placeholder=\"3000\" required />}</Field>\n          <Field label={t('savings.saved')} hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.current_amount} onChange={(e) => setV({ ...v, current_amount: e.target.value })} placeholder=\"0\" />}</Field>\n          <Field label=\"By\" hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"date\" value={v.target_date} onChange={(e) => setV({ ...v, target_date: e.target.value })} />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-7DE416E39E5B",
+   "desc": "Input at line 129",
+   "then": "          <Field label={t('savings.target')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.target_amount} onChange={(e) => setV({ ...v, target_amount: e.target.value })} placeholder=\"3000\" required />}</Field>\n          <Field label={t('savings.saved')} hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.current_amount} onChange={(e) => setV({ ...v, current_amount: e.target.value })} placeholder=\"0\" />}</Field>\n          <Field label=\"By\" hint={t('savingsView.optional')}>{(id) => <Input id={id} type=\"date\" value={v.target_date} onChange={(e) => setV({ ...v, target_date: e.target.value })} />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-83AEF90AD38A",
+   "desc": "Button at line 132",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim() || !v.target_amount}>{t('savings.create')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-76384C3B52F6",
+   "desc": "Button at line 133",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim() || !v.target_amount}>{t('savings.create')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-A0874146FF8A",
+   "desc": "Modal at line 144",
+   "then": "  const [amt, setAmt] = useState('');\n  return (\n    <Modal open onClose={onClose} title={`Add to ${goal.name}`}>\n      <form onSubmit={(e) => { e.preventDefault(); onAdd(Math.abs(parseFloat(amt) || 0)); }} className=\"space-y-4\">\n        <Field label={t('savings.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder=\"50\" required autoFocus />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-3077C27FCAB9",
+   "desc": "form at line 145",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Add to ${goal.name}`}>\n      <form onSubmit={(e) => { e.preventDefault(); onAdd(Math.abs(parseFloat(amt) || 0)); }} className=\"space-y-4\">\n        <Field label={t('savings.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder=\"50\" required autoFocus />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-2057AEC8AE27",
+   "desc": "Input at line 146",
+   "then": "    <Modal open onClose={onClose} title={`Add to ${goal.name}`}>\n      <form onSubmit={(e) => { e.preventDefault(); onAdd(Math.abs(parseFloat(amt) || 0)); }} className=\"space-y-4\">\n        <Field label={t('savings.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder=\"50\" required autoFocus />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>\n          <Button type=\"submit\" disabled={!amt}>{t('savings.addFunds')}</Button>"
+  },
+  {
+   "id": "CONTROL-883BBE004297",
+   "desc": "Button at line 148",
+   "then": "        <Field label={t('savings.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)} placeholder=\"50\" required autoFocus />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>\n          <Button type=\"submit\" disabled={!amt}>{t('savings.addFunds')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-434682849514",
+   "desc": "Button at line 149",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('savings.cancel')}</Button>\n          <Button type=\"submit\" disabled={!amt}>{t('savings.addFunds')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

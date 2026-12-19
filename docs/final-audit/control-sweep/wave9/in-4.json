@@ -1,0 +1,90 @@
+{
+ "file": "components/modules/timetable-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EE2C839F1B02",
+   "desc": "Button at line 130",
+   "then": "        title={t('timetable.timetable')}\n        description={t('timetableModule.aVisualMonFriClass')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"timetable\" iconOnly /><Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('timetable.addClass')}</Button></div>}\n      />\n\n      {/* Controls */}"
+  },
+  {
+   "id": "CONTROL-2DE8BDD26AF5",
+   "desc": "Select at line 136",
+   "then": "      <div className=\"flex flex-wrap items-center gap-3 mb-5\">\n        {/* Member filter */}\n        <Select value={memberFilter} onChange={(e) => setMemberFilter(e.target.value)} className=\"h-9 w-auto\">\n          <option value=\"all\">{t('timetable.allStudents')}</option>\n          {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n        </Select>"
+  },
+  {
+   "id": "CONTROL-EC4619BC1BF8",
+   "desc": "button at line 145",
+   "then": "          <div className=\"inline-flex items-center rounded-xl border border-border bg-surface/50 p-0.5\">\n            {(['a', 'b'] as const).map((w) => (\n              <button key={w} onClick={() => setWeek(w)}\n                className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',\n                  week === w ? 'bg-brand text-white' : 'text-muted hover:text-fg')}>\n                {WEEK_PATTERN_LABELS[w]}"
+  },
+  {
+   "id": "CONTROL-F14191C660C8",
+   "desc": "Button at line 159",
+   "then": "        <EmptyState icon={CalendarRange} title={t('timetable.noClassesScheduled')}\n          description={t('timetableModule.addClassesWithADay')}\n          action={<Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('timetable.addClass')}</Button>} />\n      ) : (\n        <div className=\"grid grid-cols-1 md:grid-cols-5 gap-3\">\n          {WEEKDAYS.map((day) => ("
+  },
+  {
+   "id": "CONTROL-4DF7DBA55AEE",
+   "desc": "button at line 176",
+   "then": "                          <div className=\"font-semibold text-sm leading-tight\">{c.subject}</div>\n                          <div className=\"flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition-opacity\">\n                            <button onClick={() => openEdit(c)} aria-label={t('timetable.edit')} className=\"p-1 rounded-md hover:bg-black/20\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                            <button onClick={() => remove(c)} aria-label={t('timetable.remove')} className=\"p-1 rounded-md hover:bg-black/20\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                          </div>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-08011A1A6FAD",
+   "desc": "button at line 177",
+   "then": "                          <div className=\"flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 transition-opacity\">\n                            <button onClick={() => openEdit(c)} aria-label={t('timetable.edit')} className=\"p-1 rounded-md hover:bg-black/20\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                            <button onClick={() => remove(c)} aria-label={t('timetable.remove')} className=\"p-1 rounded-md hover:bg-black/20\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                          </div>\n                        </div>\n                        {c.time_slot && <div className=\"mt-1 flex items-center gap-1 text-xs opacity-90\"><Clock className=\"h-3 w-3\" />{c.time_slot}</div>}"
+  },
+  {
+   "id": "CONTROL-0D6998B6CFD6",
+   "desc": "Modal at line 202",
+   "then": "\n      {/* Add / edit class modal */}\n      <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'Edit class' : 'Add class'}>\n        <form onSubmit={submit} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('timetable.student')} required>"
+  },
+  {
+   "id": "CONTROL-EE2C54F11564",
+   "desc": "form at line 203",
+   "then": "      {/* Add / edit class modal */}\n      <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'Edit class' : 'Add class'}>\n        <form onSubmit={submit} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('timetable.student')} required>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-5D72B7FDF5A6",
+   "desc": "Select at line 207",
+   "then": "            <Field label={t('timetable.student')} required>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n                  <option value=\"\">Select\u2026</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-0C9D39D2B860",
+   "desc": "Input at line 214",
+   "then": "            </Field>\n            <Field label={t('timetable.subject')} required>\n              {(id) => <Input id={id} value={form.subject} onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))} placeholder={t('timetable.math')} autoFocus />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-6A12124E2E5D",
+   "desc": "Select at line 220",
+   "then": "            <Field label=\"Day\">\n              {(id) => (\n                <Select id={id} value={form.day_of_week} onChange={(e) => setForm((f) => ({ ...f, day_of_week: e.target.value }))}>\n                  {WEEKDAYS.map((d) => <option key={d} value={String(d)}>{WEEKDAY_LABELS[d]}</option>)}\n                  <option value=\"\">{t('timetable.everyDay')}</option>\n                </Select>"
+  },
+  {
+   "id": "CONTROL-BCBFCEB6D218",
+   "desc": "Input at line 227",
+   "then": "            </Field>\n            <Field label={t('timetable.time')}>\n              {(id) => <Input id={id} value={form.time_slot} onChange={(e) => setForm((f) => ({ ...f, time_slot: e.target.value }))} placeholder=\"9:00 AM\" />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-72F451C2091C",
+   "desc": "Input at line 232",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('timetable.teacher')}>\n              {(id) => <Input id={id} value={form.teacher} onChange={(e) => setForm((f) => ({ ...f, teacher: e.target.value }))} placeholder={t('timetable.msLee')} />}\n            </Field>\n            <Field label={t('timetable.room')}>\n              {(id) => <Input id={id} value={form.room} onChange={(e) => setForm((f) => ({ ...f, room: e.target.value }))} placeholder={t('timetable.room204')} />}"
+  },
+  {
+   "id": "CONTROL-CAD5E90FFD53",
+   "desc": "Input at line 235",
+   "then": "            </Field>\n            <Field label={t('timetable.room')}>\n              {(id) => <Input id={id} value={form.room} onChange={(e) => setForm((f) => ({ ...f, room: e.target.value }))} placeholder={t('timetable.room204')} />}\n            </Field>\n          </div>\n          <Field label={t('timetable.repeats')}>"
+  },
+  {
+   "id": "CONTROL-FCD29F568B9D",
+   "desc": "Select at line 240",
+   "then": "          <Field label={t('timetable.repeats')}>\n            {(id) => (\n              <Select id={id} value={form.week_pattern} onChange={(e) => setForm((f) => ({ ...f, week_pattern: e.target.value as WeekPattern }))}>\n                {(Object.keys(WEEK_PATTERN_LABELS) as WeekPattern[]).map((w) => <option key={w} value={w}>{WEEK_PATTERN_LABELS[w]}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-700FA36A1BF1",
+   "desc": "Button at line 246",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setOpen(false)}>{t('timetable.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add class'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-4D1DCE8F4109",
+   "desc": "Button at line 247",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setOpen(false)}>{t('timetable.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add class'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

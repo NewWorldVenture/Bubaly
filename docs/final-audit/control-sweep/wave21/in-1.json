@@ -1,0 +1,25 @@
+{
+ "file": "app/not-found.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-65C8C8AE6D99",
+   "desc": "Link at line 13",
+   "then": "      <p className=\"mt-2 max-w-sm text-sm text-muted\">{t('notFound.thePageYouReLooking')}</p>\n      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href=\"/dashboard\"><Button>{t('notFound.goToDashboard')}</Button></Link>\n        <Link href=\"/\"><Button variant=\"outline\">{t('notFound.backToHome')}</Button></Link>\n      </div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-465464A408D6",
+   "desc": "Button at line 13",
+   "then": "      <p className=\"mt-2 max-w-sm text-sm text-muted\">{t('notFound.thePageYouReLooking')}</p>\n      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href=\"/dashboard\"><Button>{t('notFound.goToDashboard')}</Button></Link>\n        <Link href=\"/\"><Button variant=\"outline\">{t('notFound.backToHome')}</Button></Link>\n      </div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-5FEE13575870",
+   "desc": "Link at line 14",
+   "then": "      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href=\"/dashboard\"><Button>{t('notFound.goToDashboard')}</Button></Link>\n        <Link href=\"/\"><Button variant=\"outline\">{t('notFound.backToHome')}</Button></Link>\n      </div>\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-83A956B60DC3",
+   "desc": "Button at line 14",
+   "then": "      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href=\"/dashboard\"><Button>{t('notFound.goToDashboard')}</Button></Link>\n        <Link href=\"/\"><Button variant=\"outline\">{t('notFound.backToHome')}</Button></Link>\n      </div>\n    </div>\n  );"
+  }
+ ]
+}

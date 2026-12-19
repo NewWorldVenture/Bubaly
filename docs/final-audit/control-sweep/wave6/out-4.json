@@ -1,0 +1,170 @@
+{
+ "file": "components/wallet/money-cards-view.tsx",
+ "test": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+ "tests_passed": 40,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EFBC7C0D08CC",
+   "status": "covered",
+   "it": "CONTROL-EFBC7C0D08CC the setup button starts onboarding and sends the parent to the link it is given",
+   "note": "Label is hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-11176C96334E",
+   "status": "covered",
+   "it": "CONTROL-11176C96334E the banner close button takes the verified banner away",
+   "note": "Driven and asserted; its only name is the glyph \"✕\" (minor a11y defect recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-83285224B16A",
+   "status": "covered",
+   "it": "CONTROL-83285224B16A Issue all issues a virtual card to each child without one, reports the count and re-reads",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6986F11FC04A",
+   "status": "covered",
+   "it": "CONTROL-6986F11FC04A a child's Virtual button issues that child a virtual card, says so and re-reads",
+   "note": "Label \"Virtual\" is hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-3D7F9C0DB73B",
+   "status": "covered",
+   "it": "CONTROL-3D7F9C0DB73B a child's Physical button opens the order dialog for that child, and is absent without physical cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7F8894EA3344",
+   "status": "covered",
+   "it": "CONTROL-7F8894EA3344 each card is a row under its child showing its number ending, state, limit and blocks",
+   "note": "CardRow rendering asserted here; its Reveal/Controls/Freeze wiring is driven per card in the three control rows."
+  },
+  {
+   "id": "CONTROL-D553426D199D",
+   "status": "covered",
+   "it": "CONTROL-D553426D199D the order dialog closes when dismissed, ordering nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F68A58B18026",
+   "status": "covered",
+   "it": "CONTROL-F68A58B18026 the card-details dialog goes away through its own close handler",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-60F834DC94FD",
+   "status": "covered",
+   "it": "CONTROL-60F834DC94FD Reveal opens the secure card-details dialog for that card and child",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2B229EBE8FD2",
+   "status": "covered",
+   "it": "CONTROL-2B229EBE8FD2 Controls opens that card's editor, opens the other card's instead, and closes it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2CDC86576E6C",
+   "status": "covered",
+   "it": "CONTROL-2CDC86576E6C Freeze freezes that card and Unfreeze unfreezes the other, each saying so and re-reading",
+   "note": "Label and toasts are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-03D456758BF8",
+   "status": "covered",
+   "it": "CONTROL-03D456758BF8 the editor opens with the card's saved limit, window and blocked categories, and saves them unchanged",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0D928214D820",
+   "status": "covered",
+   "it": "CONTROL-0D928214D820 the order dialog is titled with the child and its own close handler removes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B0676424F9F8",
+   "status": "covered",
+   "it": "CONTROL-B0676424F9F8 submitting the order form orders a physical card for that child, says so, closes and re-reads",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C06C74B88941",
+   "status": "covered",
+   "it": "CONTROL-C06C74B88941 the daily limit field takes what is typed and sends it in cents; blank orders with no limit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C32D81A55364",
+   "status": "covered",
+   "it": "CONTROL-C32D81A55364 Cancel is a plain button that closes the order dialog without submitting",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-895D6E373D0A",
+   "status": "covered",
+   "it": "CONTROL-895D6E373D0A Order card is the form's submit, busy while the order is in flight, and a second submit sends nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31848F5C75B1",
+   "status": "covered",
+   "it": "CONTROL-31848F5C75B1 the spend limit label names a number field showing the card's limit in dollars",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-343FEBD0DE20",
+   "status": "defect",
+   "it": "CONTROL-343FEBD0DE20 the spend limit field saves what is typed in cents, blank as no limit, and refuses zero or less",
+   "note": "Typed values, blank and <=0 driven. A limit above the $10,000 server cap was sent and silently lowered by the server while the editor said \"Controls saved\" (defect, fixed in the second commit)."
+  },
+  {
+   "id": "CONTROL-EAFF9C723A46",
+   "status": "covered",
+   "it": "CONTROL-EAFF9C723A46 the Resets label names a select offering every reset window",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-49E1DD77102E",
+   "status": "covered",
+   "it": "CONTROL-49E1DD77102E picking a reset window shows it selected and saves it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E70CF6B93DAA",
+   "status": "covered",
+   "it": "CONTROL-E70CF6B93DAA a category chip blocks that category, a blocked one unblocks, and the choice is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-726ECFCF69E3",
+   "status": "covered",
+   "it": "CONTROL-726ECFCF69E3 Save controls saves the card, says so, closes the editor and re-reads",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Card controls editor accepts a spend limit above the $10,000 cap, the server silently lowers it to $10,000, and the editor says \"Controls saved\".",
+   "evidence": "CardControlsEditor.save() only rejects non-finite or <=0 limits and sends e.g. 2000000 cents; updateCardControlsAction runs clampSpendLimitCents (lib/wallet/card-controls.ts, MAX_SPEND_LIMIT_CENTS = 1_000_000) and returns ok, so a different number from the one typed is saved with a success toast."
+  },
+  {
+   "summary": "Hard-coded English in the cards view (not fixed: text-only).",
+   "evidence": "'Get started — 5 mins' / 'Continue setup', the setup headings, paragraphs, step labels and feature tiles, the unavailable-state description, the 'Virtual' button, 'Freeze' / 'Unfreeze', toasts 'Card frozen' / 'Card unfrozen', '{n} card(s)', '{brand} card', '{n} blocked', 'VIRT'/'PHYS', fallbacks 'Could not order card' / 'Could not save controls.', and SPEND_WINDOWS / BLOCKABLE_CATEGORIES labels (windowShort builds '/ day' by string-replacing the English label)."
+  },
+  {
+   "summary": "Minor a11y (not fixed): the verified-banner close button has no accessible name beyond the glyph \"✕\"; per-card Reveal / Controls / Freeze buttons do not name the card, so a child with two cards has indistinguishable buttons.",
+   "evidence": "money-cards-view.tsx banner <button>✕</button> has no aria-label; CardRow buttons carry only their verb."
+  },
+  {
+   "summary": "Out of the component (not fixed): issueCardAction passes a physical card's spendLimitCents to the provider without the clamp updateCardControlsAction applies.",
+   "evidence": "app/(app)/money/actions.ts issueCardAction → issueCard({ spendLimitCents: input.spendLimitCents }) with no clampSpendLimitCents; the order dialog's number field has min=1 but no max."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The controls editor (and the physical-card order dialog) now refuse a spend limit above the $10,000 cap with a translated message naming the cap, instead of sending it for the server to lower silently under a \"Controls saved\" toast. New key moneyCardsView.limitCannotExceed in all 7 catalogues; two new tests that failed before the fix.",
+   "commit": "d5645a0bdc7010d8a3cf9b695915252f7c3c1d71"
+  }
+ ]
+}

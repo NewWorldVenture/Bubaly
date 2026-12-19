@@ -1,0 +1,70 @@
+{
+ "file": "components/dashboard/ai-home-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2C356F2B2F90",
+   "desc": "Link at line 88",
+   "then": "  const calendarNotice = (key: string) => (\n    <p role=\"status\" className=\"rounded-2xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-muted\">\n      {t(key)}{' '}<Link href=\"/dashboard\" className=\"font-semibold text-brand-text underline focus-ring\">{t('root.tryAgain')}</Link>\n    </p>\n  );\n"
+  },
+  {
+   "id": "CONTROL-CCDE57DEA7F0",
+   "desc": "Link at line 448",
+   "then": "          <h1 className=\"mt-0.5 text-2xl font-bold sm:text-3xl\">{greeting()}, {name.split(' ')[0]}.</h1>\n        </div>\n        <Link href=\"/dashboard/assistant\" className=\"flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand-text hover:bg-brand/20 transition\">\n          <Sparkles className=\"h-3.5 w-3.5\" /> {t('aiHomeDashboard.askAi')}\n        </Link>\n      </div>"
+  },
+  {
+   "id": "CONTROL-C38AEA8AC9F1",
+   "desc": "Link at line 461",
+   "then": "      {/* Relationship reminder \u2014 gentle proactive nudge for an upcoming date */}\n      {relReminder && (\n        <Link href=\"/dashboard/relationship\"\n          className=\"flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/5 px-4 py-3 transition hover:bg-rose-500/10\">\n          <div className=\"grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-rose-500/15 text-rose-300\"><Heart className=\"h-5 w-5\" /></div>\n          <div className=\"min-w-0 flex-1\">"
+  },
+  {
+   "id": "CONTROL-A6569DD83125",
+   "desc": "Link at line 486",
+   "then": "      {/* Family Autopilot \u2014 Control Tower summary */}\n      {showAutopilot && (\n        <Link href=\"/dashboard/autopilot\"\n          className=\"block rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/10 to-violet-500/5 p-5 transition hover:border-brand/40\">\n          <div className=\"flex items-center justify-between\">\n            <div className=\"flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-E0E852ECD799",
+   "desc": "Link at line 536",
+   "then": "      {/* Front Desk + Communications + Concierge widgets */}\n      <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-3\">\n        <Link href=\"/dashboard/front-desk\"\n          className=\"flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:bg-elevated hover:border-brand/20\">\n          <div className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-500/10\">\n            <PhoneCall className=\"h-5 w-5 text-green-400\" />"
+  },
+  {
+   "id": "CONTROL-176B99C68FD0",
+   "desc": "Link at line 553",
+   "then": "          )}\n        </Link>\n        <Link href=\"/dashboard/inbox\"\n          className=\"flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:bg-elevated hover:border-brand/20\">\n          <div className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-500/10\">\n            <MessageSquare className=\"h-5 w-5 text-blue-400\" />"
+  },
+  {
+   "id": "CONTROL-5ABA3961DB3E",
+   "desc": "Link at line 570",
+   "then": "          )}\n        </Link>\n        <Link href=\"/dashboard/concierge\"\n          className=\"flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:bg-elevated hover:border-brand/20\">\n          <div className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/10\">\n            <Plane className=\"h-5 w-5 text-violet-400\" />"
+  },
+  {
+   "id": "CONTROL-C1B3AB19266E",
+   "desc": "Link at line 606",
+   "then": "            <h2 className=\"text-sm font-semibold text-muted uppercase tracking-wide\">{t('aiHomeDashboard.today')}</h2>\n          </div>\n          <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('aiHomeDashboard.viewAll')}</Link>\n        </div>\n        {todayUnavailable && calendarNotice('homeCalendar.todayUnavailable')}\n        {!todayUnavailable && !hasEvents && ("
+  },
+  {
+   "id": "CONTROL-14A8B30FDC3A",
+   "desc": "Link at line 616",
+   "then": "            {today.schedule.map((item) => (\n              <li key={item.key}>\n                <Link href={item.href} className=\"flex min-h-[44px] items-center gap-3 rounded-2xl border border-border bg-surface/40 px-4 py-3 transition hover:bg-elevated focus-ring\">\n                  <div className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-500/10\">\n                    {item.kind === 'reminder' ? <Bell className=\"h-4 w-4 text-sky-400\" aria-hidden /> : <Clock className=\"h-4 w-4 text-blue-400\" aria-hidden />}\n                  </div>"
+  },
+  {
+   "id": "CONTROL-3C76776D1A83",
+   "desc": "Link at line 635",
+   "then": "              return (\n                <li key={item.key}>\n                  <Link href={item.href} className=\"flex min-h-[44px] items-center gap-3 rounded-xl border border-border/60 bg-surface/20 px-4 py-2.5 transition hover:bg-elevated focus-ring\">\n                    <span className={cn('h-4 w-4 shrink-0 rounded-full border-2', overdue ? 'border-rose-400/70' : 'border-emerald-400/60')} aria-hidden />\n                    <span className=\"min-w-0 flex-1 truncate text-sm\">{item.title}</span>\n                    <span className={cn('shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold', overdue ? 'bg-rose-500/15 text-rose-400' : 'bg-amber-500/15 text-amber-400')}>{item.reason}</span>"
+  },
+  {
+   "id": "CONTROL-8B4CDEEF30FC",
+   "desc": "Link at line 655",
+   "then": "              <h2 className=\"text-sm font-semibold text-muted uppercase tracking-wide\">{t('aiHomeDashboard.comingUp')}</h2>\n            </div>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('aiHomeDashboard.calendar')}</Link>\n          </div>\n          {upcomingUnavailable && calendarNotice('homeCalendar.upcomingUnavailable')}\n          <div className=\"space-y-1.5\">"
+  },
+  {
+   "id": "CONTROL-0394C1888999",
+   "desc": "Link at line 660",
+   "then": "          <div className=\"space-y-1.5\">\n            {upcomingItems.map((item) => (\n              <Link key={item.key} href={item.kind === 'reminder' ? '/dashboard/reminders' : '/dashboard/calendar'}\n                className=\"flex items-center gap-3 rounded-xl border border-border/60 bg-surface/20 px-4 py-2.5 transition hover:bg-elevated\">\n                {item.kind === 'reminder'\n                  ? <Bell className=\"h-4 w-4 shrink-0 text-sky-400\" />"
+  },
+  {
+   "id": "CONTROL-6F905089AE8D",
+   "desc": "Link at line 698",
+   "then": "\n      {/* AI nudge */}\n      <Link href=\"/dashboard/assistant\"\n        className=\"flex items-center gap-4 rounded-2xl border border-brand/20 bg-gradient-to-r from-brand/10 to-violet-500/10 p-5 transition hover:border-brand/40\">\n        <div className=\"grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand/20\">\n          <Sparkles className=\"h-6 w-6 text-brand-text\" />"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "file": "components/services/service-category.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-42865F5119E3",
+   "desc": "Link at line 34",
+   "then": "      {/* Header */}\n      <div className=\"mb-6 flex items-center gap-3\">\n        <Link\n          href=\"/services\"\n          aria-label={t('serviceCategory.backToAllServices')}\n          className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg\""
+  },
+  {
+   "id": "CONTROL-8F5310E7D8BF",
+   "desc": "NavEntry at line 57",
+   "then": "        <div className=\"grid grid-cols-1 gap-1.5 sm:grid-cols-2\">\n          {items.map(({ item, locked }) => (\n            <NavEntry key={item.href} item={item} variant=\"grid\" locked={locked} onLocked={setUpgradeFor} />\n          ))}\n        </div>\n      )}"
+  },
+  {
+   "id": "CONTROL-FD66128C995A",
+   "desc": "UpgradeModal at line 62",
+   "then": "      )}\n\n      <UpgradeModal\n        open={upgradeFor !== null}\n        onClose={() => setUpgradeFor(null)}\n        featureLabel={upgradeFor?.label}"
+  }
+ ]
+}

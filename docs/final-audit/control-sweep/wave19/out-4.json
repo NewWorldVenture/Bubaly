@@ -1,0 +1,62 @@
+{
+  "file": "components/app/command-bar.tsx",
+  "test": "tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts",
+  "tests_passed": 11,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-10E0D346A43D",
+      "status": "covered",
+      "it": "CONTROL-10E0D346A43D the scrim behind the bar closes it with one click",
+      "note": "Scrim div (now line 227): opened via the real Cmd+K window listener, scrim onClick invoked, bar unmounts; aria-hidden asserted."
+    },
+    {
+      "id": "CONTROL-07ECE0524409",
+      "status": "covered",
+      "it": "CONTROL-07ECE0524409 the dialog is a named modal whose arrow keys move the highlight and Enter runs the highlighted result",
+      "note": "Dialog div (now line 228): aria-modal/aria-label asserted; ArrowDown/ArrowUp move the highlight and clamp; Enter runs the second row (search page), not the first (Pets)."
+    },
+    {
+      "id": "CONTROL-69D6C60F8A7F",
+      "status": "covered",
+      "it": "CONTROL-69D6C60F8A7F the command input takes what is typed, ranks it, and looks up matching household records",
+      "note": "Input (now line 239), located by aria-label; typed value is controlled, debounced searchRecordsAction called with the trimmed query, record row rendered and opened. A second it covers the failed-lookup status line."
+    },
+    {
+      "id": "CONTROL-EF1653A3E33A",
+      "status": "covered",
+      "it": "CONTROL-EF1653A3E33A the mic fills the bar with what was said, reports its errors, and is off while a request runs",
+      "note": "MicButton (now line 247) stubbed at the speech-recognition boundary; onTranscript fills the input and shows ranked results without firing; onError toasts non-null messages only; disabled while an Ask Bubaly request is in flight."
+    },
+    {
+      "id": "CONTROL-AA569E839DF0",
+      "status": "defect",
+      "it": "CONTROL-AA569E839DF0 a result button is a plain button that highlights on hover and jumps to its page on click",
+      "note": "Result button (now line 270): hover highlight, navigate, Ask Bubaly (request body with page module, busy disable, redirect, refusal toast, short answer toast) and capture (row saved, Undo deletes, failure toast) all covered across six its. Defects in what the row/answer shows: a record's timestamp date is shown as its UTC day, and a long inline answer is cut to 160 chars in a toast with no way to read the rest."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A record row's date is the UTC day of a timestamp, not the family's day.",
+      "evidence": "components/app/command-bar.tsx line 283 renders r.occurredAt.slice(0, 10). occurredAt is often a timestamptz (calendar starts_at, updated_at, created_at per lib/services/search/index.ts), so an event at 2027-03-05 18:00 in Los Angeles (2027-03-06T02:00Z) shows 2027-03-06. The component already has useFamilyClock (clock.dayKeyOf) but does not use it here."
+    },
+    {
+      "summary": "A long Ask Bubaly answer is cut to 160 characters in a toast and the rest is lost.",
+      "evidence": "command-bar.tsx run(): when the request returns no redirect and summary.length > 160, it closes the bar and toasts summary.slice(0,160)+'\u2026'. The comment says the assistant view shows the same request, but answer/recommendation outcomes return runId null and redirect null (lib/ai/runs/intake.ts lines 329, 336), and no link is offered, so the person can never read the rest of the answer."
+    },
+    {
+      "summary": "Two success toasts are hard-coded English.",
+      "evidence": "command-bar.tsx line 172: 'Bubaly has a question for you.' / 'Bubaly is on it.' bypass t(). Hard-coded English only; not fixed in this wave."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A record row's date is the UTC day of a timestamp, not the family's day.",
+      "commit": "909a078ad"
+    },
+    {
+      "summary": "A long Ask Bubaly answer is cut to 160 characters in a toast and the rest is lost.",
+      "commit": "909a078ad"
+    }
+  ]
+}

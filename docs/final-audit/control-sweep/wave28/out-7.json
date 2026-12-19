@@ -1,0 +1,26 @@
+{
+ "file": "mobile/src/components/Field.tsx",
+ "test": "tests/the-phone-text-field-names-itself-by-its-label-passes-typing-through-and-shows-its-error.test.ts",
+ "tests_passed": 4,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-59306FD9C607",
+   "status": "defect",
+   "it": "the text input is named by its visible label, passes typing and submit through, and shows the label above it",
+   "note": "TextInput still at the same place. Covered: accessible name from label (and caller override in 'keeps a caller-given accessible name'), typing via onChangeText, return-key onSubmitEditing, error caption and danger border ('shows its error under it'). Defect: the error caption has no alert role / live region, so a sign-in failure shown under the Password field is never announced to VoiceOver/TalkBack."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Field's error message is not announced to screen readers: the caption under the input has no accessibilityRole=\"alert\" or accessibilityLiveRegion, so the sign-in screen's only failure message (Password field error) appears silently for VoiceOver/TalkBack users.",
+   "evidence": "mobile/src/components/Field.tsx: {error ? <AppText variant=\"caption\" color={colors.danger}>{error}</AppText> : null}; mobile/app/(auth)/sign-in.tsx passes error={error} to the Password Field and shows the failure nowhere else. Compare ReconnectingScreen/settings, which mark their failure with accessibilityRole=\"alert\"."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Field error caption now has accessibilityRole=alert and accessibilityLiveRegion=polite so sign-in failures are announced to screen readers",
+   "commit": "2362adca9fb2bcce3fef0cc1c6f3e24077c55906"
+  }
+ ]
+}

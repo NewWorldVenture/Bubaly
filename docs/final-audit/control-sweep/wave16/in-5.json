@@ -1,0 +1,35 @@
+{
+ "file": "app/s/[slug]/survey-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-725C9A6519DD",
+   "desc": "button at line 58",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {scale.map((v) => (\n            <button\n              key={v}\n              type=\"button\"\n              onClick={() => setScore(v)}"
+  },
+  {
+   "id": "CONTROL-2846A93D129C",
+   "desc": "label at line 79",
+   "then": "\n      <div className=\"space-y-1\">\n        <label className=\"block text-sm font-medium\">{p.followUp || 'Anything you\u2019d like to add?'}</label>\n        <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={3}\n          className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" placeholder={t('sSurveyForm.optional')} />\n      </div>"
+  },
+  {
+   "id": "CONTROL-DECCB33ABBB1",
+   "desc": "textarea at line 80",
+   "then": "      <div className=\"space-y-1\">\n        <label className=\"block text-sm font-medium\">{p.followUp || 'Anything you\u2019d like to add?'}</label>\n        <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={3}\n          className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" placeholder={t('sSurveyForm.optional')} />\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-A5DA8DD0B590",
+   "desc": "label at line 85",
+   "then": "\n      <div className=\"space-y-1\">\n        <label className=\"block text-sm font-medium\">{t('sSurveyForm.emailOptional')}</label>\n        <input value={email} onChange={(e) => setEmail(e.target.value)} type=\"email\"\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" placeholder=\"you@example.com\" />\n      </div>"
+  },
+  {
+   "id": "CONTROL-30F50CA30EDE",
+   "desc": "input at line 86",
+   "then": "      <div className=\"space-y-1\">\n        <label className=\"block text-sm font-medium\">{t('sSurveyForm.emailOptional')}</label>\n        <input value={email} onChange={(e) => setEmail(e.target.value)} type=\"email\"\n          className=\"h-11 w-full rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring\" placeholder=\"you@example.com\" />\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-C38050D8C8F7",
+   "desc": "button at line 92",
+   "then": "      {error && <p className=\"text-sm text-danger\">{error}</p>}\n\n      <button onClick={submit} disabled={pending}\n        className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-brand-fg disabled:opacity-60\">\n        {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : null} {t('sSurveyForm.submitFeedback')}\n      </button>"
+  }
+ ]
+}

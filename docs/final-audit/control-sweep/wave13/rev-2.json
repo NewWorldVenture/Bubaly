@@ -1,0 +1,155 @@
+[
+ {
+  "component": "components/auth/signup-form.tsx",
+  "test": "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EA8C05AD98B0",
+    "it": "CONTROL-EA8C05AD98B0 Back to sign in on the check-your-email screen keeps the invitation destination",
+    "note": "Now a plain <a> (was Link); href keeps the redirect."
+   },
+   {
+    "id": "CONTROL-E16A93B038A0",
+    "it": "CONTROL-E16A93B038A0 the phone sign-up form opens in place of the choices and its Back control brings the choices back",
+    "note": "Real PhoneAuth rendered; its Back button invokes the form's onBack."
+   },
+   {
+    "id": "CONTROL-64F6D0A181CB",
+    "it": "CONTROL-64F6D0A181CB Continue with phone opens the phone sign-up, and its Back returns focus to that button",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-86A8B5905D82",
+    "it": "CONTROL-86A8B5905D82 Continue with email swaps the choices for the name, email and password form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0EBAC7C4D62C",
+    "it": "CONTROL-0EBAC7C4D62C Continue without email opens the phone sign-up and Back returns focus to it, not the phone button",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6A16625C3448",
+    "it": "CONTROL-6A16625C3448 CONTROL-0B2F397BA1FE Create account submits the form, shows the pending state, and sends the new family to onboarding",
+    "note": "Also: validation errors shown per field, and a refused signup toasts and stays usable (separate its)."
+   },
+   {
+    "id": "CONTROL-95558D9B7672",
+    "it": "CONTROL-95558D9B7672 the Your name field is what becomes the account full name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AF52E1DE7367",
+    "it": "CONTROL-AF52E1DE7367 the Email field is the sign-in address, normalised before it is sent",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5AD3B5FC5D7C",
+    "it": "CONTROL-5AD3B5FC5D7C the Password field is a new-password input whose value is sent untrimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0B2F397BA1FE",
+    "it": "CONTROL-6A16625C3448 CONTROL-0B2F397BA1FE Create account submits the form, shows the pending state, and sends the new family to onboarding",
+    "note": "Asserted type=submit, inside the form, loading/disabled while pending."
+   },
+   {
+    "id": "CONTROL-2632817B34FE",
+    "it": "CONTROL-2632817B34FE the Sign in link under the form leads to login and keeps the selected plan",
+    "note": "Now a plain <a> (was Link)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/notifications-module.tsx",
+  "test": "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4BAECBEA4551",
+    "it": "the error state shows the failure and its \"Try again\" re-reads the list onto the screen",
+    "note": "ErrorState now renders inline under the header (line 203). Real ErrorState used; its Try again button calls refresh and the list replaces the error."
+   },
+   {
+    "id": "CONTROL-87A94199CDD2",
+    "it": "\"Mark all read\" marks every one of the reader's unread notices read and the screen stops offering it",
+    "note": "All four unread rows written is_read=true; button disappears and the header line changes to 'You're all caught up.'"
+   },
+   {
+    "id": "CONTROL-98FA549C517A",
+    "it": "\"Needs you now\" lists the notices that interrupt, above the quiet ones",
+    "note": "Section holds the 'now' rows only and sits above Also today."
+   },
+   {
+    "id": "CONTROL-2291893F2E5D",
+    "it": "\"Also today\" lists the digest notices under the hint that they are in the brief, not the bell",
+    "note": "Digest rows and the hint subheading."
+   },
+   {
+    "id": "CONTROL-0AD83785464E",
+    "it": "the row link goes to the place the notice is about and marks an unread notice read",
+    "note": "href /dashboard/chores, accessible name 'Open: <title>', mark-read written and screen re-read. Companion it covers read-row no-write and fallback rows not being links."
+   },
+   {
+    "id": "CONTROL-FE89E71ADB9E",
+    "it": "\"Mark done\" signs the chore off through the chores board's action, says it was submitted, and marks the notice read",
+    "note": "setChoreStatusAction(assignmentId,'submitted'); disabled-while-busy, 'done' wording and failure covered in the following it."
+   },
+   {
+    "id": "CONTROL-13707991EDC3",
+    "it": "\"Approve\" records an approval on the request the notice names and marks the notice read",
+    "note": "decideApproval({id: uuid parsed from composite related_id, decision:'approved'})."
+   },
+   {
+    "id": "CONTROL-CB0D79016D7F",
+    "it": "\"Decline\" records a rejection, and a refused decision is said and leaves the notice unread",
+    "note": "decideApproval(... 'rejected'); refusal and thrown error toasts."
+   },
+   {
+    "id": "CONTROL-403FC90B0F74",
+    "it": "the bin dismisses the notice through the server action and the notice leaves the screen",
+    "note": "dismissNotificationAction({id}); the notice disappears after the re-read. No confirm: it is a dismissal of a notice (the row is kept, the item it refers to is untouched), not a record delete, so not treated as destructive. Refusal/throw covered in the next it."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/member-row-actions.tsx",
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-676A3A125D62",
+    "it": "CONTROL-676A3A125D62 the Row actions button is named and toggles the menu open and shut",
+    "note": "Now line 55; aria-label 'Row actions' asserted, click opens and a second click closes the menu."
+   },
+   {
+    "id": "CONTROL-78109F6C667F",
+    "it": "CONTROL-78109F6C667F a click on the backdrop behind the open menu closes it, and so does Escape",
+    "note": "Now line 63 (aria-hidden backdrop). Click closes the menu without removing anything; Escape via the real useDismissOnEscape closes it too."
+   },
+   {
+    "id": "CONTROL-EE8BEE933EA7",
+    "it": "CONTROL-EE8BEE933EA7 Edit member closes the menu and opens the edit dialog filled with the member as they are",
+    "note": "Now line 65."
+   },
+   {
+    "id": "CONTROL-56AA610E2884",
+    "it": "CONTROL-56AA610E2884 the dialog is titled Edit member and its own close dismisses it without saving",
+    "note": "Now line 76; Modal onClose invoked, dialog gone, nothing saved."
+   },
+   {
+    "id": "CONTROL-69A31C3B1F08",
+    "it": "CONTROL-69A31C3B1F08 the Name field is labelled, named display_name, holds the current name, and a blank name is refused before any save",
+    "note": "Now line 79; located by label 'Name', name=display_name, blank refused with 'Name is required', non-default name 'Augusta Ada King' saved."
+   },
+   {
+    "id": "CONTROL-8FB91E20D924",
+    "it": "CONTROL-8FB91E20D924 the Role select is labelled, named role, offers every role by its translated label, and the picked role is saved",
+    "note": "Now line 83; options come from ROLE_ORDER with translated trustRole.* labels; non-default 'teen' saved."
+   },
+   {
+    "id": "CONTROL-258490F36582",
+    "it": "CONTROL-258490F36582 Cancel is a plain button that closes the dialog without saving",
+    "note": "Now line 89; type=button asserted."
+   }
+  ]
+ }
+]

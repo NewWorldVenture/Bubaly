@@ -1,0 +1,85 @@
+{
+ "file": "components/modules/behavior-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0EA2A8E63CFE",
+   "desc": "ErrorState at line 106",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('behaviorModule.couldNotLoadBehaviorLogs')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-BFE01DB67751",
+   "desc": "Select at line 114",
+   "then": "        <div className=\"flex items-center gap-2\">\n          {members.length > 0 && (\n            <Select value={memberFilter} onChange={(e) => setMemberFilter(e.target.value)} className=\"h-9\">\n              <option value=\"all\">{tr('behavior.allKids')}</option>\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-0579FDE0D36B",
+   "desc": "Link at line 120",
+   "then": "          )}\n          <AiInsight kind=\"behavior\" iconOnly />\n          <Link href=\"/dashboard/independence\"\n            className=\"inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated\">\n            <Award className=\"h-4 w-4\" /> {tr('behavior.independence')}\n          </Link>"
+  },
+  {
+   "id": "CONTROL-8840C4EE2393",
+   "desc": "Button at line 124",
+   "then": "            <Award className=\"h-4 w-4\" /> {tr('behavior.independence')}\n          </Link>\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {tr('behavior.logBehavior')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-C06EE9440D21",
+   "desc": "Button at line 132",
+   "then": "        <div className=\"flex items-center justify-between gap-3\">\n          <p className=\"flex items-center gap-2 text-sm font-semibold\"><Sparkles className=\"h-4 w-4 text-brand-text\" /> {tr('behavior.aiParentingInsight')}</p>\n          <Button variant=\"secondary\" onClick={getInsight} loading={ai?.loading}>{tr('behavior.generate')}</Button>\n        </div>\n        {ai && !ai.loading && (\n          <div className=\"mt-3 space-y-2 text-sm\">"
+  },
+  {
+   "id": "CONTROL-D932E3FFCAB1",
+   "desc": "button at line 213",
+   "then": "                <p className=\"mt-0.5 text-[11px] text-muted\">{fmtDate(l.occurred_at)}</p>\n              </div>\n              <button onClick={() => remove(l.id)} className=\"text-muted hover:text-danger\" aria-label={tr('behavior.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n            </div>\n          );\n        })}"
+  },
+  {
+   "id": "CONTROL-A53A0BE0616E",
+   "desc": "Modal at line 220",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit behavior' : 'Log behavior'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('behavior.child')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-B07DDCD6E9C5",
+   "desc": "form at line 221",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit behavior' : 'Log behavior'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={tr('behavior.child')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}>"
+  },
+  {
+   "id": "CONTROL-F99E9A3CDF76",
+   "desc": "Select at line 224",
+   "then": "            <Field label={tr('behavior.child')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}>\n                  <option value=\"\">{tr('behavior.select')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-1DF025D50D46",
+   "desc": "Select at line 232",
+   "then": "            <Field label={tr('behavior.kind')}>\n              {(id) => (\n                <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>\n                  {BEHAVIOR_KINDS.map((k) => <option key={k} value={k}>{kindMeta(k).label}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-2A5413B5558B",
+   "desc": "Select at line 239",
+   "then": "            <Field label={tr('behavior.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>\n                  {BEHAVIOR_CATEGORIES.map((c) => <option key={c} value={c} className=\"capitalize\">{c}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-A8B93220FFAD",
+   "desc": "Input at line 245",
+   "then": "            </Field>\n            <Field label={tr('behavior.pointsOptional')}>\n              {(id) => <Input id={id} type=\"number\" value={form.points} onChange={(e) => setForm({ ...form, points: e.target.value })} />}\n            </Field>\n            <Field label={tr('behavior.when')}>\n              {(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}"
+  },
+  {
+   "id": "CONTROL-9D54D0F8C83A",
+   "desc": "Input at line 248",
+   "then": "            </Field>\n            <Field label={tr('behavior.when')}>\n              {(id) => <Input id={id} type=\"datetime-local\" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />}\n            </Field>\n            <Field label={tr('behavior.note')}>\n              {(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={tr('behavior.whatHappened')} />}"
+  },
+  {
+   "id": "CONTROL-C160290A06E1",
+   "desc": "Textarea at line 251",
+   "then": "            </Field>\n            <Field label={tr('behavior.note')}>\n              {(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={tr('behavior.whatHappened')} />}\n            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('behavior.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-68CC7EEEF38B",
+   "desc": "Button at line 254",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('behavior.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Log it'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-2F9EC0F067C0",
+   "desc": "Button at line 255",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{tr('behavior.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Log it'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

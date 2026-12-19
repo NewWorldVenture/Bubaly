@@ -1,0 +1,45 @@
+[
+ {
+  "component": "components/dashboard/home-outcome-card.tsx",
+  "test": "tests/the-home-outcome-card-shows-how-ready-the-week-is-links-the-next-steps-and-suggests-dinners.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F015EB03B92C",
+    "it": "CONTROL-F015EB03B92C each next-step link is named by its step and opens the page where that step gets done, unfinished first and at most four",
+    "note": "Still at line 39. Locates the four step links by accessible name, asserts each href (meals, grocery, chores, calendar) and that the route page exists, that the fifth step is dropped, translated labels replace legacy text, and done steps are struck through with no chevron."
+   },
+   {
+    "id": "CONTROL-2A143FFBBC88",
+    "it": "CONTROL-2A143FFBBC88 the Plan meals link in the dinner panel opens the meal planner beside the listed dinners",
+    "note": "Still at line 59. Locates the single 'Plan meals' link by name, asserts href /dashboard/meals and that the route exists, plus the listed dinners and prep times; a separate it asserts the panel and link are hidden when there are no dinner ideas."
+   }
+  ]
+ },
+ {
+  "component": "components/app/sidebar-account.tsx",
+  "test": "tests/the-sidebar-account-card-shows-who-is-signed-in-links-to-their-profile-and-switches-dark-and-light-theme.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A4B5DE1098C8",
+    "it": "CONTROL-A4B5DE1098C8 the View Profile link is one named link to the profile page under the signed-in member",
+    "note": "Sole <a>, accessible name 'View Profile', href /dashboard/profile (route exists), no nested button; also checked for super admin."
+   },
+   {
+    "id": "CONTROL-A94ACC20854E",
+    "it": "CONTROL-A94ACC20854E the theme switch Light button stores and applies light, and the pressed state moves to Light",
+    "note": "Real ThemeSwitch+useTheme: Light click stores 'light', sets <html> class/colorScheme, aria-pressed moves; Dark direction covered by 'CONTROL-A94ACC20854E the theme switch Dark button stores and applies dark over a stored light choice'."
+   }
+  ]
+ },
+ {
+  "component": "components/dashboard/insight-hero.tsx",
+  "test": "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FF7CDF8E0F1F",
+    "it": "CONTROL-FF7CDF8E0F1F the CTA is one link named for the insight kind that deep-links to where the insight is handled",
+    "note": "Now at line 68; only the hover class changed. CTA labels in META are hard-coded English (recorded as a defect, not fixed: pure i18n)."
+   }
+  ]
+ }
+]

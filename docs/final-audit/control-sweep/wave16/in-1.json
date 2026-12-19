@@ -1,0 +1,40 @@
+{
+ "file": "components/family/invite-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7CA37318B0DE",
+   "desc": "form at line 124",
+   "then": "\n  return (\n    <form onSubmit={onSubmit} className=\"space-y-4\">\n      <div>\n        <p className=\"mb-1.5 text-sm font-medium\">{t('inviteForm.whoAreYouInviting')}</p>\n        <div className=\"grid gap-2 sm:grid-cols-2\">"
+  },
+  {
+   "id": "CONTROL-AFAE79933BC3",
+   "desc": "button at line 129",
+   "then": "        <div className=\"grid gap-2 sm:grid-cols-2\">\n          {INVITE_PRESETS.map((p) => (\n            <button\n              key={p.key}\n              type=\"button\"\n              onClick={() => setRole(p.role)}"
+  },
+  {
+   "id": "CONTROL-ED4ABBAC90ED",
+   "desc": "Input at line 147",
+   "then": "\n      <Field label={t('settings.emailAddress')} required>\n        {(id) => <Input id={id} name=\"email\" type=\"email\" placeholder=\"person@example.com\" autoFocus />}\n      </Field>\n\n      <Field label={t('settings.role')} hint={preset ? t(preset.noteKey) : undefined}>"
+  },
+  {
+   "id": "CONTROL-6727E60D0675",
+   "desc": "Select at line 152",
+   "then": "      <Field label={t('settings.role')} hint={preset ? t(preset.noteKey) : undefined}>\n        {(id) => (\n          <Select id={id} name=\"role\" value={role} onChange={(e) => setRole(e.target.value as MemberRole)}>\n            {INVITABLE_ROLES.map((r) => <option key={r} value={r}>{t(`trustRole.${r}`)}</option>)}\n          </Select>\n        )}"
+  },
+  {
+   "id": "CONTROL-DE9196CF89F1",
+   "desc": "Link at line 161",
+   "then": "      <p className=\"flex items-center gap-1.5 rounded-xl border border-border/60 bg-surface/20 p-3 text-[11px] text-muted\">\n        {t('inviteForm.timeLimitedAccessIsGranted')}\n        <Link href=\"/dashboard/trust\" className=\"inline-flex items-center gap-0.5 font-semibold text-brand-text hover:underline\">\n          {t('inviteForm.accessSharing')} <ArrowRight className=\"h-3 w-3\" />\n        </Link>\n      </p>"
+  },
+  {
+   "id": "CONTROL-17DC02BF9B18",
+   "desc": "Button at line 167",
+   "then": "\n      <div className=\"flex justify-end gap-2 pt-2\">\n        <Button type=\"button\" variant=\"ghost\" onClick={onCancel}>{t('settings.cancel')}</Button>\n        <Button type=\"submit\" loading={loading}><Mail className=\"h-4 w-4\" /> {t('settings.sendInvite')}</Button>\n      </div>\n    </form>"
+  },
+  {
+   "id": "CONTROL-76C06B9C5B6F",
+   "desc": "Button at line 168",
+   "then": "      <div className=\"flex justify-end gap-2 pt-2\">\n        <Button type=\"button\" variant=\"ghost\" onClick={onCancel}>{t('settings.cancel')}</Button>\n        <Button type=\"submit\" loading={loading}><Mail className=\"h-4 w-4\" /> {t('settings.sendInvite')}</Button>\n      </div>\n    </form>\n  );"
+  }
+ ]
+}

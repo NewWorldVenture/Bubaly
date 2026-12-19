@@ -1,0 +1,594 @@
+[
+ {
+  "component": "components/modules/recipes-module.tsx",
+  "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-3A7E2D9BAB80",
+    "it": "CONTROL-3A7E2D9BAB80 a failed read shows the load error, and its retry reads the recipes again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C6B72D6F4C09",
+    "it": "CONTROL-C6B72D6F4C09 the search box narrows the list by name, description, cuisine or tag",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D7B40D873503",
+    "it": "CONTROL-D7B40D873503 the named Clear search button empties the search and brings every recipe back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-62EBF681785D",
+    "it": "CONTROL-62EBF681785D the Tonight? button opens the what-can-we-make-tonight dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E84B387FEA0B",
+    "it": "CONTROL-E84B387FEA0B the Vote link goes to the meal vote page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7C4C86D67BF0",
+    "it": "CONTROL-7C4C86D67BF0 the Discover link goes to the recipe discovery page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0F5026952AEF",
+    "it": "CONTROL-0F5026952AEF the Add Recipe button opens an empty new-recipe form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C4FAEAD2732D",
+    "it": "CONTROL-C4FAEAD2732D the tabs show all recipes, only favourites, or the recently made newest first",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D02C2FE8DE42",
+    "it": "CONTROL-D02C2FE8DE42 the named category filter shows only the chosen category",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-43BAF8529275",
+    "it": "CONTROL-43BAF8529275 a family with no recipes is offered Add First Recipe, which opens the new-recipe form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B3616AAE845A",
+    "it": "CONTROL-B3616AAE845A clicking a recipe card, or its title button, opens that recipe",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6D870B5EBC5F",
+    "it": "CONTROL-6D870B5EBC5F the card heart is a named toggle that saves the favourite without opening the recipe",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CFDE0EF2FB0C",
+    "it": "CONTROL-CFDE0EF2FB0C the named Edit button swaps the detail dialog for the recipe filled into the edit form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CFFEC35313B1",
+    "it": "CONTROL-CFFEC35313B1 the named Delete button asks first, then deletes the recipe and closes the dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2CCCA180B5CA",
+    "it": "CONTROL-2CCCA180B5CA the minus button lowers the servings and scales the ingredients, never below one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-615391F72BC8",
+    "it": "CONTROL-615391F72BC8 the plus button raises the servings and scales the ingredients",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FF8329575011",
+    "it": "CONTROL-FF8329575011 Add to Grocery List sends the scaled ingredients to the family list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8130EBF7A6B6",
+    "it": "CONTROL-8130EBF7A6B6 each AI remix button saves a variant, closes the dialog and re-reads the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-712F7C79BCBA",
+    "it": "CONTROL-712F7C79BCBA CONTROL-AEE115ADC5A8 View original opens the recipe source in a new tab, and only a web address",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AEE115ADC5A8",
+    "it": "CONTROL-712F7C79BCBA CONTROL-AEE115ADC5A8 View original opens the recipe source in a new tab, and only a web address",
+    "note": "The ExternalLink icon inside the View original link; covered with that link."
+   },
+   {
+    "id": "CONTROL-9A162F80500F",
+    "it": "CONTROL-9A162F80500F Made it today adds one cook to the live count and says so",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D9CCB2702839",
+    "it": "CONTROL-ED74434909C4 CONTROL-D9CCB2702839 the form dialog is titled New recipe or Edit recipe, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-34D2CCCA6D38",
+    "it": "CONTROL-34D2CCCA6D38 a family with no list is asked to name one, and closing the prompt creates nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E5E983178F3E",
+    "it": "CONTROL-E5E983178F3E the list name field names the new list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6AD69EA85D70",
+    "it": "CONTROL-6AD69EA85D70 Cancel closes the prompt without creating a list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-453EB2B68DAF",
+    "it": "CONTROL-453EB2B68DAF Create & add is a submit button, disabled for a blank name and busy while it adds",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6F05CEC91994",
+    "it": "CONTROL-6F05CEC91994 closing the tonight dialog closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2DDB25E1C5EE",
+    "it": "CONTROL-2DDB25E1C5EE the tonight field sends what the family has to the suggester",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FD90C09E5634",
+    "it": "CONTROL-FD90C09E5634 Suggest dinner is busy while it thinks, then lists the picks with their reasons",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DE2341830C20",
+    "it": "CONTROL-DE2341830C20 choosing a pick closes the tonight dialog and opens that recipe",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ED74434909C4",
+    "it": "CONTROL-ED74434909C4 CONTROL-D9CCB2702839 the form dialog is titled New recipe or Edit recipe, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-503D99A5DCD1",
+    "it": "CONTROL-503D99A5DCD1 CONTROL-D9CCB2702839 submitting a new recipe saves it to the family, closes the form and lists it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AFF2C7388349",
+    "it": "CONTROL-AFF2C7388349 the required Recipe name field is the saved name",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07803EC2444C",
+    "it": "CONTROL-07803EC2444C the Description field is saved as the description",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FBDFF942361D",
+    "it": "CONTROL-FBDFF942361D the Category select defaults to dinner and saves the chosen category",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2C926B77B72D",
+    "it": "CONTROL-2C926B77B72D the Difficulty select defaults to medium and saves the chosen difficulty",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8C37153431F0",
+    "it": "CONTROL-8C37153431F0 the Servings field is a number of at least one, saved as a number",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-952A4B2B9EE0",
+    "it": "CONTROL-952A4B2B9EE0 the Prep time field saves minutes, or nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-043C612D4B04",
+    "it": "CONTROL-043C612D4B04 the Cook time field saves minutes, or nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4E55F33F0393",
+    "it": "CONTROL-4E55F33F0393 the Cuisine field is saved as the cuisine",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7F9B275E79C6",
+    "it": "CONTROL-7F9B275E79C6 the Photo URL field is a URL field saved as the photo",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2EC1C988D54F",
+    "it": "CONTROL-2EC1C988D54F the Ingredients heading names the group of ingredient rows",
+    "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+   },
+   {
+    "id": "CONTROL-341F9F14819E",
+    "it": "CONTROL-341F9F14819E Add ingredient adds another empty ingredient row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-401FAC6F466D",
+    "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-77CCA63C9796",
+    "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-35B683DE5FEC",
+    "it": "CONTROL-401FAC6F466D CONTROL-77CCA63C9796 CONTROL-35B683DE5FEC the quantity, unit and name fields of an ingredient row are saved, and a row with no name is dropped",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D87DBBFCEB54",
+    "it": "CONTROL-D87DBBFCEB54 the named Remove button takes out that ingredient row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-97E4C2189790",
+    "it": "CONTROL-97E4C2189790 the Instructions heading names the group of steps",
+    "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+   },
+   {
+    "id": "CONTROL-9E4E9F57E7EF",
+    "it": "CONTROL-9E4E9F57E7EF Add step adds the next numbered step",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FEBBD38BF539",
+    "it": "CONTROL-FEBBD38BF539 a step field is saved as that step, and an empty step is dropped",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DF746F946A07",
+    "it": "CONTROL-DF746F946A07 the named Remove button takes out a step and renumbers the rest",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-41A38AA30EE6",
+    "it": "CONTROL-41A38AA30EE6 the Dietary flags heading names the group of flag buttons",
+    "note": "Now a <span> naming a role=group via labelledGroup; asserted."
+   },
+   {
+    "id": "CONTROL-E5FF4C394762",
+    "it": "CONTROL-E5FF4C394762 the Notes field is saved as the notes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0B565BDDBF84",
+    "it": "CONTROL-0B565BDDBF84 the Source URL field is a URL field saved as the source",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FE1B75468ACE",
+    "it": "CONTROL-FE1B75468ACE Cancel closes the form without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-71FD1FF30CCF",
+    "it": "CONTROL-71FD1FF30CCF the submit button reads Add Recipe for a new recipe and Save Recipe for an edit, and submits",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/declutter-module.tsx",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5906DC1417A4",
+    "it": "CONTROL-5906DC1417A4 a failed read shows the error with a Try again that re-reads all three lists",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4D7F65324E8E",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F08ED53E3789",
+    "it": "CONTROL-F08ED53E3789 Skip, named for its mission, marks it skipped; a refused skip is reported, not called done",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5EE73F7CC308",
+    "it": "CONTROL-5EE73F7CC308 CONTROL-D573AA1F7EBF Edit, named for its mission, opens the mission form filled in and saves the change to that mission",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5B17D6741BE3",
+    "it": "CONTROL-5B17D6741BE3 Delete, named for its mission, removes it after a confirm and drops it from the list; a declined confirm keeps it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5DC4D48D6FBC",
+    "it": "CONTROL-5DC4D48D6FBC Reopen on a finished mission puts it back on the list as planned",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC3C5184D344",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F14F4DB7D823",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0F1DE6210615",
+    "it": "CONTROL-0F1DE6210615 Plan this week inserts one planned mission per zone that needs one, shows them, and toasts",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-43C5A3AB1026",
+    "it": "CONTROL-43C5A3AB1026 CONTROL-AB8ECA7F473E the archived toggle shows the archived zone, whose Restore makes it active again",
+    "note": "Works, but its label 'Show/Hide archived' is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-34C8F3CF0D02",
+    "it": "CONTROL-0F1DE6210615 CONTROL-34C8F3CF0D02 with no zones, Plan this week is disabled and Add a zone opens the zone form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5EE1F1A3B879",
+    "it": "CONTROL-5EE1F1A3B879 CONTROL-3A435347FBD4 Less and More cluttered move the zone score by one, and never past 5",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3A435347FBD4",
+    "it": "CONTROL-5EE1F1A3B879 CONTROL-3A435347FBD4 Less and More cluttered move the zone score by one, and never past 5",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C49E24E0DE74",
+    "it": "CONTROL-C49E24E0DE74 a zone template chip opens a new mission for that zone with the template filled in",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-178A7B9DF091",
+    "it": "CONTROL-178A7B9DF091 Mark reset, named for its zone, sets the score to tidy and stamps the reset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7DC568B0D334",
+    "it": "CONTROL-7DC568B0D334 Edit, named for its zone, opens the zone form filled in and updates that zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-37BAE2BA725C",
+    "it": "CONTROL-37BAE2BA725C Archive, named for its zone, deactivates it and says so",
+    "note": "Works, but the toast '<name> archived' is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-AB8ECA7F473E",
+    "it": "CONTROL-43C5A3AB1026 CONTROL-AB8ECA7F473E the archived toggle shows the archived zone, whose Restore makes it active again",
+    "note": "Works, but the toast '<name> restored' is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-59A73ADFEF44",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F196E58957F3",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D573AA1F7EBF",
+    "it": "CONTROL-5EE73F7CC308 CONTROL-D573AA1F7EBF Edit, named for its mission, opens the mission form filled in and saves the change to that mission",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E273AB32BBDE",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8D39319835C3",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-09185A0E0037",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1BFD5F4C7FF3",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8EC8B01419AD",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E30225C241E",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A5A3B9B4BCB4",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-274B54BED6F1",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F7C1E0E0FD40",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9A824F5D2938",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B9E0DA16338E",
+    "it": "CONTROL-B9E0DA16338E Cancel on the zone form closes it without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9F6521A3FCE5",
+    "it": "CONTROL-F14F4DB7D823 CONTROL-F196E58957F3 CONTROL-09185A0E0037 CONTROL-1BFD5F4C7FF3 CONTROL-8EC8B01419AD CONTROL-6E30225C241E CONTROL-A5A3B9B4BCB4 CONTROL-274B54BED6F1 CONTROL-F7C1E0E0FD40 CONTROL-9A824F5D2938 CONTROL-9F6521A3FCE5 + Zone opens the add-zone form; its fields and the picked clutter score become a new active zone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-26FB9E7F3EC1",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4B0CFFD4E184",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1547F7CA4E95",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-728AFA154F83",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0E8C6C6ED391",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2EF46683C217",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6D1145974258",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-510BBB00D77B",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": "Works (assignee saved), but the field label 'Who' is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-693C3940452D",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6B90FF596BAE",
+    "it": "CONTROL-6B90FF596BAE Cancel on the mission form closes it without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-70DB1454BFA0",
+    "it": "CONTROL-59A73ADFEF44 CONTROL-26FB9E7F3EC1 CONTROL-4B0CFFD4E184 CONTROL-1547F7CA4E95 CONTROL-728AFA154F83 CONTROL-0E8C6C6ED391 CONTROL-2EF46683C217 CONTROL-6D1145974258 CONTROL-510BBB00D77B CONTROL-693C3940452D CONTROL-70DB1454BFA0 + Mission opens a new-mission form whose fields become one planned mission, with minutes held to 60",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-98DF5AFD9BE2",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-62796A88661F",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1E9C8100202A",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": "Works; the points line ('N points', bonus sentence) is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-8E21F3170547",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-277FF84428E0",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8CC25C084A64",
+    "it": "CONTROL-8CC25C084A64 Cancel on the finish form closes it without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B7E9EF45A024",
+    "it": "CONTROL-4D7F65324E8E CONTROL-E273AB32BBDE CONTROL-98DF5AFD9BE2 CONTROL-62796A88661F CONTROL-1E9C8100202A CONTROL-8E21F3170547 CONTROL-277FF84428E0 CONTROL-B7E9EF45A024 Done opens the finish form, which marks the mission done, logs its session and toasts the points",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4F426BEDCEF8",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-27B55EFB1CB8",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BC934243447D",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6D5493D75FF9",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C48B930491A1",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E65B3C84075",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": "Works (member saved), but the field label 'Who' is hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-A2F8C371DD6C",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B20DC72728A1",
+    "it": "CONTROL-B20DC72728A1 Cancel on the session form closes it without logging",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-17B91DDDC468",
+    "it": "CONTROL-EC3C5184D344 CONTROL-8D39319835C3 CONTROL-4F426BEDCEF8 CONTROL-27B55EFB1CB8 CONTROL-BC934243447D CONTROL-6D5493D75FF9 CONTROL-C48B930491A1 CONTROL-6E65B3C84075 CONTROL-A2F8C371DD6C CONTROL-17B91DDDC468 Log a session opens the session form, whose fields become one logged session",
+    "note": ""
+   }
+  ]
+ }
+]

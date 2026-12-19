@@ -1,0 +1,25 @@
+{
+ "file": "components/meals/fridge-chef.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-91A15D0AB6BF",
+   "desc": "input at line 121",
+   "then": "          Snap a photo of your fridge or pantry. Bubaly spots what you have, suggests dinners that fit your family&apos;s allergies, and adds anything missing to your grocery list.\n        </p>\n        <input\n          ref={fileRef}\n          type=\"file\"\n          accept=\"image/*\""
+  },
+  {
+   "id": "CONTROL-954335CE479F",
+   "desc": "Button at line 129",
+   "then": "          onChange={(e) => onFile(e.target.files?.[0] ?? null)}\n        />\n        <Button className=\"mt-4 w-full sm:w-auto\" onClick={() => fileRef.current?.click()} disabled={scanning}>\n          <Camera className=\"h-4 w-4\" /> {scanning ? 'Reading your photo\u2026' : preview ? 'Try another photo' : 'Snap your fridge'}\n        </Button>\n"
+  },
+  {
+   "id": "CONTROL-CD24D19B8A2C",
+   "desc": "Button at line 183",
+   "then": "\n              <div className=\"mt-auto space-y-2 pt-4\">\n                <Button\n                  className={cn('w-full', planned.has(i) && 'pointer-events-none opacity-70')}\n                  onClick={() => planForDinner(recipe, i)}\n                  disabled={planningIndex !== null}"
+  },
+  {
+   "id": "CONTROL-A839F9B9DB0B",
+   "desc": "Button at line 193",
+   "then": "                </Button>\n                {recipe.need.length > 0 ? (\n                  <Button\n                    variant=\"secondary\"\n                    className={cn('w-full', added.has(i) && 'pointer-events-none opacity-70')}\n                    onClick={() => addToGrocery(recipe, i)}"
+  }
+ ]
+}

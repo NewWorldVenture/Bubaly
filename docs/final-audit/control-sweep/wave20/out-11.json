@@ -1,0 +1,58 @@
+{
+ "file": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx",
+ "test": "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9C4F0B3D2C16",
+   "status": "covered",
+   "it": "CONTROL-9C4F0B3D2C16 the Activate button opens a draft or closed survey to responses",
+   "note": "Shown for draft and closed; click calls setSurveyStatusAction(id,'active'); separate its cover the pending spinner/disabled state and that a refusal propagates to the error boundary."
+  },
+  {
+   "id": "CONTROL-A82CBEC8FD3E",
+   "status": "covered",
+   "it": "CONTROL-A82CBEC8FD3E the Close button stops an active survey taking responses",
+   "note": "Only for active; calls setSurveyStatusAction(id,'closed'); disabled while pending."
+  },
+  {
+   "id": "CONTROL-9A4A7BD1B2D0",
+   "status": "covered",
+   "it": "CONTROL-9A4A7BD1B2D0 the Back to draft button returns an active or closed survey to draft",
+   "note": "Absent on draft; calls setSurveyStatusAction(id,'draft') from active and closed; disabled while pending."
+  },
+  {
+   "id": "CONTROL-699D8A885113",
+   "status": "defect",
+   "it": "CONTROL-699D8A885113 the Copy share link button copies the public link and says Copied for a moment",
+   "note": "Copies publicUrl and shows Copied for 1.5s, but a clipboard failure is swallowed silently and both labels are hard-coded English."
+  },
+  {
+   "id": "CONTROL-90179AA3E3E3",
+   "status": "covered",
+   "it": "CONTROL-90179AA3E3E3 the Delete button asks first and deletes the survey only when the admin agrees",
+   "note": "Asks with the translated confirm text; cancel deletes nothing; agree calls deleteSurveyAction(id); disabled while pending."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Copy share link swallows a clipboard failure: the admin clicks, nothing is copied, and the screen says nothing.",
+   "evidence": "survey-controls.tsx copy(): `try { await navigator.clipboard.writeText(publicUrl); ... } catch { /* ignore */ }`"
+  },
+  {
+   "summary": "The Copy share link / Copied labels are hard-coded English, not translated.",
+   "evidence": "survey-controls.tsx: `{copied ? 'Copied' : 'Copy share link'}`"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Copy share link now shows a translated alert when the clipboard refuses, instead of failing silently",
+   "commit": "07be3876d"
+  },
+  {
+   "summary": "Copy share link / Copied labels translated (new keys in all 7 catalogues)",
+   "commit": "07be3876d"
+  }
+ ]
+}

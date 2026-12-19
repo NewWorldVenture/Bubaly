@@ -1,0 +1,260 @@
+[
+ {
+  "component": "components/modules/health-visits-module.tsx",
+  "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2E3E9E393AA9",
+    "it": "CONTROL-2E3E9E393AA9 the member filter narrows the list to one member and Everyone brings the rest back",
+    "note": "Filter select located by its aria-label; three members, two different narrowings and back to Everyone."
+   },
+   {
+    "id": "CONTROL-BFE18889811A",
+    "it": "CONTROL-BFE18889811A the Add visit button opens an empty form dated today in the family's zone",
+    "note": "Opens the dialog blank; default date proven to be the family zone day (Pacific/Kiritimati) not the device day. Now rendered only for a manager (parent/adult); a teen gets no button (separate it)."
+   },
+   {
+    "id": "CONTROL-B996B1C54A80",
+    "it": "CONTROL-B996B1C54A80 a failed read shows the error with a retry that re-reads the visits",
+    "note": "ErrorState rendered with its retry button; retry re-reads health_visits and the list recovers."
+   },
+   {
+    "id": "CONTROL-0911064291D5",
+    "it": "CONTROL-0911064291D5 the edit button opens that visit's details, and saving writes the change to that visit only",
+    "note": "Edit button located inside the visit card by aria-label; every field prefilled; update hits only that row. Accessible name is the generic \"Edit\" (does not name the visit)."
+   },
+   {
+    "id": "CONTROL-F657C9C0687E",
+    "it": "CONTROL-F657C9C0687E closing the dialog dismisses the form without writing, and reopening starts blank",
+    "note": "Modal's own onClose invoked; dialog gone, nothing written, reopening is blank."
+   },
+   {
+    "id": "CONTROL-081C4FC7EB7D",
+    "it": "CONTROL-081C4FC7EB7D the Type picker offers every kind and the one picked is saved",
+    "note": "Field located by label \"Type\"; controlled select with no name attribute; non-default kind urgent_care saved. Hidden when lockKind (dental page), separate it. Option labels are English literals from lib/health/visits.ts."
+   },
+   {
+    "id": "CONTROL-D7E562DB666B",
+    "it": "CONTROL-D7E562DB666B the Family member picker lists the household and saves the member picked",
+    "note": "Field located by label; controlled, no name attribute; non-default member saved."
+   },
+   {
+    "id": "CONTROL-C99FD5C8F10B",
+    "it": "CONTROL-C99FD5C8F10B the Title field is required and what is typed is the saved title",
+    "note": "Title input located by label; required; controlled, no name attribute."
+   },
+   {
+    "id": "CONTROL-6BAA7374A89B",
+    "it": "CONTROL-6BAA7374A89B the Date field is a date input and the day picked is the saved visit date",
+    "note": "Date input located by label; non-default day saved as visit_date."
+   },
+   {
+    "id": "CONTROL-F2360A8BDF0C",
+    "it": "CONTROL-F2360A8BDF0C the Follow-up date field is a date input and the day picked is the saved follow-up",
+    "note": "Follow-up date input located by label; saved as follow_up_date."
+   },
+   {
+    "id": "CONTROL-E8F493D32846",
+    "it": "CONTROL-E8F493D32846 the Provider field saves the provider typed, trimmed",
+    "note": "Provider input located by label; saved trimmed."
+   },
+   {
+    "id": "CONTROL-2894C54F92E5",
+    "it": "CONTROL-2894C54F92E5 the Location field saves the place typed, trimmed",
+    "note": "Location input located by label; saved trimmed."
+   },
+   {
+    "id": "CONTROL-042006D29614",
+    "it": "CONTROL-042006D29614 the Reason field saves the reason typed, trimmed",
+    "note": "Reason input located by label; saved trimmed."
+   },
+   {
+    "id": "CONTROL-3E2C50D4BEE3",
+    "it": "CONTROL-3E2C50D4BEE3 the Outcome / notes box saves the notes typed, trimmed",
+    "note": "Outcome textarea located by label; saved trimmed."
+   },
+   {
+    "id": "CONTROL-B1E7DE54945C",
+    "it": "CONTROL-B1E7DE54945C the Cost field takes a non-negative amount to the cent and saves it in cents",
+    "note": "Cost input located by label; type/min/step asserted; 19.99 saved as 1999 cents."
+   },
+   {
+    "id": "CONTROL-F6B901E56013",
+    "it": "CONTROL-F6B901E56013 Cancel closes the dialog without saving what was typed",
+    "note": "Cancel located in the form, type=button; closes without writing."
+   },
+   {
+    "id": "CONTROL-64E2B2C81C6F",
+    "it": "CONTROL-64E2B2C81C6F the submit button is the form's submit, shows it is saving, and a second submit while it saves adds nothing",
+    "note": "Located as the form button with type=submit; disabled + loading while saving; a second submit while pending inserts nothing. Its label (\"Save\" / \"Add visit\") is a hard-coded English literal, see defects."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/contact-timeline-module.tsx",
+  "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9F2A668E57AE",
+    "it": "CONTROL-9F2A668E57AE says the history could not be loaded and its Try again refreshes the route",
+    "note": "ContactTimelineReadError; retry calls router.refresh once"
+   },
+   {
+    "id": "CONTROL-5B72021927B6",
+    "it": "CONTROL-5B72021927B6 the All contacts link goes back to the contacts list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4DD946B1A9FF",
+    "it": "CONTROL-4DD946B1A9FF the Log a touch button opens the composer, turns into Close, and closes it again",
+    "note": "minor a11y, not fixed: no aria-expanded"
+   },
+   {
+    "id": "CONTROL-45C7C605250F",
+    "it": "CONTROL-45C7C605250F the hidden contact field files the touch under the contact on screen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B5FF4D356959",
+    "it": "CONTROL-B5FF4D356959 each kind is a label a member can read, wrapping its own radio, with Visit chosen to start",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-552B2D363A99",
+    "it": "CONTROL-552B2D363A99 the kind radios are one group named kind, and the one picked is the kind logged",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AABC3DAA6ACD",
+    "it": "CONTROL-AABC3DAA6ACD the Date field starts on the family\u2019s today and the day picked is the day logged",
+    "note": "default is the family zone's day (LA 10 Oct while UTC is 11 Oct)"
+   },
+   {
+    "id": "CONTROL-92251B3E0A74",
+    "it": "CONTROL-92251B3E0A74 the gift amount field takes dollars and cents and sends the amount typed",
+    "note": "minor a11y, not fixed: named by placeholder only"
+   },
+   {
+    "id": "CONTROL-93A1A9B4E81D",
+    "it": "CONTROL-93A1A9B4E81D the optional note field sends the note typed",
+    "note": "minor a11y, not fixed: named by placeholder only"
+   },
+   {
+    "id": "CONTROL-36C7C2A5E4E7",
+    "it": "CONTROL-36C7C2A5E4E7 Log it is the form\u2019s submit button and is disabled while the log is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1C57610C1DAB",
+    "it": "CONTROL-1C57610C1DAB Delete entry asks first, naming the entry, then deletes that entry of this contact",
+    "note": "Also: decline, per-row pending, refusal shown, only logged entries have it. Already confirms via useConfirm. Row removal arrives by the action's revalidatePath."
+   },
+   {
+    "id": "CONTROL-6C5C31B9577C",
+    "it": "CONTROL-6C5C31B9577C each tone button redrafts in its own tone and shows that tone\u2019s message",
+    "note": "minor a11y, not fixed: selected tone is colour only (no aria-pressed)"
+   },
+   {
+    "id": "CONTROL-9E88FC3D4E21",
+    "it": "CONTROL-9E88FC3D4E21 Close draft puts the draft away and brings the draft button back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-18EE655FCA4D",
+    "it": "CONTROL-18EE655FCA4D a refused draft shows the reason with a Try again that asks again in the same tone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CD6623F73A08",
+    "it": "CONTROL-CD6623F73A08 Copy puts the drafted message on the clipboard and says Copied for a moment",
+    "note": "A blocked clipboard is swallowed silently (button just never says Copied); minor, not fixed, failure path not asserted."
+   },
+   {
+    "id": "CONTROL-245F42C331BE",
+    "it": "CONTROL-245F42C331BE Regenerate asks for a fresh draft in the tone showing and replaces the message",
+    "note": "Same uncaught-rejection path as the draft button; covered by the fix and its own regression it."
+   }
+  ]
+ },
+ {
+  "component": "components/meals/nutrition-view.tsx",
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7493F1865E5E",
+    "it": "CONTROL-7493F1865E5E a failed read shows the error with a retry that reads the logs again",
+    "note": "Retry button clicked; refresh re-reads nutrition_logs and the list appears."
+   },
+   {
+    "id": "CONTROL-BADD497F00D8",
+    "it": "CONTROL-BADD497F00D8 the header's Log food button opens the Log food dialog",
+    "note": "Now at line 77."
+   },
+   {
+    "id": "CONTROL-FB2B11901AAD",
+    "it": "CONTROL-FB2B11901AAD a member tab shows that member's entries and totals, and only active members have one",
+    "note": "Two members with different entries; both directions clicked. A second it covers the non-manager 'authored' view. The selected tab is marked by colour only (no aria-pressed): recorded as a minor a11y defect, not fixed."
+   },
+   {
+    "id": "CONTROL-33C3C0C08B72",
+    "it": "CONTROL-33C3C0C08B72 with nothing logged today, the empty state says so and its Log food button opens the dialog",
+    "note": "The second of the two Log food buttons (the empty state's) is clicked."
+   },
+   {
+    "id": "CONTROL-A6048CEC2A40",
+    "it": "CONTROL-A6048CEC2A40 removes that entry from the database, the list and the totals once confirmed",
+    "note": "Handler is now remove(l) and asks first (confirm.removeNamed). Two more its cover the declined question and a failed / filtered delete."
+   },
+   {
+    "id": "CONTROL-C0144BC78BE7",
+    "it": "CONTROL-C0144BC78BE7 opens for the member whose tab is shown and the family's today, and a logged entry appears in the list and the totals",
+    "note": "Now also passes today and onLogged; checked in America/Los_Angeles family time."
+   },
+   {
+    "id": "CONTROL-E10ED02250FC",
+    "it": "CONTROL-E10ED02250FC is titled Log food and goes away when the dialog itself is closed",
+    "note": "The Modal's own onClose is invoked."
+   },
+   {
+    "id": "CONTROL-10BF7181A67A",
+    "it": "CONTROL-10BF7181A67A submitting writes one entry with every field; a failure is reported and the dialog stays open with what was typed",
+    "note": "A second it covers the blank-item refusal."
+   },
+   {
+    "id": "CONTROL-277E2FB4BD62",
+    "it": "CONTROL-277E2FB4BD62 Food item is required, and what is typed is saved trimmed as the entry's name",
+    "note": "Controlled field without a name; located by label, proven by the saved column."
+   },
+   {
+    "id": "CONTROL-D4C1D9D9FFF5",
+    "it": "CONTROL-D4C1D9D9FFF5 Meal offers the four meals, and the entry is saved and listed under the one picked",
+    "note": "Meal names come from MEAL_META and are English in every locale (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-8D409330F4EF",
+    "it": "CONTROL-8D409330F4EF Calories is a number field, saved as a whole number and added to the day's calories",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-520D1E02243E",
+    "it": "CONTROL-520D1E02243E Protein takes tenths of a gram, saved as typed and added to the day's protein",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B2C7C3262F82",
+    "it": "CONTROL-B2C7C3262F82 Carbs takes tenths of a gram, saved as typed and added to the day's carbs",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-477DD4F5D2B3",
+    "it": "CONTROL-477DD4F5D2B3 Water (ml) is a number field, saved in whole millilitres and added to the day's water",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B96C35711AFC",
+    "it": "CONTROL-B96C35711AFC Cancel is not a submit, and closes the dialog without saving what was typed",
+    "note": ""
+   }
+  ]
+ }
+]

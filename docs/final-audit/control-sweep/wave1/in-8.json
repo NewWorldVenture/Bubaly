@@ -1,0 +1,305 @@
+{
+ "file": "components/modules/recipes-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3A7E2D9BAB80",
+   "desc": "ErrorState at line 235",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('recipesModule.couldNotLoadFamilyRecipes')} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-C6B72D6F4C09",
+   "desc": "input at line 246",
+   "then": "            <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n              <Search className=\"h-4 w-4 text-muted\" />\n              <input value={search} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setSearch(e.target.value)}\n                placeholder={tr('recipes.searchRecipes')}\n                className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}"
+  },
+  {
+   "id": "CONTROL-D7B40D873503",
+   "desc": "button at line 249",
+   "then": "                placeholder={tr('recipes.searchRecipes')}\n                className=\"w-28 bg-transparent text-sm placeholder:text-muted outline-none sm:w-40\" />\n              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <button onClick={() => { setTonightOpen(true); setTonightPicks(null); }} className=\"inline-flex items-center gap-1.5 rounded-xl border border-brand/30 bg-brand/10 px-3 py-2 text-sm font-semibold text-brand-text hover:bg-brand/15\"><Sparkles className=\"h-4 w-4\" /> Tonight?</button>\n            <a href=\"/dashboard/recipes/vote\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Vote className=\"h-4 w-4\" /> {tr('recipes.vote')}</a>"
+  },
+  {
+   "id": "CONTROL-62EBF681785D",
+   "desc": "button at line 251",
+   "then": "              {search && <button onClick={() => setSearch('')}><X className=\"h-3.5 w-3.5 text-muted\" /></button>}\n            </div>\n            <button onClick={() => { setTonightOpen(true); setTonightPicks(null); }} className=\"inline-flex items-center gap-1.5 rounded-xl border border-brand/30 bg-brand/10 px-3 py-2 text-sm font-semibold text-brand-text hover:bg-brand/15\"><Sparkles className=\"h-4 w-4\" /> Tonight?</button>\n            <a href=\"/dashboard/recipes/vote\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Vote className=\"h-4 w-4\" /> {tr('recipes.vote')}</a>\n            <a href=\"/dashboard/recipes/discover\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Search className=\"h-4 w-4\" /> {tr('recipes.discover')}</a>\n            <AiInsight kind=\"recipes\" iconOnly />"
+  },
+  {
+   "id": "CONTROL-E84B387FEA0B",
+   "desc": "a at line 252",
+   "then": "            </div>\n            <button onClick={() => { setTonightOpen(true); setTonightPicks(null); }} className=\"inline-flex items-center gap-1.5 rounded-xl border border-brand/30 bg-brand/10 px-3 py-2 text-sm font-semibold text-brand-text hover:bg-brand/15\"><Sparkles className=\"h-4 w-4\" /> Tonight?</button>\n            <a href=\"/dashboard/recipes/vote\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Vote className=\"h-4 w-4\" /> {tr('recipes.vote')}</a>\n            <a href=\"/dashboard/recipes/discover\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Search className=\"h-4 w-4\" /> {tr('recipes.discover')}</a>\n            <AiInsight kind=\"recipes\" iconOnly />\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('recipes.addRecipe')}</Button>"
+  },
+  {
+   "id": "CONTROL-7C4C86D67BF0",
+   "desc": "a at line 253",
+   "then": "            <button onClick={() => { setTonightOpen(true); setTonightPicks(null); }} className=\"inline-flex items-center gap-1.5 rounded-xl border border-brand/30 bg-brand/10 px-3 py-2 text-sm font-semibold text-brand-text hover:bg-brand/15\"><Sparkles className=\"h-4 w-4\" /> Tonight?</button>\n            <a href=\"/dashboard/recipes/vote\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Vote className=\"h-4 w-4\" /> {tr('recipes.vote')}</a>\n            <a href=\"/dashboard/recipes/discover\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Search className=\"h-4 w-4\" /> {tr('recipes.discover')}</a>\n            <AiInsight kind=\"recipes\" iconOnly />\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('recipes.addRecipe')}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-0F5026952AEF",
+   "desc": "Button at line 255",
+   "then": "            <a href=\"/dashboard/recipes/discover\" className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated\"><Search className=\"h-4 w-4\" /> {tr('recipes.discover')}</a>\n            <AiInsight kind=\"recipes\" iconOnly />\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('recipes.addRecipe')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-C4FAEAD2732D",
+   "desc": "button at line 282",
+   "then": "        <div className=\"tab-bar\">\n          {(['all', 'favorites', 'recent'] as const).map((t) => (\n            <button key={t} onClick={() => setTab(t)}\n              className={cn('tab-item capitalize', tab === t ? 'tab-item-active' : 'tab-item-inactive')}>\n              {t === 'favorites' ? '\u2b50 Favorites' : t === 'recent' ? '\ud83c\udf73 Recently Made' : 'All Recipes'}\n            </button>"
+  },
+  {
+   "id": "CONTROL-D02C2FE8DE42",
+   "desc": "select at line 288",
+   "then": "          ))}\n        </div>\n        <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}\n          className=\"rounded-xl border border-border bg-surface/60 px-3 py-2 text-xs text-muted focus:outline-none\">\n          <option value=\"all\">{tr('recipes.allCategories')}</option>\n          {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.label}</option>)}"
+  },
+  {
+   "id": "CONTROL-43BAF8529275",
+   "desc": "Button at line 299",
+   "then": "        <EmptyState icon={ChefHat} title={tr('recipes.noRecipesYet')}\n          description={tr('recipesModule.addYourFamilySFavorite')}\n          action={<Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('recipes.addFirstRecipe')}</Button>} />\n      ) : (\n        <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4\">\n          {filtered.map((recipe) => {"
+  },
+  {
+   "id": "CONTROL-B3616AAE845A",
+   "desc": "div at line 308",
+   "then": "\n            return (\n              <div key={recipe.id}\n                className=\"group glass-card flex cursor-pointer flex-col overflow-hidden p-0 transition hover:-translate-y-0.5\"\n                onClick={() => setViewing(recipe)}>\n                {/* Photo / placeholder */}"
+  },
+  {
+   "id": "CONTROL-6D870B5EBC5F",
+   "desc": "button at line 331",
+   "then": "                  </div>\n                  {/* Favorite */}\n                  <button onClick={(e) => { e.stopPropagation(); toggleFavorite(recipe); }}\n                    className=\"absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60\">\n                    <Heart className={cn('h-4 w-4', recipe.is_favorite && 'fill-red-400 text-red-400')} />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-E6BA1B93603C",
+   "desc": "Modal at line 361",
+   "then": "      {/* \u2500\u2500 Recipe Detail Modal \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      {viewing && (\n        <Modal open onClose={() => { setViewing(null); setServingsOverride(null); }} title=\"\">\n          <div className=\"max-h-[80vh] overflow-y-auto -m-2 p-2\">\n            {/* Header */}\n            <div className=\"relative mb-5\">"
+  },
+  {
+   "id": "CONTROL-D4083E75C000",
+   "desc": "button at line 375",
+   "then": "                </div>\n                <div className=\"flex gap-1\">\n                  <button onClick={() => toggleFavorite(viewing)}\n                    className=\"rounded-xl p-2 hover:bg-elevated transition\">\n                    <Heart className={cn('h-5 w-5', viewing.is_favorite ? 'fill-red-400 text-red-400' : 'text-muted')} />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-CFDE0EF2FB0C",
+   "desc": "button at line 379",
+   "then": "                    <Heart className={cn('h-5 w-5', viewing.is_favorite ? 'fill-red-400 text-red-400' : 'text-muted')} />\n                  </button>\n                  <button onClick={() => { setEditing(viewing); setViewing(null); }}\n                    className=\"rounded-xl p-2 text-muted hover:bg-elevated hover:text-fg transition\">\n                    <Edit2 className=\"h-5 w-5\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-CFFEC35313B1",
+   "desc": "button at line 383",
+   "then": "                    <Edit2 className=\"h-5 w-5\" />\n                  </button>\n                  <button onClick={() => { if (confirm(tr('recipesModule.deleteThisRecipe'))) deleteRecipe(viewing.id); }}\n                    className=\"rounded-xl p-2 text-muted hover:bg-elevated hover:text-danger transition\">\n                    <Trash2 className=\"h-5 w-5\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-2CCCA180B5CA",
+   "desc": "button at line 416",
+   "then": "              <span className=\"text-sm font-semibold\">{tr('recipes.servings')}</span>\n              <div className=\"flex items-center gap-3\">\n                <button onClick={() => setServingsOverride((s) => Math.max(1, (s ?? viewing.servings) - 1))}\n                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold\">\u2212</button>\n                <span className=\"text-lg font-bold\">{servingsOverride ?? viewing.servings}</span>\n                <button onClick={() => setServingsOverride((s) => (s ?? viewing.servings) + 1)}"
+  },
+  {
+   "id": "CONTROL-615391F72BC8",
+   "desc": "button at line 419",
+   "then": "                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold\">\u2212</button>\n                <span className=\"text-lg font-bold\">{servingsOverride ?? viewing.servings}</span>\n                <button onClick={() => setServingsOverride((s) => (s ?? viewing.servings) + 1)}\n                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold\">+</button>\n              </div>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => addToGrocery(viewing)}>"
+  },
+  {
+   "id": "CONTROL-FF8329575011",
+   "desc": "Button at line 422",
+   "then": "                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold\">+</button>\n              </div>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => addToGrocery(viewing)}>\n                <ShoppingCart className=\"h-4 w-4\" /> {tr('recipes.addToGroceryList')}\n              </Button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-8130EBF7A6B6",
+   "desc": "button at line 432",
+   "then": "              <div className=\"flex flex-wrap gap-2\">\n                {RECIPE_AI_ACTIONS.map((a) => (\n                  <button\n                    key={a.id}\n                    onClick={() => remix(viewing, a.id)}\n                    disabled={aiBusy !== null}"
+  },
+  {
+   "id": "CONTROL-712F7C79BCBA",
+   "desc": "a at line 489",
+   "then": "            <div className=\"flex items-center justify-between pt-2\">\n              {viewing.source_url && (\n                <a href={viewing.source_url} target=\"_blank\" rel=\"noreferrer\"\n                  className=\"flex items-center gap-1 text-sm text-brand-text hover:underline\">\n                  <ExternalLink className=\"h-3.5 w-3.5\" /> {tr('recipes.viewOriginal')}\n                </a>"
+  },
+  {
+   "id": "CONTROL-AEE115ADC5A8",
+   "desc": "ExternalLink at line 491",
+   "then": "                <a href={viewing.source_url} target=\"_blank\" rel=\"noreferrer\"\n                  className=\"flex items-center gap-1 text-sm text-brand-text hover:underline\">\n                  <ExternalLink className=\"h-3.5 w-3.5\" /> {tr('recipes.viewOriginal')}\n                </a>\n              )}\n              <Button onClick={() => markMade(viewing)} className=\"ml-auto\">"
+  },
+  {
+   "id": "CONTROL-9A162F80500F",
+   "desc": "Button at line 494",
+   "then": "                </a>\n              )}\n              <Button onClick={() => markMade(viewing)} className=\"ml-auto\">\n                <Check className=\"h-4 w-4\" /> {tr('recipes.madeItToday')}\n              </Button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-D9CCB2702839",
+   "desc": "RecipeFormModal at line 504",
+   "then": "      {/* Add/Edit modal */}\n      {(addOpen || editing) && (\n        <RecipeFormModal\n          recipe={editing}\n          familyId={familyId}\n          userId={userId}"
+  },
+  {
+   "id": "CONTROL-34D2CCCA6D38",
+   "desc": "Modal at line 514",
+   "then": "\n      {groceryPrompt && (\n        <Modal open onClose={() => setGroceryPrompt(null)} title={tr('recipes.createAGroceryList')}>\n          <form onSubmit={(e) => { e.preventDefault(); void createListAndAdd(); }} className=\"space-y-4\">\n            <p className=\"text-sm text-muted\">{tr('recipes.youDonAposTHaveA')} <span className=\"font-medium text-fg\">{groceryPrompt.name}</span> {tr('recipes.toIt')}</p>\n            <Field label={tr('recipes.listName')}>"
+  },
+  {
+   "id": "CONTROL-59D5A8943D3F",
+   "desc": "form at line 515",
+   "then": "      {groceryPrompt && (\n        <Modal open onClose={() => setGroceryPrompt(null)} title={tr('recipes.createAGroceryList')}>\n          <form onSubmit={(e) => { e.preventDefault(); void createListAndAdd(); }} className=\"space-y-4\">\n            <p className=\"text-sm text-muted\">{tr('recipes.youDonAposTHaveA')} <span className=\"font-medium text-fg\">{groceryPrompt.name}</span> {tr('recipes.toIt')}</p>\n            <Field label={tr('recipes.listName')}>\n              {(id) => <Input id={id} autoFocus value={newListName} onChange={(e) => setNewListName(e.target.value)} placeholder={tr('recipes.groceries')} />}"
+  },
+  {
+   "id": "CONTROL-E5E983178F3E",
+   "desc": "Input at line 518",
+   "then": "            <p className=\"text-sm text-muted\">{tr('recipes.youDonAposTHaveA')} <span className=\"font-medium text-fg\">{groceryPrompt.name}</span> {tr('recipes.toIt')}</p>\n            <Field label={tr('recipes.listName')}>\n              {(id) => <Input id={id} autoFocus value={newListName} onChange={(e) => setNewListName(e.target.value)} placeholder={tr('recipes.groceries')} />}\n            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setGroceryPrompt(null)}>{tr('recipes.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-6AD69EA85D70",
+   "desc": "Button at line 521",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setGroceryPrompt(null)}>{tr('recipes.cancel')}</Button>\n              <Button type=\"submit\" loading={creatingList} disabled={!newListName.trim()}>{tr('recipes.createAmpAdd')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-453EB2B68DAF",
+   "desc": "Button at line 522",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setGroceryPrompt(null)}>{tr('recipes.cancel')}</Button>\n              <Button type=\"submit\" loading={creatingList} disabled={!newListName.trim()}>{tr('recipes.createAmpAdd')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-6F05CEC91994",
+   "desc": "Modal at line 529",
+   "then": "\n      {tonightOpen && (\n        <Modal open onClose={() => setTonightOpen(false)} title={tr('recipes.whatCanWeMakeTonight')}>\n          <div className=\"space-y-4\">\n            <p className=\"text-sm text-muted\">{tr('recipes.weAposLlPickFromYour')}</p>\n            <Input value={tonightConstraint} onChange={(e) => setTonightConstraint(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-2DDB25E1C5EE",
+   "desc": "Input at line 532",
+   "then": "          <div className=\"space-y-4\">\n            <p className=\"text-sm text-muted\">{tr('recipes.weAposLlPickFromYour')}</p>\n            <Input value={tonightConstraint} onChange={(e) => setTonightConstraint(e.target.value)}\n              placeholder={tr('recipes.eGWeHaveChickenRice')} />\n            <Button onClick={suggestTonight} loading={tonightBusy} className=\"w-full\">\n              <Sparkles className=\"h-4 w-4\" /> {tonightBusy ? 'Thinking\u2026' : 'Suggest dinner'}"
+  },
+  {
+   "id": "CONTROL-FD90C09E5634",
+   "desc": "Button at line 534",
+   "then": "            <Input value={tonightConstraint} onChange={(e) => setTonightConstraint(e.target.value)}\n              placeholder={tr('recipes.eGWeHaveChickenRice')} />\n            <Button onClick={suggestTonight} loading={tonightBusy} className=\"w-full\">\n              <Sparkles className=\"h-4 w-4\" /> {tonightBusy ? 'Thinking\u2026' : 'Suggest dinner'}\n            </Button>\n"
+  },
+  {
+   "id": "CONTROL-DE2341830C20",
+   "desc": "button at line 549",
+   "then": "                  return (\n                    <li key={p.id}>\n                      <button\n                        onClick={() => { if (recipe) { setViewing(recipe); setTonightOpen(false); } }}\n                        className=\"w-full rounded-xl border border-border bg-surface/40 p-3 text-left transition hover:border-brand/40\"\n                      >"
+  },
+  {
+   "id": "CONTROL-ED74434909C4",
+   "desc": "Modal at line 628",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={recipe ? 'Edit Recipe' : 'New Recipe'}>\n      <form onSubmit={onSubmit} className=\"max-h-[75vh] space-y-4 overflow-y-auto pr-1\">\n        <Field label={tr('recipes.recipeName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={recipe?.name ?? ''} placeholder={tr('recipesModule.grandmaSSpaghettiTacoTuesday')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-503D99A5DCD1",
+   "desc": "form at line 629",
+   "then": "  return (\n    <Modal open onClose={onClose} title={recipe ? 'Edit Recipe' : 'New Recipe'}>\n      <form onSubmit={onSubmit} className=\"max-h-[75vh] space-y-4 overflow-y-auto pr-1\">\n        <Field label={tr('recipes.recipeName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={recipe?.name ?? ''} placeholder={tr('recipesModule.grandmaSSpaghettiTacoTuesday')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-AFF2C7388349",
+   "desc": "Input at line 631",
+   "then": "      <form onSubmit={onSubmit} className=\"max-h-[75vh] space-y-4 overflow-y-auto pr-1\">\n        <Field label={tr('recipes.recipeName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={recipe?.name ?? ''} placeholder={tr('recipesModule.grandmaSSpaghettiTacoTuesday')} autoFocus />}\n        </Field>\n        <Field label={tr('recipes.description')}>\n          {(id) => <Textarea id={id} name=\"description\" defaultValue={recipe?.description ?? ''} placeholder={tr('recipes.aBriefDescriptionOfThisDish')} className=\"min-h-[60px]\" />}"
+  },
+  {
+   "id": "CONTROL-07803EC2444C",
+   "desc": "Textarea at line 634",
+   "then": "        </Field>\n        <Field label={tr('recipes.description')}>\n          {(id) => <Textarea id={id} name=\"description\" defaultValue={recipe?.description ?? ''} placeholder={tr('recipes.aBriefDescriptionOfThisDish')} className=\"min-h-[60px]\" />}\n        </Field>\n\n        <div className=\"grid gap-4 sm:grid-cols-2\">"
+  },
+  {
+   "id": "CONTROL-FBDFF942361D",
+   "desc": "select at line 640",
+   "then": "          <Field label={tr('recipes.category')}>\n            {(id) => (\n              <select id={id} name=\"category\" defaultValue={recipe?.category ?? 'dinner'}\n                className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2.5 text-sm focus:border-brand/50 focus:outline-none\">\n                {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.label}</option>)}\n              </select>"
+  },
+  {
+   "id": "CONTROL-2C926B77B72D",
+   "desc": "select at line 648",
+   "then": "          <Field label={tr('recipes.difficulty')}>\n            {(id) => (\n              <select id={id} name=\"difficulty\" defaultValue={recipe?.difficulty ?? 'medium'}\n                className=\"w-full rounded-xl border border-border bg-surface/60 px-3 py-2.5 text-sm focus:border-brand/50 focus:outline-none\">\n                {DIFFICULTIES.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}\n              </select>"
+  },
+  {
+   "id": "CONTROL-8C37153431F0",
+   "desc": "Input at line 658",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-3\">\n          <Field label={tr('recipes.servings')}>\n            {(id) => <Input id={id} name=\"servings\" type=\"number\" min={1} defaultValue={recipe?.servings ?? 4} />}\n          </Field>\n          <Field label={tr('recipes.prepTimeMin')}>\n            {(id) => <Input id={id} name=\"prep_time_mins\" type=\"number\" min={0} defaultValue={recipe?.prep_time_mins ?? ''} placeholder=\"15\" />}"
+  },
+  {
+   "id": "CONTROL-952A4B2B9EE0",
+   "desc": "Input at line 661",
+   "then": "          </Field>\n          <Field label={tr('recipes.prepTimeMin')}>\n            {(id) => <Input id={id} name=\"prep_time_mins\" type=\"number\" min={0} defaultValue={recipe?.prep_time_mins ?? ''} placeholder=\"15\" />}\n          </Field>\n          <Field label={tr('recipes.cookTimeMin')}>\n            {(id) => <Input id={id} name=\"cook_time_mins\" type=\"number\" min={0} defaultValue={recipe?.cook_time_mins ?? ''} placeholder=\"30\" />}"
+  },
+  {
+   "id": "CONTROL-043C612D4B04",
+   "desc": "Input at line 664",
+   "then": "          </Field>\n          <Field label={tr('recipes.cookTimeMin')}>\n            {(id) => <Input id={id} name=\"cook_time_mins\" type=\"number\" min={0} defaultValue={recipe?.cook_time_mins ?? ''} placeholder=\"30\" />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-4E55F33F0393",
+   "desc": "Input at line 670",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={tr('recipes.cuisine')}>\n            {(id) => <Input id={id} name=\"cuisine\" defaultValue={recipe?.cuisine ?? ''} placeholder={tr('recipes.italianMexicanAmerican')} />}\n          </Field>\n          <Field label={tr('recipes.photoUrl')}>\n            {(id) => <Input id={id} name=\"photo_url\" defaultValue={recipe?.photo_url ?? ''} placeholder=\"https://\u2026\" />}"
+  },
+  {
+   "id": "CONTROL-7F9B275E79C6",
+   "desc": "Input at line 673",
+   "then": "          </Field>\n          <Field label={tr('recipes.photoUrl')}>\n            {(id) => <Input id={id} name=\"photo_url\" defaultValue={recipe?.photo_url ?? ''} placeholder=\"https://\u2026\" />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-2EC1C988D54F",
+   "desc": "label at line 680",
+   "then": "        <div>\n          <div className=\"mb-2 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{tr('recipes.ingredients')}</label>\n            <button type=\"button\" onClick={addIngredient} className=\"text-xs text-brand-text hover:underline\">{tr('recipes.addIngredient')}</button>\n          </div>\n          <div className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-341F9F14819E",
+   "desc": "button at line 681",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{tr('recipes.ingredients')}</label>\n            <button type=\"button\" onClick={addIngredient} className=\"text-xs text-brand-text hover:underline\">{tr('recipes.addIngredient')}</button>\n          </div>\n          <div className=\"space-y-2\">\n            {ingredients.map((ing, i) => ("
+  },
+  {
+   "id": "CONTROL-401FAC6F466D",
+   "desc": "Input at line 686",
+   "then": "            {ingredients.map((ing, i) => (\n              <div key={i} className=\"flex gap-2\">\n                <Input value={ing.quantity} onChange={(e) => updateIngredient(i, 'quantity', e.target.value)} placeholder=\"2\" className=\"w-16 flex-shrink-0\" />\n                <Input value={ing.unit} onChange={(e) => updateIngredient(i, 'unit', e.target.value)} placeholder=\"cups\" className=\"w-20 flex-shrink-0\" />\n                <Input value={ing.name} onChange={(e) => updateIngredient(i, 'name', e.target.value)} placeholder={tr('recipes.ingredientName')} className=\"flex-1\" />\n                <button type=\"button\" onClick={() => removeIngredient(i)} className=\"rounded-lg p-2 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-77CCA63C9796",
+   "desc": "Input at line 687",
+   "then": "              <div key={i} className=\"flex gap-2\">\n                <Input value={ing.quantity} onChange={(e) => updateIngredient(i, 'quantity', e.target.value)} placeholder=\"2\" className=\"w-16 flex-shrink-0\" />\n                <Input value={ing.unit} onChange={(e) => updateIngredient(i, 'unit', e.target.value)} placeholder=\"cups\" className=\"w-20 flex-shrink-0\" />\n                <Input value={ing.name} onChange={(e) => updateIngredient(i, 'name', e.target.value)} placeholder={tr('recipes.ingredientName')} className=\"flex-1\" />\n                <button type=\"button\" onClick={() => removeIngredient(i)} className=\"rounded-lg p-2 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-35B683DE5FEC",
+   "desc": "Input at line 688",
+   "then": "                <Input value={ing.quantity} onChange={(e) => updateIngredient(i, 'quantity', e.target.value)} placeholder=\"2\" className=\"w-16 flex-shrink-0\" />\n                <Input value={ing.unit} onChange={(e) => updateIngredient(i, 'unit', e.target.value)} placeholder=\"cups\" className=\"w-20 flex-shrink-0\" />\n                <Input value={ing.name} onChange={(e) => updateIngredient(i, 'name', e.target.value)} placeholder={tr('recipes.ingredientName')} className=\"flex-1\" />\n                <button type=\"button\" onClick={() => removeIngredient(i)} className=\"rounded-lg p-2 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n              </div>\n            ))}"
+  },
+  {
+   "id": "CONTROL-D87DBBFCEB54",
+   "desc": "button at line 689",
+   "then": "                <Input value={ing.unit} onChange={(e) => updateIngredient(i, 'unit', e.target.value)} placeholder=\"cups\" className=\"w-20 flex-shrink-0\" />\n                <Input value={ing.name} onChange={(e) => updateIngredient(i, 'name', e.target.value)} placeholder={tr('recipes.ingredientName')} className=\"flex-1\" />\n                <button type=\"button\" onClick={() => removeIngredient(i)} className=\"rounded-lg p-2 text-muted hover:text-danger\"><X className=\"h-4 w-4\" /></button>\n              </div>\n            ))}\n          </div>"
+  },
+  {
+   "id": "CONTROL-97E4C2189790",
+   "desc": "label at line 698",
+   "then": "        <div>\n          <div className=\"mb-2 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{tr('recipes.instructions')}</label>\n            <button type=\"button\" onClick={addStep} className=\"text-xs text-brand-text hover:underline\">{tr('recipes.addStep')}</button>\n          </div>\n          <div className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-9E4E9F57E7EF",
+   "desc": "button at line 699",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <label className=\"text-sm font-medium\">{tr('recipes.instructions')}</label>\n            <button type=\"button\" onClick={addStep} className=\"text-xs text-brand-text hover:underline\">{tr('recipes.addStep')}</button>\n          </div>\n          <div className=\"space-y-2\">\n            {instructions.map((step, i) => ("
+  },
+  {
+   "id": "CONTROL-FEBBD38BF539",
+   "desc": "Textarea at line 707",
+   "then": "                  {step.step}\n                </div>\n                <Textarea value={step.text} onChange={(e) => updateStep(i, e.target.value)}\n                  placeholder={`Step ${step.step}\u2026`} className=\"flex-1 min-h-[60px]\" />\n                <button type=\"button\" onClick={() => removeStep(i)} className=\"rounded-lg p-2 text-muted hover:text-danger self-start\"><X className=\"h-4 w-4\" /></button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-DF746F946A07",
+   "desc": "button at line 709",
+   "then": "                <Textarea value={step.text} onChange={(e) => updateStep(i, e.target.value)}\n                  placeholder={`Step ${step.step}\u2026`} className=\"flex-1 min-h-[60px]\" />\n                <button type=\"button\" onClick={() => removeStep(i)} className=\"rounded-lg p-2 text-muted hover:text-danger self-start\"><X className=\"h-4 w-4\" /></button>\n              </div>\n            ))}\n          </div>"
+  },
+  {
+   "id": "CONTROL-41A38AA30EE6",
+   "desc": "label at line 717",
+   "then": "        {/* Allergy flags */}\n        <div>\n          <label className=\"mb-2 block text-sm font-medium\">{tr('recipes.dietaryFlags')}</label>\n          <div className=\"flex flex-wrap gap-2\">\n            {ALLERGY_FLAGS.map((f) => (\n              <button key={f} type=\"button\" onClick={() => toggleFlag(f)}"
+  },
+  {
+   "id": "CONTROL-D8063A193788",
+   "desc": "button at line 720",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            {ALLERGY_FLAGS.map((f) => (\n              <button key={f} type=\"button\" onClick={() => toggleFlag(f)}\n                className={cn('rounded-lg border px-2.5 py-1 text-xs font-medium transition',\n                  selectedFlags.includes(f) ? 'border-success/60 bg-success/10 text-success' : 'border-border hover:bg-elevated')}>\n                {selectedFlags.includes(f) && <Check className=\"mr-1 inline h-3 w-3\" />}"
+  },
+  {
+   "id": "CONTROL-E5FF4C394762",
+   "desc": "Textarea at line 732",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={tr('recipes.notes')}>\n            {(id) => <Textarea id={id} name=\"notes\" defaultValue={recipe?.notes ?? ''} placeholder={tr('recipesModule.chefSTipsSubstitutions')} className=\"min-h-[60px]\" />}\n          </Field>\n          <Field label={tr('recipes.sourceUrl')}>\n            {(id) => <Input id={id} name=\"source_url\" defaultValue={recipe?.source_url ?? ''} placeholder=\"https://\u2026\" />}"
+  },
+  {
+   "id": "CONTROL-0B565BDDBF84",
+   "desc": "Input at line 735",
+   "then": "          </Field>\n          <Field label={tr('recipes.sourceUrl')}>\n            {(id) => <Input id={id} name=\"source_url\" defaultValue={recipe?.source_url ?? ''} placeholder=\"https://\u2026\" />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-FE1B75468ACE",
+   "desc": "Button at line 740",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('recipes.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{recipe ? 'Save Recipe' : 'Add Recipe'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-71FD1FF30CCF",
+   "desc": "Button at line 741",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('recipes.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{recipe ? 'Save Recipe' : 'Add Recipe'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

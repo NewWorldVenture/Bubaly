@@ -1,0 +1,10 @@
+{
+ "file": "components/home/field.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FE8E8F3648FC",
+   "desc": "label at line 6",
+   "then": "export function Field({ label, children }: { label: string; children: React.ReactNode }) {\n  return (\n    <label className=\"block space-y-1\">\n      <span className=\"block text-sm font-medium text-fg\">{label}</span>\n      {children}\n    </label>"
+  }
+ ]
+}

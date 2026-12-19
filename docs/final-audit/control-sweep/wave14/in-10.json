@@ -1,0 +1,50 @@
+{
+ "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DEDE7C083B45",
+   "desc": "form at line 40",
+   "then": "\n  return (\n    <form action={onSubmit} className=\"space-y-5\">\n      <div>\n        <label className=\"mb-2 block text-sm font-semibold\">{t('adminAiAiEngineForm.aiEngine')}</label>\n        <div className=\"rounded-2xl border border-brand bg-brand/10 p-4 text-left\">"
+  },
+  {
+   "id": "CONTROL-44881791372C",
+   "desc": "label at line 42",
+   "then": "    <form action={onSubmit} className=\"space-y-5\">\n      <div>\n        <label className=\"mb-2 block text-sm font-semibold\">{t('adminAiAiEngineForm.aiEngine')}</label>\n        <div className=\"rounded-2xl border border-brand bg-brand/10 p-4 text-left\">\n          <div className=\"flex items-center gap-2\">\n            <Sparkles className=\"h-4 w-4 text-brand-text\" />"
+  },
+  {
+   "id": "CONTROL-9505362F4861",
+   "desc": "input at line 51",
+   "then": "          <p className=\"mt-1 text-xs text-muted\">{t('adminAiAiEngineForm.allAiFeaturesRunOnThe')}</p>\n        </div>\n        <input type=\"hidden\" name=\"provider\" value=\"openai\" />\n      </div>\n\n      <label className=\"block\">"
+  },
+  {
+   "id": "CONTROL-638E2B2ABA85",
+   "desc": "label at line 54",
+   "then": "      </div>\n\n      <label className=\"block\">\n        <span className=\"text-sm font-semibold\">{t('adminAiAiEngineForm.model')}</span>\n        <select name=\"model\" value={model} onChange={(e) => setModel(e.target.value)}\n          className=\"mt-1 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\">"
+  },
+  {
+   "id": "CONTROL-3B535A442522",
+   "desc": "select at line 56",
+   "then": "      <label className=\"block\">\n        <span className=\"text-sm font-semibold\">{t('adminAiAiEngineForm.model')}</span>\n        <select name=\"model\" value={model} onChange={(e) => setModel(e.target.value)}\n          className=\"mt-1 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\">\n          {AI_MODELS.openai.map((m) => <option key={m} value={m}>{m}</option>)}\n        </select>"
+  },
+  {
+   "id": "CONTROL-05CBE94E0CB9",
+   "desc": "label at line 69",
+   "then": "            : <span className=\"ml-1 text-amber-400\">{t('adminAiAiEngineForm.noOpenaiKeyConfiguredYet')}</span>}\n        </p>\n        <label className=\"block\">\n          <span className=\"text-xs text-muted\">{t('adminAiAiEngineForm.openaiApiKeySk')}</span>\n          <input type=\"password\" name=\"openaiKey\" autoComplete=\"off\" placeholder={view.openaiKeySet ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (set)' : 'sk-\u2026'}\n            className=\"mt-1 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />"
+  },
+  {
+   "id": "CONTROL-9F7E7B297626",
+   "desc": "input at line 71",
+   "then": "        <label className=\"block\">\n          <span className=\"text-xs text-muted\">{t('adminAiAiEngineForm.openaiApiKeySk')}</span>\n          <input type=\"password\" name=\"openaiKey\" autoComplete=\"off\" placeholder={view.openaiKeySet ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (set)' : 'sk-\u2026'}\n            className=\"mt-1 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm\" />\n        </label>\n      </div>"
+  },
+  {
+   "id": "CONTROL-8CBE65AB9D27",
+   "desc": "button at line 77",
+   "then": "\n      <div className=\"flex flex-wrap items-center gap-3\">\n        <button type=\"submit\" disabled={saving} className=\"rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-60\">\n          {saving ? 'Saving\u2026' : 'Save AI engine'}\n        </button>\n        <button type=\"button\" onClick={onTest} disabled={testing}"
+  },
+  {
+   "id": "CONTROL-CC8DBFDA845B",
+   "desc": "button at line 80",
+   "then": "          {saving ? 'Saving\u2026' : 'Save AI engine'}\n        </button>\n        <button type=\"button\" onClick={onTest} disabled={testing}\n          className=\"inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 text-sm font-semibold hover:bg-elevated disabled:opacity-60\">\n          {testing ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Plug className=\"h-4 w-4\" />}\n          {testing ? 'Testing\u2026' : 'Test connection'}"
+  }
+ ]
+}

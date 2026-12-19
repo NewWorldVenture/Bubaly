@@ -1,0 +1,64 @@
+{
+ "file": "components/marketplace/report-button.tsx",
+ "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F21A13D20AA1",
+   "status": "covered",
+   "it": "CONTROL-F21A13D20AA1 the Report button opens the report panel with its reasons, details box and actions",
+   "note": "Now line 29; clicked, panel with radiogroup, details box, Submit/Cancel asserted."
+  },
+  {
+   "id": "CONTROL-9605561B2287",
+   "status": "defect",
+   "it": "CONTROL-9605561B2287 each reason label shows its title and hint and marks the picked reason",
+   "note": "Now line 50; label text and highlight switch asserted. Titles and hints come from REPORT_REASONS in lib/marketplace/reports.ts as hard-coded English, so non-English members read them in English."
+  },
+  {
+   "id": "CONTROL-6185F5CACD04",
+   "status": "covered",
+   "it": "CONTROL-6185F5CACD04 picking a reason radio checks it alone and files the report with that reason",
+   "note": "Now line 52; radio located in its label, name report-reason asserted, non-default 'scam' picked and sent to reportListingAction."
+  },
+  {
+   "id": "CONTROL-A55C2F1441C5",
+   "status": "defect",
+   "it": "CONTROL-A55C2F1441C5 the details box sends what the member types, capped at 1000 characters",
+   "note": "Now line 58; typed text reaches reportListingAction. The textarea has no label or aria-label (placeholder only), so it has no accessible name, and no name attribute."
+  },
+  {
+   "id": "CONTROL-165E8225C517",
+   "status": "defect",
+   "it": "CONTROL-165E8225C517 Submit report files the report, closes the panel, thanks the member and toasts",
+   "note": "Now line 62; success, pending (disabled + spinner) and refusal paths covered by three its. Not in a form (plain onClick button). Defect: an action that throws escapes the transition with no toast."
+  },
+  {
+   "id": "CONTROL-2E2ADC2D825C",
+   "status": "covered",
+   "it": "CONTROL-2E2ADC2D825C Cancel closes the panel without filing anything and Report reopens it",
+   "note": "Now line 66."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A report whose server action throws (dropped connection, expired session) is lost: no toast, and the error escapes the transition to the route error boundary.",
+   "evidence": "components/marketplace/report-button.tsx submit(): `const res = await reportListingAction(...)` has no try/catch; with a rejecting action the test harness's transition records the rejection as escaped and h.toasts.error stays empty."
+  },
+  {
+   "summary": "The optional details textarea has no accessible name (placeholder only).",
+   "evidence": "components/marketplace/report-button.tsx line 58: <textarea> has placeholder but no aria-label, id/label or aria-labelledby."
+  },
+  {
+   "summary": "Report reason titles and hints are hard-coded English.",
+   "evidence": "lib/marketplace/reports.ts REPORT_REASONS label/hint strings are rendered directly at report-button.tsx line 54, not through t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A report whose server action throws is now caught: the error is toasted (message or translated generic fallback) and the panel keeps the picked reason and typed details instead of escaping to the route error boundary.",
+   "commit": "ed3c00224"
+  }
+ ]
+}

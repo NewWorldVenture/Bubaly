@@ -1,0 +1,110 @@
+{
+ "file": "components/modules/briefing-module.tsx",
+ "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DB24F477BC16",
+   "status": "covered",
+   "it": "CONTROL-DB24F477BC16 each \"Needs attention today\" row is a link to the page that owns it, named by its title, detail and urgency",
+   "note": "medication and trip rows: href, title, detail and urgency label asserted; target routes exist on disk"
+  },
+  {
+   "id": "CONTROL-E5135A5A175E",
+   "status": "covered",
+   "it": "CONTROL-E5135A5A175E a money approval's title links to the approval, with the one-tap actions for that approval beside it when the viewer may decide",
+   "note": "link href/name, HomeApprovalActions handed the raw id and kind outside the link; canDecide=false falls back to a plain Review link with no buttons"
+  },
+  {
+   "id": "CONTROL-0FE2E4600446",
+   "status": "covered",
+   "it": "CONTROL-0FE2E4600446 a recommendation's title links to it, with Accept and Dismiss for that recommendation beside it when the viewer may decide",
+   "note": "link href/name, RecommendationActions handed the raw id; canDecide=false gives a plain View link"
+  },
+  {
+   "id": "CONTROL-FB811CE69A98",
+   "status": "covered",
+   "it": "CONTROL-FB811CE69A98 a run waiting on an answer is one link to its question, named with an Answer call to action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-050032156E76",
+   "status": "covered",
+   "it": "CONTROL-050032156E76 past six decisions the rest are one \"+N more on Home\" link to Home",
+   "note": "8 items -> 6 shown and '+2 more on Home' to /home; 6 items -> no link"
+  },
+  {
+   "id": "CONTROL-FA0079330784",
+   "status": "covered",
+   "it": "CONTROL-FA0079330784 each \"Also today\" notice links to the thing it is about, and a failed read says the list is incomplete instead",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C364790F68C2",
+   "status": "defect",
+   "it": "CONTROL-C364790F68C2 CONTROL-66D767C983D2 the Generate button asks the route for the open tab's brief, shows Generating\u2026 while it runs, then shows the brief",
+   "note": "Generate, pending/disabled state, failure reason and retry are driven (also in 'CONTROL-C364790F68C2 a refused generate shows the route's own reason and the Generate button tries again'). Defect: in preview mode the button is stuck on 'Generating\u2026', disabled, though nothing runs."
+  },
+  {
+   "id": "CONTROL-A5F6F56DA0C3",
+   "status": "covered",
+   "it": "CONTROL-A5F6F56DA0C3 the Exit Kitchen Mode button returns to the Morning brief without asking for it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31BEC792E150",
+   "status": "defect",
+   "it": "CONTROL-31BEC792E150 when Kitchen Mode's reads fail it says so, and Try again re-reads the calendar and reminders and opens the display",
+   "note": "Retry drives refresh of both reads (fail-again and success paths). Defect: the error state replaces the whole module with no Exit Kitchen Mode and no tab bar, so the reader cannot get back to the brief without reloading."
+  },
+  {
+   "id": "CONTROL-55562BEA75A7",
+   "status": "covered",
+   "it": "CONTROL-55562BEA75A7 the Kitchen Mode tab opens the family display: who is where now, what is coming up today and what not to forget",
+   "note": "member now/next statuses, upcoming list (excludes started and tomorrow's rows), today's reminders only"
+  },
+  {
+   "id": "CONTROL-BDDAF245715E",
+   "status": "covered",
+   "it": "CONTROL-BDDAF245715E the Refresh button asks the route again for the open tab and replaces the brief with the new one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9D58500DA514",
+   "status": "defect",
+   "it": "CONTROL-9D58500DA514 the tab buttons switch between the Morning, Evening and Weekly briefs, each generated once",
+   "note": "Switching and one-generate-per-tab are driven and asserted. Defect (a11y, not fixed): the selected tab is shown only by colour; no aria-pressed / aria-selected / role=tab."
+  },
+  {
+   "id": "CONTROL-66D767C983D2",
+   "status": "defect",
+   "it": "CONTROL-C364790F68C2 CONTROL-66D767C983D2 the Generate button asks the route for the open tab's brief, shows Generating\u2026 while it runs, then shows the brief",
+   "note": "The call-to-action renders with the tab's title and drives generate. Defect: it is handed loading=true in preview mode before any attempt (same defect as CONTROL-C364790F68C2)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "In preview mode (super admin viewing a family without the feature) the Generate call-to-action is permanently 'Generating\u2026', disabled, with 'Analyzing your family data with AI\u2026', although nothing was requested.",
+   "evidence": "ScopedBriefingModule: `const loading = active ? !active.attempted || active.loading : false;` while the auto-generate effect returns early on `preview`, so `attempted` stays false forever. Rendered with preview=true the only CTA button is ['Generating\u2026', disabled=true]."
+  },
+  {
+   "summary": "Kitchen Mode's error state is a dead end: it replaces the whole module with an ErrorState that has only Try again, no Exit Kitchen Mode and no tab bar, so a reader whose calendar or reminders read fails cannot return to the brief without reloading the page.",
+   "evidence": "`if (tab === 'kitchen') { if (kitchenError || eventsStale && !eventsLoading) return <ErrorState ... onRetry={refreshKitchen} />; ...}` - the only setTab('morning') is KitchenMode's onExit, which is not rendered on that path."
+  },
+  {
+   "summary": "The briefing tab bar exposes no selected state to assistive technology (selection is colour only).",
+   "evidence": "TABS.map(t => <button key={t.id} onClick={() => setTab(t.id)} className={cn(..., tab === t.id ? 'bg-violet-600 ...' : ...)}>) - no aria-pressed/aria-selected/role=tab."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Preview mode: Generate call-to-action no longer stuck disabled on 'Generating\u2026' before any attempt (test: 'CONTROL-C364790F68C2 CONTROL-66D767C983D2 in a site admin's preview nothing generates on its own and the Generate button is live, not stuck on Generating\u2026')",
+   "commit": "1eee105b2"
+  },
+  {
+   "summary": "Kitchen Mode error state now carries an Exit Kitchen Mode button back to the brief (test: 'CONTROL-31BEC792E150 when Kitchen Mode cannot load, Exit Kitchen Mode still leads back to the brief')",
+   "commit": "1eee105b2"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+[
+ {
+  "file": "components/modules/concierge-calls-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1F5254DF55DE",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "Composer at line 120",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A saved plan does not appear in the list."
+   },
+   {
+    "id": "CONTROL-BDC2EB52FBAC",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "LogOutcome at line 193",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A logged call keeps its old state pill and still offers the log box."
+   },
+   {
+    "id": "CONTROL-F5451B93FAEB",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "button at line 197",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. Also cancels on one tap with no confirmation, and a cancelled call cannot be put back."
+   },
+   {
+    "id": "CONTROL-E661761FEC2F",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "button at line 204",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A re-queued call keeps its Failed pill and Try again button."
+   },
+   {
+    "id": "CONTROL-C2CC074D313F",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "Button at line 244",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+   },
+   {
+    "id": "CONTROL-C05138354C9F",
+    "file": "components/modules/concierge-calls-module.tsx",
+    "control": "Button at line 338",
+    "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+    "defect": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+   }
+  ]
+ }
+]

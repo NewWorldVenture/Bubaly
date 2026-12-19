@@ -1,0 +1,30 @@
+{
+ "file": "components/auth/sign-out-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-01E465DF5F4A",
+   "desc": "button at line 27",
+   "then": "  return (\n    <>\n      <button type=\"button\" onClick={() => setOpen(true)} className={className}>\n        {children ?? (<><LogOut className=\"h-4 w-4\" /> {t('signOutButton.signOut')}</>)}\n      </button>\n"
+  },
+  {
+   "id": "CONTROL-8497005958E8",
+   "desc": "Modal at line 31",
+   "then": "      </button>\n\n      <Modal\n        open={open}\n        onClose={() => setOpen(false)}\n        title={t('signOutButton.signOut')}"
+  },
+  {
+   "id": "CONTROL-0BA69F2FF4D0",
+   "desc": "form at line 37",
+   "then": "        description={t('signOutButton.youLlNeedToSign')}\n      >\n        <form\n          action=\"/auth/signout\"\n          method=\"post\"\n          onSubmit={() => { setSigningOut(true); clearAllCache(); }}"
+  },
+  {
+   "id": "CONTROL-B875FDA0F066",
+   "desc": "Button at line 43",
+   "then": "          className=\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\"\n        >\n          <Button type=\"button\" variant=\"outline\" onClick={() => setOpen(false)} disabled={signingOut}>\n            {t('signOutButton.cancel')}\n          </Button>\n          <Button type=\"submit\" variant=\"danger\" loading={signingOut}>"
+  },
+  {
+   "id": "CONTROL-84BB9724A095",
+   "desc": "Button at line 46",
+   "then": "            {t('signOutButton.cancel')}\n          </Button>\n          <Button type=\"submit\" variant=\"danger\" loading={signingOut}>\n            <LogOut className=\"h-4 w-4\" /> {t('signOutButton.signOut')}\n          </Button>\n        </form>"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "file": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2E14D13A1068",
+   "desc": "button at line 41",
+   "then": "      {r.status === 'pending' && (\n        <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2 text-xs\">\n          <button onClick={() => setOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-success hover:underline\"><Check className=\"h-3.5 w-3.5\" /> {t('adminMarketingLoyaltyRedemptionRow.fulfill')}</button>\n          <button onClick={() => start(async () => { await cancelRedemptionAction(r.id); })} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingLoyaltyRedemptionRow.cancelAmpRefund')}</button>\n          {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}\n        </div>"
+  },
+  {
+   "id": "CONTROL-EB30535AC69F",
+   "desc": "button at line 42",
+   "then": "        <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2 text-xs\">\n          <button onClick={() => setOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-success hover:underline\"><Check className=\"h-3.5 w-3.5\" /> {t('adminMarketingLoyaltyRedemptionRow.fulfill')}</button>\n          <button onClick={() => start(async () => { await cancelRedemptionAction(r.id); })} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingLoyaltyRedemptionRow.cancelAmpRefund')}</button>\n          {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}\n        </div>\n      )}"
+  },
+  {
+   "id": "CONTROL-8FC81BE63801",
+   "desc": "form at line 48",
+   "then": "\n      {open && r.status === 'pending' && (\n        <form action={(fd) => start(async () => { await fulfillRedemptionAction(fd); setOpen(false); })} className=\"mt-2 grid gap-2 sm:grid-cols-2\">\n          <input type=\"hidden\" name=\"id\" value={r.id} />\n          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />"
+  },
+  {
+   "id": "CONTROL-EB51DFBBE611",
+   "desc": "input at line 49",
+   "then": "      {open && r.status === 'pending' && (\n        <form action={(fd) => start(async () => { await fulfillRedemptionAction(fd); setOpen(false); })} className=\"mt-2 grid gap-2 sm:grid-cols-2\">\n          <input type=\"hidden\" name=\"id\" value={r.id} />\n          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />\n          <div className=\"sm:col-span-2\"><button className=\"inline-flex h-9 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingLoyaltyRedemptionRow.markFulfilled')}</button></div>"
+  },
+  {
+   "id": "CONTROL-5DC5135802C4",
+   "desc": "input at line 50",
+   "then": "        <form action={(fd) => start(async () => { await fulfillRedemptionAction(fd); setOpen(false); })} className=\"mt-2 grid gap-2 sm:grid-cols-2\">\n          <input type=\"hidden\" name=\"id\" value={r.id} />\n          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />\n          <div className=\"sm:col-span-2\"><button className=\"inline-flex h-9 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingLoyaltyRedemptionRow.markFulfilled')}</button></div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-CB403FC51E79",
+   "desc": "input at line 51",
+   "then": "          <input type=\"hidden\" name=\"id\" value={r.id} />\n          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />\n          <div className=\"sm:col-span-2\"><button className=\"inline-flex h-9 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingLoyaltyRedemptionRow.markFulfilled')}</button></div>\n        </form>\n      )}"
+  },
+  {
+   "id": "CONTROL-53F64ED9EBCF",
+   "desc": "button at line 52",
+   "then": "          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />\n          <div className=\"sm:col-span-2\"><button className=\"inline-flex h-9 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingLoyaltyRedemptionRow.markFulfilled')}</button></div>\n        </form>\n      )}\n    </div>"
+  },
+  {
+   "id": "CONTROL-C4602A0B5E24",
+   "desc": "input at line 51",
+   "then": "          <input type=\"hidden\" name=\"id\" value={r.id} />\n          <input name=\"code\" placeholder={t('adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional')} className={inputCls} />\n          <input name=\"notes\" placeholder={t('adminMarketingLoyaltyRedemptionRow.notesOptional')} className={inputCls} />\n          <div className=\"sm:col-span-2\"><button className=\"inline-flex h-9 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingLoyaltyRedemptionRow.markFulfilled')}</button></div>\n        </form>\n      )}"
+  }
+ ]
+}

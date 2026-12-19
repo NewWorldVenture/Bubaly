@@ -1,0 +1,511 @@
+{
+ "close": {
+  "CONTROL-0F5CC3C2979B": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-BB3D313A3228": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-ADFDC465A57D": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-4DA49EC5F82B": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-1AD14521CA23": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-1704E59F0C01": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-1CC4BD2E1998": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-DCD49B1607D1": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-B3C658CD7D42": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-5C63DE0CB44D": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-AA84EC4BFF8F": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-8FA1AFEA8590": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-80F13C78B618": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-381E9A8FE667": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-AE6B3F01071C": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-4C1B7545323A": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-F691DEA85EB9": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-9D12A993E16A": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-8CCADF6845A0": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-C778CBB78281": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-3818138E6A01": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-A46C0617A20E": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-0087DBB9B034": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-061C8850369D": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-04F9E34F9754": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+  "CONTROL-80BA1BAE7DC3": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-7633F6900846": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-DEE82CB9266F": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-19EAB4856909": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-9F23B3AC0BB3": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-6EB8D3B83AED": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-B125B8C4EAFF": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-98B21F450C8E": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-67938EA81F41": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-AF741C11353E": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-57309573F047": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-AC89D4812D9B": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-ADF8DF5A64BD": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-E01C8E4F7B2C": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-085B97071AD5": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-4829B2A23C12": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-2B0998054208": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-2E784E582831": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-C8E860ACB859": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-90570E7234A9": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-4D0899B32EA4": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "CONTROL-670B006360F0": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-E5BF55C63723": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-6B536A624668": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-07B7E2E3AA6B": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-6BD93A737826": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-E9D2869847F1": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-8AB290A54478": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-D3D65A231E7C": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-277D91B8B9F8": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-2127C0E73DD3": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-F5FFD6AD7B58": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-760B44D22729": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-E37BF9CBF666": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-0CD64B4AA0CD": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-A727D19C803D": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-BD64E8CB44D3": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-88A33411E9CA": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+  "CONTROL-9C84470C4BA1": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-5092036B51E5": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-9813855FEAC9": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-52987A4E082B": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-46E710473E60": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-9DE477C5354C": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-99F035F7682D": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-B714DD9FE122": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-73E7EAB36DC6": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-A864BF895B07": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-4DC1DFC22138": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-818D225E1462": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-1C7E39681EA5": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-D7207C27C7F8": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-63790188AE87": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-2E3E9F3B4E0B": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-2BBE8846828D": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-2E81D49F385C": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-C19B1A63D666": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-2C3B09CE4878": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-E02A87E4EFDF": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-20AFA9430859": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "CONTROL-5A0FF0A91853": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-4542E22B56A4": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-54A913272619": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-21D5F5429D37": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-94D7CFB15930": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-E1610043F7C3": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-23343BC72F0E": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-B82491D3164D": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-236CBF4C2508": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-34AAEE98923E": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-C9F18BB4DE68": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-9CC696FF5BDB": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-85B26ACF023E": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-1EFE718B2832": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-F9AB61E80B94": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-AD0870D088BB": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-9A1A6334B25D": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-FEFA5CBC296F": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-377E7F10E4DB": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "CONTROL-B09C9902F495": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-E3A589D01503": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-4AEC4CB13854": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-58634276C8C5": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-1A6E873D74C1": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-7FCF0B26990B": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-74763D9DE754": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-4F5A62088AE6": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-93E99AD3FEEB": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-7099A8D2C96A": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-661C6CC248D8": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-F440F43A463B": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-9E4B08A42514": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-AE230A1FF21C": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-63C45972E510": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-6CAA3D613C32": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-950B95617F4C": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-C3D91D399D7A": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+  "CONTROL-CE82BE8181DB": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-D8E72D658861": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-5A29D6AF7390": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-16DD74D1FF85": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-69EEDE839F38": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-7EB711A9AA43": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-1A951D1AE372": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-21ED889DA810": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-408AA8E2451D": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-FFBABD9891EB": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-46FE26551372": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-3161D62E6CAA": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-2BDCF518F739": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-57B7D618A974": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-9AF9044FE861": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-E479555498BD": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-C986036C1CE1": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-EF0C5143C2D1": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-FDAB85711B77": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-C9F6674848DE": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-EBA524A19733": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-1086EE25C92D": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-BD5D0A6B17D5": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+  "CONTROL-3D89BD18E8C4": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-E1747B732CB6": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-DBB709D69E04": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-2691F4C6DA25": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-04601765C864": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-B5E1CC51C907": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-CA769B8EC1B7": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-650B3DB2F277": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-786947F95EC8": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-3C0C1EF36778": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-46FBB2069C97": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-C33BF60D687E": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-79BE16CAA1AD": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-ABD0C9799075": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-C7FEC424A74D": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-1C8A1F68032E": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-053E71F77957": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-B6DAF82D973F": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-E4DF89EB0AEA": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-4640F47775FB": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "CONTROL-7C663AE6AC5E": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-B05CB647F8D2": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-A75E7CC1E2CF": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-433BF01C5631": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-07C73ECC52E3": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-68551557D7AD": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-37BA64FC5966": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-69DDFBB0B3BB": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-082D646FF562": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-BF29755369B9": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-F4CF9603E842": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-931C1F6D34D6": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-F5165F6E4349": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-912E31DF4E30": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-EB583B05DFAA": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-9F7443F3717D": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-FFD99B3CB02B": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-2002A8AC10B7": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+  "CONTROL-EFBC7C0D08CC": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-11176C96334E": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-83285224B16A": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-6986F11FC04A": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-3D7F9C0DB73B": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-7F8894EA3344": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-D553426D199D": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-F68A58B18026": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-60F834DC94FD": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-2B229EBE8FD2": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-2CDC86576E6C": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-03D456758BF8": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-0D928214D820": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-B0676424F9F8": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-C32D81A55364": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-895D6E373D0A": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-31848F5C75B1": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-EAFF9C723A46": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-49E1DD77102E": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-E70CF6B93DAA": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-726ECFCF69E3": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "CONTROL-BAAAF7336711": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-28F19AD90735": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-4D2B13079472": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-E82E8816ABE1": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-EF74E7D2386D": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-EC04DB62CEFF": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-78B5D24C5041": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-A1ED18F5E3EC": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-19EB67B21CA8": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-D2BA856269F8": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-3A5B610E4A3F": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-B87D69886884": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-84665FE7D5AB": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-54A17D92506D": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-8A683734D550": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-E9BDD832B074": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-5ED88EE5A0CF": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-770D53B6F67D": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-51E94808ED50": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-6E2CC922D750": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "CONTROL-462385C3EF03": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-56646AA116E5": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-48F56C99EFD6": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-A08976A42CAC": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-763F4FD03376": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-DFAF64A3AA0C": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-8320489E80DB": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-FBC977B317B6": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-E0A4003FAE05": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-E872CBDAD26F": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-8D05430E5B5B": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-5FEC51E4EA53": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-EA638819583A": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-596F8ABB3A39": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-41FD7C2E3B41": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-1CDCF7C77751": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-47FAFA20EA60": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+  "CONTROL-F0420618EDBB": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts"
+ },
+ "hold": {
+  "CONTROL-8BE35A40EF54": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The closing 'empties once it is saved' assertion is vacuous: after the save the row is completed and the textarea is unmounted, so joining zero textarea values gives '' whether or not setOutcome('') runs; typing, sending and keep-on-refusal are properly asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-AFB728BE6C6A": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Shares the it whose 'empties once it is saved' assertion passes on an unmounted textarea (zero values joined to ''), so the clear-after-save behaviour is not actually checked; the label-to-control link and typing are properly asserted."
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The 'empties once it is saved' check joins the values of every textarea left in the card, but the successful save moves the call to logged and unmounts LogOutcome, so the list is empty and the assertion passes vacuously: deleting setOutcome('') would not fail it (typing, sending and keep-on-refusal are genuinely asserted)."
+   }
+  },
+  "CONTROL-EDEAA2AF5D84": {
+   "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Both its cover only an {ok:false} answer; createGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so the submit stays loading/disabled forever with no toast - incorrect behaviour that no test would catch."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-46A3E6AFFA62": {
+   "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "Both its cover only an {ok:false} answer; fundGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so Move to goal stays loading/disabled forever with no toast and the parent cannot tell whether money moved."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-1FF24174CB80": {
+   "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test types '120.50' and asserts 12050 cents, but the real input is type=number min=0 with no step and the form has no noValidate, so a browser refuses any non-whole amount (step mismatch) before onSubmit runs; the harness calls onSubmit directly, so the asserted cents behaviour is unreachable for a user and the missing step is not caught."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-784F62068293": {
+   "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test types '45.5' and asserts 4550 cents, but the option cost input is type=number min=0 with no step in a form without noValidate, so a browser blocks a fractional cost before onSubmit; the harness bypasses constraint validation, so the test asserts behaviour a user cannot reach and does not pin a step."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-C06C74B88941": {
+   "test": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it types '42.5' and asserts 4250 cents is ordered, but the field is type=number min=1 step=1 inside a form without noValidate, so a real browser blocks that submit (step mismatch); the test asserts an outcome a user cannot produce and never asserts min/step."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-0BA1C56442B5": {
+   "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The title names the dialog's X, Escape and scrim, but the test only calls the stubbed Modal's onClose prop; the real close affordances are not exercised."
+   }
+  },
+  "CONTROL-838745D6671C": {
+   "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The title names the dialog's X, Escape and scrim, but the test only calls the stubbed Modal's onClose prop; the real close affordances are not exercised."
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-1F5254DF55DE": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A saved plan does not appear in the list."
+  },
+  "CONTROL-BDC2EB52FBAC": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A logged call keeps its old state pill and still offers the log box."
+  },
+  "CONTROL-F5451B93FAEB": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. Also cancels on one tap with no confirmation, and a cancelled call cannot be put back."
+  },
+  "CONTROL-E661761FEC2F": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A re-queued call keeps its Failed pill and Try again button."
+  },
+  "CONTROL-C2CC074D313F": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+  },
+  "CONTROL-C05138354C9F": {
+   "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+   "note": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+  },
+  "CONTROL-92AEEEEDB77B": {
+   "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+   "note": "Works, but a double tap filed the plan twice (no in-flight guard). Fixed; pinned by \"a double tap on Save Plan saves one plan, not two\"."
+  },
+  "CONTROL-A127F9784937": {
+   "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+   "note": "Works, but the AI route's own refusal reason (429 too many requests, AI not configured) was discarded for a generic toast. Fixed; pinned by \"a message the AI route refuses shows the route's own reason, not a generic one\"."
+  },
+  "CONTROL-FD55713F9856": {
+   "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+   "note": "Row works; a plan with budget_cents 0 rendered a stray \"0\" in the row and card. Fixed; pinned by \"a plan with a zero budget shows no stray figure in its row or its card\". Second direction: \"the other active plan row opens the other plan\"."
+  },
+  "CONTROL-FF1EED27CDA4": {
+   "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+   "note": "Two defects: (1) opening another plan while one is open kept the first plan's status in the picker and sent it to planAcceptedAction as prev; (2) the card was mounted only in the sidebar, which is `hidden` below lg, so on a phone tapping a plan showed nothing. Both fixed; pinned by the two other CONTROL-FF1EED27CDA4 tests."
+  },
+  "CONTROL-08AF1F0DD250": {
+   "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+   "note": "Deleted the plan on one tap with no confirmation. Fixed with useConfirm (confirm.deleteNamed / confirm.cannotBeUndone); the named test was added with the fix and failed before it."
+  },
+  "CONTROL-C750A67BFD48": {
+   "test": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+   "note": "Save path covered (real saveRewardAction, row + screen asserted). Defect: a name of only spaces passed `required`, the action saved nothing, and the form closed as if saved. Fixed in the second commit."
+  },
+  "CONTROL-2B24F39AECB7": {
+   "test": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+   "note": "Delete, pending and refused-delete paths are driven, but the button deleted on one tap with no confirmation. Fixed in the second commit (useConfirm)."
+  },
+  "CONTROL-480651290836": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "Works on ok/refused answers; a rejected action (offline) was swallowed. Fixed in the second commit. Toast text 'Rule enabled/disabled' is hard-coded English (not fixed)."
+  },
+  "CONTROL-90B978B38F68": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "Already asks first (useConfirm). A rejected action (offline) was swallowed. Fixed in the second commit."
+  },
+  "CONTROL-71CDAC140EA8": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "Name was saved with surrounding spaces; fixed. The field has only a placeholder as its name and no name attribute (minor a11y, not fixed)."
+  },
+  "CONTROL-1EAAAC2B32E7": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "A start without an end was saved, and the matcher ignores a one-sided window. Fixed."
+  },
+  "CONTROL-C22682C22628": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "An end without a start was saved and then shown nowhere; the matcher ignores it. Fixed."
+  },
+  "CONTROL-25300473B893": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "Saved correctly, but the expanded rule listed the stored slugs (do_not_disturb). Fixed; this it asserts the names only since the fix commit."
+  },
+  "CONTROL-62EC22717E0D": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "In-range values work. 0 was saved as 100, and -5 or 5000 as typed, against the field's stated 1-999. Fixed."
+  },
+  "CONTROL-D06AF7AF0A61": {
+   "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+   "note": "Not a form submit: the dialog has no form, so there is no type=submit to assert and Enter does not save (recorded, not fixed). A rejected action left it on Creating\u2026 forever with no message. Fixed. Label 'Create Rule'/'Creating\u2026' is hard-coded English (not fixed)."
+  },
+  "CONTROL-343FEBD0DE20": {
+   "test": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+   "note": "Typed values, blank and <=0 driven. A limit above the $10,000 server cap was sent and silently lowered by the server while the editor said \"Controls saved\" (defect, fixed in the second commit)."
+  },
+  "CONTROL-324D6AE57AEB": {
+   "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+   "note": "Card content, progress bar and Fund wiring are covered for the correct cases. Defects: the deadline line reads 'Past target' on the target day itself and (west of UTC) the evening before; a child's goal whose child name is unknown is labelled 'Family'. Labels on the card are hard-coded English."
+  },
+  "CONTROL-7DE77F8DEF3D": {
+   "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+   "note": "Title, progress, source sentence and onClose covered. Defect: when the goal's child name is unknown the sentence reads \"Moves money from 's Save bucket into this goal.\""
+  },
+  "CONTROL-04A25BD676A1": {
+   "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+   "note": "Remove archives the sitter on a single tap with no confirmation. The it drives the button and asserts the action, toast, refresh and the refused case; the missing confirmation is recorded as a defect."
+  },
+  "CONTROL-0DFC23149914": {
+   "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+   "note": "Label works as the select's name, but \"Who\" is hard-coded English (not in the catalogues)."
+  },
+  "CONTROL-710A30BBE747": {
+   "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+   "note": "Label works as the input's name, but \"Day\" is hard-coded English."
+  },
+  "CONTROL-543FD6C1B692": {
+   "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+   "note": "Day and time are resolved in the DEVICE zone (new Date(`${day}T${time}:00`)), not the family zone the server simulates in. The it asserts only the zone-free part (a 3-day move)."
+  },
+  "CONTROL-078624866AA7": {
+   "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+   "note": "Same device-zone reading as Day; and clearing the time then pressing Simulate throws RangeError (Invalid Date.toISOString) in the click handler, so nothing happens and nothing is said."
+  },
+  "CONTROL-485FE6B41299": {
+   "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+   "note": "The link works for a clashing commitment, but it is also shown for an over-budget SPEND and for a run that failed to reach the server, where the calendar is no help."
+  },
+  "CONTROL-E1203A860F55": {
+   "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+   "note": "Saving, ordering, the success toast, the two-option rule, a failed save and the rollback are driven and pass. Two defects on this form: the poll it creates is not shown on the page until a reload, and a blank question is dropped without a word."
+  },
+  "CONTROL-3F9C67C5879A": {
+   "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Also the icon-only button is named only by `title` (no aria-label). Write, family-day date, toast, hidden-on-canceled and both failure paths are asserted."
+  },
+  "CONTROL-35FA055BF685": {
+   "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Cancel/Reactivate has no toast either, so a tap shows nothing at all. Labels 'Cancel'/'Reactivate' are hard-coded English. Status write per row and both failure paths are asserted."
+  },
+  "CONTROL-F994D7B0BFEB": {
+   "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. The deleted subscription stays on the list under a 'Deleted' toast. It does ask first (translated, via the browser confirm); decline, accept and both failure paths are asserted."
+  },
+  "CONTROL-963029CD5E2C": {
+   "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+   "note": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Separately, a blank or spaces-only name is dropped silently: no message, dialog just sits there. Insert/update arguments, toasts, close, and failed/refused saves are asserted."
+  },
+  "CONTROL-3A99E4CD0CBA": {
+   "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Also gives no success feedback at all."
+  },
+  "CONTROL-7A1C012CBC17": {
+   "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Confirmation (by name, translated) is present and tested: decline, failure, success, no-row."
+  },
+  "CONTROL-E4A3B8F2C22B": {
+   "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Insert (family_id, created_by, defaults) and scoped update are asserted."
+  },
+  "CONTROL-300F757955F3": {
+   "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. type=submit, names, Saving\u2026/disabled while pending and re-enabled after a failure are asserted. \"Saving\u2026\", \"Save changes\", \"Add signup\" on this button are hard-coded English."
+  },
+  "CONTROL-8CA8E7AE1DDA": {
+   "test": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "Deletes on one tap with no confirmation; the delete also blanks VIN, plate and notes for good. The it drives the button and asserts the action argument and the refusal message."
+  },
+  "CONTROL-6C627D71364E": {
+   "test": "tests/the-vehicles-page-keeps-the-familys-cars-and-lets-them-be-added-edited-and-deleted.test.ts",
+   "note": "Save posts and closes correctly, but a refused save shows its reason on the page BEHIND the open dialog, and the message stays after Cancel. Also the form sends no trim or purchase_date, so the action nulls both on every edit."
+  }
+ }
+}

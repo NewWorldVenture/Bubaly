@@ -1,0 +1,272 @@
+{
+ "file": "components/modules/todos-module.tsx",
+ "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+ "tests_passed": 46,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A7827959520B",
+   "status": "covered",
+   "it": "CONTROL-A7827959520B the round button ticks a task off, and un-ticks a finished one, moving it between the lists and the counts",
+   "note": "Also driven by a second it for the in-flight disabled state and a refused save."
+  },
+  {
+   "id": "CONTROL-B6D2C559D689",
+   "status": "covered",
+   "it": "CONTROL-B6D2C559D689 the pencil opens that task in the edit dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62BC3EDC19D1",
+   "status": "covered",
+   "it": "CONTROL-62BC3EDC19D1 the bin deletes the task after a confirm, leaves it on a decline, and shows a refusal",
+   "note": "Confirmation is the browser's window.confirm (stubbed as a boundary). A second it covers the in-flight disabled state."
+  },
+  {
+   "id": "CONTROL-7CB38B265194",
+   "status": "covered",
+   "it": "CONTROL-7CB38B265194 a failed read shows the error with a retry that re-reads the categories and the tasks",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6D0D7482DFAE",
+   "status": "defect",
+   "it": "",
+   "note": "Header button labelled \"My Tasks\" (todos.myTasks) calls setTab('assigned') and so opens the \"Assigned to Me\" tab, not the tab that is itself named \"My Tasks\" (created by me). No test written, so the wrong target is not encoded."
+  },
+  {
+   "id": "CONTROL-FEE5152C9B67",
+   "status": "covered",
+   "it": "CONTROL-FEE5152C9B67 the header Add Task opens a blank new task, filed under the first category",
+   "note": "A second it covers the no-category path (default \"Tasks\" list is created first). See defect 2: in the browser the dialog can mount before the new list is read."
+  },
+  {
+   "id": "CONTROL-551E95D6687C",
+   "status": "covered",
+   "it": "CONTROL-551E95D6687C each tab lists its own tasks and carries its own count",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5F99E7352052",
+   "status": "covered",
+   "it": "CONTROL-5F99E7352052 typing in the search narrows the list to matching titles, whatever the case",
+   "note": "Driven on the All tab (local filter). The server-side search of more than 200 finished tasks is not exercised here."
+  },
+  {
+   "id": "CONTROL-99D6F7BA1447",
+   "status": "covered",
+   "it": "CONTROL-99D6F7BA1447 the clear button appears once something is typed, empties the search and goes away",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-18E9E559F533",
+   "status": "covered",
+   "it": "CONTROL-18E9E559F533 with no tasks the empty state offers Add Task, which opens a new task; the empty Completed tab offers none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-19678D0A0C18",
+   "status": "covered",
+   "it": "CONTROL-19678D0A0C18 the dashed Add Task under the list opens a new task",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32A5367C11B5",
+   "status": "covered",
+   "it": "CONTROL-32A5367C11B5 View all tasks under the summary returns to the All tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-790B55799F74",
+   "status": "covered",
+   "it": "CONTROL-790B55799F74 a top priority opens that task for editing, overdue first then by priority",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DDB1185D0C00",
+   "status": "covered",
+   "it": "CONTROL-DDB1185D0C00 View my tasks opens the My Tasks tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7ACBCC5BE3D4",
+   "status": "covered",
+   "it": "CONTROL-7ACBCC5BE3D4 View all beside Assigned to Others returns to the All tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DB7EE1A3A397",
+   "status": "covered",
+   "it": "CONTROL-DB7EE1A3A397 a task assigned to someone else is named for them and opens for editing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1EB46FD49BBA",
+   "status": "covered",
+   "it": "CONTROL-1EB46FD49BBA typing a task and pressing Enter adds it for today, assigned to me, and clears the box",
+   "note": "The box has no label, only a placeholder. A second it covers the empty box and a refused add."
+  },
+  {
+   "id": "CONTROL-DEA55FB8EE7D",
+   "status": "covered",
+   "it": "CONTROL-DEA55FB8EE7D Today, Tomorrow and This Week each add the typed task due on that day",
+   "note": "Further its cover the busy/disabled state with a retried submission id, and the no-category path."
+  },
+  {
+   "id": "CONTROL-97C27E4EA2D0",
+   "status": "covered",
+   "it": "CONTROL-97C27E4EA2D0 Pick Date opens the new task dialog, where a date can be chosen",
+   "note": "Covered for opening the new-task dialog. The title typed in the Quick Add box is not carried into the dialog (defect 4); the test does not assert that."
+  },
+  {
+   "id": "CONTROL-E5CCD841DC3A",
+   "status": "covered",
+   "it": "CONTROL-E5CCD841DC3A a created category closes its dialog and is offered in the task’s Category select",
+   "note": "Asserts close + lists re-read + new option offered. Which option ends up selected is not asserted (defect 3)."
+  },
+  {
+   "id": "CONTROL-A63AB340C49B",
+   "status": "covered",
+   "it": "CONTROL-A63AB340C49B the dialog saves a new task and the list re-reads to show it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A074C8FFFCF3",
+   "status": "covered",
+   "it": "CONTROL-A074C8FFFCF3 dismissing the category dialog closes it, creates nothing and leaves the task dialog open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A75FBDA2B1ED",
+   "status": "covered",
+   "it": "CONTROL-A75FBDA2B1ED submitting creates a family-wide category by me, and a database refusal is shown with the dialog left open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D2FA9B7B5B69",
+   "status": "covered",
+   "it": "CONTROL-D2FA9B7B5B69 the Name box is required and capped at 80 characters",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-746C331E286A",
+   "status": "covered",
+   "it": "CONTROL-746C331E286A an icon button picks the category’s icon, which is highlighted, saved and shown in the Category select",
+   "note": "Icon buttons are named only by their emoji and expose no aria-pressed (the colour swatches do); the selection is asserted through the highlight class and the saved row."
+  },
+  {
+   "id": "CONTROL-A009A2CA3362",
+   "status": "covered",
+   "it": "CONTROL-A009A2CA3362 a colour swatch is named, shows which is pressed, and the picked colour is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-10B2F59DF255",
+   "status": "unmapped",
+   "it": "",
+   "note": "The \"Shared with family\" label/checkbox was removed from NewListModal; every list is now inserted with is_shared: true (asserted in the form test)."
+  },
+  {
+   "id": "CONTROL-616AEFBC00A4",
+   "status": "unmapped",
+   "it": "",
+   "note": "The \"Shared with family\" checkbox no longer exists in the current source."
+  },
+  {
+   "id": "CONTROL-44C2C02C3E6D",
+   "status": "covered",
+   "it": "CONTROL-44C2C02C3E6D Cancel closes the category dialog, creates nothing and leaves the task dialog open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-84BCBDA51C93",
+   "status": "covered",
+   "it": "CONTROL-84BCBDA51C93 Create is the form’s submit button and is busy while the category is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FB2A4AD91EE",
+   "status": "covered",
+   "it": "CONTROL-1FB2A4AD91EE dismissing the dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A4497A505A30",
+   "status": "covered",
+   "it": "CONTROL-A4497A505A30 submitting a new task sends every field to the create action and shows the task under its day, person and category",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F3A75FCF705F",
+   "status": "covered",
+   "it": "CONTROL-F3A75FCF705F the Title box is required, trimmed and capped at 200 characters",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-37923AE5B56A",
+   "status": "covered",
+   "it": "CONTROL-37923AE5B56A the Notes box is saved trimmed, and saved as nothing when left blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7E673107EF4",
+   "status": "covered",
+   "it": "CONTROL-E7E673107EF4 the Category select offers the family’s categories for a new task and is fixed on an existing one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-94A6ED79E1BD",
+   "status": "covered",
+   "it": "CONTROL-94A6ED79E1BD New beside the category opens the new category dialog over the task, and is not offered on an existing task",
+   "note": "Covered for opening the category dialog. The category created there is not selected in the task dialog afterwards (defect 3); not asserted."
+  },
+  {
+   "id": "CONTROL-FB0B350434DB",
+   "status": "covered",
+   "it": "CONTROL-FB0B350434DB the Priority select offers four levels and the chosen one is saved and badged",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A51A0B0591B6",
+   "status": "covered",
+   "it": "CONTROL-A51A0B0591B6 the Due date box takes a calendar date, saved as picked and shown on the row; left empty the task has no date",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D3A0D8D1FE65",
+   "status": "covered",
+   "it": "CONTROL-D3A0D8D1FE65 the Assign to select offers every member and Unassigned, and the chosen person is saved and named on the row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D750A8657F1C",
+   "status": "covered",
+   "it": "CONTROL-D750A8657F1C Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-953074F92994",
+   "status": "covered",
+   "it": "CONTROL-953074F92994 the submit button is the form’s own, reads Add Task or Save, and is busy while the save is in flight",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The header \"My Tasks\" button opens the \"Assigned to Me\" tab, not the tab named \"My Tasks\".",
+   "evidence": "components/modules/todos-module.tsx PageHeader action: <Button ... onClick={() => setTab('assigned')}>{tr('todos.myTasks')}</Button>. TABS has id 'mine' labelled todosModule.tab.myTasks (\"My Tasks\", created_by === selfId) and id 'assigned' labelled \"Assigned to Me\". With the test fixture the two differ: My Tasks = [Pay rent, Book dentist], Assigned to Me = [Pay rent, Walk dog]. The rail's \"View my tasks\" goes to 'mine'. CONTROL-6D0D7482DFAE."
+  },
+  {
+   "summary": "First Add Task in a family with no category: the task dialog can mount with an empty category and then refuses every save with \"Pick a category\". (By code reading; the harness renders only after the re-read lands, so it is not reproduced in the test.)",
+   "evidence": "openAdd(): `if (lists.length === 0) { await ensureListId(); } setAddOpen(true);` and ensureListId() does `void refreshLists()` (not awaited). ItemModal then mounts while `lists` is still [] and seeds `useState(item?.list_id ?? lists[0]?.id ?? '')` = '' once; nothing updates listId when the list arrives. The <select value=\"\"> then displays the single new option, but save() hits `if (!listId) { toastError(tr('todosModule.pickACategory')); return; }`, and with one option the user cannot fire onChange to fix it short of closing and reopening. Affects header Add Task, empty-state Add Task, dashed Add Task and Pick Date."
+  },
+  {
+   "summary": "A category created from the task dialog's \"New\" button is not selected for the task being written.",
+   "evidence": "NewListModal calls onCreated(data.id) but TodosModule passes `onCreated={() => { setNewListOpen(false); void refreshLists(); }}`, dropping the id; ItemModal's listId state is never told. The new option appears in the Category select (asserted) while the previous category stays selected, so the task is filed under the old category unless the user re-picks."
+  },
+  {
+   "summary": "Quick Add \"Pick Date\" discards the context of the typed task: it opens a blank New task dialog (low severity).",
+   "evidence": "The Pick Date button in the Quick Add card is `onClick={openAdd}`; openAdd only sets addOpen. quickTitle is not passed to ItemModal (its title state starts at item?.title ?? ''), so a title typed in the Quick Add box has to be typed again."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "file": "components/modules/experience-scorecard-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FA7CFA4A805F",
+   "desc": "ErrorState at line 76",
+   "then": "\n  if (loading) return <SkeletonList count={5} />;\n  if (error) return <ErrorState message={t('experienceScorecardModule.couldNotLoadTheExperience')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  }
+ ]
+}

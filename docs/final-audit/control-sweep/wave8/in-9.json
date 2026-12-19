@@ -1,0 +1,95 @@
+{
+ "file": "components/modules/wishlists-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7B17330CC397",
+   "desc": "Button at line 135",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"wishlists\" />\n            {isOwnList && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('wishlists.addAWish')}</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-51BD71C49719",
+   "desc": "button at line 143",
+   "then": "      <div className=\"flex max-h-28 flex-wrap gap-1.5 mb-5 overflow-y-auto\">\n        {members.map((m) => (\n          <button key={m.id} onClick={() => setActiveMember(m.id)}\n            className={cn('inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition',\n              activeMember === m.id ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>\n            <Avatar name={m.display_name} size={18} />"
+  },
+  {
+   "id": "CONTROL-4B1EB900C1F4",
+   "desc": "Button at line 162",
+   "then": "        <EmptyState icon={Gift} title={isOwnList ? 'Your wish list is empty' : `${memberName(activeMember)} hasn't added wishes yet`}\n          description={isOwnList ? 'Add things you\\'d love for birthdays and holidays \u2014 your family can claim them as gifts.' : 'Check back later, or nudge them to add some ideas.'}\n          action={isOwnList && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('wishlists.addAWish')}</Button>} />\n      ) : (\n        <div className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3\">\n          {visible.map((row) => {"
+  },
+  {
+   "id": "CONTROL-19F590468980",
+   "desc": "button at line 180",
+   "then": "                    {isOwnList && (\n                      <>\n                        <button onClick={() => openEdit(w)} aria-label={t('wishlists.edit')} className=\"p-1 rounded text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                        <button onClick={() => remove(w)} aria-label={t('wishlists.remove')} className=\"p-1 rounded text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                      </>\n                    )}"
+  },
+  {
+   "id": "CONTROL-7A20BFE709B0",
+   "desc": "button at line 181",
+   "then": "                      <>\n                        <button onClick={() => openEdit(w)} aria-label={t('wishlists.edit')} className=\"p-1 rounded text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                        <button onClick={() => remove(w)} aria-label={t('wishlists.remove')} className=\"p-1 rounded text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                      </>\n                    )}\n                  </div>"
+  },
+  {
+   "id": "CONTROL-D69231F17508",
+   "desc": "a at line 190",
+   "then": "                <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted\">\n                  {w.price != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{w.price}</span>}\n                  {w.url && <a href={w.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('wishlists.view')}</a>}\n                </div>\n                {/* Gift coordination (hidden from owner) */}\n                {!isOwnList && ("
+  },
+  {
+   "id": "CONTROL-ED036D878DC4",
+   "desc": "ExternalLink at line 190",
+   "then": "                <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted\">\n                  {w.price != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{w.price}</span>}\n                  {w.url && <a href={w.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('wishlists.view')}</a>}\n                </div>\n                {/* Gift coordination (hidden from owner) */}\n                {!isOwnList && ("
+  },
+  {
+   "id": "CONTROL-F3D71039DF25",
+   "desc": "button at line 211",
+   "then": "                      <div className=\"flex items-center gap-1.5 ml-auto\">\n                        {cs === 'claimed_by_you' && (\n                          <button onClick={() => togglePurchased(w)} className={cn('text-xs font-medium inline-flex items-center gap-1', w.is_purchased ? 'text-blue-300' : 'text-muted hover:text-blue-300')}>\n                            <ShoppingBag className=\"h-3.5 w-3.5\" />{w.is_purchased ? 'Bought' : 'Mark bought'}\n                          </button>\n                        )}"
+  },
+  {
+   "id": "CONTROL-A00CD019BC49",
+   "desc": "Button at line 216",
+   "then": "                        )}\n                        {canClaim && (\n                          <Button size=\"sm\" variant={cs === 'claimed_by_you' ? 'outline' : 'primary'} onClick={() => toggleClaim(w)} className=\"gap-1 h-7 text-xs\">\n                            {cs === 'claimed_by_you' ? <><Check className=\"h-3.5 w-3.5\" /> {t('wishlists.claimed')}</> : <><HandHeart className=\"h-3.5 w-3.5\" /> {t('wishlists.claimGift')}</>}\n                          </Button>\n                        )}"
+  },
+  {
+   "id": "CONTROL-E035C16A5AB3",
+   "desc": "Modal at line 231",
+   "then": "\n      {/* Add/edit (own list only) */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit wish' : 'Add a wish'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('wishlists.whatDoYouWishFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('wishlists.eGLegoBotanicalsSet')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-2C2611A0F739",
+   "desc": "form at line 232",
+   "then": "      {/* Add/edit (own list only) */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit wish' : 'Add a wish'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('wishlists.whatDoYouWishFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('wishlists.eGLegoBotanicalsSet')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-B84B21AE96F7",
+   "desc": "Input at line 234",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('wishlists.whatDoYouWishFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('wishlists.eGLegoBotanicalsSet')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('wishlists.link')}>"
+  },
+  {
+   "id": "CONTROL-46B8E008998E",
+   "desc": "Input at line 238",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('wishlists.link')}>\n              {(id) => <Input id={id} type=\"url\" value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"https://\u2026\" />}\n            </Field>\n            <Field label={t('wishlists.approxPrice')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder=\"0.00\" />}"
+  },
+  {
+   "id": "CONTROL-EBCCA3DF9358",
+   "desc": "Input at line 241",
+   "then": "            </Field>\n            <Field label={t('wishlists.approxPrice')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder=\"0.00\" />}\n            </Field>\n          </div>\n          <Field label={t('wishlists.priority')}>"
+  },
+  {
+   "id": "CONTROL-A322A209071B",
+   "desc": "Select at line 246",
+   "then": "          <Field label={t('wishlists.priority')}>\n            {(id) => (\n              <Select id={id} value={form.priority} onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as WishPriority }))}>\n                {(Object.keys(WISH_PRIORITY_LABELS) as WishPriority[]).map((p) => <option key={p} value={p}>{WISH_PRIORITY_LABELS[p]}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-DEEE9A6D53B6",
+   "desc": "Textarea at line 252",
+   "then": "          </Field>\n          <Field label={t('wishlists.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('wishlists.sizeColorAnyDetails')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('wishlists.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-FA2F305AC354",
+   "desc": "Button at line 255",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('wishlists.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add wish'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-2A1547B7782F",
+   "desc": "Button at line 256",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('wishlists.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add wish'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

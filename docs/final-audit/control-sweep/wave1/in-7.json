@@ -1,0 +1,310 @@
+{
+ "file": "components/modules/language-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1E672165F15E",
+   "desc": "ErrorState at line 146",
+   "then": "  const refresh = () => { void goals.refresh(); void sessions.refresh(); void cards.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('languageModule.couldNotLoadLanguagePractice')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-C3D8A5C3F2B8",
+   "desc": "Button at line 156",
+   "then": "          <div className=\"flex flex-wrap items-center gap-2\">\n            <AiInsight kind=\"language\" iconOnly />\n            {goal && <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('language.logPractice')}</Button>}\n            {goal && <Button variant=\"secondary\" onClick={() => setCardForm({ open: true, card: null })}><Plus className=\"h-4 w-4\" /> {tr('language.card')}</Button>}\n            <Button variant={goal ? 'ghost' : 'primary'} onClick={() => setGoalForm({ open: true, goal: null })}><Languages className=\"h-4 w-4\" /> {goal ? 'New goal' : 'Start a language'}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-0D67AC3A50D9",
+   "desc": "Button at line 157",
+   "then": "            <AiInsight kind=\"language\" iconOnly />\n            {goal && <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('language.logPractice')}</Button>}\n            {goal && <Button variant=\"secondary\" onClick={() => setCardForm({ open: true, card: null })}><Plus className=\"h-4 w-4\" /> {tr('language.card')}</Button>}\n            <Button variant={goal ? 'ghost' : 'primary'} onClick={() => setGoalForm({ open: true, goal: null })}><Languages className=\"h-4 w-4\" /> {goal ? 'New goal' : 'Start a language'}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-45B4BAA1D837",
+   "desc": "Button at line 158",
+   "then": "            {goal && <Button variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('language.logPractice')}</Button>}\n            {goal && <Button variant=\"secondary\" onClick={() => setCardForm({ open: true, card: null })}><Plus className=\"h-4 w-4\" /> {tr('language.card')}</Button>}\n            <Button variant={goal ? 'ghost' : 'primary'} onClick={() => setGoalForm({ open: true, goal: null })}><Languages className=\"h-4 w-4\" /> {goal ? 'New goal' : 'Start a language'}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-D596D84DE29A",
+   "desc": "Button at line 164",
+   "then": "\n      {goals.data.length === 0 || !goal || !deck || !week || !level || !suggestion ? (\n        <EmptyState icon={Languages} title={tr('language.noLanguageGoalsYet')} description={tr('languageModule.pickWhoIsLearningWhat')} action={<Button onClick={() => setGoalForm({ open: true, goal: null })}><Languages className=\"h-4 w-4\" /> {tr('language.startALanguage')}</Button>} />\n      ) : (\n        <>\n          {goals.data.length > 1 && ("
+  },
+  {
+   "id": "CONTROL-453707466767",
+   "desc": "button at line 170",
+   "then": "            <div className=\"flex flex-wrap items-center gap-2\" role=\"tablist\" aria-label={tr('language.languageGoal')}>\n              {visibleGoals.map((g) => (\n                <button key={g.id} role=\"tab\" aria-selected={g.id === goalId} onClick={() => { setGoalId(g.id); setRevealed(false); }} className={cn('rounded-full border px-3 py-1.5 text-sm transition coarse:min-h-11', g.id === goalId ? 'border-brand bg-brand/15 text-brand-text' : 'border-border bg-surface/40 text-muted hover:text-fg', !g.is_active && 'opacity-60')}>\n                  {languageMeta(g.language_code).flag} {nameOf(g.member_id)} <span className=\"text-xs opacity-70\">\u00b7 {g.language_label}</span>\n                </button>\n              ))}"
+  },
+  {
+   "id": "CONTROL-345861313A6E",
+   "desc": "button at line 174",
+   "then": "                </button>\n              ))}\n              {goals.data.some((g) => !g.is_active) && <button onClick={() => setShowArchived((v) => !v)} className=\"text-xs text-muted hover:text-fg\">{showArchived ? 'Hide' : 'Show'} archived</button>}\n            </div>\n          )}\n"
+  },
+  {
+   "id": "CONTROL-CFA2B14DFE83",
+   "desc": "Button at line 208",
+   "then": "            </div>\n            <div className=\"flex items-center gap-2\">\n              {suggestion.kind === 'vocab' ? <Button size=\"sm\" onClick={() => setTab('review')}><Layers className=\"h-3.5 w-3.5\" /> {tr('language.review')}</Button>\n                : suggestion.kind === 'tutor' ? <AiInsight kind=\"language\" />\n                : <Button size=\"sm\" variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-3.5 w-3.5\" /> Log {suggestion.minutes} min</Button>}\n              <button onClick={() => setGoalForm({ open: true, goal })} aria-label={tr('language.editGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-1797920EC887",
+   "desc": "Button at line 210",
+   "then": "              {suggestion.kind === 'vocab' ? <Button size=\"sm\" onClick={() => setTab('review')}><Layers className=\"h-3.5 w-3.5\" /> {tr('language.review')}</Button>\n                : suggestion.kind === 'tutor' ? <AiInsight kind=\"language\" />\n                : <Button size=\"sm\" variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-3.5 w-3.5\" /> Log {suggestion.minutes} min</Button>}\n              <button onClick={() => setGoalForm({ open: true, goal })} aria-label={tr('language.editGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              <button onClick={() => archiveGoal(goal, !goal.is_active)} aria-label={goal.is_active ? 'Archive goal' : 'Reopen goal'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{goal.is_active ? <PauseCircle className=\"h-4 w-4\" /> : <PlayCircle className=\"h-4 w-4\" />}</button>\n              <button onClick={() => deleteGoal(goal)} aria-label={tr('language.deleteGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-0C14A48E8698",
+   "desc": "button at line 211",
+   "then": "                : suggestion.kind === 'tutor' ? <AiInsight kind=\"language\" />\n                : <Button size=\"sm\" variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-3.5 w-3.5\" /> Log {suggestion.minutes} min</Button>}\n              <button onClick={() => setGoalForm({ open: true, goal })} aria-label={tr('language.editGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              <button onClick={() => archiveGoal(goal, !goal.is_active)} aria-label={goal.is_active ? 'Archive goal' : 'Reopen goal'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{goal.is_active ? <PauseCircle className=\"h-4 w-4\" /> : <PlayCircle className=\"h-4 w-4\" />}</button>\n              <button onClick={() => deleteGoal(goal)} aria-label={tr('language.deleteGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-789FF9A462D9",
+   "desc": "button at line 212",
+   "then": "                : <Button size=\"sm\" variant=\"secondary\" onClick={() => setSessionOpen(true)}><Timer className=\"h-3.5 w-3.5\" /> Log {suggestion.minutes} min</Button>}\n              <button onClick={() => setGoalForm({ open: true, goal })} aria-label={tr('language.editGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              <button onClick={() => archiveGoal(goal, !goal.is_active)} aria-label={goal.is_active ? 'Archive goal' : 'Reopen goal'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{goal.is_active ? <PauseCircle className=\"h-4 w-4\" /> : <PlayCircle className=\"h-4 w-4\" />}</button>\n              <button onClick={() => deleteGoal(goal)} aria-label={tr('language.deleteGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-95D2F59B8143",
+   "desc": "button at line 213",
+   "then": "              <button onClick={() => setGoalForm({ open: true, goal })} aria-label={tr('language.editGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              <button onClick={() => archiveGoal(goal, !goal.is_active)} aria-label={goal.is_active ? 'Archive goal' : 'Reopen goal'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{goal.is_active ? <PauseCircle className=\"h-4 w-4\" /> : <PlayCircle className=\"h-4 w-4\" />}</button>\n              <button onClick={() => deleteGoal(goal)} aria-label={tr('language.deleteGoal')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n            </div>\n          </div>\n"
+  },
+  {
+   "id": "CONTROL-6B96AFD66EB6",
+   "desc": "button at line 219",
+   "then": "          <div className=\"flex items-center gap-2 border-b border-border\" role=\"tablist\">\n            {([['review', `Review (${deck.due})`], ['cards', `Cards (${deck.total})`], ['sessions', `Practice log (${mySessions.length})`]] as const).map(([key, label]) => (\n              <button key={key} role=\"tab\" aria-selected={tab === key} onClick={() => setTab(key)} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === key ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{label}</button>\n            ))}\n            {tab === 'cards' && starterDeck(goal.language_code).length > 0 && <Button size=\"sm\" variant=\"secondary\" className=\"ml-auto mb-1\" onClick={addStarterDeck} loading={adding}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('language.starterDeck')}</Button>}\n          </div>"
+  },
+  {
+   "id": "CONTROL-006EE12E3435",
+   "desc": "Button at line 221",
+   "then": "              <button key={key} role=\"tab\" aria-selected={tab === key} onClick={() => setTab(key)} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === key ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{label}</button>\n            ))}\n            {tab === 'cards' && starterDeck(goal.language_code).length > 0 && <Button size=\"sm\" variant=\"secondary\" className=\"ml-auto mb-1\" onClick={addStarterDeck} loading={adding}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('language.starterDeck')}</Button>}\n          </div>\n\n          {tab === 'review' && ("
+  },
+  {
+   "id": "CONTROL-E7B6392DC63A",
+   "desc": "button at line 237",
+   "then": "                      <div className=\"mt-6 grid grid-cols-4 gap-2\">\n                        {GRADES.map((g) => (\n                          <button key={g.value} onClick={() => gradeCard(current, g.value)} className={cn('rounded-xl border px-2 py-3 text-sm coarse:min-h-12', g.value === 1 ? 'border-rose-500/30 hover:bg-rose-500/10' : g.value === 5 ? 'border-emerald-500/30 hover:bg-emerald-500/10' : 'border-border hover:bg-surface')}>\n                            <span className=\"block font-semibold\">{g.label}</span>\n                            <span className=\"block text-[10px] text-muted\">{sm2(current, g.value, today).interval_days}d</span>\n                          </button>"
+  },
+  {
+   "id": "CONTROL-D075DBB86226",
+   "desc": "Button at line 245",
+   "then": "                    </>\n                  ) : (\n                    <Button className=\"mt-6\" onClick={() => setRevealed(true)}><RotateCcw className=\"h-4 w-4\" /> {tr('language.showAnswer')}</Button>\n                  )}\n                </div>\n                {reviewedCount > 0 && <p className=\"mt-3 text-center text-xs text-muted\">{reviewedCount} {tr('language.reviewedThisSitting')} <button onClick={finishReview} className=\"text-brand-text hover:underline\">{tr('language.logItAsPractice')}</button></p>}"
+  },
+  {
+   "id": "CONTROL-EC27137E2265",
+   "desc": "button at line 248",
+   "then": "                  )}\n                </div>\n                {reviewedCount > 0 && <p className=\"mt-3 text-center text-xs text-muted\">{reviewedCount} {tr('language.reviewedThisSitting')} <button onClick={finishReview} className=\"text-brand-text hover:underline\">{tr('language.logItAsPractice')}</button></p>}\n              </div>\n            ) : (\n              <div className=\"rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center\">"
+  },
+  {
+   "id": "CONTROL-734CFB85C7C6",
+   "desc": "Button at line 254",
+   "then": "                <p className=\"font-semibold\">{tr('language.deckClearForToday')}</p>\n                <p className=\"mt-1 text-sm text-muted\">{deck.total === 0 ? 'Add a starter deck or your own cards to begin.' : `Next cards come due ${myCards.filter((c) => !c.is_suspended && c.due_on > isoDate(today)).sort((a, b) => a.due_on.localeCompare(b.due_on))[0]?.due_on ? fmtDate(myCards.filter((c) => !c.is_suspended && c.due_on > isoDate(today)).sort((a, b) => a.due_on.localeCompare(b.due_on))[0].due_on) : 'when you add more'}.`}</p>\n                {reviewedCount > 0 && <Button className=\"mt-4\" onClick={finishReview}><Check className=\"h-4 w-4\" /> Log {reviewedCount} {tr('language.reviewsAsPractice')}</Button>}\n                {deck.total === 0 && starterDeck(goal.language_code).length > 0 && <Button className=\"mt-4\" onClick={addStarterDeck} loading={adding}><Wand2 className=\"h-4 w-4\" /> {tr('language.addThe')} {goal.language_label} {tr('language.starterDeck')}</Button>}\n              </div>\n            )"
+  },
+  {
+   "id": "CONTROL-051C6D0D9AAD",
+   "desc": "Button at line 255",
+   "then": "                <p className=\"mt-1 text-sm text-muted\">{deck.total === 0 ? 'Add a starter deck or your own cards to begin.' : `Next cards come due ${myCards.filter((c) => !c.is_suspended && c.due_on > isoDate(today)).sort((a, b) => a.due_on.localeCompare(b.due_on))[0]?.due_on ? fmtDate(myCards.filter((c) => !c.is_suspended && c.due_on > isoDate(today)).sort((a, b) => a.due_on.localeCompare(b.due_on))[0].due_on) : 'when you add more'}.`}</p>\n                {reviewedCount > 0 && <Button className=\"mt-4\" onClick={finishReview}><Check className=\"h-4 w-4\" /> Log {reviewedCount} {tr('language.reviewsAsPractice')}</Button>}\n                {deck.total === 0 && starterDeck(goal.language_code).length > 0 && <Button className=\"mt-4\" onClick={addStarterDeck} loading={adding}><Wand2 className=\"h-4 w-4\" /> {tr('language.addThe')} {goal.language_label} {tr('language.starterDeck')}</Button>}\n              </div>\n            )\n          )}"
+  },
+  {
+   "id": "CONTROL-256B95BA9640",
+   "desc": "Button at line 262",
+   "then": "          {tab === 'cards' && (\n            myCards.length === 0 ? (\n              <EmptyState icon={Layers} title={tr('language.noCardsYet')} description=\"Twenty high-frequency words come as a starter deck; add the words from class, the show you watched, or dinner.\" action={<Button onClick={() => setCardForm({ open: true, card: null })}><Plus className=\"h-4 w-4\" /> {tr('language.addACard')}</Button>} />\n            ) : (\n              <ul className=\"grid gap-2 sm:grid-cols-2\">\n                {[...myCards].sort((a, b) => a.due_on.localeCompare(b.due_on) || a.term.localeCompare(b.term)).map((c) => ("
+  },
+  {
+   "id": "CONTROL-4A7FBB8A4C95",
+   "desc": "button at line 271",
+   "then": "                      <p className=\"text-[11px] text-muted\">{c.is_suspended ? 'Suspended' : c.due_on <= isoDate(today) ? 'Due now' : `Due ${fmtDate(c.due_on)}`} \u00b7 {c.repetitions === 0 && c.lapses === 0 ? 'new' : `${c.interval_days}d interval \u00b7 ease ${c.ease}`}{c.lapses ? ` \u00b7 ${c.lapses} lapse${c.lapses === 1 ? '' : 's'}` : ''}</p>\n                    </div>\n                    <button onClick={() => toggleSuspend(c)} aria-label={c.is_suspended ? 'Resume card' : 'Suspend card'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{c.is_suspended ? <PlayCircle className=\"h-4 w-4\" /> : <PauseCircle className=\"h-4 w-4\" />}</button>\n                    <button onClick={() => setCardForm({ open: true, card: c })} aria-label={`Edit ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => deleteCard(c)} aria-label={`Delete ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-C86CAEDBA7BB",
+   "desc": "button at line 272",
+   "then": "                    </div>\n                    <button onClick={() => toggleSuspend(c)} aria-label={c.is_suspended ? 'Resume card' : 'Suspend card'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{c.is_suspended ? <PlayCircle className=\"h-4 w-4\" /> : <PauseCircle className=\"h-4 w-4\" />}</button>\n                    <button onClick={() => setCardForm({ open: true, card: c })} aria-label={`Edit ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => deleteCard(c)} aria-label={`Delete ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </li>\n                ))}"
+  },
+  {
+   "id": "CONTROL-0EE9B4E8B00B",
+   "desc": "button at line 273",
+   "then": "                    <button onClick={() => toggleSuspend(c)} aria-label={c.is_suspended ? 'Resume card' : 'Suspend card'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\">{c.is_suspended ? <PlayCircle className=\"h-4 w-4\" /> : <PauseCircle className=\"h-4 w-4\" />}</button>\n                    <button onClick={() => setCardForm({ open: true, card: c })} aria-label={`Edit ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => deleteCard(c)} aria-label={`Delete ${c.term}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </li>\n                ))}\n              </ul>"
+  },
+  {
+   "id": "CONTROL-4F5AD0EA4D6B",
+   "desc": "Button at line 282",
+   "then": "          {tab === 'sessions' && (\n            mySessions.length === 0 ? (\n              <EmptyState icon={Timer} title={tr('language.nothingLoggedYet')} description={tr('languageModule.logAnythingAClassTen')} action={<Button onClick={() => setSessionOpen(true)}><Timer className=\"h-4 w-4\" /> {tr('language.logPractice')}</Button>} />\n            ) : (\n              <ul className=\"space-y-2\">\n                {mySessions.slice(0, 40).map((s) => ("
+  },
+  {
+   "id": "CONTROL-C57243CE75F3",
+   "desc": "button at line 292",
+   "then": "                      <p className=\"text-[11px] text-muted\">{fmtDate(s.practiced_on)}{s.member_id ? ` \u00b7 ${nameOf(s.member_id)}` : ''}{s.topic ? ` \u00b7 ${s.topic}` : ''}{s.corrections.length ? ` \u00b7 ${s.corrections.length} correction${s.corrections.length === 1 ? '' : 's'}` : ''}</p>\n                    </div>\n                    <button onClick={() => deleteSession(s)} aria-label={tr('language.deleteSession')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                  </li>\n                ))}\n              </ul>"
+  },
+  {
+   "id": "CONTROL-F9087F5CD784",
+   "desc": "GoalForm at line 302",
+   "then": "\n      {goalForm.open && (\n        <GoalForm familyId={familyId} userId={userId} members={members} goal={goalForm.goal} defaultMember={selfMember?.id ?? null} onClose={() => setGoalForm({ open: false, goal: null })} onSaved={(id) => { setGoalForm({ open: false, goal: null }); setGoalId(id); success(tr('languageModule.goalSaved')); }} />\n      )}\n      {cardForm.open && goal && (\n        <CardForm familyId={familyId} userId={userId} goalId={goal.id} card={cardForm.card} onClose={() => setCardForm({ open: false, card: null })} onSaved={() => { setCardForm({ open: false, card: null }); success(tr('languageModule.cardSaved')); }} />"
+  },
+  {
+   "id": "CONTROL-BCBE70B26292",
+   "desc": "CardForm at line 305",
+   "then": "      )}\n      {cardForm.open && goal && (\n        <CardForm familyId={familyId} userId={userId} goalId={goal.id} card={cardForm.card} onClose={() => setCardForm({ open: false, card: null })} onSaved={() => { setCardForm({ open: false, card: null }); success(tr('languageModule.cardSaved')); }} />\n      )}\n      {sessionOpen && goal && (\n        <SessionForm familyId={familyId} userId={userId} goal={goal} suggested={suggestion} onClose={() => setSessionOpen(false)} onSaved={() => { setSessionOpen(false); success(tr('languageModule.practiceLogged')); }} />"
+  },
+  {
+   "id": "CONTROL-0E400BC06BE6",
+   "desc": "SessionForm at line 308",
+   "then": "      )}\n      {sessionOpen && goal && (\n        <SessionForm familyId={familyId} userId={userId} goal={goal} suggested={suggestion} onClose={() => setSessionOpen(false)} onSaved={() => { setSessionOpen(false); success(tr('languageModule.practiceLogged')); }} />\n      )}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-626403D5B502",
+   "desc": "Modal at line 353",
+   "then": "\n  return (\n    <Modal open title={goal ? 'Edit language goal' : 'Start a language'} description=\"Levels follow the CEFR scale; the hours estimate comes from the usual guided-learning bands.\" onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={goal?.member_id ?? defaultMember ?? ''}>{!goal && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-B713511E2CA1",
+   "desc": "form at line 354",
+   "then": "  return (\n    <Modal open title={goal ? 'Edit language goal' : 'Start a language'} description=\"Levels follow the CEFR scale; the hours estimate comes from the usual guided-learning bands.\" onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={goal?.member_id ?? defaultMember ?? ''}>{!goal && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('language.language')} required>{(id) => <Select id={id} name=\"language_code\" value={code} onChange={(e) => setCode(e.target.value)}>{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.flag} {l.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-DFBA66E62F15",
+   "desc": "Select at line 356",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={goal?.member_id ?? defaultMember ?? ''}>{!goal && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('language.language')} required>{(id) => <Select id={id} name=\"language_code\" value={code} onChange={(e) => setCode(e.target.value)}>{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.flag} {l.label}</option>)}</Select>}</Field>\n        </div>\n        {code === 'other' && <Field label={tr('language.languageName')} required>{(id) => <Input id={id} name=\"language_label\" defaultValue={goal?.language_label ?? ''} placeholder={tr('language.tagalog')} />}</Field>}"
+  },
+  {
+   "id": "CONTROL-9B6F26096E1C",
+   "desc": "Select at line 357",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={goal?.member_id ?? defaultMember ?? ''}>{!goal && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('language.language')} required>{(id) => <Select id={id} name=\"language_code\" value={code} onChange={(e) => setCode(e.target.value)}>{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.flag} {l.label}</option>)}</Select>}</Field>\n        </div>\n        {code === 'other' && <Field label={tr('language.languageName')} required>{(id) => <Input id={id} name=\"language_label\" defaultValue={goal?.language_label ?? ''} placeholder={tr('language.tagalog')} />}</Field>}\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8FA82C108197",
+   "desc": "Input at line 359",
+   "then": "          <Field label={tr('language.language')} required>{(id) => <Select id={id} name=\"language_code\" value={code} onChange={(e) => setCode(e.target.value)}>{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.flag} {l.label}</option>)}</Select>}</Field>\n        </div>\n        {code === 'other' && <Field label={tr('language.languageName')} required>{(id) => <Input id={id} name=\"language_label\" defaultValue={goal?.language_label ?? ''} placeholder={tr('language.tagalog')} />}</Field>}\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Now\">{(id) => <Select id={id} name=\"current_level\" defaultValue={goal?.current_level ?? 'A0'}>{CEFR.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.target')}>{(id) => <Select id={id} name=\"target_level\" defaultValue={goal?.target_level ?? 'B1'}>{CEFR.filter((l) => l.value !== 'A0').map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-300F0E9CF145",
+   "desc": "Select at line 361",
+   "then": "        {code === 'other' && <Field label={tr('language.languageName')} required>{(id) => <Input id={id} name=\"language_label\" defaultValue={goal?.language_label ?? ''} placeholder={tr('language.tagalog')} />}</Field>}\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Now\">{(id) => <Select id={id} name=\"current_level\" defaultValue={goal?.current_level ?? 'A0'}>{CEFR.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.target')}>{(id) => <Select id={id} name=\"target_level\" defaultValue={goal?.target_level ?? 'B1'}>{CEFR.filter((l) => l.value !== 'A0').map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutesWeek')}>{(id) => <Input id={id} name=\"weekly_minutes\" type=\"number\" min={0} max={3000} step={5} defaultValue={goal?.weekly_minutes ?? 90} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-7231248E822D",
+   "desc": "Select at line 362",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Now\">{(id) => <Select id={id} name=\"current_level\" defaultValue={goal?.current_level ?? 'A0'}>{CEFR.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.target')}>{(id) => <Select id={id} name=\"target_level\" defaultValue={goal?.target_level ?? 'B1'}>{CEFR.filter((l) => l.value !== 'A0').map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutesWeek')}>{(id) => <Input id={id} name=\"weekly_minutes\" type=\"number\" min={0} max={3000} step={5} defaultValue={goal?.weekly_minutes ?? 90} />}</Field>\n        </div>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" defaultValue={goal?.reason ?? ''} placeholder={tr('language.grandmaSpeaksItSchoolExamIn')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C3BF189EA188",
+   "desc": "Input at line 363",
+   "then": "          <Field label=\"Now\">{(id) => <Select id={id} name=\"current_level\" defaultValue={goal?.current_level ?? 'A0'}>{CEFR.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.target')}>{(id) => <Select id={id} name=\"target_level\" defaultValue={goal?.target_level ?? 'B1'}>{CEFR.filter((l) => l.value !== 'A0').map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutesWeek')}>{(id) => <Input id={id} name=\"weekly_minutes\" type=\"number\" min={0} max={3000} step={5} defaultValue={goal?.weekly_minutes ?? 90} />}</Field>\n        </div>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" defaultValue={goal?.reason ?? ''} placeholder={tr('language.grandmaSpeaksItSchoolExamIn')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={goal?.notes ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D8B3BDB5765F",
+   "desc": "Input at line 365",
+   "then": "          <Field label={tr('language.minutesWeek')}>{(id) => <Input id={id} name=\"weekly_minutes\" type=\"number\" min={0} max={3000} step={5} defaultValue={goal?.weekly_minutes ?? 90} />}</Field>\n        </div>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" defaultValue={goal?.reason ?? ''} placeholder={tr('language.grandmaSpeaksItSchoolExamIn')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={goal?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-18473DC66E2B",
+   "desc": "Textarea at line 366",
+   "then": "        </div>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" defaultValue={goal?.reason ?? ''} placeholder={tr('language.grandmaSpeaksItSchoolExamIn')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={goal?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveGoal')}</Button>"
+  },
+  {
+   "id": "CONTROL-A513B6913CA5",
+   "desc": "Button at line 368",
+   "then": "        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={goal?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveGoal')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-9E2397A5FA8D",
+   "desc": "Button at line 369",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveGoal')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-5691405DB985",
+   "desc": "Modal at line 399",
+   "then": "\n  return (\n    <Modal open title={card ? 'Edit card' : 'New card'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.term')} required>{(id) => <Input id={id} name=\"term\" defaultValue={card?.term ?? ''} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-88E5A7DF31CD",
+   "desc": "form at line 400",
+   "then": "  return (\n    <Modal open title={card ? 'Edit card' : 'New card'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.term')} required>{(id) => <Input id={id} name=\"term\" defaultValue={card?.term ?? ''} autoFocus />}</Field>\n          <Field label={tr('language.translation')} required>{(id) => <Input id={id} name=\"translation\" defaultValue={card?.translation ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BB7F3A629449",
+   "desc": "Input at line 402",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.term')} required>{(id) => <Input id={id} name=\"term\" defaultValue={card?.term ?? ''} autoFocus />}</Field>\n          <Field label={tr('language.translation')} required>{(id) => <Input id={id} name=\"translation\" defaultValue={card?.translation ?? ''} />}</Field>\n        </div>\n        <Field label={tr('language.exampleSentence')}>{(id) => <Input id={id} name=\"example\" defaultValue={card?.example ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-CBECC9572493",
+   "desc": "Input at line 403",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.term')} required>{(id) => <Input id={id} name=\"term\" defaultValue={card?.term ?? ''} autoFocus />}</Field>\n          <Field label={tr('language.translation')} required>{(id) => <Input id={id} name=\"translation\" defaultValue={card?.translation ?? ''} />}</Field>\n        </div>\n        <Field label={tr('language.exampleSentence')}>{(id) => <Input id={id} name=\"example\" defaultValue={card?.example ?? ''} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-6EB7B70F9BC6",
+   "desc": "Input at line 405",
+   "then": "          <Field label={tr('language.translation')} required>{(id) => <Input id={id} name=\"translation\" defaultValue={card?.translation ?? ''} />}</Field>\n        </div>\n        <Field label={tr('language.exampleSentence')}>{(id) => <Input id={id} name=\"example\" defaultValue={card?.example ?? ''} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.partOfSpeech')}>{(id) => <Input id={id} name=\"part_of_speech\" defaultValue={card?.part_of_speech ?? ''} placeholder={tr('language.nounVerb')} />}</Field>\n          <Field label={tr('language.tagsCommaSeparated')}>{(id) => <Input id={id} name=\"tags\" defaultValue={card?.tags.join(', ') ?? ''} placeholder={tr('language.foodChapter3')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5DB38030912C",
+   "desc": "Input at line 407",
+   "then": "        <Field label={tr('language.exampleSentence')}>{(id) => <Input id={id} name=\"example\" defaultValue={card?.example ?? ''} />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.partOfSpeech')}>{(id) => <Input id={id} name=\"part_of_speech\" defaultValue={card?.part_of_speech ?? ''} placeholder={tr('language.nounVerb')} />}</Field>\n          <Field label={tr('language.tagsCommaSeparated')}>{(id) => <Input id={id} name=\"tags\" defaultValue={card?.tags.join(', ') ?? ''} placeholder={tr('language.foodChapter3')} />}</Field>\n        </div>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={card?.notes ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-82DBB701C9D0",
+   "desc": "Input at line 408",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.partOfSpeech')}>{(id) => <Input id={id} name=\"part_of_speech\" defaultValue={card?.part_of_speech ?? ''} placeholder={tr('language.nounVerb')} />}</Field>\n          <Field label={tr('language.tagsCommaSeparated')}>{(id) => <Input id={id} name=\"tags\" defaultValue={card?.tags.join(', ') ?? ''} placeholder={tr('language.foodChapter3')} />}</Field>\n        </div>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={card?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-67E75D6C9CDB",
+   "desc": "Textarea at line 410",
+   "then": "          <Field label={tr('language.tagsCommaSeparated')}>{(id) => <Input id={id} name=\"tags\" defaultValue={card?.tags.join(', ') ?? ''} placeholder={tr('language.foodChapter3')} />}</Field>\n        </div>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={card?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveCard')}</Button>"
+  },
+  {
+   "id": "CONTROL-6219FF1091CC",
+   "desc": "Button at line 412",
+   "then": "        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={card?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveCard')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-41B59EA69E84",
+   "desc": "Button at line 413",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('language.saveCard')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-8F6B67A84725",
+   "desc": "Modal at line 443",
+   "then": "\n  return (\n    <Modal open title={tr('language.logPractice')} description={tr('languageModule.anythingCountsClassTutorChat')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('language.what')}>{(id) => <Select id={id} name=\"kind\" defaultValue={suggested?.kind ?? 'vocab'}>{SESSION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-C1380D9C55A1",
+   "desc": "form at line 444",
+   "then": "  return (\n    <Modal open title={tr('language.logPractice')} description={tr('languageModule.anythingCountsClassTutorChat')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('language.what')}>{(id) => <Select id={id} name=\"kind\" defaultValue={suggested?.kind ?? 'vocab'}>{SESSION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={600} defaultValue={suggested?.minutes ?? 15} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-7759646F09B6",
+   "desc": "Select at line 446",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('language.what')}>{(id) => <Select id={id} name=\"kind\" defaultValue={suggested?.kind ?? 'vocab'}>{SESSION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={600} defaultValue={suggested?.minutes ?? 15} autoFocus />}</Field>\n          <Field label={tr('language.when')}>{(id) => <Input id={id} name=\"practiced_on\" type=\"date\" defaultValue={isoDate(new Date())} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-1AA5C85C05FB",
+   "desc": "Input at line 447",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('language.what')}>{(id) => <Select id={id} name=\"kind\" defaultValue={suggested?.kind ?? 'vocab'}>{SESSION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={600} defaultValue={suggested?.minutes ?? 15} autoFocus />}</Field>\n          <Field label={tr('language.when')}>{(id) => <Input id={id} name=\"practiced_on\" type=\"date\" defaultValue={isoDate(new Date())} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-AC8B2FF0A0CB",
+   "desc": "Input at line 448",
+   "then": "          <Field label={tr('language.what')}>{(id) => <Select id={id} name=\"kind\" defaultValue={suggested?.kind ?? 'vocab'}>{SESSION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('language.minutes')} required>{(id) => <Input id={id} name=\"minutes\" type=\"number\" min={1} max={600} defaultValue={suggested?.minutes ?? 15} autoFocus />}</Field>\n          <Field label={tr('language.when')}>{(id) => <Input id={id} name=\"practiced_on\" type=\"date\" defaultValue={isoDate(new Date())} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.topic')}>{(id) => <Input id={id} name=\"topic\" placeholder={tr('language.orderingFoodPastTenseEpisode3')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-0135AE5EF242",
+   "desc": "Input at line 451",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.topic')}>{(id) => <Input id={id} name=\"topic\" placeholder={tr('language.orderingFoodPastTenseEpisode3')} />}</Field>\n          <Field label={tr('language.score0100')}>{(id) => <Input id={id} name=\"score\" type=\"number\" min={0} max={100} />}</Field>\n        </div>\n        <Field label={tr('language.correctionsToRememberOnePerLine')}>{(id) => <Textarea id={id} name=\"corrections\" rows={3} placeholder={tr('language.tengoHambreNotSoyHambre')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-39F061F9D971",
+   "desc": "Input at line 452",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('language.topic')}>{(id) => <Input id={id} name=\"topic\" placeholder={tr('language.orderingFoodPastTenseEpisode3')} />}</Field>\n          <Field label={tr('language.score0100')}>{(id) => <Input id={id} name=\"score\" type=\"number\" min={0} max={100} />}</Field>\n        </div>\n        <Field label={tr('language.correctionsToRememberOnePerLine')}>{(id) => <Textarea id={id} name=\"corrections\" rows={3} placeholder={tr('language.tengoHambreNotSoyHambre')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>"
+  },
+  {
+   "id": "CONTROL-8C037BFC4FD8",
+   "desc": "Textarea at line 454",
+   "then": "          <Field label={tr('language.score0100')}>{(id) => <Input id={id} name=\"score\" type=\"number\" min={0} max={100} />}</Field>\n        </div>\n        <Field label={tr('language.correctionsToRememberOnePerLine')}>{(id) => <Textarea id={id} name=\"corrections\" rows={3} placeholder={tr('language.tengoHambreNotSoyHambre')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-CA94E9A5B033",
+   "desc": "Textarea at line 455",
+   "then": "        </div>\n        <Field label={tr('language.correctionsToRememberOnePerLine')}>{(id) => <Textarea id={id} name=\"corrections\" rows={3} placeholder={tr('language.tengoHambreNotSoyHambre')} />}</Field>\n        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ChevronRight className=\"h-4 w-4\" /> {tr('language.logIt')}</Button>"
+  },
+  {
+   "id": "CONTROL-8A51F26EABEB",
+   "desc": "Button at line 457",
+   "then": "        <Field label={tr('language.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ChevronRight className=\"h-4 w-4\" /> {tr('language.logIt')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-EF88C777DF0B",
+   "desc": "Button at line 458",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('language.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ChevronRight className=\"h-4 w-4\" /> {tr('language.logIt')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

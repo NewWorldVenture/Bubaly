@@ -1,0 +1,38 @@
+{
+  "file": "components/native/enable-push-button.tsx",
+  "test": "tests/the-push-button-turns-this-browsers-notifications-on-and-off-and-sends-a-test.test.ts",
+  "tests_passed": 11,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-49CD654D7C8A",
+      "status": "defect",
+      "it": "posts to the test route and reports a delivered test on screen",
+      "note": "Send test push (now line 144). Covered: POST /api/push/test, delivered message, disabled+spinner while sending, route error shown, network error. Defect: /api/push/test answers an undelivered test with 502/503/409 and a `result` but no `error`, so the button always shows the generic 'Could not send test.' and its 'no deliverable device' / 'no active subscription' branches are unreachable; the result messages were also hard-coded English."
+    },
+    {
+      "id": "CONTROL-9A485787E4EC",
+      "status": "covered",
+      "it": "lets go of the browser subscription, removes the device from the server, and reads off again",
+      "note": "On — turn off (now line 147). Also: server refusal keeps On with an alert; browser refusal keeps On with translated reason."
+    },
+    {
+      "id": "CONTROL-8280158875F6",
+      "status": "covered",
+      "it": "asks the browser for permission, registers this device with the server, and then reads On",
+      "note": "Enable push notifications (now line 158). Also: disabled+spinner while busy, denied permission shows blocked message, server refusal shown as alert."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Send test push hides why a test was not delivered: every non-2xx answer from /api/push/test shows 'Could not send test.'",
+      "evidence": "app/api/push/test/route.ts returns {ok:false,result} with status 502 (failed>0), 503 (skipped>0) or 409 (nothing sent) and no `error` field; enable-push-button.tsx sendTest checks `!res.ok` first and shows `data.error ?? 'Could not send test.'`, so the skipped/no-subscription branches never run for those answers. The messages are also hard-coded English."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Send test push now reports why a test was not delivered (failed / no deliverable device / no subscription) instead of a generic 'Could not send test.', with translated messages in 7 catalogues",
+      "commit": "6b36dc824"
+    }
+  ]
+}

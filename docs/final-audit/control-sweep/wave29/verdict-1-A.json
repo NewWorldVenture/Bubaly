@@ -1,0 +1,4 @@
+{
+  "CONTROL-0BD8F245897C": {"verdict": "sound", "reason": "The named it renders the real Button (forwardRef render function plus react-dom/server, no stub), asserts it is a single enabled native button named by its label, and presses it twice asserting the caller's onClick count goes 0, 1, 2, so dropping the prop spread, the onClick or the button element fails it."},
+  "CONTROL-69CB32793DC1": {"verdict": "sound", "reason": "The named it fires the real wrapper div's own onMouseEnter/onMouseLeave with its ref attached and asserts the role=tooltip card appears with the label and description, portalled to body at the correct fixed position (left 200, top 392, above), and is gone after leave, so removing or breaking either handler or the positioning fails it."}
+}

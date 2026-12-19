@@ -1,0 +1,159 @@
+{
+ "file": "components/meals/favorites-view.tsx",
+ "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+ "tests_passed": 22,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F0F0B870B656",
+   "status": "covered",
+   "it": "CONTROL-F0F0B870B656 a failed read shows the error instead of an empty list, and Try again re-reads the favorites",
+   "note": "now line 59; retry re-reads and the list heals"
+  },
+  {
+   "id": "CONTROL-B309BF7F6244",
+   "status": "covered",
+   "it": "CONTROL-B309BF7F6244 the header’s Add favorite button opens the dialog over a list that already has favorites",
+   "note": "now line 64"
+  },
+  {
+   "id": "CONTROL-9BDFD9D90F4C",
+   "status": "covered",
+   "it": "CONTROL-9BDFD9D90F4C the All chip counts every favorite, starts active, and brings the whole grid back",
+   "note": "now line 68. Label is built by concatenating the fragment \"All (\" with the count and a literal \")\" (i18n fragment debt); the active chip is marked by colour only, no aria-pressed"
+  },
+  {
+   "id": "CONTROL-80927D316688",
+   "status": "defect",
+   "it": "CONTROL-80927D316688 a kind chip, one per kind in use with its count, narrows the grid to that kind",
+   "note": "now line 70. Filtering works, but when the last favorite of the filtered kind is removed the chip disappears while the filter stays on that kind: the grid goes blank with no chip active although other favorites exist. Kind labels are hard-coded English (FAVORITE_KIND_META)"
+  },
+  {
+   "id": "CONTROL-CE966423DE47",
+   "status": "covered",
+   "it": "CONTROL-CE966423DE47 with no favorites yet the empty state says so and its Add favorite button opens the dialog",
+   "note": "now line 76"
+  },
+  {
+   "id": "CONTROL-5544EDB82105",
+   "status": "defect",
+   "it": "CONTROL-5544EDB82105 the remove button asks first, removes only that favorite, and takes it off the screen",
+   "note": "now line 91. It asks and removes correctly, but asks in the browser's native confirm() with a question that does not name the favorite (\"Remove this favorite?\"), unlike the sibling nutrition view which uses the app dialog with confirm.removeNamed; every card's button has the same accessible name \"Remove\""
+  },
+  {
+   "id": "CONTROL-DD25F9CC0041",
+   "status": "defect",
+   "it": "CONTROL-DD25F9CC0041 a favorite with a web link gets an Open link to it in a new tab; one without gets none",
+   "note": "now line 99. A web link opens correctly in a new tab; but a stored link that is not a safe web URL still renders the \"Open\" anchor with no href: a link that does nothing"
+  },
+  {
+   "id": "CONTROL-2B23876C214E",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "decorative icon inside the Open link"
+  },
+  {
+   "id": "CONTROL-748C7B9C2999",
+   "status": "covered",
+   "it": "CONTROL-748C7B9C2999 opens as a dialog titled Add favorite with name, kind, rating, link and notes, all empty but the kind",
+   "note": "now line 106"
+  },
+  {
+   "id": "CONTROL-9CE6607F6C2E",
+   "status": "covered",
+   "it": "CONTROL-9CE6607F6C2E every chip is a button named by its label and count, and a click changes which one is marked active",
+   "note": "now line 114; active state is a class only (no aria-pressed), recorded as a minor a11y item"
+  },
+  {
+   "id": "CONTROL-C49F1E85CCE2",
+   "status": "covered",
+   "it": "CONTROL-C49F1E85CCE2 closing the dialog (Escape, the scrim, its X) takes it away without saving what was typed",
+   "note": "now line 147; the Modal's own onClose is invoked and the dialog is gone"
+  },
+  {
+   "id": "CONTROL-E12155D54FEC",
+   "status": "covered",
+   "it": "CONTROL-E12155D54FEC submitting the form saves the favorite for this family, member and user, says so, closes the dialog and shows it first",
+   "note": "now line 148"
+  },
+  {
+   "id": "CONTROL-9675AA4F02D2",
+   "status": "covered",
+   "it": "CONTROL-9675AA4F02D2 the Name field is required, shows what is typed, and is saved trimmed",
+   "note": "now line 149; fields in this form are controlled and carry no name attribute, so they are located by label and driven through onChange"
+  },
+  {
+   "id": "CONTROL-A17605EBE270",
+   "status": "covered",
+   "it": "CONTROL-A17605EBE270 the Kind select offers the six kinds and the chosen one is saved and shown on the card",
+   "note": "now line 151; option labels are hard-coded English"
+  },
+  {
+   "id": "CONTROL-32BA23AC0709",
+   "status": "covered",
+   "it": "CONTROL-32BA23AC0709 the Rating select offers none or one to five stars, and the chosen rating is saved as a number and drawn as stars",
+   "note": "now line 152"
+  },
+  {
+   "id": "CONTROL-5951D9643661",
+   "status": "defect",
+   "it": "CONTROL-5951D9643661 the Link field is optional and a web link typed into it is saved and becomes the card’s Open link",
+   "note": "now line 154. A web link is saved and shown; but the field accepts anything (plain input, no validation): \"www.luigis.example\" or free text is saved as-is and then shows as a dead Open link on the card"
+  },
+  {
+   "id": "CONTROL-0B9B5E927391",
+   "status": "covered",
+   "it": "CONTROL-0B9B5E927391 the Notes box is optional and what is typed is saved trimmed and shown on the card",
+   "note": "now line 155"
+  },
+  {
+   "id": "CONTROL-5BB4BB6C3503",
+   "status": "covered",
+   "it": "CONTROL-5BB4BB6C3503 Cancel is a plain button that closes the dialog and saves nothing",
+   "note": "now line 157"
+  },
+  {
+   "id": "CONTROL-6B7C78E27BB1",
+   "status": "covered",
+   "it": "CONTROL-6B7C78E27BB1 the Add button is the form’s submit, is disabled until there is a name, and is busy while the save is in flight",
+   "note": "now line 158; the label \"Add\" is a hard-coded English literal, recorded as an i18n defect (not fixed: pure hard-coded English)"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A favorite whose link is not a web URL shows a dead \"Open\" link, and the Add dialog saves any text as the link",
+   "evidence": "favorites-view.tsx:99 renders <a href={safeWebLink(f.ref_url) ?? undefined}> whenever ref_url is truthy, so an unsafe or scheme-less value gives an anchor with no href; :136 stores v.ref_url.trim() unchecked from a plain <Input> (:154)."
+  },
+  {
+   "summary": "Removing the last favorite of the filtered kind leaves a blank grid with no chip selected",
+   "evidence": "favorites-view.tsx:37/41: `filter` stays on the kind; :69 drops that kind's chip once counts[k] is 0; favorites.length is still > 0 so neither the empty state nor any card is shown."
+  },
+  {
+   "summary": "Remove asks in the browser's native confirm dialog with a question that does not name the favorite",
+   "evidence": "favorites-view.tsx:49 `if (!confirm(t('favoritesView.removeThisFavorite'))) return;` while the sibling components/meals/nutrition-view.tsx:59 asks through useConfirm with confirm.removeNamed and confirm.cannotBeUndone."
+  },
+  {
+   "summary": "Hard-coded English: the submit button \"Add\", the six kind labels, and the \"All (\" + count + \")\" fragment",
+   "evidence": "favorites-view.tsx:158 `>Add</Button>`; lib/meals/tracker.ts:76-83 FAVORITE_KIND_META labels used at :70, :88, :151; :68 `{t('favorites.all')}{favorites.length})`. Not fixed (pure i18n)."
+  },
+  {
+   "summary": "Minor a11y: every remove button is named just \"Remove\"; the active filter chip is shown by colour only (no aria-pressed); the star rating has no text alternative",
+   "evidence": "favorites-view.tsx:91 aria-label={t('favoritesView.remove')}; :114 Chip button has no aria-pressed; :95 Star icons only. Not fixed (minor a11y)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The Add dialog now refuses a link that is not a web address (new message favoritesView.linkMustBeWeb in 7 catalogues), puts https:// in front of one typed without it, and a stored non-web link is shown as plain text instead of a dead Open link",
+   "commit": "4e1cae9a5"
+  },
+  {
+   "summary": "Removing the last favorite of the filtered kind now falls back to All instead of leaving a blank grid with no chip selected",
+   "commit": "4e1cae9a5"
+  },
+  {
+   "summary": "Remove now asks in the app's own confirm dialog, naming the favorite and saying it cannot be undone (confirm.removeNamed / confirm.cannotBeUndone); added to ADOPTED in tests/a-destructive-click-asks-first.test.ts",
+   "commit": "4e1cae9a5"
+  }
+ ],
+ "tests_passed_after_fix": 29
+}

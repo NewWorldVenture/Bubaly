@@ -1,0 +1,25 @@
+{
+ "file": "components/app/app-not-found.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D50F095C0D30",
+   "desc": "Link at line 31",
+   "then": "      <p className=\"mt-2 max-w-md text-sm text-muted\">{description}</p>\n      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href={backHref}><Button>{backLabel}</Button></Link>\n        <Link href=\"/home\"><Button variant=\"outline\">{t('appNotFound.home')}</Button></Link>\n      </div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-EBF33496C87F",
+   "desc": "Button at line 31",
+   "then": "      <p className=\"mt-2 max-w-md text-sm text-muted\">{description}</p>\n      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href={backHref}><Button>{backLabel}</Button></Link>\n        <Link href=\"/home\"><Button variant=\"outline\">{t('appNotFound.home')}</Button></Link>\n      </div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-E691C671657B",
+   "desc": "Link at line 32",
+   "then": "      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href={backHref}><Button>{backLabel}</Button></Link>\n        <Link href=\"/home\"><Button variant=\"outline\">{t('appNotFound.home')}</Button></Link>\n      </div>\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-18BC3A8BCCE5",
+   "desc": "Button at line 32",
+   "then": "      <div className=\"mt-6 flex flex-col gap-2 sm:flex-row\">\n        <Link href={backHref}><Button>{backLabel}</Button></Link>\n        <Link href=\"/home\"><Button variant=\"outline\">{t('appNotFound.home')}</Button></Link>\n      </div>\n    </div>\n  );"
+  }
+ ]
+}

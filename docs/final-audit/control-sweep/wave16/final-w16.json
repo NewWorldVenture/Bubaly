@@ -1,0 +1,414 @@
+{
+ "close": [
+  [
+   "CONTROL-501C67E138DF",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-5B76E08A2C42",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-EFD1CC233B80",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-D389C957DAA9",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-99ABB3C6948C",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-6BC497513F9A",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-05E81AAF2142",
+   "tests/the-marketing-footer-links-to-every-public-page-the-brands-social-accounts-and-the-privacy-choices.test.ts"
+  ],
+  [
+   "CONTROL-6D545D09DF15",
+   "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts"
+  ],
+  [
+   "CONTROL-7FF55E50EF0F",
+   "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts"
+  ],
+  [
+   "CONTROL-ECB93A7591BC",
+   "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts"
+  ],
+  [
+   "CONTROL-46DDE429CAE6",
+   "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts"
+  ],
+  [
+   "CONTROL-9F4FB116EE2B",
+   "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts"
+  ],
+  [
+   "CONTROL-489A51CC359E",
+   "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts"
+  ],
+  [
+   "CONTROL-2591D5EC851C",
+   "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts"
+  ],
+  [
+   "CONTROL-686F4EA6DA9B",
+   "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts"
+  ],
+  [
+   "CONTROL-26740B42DAD1",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-EE270D61A3C9",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-9BC6BF7398C0",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-46ECF8C3FC5F",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-057405F715D2",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-168DCBBEC4E4",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-BE65868BA328",
+   "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts"
+  ],
+  [
+   "CONTROL-7496AD199FD3",
+   "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts"
+  ],
+  [
+   "CONTROL-84854FB47B63",
+   "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts"
+  ],
+  [
+   "CONTROL-C487BAFD2AFE",
+   "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts"
+  ],
+  [
+   "CONTROL-A84F93903620",
+   "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts"
+  ],
+  [
+   "CONTROL-4D0DA94DACDD",
+   "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts"
+  ],
+  [
+   "CONTROL-11C9939A9E9E",
+   "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts"
+  ],
+  [
+   "CONTROL-282E01221E33",
+   "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts"
+  ],
+  [
+   "CONTROL-19A8DB65B652",
+   "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts"
+  ],
+  [
+   "CONTROL-65D52616BD06",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-D4B6411773B6",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-2D46BFCED830",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-67B120CDC38F",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-5E27FA0E7028",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-7690ABE9BA73",
+   "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts"
+  ],
+  [
+   "CONTROL-7F213EC34377",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-35868773AD09",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-75F1488993FA",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-5C5ECDEA1A4C",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-E0E35B220486",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-F2B23C6667F5",
+   "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts"
+  ],
+  [
+   "CONTROL-C0852EFEC06A",
+   "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts"
+  ],
+  [
+   "CONTROL-7409702763E4",
+   "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts"
+  ],
+  [
+   "CONTROL-7CA37318B0DE",
+   "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-ED4ABBAC90ED",
+   "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-6727E60D0675",
+   "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-DE9196CF89F1",
+   "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-76C06B9C5B6F",
+   "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts"
+  ],
+  [
+   "CONTROL-725C9A6519DD",
+   "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts"
+  ],
+  [
+   "CONTROL-DECCB33ABBB1",
+   "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts"
+  ],
+  [
+   "CONTROL-A5DA8DD0B590",
+   "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts"
+  ],
+  [
+   "CONTROL-30F50CA30EDE",
+   "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts"
+  ],
+  [
+   "CONTROL-91BB8620D6CA",
+   "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts"
+  ],
+  [
+   "CONTROL-985A017AA8EF",
+   "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts"
+  ],
+  [
+   "CONTROL-C4685F252CFE",
+   "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts"
+  ],
+  [
+   "CONTROL-11650BCAD480",
+   "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-D8AD2E635A54",
+   {
+    "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "Space activation of the idle drop zone is never driven (Space is only sent while busy, where a no-op passes), so removing the ' ' branch of onKeyDown would leave the test green even though role=button requires Space to activate."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The zone's real onClick, onKeyDown and onDrop run against a spy installed on the persistent input ref; call counts (1, 2, then still 2 while busy), the dropped PDF's body and the busy tabIndex/aria-disabled are asserted."
+    }
+   }
+  ],
+  [
+   "CONTROL-17DC02BF9B18",
+   {
+    "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The click-calls-onCancel-without-writing half is real, but the type=button assertion is masked by the harness Button stub defaulting type to 'button', so removing type=\"button\" from Cancel (which with the real Button, which sets no default, would make it a form submit) would still pass."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The Button stub only forwards props, so clicking it calls the component's own onCancel wiring, and the test asserts the host saw one cancel with no insert, fetch or onSent."
+    }
+   }
+  ],
+  [
+   "CONTROL-2846A93D129C",
+   {
+    "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "Only the non-empty followUp case is asserted; the empty-followUp fallback label is hard-coded English ('Anything you'd like to add?') rather than translated, a known defect in this control that no test exercises or pins."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The field helper requires exactly one label with the followUp text, a truthy htmlFor and exactly one textarea with that id, so the label-to-box pairing cannot pass empty; the hard-coded English fallback is a known defect outside what this it asserts."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-4ACE6EE8163E",
+   {
+    "test": "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts",
+    "status": "defect",
+    "note": "Now line 110; opens the new-PIN row for that child only (covered). Defect: once open there is no way to close it without saving a new PIN, and the Remove login control is hidden meanwhile."
+   }
+  ],
+  [
+   "CONTROL-AFAE79933BC3",
+   {
+    "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+    "status": "defect",
+    "note": "Tiles work (aria-pressed, role box value, described-by note, invite role). Defect: the Another parent or adult tile's note says the invitee gets 'the same authority as you', but only a parent (admin) can open the invite form, and an adult is not an admin."
+   }
+  ],
+  [
+   "CONTROL-AB086F0AB7FB",
+   {
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "status": "defect",
+    "note": "Now line 68 (also gated on canAsk). Insert args, toast, cleared box and failure path asserted; but the sent question never appears on screen: marketplace_questions is not in the realtime publication and ask() never calls refresh()."
+   }
+  ],
+  [
+   "CONTROL-F505139534DA",
+   {
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "status": "defect",
+    "note": "Now line 103. Owner-only rendering asserted; onAnswered only toasts and does not refresh the list, so the posted answer never shows and the form stays."
+   }
+  ],
+  [
+   "CONTROL-8D99060B8DAD",
+   {
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "status": "defect",
+    "note": "Now line 137. Update args, toast, DB error and zero-row refusal (errors.thatChangeWasNotSaved) asserted; screen does not update after a successful answer (see defect)."
+   }
+  ],
+  [
+   "CONTROL-C38050D8C8F7",
+   {
+    "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+    "status": "defect",
+    "note": "Not inside a form (plain onClick button). Covered: no-rating prompt, pending disabled+spinner, thank-you screen, server refusal and fallback message. Defect: a rejected server action (offline, new deploy) escapes the transition to the route error page instead of showing an error in the form."
+   }
+  ],
+  [
+   "CONTROL-56DB48A8B679",
+   {
+    "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+    "status": "defect",
+    "note": "Now line 311. Covered: name 'Mark \"...\" done', aria-pressed, setMomentPrepDoneAction({eventId, stepId, done}) both ways, the 1/5 count, and the rollback plus server error toast on failure. Defect: toggle() writes over the session's ticks with the `taps` snapshot from the render it was started in, so a tick made while an earlier Add/Remind/tick is still running vanishes from the screen."
+   }
+  ],
+  [
+   "CONTROL-BEB759F625AE",
+   {
+    "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+    "status": "defect",
+    "note": "Now line 335. Covered: addMomentGroceryAction({familyId, items}), disabled while in flight, 'Added 3 to your grocery list' with Undo, the tick, Undo calling removeMomentGroceryAction({ids}); plus 'Already on your list' and the failure toast in two more its. Defect: Undo removes the groceries but leaves the step ticked on screen and in the saved prep, because its check reads `done` from the render before the tick."
+   }
+  ],
+  [
+   "CONTROL-0CBB50BE147D",
+   {
+    "test": "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts",
+    "status": "defect",
+    "note": "Link (now line 114) navigates, highlights and shows the 99+ badge, but sets no aria-current when active, unlike the assistant link and the sub-destination links."
+   }
+  ],
+  [
+   "CONTROL-972C8766D8DE",
+   {
+    "test": "tests/the-sidebar-nav-links-each-destination-locks-paid-ones-and-expands-sections.test.ts",
+    "status": "defect",
+    "note": "Section link (now line 145) navigates and its row highlights, but it sets no aria-current when you are on the section page."
+   }
+  ],
+  [
+   "CONTROL-199C34291B11",
+   {
+    "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+    "status": "defect",
+    "note": "Discard clears the list but leaves the discarded flyer's name and preview in the drop zone, and the file input keeps its value, so picking the same flyer again fires no change and nothing is rescanned."
+   }
+  ],
+  [
+   "CONTROL-6F9F62DF7F35",
+   {
+    "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+    "status": "defect",
+    "note": "Dismiss button (now line 177): calls dismissSuggestionAction({id}), holds the card's buttons while running, removes card; refusal toast covered. Defect: if the action throws (network/server error) busyId is never cleared and nothing is said. Dismissal is a triage of a machine suggestion, not deletion of composed content, so no confirm added."
+   }
+  ],
+  [
+   "CONTROL-1F6BD0A1E8B1",
+   {
+    "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+    "status": "defect",
+    "note": "Save button (now line 186): calls acceptSuggestionAction({id}), toast, card leaves, saved tile 0->1; disabled on expired; refusal toast covered. Defect: a thrown action leaves the card's buttons disabled forever with no message."
+   }
+  ],
+  [
+   "CONTROL-C55AE2C9F785",
+   {
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "status": "defect",
+    "note": "Header PageHeader action (now line 116). Drives the click; asserts action called with no args, busy label + disabled while pending, success toast. Defects: the new plans never reach the screen (prep_plans/prep_plan_steps are not in the realtime publication and generate does not re-read), and a rejected action leaves the button stuck on 'Looking ahead\u2026' with no error. Label text 'Generate plans'/'Looking ahead\u2026' is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-3BB5912E2423",
+   {
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "status": "defect",
+    "note": "Empty-state button (now line 128). Same generate handler and same defects as the header button: after a success toast the empty state stays on screen until reload; a rejected action leaves it stuck."
+   }
+  ],
+  [
+   "CONTROL-4B5D1B113D5A",
+   {
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "status": "defect",
+    "note": "Dismiss X button (now line 152), named by planning.dismissPlan. Write and toast asserted. Defects: dismisses on one tap with no confirmation (a dismissed plan is never regenerated and has no undo), and the dismissed plan stays on screen after 'Plan dismissed'."
+   }
+  ],
+  [
+   "CONTROL-6B618FEA71D1",
+   {
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "status": "defect",
+    "note": "Step checkbox (now line 159), aria-label now translated (uiText.markDone / markNotDone). Writes asserted both directions. Defect: the screen does not update after a successful toggle (checkbox, strike-through and 'n/m done' stay stale until reload)."
+   }
+  ]
+ ]
+}

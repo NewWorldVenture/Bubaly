@@ -1,0 +1,10 @@
+{
+ "file": "components/marketplace/listing-image.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-74703EA2EBB6",
+   "desc": "img at line 27",
+   "then": "  return (\n    // eslint-disable-next-line @next/next/no-img-element\n    <img\n      src={src!.trim()}\n      alt={alt}\n      loading=\"lazy\""
+  }
+ ]
+}

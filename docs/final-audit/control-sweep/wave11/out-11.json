@@ -1,0 +1,108 @@
+{
+ "file": "components/vacations/trip-packing.tsx",
+ "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CC07AA9DE051",
+   "status": "covered",
+   "it": "a failed read shows the error with a retry that reads every packing table again and then shows the list",
+   "note": "ErrorState now at line 198; retry re-reads all five tables and the list renders"
+  },
+  {
+   "id": "CONTROL-9995E83BB743",
+   "status": "covered",
+   "it": "Smart list writes the trip’s suggestions into one master list, skips what is already listed, and shows them",
+   "note": "Smart list button (line 205): pending state, one master list, suggestions minus existing, success toast, screen updates; failure path in 'Smart list reports a refused write and adds nothing to the screen'"
+  },
+  {
+   "id": "CONTROL-5BEEFDC1BE86",
+   "status": "covered",
+   "it": "Add opens the add-item dialog with a blank item, quantity 1 and category Other",
+   "note": "header Add button (line 206) now calls openEditor; label is hard-coded English 'Add'"
+  },
+  {
+   "id": "CONTROL-5541DA97FF28",
+   "status": "covered",
+   "it": "ticking an item’s box marks it packed, strikes it through and moves the packed count",
+   "note": "checkbox (line 227), found via its aria-labelledby; refusal in 'a refused tick is reported and the box stays unticked'"
+  },
+  {
+   "id": "CONTROL-A2E321186407",
+   "status": "defect",
+   "it": "an item’s delete button removes that item from the database and the screen",
+   "note": "delete button (line 230): deletes on one tap with no confirmation, and is display:none until hovered (unreachable on touch and by keyboard)"
+  },
+  {
+   "id": "CONTROL-57D35557232E",
+   "status": "covered",
+   "it": "the dialog’s own close dismisses it without writing",
+   "note": "Modal onClose (closeEditor) invoked directly; dialog gone, nothing written, reopens blank"
+  },
+  {
+   "id": "CONTROL-CF072B1DDA15",
+   "status": "covered",
+   "it": "the dialog’s Add button submits the form, is pending while saving, then closes the dialog and confirms",
+   "note": "form onSubmit=add: master list created, row written with typed values, dialog closes, item shown; refusal in 'a refused add is reported and the dialog stays open with what was typed'"
+  },
+  {
+   "id": "CONTROL-281D57454725",
+   "status": "covered",
+   "it": "the Item field takes the item’s name, which is saved trimmed and shown in the list",
+   "note": "controlled input located by its label 'Item' (no name attribute: the form reads state, not FormData)"
+  },
+  {
+   "id": "CONTROL-91F6F870C96A",
+   "status": "covered",
+   "it": "the Category select files the item under the picked category",
+   "note": "select located by label 'Category'; picked 'electronics' (non-default) and the item lands in the Electronics card"
+  },
+  {
+   "id": "CONTROL-5FC5FE256968",
+   "status": "covered",
+   "it": "the Quantity field saves the count typed and the list shows it",
+   "note": "number input located by label 'Quantity'; typed 7 is saved and shown as ×7"
+  },
+  {
+   "id": "CONTROL-B2061B3EDF4F",
+   "status": "covered",
+   "it": "Cancel closes the add dialog without writing",
+   "note": "type=button; closes dialog, no write"
+  },
+  {
+   "id": "CONTROL-C4D93D403E23",
+   "status": "covered",
+   "it": "the dialog’s Add button submits the form, is pending while saving, then closes the dialog and confirms",
+   "note": "asserted type === 'submit', disabled while saving; label is hard-coded English 'Add'"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Removing a packing item happens on one tap with no confirmation",
+   "evidence": "components/vacations/trip-packing.tsx remove(): the delete button's onClick calls remove(it.id), which deletes the row straight away; listed in STILL_UNCONFIRMED in tests/a-destructive-click-asks-first.test.ts"
+  },
+  {
+   "summary": "The delete button is display:none until the row is hovered, so touch and keyboard users can never reach it",
+   "evidence": "className=\"hidden text-muted hover:text-danger group-hover:block\" on the item's delete button; there is no hover on a phone, and a display:none button cannot take focus"
+  },
+  {
+   "summary": "The header 'Add' button and the dialog's submit 'Add' are hard-coded English",
+   "evidence": "<Button size=\"sm\" onClick={openEditor}>... Add</Button> and <Button type=\"submit\" loading={saving}>Add</Button>"
+  },
+  {
+   "summary": "The delete button's accessible name is a bare 'Delete' with no item name",
+   "evidence": "aria-label={tr('a11y.delete')} on every row's button; a screen-reader user hears several identical 'Delete' buttons"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Removing a packing item happens on one tap with no confirmation",
+   "commit": "76b099a55"
+  },
+  {
+   "summary": "The delete button is display:none until the row is hovered, so touch and keyboard users can never reach it",
+   "commit": "76b099a55"
+  }
+ ]
+}

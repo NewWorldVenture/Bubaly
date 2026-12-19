@@ -1,0 +1,165 @@
+{
+ "file": "components/auto/insurance-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9852E9482EA5",
+   "desc": "Button at line 37",
+   "then": "          <p className=\"text-xs text-muted\">{t('insuranceClient.fullPolicyDetailsPlusAOne')}</p>\n        </div>\n        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('insuranceClient.addPolicy')}</Button>\n      </div>\n\n      {policies.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-30D87B1BF777",
+   "desc": "Button at line 41",
+   "then": "\n      {policies.length === 0 ? (\n        <EmptyState icon={ShieldCheck} title={t('insuranceClient.noPoliciesYet')} description={t('insuranceClient.addYourAutoPolicySo')} action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('insuranceClient.addPolicy')}</Button>} />\n      ) : (\n        <div className=\"space-y-3\">\n          {policies.map((p) => {"
+  },
+  {
+   "id": "CONTROL-D4FA46DCEDDE",
+   "desc": "a at line 60",
+   "then": "                {p.liability_limits && <p className=\"text-xs text-muted\">Liability {p.liability_limits}</p>}\n                <div className=\"mt-3 flex flex-wrap gap-2\">\n                  {p.claims_phone && <a href={`tel:${p.claims_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg bg-danger px-3 text-xs font-medium text-white\"><Phone className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.fileAClaim')}</a>}\n                  {p.roadside_phone && <a href={`tel:${p.roadside_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" />{t('insuranceClient.roadside')}</a>}\n                  {p.agent_phone && <a href={`tel:${p.agent_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" /> {p.agent_name ?? 'Agent'}</a>}\n                </div>"
+  },
+  {
+   "id": "CONTROL-3720F897EB75",
+   "desc": "a at line 61",
+   "then": "                <div className=\"mt-3 flex flex-wrap gap-2\">\n                  {p.claims_phone && <a href={`tel:${p.claims_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg bg-danger px-3 text-xs font-medium text-white\"><Phone className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.fileAClaim')}</a>}\n                  {p.roadside_phone && <a href={`tel:${p.roadside_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" />{t('insuranceClient.roadside')}</a>}\n                  {p.agent_phone && <a href={`tel:${p.agent_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" /> {p.agent_name ?? 'Agent'}</a>}\n                </div>\n"
+  },
+  {
+   "id": "CONTROL-5226504384CC",
+   "desc": "a at line 62",
+   "then": "                  {p.claims_phone && <a href={`tel:${p.claims_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg bg-danger px-3 text-xs font-medium text-white\"><Phone className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.fileAClaim')}</a>}\n                  {p.roadside_phone && <a href={`tel:${p.roadside_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" />{t('insuranceClient.roadside')}</a>}\n                  {p.agent_phone && <a href={`tel:${p.agent_phone}`} className=\"inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-elevated\"><Phone className=\"h-3.5 w-3.5\" /> {p.agent_name ?? 'Agent'}</a>}\n                </div>\n\n                {/* Full policy (expandable) */}"
+  },
+  {
+   "id": "CONTROL-FF2B12118DE7",
+   "desc": "button at line 66",
+   "then": "\n                {/* Full policy (expandable) */}\n                <button onClick={() => setExpanded(isOpen ? null : p.id)} className=\"mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand-text\">\n                  {isOpen ? <ChevronUp className=\"h-3.5 w-3.5\" /> : <ChevronDown className=\"h-3.5 w-3.5\" />} {isOpen ? 'Hide' : 'Full policy details'}\n                </button>\n                {isOpen && ("
+  },
+  {
+   "id": "CONTROL-35BCE8A5FA9E",
+   "desc": "button at line 84",
+   "then": "\n                <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                  <button onClick={() => { setEditing(p); setOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.edit')}</button>\n                  <button onClick={() => start(async () => { await deletePolicyAction(p.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.delete')}</button>\n                </div>\n              </Card>"
+  },
+  {
+   "id": "CONTROL-E869D525E972",
+   "desc": "button at line 85",
+   "then": "                <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                  <button onClick={() => { setEditing(p); setOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.edit')}</button>\n                  <button onClick={() => start(async () => { await deletePolicyAction(p.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{t('insuranceClient.delete')}</button>\n                </div>\n              </Card>\n            );"
+  },
+  {
+   "id": "CONTROL-BBE0C2857EF2",
+   "desc": "Modal at line 95",
+   "then": "      <p className=\"inline-flex items-start gap-1 text-[11px] text-muted\"><AlertTriangle className=\"mt-0.5 h-3 w-3 shrink-0\" /> {t('insuranceClient.storedPrivatelyForYourFamilyOnly')}</p>\n\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit policy' : 'Add policy'}>\n        <form action={(fd) => start(async () => { await savePolicyAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-4199B254A034",
+   "desc": "form at line 96",
+   "then": "\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit policy' : 'Add policy'}>\n        <form action={(fd) => start(async () => { await savePolicyAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder=\"GEICO\" /></Field>"
+  },
+  {
+   "id": "CONTROL-7985A88D60F6",
+   "desc": "input at line 97",
+   "then": "      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit policy' : 'Add policy'}>\n        <form action={(fd) => start(async () => { await savePolicyAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder=\"GEICO\" /></Field>\n            <Field label={t('insuranceClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-AEEE63CEAC10",
+   "desc": "Input at line 99",
+   "then": "          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder=\"GEICO\" /></Field>\n            <Field label={t('insuranceClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={editing?.vehicle_id ?? ''}><option value=\"\">{t('insuranceClient.allNone')}</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-5BF55AB40CA1",
+   "desc": "Input at line 100",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.provider')}><Input name=\"provider\" defaultValue={editing?.provider ?? ''} placeholder=\"GEICO\" /></Field>\n            <Field label={t('insuranceClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={editing?.vehicle_id ?? ''}><option value=\"\">{t('insuranceClient.allNone')}</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <Field label={t('insuranceClient.coverageSummary')}><Textarea name=\"coverage_summary\" rows={2} defaultValue={editing?.coverage_summary ?? ''} placeholder={t('insuranceClient.fullCoverage500Deductible')} /></Field>"
+  },
+  {
+   "id": "CONTROL-18419ADD1994",
+   "desc": "Select at line 102",
+   "then": "            <Field label={t('insuranceClient.policyNumber')}><Input name=\"policy_number\" defaultValue={editing?.policy_number ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={editing?.vehicle_id ?? ''}><option value=\"\">{t('insuranceClient.allNone')}</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <Field label={t('insuranceClient.coverageSummary')}><Textarea name=\"coverage_summary\" rows={2} defaultValue={editing?.coverage_summary ?? ''} placeholder={t('insuranceClient.fullCoverage500Deductible')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.liabilityLimits')}><Input name=\"liability_limits\" defaultValue={editing?.liability_limits ?? ''} placeholder=\"100/300/100\" /></Field>"
+  },
+  {
+   "id": "CONTROL-640E38E16D6F",
+   "desc": "Textarea at line 103",
+   "then": "          </div>\n          <Field label={t('insuranceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue={editing?.vehicle_id ?? ''}><option value=\"\">{t('insuranceClient.allNone')}</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n          <Field label={t('insuranceClient.coverageSummary')}><Textarea name=\"coverage_summary\" rows={2} defaultValue={editing?.coverage_summary ?? ''} placeholder={t('insuranceClient.fullCoverage500Deductible')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.liabilityLimits')}><Input name=\"liability_limits\" defaultValue={editing?.liability_limits ?? ''} placeholder=\"100/300/100\" /></Field>\n            <Field label=\"NAIC\"><Input name=\"naic\" defaultValue={editing?.naic ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-29414E8D2E8B",
+   "desc": "Input at line 105",
+   "then": "          <Field label={t('insuranceClient.coverageSummary')}><Textarea name=\"coverage_summary\" rows={2} defaultValue={editing?.coverage_summary ?? ''} placeholder={t('insuranceClient.fullCoverage500Deductible')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.liabilityLimits')}><Input name=\"liability_limits\" defaultValue={editing?.liability_limits ?? ''} placeholder=\"100/300/100\" /></Field>\n            <Field label=\"NAIC\"><Input name=\"naic\" defaultValue={editing?.naic ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D98D7BE1A023",
+   "desc": "Input at line 106",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.liabilityLimits')}><Input name=\"liability_limits\" defaultValue={editing?.liability_limits ?? ''} placeholder=\"100/300/100\" /></Field>\n            <Field label=\"NAIC\"><Input name=\"naic\" defaultValue={editing?.naic ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.collisionDeductible')}><Input type=\"number\" name=\"deductible_collision\" defaultValue={editing?.deductible_collision ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-6CC75B6CEF0E",
+   "desc": "Input at line 109",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.collisionDeductible')}><Input type=\"number\" name=\"deductible_collision\" defaultValue={editing?.deductible_collision ?? ''} /></Field>\n            <Field label={t('insuranceClient.comprehensiveDeductible')}><Input type=\"number\" name=\"deductible_comprehensive\" defaultValue={editing?.deductible_comprehensive ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-99651D443387",
+   "desc": "Input at line 110",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.collisionDeductible')}><Input type=\"number\" name=\"deductible_collision\" defaultValue={editing?.deductible_collision ?? ''} /></Field>\n            <Field label={t('insuranceClient.comprehensiveDeductible')}><Input type=\"number\" name=\"deductible_comprehensive\" defaultValue={editing?.deductible_comprehensive ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.claimsPhone')}><Input name=\"claims_phone\" defaultValue={editing?.claims_phone ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-6A972DD406F3",
+   "desc": "Input at line 113",
+   "then": "          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.claimsPhone')}><Input name=\"claims_phone\" defaultValue={editing?.claims_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.roadsidePhone')}><Input name=\"roadside_phone\" defaultValue={editing?.roadside_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.agentPhone')}><Input name=\"agent_phone\" defaultValue={editing?.agent_phone ?? ''} /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-F68F9692C41F",
+   "desc": "Input at line 114",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.claimsPhone')}><Input name=\"claims_phone\" defaultValue={editing?.claims_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.roadsidePhone')}><Input name=\"roadside_phone\" defaultValue={editing?.roadside_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.agentPhone')}><Input name=\"agent_phone\" defaultValue={editing?.agent_phone ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.agentName')}><Input name=\"agent_name\" defaultValue={editing?.agent_name ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-61202455AFB0",
+   "desc": "Input at line 115",
+   "then": "            <Field label={t('insuranceClient.claimsPhone')}><Input name=\"claims_phone\" defaultValue={editing?.claims_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.roadsidePhone')}><Input name=\"roadside_phone\" defaultValue={editing?.roadside_phone ?? ''} /></Field>\n            <Field label={t('insuranceClient.agentPhone')}><Input name=\"agent_phone\" defaultValue={editing?.agent_phone ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.agentName')}><Input name=\"agent_name\" defaultValue={editing?.agent_name ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-F1BA082206A6",
+   "desc": "Input at line 117",
+   "then": "            <Field label={t('insuranceClient.agentPhone')}><Input name=\"agent_phone\" defaultValue={editing?.agent_phone ?? ''} /></Field>\n          </div>\n          <Field label={t('insuranceClient.agentName')}><Input name=\"agent_name\" defaultValue={editing?.agent_name ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.effective')}><Input type=\"date\" name=\"effective_on\" defaultValue={editing?.effective_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-64B9ACC50682",
+   "desc": "Input at line 119",
+   "then": "          <Field label={t('insuranceClient.agentName')}><Input name=\"agent_name\" defaultValue={editing?.agent_name ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.effective')}><Input type=\"date\" name=\"effective_on\" defaultValue={editing?.effective_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.premium')}><Input type=\"number\" name=\"premium\" defaultValue={editing?.premium ?? ''} /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-822F5487329F",
+   "desc": "Input at line 120",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('insuranceClient.effective')}><Input type=\"date\" name=\"effective_on\" defaultValue={editing?.effective_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.premium')}><Input type=\"number\" name=\"premium\" defaultValue={editing?.premium ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2E650924BF3D",
+   "desc": "Input at line 121",
+   "then": "            <Field label={t('insuranceClient.effective')}><Input type=\"date\" name=\"effective_on\" defaultValue={editing?.effective_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.expires')}><Input type=\"date\" name=\"expires_on\" defaultValue={editing?.expires_on ?? ''} /></Field>\n            <Field label={t('insuranceClient.premium')}><Input type=\"number\" name=\"premium\" defaultValue={editing?.premium ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.billing')}><Select name=\"premium_period\" defaultValue={editing?.premium_period ?? '6_month'}><option value=\"monthly\">{t('insuranceClient.monthly')}</option><option value=\"6_month\">6-month</option><option value=\"annual\">{t('insuranceClient.annual')}</option></Select></Field>"
+  },
+  {
+   "id": "CONTROL-51E9321ACE60",
+   "desc": "Select at line 124",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.billing')}><Select name=\"premium_period\" defaultValue={editing?.premium_period ?? '6_month'}><option value=\"monthly\">{t('insuranceClient.monthly')}</option><option value=\"6_month\">6-month</option><option value=\"annual\">{t('insuranceClient.annual')}</option></Select></Field>\n            <label className=\"mt-6 flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_active\" defaultChecked={editing?.is_active ?? true} /> {t('insuranceClient.activePolicy')}</label>\n          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-C8E9C8D9CA4E",
+   "desc": "label at line 125",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.billing')}><Select name=\"premium_period\" defaultValue={editing?.premium_period ?? '6_month'}><option value=\"monthly\">{t('insuranceClient.monthly')}</option><option value=\"6_month\">6-month</option><option value=\"annual\">{t('insuranceClient.annual')}</option></Select></Field>\n            <label className=\"mt-6 flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_active\" defaultChecked={editing?.is_active ?? true} /> {t('insuranceClient.activePolicy')}</label>\n          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>"
+  },
+  {
+   "id": "CONTROL-FA5D22E0210E",
+   "desc": "input at line 125",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('insuranceClient.billing')}><Select name=\"premium_period\" defaultValue={editing?.premium_period ?? '6_month'}><option value=\"monthly\">{t('insuranceClient.monthly')}</option><option value=\"6_month\">6-month</option><option value=\"annual\">{t('insuranceClient.annual')}</option></Select></Field>\n            <label className=\"mt-6 flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_active\" defaultChecked={editing?.is_active ?? true} /> {t('insuranceClient.activePolicy')}</label>\n          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>"
+  },
+  {
+   "id": "CONTROL-F968C351E494",
+   "desc": "Textarea at line 127",
+   "then": "            <label className=\"mt-6 flex items-center gap-2 text-sm\"><input type=\"checkbox\" name=\"is_active\" defaultChecked={editing?.is_active ?? true} /> {t('insuranceClient.activePolicy')}</label>\n          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-A6EB91A14291",
+   "desc": "Button at line 128",
+   "then": "          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  },
+  {
+   "id": "CONTROL-C9C71741BBC4",
+   "desc": "Button at line 128",
+   "then": "          </div>\n          <Field label={t('insuranceClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  }
+ ]
+}

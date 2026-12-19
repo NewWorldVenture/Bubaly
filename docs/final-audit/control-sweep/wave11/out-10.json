@@ -1,0 +1,124 @@
+{
+ "file": "components/wallet/allowance-view.tsx",
+ "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3AF056CE6382",
+   "status": "defect",
+   "it": "CONTROL-3AF056CE6382 Run due now pays the allowances due today, shows its pending state, says what it paid and refreshes",
+   "note": "Now line 77. Driven: pending/disabled state, action call, success toast, refresh, banner gone on the server's next render; refusal and manager/plan gating in sibling its. Defects: a run that paid some rules then failed (ok:false with ranCount>0) toasts only the error and never refreshes, so paid allowances keep showing as due; a rejected action (offline) leaves the button spinning forever with no message."
+  },
+  {
+   "id": "CONTROL-6CFF46E48C7E",
+   "status": "covered",
+   "it": "CONTROL-6CFF46E48C7E a Free family sees the Upgrade link to pricing in place of the allowance controls",
+   "note": "Now line 88. Named link to /pricing, only when the plan lacks allowances."
+  },
+  {
+   "id": "CONTROL-09CAFD15AC89",
+   "status": "defect",
+   "it": "CONTROL-09CAFD15AC89 the Pause and Resume button flips the row it sits on, toasts, refreshes and the row reads paused or running",
+   "note": "Now line 114 (aria-label translated via uiText.pause/resume). Pause and Resume each call the action for their own row and the row reads the other way after refresh; refusal in a sibling it. Defect: a rejected action is an unhandled rejection with no message. Minor: the label does not name the child, so every row's button reads the same."
+  },
+  {
+   "id": "CONTROL-9370DF77A384",
+   "status": "defect",
+   "it": "CONTROL-9370DF77A384 CONTROL-79D2536DBA0C Set opens an empty allowance dialog for a child with none, and the edit button opens the rule as it stands",
+   "note": "Now line 118. 'Set' opens an empty dialog; the edit button opens the rule's amount and cadence. Defect: the edit (pencil-only) button has no accessible name. 'Set' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-79D2536DBA0C",
+   "status": "covered",
+   "it": "CONTROL-9370DF77A384 CONTROL-79D2536DBA0C Set opens an empty allowance dialog for a child with none, and the edit button opens the rule as it stands",
+   "note": "Now line 128. The dialog mounts for the row being edited, titled for that child."
+  },
+  {
+   "id": "CONTROL-02E8F1644213",
+   "status": "covered",
+   "it": "CONTROL-02E8F1644213 the dialog closes through its own onClose without saving",
+   "note": "Now line 156; title is now t('allowance.allowanceFor')."
+  },
+  {
+   "id": "CONTROL-EF8B8A4F9F53",
+   "status": "defect",
+   "it": "CONTROL-EF8B8A4F9F53 CONTROL-BBAFA36FB442 Save allowance submits a new rule for the child, shows its pending state, closes, toasts and the row shows it",
+   "note": "Now line 157. Submit sends id/childWalletId/amountCents/cadence, closes, toasts, refreshes; zero/blank and refused saves in a sibling it. The fields are controlled state (no name attributes), so the submit does not read FormData. Defect: a rejected save leaves Save spinning forever with no message."
+  },
+  {
+   "id": "CONTROL-5A88B63F96B1",
+   "status": "covered",
+   "it": "CONTROL-5A88B63F96B1 the Amount (USD) field takes a decimal amount and that amount, in cents, is what is saved",
+   "note": "Now line 158. Located by its label; it has no name attribute (controlled input). 7.25 typed is saved as 725 cents."
+  },
+  {
+   "id": "CONTROL-BAEE2291092E",
+   "status": "covered",
+   "it": "CONTROL-BAEE2291092E the How often? caption names the group of cadence choices",
+   "note": "Now line 160: the label became a span whose id names role=group via aria-labelledby."
+  },
+  {
+   "id": "CONTROL-73FFF69C3434",
+   "status": "defect",
+   "it": "CONTROL-73FFF69C3434 a cadence button picks how often the allowance pays, and the picked one is what is saved",
+   "note": "Now line 163. Picking biweekly (non-default) highlights it, does not submit, and is what is saved. Defect: the picked cadence is shown by colour only (no aria-pressed). Cadence words are hard-coded English."
+  },
+  {
+   "id": "CONTROL-AF21244756E8",
+   "status": "covered",
+   "it": "CONTROL-AF21244756E8 Cancel closes the dialog and saves nothing",
+   "note": "Now line 173. type=button; closes without saving even after typing."
+  },
+  {
+   "id": "CONTROL-BBAFA36FB442",
+   "status": "covered",
+   "it": "CONTROL-EF8B8A4F9F53 CONTROL-BBAFA36FB442 Save allowance submits a new rule for the child, shows its pending state, closes, toasts and the row shows it",
+   "note": "Now line 174. type=submit inside the form, disabled with data-loading while the save is out."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Run due now: a run that paid some allowances and then failed never refreshes the page, so the paid ones still show as due.",
+   "evidence": "runDueAllowancesAction returns {ok:false, error, ranCount, paidCents} after crediting some rules (app/(app)/wallet/actions.ts); allowance-view.tsx runDue does `if (!res.ok) return toastError(...)` before router.refresh()."
+  },
+  {
+   "summary": "A server action that rejects (offline, lost request) leaves Run due now and Save allowance spinning forever with no message, and Pause/Resume rejects unhandled with no message.",
+   "evidence": "runDue and AllowanceModal.submit call setRunning(false)/setLoading(false) only after the await returns; toggle has no try/catch. Other wallet views (goals-view, money-cards-view) catch and toast globalError.somethingWentWrong."
+  },
+  {
+   "summary": "The edit button on a row with an allowance has no accessible name (it holds only a Pencil icon).",
+   "evidence": "allowance-view.tsx line 118-120: <button onClick={() => setEditing(r)}> with {r.ruleId ? <Pencil/> : 'Set'} and no aria-label."
+  },
+  {
+   "summary": "The cadence choices show which one is picked by colour only; no aria-pressed.",
+   "evidence": "allowance-view.tsx line 163: the selected state is only in className."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed: copy only).",
+   "evidence": "Toasts 'Allowance paused'/'Allowance resumed'/'Paid N allowance(s) · $X'/'Nothing due right now' and fallbacks, banner 'N allowance(s) due', row text '· paused'/'· next', the 'Set' button and the cadence words weekly/biweekly/monthly."
+  },
+  {
+   "summary": "Pause/Resume buttons are all named just 'Pause' or 'Resume', not for the child (not fixed: minor a11y).",
+   "evidence": "allowance-view.tsx line 114 aria-label={r.isActive ? t('uiText.pause') : t('uiText.resume')}."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Run due now refreshes the page when a run paid some allowances before failing, so paid ones stop showing as due.",
+   "commit": "a539d2a3034728d59764bce5b6cd571ad440bccb"
+  },
+  {
+   "summary": "Run due now, Save allowance and Pause/Resume catch a request that never answered, toast globalError.somethingWentWrong and give the button back.",
+   "commit": "a539d2a3034728d59764bce5b6cd571ad440bccb"
+  },
+  {
+   "summary": "The pencil edit button is named \"Edit {name}'s allowance\" (new key allowanceView.editAllowanceFor in all 7 catalogues).",
+   "commit": "a539d2a3034728d59764bce5b6cd571ad440bccb"
+  },
+  {
+   "summary": "The cadence choices carry aria-pressed for the picked one.",
+   "commit": "a539d2a3034728d59764bce5b6cd571ad440bccb"
+  }
+ ]
+}

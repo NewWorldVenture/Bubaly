@@ -1,0 +1,15 @@
+{
+ "file": "components/dashboard/home-outcome-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F015EB03B92C",
+   "desc": "Link at line 39",
+   "then": "      <div className=\"space-y-2\">\n        {homeBrief.steps.slice(0, 4).map((s, index) => (\n          <Link key={s.id} href={s.href}\n            className={cn('flex items-center gap-3 rounded-2xl border p-4 transition hover:bg-elevated',\n              s.done ? 'border-border/60 bg-surface/20' : 'border-border bg-surface/40')}>\n            {s.done"
+  },
+  {
+   "id": "CONTROL-2A143FFBBC88",
+   "desc": "Link at line 59",
+   "then": "          <div className=\"mb-2 flex items-center justify-between gap-3\">\n            <p className=\"flex items-center gap-2 text-sm font-semibold\"><Utensils className=\"h-4 w-4 shrink-0 text-brand-text\" /> {t('aiHomeDashboard.dinnerIdeasForThisWeek')}</p>\n            <Link href=\"/dashboard/meals\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('aiHomeDashboard.planMeals')}</Link>\n          </div>\n          <ul className=\"space-y-1.5 text-sm\">\n            {homeBrief.dinnerIdeas.map((d) => ("
+  }
+ ]
+}

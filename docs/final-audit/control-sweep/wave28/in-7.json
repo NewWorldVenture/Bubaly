@@ -1,0 +1,10 @@
+{
+ "file": "mobile/src/components/Field.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-59306FD9C607",
+   "desc": "TextInput at line 11",
+   "then": "    <View style={{ gap: spacing[2] }}>\n      {label ? <AppText variant=\"label\">{label}</AppText> : null}\n      <TextInput\n        placeholderTextColor={colors.muted}\n        selectionColor={colors.brandText}\n        accessibilityLabel={label}"
+  }
+ ]
+}

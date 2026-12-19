@@ -1,0 +1,166 @@
+{
+ "file": "components/modules/signups-module.tsx",
+ "test": "tests/the-signups-tracker-keeps-registration-deadlines-and-who-they-are-for.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7C663AE6AC5E",
+   "status": "covered",
+   "it": "CONTROL-7C663AE6AC5E the header Add signup button opens a blank Add signup dialog for a parent or adult, and is not offered to a child",
+   "note": "Header Add signup opens the blank dialog; shown for parent and adult, hidden for child; Modal onClose invoked."
+  },
+  {
+   "id": "CONTROL-B05CB647F8D2",
+   "status": "covered",
+   "it": "CONTROL-B05CB647F8D2 the member filter buttons narrow the list and the counts to one person, and Everyone brings them all back",
+   "note": "Everyone/Ada/Ben land on different lists and counts. Selected state is visual only (no aria-pressed) and \"Everyone\" is hard-coded English: minor, recorded."
+  },
+  {
+   "id": "CONTROL-A75E7CC1E2CF",
+   "status": "covered",
+   "it": "CONTROL-A75E7CC1E2CF CONTROL-433BF01C5631 the Show decided checkbox, named by its label, reveals the decided signups and hides them again",
+   "note": "Label wraps the checkbox and gives it its name."
+  },
+  {
+   "id": "CONTROL-433BF01C5631",
+   "status": "covered",
+   "it": "CONTROL-A75E7CC1E2CF CONTROL-433BF01C5631 the Show decided checkbox, named by its label, reveals the decided signups and hides them again",
+   "note": "Checked and unchecked both driven; decided group appears and goes."
+  },
+  {
+   "id": "CONTROL-07C73ECC52E3",
+   "status": "covered",
+   "it": "CONTROL-07C73ECC52E3 with nothing tracked the empty state offers Add signup, which opens the blank dialog; a child is told there is nothing yet",
+   "note": "Empty-state Add signup located outside the header and clicked; child sees no button."
+  },
+  {
+   "id": "CONTROL-68551557D7AD",
+   "status": "covered",
+   "it": "CONTROL-68551557D7AD CONTROL-EC98C4E3CA13 the Register link opens a safe address in a new tab and does not link an unsafe one",
+   "note": "Now goes through safeWebLink: safe href, new tab, rel; javascript: address gets no href."
+  },
+  {
+   "id": "CONTROL-EC98C4E3CA13",
+   "status": "not_exercisable",
+   "it": "CONTROL-68551557D7AD CONTROL-EC98C4E3CA13 the Register link opens a safe address in a new tab and does not link an unsafe one",
+   "note": "Decorative icon inside the Register link."
+  },
+  {
+   "id": "CONTROL-3A99E4CD0CBA",
+   "status": "defect",
+   "it": "CONTROL-3A99E4CD0CBA the Mark registered button sets that signup to registered, is not offered once it is, and reports a failed or refused change",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Also gives no success feedback at all."
+  },
+  {
+   "id": "CONTROL-37BA64FC5966",
+   "status": "covered",
+   "it": "CONTROL-37BA64FC5966 the Edit button opens that signup in the Edit signup dialog with its saved values",
+   "note": "Two rows, each Edit button opens its own signup with every saved value prefilled."
+  },
+  {
+   "id": "CONTROL-7A1C012CBC17",
+   "status": "defect",
+   "it": "CONTROL-7A1C012CBC17 the Delete button asks by name first, keeps the signup on a decline, deletes it on a yes, and reports a failed or refused delete",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Confirmation (by name, translated) is present and tested: decline, failure, success, no-row."
+  },
+  {
+   "id": "CONTROL-69DDFBB0B3BB",
+   "status": "covered",
+   "it": "CONTROL-69DDFBB0B3BB the dialog is titled Add signup or Edit signup, and closing it puts it away without saving",
+   "note": "Title for add and edit; Modal onClose invoked in both and dialog asserted gone with no write."
+  },
+  {
+   "id": "CONTROL-E4A3B8F2C22B",
+   "status": "defect",
+   "it": "CONTROL-E4A3B8F2C22B submitting the form adds a signup for this family with the defaults, and saves an edit to that signup only",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. Insert (family_id, created_by, defaults) and scoped update are asserted."
+  },
+  {
+   "id": "CONTROL-082D646FF562",
+   "status": "covered",
+   "it": "CONTROL-082D646FF562 the What is it? field is the title: it is required, and what is typed is saved trimmed",
+   "note": "Located by label; blank and spaces refused with a toast; typed value saved trimmed. The control has no name attribute (state-driven form)."
+  },
+  {
+   "id": "CONTROL-BF29755369B9",
+   "status": "covered",
+   "it": "CONTROL-BF29755369B9 the Category select offers the six categories and saves the one picked",
+   "note": "Options asserted; non-default \"class\" saved. Option labels are hard-coded English."
+  },
+  {
+   "id": "CONTROL-F4CF9603E842",
+   "status": "covered",
+   "it": "CONTROL-F4CF9603E842 the For select offers the whole family and each member, and saves the member picked",
+   "note": "Options asserted; member-2 saved. Label \"For\" is hard-coded English."
+  },
+  {
+   "id": "CONTROL-931C1F6D34D6",
+   "status": "covered",
+   "it": "CONTROL-931C1F6D34D6 the Registration opens date is saved as the day picked",
+   "note": "type=date; picked day saved to opens_at, deadline left null."
+  },
+  {
+   "id": "CONTROL-F5165F6E4349",
+   "status": "covered",
+   "it": "CONTROL-F5165F6E4349 the Deadline date is saved as the day picked",
+   "note": "type=date; picked day saved to deadline, opens_at left null."
+  },
+  {
+   "id": "CONTROL-912E31DF4E30",
+   "status": "covered",
+   "it": "CONTROL-912E31DF4E30 the Cost field takes a non-negative amount to the cent and saves it as a number",
+   "note": "number/decimal/min 0/step 0.01; \"149.50\" saved as 149.5. Label \"Cost ($)\" and the dollar icon are fixed whatever the family currency: recorded."
+  },
+  {
+   "id": "CONTROL-EB583B05DFAA",
+   "status": "covered",
+   "it": "CONTROL-EB583B05DFAA the Status select offers the five statuses and saves the one picked",
+   "note": "Five options asserted; \"waitlisted\" saved. Option labels are hard-coded English."
+  },
+  {
+   "id": "CONTROL-9F7443F3717D",
+   "status": "covered",
+   "it": "CONTROL-9F7443F3717D the Registration link field is a URL field whose address is saved trimmed",
+   "note": "type=url; saved trimmed."
+  },
+  {
+   "id": "CONTROL-FFD99B3CB02B",
+   "status": "covered",
+   "it": "CONTROL-FFD99B3CB02B the Notes box is saved trimmed",
+   "note": "textarea; saved trimmed with inner newline kept."
+  },
+  {
+   "id": "CONTROL-2002A8AC10B7",
+   "status": "covered",
+   "it": "CONTROL-2002A8AC10B7 the Cancel button closes the dialog without saving, and the next Add starts blank",
+   "note": "type=button; closes with no write; next Add is blank."
+  },
+  {
+   "id": "CONTROL-300F757955F3",
+   "status": "defect",
+   "it": "CONTROL-300F757955F3 the submit button reads Add signup or Save changes, is disabled and reads Saving… while the save runs, and comes back after a failure",
+   "note": "The write is saved and toasted, but the list on screen does not change: opportunities is not in the realtime publication and the module never re-reads. The it covers the control's write, errors and labels; the stale screen is recorded as a defect. type=submit, names, Saving…/disabled while pending and re-enabled after a failure are asserted. \"Saving…\", \"Save changes\", \"Add signup\" on this button are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing, marking registered or deleting a signup, the list on screen does not change until the page is reloaded.",
+   "evidence": "components/modules/signups-module.tsx takes only {data, loading, error} from useRealtimeQuery and never calls refresh/setData; 'opportunities' is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so useRealtimeQuery opens no channel (realtimeChannelFor returns null). save() toasts 'Signup added' and closes the dialog with the new row not shown; remove() toasts 'Signup deleted' with the row still listed; setStatus() changes nothing visible. Four rendered tests asserting the screen after each write fail against the unfixed component."
+  },
+  {
+   "summary": "Hard-coded English on a translated screen (not fixed here).",
+   "evidence": "'Everyone' filter (l.194), Field label 'For' (l.278), submit button 'Saving…'/'Save changes'/'Add signup' (l.315), toasts 'Signup updated'/'Signup added' (l.123), 'Failed to load signups' (l.154), countdown 'Today'/'in Nd'/'Nd ago' (l.148-150), category option labels (l.274), OPPORTUNITY_STATUS_LABELS and URGENCY_BUCKET_LABELS in lib/opportunities/deadlines.ts."
+  },
+  {
+   "summary": "Minor accessibility and presentation items (not fixed here).",
+   "evidence": "Row buttons are named only 'Mark registered'/'Edit'/'Delete' with no signup name, so several identical names per screen (l.247-250); the member filter buttons expose the selection by colour only, no aria-pressed (l.195); cost is labelled 'Cost ($)' and drawn with a DollarSign icon whatever the family currency (l.239, signups.cost); a signup whose link is not a safe web address still shows a 'Register' anchor with no href (l.240); filtering to a member with no signups shows 'No signups tracked'; editing a signup with no category silently saves it as 'other' (openEdit l.91); the failed-read state has no retry."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "After adding, editing, marking registered or deleting a signup the module now re-reads its list, so the screen shows the change at once (4 new rendered tests, failing before the fix; file now has 29 passing tests in all three zones).",
+   "commit": "f445530f3"
+  }
+ ]
+}

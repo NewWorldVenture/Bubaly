@@ -1,0 +1,350 @@
+{
+ "file": "components/modules/photos-module.tsx",
+ "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+ "tests_passed": 44,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-07EBA84DA361",
+   "status": "covered",
+   "it": "Try again re-reads the library after a load that failed",
+   "note": "Driven through the real ErrorState (states-client), not the harness stub."
+  },
+  {
+   "id": "CONTROL-B82FB0148768",
+   "status": "covered",
+   "it": "the search box narrows the photos to a caption or a tag",
+   "note": "Controlled input with no name attribute; located by placeholder, value round-trip asserted. See defect: search does nothing on the Albums tab."
+  },
+  {
+   "id": "CONTROL-C031415A4CD0",
+   "status": "covered",
+   "it": "the view button switches between the grid and the list and renames itself",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-72F1158F5E70",
+   "status": "covered",
+   "it": "the header Upload button opens the upload dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E729539081E9",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide icon inside a button/drop zone; not a control."
+  },
+  {
+   "id": "CONTROL-8AEE49307992",
+   "status": "covered",
+   "it": "the header Album button opens the new album dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-81AE8B475E2C",
+   "status": "covered",
+   "it": "each tab becomes the active one and shows its own contents",
+   "note": "All four tabs clicked; also \"a tab leaves the album that was open\". Recents is only asserted to become active and start with the newest photo - see defect: it shows exactly what All Photos shows."
+  },
+  {
+   "id": "CONTROL-38E8FDA5AB43",
+   "status": "covered",
+   "it": "with no albums, Create Album in the empty state opens the new album dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-728CD9E325AF",
+   "status": "covered",
+   "it": "an album card names the album and opens its photos only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ECA753E2EE09",
+   "status": "covered",
+   "it": "the dashed New Album card opens the new album dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D89B027D08DD",
+   "status": "covered",
+   "it": "the Albums breadcrumb leaves the album for the album list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-512C363C4463",
+   "status": "covered",
+   "it": "Upload Photos in an empty album opens the upload dialog, and the upload lands in that album",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F8CC132B2F5",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide icon inside a button/drop zone; not a control."
+  },
+  {
+   "id": "CONTROL-EF5ED3935314",
+   "status": "covered",
+   "it": "clicking a grid tile opens the viewer on that photo",
+   "note": "The tile div onClick is what is clicked (index 1 of 3). The nested keyboard button added since is not separately driven."
+  },
+  {
+   "id": "CONTROL-4493E7B119A2",
+   "status": "covered",
+   "it": "the heart on a grid tile marks the photo a favourite, and says so when that fails",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E481EEEF6FBD",
+   "status": "covered",
+   "it": "the pencil on a grid tile opens the caption editor for that photo",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE04BE40A47F",
+   "status": "covered",
+   "it": "clicking a list row opens the viewer on that photo",
+   "note": "Row div onClick clicked (index 2 of 3)."
+  },
+  {
+   "id": "CONTROL-64E59F6B7FF3",
+   "status": "covered",
+   "it": "the heart on a list row removes a favourite, and says so when that fails",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC74B3B14E54",
+   "status": "covered",
+   "it": "clicking the viewer backdrop closes the viewer",
+   "note": "The close-on-click handler now lives on a separate aria-hidden backdrop div; that is what is clicked."
+  },
+  {
+   "id": "CONTROL-DF3EE849BFEE",
+   "status": "covered",
+   "it": "Previous photo steps back one photo and is not offered on the first",
+   "note": "Starts on the middle of three so previous and next land on different photos."
+  },
+  {
+   "id": "CONTROL-CCA39FEE0225",
+   "status": "covered",
+   "it": "Next photo steps forward one photo and is not offered on the last",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4BDEAFE79751",
+   "status": "unmapped",
+   "it": "",
+   "note": "The media wrapper div is still there but no longer has an onClick: the backdrop became a sibling, so the stopPropagation handler was removed. Nothing to drive."
+  },
+  {
+   "id": "CONTROL-46E9F216076D",
+   "status": "covered",
+   "it": "the viewer download link points at the signed file, and is inert while there is none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-533DAEF37EAF",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide icon inside a button/drop zone; not a control."
+  },
+  {
+   "id": "CONTROL-5A0F8ACB571B",
+   "status": "covered",
+   "it": "the viewer heart marks the open photo a favourite and keeps the viewer on it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6F675CC021E1",
+   "status": "covered",
+   "it": "the viewer delete button asks first, then deletes the photo and its file and closes the viewer",
+   "note": "Declined and accepted confirm both driven; failure path in \"a delete the database refuses is reported and the photo stays\". Uses native confirm() (stubbed global), as most modules do."
+  },
+  {
+   "id": "CONTROL-BB1E0FA75ECB",
+   "status": "covered",
+   "it": "the viewer Close button closes the viewer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-40CBFBE0ECE1",
+   "status": "covered",
+   "it": "submitting the new album form creates the album, closes the dialog and shows its card",
+   "note": "onCreated path here; onClose path in \"the new album dialog closes from its own close control\"."
+  },
+  {
+   "id": "CONTROL-30DEA6A822EB",
+   "status": "covered",
+   "it": "the dialog Upload button is disabled until a file is chosen, then sends it, shows progress and adds it to the grid",
+   "note": "onUpload and progress here; onClose in \"the upload dialog closes from its own close control, but not while a file is being sent\"."
+  },
+  {
+   "id": "CONTROL-5B718E51FFA4",
+   "status": "covered",
+   "it": "Save writes the caption to that photo only, closes the editor and the grid shows it",
+   "note": "onSave here; onClose in \"the caption editor closes from its own close control\"."
+  },
+  {
+   "id": "CONTROL-D93F0BE90CA7",
+   "status": "covered",
+   "it": "the new album dialog closes from its own close control",
+   "note": "Modal's own onClose invoked; dialog asserted gone."
+  },
+  {
+   "id": "CONTROL-62179EEDDA00",
+   "status": "covered",
+   "it": "submitting the new album form creates the album, closes the dialog and shows its card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D6408102DF0D",
+   "status": "covered",
+   "it": "the album name box takes the name, saves it trimmed, and a blank one creates nothing",
+   "note": "Controlled input with no name attribute (the form does not use FormData); located by its label, typed through onChange, value round-trip and saved row asserted."
+  },
+  {
+   "id": "CONTROL-27B1D2B797E8",
+   "status": "covered",
+   "it": "a category button picks the kind the album is saved with",
+   "note": "Non-default kind (birthday) chosen and asserted on the row and the new card. See defect: selection is not exposed to assistive tech."
+  },
+  {
+   "id": "CONTROL-5D77FC05BB2C",
+   "status": "covered",
+   "it": "the description box is saved with the album, trimmed",
+   "note": "Controlled textarea with no name attribute; located by its label."
+  },
+  {
+   "id": "CONTROL-887AA3DA1789",
+   "status": "covered",
+   "it": "Cancel in the new album dialog closes it without creating anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-82AB9A1EF5D5",
+   "status": "covered",
+   "it": "Create Album is the form's submit button, is busy while saving, and keeps the dialog when the save fails",
+   "note": "Located inside the form, type === submit, disabled/loading asserted mid-save, error toast and kept input asserted on failure."
+  },
+  {
+   "id": "CONTROL-C7DD30825169",
+   "status": "covered",
+   "it": "the upload dialog closes from its own close control, but not while a file is being sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D1A5E35D230",
+   "status": "covered",
+   "it": "the drop zone opens the file picker on click, lights up under a drag and takes dropped files",
+   "note": "Click, dragover, dragleave and drop driven; its onKeyDown (Enter/Space) is not."
+  },
+  {
+   "id": "CONTROL-6BB44AC8E7AB",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide icon inside a button/drop zone; not a control."
+  },
+  {
+   "id": "CONTROL-7D8C9CEA04AC",
+   "status": "covered",
+   "it": "choosing files in the picker lists them for upload",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-832447FDF05E",
+   "status": "covered",
+   "it": "Cancel in the upload dialog closes it without uploading, and is disabled while a file is being sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3EBB90C55EF5",
+   "status": "covered",
+   "it": "the dialog Upload button is disabled until a file is chosen, then sends it, shows progress and adds it to the grid",
+   "note": "Failure paths in \"a file whose library record cannot be saved is reported and removed from storage\" and \"a file that is neither a photo nor a video is refused with a message\". DataTransfer is a stubbed global (no DOM)."
+  },
+  {
+   "id": "CONTROL-4AA6FD413564",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative lucide icon inside a button/drop zone; not a control."
+  },
+  {
+   "id": "CONTROL-BCF017543B1E",
+   "status": "covered",
+   "it": "the caption editor closes from its own close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3D9C482C09B7",
+   "status": "covered",
+   "it": "the caption box starts with the photo's caption and takes a new one",
+   "note": "Controlled input with no name attribute; located by its label."
+  },
+  {
+   "id": "CONTROL-949CBF2F5EA2",
+   "status": "covered",
+   "it": "Cancel in the caption editor closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5BBC621D6C87",
+   "status": "covered",
+   "it": "Save writes the caption to that photo only, closes the editor and the grid shows it",
+   "note": "Failure in \"a caption the database refuses is reported and the grid keeps the old one\". See defects: cleared caption saved as empty string; failed save still closes the editor."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Recents tab shows exactly what All Photos shows.",
+   "severity": "medium",
+   "controls": [
+    "CONTROL-81AE8B475E2C"
+   ],
+   "evidence": "components/modules/photos-module.tsx photoRange() and the count effect branch only on tab === 'favorites', albumId and the search filter; 'recents' adds no filter, limit or different order, so the tab is a duplicate of All Photos (same rows, same Load more). Judgement call on intent, but nothing distinguishes the two tabs. Not asserted in the test."
+  },
+  {
+   "summary": "Clearing a caption saves an empty string, which leaves the photo's Open button without a name.",
+   "severity": "medium",
+   "controls": [
+    "CONTROL-5BBC621D6C87",
+    "CONTROL-3D9C482C09B7"
+   ],
+   "evidence": "updateCaption() writes update({ caption }) with '' rather than null. The grid tile then builds aria-label tr('photosModule.openMedia', { name: photo.caption ?? ... }) and the list row shows photo.caption ?? 'Photo'/'Video'; ?? does not catch '', so the grid button is announced as 'Open ' and the list row title is blank. Read from source; not encoded in the test."
+  },
+  {
+   "summary": "A caption save that fails still closes the editor and discards what was typed (the upload dialog does the same after failed uploads).",
+   "severity": "low",
+   "controls": [
+    "CONTROL-5BBC621D6C87",
+    "CONTROL-3EBB90C55EF5"
+   ],
+   "evidence": "updateCaption() calls setEditPhoto(null) unconditionally after toasting the error; uploadFiles() calls setUploadOpen(false) unconditionally, including when every file failed. The error toast is shown (asserted), but the user must reopen and retype/reselect. The test asserts the toast and the unchanged row only."
+  },
+  {
+   "summary": "Typing in the search box on the default Albums tab has no visible effect.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-B82FB0148768"
+   ],
+   "evidence": "The search only feeds the photo query; the Albums tab renders albumStats unfiltered and the photo grid is not rendered while tab === 'albums' && !activeAlbum, and typing does not switch tab. The box is in the page header on every tab. Test drives search on All Photos only."
+  },
+  {
+   "summary": "Submitting the new album form with a blank name does nothing and says nothing.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-D6408102DF0D",
+    "CONTROL-82AB9A1EF5D5"
+   ],
+   "evidence": "NewAlbumModal.create() returns on !name.trim() with no toast and no Field error; the Input has no native required attribute (Field's required only yields aria-required via its second render argument, which this call site ignores: {(id) => <Input id={id} .../>}). The test asserts only that nothing is created and the dialog stays."
+  },
+  {
+   "summary": "The album category picker and the tab bar expose the selected item by colour only.",
+   "severity": "low",
+   "controls": [
+    "CONTROL-27B1D2B797E8",
+    "CONTROL-81AE8B475E2C"
+   ],
+   "evidence": "The ALBUM_KINDS buttons and the tab buttons change className only (border-brand/60, tab-item-active); neither sets aria-pressed, aria-selected or aria-current. Also the Field render prop's id is not attached to the category group, so its label 'Category' labels nothing."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "file": "components/ui/otp-input.tsx",
+ "test": "tests/the-one-time-code-boxes-take-one-digit-each-and-move-focus-as-you-type-paste-and-delete.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8B4C0C14B72F",
+   "status": "defect",
+   "it": "CONTROL-8B4C0C14B72F typing a digit shows it in that box, publishes it and moves focus to the next box",
+   "note": "The repeated digit box (now line 92). Typing, replace, completion, non-digit rejection, autofill, paste, Backspace, arrows, focus-select, disabled, names and length are all driven and pass. Defect: typing into an empty box beyond the first empty one (e.g. box 5 when only 2 digits are entered) puts the digit in box 3 (the code has no holes) but moves focus to box 6, past the digit just typed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Typing into an empty box past the first empty one moves focus to the wrong box",
+   "evidence": "handleChange -> setAt(index, d) joins a sparse array so value '12' + '7' typed in box 5 becomes '127' (digit shown in box 3), but then focus(index + 1) focuses box 6, leaving boxes 4-5 skipped; the next keystroke lands in box 6's handler and is again appended at box 4 while focus jumps around."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A digit typed into an empty box past the first empty one now lands in the first empty box and focus moves to the box after it (was: focus jumped past the digit)",
+   "commit": "fffc0391a"
+  }
+ ]
+}

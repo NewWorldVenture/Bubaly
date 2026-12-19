@@ -1,0 +1,129 @@
+{
+ "file": "components/wallet/invest-view.tsx",
+ "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+ "tests_passed": 16,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AB9F4556E830",
+   "status": "defect",
+   "it": "CONTROL-AB9F4556E830 the Approve button fills that one order, shows the busy state, toasts and refreshes the page",
+   "note": "Approve (now aria-label a11y.approve) drives decideInvestOrderAction({orderId, approve:true}), busy-disables only that order, success toast + router.refresh; refusal toasted in 'an Approve the server refuses shows its reason...'. Defect: run() has no try/catch, so a thrown action (network drop) leaves the order's buttons disabled forever and shows no error. Also hard-coded English toasts ('Approved', 'Something went wrong') and row sentence ('wants to', raw side)."
+  },
+  {
+   "id": "CONTROL-BDC580B81A4F",
+   "status": "defect",
+   "it": "CONTROL-BDC580B81A4F the Reject button rejects that one order, toasts and refreshes the page",
+   "note": "Reject drives decideInvestOrderAction({orderId, approve:false}); refusal toasted in 'a Reject the server refuses shows its reason'. Same run() defect as Approve (thrown action leaves buttons stuck disabled, error lost). Reject of a pending request is not treated as destructive (child can re-request)."
+  },
+  {
+   "id": "CONTROL-479811C3AF3B",
+   "status": "defect",
+   "it": "CONTROL-479811C3AF3B a requested trade sends the child wallet, investment, side and shares, then refreshes and clears the shares",
+   "note": "onTrade -> placeInvestOrderAction({childWalletId, assetId, side, shares}) asserted with non-default asset/side/shares; sibling card (canTrade false) offers no trade. Defect: trade() clears the typed shares before the order answers, so a refused order (e.g. not enough money) loses the input; a thrown action leaves Request stuck loading with no error. 'Sent for parent approval' toast is hard-coded English."
+  },
+  {
+   "id": "CONTROL-7140AE267191",
+   "status": "defect",
+   "it": "CONTROL-7140AE267191 the Buy and Sell buttons switch the side the request is sent with",
+   "note": "Both directions exercised and the request carries side sell then buy. Defect: the selected side is conveyed only by colour (no aria-pressed), so a screen-reader user cannot tell whether they are about to request a buy or a sell. Labels 'Buy'/'Sell' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-C080E00093BE",
+   "status": "defect",
+   "it": "CONTROL-C080E00093BE the Investment picker chooses the investment: its description, the estimate and the request follow it",
+   "note": "Select located by aria-label 'Investment'; picking Rocket changes value, description, estimate and the request's assetId. Defect: an explanation fetched for the previous investment stays on screen under the newly picked investment's description."
+  },
+  {
+   "id": "CONTROL-C6B03CEC13E7",
+   "status": "defect",
+   "it": "CONTROL-C6B03CEC13E7 typing a number of shares shows the estimated cost and enables Request",
+   "note": "Typing 2.5 shows the estimate ($31.25) and enables Request; 0 disables it. Defect: the shares input has no accessible name (placeholder only, no label/aria-label)."
+  },
+  {
+   "id": "CONTROL-BC2C968AA8BB",
+   "status": "covered",
+   "it": "CONTROL-BC2C968AA8BB the Request button is disabled with no shares, busy while the order is sent, and shows the refusal",
+   "note": "type=button (no form), disabled at 0 shares, loading while the action is pending, refusal toasted, no refresh."
+  },
+  {
+   "id": "CONTROL-9AFFCFDA016B",
+   "status": "covered",
+   "it": "CONTROL-9AFFCFDA016B the Explain button asks the mentor about the picked investment, spins while waiting, and shows the explanation and tips",
+   "note": "POST /api/ai/invest with {childWalletId, assetId} for the picked asset, disabled while pending, explainer + tips shown on that card only; failures toasted in 'a refused or failed explanation shows the error and re-enables Explain'."
+  },
+  {
+   "id": "CONTROL-B022B0D3DA14",
+   "status": "covered",
+   "it": "CONTROL-B022B0D3DA14 the Start slider sets the starting amount, its label and the projection",
+   "note": "Range 0-500 step 10; moving to 230 updates label and the put-in/projection figures."
+  },
+  {
+   "id": "CONTROL-7B2727799908",
+   "status": "covered",
+   "it": "CONTROL-7B2727799908 the Each month slider sets the monthly amount, its label and the projection",
+   "note": "Range 0-100 step 5; moving to 35 updates label and figures."
+  },
+  {
+   "id": "CONTROL-FBFCD40E18AF",
+   "status": "covered",
+   "it": "CONTROL-FBFCD40E18AF the For slider sets the number of years, its label and the projection",
+   "note": "Range 1-18; moving to 17 updates label and figures."
+  },
+  {
+   "id": "CONTROL-1B5827B47392",
+   "status": "covered",
+   "it": "CONTROL-1B5827B47392 each projector slider sits inside a label that names it with its current value",
+   "note": "Field's <label> wraps exactly one range input and its span carries the live value; now translated (invest.startAmount etc.)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A thrown server action (approve, reject or trade) leaves the control stuck disabled/loading and shows no error",
+   "evidence": "components/wallet/invest-view.tsx run(): setBusy(key); const res = await fn(); setBusy(null); ... no try/catch/finally, so a rejected promise skips setBusy(null) and the toast."
+  },
+  {
+   "summary": "Requesting a trade clears the typed shares before the order answers, so a refused order loses the child's input",
+   "evidence": "ChildInvest trade(): onTrade(assetId, side, shares); setSharesStr(''); runs synchronously, regardless of the result of placeInvestOrderAction."
+  },
+  {
+   "summary": "An explanation for one investment stays on screen after a different investment is picked",
+   "evidence": "The select's onChange only calls setAssetId; `explainer` state is never cleared, and is rendered under the new asset's description."
+  },
+  {
+   "summary": "The shares input has no accessible name",
+   "evidence": "<input type=\"number\" ... placeholder={tr('invest.shares')} /> has no label or aria-label."
+  },
+  {
+   "summary": "The Buy/Sell toggle does not expose which side is selected",
+   "evidence": "The two buttons differ only by className; no aria-pressed."
+  },
+  {
+   "summary": "Hard-coded English on the page",
+   "evidence": "Toasts 'Approved', 'Rejected', 'Sent for parent approval', 'Something went wrong'; order row 'wants to' + raw side 'buy'/'sell'; toggle 'Buy'/'Sell'; holding suffix 'sh'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A thrown server action (approve, reject or trade) leaves the control stuck disabled/loading and shows no error",
+   "commit": "2a85ea42e"
+  },
+  {
+   "summary": "Requesting a trade clears the typed shares before the order answers, so a refused order loses the child's input",
+   "commit": "2a85ea42e"
+  },
+  {
+   "summary": "An explanation for one investment stays on screen after a different investment is picked",
+   "commit": "2a85ea42e"
+  },
+  {
+   "summary": "The shares input has no accessible name",
+   "commit": "2a85ea42e"
+  },
+  {
+   "summary": "The Buy/Sell toggle does not expose which side is selected",
+   "commit": "2a85ea42e"
+  }
+ ],
+ "tests_passed_after_fix": 23
+}

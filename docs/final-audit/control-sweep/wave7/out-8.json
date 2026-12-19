@@ -1,0 +1,135 @@
+{
+ "file": "components/family/play-dates-view.tsx",
+ "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+ "tests_passed": 25,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0F792801D138",
+   "status": "covered",
+   "it": "the contact link on a card dials the contact phone and is named after the contact",
+   "note": "tel: link; href and name asserted with and without a contact name, absent without a phone"
+  },
+  {
+   "id": "CONTROL-FF906B7ACD79",
+   "status": "covered",
+   "it": "the Mark button moves a planned play date to confirmed, then to completed, and the card follows",
+   "note": "both steps saved and shown; the refused case is 'the Mark button says the change was not saved when the play date is gone, and does not say Updated'"
+  },
+  {
+   "id": "CONTROL-C3140095C35E",
+   "status": "covered",
+   "it": "the Cancel button on a card calls the play date off and moves it to Past as Cancelled",
+   "note": "row cancelled, card moves to Past; refusal toast in the sibling it"
+  },
+  {
+   "id": "CONTROL-0A38D7819F7F",
+   "status": "covered",
+   "it": "the Delete button asks first, keeps the play date on No, and removes it from the list on Yes",
+   "note": "asks through window.confirm with the translated question (not the repo's useConfirm dialog); refusal covered in the sibling it"
+  },
+  {
+   "id": "CONTROL-CF58AE03C918",
+   "status": "covered",
+   "it": "the Schedule play date button in the header opens the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8887EE347EA8",
+   "status": "covered",
+   "it": "the Try again button on a failed read reads the family's play dates again and shows them",
+   "note": "real ErrorState rendered; retry re-reads with the component's own fetcher and excludes another family's row"
+  },
+  {
+   "id": "CONTROL-4DEC164382B4",
+   "status": "covered",
+   "it": "the Schedule play date button in the empty state opens the dialog",
+   "note": "the second button, proven not to be the header's"
+  },
+  {
+   "id": "CONTROL-15EB70B496A2",
+   "status": "covered",
+   "it": "the form saves the play date for the signed-in member, says so, closes and lists it",
+   "note": "the mounted dialog's onSaved refreshes the list and onClose removes it"
+  },
+  {
+   "id": "CONTROL-5093E9CAEEA7",
+   "status": "covered",
+   "it": "closing the dialog itself (Escape, the X, the backdrop) takes it away and saves nothing",
+   "note": "Modal's own onClose invoked; title is its accessible name"
+  },
+  {
+   "id": "CONTROL-3353DDB94E40",
+   "status": "covered",
+   "it": "the form saves the play date for the signed-in member, says so, closes and lists it",
+   "note": "refusal path: 'the form shows the server's refusal, keeps the dialog open with what was typed, and saves nothing'"
+  },
+  {
+   "id": "CONTROL-5AD8271B973A",
+   "status": "covered",
+   "it": "the Title field is required, focused first, and its trimmed text becomes the play date's title",
+   "note": "field has no name attribute; located by its label"
+  },
+  {
+   "id": "CONTROL-5785BADD521A",
+   "status": "covered",
+   "it": "the Child select offers every family member and saves the one picked, whose name shows on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-01958273FC01",
+   "status": "covered",
+   "it": "the When field is a required date-and-time whose value is the time saved and the time shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-61316EFFBED3",
+   "status": "covered",
+   "it": "the With field saves the friends coming, and the card names them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-56B4427DF7DA",
+   "status": "covered",
+   "it": "the Location field saves where it is, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-48E58F90F194",
+   "status": "covered",
+   "it": "the Contact name field saves the other parent's name, which names the phone link on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11FB7642D5D0",
+   "status": "covered",
+   "it": "the Contact phone field saves the number, and the card links to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D88E95069A65",
+   "status": "covered",
+   "it": "the Notes box saves the note, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BA5FA88FE6BE",
+   "status": "covered",
+   "it": "the Cancel button in the dialog is not a submit, closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-05E69D604F73",
+   "status": "covered",
+   "it": "the Schedule button is the form's submit and stays disabled until there is a title and a time",
+   "note": "pending state in 'the Schedule button shows it is saving and cannot be pressed twice while the save is in flight'"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Hard-coded English on every play-date card: the 'with <friends>' line, the status badge (Planned/Confirmed/Completed/Cancelled) and the 'Mark confirmed'/'Mark completed' button, which glues the translated word for Mark onto a lower-cased English status (a German reader sees 'Markieren confirmed'). Not fixed: pure hard-coded English, which this wave leaves alone.",
+   "evidence": "components/family/play-dates-view.tsx:76 `with {pd.with_kids}`; :84 `{meta.label}` and :89 `{t('playDates.mark')} {PLAY_DATE_STATUS[next].label.toLowerCase()}` with the labels as English literals in lib/family/safety.ts:56-61. Also de-DE 'playDates.schedule' is 'Zeitplan' (the noun) on the submit button."
+  }
+ ],
+ "fixed": []
+}

@@ -1,0 +1,55 @@
+[
+ {
+  "component": "components/concierge/clarification-card.tsx",
+  "test": "tests/the-concierge-question-card-sends-a-members-answer-and-shows-what-bubaly-says-next.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1F38E2FF30A8",
+    "it": "CONTROL-1F38E2FF30A8 submitting the answer form sends the typed answer for this run and puts the follow-up question in place",
+    "note": "Form located in the rendered card (contains the labelled input and the submit button); submitting sends answerRunAction('run-7', trimmed non-default text), clears the field, replaces the heading with the follow-up question, refreshes the router. Failure path covered by 'a refused answer shows the server error and keeps the typed answer and the question'."
+   },
+   {
+    "id": "CONTROL-D8D2441336B8",
+    "it": "CONTROL-D8D2441336B8 the answer field is labelled \"Your answer\", holds what the member types, and a blank answer sends nothing",
+    "note": "Input is controlled with no name attribute; located by aria-label 'Your answer' (placeholder 'Type your answer', maxLength 1000); typing updates its value; whitespace-only keeps the submit disabled and submitting sends nothing."
+   },
+   {
+    "id": "CONTROL-441F27B120B4",
+    "it": "CONTROL-441F27B120B4 the Answer button is the form submit, enabled only for a real answer, and disabled and loading while the answer is sent",
+    "note": "Button named 'Answer', type=submit inside the form; disabled when blank, enabled after typing; while the action is in flight it is loading+disabled, the field is disabled, a second submit is ignored; on an 'answer' outcome the answer text replaces the form. Hand-off to another run (toast + router.push to encoded run path) covered in a second it."
+   }
+  ]
+ },
+ {
+  "component": "components/native/enable-push-button.tsx",
+  "test": "tests/the-push-button-turns-this-browsers-notifications-on-and-off-and-sends-a-test.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9A485787E4EC",
+    "it": "lets go of the browser subscription, removes the device from the server, and reads off again",
+    "note": "On \u2014 turn off (now line 147). Also: server refusal keeps On with an alert; browser refusal keeps On with translated reason."
+   },
+   {
+    "id": "CONTROL-8280158875F6",
+    "it": "asks the browser for permission, registers this device with the server, and then reads On",
+    "note": "Enable push notifications (now line 158). Also: disabled+spinner while busy, denied permission shows blocked message, server refusal shown as alert."
+   }
+  ]
+ },
+ {
+  "component": "components/app/account-closed-gate.tsx",
+  "test": "tests/the-closed-account-gate-lets-a-parent-reopen-and-anyone-log-out.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-53D2BB673FA2",
+    "it": "the sign-out form posts to /auth/signout, and submitting it signs the browser out and goes to the login page",
+    "note": "Now rendered by SignOutForm (line 115), still action=/auth/signout method=post; real SignOutForm with browser-signout module mocked."
+   },
+   {
+    "id": "CONTROL-C4DCD2804779",
+    "it": "\"Log out\" is the sign-out form's submit button, and is disabled once the browser is signing out",
+    "note": "Now line 116 inside SignOutForm render prop; type=submit, disabled while signingOut."
+   }
+  ]
+ }
+]

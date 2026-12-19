@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/modules/agents-module.tsx",
+  "test": "tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-06AEAB5A668E",
+    "it": "CONTROL-06AEAB5A668E each Chief of Staff item is a link named by its title to its own in-app page",
+    "note": "now line 96; asserts accessible name and href per item"
+   },
+   {
+    "id": "CONTROL-C46D83919A07",
+    "it": "CONTROL-C46D83919A07 clicking a specialist in the roster selects it and shows its briefing and its own activity",
+    "note": "now line 117; clicks Meal Planner then Scheduler, asserts heading, role, headline, activity and active styling swap"
+   },
+   {
+    "id": "CONTROL-406956B5B148",
+    "it": "CONTROL-406956B5B148 each item of the selected briefing is a link named by its title to its own page",
+    "note": "now line 148"
+   },
+   {
+    "id": "CONTROL-D3EA980AC829",
+    "it": "CONTROL-D3EA980AC829 an activity entry offers an Open link to its in-app href, and none for a link that would leave the app",
+    "note": "now line 176; off-app href is dropped by inAppHref"
+   },
+   {
+    "id": "CONTROL-A6D916232D1B",
+    "it": "CONTROL-A6D916232D1B Mark done resolves the entry as done, takes it off the screen and says so",
+    "note": "now line 177; failure path covered by 'CONTROL-A6D916232D1B a refused Mark done shows the error and puts the entry back'"
+   },
+   {
+    "id": "CONTROL-5E667B49954C",
+    "it": "CONTROL-5E667B49954C Dismiss resolves the entry as dismissed, takes it off the screen and says so; a refusal puts it back",
+    "note": "now line 178; dismiss is a status change on a feed entry (row kept), not a delete, so no confirm was judged necessary"
+   }
+  ]
+ },
+ {
+  "component": "components/admin/admin-notifications-list.tsx",
+  "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-37D8ADE4D373",
+    "it": "CONTROL-37D8ADE4D373 the All chip shows the whole feed count and clears a kind filter",
+    "note": "All chip (line 91): count from totals, locale-formatted; selected state; clears a kind filter"
+   },
+   {
+    "id": "CONTROL-1F15E742A46F",
+    "it": "CONTROL-1F15E742A46F a kind chip, one per kind the feed holds, narrows the list to that kind",
+    "note": "kind chips (line 104): only kinds with a count; two chips land on different rows"
+   },
+   {
+    "id": "CONTROL-028059C08E80",
+    "it": "CONTROL-028059C08E80 Unread only hides read notifications, combines with the kind filter, and toggles back off",
+    "note": "line 119"
+   },
+   {
+    "id": "CONTROL-C9D6736FC6AC",
+    "it": "CONTROL-C9D6736FC6AC a row\u2019s Open link goes to the console its notification is about, and a row with no link has none",
+    "note": "line 178"
+   }
+  ]
+ },
+ {
+  "component": "components/family/check-in-view.tsx",
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-BF39CECEED7B",
+    "it": "CONTROL-BF39CECEED7B a failed read shows the load error, and its retry re-reads the check-ins and shows them",
+    "note": "ErrorState message and its onRetry=refresh drive a re-read that shows the rows."
+   },
+   {
+    "id": "CONTROL-C863B444B3AB",
+    "it": "CONTROL-C863B444B3AB a check-in with coordinates has a map link that opens Google Maps at that point in a new tab; one without has none",
+    "note": "Link text 'map' is hard-coded English (minor)."
+   }
+  ]
+ }
+]

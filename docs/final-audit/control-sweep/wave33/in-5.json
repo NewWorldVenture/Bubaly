@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/first-brief-band.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1234EDFBDDF4",
+   "desc": "PrimaryLink at line 36",
+   "then": "        </ol>\n        <div className=\"mt-8 flex justify-center sm:justify-start\">\n          <PrimaryLink href=\"/signup\">{t('firstBrief.cta')}</PrimaryLink>\n        </div>\n      </section>\n    </Container>"
+  }
+ ]
+}

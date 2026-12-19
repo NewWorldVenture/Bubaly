@@ -1,0 +1,514 @@
+{
+ "file": "components/modules/billing-module.tsx",
+ "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+ "tests_passed": 33,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9A89563084C4",
+   "status": "defect",
+   "it": "CONTROL-9A89563084C4 CONTROL-DC8023D43954 the Monthly and Yearly toggle switches the prices shown and the plan a Choose button buys",
+   "note": "Toggle works, but the selected interval is shown by colour only: no aria-pressed (the sibling SelectedPlanReview toggle has it)."
+  },
+  {
+   "id": "CONTROL-DC8023D43954",
+   "status": "defect",
+   "it": "CONTROL-9A89563084C4 CONTROL-DC8023D43954 the Monthly and Yearly toggle switches the prices shown and the plan a Choose button buys",
+   "note": "Same as Monthly: selected state not exposed (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-3EEDCE9496CF",
+   "status": "covered",
+   "it": "CONTROL-3EEDCE9496CF CONTROL-9941D3D82CA2 a tier button posts its plan to change-plan, confirms it and re-reads the subscription; the current plan is named and disabled",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9F23E6F916BB",
+   "status": "covered",
+   "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9CFAEE583A05",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5D25AC77DAB2",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80CA8F37E856",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B82C88038E0",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D986A4490304",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC4A74229742",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-50B8BF35CDCF",
+   "status": "covered",
+   "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-40DC5E9DD35B",
+   "status": "covered",
+   "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-27D6D3F33A4E",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3DDAB8395776",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7937A8155A19",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1EE2AEFF4A5F",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D2207A99107C",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0A87F07FAA59",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-86619C0D1140",
+   "status": "covered",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-18BC73BEC7D7",
+   "status": "defect",
+   "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+   "note": "Submits correctly; but a rejected createTransactionAction is not caught: saving stays true and no error toast is shown."
+  },
+  {
+   "id": "CONTROL-149E14090D5D",
+   "status": "covered",
+   "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C89CE736EB3D",
+   "status": "covered",
+   "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C61EB46279A4",
+   "status": "covered",
+   "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F1F653663DB",
+   "status": "covered",
+   "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D9506AB25B86",
+   "status": "covered",
+   "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-65B8F3104283",
+   "status": "defect",
+   "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+   "note": "Submits correctly; but a rejected setBudgetAction is not caught: saving stays true and no error toast is shown."
+  },
+  {
+   "id": "CONTROL-27BDDE5226FE",
+   "status": "covered",
+   "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6B82EB2E52D",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B6B31CE0A7D9",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8E2DC6A3B7F9",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-49C18E1DA2C4",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": "Due date input now also sets the anchor day (line 516)."
+  },
+  {
+   "id": "CONTROL-D18E93DDC3A0",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8B49987D7E50",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0BC15F716F26",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BEC9CD8126A7",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7B755492449E",
+   "status": "covered",
+   "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-535E53F2E4E7",
+   "status": "covered",
+   "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-38BECCEF0414",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1A7E3442B4A9",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9C9B8650696A",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C70953EABB2B",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43AE65B30D18",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0158F5A24D4E",
+   "status": "covered",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DABC031AB39",
+   "status": "defect",
+   "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+   "note": "Submits correctly; but a rejected createSavingsGoalAction is not caught: saving stays true and no error toast is shown."
+  },
+  {
+   "id": "CONTROL-00AF9D98BD0C",
+   "status": "covered",
+   "it": "CONTROL-00AF9D98BD0C a failed read shows its error, and Try again re-reads every list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0AAF3017D095",
+   "status": "covered",
+   "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+   "note": "Now setTab('reports') at line 1178."
+  },
+  {
+   "id": "CONTROL-F5274435DA2E",
+   "status": "covered",
+   "it": "CONTROL-F5274435DA2E Set a monthly budget opens the budgets tab when there is no budget",
+   "note": "line 1256"
+  },
+  {
+   "id": "CONTROL-DA6F0EEB3902",
+   "status": "covered",
+   "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+   "note": "line 1265"
+  },
+  {
+   "id": "CONTROL-69E31E186F21",
+   "status": "covered",
+   "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+   "note": "line 1302"
+  },
+  {
+   "id": "CONTROL-F992EC860890",
+   "status": "covered",
+   "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+   "note": "line 1387"
+  },
+  {
+   "id": "CONTROL-6DCA69D7CDB2",
+   "status": "defect",
+   "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+   "note": "Opens the form, but its label is the hard-coded English \"Add\" rather than a catalogue string."
+  },
+  {
+   "id": "CONTROL-23A5E82017DB",
+   "status": "covered",
+   "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6CF148A5A567",
+   "status": "covered",
+   "it": "CONTROL-6CF148A5A567 a transaction's Delete asks first, removes it through the server action and reports a lost request",
+   "note": "Now has aria-label Delete (line 1440)."
+  },
+  {
+   "id": "CONTROL-927EA1F838F9",
+   "status": "covered",
+   "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3BE17F5DCAB0",
+   "status": "covered",
+   "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B9A8D5723481",
+   "status": "covered",
+   "it": "CONTROL-B9A8D5723481 a budget's Delete asks first and removes it through the server action",
+   "note": "line 1476"
+  },
+  {
+   "id": "CONTROL-7A84B3F70B5D",
+   "status": "covered",
+   "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+   "note": "Now openBillForm, managers only (line 1499)."
+  },
+  {
+   "id": "CONTROL-FFB3AA248A2B",
+   "status": "covered",
+   "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+   "note": "line 1503"
+  },
+  {
+   "id": "CONTROL-B504B813CC70",
+   "status": "covered",
+   "it": "CONTROL-B504B813CC70 Mark paid marks a one-off bill paid in the database",
+   "note": "Now markBillPaid(b) (line 1526)."
+  },
+  {
+   "id": "CONTROL-E24541AF78D6",
+   "status": "covered",
+   "it": "CONTROL-E24541AF78D6 a bill's Delete asks first, then removes it",
+   "note": "line 1530"
+  },
+  {
+   "id": "CONTROL-1DF9F1D8ECA9",
+   "status": "covered",
+   "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D075E920602",
+   "status": "covered",
+   "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5FC9DC614D3B",
+   "status": "covered",
+   "it": "CONTROL-5FC9DC614D3B a goal's Delete asks first and removes it through the server action",
+   "note": "line 1564"
+  },
+  {
+   "id": "CONTROL-229762A5B1E6",
+   "status": "covered",
+   "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6C7EB69ACD42",
+   "status": "covered",
+   "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+   "note": "Now openAccount, managers only (line 1780)."
+  },
+  {
+   "id": "CONTROL-3F8B0C00346C",
+   "status": "covered",
+   "it": "CONTROL-3F8B0C00346C each tab button opens its tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F4D5BC5A7C3",
+   "status": "covered",
+   "it": "CONTROL-1F4D5BC5A7C3 a failed subscription read says so, and Try again re-reads it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A3A4DC5EAC9B",
+   "status": "covered",
+   "it": "CONTROL-A3A4DC5EAC9B Payment & invoices opens the billing portal, and says so when it cannot",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-118B90E147D7",
+   "status": "covered",
+   "it": "CONTROL-118B90E147D7 Resume plan undoes a scheduled cancel and re-reads the subscription",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9941D3D82CA2",
+   "status": "covered",
+   "it": "CONTROL-3EEDCE9496CF CONTROL-9941D3D82CA2 a tier button posts its plan to change-plan, confirms it and re-reads the subscription; the current plan is named and disabled",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1986DD0AC3A1",
+   "status": "covered",
+   "it": "CONTROL-1986DD0AC3A1 a plan chosen on the pricing page is reviewed, and only its Confirm button pays for it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C309D50062BA",
+   "status": "covered",
+   "it": "CONTROL-C309D50062BA an unreadable plan choice says so and links back to pricing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A087FEE3A07A",
+   "status": "covered",
+   "it": "CONTROL-A087FEE3A07A Cancel & downgrade to Free schedules the cancel for a paying family",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80BD1324BD0B",
+   "status": "covered",
+   "it": "CONTROL-80BD1324BD0B an account's Delete asks first, then removes it from the household",
+   "note": "line 1827"
+  },
+  {
+   "id": "CONTROL-FCC1FC1B5671",
+   "status": "covered",
+   "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+   "note": "line 1841"
+  },
+  {
+   "id": "CONTROL-5C3160C01C9E",
+   "status": "covered",
+   "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+   "note": "line 1850"
+  },
+  {
+   "id": "CONTROL-5F5EAC1D5277",
+   "status": "covered",
+   "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D81D32DC69E4",
+   "status": "covered",
+   "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+   "note": "line 1885"
+  },
+  {
+   "id": "CONTROL-CED9F1364B1F",
+   "status": "covered",
+   "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6DD0C70F963",
+   "status": "covered",
+   "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-094C5C8B91F0",
+   "status": "covered",
+   "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+   "note": "line 1888"
+  },
+  {
+   "id": "CONTROL-631AE440E484",
+   "status": "covered",
+   "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The add-transaction, add-budget and add-savings-goal forms lose a rejected server action: no try/catch or settleAction, so a dropped request leaves the submit button spinning and shows no error.",
+   "evidence": "components/modules/billing-module.tsx lines 369-375 (AddTransactionModal), 428-431 (AddBudgetModal), 567-574 (AddSavingsGoalModal) await the action bare between setSaving(true) and setSaving(false). The deletes in the same file use settleAction (lines 1066, 1075, 1125), and AddAccountModal/AddBillModal use try/catch with errors.thatChangeWasNotSaved."
+  },
+  {
+   "summary": "The PlanManager Monthly/Yearly toggle shows which interval is selected by colour only (no aria-pressed).",
+   "evidence": "billing-module.tsx lines 182-183. components/billing/selected-plan-review.tsx line 60 gives its interval buttons aria-pressed."
+  },
+  {
+   "summary": "The All transactions tab's add button is labelled with hard-coded English \"Add\".",
+   "evidence": "billing-module.tsx line 1421: <Plus/> Add. Every other button label in the module comes from tr(). The setCancel success toasts (line 879) and the \"Renews / Access until / Cancels\" text (lines 1689-1690) are hard-coded English too."
+  }
+ ]
+}

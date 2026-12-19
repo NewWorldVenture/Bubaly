@@ -1,0 +1,25 @@
+{
+ "file": "components/marketplace/auction-panel.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EFD9C4F7275B",
+   "desc": "button at line 146",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            {ladder.map((amt) => (\n              <button key={amt} onClick={() => bid(amt)} disabled={pending}\n                className=\"rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold transition hover:border-brand/40 hover:bg-elevated disabled:opacity-50\">\n                {money(amt)}\n              </button>"
+  },
+  {
+   "id": "CONTROL-B17FD935A0A6",
+   "desc": "input at line 155",
+   "then": "            <div className=\"relative flex-1\">\n              <span className=\"pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted\">$</span>\n              <input\n                type=\"number\" inputMode=\"decimal\" min={minNext / 100} step=\"0.01\"\n                value={maxInput} onChange={(e) => setMaxInput(e.target.value)}\n                placeholder={`Max bid (min ${money(minNext)})`}"
+  },
+  {
+   "id": "CONTROL-1D726D0D216C",
+   "desc": "button at line 162",
+   "then": "              />\n            </div>\n            <button\n              onClick={() => { const c = Math.round(parseFloat(maxInput) * 100); if (Number.isFinite(c)) bid(c); }}\n              disabled={pending || !maxInput}\n              className=\"inline-flex h-11 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-C64A43393399",
+   "desc": "button at line 173",
+   "then": "          </p>\n          {a.buyNowCents != null && (\n            <button onClick={buyNow} disabled={pending}\n              className=\"flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-sm font-bold text-emerald-400 transition hover:bg-emerald-500/20 disabled:opacity-50\">\n              <Zap className=\"h-4 w-4\" /> {tr('auction.buyItNowFor')} {money(a.buyNowCents)}\n            </button>"
+  }
+ ]
+}

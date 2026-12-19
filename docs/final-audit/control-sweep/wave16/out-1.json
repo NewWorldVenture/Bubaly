@@ -1,0 +1,62 @@
+{
+  "file": "components/family/invite-form.tsx",
+  "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+  "tests_passed": 10,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-7CA37318B0DE",
+      "status": "covered",
+      "it": "CONTROL-7CA37318B0DE submitting the form writes one invite for this family from this sender, normalises the address, and mails it",
+      "note": "Form located (only form, holds tiles+fields+buttons); email field located by label and name; submit writes invites row {family_id, lower-cased trimmed email, role adult, invited_by} and POSTs {inviteId} to /api/email/invite; onSent(true)."
+    },
+    {
+      "id": "CONTROL-AFAE79933BC3",
+      "status": "defect",
+      "it": "CONTROL-AFAE79933BC3 a who-are-you-inviting tile picks its role: it is pressed, the role box and the note follow, and the invite carries that role",
+      "note": "Tiles work (aria-pressed, role box value, described-by note, invite role). Defect: the Another parent or adult tile's note says the invitee gets 'the same authority as you', but only a parent (admin) can open the invite form, and an adult is not an admin."
+    },
+    {
+      "id": "CONTROL-ED4ABBAC90ED",
+      "status": "covered",
+      "it": "CONTROL-ED4ABBAC90ED the email address field is a labelled, required email input; a blank address is refused and an entered one is what is invited",
+      "note": "Located via label htmlFor -> id; name=email, type=email, aria-required; blank refused with 'Email is required' and no write; entered address is what is stored."
+    },
+    {
+      "id": "CONTROL-6727E60D0675",
+      "status": "covered",
+      "it": "CONTROL-6727E60D0675 the role box offers the invitable roles by name, a pick by hand is what is invited, and the matching tile and note follow it",
+      "note": "Located via label; name=role; options = INVITABLE_ROLES with translated names; change to teen updates value, hint and pressed tile; invite carries role teen without a form override."
+    },
+    {
+      "id": "CONTROL-DE9196CF89F1",
+      "status": "covered",
+      "it": "CONTROL-DE9196CF89F1 the Access & Sharing link points at the trust page where time-limited access is granted",
+      "note": "Only link; named Access & Sharing; href /dashboard/trust and that route exists. ArrowRight icon inside is decorative."
+    },
+    {
+      "id": "CONTROL-17DC02BF9B18",
+      "status": "covered",
+      "it": "CONTROL-17DC02BF9B18 the Cancel button is a plain button that hands back to the host without writing an invite",
+      "note": "type=button, enabled; click calls onCancel once, no insert, no fetch, no onSent."
+    },
+    {
+      "id": "CONTROL-76C06B9C5B6F",
+      "status": "covered",
+      "it": "CONTROL-76C06B9C5B6F Send invite is the form submit; it shows pending and ignores a second press while the invite is sent, then reports a failed email as not emailed",
+      "note": "type=submit inside the form; pending disables and ignores a second submit; 502 -> onSent(false); further its cover network failure, refused insert (describeDbError toast, no email, button re-enabled) and a non-manager actor (refused, no write). Mail icon decorative."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The 'Another parent or adult' preset tells a parent the invitee will have 'the same authority as you', but an adult is not an admin.",
+      "evidence": "components/family/invite-form.tsx preset adult noteKey inviteForm.presetAdultNote = 'They join as an adult, with the same authority as you.' The form is only reachable from settings-module.tsx behind `{admin && <Button onClick={() => setInviteOpen(true)}>`, so the sender is always a parent; lib/constants/roles.ts isAdmin is parent-only (billing, closing the family, assistant keys, granting parent), so an adult never has the sender's authority."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The Another parent or adult preset note promised the invitee the parent sender’s authority; it now says billing and admin settings stay with parents (7 catalogues).",
+      "commit": "655687d05"
+    }
+  ]
+}

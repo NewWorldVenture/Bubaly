@@ -1,0 +1,15 @@
+{"file":"app/(app)/admin/wallet/reconciliation/reconciliation-client.tsx",
+ "test":"tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts",
+ "tests_passed":4, "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-AC46E9CAB57E","status":"covered","it":"CONTROL-AC46E9CAB57E CONTROL-A3D241781B1C the Critical card filters the list to critical anomalies, and a second tap shows them all again","note":"Critical SeverityCard (line 77 now): click filters list to the high anomaly, card turns active, second click restores all."},
+  {"id":"CONTROL-C1A432EC8433","status":"covered","it":"CONTROL-C1A432EC8433 the Warnings card filters the list to warning anomalies, and a second tap shows them all again","note":"Warnings SeverityCard (line 78 now)."},
+  {"id":"CONTROL-31805E9EA9E5","status":"covered","it":"CONTROL-31805E9EA9E5 the Info card filters the list to info anomalies, and tapping another card switches the filter","note":"Info SeverityCard (line 79 now); also switches directly to Critical."},
+  {"id":"CONTROL-A3D241781B1C","status":"covered","it":"CONTROL-A3D241781B1C CONTROL-AC46E9CAB57E the Critical card filters the list to critical anomalies, and a second tap shows them all again","note":"The SeverityCard <button type=button> itself (line 156 now): asserted type and onClick effect."}
+ ],
+ "defects":[
+  {"summary":"Severity cards are toggle buttons but expose no pressed state (no aria-pressed); the active filter is conveyed only by border colour, so screen-reader users cannot tell which filter is on. Minor a11y, not fixed.","evidence":"reconciliation-client.tsx lines 156-158: <button type=\"button\" onClick={onClick} className={cn(..., active ? 'border-brand bg-brand/5' : ...)}> with no aria-pressed={active}."},
+  {"summary":"Hard-coded English on the report: health banner ('Ledger is healthy', 'N critical anomalies found', the healthy/unhealthy sentences, 'wallets.'), the '{n} shown' count, the raw severity key in the filter heading ('· high') and row chips, and 'wallet <id>…'. Hard-coded English, not fixed.","evidence":"reconciliation-client.tsx lines 56, 59-62, 93, 95, 109, 115."}
+ ],
+ "fixed":[]
+}

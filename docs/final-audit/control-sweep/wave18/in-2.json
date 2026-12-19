@@ -1,0 +1,35 @@
+{
+ "file": "components/marketplace/order-controls.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B83B01ED5AFF",
+   "desc": "button at line 39",
+   "then": "    <div className=\"flex items-center gap-1.5\">\n      {steps.map((s) => (\n        <button\n          key={s.status}\n          type=\"button\"\n          disabled={pending}"
+  },
+  {
+   "id": "CONTROL-088E043C962A",
+   "desc": "button at line 70",
+   "then": "  if (!open) {\n    return (\n      <button\n        type=\"button\"\n        onClick={() => setOpen(true)}\n        className=\"inline-flex items-center gap-1 rounded-lg border border-brand/40 bg-brand/10 px-2 py-1 text-xs font-medium text-brand-text hover:bg-brand/20\""
+  },
+  {
+   "id": "CONTROL-7213263C6048",
+   "desc": "button at line 92",
+   "then": "      <div className=\"flex items-center gap-1\" role=\"radiogroup\" aria-label={t('orderControls.rating')}>\n        {[1, 2, 3, 4, 5].map((n) => (\n          <button\n            key={n}\n            type=\"button\"\n            role=\"radio\""
+  },
+  {
+   "id": "CONTROL-423322AF9B4C",
+   "desc": "Textarea at line 105",
+   "then": "        ))}\n      </div>\n      <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder={t('orderControls.howDidItGo')} />\n      <div className=\"flex gap-2\">\n        <Button size=\"sm\" onClick={submit} disabled={pending}>{t('orderControls.postReview')}</Button>\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('orderControls.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-83C5307BAC2D",
+   "desc": "Button at line 107",
+   "then": "      <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder={t('orderControls.howDidItGo')} />\n      <div className=\"flex gap-2\">\n        <Button size=\"sm\" onClick={submit} disabled={pending}>{t('orderControls.postReview')}</Button>\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('orderControls.cancel')}</Button>\n      </div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-14737C07A98C",
+   "desc": "Button at line 108",
+   "then": "      <div className=\"flex gap-2\">\n        <Button size=\"sm\" onClick={submit} disabled={pending}>{t('orderControls.postReview')}</Button>\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('orderControls.cancel')}</Button>\n      </div>\n    </div>\n  );"
+  }
+ ]
+}

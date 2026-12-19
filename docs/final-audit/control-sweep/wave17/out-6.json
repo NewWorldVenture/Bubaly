@@ -1,0 +1,17 @@
+{"file":"components/modules/agents-module.tsx",
+ "test":"tests/the-agents-page-shows-the-chief-of-staff-and-each-specialists-briefing-and-lets-the-family-resolve-its-activity.test.ts",
+ "tests_passed":7,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-06AEAB5A668E","status":"covered","it":"CONTROL-06AEAB5A668E each Chief of Staff item is a link named by its title to its own in-app page","note":"now line 96; asserts accessible name and href per item"},
+  {"id":"CONTROL-C46D83919A07","status":"covered","it":"CONTROL-C46D83919A07 clicking a specialist in the roster selects it and shows its briefing and its own activity","note":"now line 117; clicks Meal Planner then Scheduler, asserts heading, role, headline, activity and active styling swap"},
+  {"id":"CONTROL-406956B5B148","status":"covered","it":"CONTROL-406956B5B148 each item of the selected briefing is a link named by its title to its own page","note":"now line 148"},
+  {"id":"CONTROL-D3EA980AC829","status":"covered","it":"CONTROL-D3EA980AC829 an activity entry offers an Open link to its in-app href, and none for a link that would leave the app","note":"now line 176; off-app href is dropped by inAppHref"},
+  {"id":"CONTROL-A6D916232D1B","status":"covered","it":"CONTROL-A6D916232D1B Mark done resolves the entry as done, takes it off the screen and says so","note":"now line 177; failure path covered by 'CONTROL-A6D916232D1B a refused Mark done shows the error and puts the entry back'"},
+  {"id":"CONTROL-5E667B49954C","status":"covered","it":"CONTROL-5E667B49954C Dismiss resolves the entry as dismissed, takes it off the screen and says so; a refusal puts it back","note":"now line 178; dismiss is a status change on a feed entry (row kept), not a delete, so no confirm was judged necessary"}
+ ],
+ "defects":[
+  {"summary":"Success toasts after Mark done / Dismiss are hard-coded English ('Marked done', 'Dismissed') instead of going through t()","evidence":"components/modules/agents-module.tsx:66 success(status === 'done' ? 'Marked done' : 'Dismissed'); pure hard-coded English, not fixed this wave"},
+  {"summary":"Roster buttons do not expose which specialist is selected to assistive tech (no aria-pressed/aria-current), and the attention-count badge is read as part of the name (e.g. 'Scheduler1')","evidence":"components/modules/agents-module.tsx:117-125 selection is shown only via className; minor a11y, not fixed this wave"}
+ ],
+ "fixed":[]
+}

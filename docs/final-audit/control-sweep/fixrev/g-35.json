@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/modules/concierge-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-92AEEEEDB77B",
+    "file": "components/modules/concierge-module.tsx",
+    "control": "button at line 173",
+    "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+    "defect": "Works, but a double tap filed the plan twice (no in-flight guard). Fixed; pinned by \"a double tap on Save Plan saves one plan, not two\"."
+   },
+   {
+    "id": "CONTROL-A127F9784937",
+    "file": "components/modules/concierge-module.tsx",
+    "control": "button at line 226",
+    "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+    "defect": "Works, but the AI route's own refusal reason (429 too many requests, AI not configured) was discarded for a generic toast. Fixed; pinned by \"a message the AI route refuses shows the route's own reason, not a generic one\"."
+   },
+   {
+    "id": "CONTROL-FD55713F9856",
+    "file": "components/modules/concierge-module.tsx",
+    "control": "button at line 288",
+    "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+    "defect": "Row works; a plan with budget_cents 0 rendered a stray \"0\" in the row and card. Fixed; pinned by \"a plan with a zero budget shows no stray figure in its row or its card\". Second direction: \"the other active plan row opens the other plan\"."
+   },
+   {
+    "id": "CONTROL-FF1EED27CDA4",
+    "file": "components/modules/concierge-module.tsx",
+    "control": "PlanDetail at line 351",
+    "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+    "defect": "Two defects: (1) opening another plan while one is open kept the first plan's status in the picker and sent it to planAcceptedAction as prev; (2) the card was mounted only in the sidebar, which is `hidden` below lg, so on a phone tapping a plan showed nothing. Both fixed; pinned by the two other CONTROL-FF1EED27CDA4 tests."
+   },
+   {
+    "id": "CONTROL-08AF1F0DD250",
+    "file": "components/modules/concierge-module.tsx",
+    "control": "button at line 444",
+    "test": "tests/the-concierge-chats-about-a-plan-and-keeps-the-familys-saved-plans.test.ts",
+    "defect": "Deleted the plan on one tap with no confirmation. Fixed with useConfirm (confirm.deleteNamed / confirm.cannotBeUndone); the named test was added with the fix and failed before it."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/connections-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D85CAAC0666C",
+    "file": "components/modules/connections-module.tsx",
+    "control": "button at line 100",
+    "test": "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts",
+    "defect": "Now at line 107. Confirm, family-scoped delete, failure and zero-row toasts all correct; but after a successful disconnect the card keeps showing Connected with a Disconnect button (family_connections is not in the realtime publication and the handler never refreshes)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/contact-center-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-35755D1779E0",
+    "file": "components/modules/contact-center-module.tsx",
+    "control": "input at line 89",
+    "test": "tests/the-contact-center-assigns-the-familys-address-and-number-tunes-the-concierge-and-files-inbox-messages.test.ts",
+    "defect": "Field is named and normalises case/junk, but every keystroke runs the full normaliser, which trims a trailing '.', '-' or '_', so a separator can never be typed key by key: 'smith-family' (the field's own placeholder) becomes 'smithfamily'."
+   }
+  ]
+ }
+]

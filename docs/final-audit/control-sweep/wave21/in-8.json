@@ -1,0 +1,25 @@
+{
+ "file": "components/medical/print-sheet.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7D5EE005F111",
+   "desc": "button at line 70",
+   "then": "      <div className=\"print-hide sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3\">\n        <div className=\"flex items-center gap-2 text-sm font-semibold text-gray-700\">\n          <button onClick={onClose} className=\"grid h-8 w-8 place-items-center rounded-lg hover:bg-gray-200\" aria-label={t('printSheet.close')}>\n            <X className=\"h-4 w-4\" />\n          </button>\n          {t('printSheet.printPreview')}"
+  },
+  {
+   "id": "CONTROL-C1A5F8C84424",
+   "desc": "button at line 75",
+   "then": "          {t('printSheet.printPreview')}\n        </div>\n        <button\n          onClick={() => window.print()}\n          className=\"inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700\"\n        >"
+  },
+  {
+   "id": "CONTROL-F07BDA351EC7",
+   "desc": "SheetShell at line 119",
+   "then": "  const scopeLabel = member ? member.display_name : 'Whole Family';\n  return (\n    <SheetShell\n      title={`${KIND_LABEL[kind]} Providers`}\n      subtitle={`${scopeLabel} \u00b7 ${providers.length} provider${providers.length === 1 ? '' : 's'}`}\n      onClose={onClose}"
+  },
+  {
+   "id": "CONTROL-B5170BE29613",
+   "desc": "SheetShell at line 179",
+   "then": "\n  return (\n    <SheetShell\n      title={`${KIND_LABEL[kind]} Check-In`}\n      subtitle={`${member.display_name}${age ? ` \u00b7 Age ${age}` : ''}`}\n      onClose={onClose}"
+  }
+ ]
+}

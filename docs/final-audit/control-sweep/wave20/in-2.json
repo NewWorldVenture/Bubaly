@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/family-signals-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-87BD889BA707",
+   "desc": "Button at line 76",
+   "then": "          </div>\n        </div>\n        <Button variant=\"secondary\" onClick={refresh} disabled={pending}>\n          <RefreshCw className={cn('h-4 w-4', pending && 'animate-spin')} /> {t('familySignals.refresh')}\n        </Button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-ACC9705A9AAD",
+   "desc": "button at line 142",
+   "then": "                </div>\n                <div className=\"mt-3 flex items-center justify-end gap-2 border-t border-border/40 pt-3\">\n                  <button type=\"button\" onClick={() => setStatus(s.id, 'acknowledged')} disabled={pending}\n                    className=\"inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50\">\n                    <Check className=\"h-3.5 w-3.5\" /> {t('familySignals.gotIt')}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-256A2E71EDDA",
+   "desc": "button at line 146",
+   "then": "                    <Check className=\"h-3.5 w-3.5\" /> {t('familySignals.gotIt')}\n                  </button>\n                  <button type=\"button\" onClick={() => setStatus(s.id, 'dismissed')} disabled={pending}\n                    className=\"inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50\">\n                    <X className=\"h-3.5 w-3.5\" /> {t('familySignals.notUseful')}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-3C45171AE018",
+   "desc": "button at line 159",
+   "then": "      {hidden.length > 0 && (\n        <div>\n          <button type=\"button\" onClick={() => setShowHidden((v) => !v)}\n            className=\"flex items-center gap-1.5 text-xs font-semibold text-muted transition hover:text-fg\">\n            <ChevronDown className={cn('h-3.5 w-3.5 transition', showHidden && 'rotate-180')} />\n            {hidden.length} {t('familySignals.acknowledgedDismissed')}"
+  },
+  {
+   "id": "CONTROL-13BBE1B97A2C",
+   "desc": "button at line 170",
+   "then": "                  <span className=\"min-w-0 flex-1 truncate text-sm text-muted\">{s.title}</span>\n                  <span className=\"shrink-0 text-[10px] uppercase tracking-wide text-muted\">{s.status}</span>\n                  <button type=\"button\" onClick={() => setStatus(s.id, 'active')} disabled={pending}\n                    className=\"inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text transition hover:bg-elevated disabled:opacity-50\">\n                    <RotateCcw className=\"h-3.5 w-3.5\" /> {t('familySignals.restore')}\n                  </button>"
+  }
+ ]
+}

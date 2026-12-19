@@ -1,0 +1,20 @@
+{
+ "file": "components/referrals/referral-home-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C95EE8094CC4",
+   "desc": "Link at line 46",
+   "then": "        <p className=\"text-xs text-muted\">{t('referralHomeCard.body', { give, get })}</p>\n      </div>\n      <Link\n        href=\"/referrals\"\n        className=\"hidden shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-semibold text-white hover:bg-brand/90 sm:inline-flex\"\n      >"
+  },
+  {
+   "id": "CONTROL-CDC6FAA1E9DE",
+   "desc": "Link at line 52",
+   "then": "        {t('referralHomeCard.cta')} <ArrowRight className=\"h-3.5 w-3.5\" />\n      </Link>\n      <Link href=\"/referrals\" className=\"shrink-0 text-xs font-semibold text-brand-text sm:hidden\">\n        {t('referralHomeCard.cta')}\n      </Link>\n      <button"
+  },
+  {
+   "id": "CONTROL-2E6757ADB1BF",
+   "desc": "button at line 55",
+   "then": "        {t('referralHomeCard.cta')}\n      </Link>\n      <button\n        type=\"button\"\n        onClick={dismiss}\n        disabled={pending}"
+  }
+ ]
+}

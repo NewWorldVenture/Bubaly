@@ -1,0 +1,242 @@
+{
+ "CONTROL-E050D118FE4F": {
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative ExternalLink icon inside the Renew link; the link itself is CONTROL-624212AFB84B."
+ },
+ "CONTROL-4F6373E2CAF2": {
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "status": "defect",
+  "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. Also: a renewal that lapsed more than a year ago is rolled one year from its OLD date, so it stays under Expired while the toast says \"Renewed for another year\"."
+ },
+ "CONTROL-D644959289C0": {
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "status": "defect",
+  "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The confirm question, decline, failure and refused-delete paths are asserted by the named it."
+ },
+ "CONTROL-D5DA17AC1B82": {
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "status": "defect",
+  "note": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The insert/update arguments, toasts and dialog close are asserted by the named it."
+ },
+ "CONTROL-BBFE22447AFC": {
+  "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+ },
+ "CONTROL-8BC9B1C20806": {
+  "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+ },
+ "CONTROL-94CAD53AE386": {
+  "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+ },
+ "CONTROL-3C780B06D7F2": {
+  "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+  "status": "defect",
+  "note": "Picking a day is covered; but the field marked required can be emptied and the blank date is sent to the database, which answers with a generic error instead of 'date is required'."
+ },
+ "CONTROL-29D6F5187853": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "defect",
+  "note": "'Another app?' opened the wizard as Cozi: Cozi's name and export steps, 'Imported from Cozi' on the summary, and source 'cozi' sent to prepareImport/commitImport (so the audit log and Recent imports say Cozi). No test encodes that; the test added with the fix is 'CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi\u2019s, and the import is recorded as coming from another app'."
+ },
+ "CONTROL-A75FA976D262": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "defect",
+  "note": "The answered paths are covered by the named it (payload, submission id, refusal shown in place, summary, router.refresh; disabled at 0 items in 'Import is disabled once every row is skipped\u2026'). Defect: a commitImport call that THROWS (connection lost) showed nothing in place and dropped the held submission id. The harness's useTransition never reports pending, so the spinner/disabled-while-sending state is not observable."
+ },
+ "CONTROL-FBFE8C65BD33": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative Upload icon inside the Import button."
+ },
+ "CONTROL-84F5424151DF": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative Upload icon inside the drop zone."
+ },
+ "CONTROL-CB1ACC9C49E8": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "defect",
+  "note": "The named it covers what the input does (multiple, accept, the three formats, per-file errors, adding to the list). Defect: the input kept its value, so choosing the same file again after removing it fired no change event and nothing happened."
+ },
+ "CONTROL-056864238947": {
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "status": "defect",
+  "note": "The answered paths are covered by the named it (exact payload, refusal shown in place with files kept, review opens). Defect: a prepareImport call that THROWS showed nothing in place."
+ },
+ "CONTROL-2FA02176ED19": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. Not treated as destructive-without-confirm: a decision, not a delete."
+ },
+ "CONTROL-3F0483D7E2F5": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown."
+ },
+ "CONTROL-5ACDD3E8519F": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defect (fixed): a pick no longer in the re-read list kept being sent while the select showed another child."
+ },
+ "CONTROL-73D5D2429EBB": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. And a reward with stock 0 was still offered as Redeem. Label Redeem/Not enough is hard-coded English (recorded only)."
+ },
+ "CONTROL-AE74CBFC6276": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. Label \"Add\" and toast are hard-coded English (recorded only)."
+ },
+ "CONTROL-7A1344FC6B09": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defect (fixed): after the first currency was created the picker showed it but held \"\", so Award stayed disabled until the tab was left and reopened."
+ },
+ "CONTROL-F50D730427F6": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. (a second tap awarded the same tokens again)."
+ },
+ "CONTROL-FB0AE2A684EA": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defect (fixed): same stale \"\" pick as the award currency picker, so the first reward could not be added."
+ },
+ "CONTROL-1354EE23D1C0": {
+  "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+  "status": "defect",
+  "note": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write."
+ },
+ "CONTROL-ECA86176479F": {
+  "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "deleted on one tap with no confirmation; fixed in the second commit (now asks, naming the rental)"
+ },
+ "CONTROL-0071CFC4CAA8": {
+  "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "save path works, but a refused save printed its reason on the page behind the open dialog; fixed in the second commit (shown inside the dialog)"
+ },
+ "CONTROL-10ED4064A2A7": {
+  "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "number box had no step, so a browser refuses cents (45.99) on a new rental; fixed in the second commit (step 0.01, min 0)"
+ },
+ "CONTROL-E92C32B815D9": {
+  "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "same missing step as Daily rate; fixed in the second commit"
+ },
+ "CONTROL-2FA13722D792": {
+  "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "status": "defect",
+  "note": "Delete is confirmed (translated window.confirm) and manager-only, but the deleted row stayed on the screen until a reload. Fixed in the second commit."
+ },
+ "CONTROL-D265E2D90A4B": {
+  "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "status": "defect",
+  "note": "Row saved correctly, but (a) the new entry did not appear on the screen until a reload and (b) the form saved an entry for no one when Child was left blank. Both fixed in the second commit. Success toast \"Logged\" is hard-coded English (not fixed)."
+ },
+ "CONTROL-E992731DAA06": {
+  "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "status": "defect",
+  "note": "Upsert is correct, but the member card kept showing the old limit until a reload. Fixed in the second commit."
+ },
+ "CONTROL-61BAF77E8231": {
+  "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Search box. Name, email and stored-digit search are driven and asserted. Defect: a number typed the way the row prints it, e.g. (555) 123, finds nothing. Also placeholder-only name."
+ },
+ "CONTROL-F1E57215D4AE": {
+  "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Menu option: action args, group move, toast and refusal are asserted. Defect: a rejected server action (offline, deploy mid-tap) is uncaught, so the tap says nothing."
+ },
+ "CONTROL-AF900E0DF694": {
+  "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Row delete button. Defect: one tap deletes with no confirmation; and a rejected server action is uncaught. Name, action args, screen and refusal are asserted."
+ },
+ "CONTROL-63CFF04FF02B": {
+  "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "status": "defect",
+  "note": "Editor Save button (a click button; the editor has no <form>). Args, screen, disabled/pending state and refusal are asserted. Defect: a rejected server action leaves the button on 'Saving\u2026' and disabled for good, with no message. 'Save'/'Saving\u2026' and the two toasts are hard-coded English (recorded)."
+ },
+ "CONTROL-FF26AB3FF1B4": {
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "The handler asks (native confirm, translated), calls deleteSavingsGoalAction(id) and toasts, all asserted. DEFECT: after a successful delete the goal stays on screen until a reload, because savings_goals is not in the realtime publication and remove() never re-reads. Minor: the aria-label is a bare \"Delete\" that does not name the goal."
+ },
+ "CONTROL-D2D64510BEC9": {
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "Payload, toast and dialog close asserted. DEFECTS: (1) the created goal does not appear in the list until a reload (unpublished table, no re-read); (2) createSavingsGoalAction is awaited bare, so a lost request is an unhandled rejection: no message, and the Create button stays in its loading state for good."
+ },
+ "CONTROL-7DE416E39E5B": {
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "The date input is driven (located by type=date inside the form) and its value reaches targetDate. DEFECT (label): the field label is the hard-coded English \"By\", not a catalogue key; recorded, not fixed (English-only)."
+ },
+ "CONTROL-3077C27FCAB9": {
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "status": "defect",
+  "note": "Single send under a double submit, toast and close asserted. DEFECTS: (1) the card keeps the old saved amount and percentage until a reload (unpublished table, no re-read); (2) a refused contribution closes the dialog and discards the amount, although a lost one keeps it open."
+ },
+ "CONTROL-1F5475E54EE3": {
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "status": "unmapped",
+  "note": "The Button nested inside the Calendar Link no longer exists: the pair became one ButtonLink (A11Y-001). The link is covered under CONTROL-4D1A8C26EC60, which also asserts no button is nested in it."
+ },
+ "CONTROL-A2C6E3543BC8": {
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "status": "defect",
+  "note": "The pick is saved (covered by the named it), but Type \"International\" saved is_international=false. Fixed in the second commit."
+ },
+ "CONTROL-2E720E1F0250": {
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "status": "defect",
+  "note": "The day is saved (covered by the named it), but an end date before the start was accepted and stored. Fixed in the second commit."
+ },
+ "CONTROL-B319385D409C": {
+  "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "status": "defect",
+  "note": "The click path is driven by the named it and passes, but the button is unreachable without a mouse: Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted."
+ },
+ "CONTROL-EA7B0418D304": {
+  "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+  "status": "defect",
+  "note": "No it drives it in the test commit. Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted. It also asks through the raw browser confirm() with 'Delete this item?', which does not name the plan and bypasses the app's shared confirm dialog. The delete test is added with the fix commit. Fix-commit it: 'CONTROL-EA7B0418D304 the delete button, once confirmed, deletes that plan only and takes it off the screen'."
+ },
+ "CONTROL-B105A66F17D2": {
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "status": "defect",
+  "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Post-fix it: \"CONTROL-B105A66F17D2 a source just added is in the list and the active count, without a reload\"."
+ },
+ "CONTROL-65B7E7E07CA8": {
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "status": "defect",
+  "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The controlled select snapped back to the old status. Post-fix it: \"CONTROL-65B7E7E07CA8 a status just picked is what the shortlist and the event card show, without a reload\"."
+ },
+ "CONTROL-3E6EAD2FC59F": {
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "status": "defect",
+  "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. The removed plan stayed on the shortlist. Post-fix it: \"CONTROL-3E6EAD2FC59F a plan just removed leaves the shortlist, and its event can be saved again, without a reload\"."
+ },
+ "CONTROL-066FA74C0B47": {
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "status": "defect",
+  "note": "The write lands and success is toasted, but the screen did not change until a reload (weekend tables are not in the realtime publication and the handler did not re-read). Fixed in the second commit; the screen is asserted in a second it named for this control. Save stayed live on the card, so a second tap wrote a second plan. Post-fix it: \"CONTROL-066FA74C0B47 an event just saved is on the shortlist and its card says Interested, without a reload\"."
+ },
+ "CONTROL-D560DAF26A77": {
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative ExternalLink icon inside the Tickets link; not a control."
+ }
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/meals/fridge-chef.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-91A15D0AB6BF",
+    "file": "components/meals/fridge-chef.tsx",
+    "control": "input at line 121",
+    "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+    "defect": "Now line 138. Covered: accept/capture, POST body {data, mediaType}, preview img and recipe cards; also refusals of non-image / >5 MB files and server/no-food/network error toasts. Defect: the input's value is never cleared, so after a failed scan picking the same photo again fires no change event and nothing happens."
+   },
+   {
+    "id": "CONTROL-A839F9B9DB0B",
+    "file": "components/meals/fridge-chef.tsx",
+    "control": "Button at line 193",
+    "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+    "defect": "Now line 210. Covered: addToGrocery body, success toast, 'Added to grocery' disabled on that card only, no button on a card with nothing to buy, refusal toast. Defect: when the family's allergies keep every item off the list (added 0, skipped 0) the card still says 'Added to grocery' with a check and locks."
+   }
+  ]
+ },
+ {
+  "file": "components/meals/nutrition-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D2A4A3539B47",
+    "file": "components/meals/nutrition-view.tsx",
+    "control": "Select at line 140",
+    "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+    "defect": "The picked member is saved, but the select also offers a blank option and inactive members: such an entry is saved and toasted 'Logged' yet no tab ever shows it, and after logging for another member the screen stays on the old tab. The it drives the select and asserts the save; it does not assert the blank option. Fixed in 227a6cb22; the it was renamed and strengthened there."
+   },
+   {
+    "id": "CONTROL-1F48B5D4CD7A",
+    "file": "components/meals/nutrition-view.tsx",
+    "control": "Input at line 142",
+    "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+    "defect": "The day is saved, but the screen only ever lists the family's today: an entry logged for another day is announced as Logged and can never be seen, corrected or removed here. The it asserts the saved row only. Fixed in 227a6cb22; the it was renamed and strengthened there."
+   },
+   {
+    "id": "CONTROL-735A5EBA2C16",
+    "file": "components/meals/nutrition-view.tsx",
+    "control": "Input at line 148",
+    "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+    "defect": "The value is saved and totalled correctly, but the label is the hard-coded English \"Fat\" (line 187) in every locale. The it finds the field by position, not by that label. Fixed in 227a6cb22; the it was renamed and strengthened there."
+   },
+   {
+    "id": "CONTROL-7FA808F9DB49",
+    "file": "components/meals/nutrition-view.tsx",
+    "control": "Button at line 153",
+    "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+    "defect": "type=submit, disabled and pending states are asserted and pass, but the button's name is the hard-coded English \"Log\" (line 192) in every locale. The it finds it as the form's only submit, not by that name. Fixed in 227a6cb22."
+   }
+  ]
+ },
+ {
+  "file": "components/memories/create-memory.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F99B239F654B",
+    "file": "components/memories/create-memory.tsx",
+    "control": "button at line 201",
+    "test": "tests/create-memory-saves-a-family-moment-as-captioned-photos-and-can-undo-it.test.ts",
+    "defect": "Now line 255. Works (rows+files removed, form restored; refused delete keeps the memory and screen), but it deletes the just-saved memory on one tap with no confirmation; its label is also hard-coded English."
+   }
+  ]
+ }
+]

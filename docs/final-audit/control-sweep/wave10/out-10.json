@@ -1,0 +1,120 @@
+{
+  "file": "components/modules/front-desk-module.tsx",
+  "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+  "tests_passed": 17,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-1901DA0E53DA",
+      "status": "covered",
+      "it": "CONTROL-1901DA0E53DA the header link \"Manage number & address\" goes to the Contact Center",
+      "note": "Located by its name inside the page header; href /dashboard/contact-center."
+    },
+    {
+      "id": "CONTROL-7F715D958AD5",
+      "status": "covered",
+      "it": "CONTROL-7F715D958AD5 the number card says what is true of the number and its Manage link goes to the Contact Center",
+      "note": "Live, concierge-off, pending, none and failed-read states; Manage link href and green/amber styling; no Manage card on a failed read."
+    },
+    {
+      "id": "CONTROL-A488E20E90F4",
+      "status": "covered",
+      "it": "CONTROL-A488E20E90F4 \"See the whole household inbox\" sits under the filed calls and goes to the Inbox",
+      "note": "href /dashboard/inbox, also present when the voice read failed."
+    },
+    {
+      "id": "CONTROL-4EE8927031AC",
+      "status": "covered",
+      "it": "CONTROL-4EE8927031AC the outbound card \"Get a call plan from Bubaly\" goes to the concierge calls",
+      "note": "href /dashboard/concierge-calls."
+    },
+    {
+      "id": "CONTROL-B213FEB8A9B5",
+      "status": "covered",
+      "it": "CONTROL-B213FEB8A9B5 the Paperwork Inbox card goes to the paperwork page",
+      "note": "href /dashboard/paperwork."
+    },
+    {
+      "id": "CONTROL-CC76E51629B7",
+      "status": "covered",
+      "it": "CONTROL-CC76E51629B7 the Earlier call log button shows the frozen log and hides it again",
+      "note": "type=button; Show -> Hide toggles the log, search and rows."
+    },
+    {
+      "id": "CONTROL-2ABCAADB94FE",
+      "status": "covered",
+      "it": "CONTROL-2ABCAADB94FE a failed read of the log shows its error, and Try again re-reads it into the list",
+      "note": "Error shown in an alert while the live half stays; Try again re-reads call_logs with the component's own fetcher, joins the contact, and the list appears."
+    },
+    {
+      "id": "CONTROL-942F1766944F",
+      "status": "defect",
+      "it": "CONTROL-942F1766944F typing in the search box narrows the log by caller, number or summary",
+      "note": "Filtering by caller, number and summary (case-insensitive) works and is asserted, but the input has no accessible name: no label, no aria-label, only a placeholder."
+    },
+    {
+      "id": "CONTROL-6F03D8092B77",
+      "status": "covered",
+      "it": "CONTROL-6F03D8092B77 the Clear search button empties the box and brings every call back",
+      "note": "Named 'Clear search' (a11y.clearSearch); only shown while there is a query."
+    },
+    {
+      "id": "CONTROL-90A5FA797200",
+      "status": "covered",
+      "it": "CONTROL-90A5FA797200 each filter tab shows only its calls and marks itself active",
+      "note": "Important (classification or high/urgent priority), Voicemail, Screened, Blocked and All each land on different rows. The active tab is shown only by class (no aria-pressed/aria-selected) - minor a11y, not recorded as a defect."
+    },
+    {
+      "id": "CONTROL-9914894B612C",
+      "status": "covered",
+      "it": "CONTROL-9914894B612C a call row opens that call in the detail panel and marks the row selected",
+      "note": "Opens the panel, highlights the row, hides the sidebar, switches to another call, writes nothing."
+    },
+    {
+      "id": "CONTROL-92F3FEDF6C96",
+      "status": "covered",
+      "it": "CONTROL-92F3FEDF6C96 the detail panel holds the selected call and its onClose removes it, bringing the sidebar back",
+      "note": "The harness expands CallDetail, so its onClose prop is reached via the back button's onClick it is wired to; the panel goes and the sidebar returns."
+    },
+    {
+      "id": "CONTROL-2F44DFF31DD6",
+      "status": "covered",
+      "it": "CONTROL-2F44DFF31DD6 the Back button is named and closes the detail panel",
+      "note": "aria-label 'Back'; closing clears the row's selected state."
+    },
+    {
+      "id": "CONTROL-2C7CEB567A30",
+      "status": "defect",
+      "it": "CONTROL-2C7CEB567A30 Remind saves that item as a reminder and the button turns to Added",
+      "note": "Save (args, toast, Added state), medium priority for a non-urgent call, pending state (all disabled, spinner) and refused save (error toast, same submission id on retry) all covered. Defect: the Added/busy state is keyed by item index only, so after adding a call's first item, opening another call shows ITS first item as Added and disabled. Also the reminder notes fall back to the English word 'caller' for a call with no name or number."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Front Desk call detail: an action item marked Added on one call shows as Added (disabled) on the next call opened, so its reminder cannot be made",
+      "evidence": "components/modules/front-desk-module.tsx CallDetail keeps `addedItems: Set<number>` and `busyItem: number` keyed by item index; `<CallDetail call={selected} />` has no key, so selecting another call in the list (the panel is a side panel on desktop) re-renders the same instance and keeps the set. The reminder ids were already re-keyed by `${call.id}:${i}` (tests/reminder-single-write-path.test.ts) but the Added state was not."
+    },
+    {
+      "summary": "The reminder made from a call with no caller name or number is saved with English notes 'From call with caller' in every locale",
+      "evidence": "CallDetail: `const callerLabel = call.contact?.name ?? call.caller_name ?? call.caller_number ?? 'caller';` while the header for the same call shows tr('frontDesk.unknownCaller')."
+    },
+    {
+      "summary": "The call-log search box has no accessible name",
+      "evidence": "`<input value={search} inputMode=\"search\" ... placeholder={tr('frontDesk.searchCallsNumbersSummaries')} />` carries no aria-label or label."
+    },
+    {
+      "summary": "The 'N action(s)' badge on a call row is hard-coded English",
+      "evidence": "`{(call.action_items as unknown[]).length} action{... !== 1 ? 's' : ''}` in the call row."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Front Desk call detail: an action item marked Added on one call shows as Added (disabled) on the next call opened, so its reminder cannot be made",
+      "commit": "326422ad036d959bf8367b3b29443477f697761f"
+    },
+    {
+      "summary": "The reminder made from a call with no caller name or number is saved with English notes 'From call with caller' in every locale",
+      "commit": "326422ad036d959bf8367b3b29443477f697761f"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+ "file": "components/marketing/contact-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FDD03B5608B7",
+   "desc": "form at line 65",
+   "then": "\n  return (\n    <form onSubmit={onSubmit} className=\"glass-card space-y-5 p-7\" noValidate>\n      <Field label={tr('contact.yourName')} error={errors.name} required>\n        {(id) => <Input id={id} name=\"name\" autoComplete=\"name\" placeholder={tr('contactForm.jordanRivera')} />}\n      </Field>"
+  },
+  {
+   "id": "CONTROL-54D369D30C07",
+   "desc": "Input at line 67",
+   "then": "    <form onSubmit={onSubmit} className=\"glass-card space-y-5 p-7\" noValidate>\n      <Field label={tr('contact.yourName')} error={errors.name} required>\n        {(id) => <Input id={id} name=\"name\" autoComplete=\"name\" placeholder={tr('contactForm.jordanRivera')} />}\n      </Field>\n      <Field label={tr('contact.email')} error={errors.email} required>\n        {(id) => <Input id={id} name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"you@example.com\" />}"
+  },
+  {
+   "id": "CONTROL-F84A9402A3BC",
+   "desc": "Input at line 70",
+   "then": "      </Field>\n      <Field label={tr('contact.email')} error={errors.email} required>\n        {(id) => <Input id={id} name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"you@example.com\" />}\n      </Field>\n      <Field label={tr('contact.whatsThisAbout')} error={errors.topic}>\n        {(id) => ("
+  },
+  {
+   "id": "CONTROL-DFAFF172BD75",
+   "desc": "select at line 74",
+   "then": "      <Field label={tr('contact.whatsThisAbout')} error={errors.topic}>\n        {(id) => (\n          <select\n            id={id}\n            name=\"topic\"\n            defaultValue=\"general\""
+  },
+  {
+   "id": "CONTROL-A75B466F524F",
+   "desc": "Textarea at line 87",
+   "then": "      </Field>\n      <Field label={tr('contact.message')} error={errors.message} required>\n        {(id) => <Textarea id={id} name=\"message\" placeholder={tr('contactForm.howCanWeHelpYour')} />}\n      </Field>\n      <Button type=\"submit\" loading={loading} className=\"w-full\">\n        {!loading && <Send className=\"h-4 w-4\" />} {tr('contact.sendMessage')}"
+  },
+  {
+   "id": "CONTROL-1055610CEC99",
+   "desc": "Button at line 89",
+   "then": "        {(id) => <Textarea id={id} name=\"message\" placeholder={tr('contactForm.howCanWeHelpYour')} />}\n      </Field>\n      <Button type=\"submit\" loading={loading} className=\"w-full\">\n        {!loading && <Send className=\"h-4 w-4\" />} {tr('contact.sendMessage')}\n      </Button>\n    </form>"
+  }
+ ]
+}

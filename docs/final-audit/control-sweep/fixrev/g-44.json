@@ -1,0 +1,63 @@
+[
+ {
+  "file": "components/modules/life-events-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D61F0B4980FE",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 180",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Pin/Unpin: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+   },
+   {
+    "id": "CONTROL-7499F804453B",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 182",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Remove: asks first (native confirm), but the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+   },
+   {
+    "id": "CONTROL-356B57298FCD",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 295",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Complete: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+   },
+   {
+    "id": "CONTROL-5237D4E6FBEA",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 296",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Reopen: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+   },
+   {
+    "id": "CONTROL-4C84E3337A68",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 297",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Archive acts on one tap with no confirmation, and an archived playbook cannot be brought back from any screen; also the card stays on screen afterwards. No test was written for the one-tap behaviour; the it named here was added with the fix."
+   },
+   {
+    "id": "CONTROL-4694AA215035",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "button at line 308",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Tick: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit). The tick also exposes no checked/pressed state to assistive tech (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-2421755E5491",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "Button at line 372",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Start playbook: the launch is sent and reported, but the new playbook does not appear under Your playbooks until a reload (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit))"
+   },
+   {
+    "id": "CONTROL-18BECEE0BD32",
+    "file": "components/modules/life-events-module.tsx",
+    "control": "Button at line 417",
+    "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+    "defect": "Submit: saves and closes, but the new or edited fact is not shown afterwards (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)). Its labels Add / Save / Saving\u2026 are hard-coded English."
+   }
+  ]
+ }
+]

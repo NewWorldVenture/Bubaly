@@ -1,0 +1,8 @@
+{
+ "CONTROL-FA80466161D6": {"verdict":"sound","reason":"The it exists, ran green with no skip, and clicks the real host button's own handleClick: nothing is stubbed but the router, matchMedia and next/dynamic, and it makes concrete assertions on the push and on the dialog appearing."},
+ "CONTROL-544E73099B15": {"verdict":"sound","reason":"The real backdrop button is found by its exact name inside the dialog and clicked through the component's own setOpen(false), then the test asserts that the dialog count drops from 1 to 0 and aria-expanded resets, so it cannot pass with nothing checked."},
+ "CONTROL-329F0677061C": {"verdict":"sound","reason":"The Close button is matched by exact name, proven distinct from the backdrop and inside the dialog, and its own onClick is invoked with a concrete before/after dialog-count assertion; there is no loop, stub or early return."},
+ "CONTROL-5E9329F535A5": {"verdict":"sound","reason":"next/link is replaced only by a prop pass-through, so the href and aria-label come from the component itself, and the test asserts the exact href, the single named link and its text against the real catalogue, where a missing key would fail."},
+ "CONTROL-B0C8CDB3DB53": {"verdict":"sound","reason":"The DENTIST fixture yields a real moment (the banner link is asserted first, so the null-render path cannot pass silently), and the test asserts the Open Moments link's href, zero buttons and exactly two links."},
+ "CONTROL-EF093A1543AB": {"verdict":"sound","reason":"The real toggle button (no UI stub) is clicked open and closed, with aria-expanded and the reason/factors/tip text asserted both ways; the untested compact variant has no caller today and is already recorded as a defect."}
+}

@@ -1,0 +1,65 @@
+{
+ "file": "components/approvals/approval-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-78C9698274FD",
+   "desc": "summary at line 210",
+   "then": "      {!compact && approval.basedOn && (\n        <details className=\"mt-2 text-[11px]\">\n          <summary className=\"cursor-pointer text-muted focus-ring\">{t('approval.basedOn')}</summary>\n          <div className=\"mt-1 space-y-0.5 pl-1\">\n            {approval.basedOn.read.length > 0 && (\n              <p className=\"text-fg/70\">"
+  },
+  {
+   "id": "CONTROL-820F061DF8A9",
+   "desc": "Button at line 238",
+   "then": "      {canDecide ? (\n        <div className={cn('flex items-center justify-end gap-2', compact ? 'mt-2' : 'mt-3')}>\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"sm\""
+  },
+  {
+   "id": "CONTROL-5E4DE7F9194A",
+   "desc": "Button at line 251",
+   "then": "          </Button>\n          {canEdit && (\n            <Button\n              type=\"button\"\n              variant=\"outline\"\n              size=\"sm\""
+  },
+  {
+   "id": "CONTROL-6AA37AE79714",
+   "desc": "Button at line 263",
+   "then": "            </Button>\n          )}\n          <Button\n            type=\"button\"\n            variant=\"primary\"\n            size=\"sm\""
+  },
+  {
+   "id": "CONTROL-FDBE85DBE7E0",
+   "desc": "EditApprovalModal at line 281",
+   "then": "\n      {canEdit && (\n        <EditApprovalModal\n          open={editing}\n          title={approval.title}\n          fields={editable}"
+  },
+  {
+   "id": "CONTROL-915E3861FB23",
+   "desc": "Modal at line 336",
+   "then": "\n  return (\n    <Modal open={open} onClose={onClose} title={t('approval.editBeforeApproving')} description={title} className=\"max-w-md\">\n      <form onSubmit={submit} className=\"space-y-3\">\n        {fields.map((field) => (\n          field.type === 'boolean' ? ("
+  },
+  {
+   "id": "CONTROL-ADD71C2BC246",
+   "desc": "form at line 337",
+   "then": "  return (\n    <Modal open={open} onClose={onClose} title={t('approval.editBeforeApproving')} description={title} className=\"max-w-md\">\n      <form onSubmit={submit} className=\"space-y-3\">\n        {fields.map((field) => (\n          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">"
+  },
+  {
+   "id": "CONTROL-FF9BFDAC3485",
+   "desc": "label at line 340",
+   "then": "        {fields.map((field) => (\n          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">\n              <input\n                type=\"checkbox\"\n                className=\"h-4 w-4 accent-brand\""
+  },
+  {
+   "id": "CONTROL-7B32A65E8B8D",
+   "desc": "input at line 341",
+   "then": "          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">\n              <input\n                type=\"checkbox\"\n                className=\"h-4 w-4 accent-brand\"\n                checked={Boolean(fieldValue(field, draft[field.key]))}"
+  },
+  {
+   "id": "CONTROL-C19DF19D0743",
+   "desc": "Input at line 352",
+   "then": "            <Field key={field.key} label={field.label}>\n              {(id) => (\n                <Input\n                  id={id}\n                  type={field.type === 'number' ? 'number' : 'text'}\n                  inputMode={field.type === 'number' ? 'decimal' : undefined}"
+  },
+  {
+   "id": "CONTROL-2D4C80D5E297",
+   "desc": "Button at line 365",
+   "then": "        ))}\n        <div className=\"flex items-center justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={onClose} disabled={busy}>{t('approval.cancel')}</Button>\n          <Button type=\"submit\" variant=\"primary\" className={ACTION} loading={busy} disabled={busy}>\n            {busy ? 'Approving\u2026' : 'Save & approve'}\n          </Button>"
+  },
+  {
+   "id": "CONTROL-D5CA3A2B2806",
+   "desc": "Button at line 366",
+   "then": "        <div className=\"flex items-center justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={onClose} disabled={busy}>{t('approval.cancel')}</Button>\n          <Button type=\"submit\" variant=\"primary\" className={ACTION} loading={busy} disabled={busy}>\n            {busy ? 'Approving\u2026' : 'Save & approve'}\n          </Button>\n        </div>"
+  }
+ ]
+}

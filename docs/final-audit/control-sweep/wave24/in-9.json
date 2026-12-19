@@ -1,0 +1,20 @@
+{
+ "file": "components/modules/weekly-briefing-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6B27F7391224",
+   "desc": "Button at line 106",
+   "then": "      <h2 className=\"text-2xl font-bold text-fg mb-3\">{t('weeklyBriefing.weeklyAiBriefing')}</h2>\n      <p className=\"text-muted max-w-md mb-8\">{t('weeklyBriefingModule.lookBackAtHowLast')}</p>\n      <Button onClick={onGenerate} disabled={loading}\n        className=\"bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-8 py-3 rounded-xl font-semibold text-base h-auto gap-2\">\n        {loading ? <Loader2 className=\"h-5 w-5 animate-spin\" /> : <Sparkles className=\"h-5 w-5\" />}\n        {loading ? 'Planning your week\u2026' : 'Generate Weekly Briefing'}"
+  },
+  {
+   "id": "CONTROL-4FECAB2FFDA2",
+   "desc": "Button at line 393",
+   "then": "          <div className=\"flex items-center gap-3\">\n            {generatedAt && <span className=\"text-xs text-muted\">{t('weeklyBriefing.generated')} {fmtTime(generatedAt)}</span>}\n            <Button variant=\"outline\" size=\"sm\" onClick={generate} disabled={loading}\n              className=\"border-border hover:bg-elevated text-fg/80 gap-1.5\">\n              <RefreshCw className={cn('h-3.5 w-3.5', loading && 'animate-spin')} /> {t('weeklyBriefing.refresh')}\n            </Button>"
+  },
+  {
+   "id": "CONTROL-E10A8B69E976",
+   "desc": "GenerateCTA at line 406",
+   "then": "\n      {!data ? (\n        <GenerateCTA onGenerate={generate} loading={loading} />\n      ) : (\n        <div>\n          {/* Headline banner */}"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "file": "components/modules/playbook-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6F9F62DF7F35",
+    "file": "components/modules/playbook-module.tsx",
+    "control": "button at line 174",
+    "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+    "defect": "Dismiss button (now line 177): calls dismissSuggestionAction({id}), holds the card's buttons while running, removes card; refusal toast covered. Defect: if the action throws (network/server error) busyId is never cleared and nothing is said. Dismissal is a triage of a machine suggestion, not deletion of composed content, so no confirm added."
+   },
+   {
+    "id": "CONTROL-1F6BD0A1E8B1",
+    "file": "components/modules/playbook-module.tsx",
+    "control": "Button at line 183",
+    "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+    "defect": "Save button (now line 186): calls acceptSuggestionAction({id}), toast, card leaves, saved tile 0->1; disabled on expired; refusal toast covered. Defect: a thrown action leaves the card's buttons disabled forever with no message."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/profile-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-64C5B194FCCE",
+    "file": "components/modules/profile-module.tsx",
+    "control": "Link at line 56",
+    "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+    "defect": "Row's Link branch (now line 61). Every row link is named and points at an existing route; the AI Engine row, however, links every member to /admin/ai, the site-admin console, which redirects non-super-admins to /dashboard."
+   },
+   {
+    "id": "CONTROL-66F2FC3B4F17",
+    "file": "components/modules/profile-module.tsx",
+    "control": "button at line 147",
+    "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+    "defect": "Switch (now line 154) toggles and saves; but its state is seeded once from useTheme's pre-load default ('dark'), so a saved 'light' (or 'system' on a light OS) shows the switch on/'Dark Mode' while the app is light, and the first tap does nothing visible. Its 'Dark Mode'/'Light Mode' text is hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/projects-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C9004DA53152",
+    "file": "components/modules/projects-module.tsx",
+    "control": "button at line 391",
+    "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+    "defect": "Tab's accessible name renders as 'materials \u00b7N)' (key projects.materials is 'materials \u00b7', and the code appends count + ')' with no opening paren). The test drives the tab switch but does not assert its name."
+   },
+   {
+    "id": "CONTROL-B4550E8F0696",
+    "file": "components/modules/projects-module.tsx",
+    "control": "button at line 392",
+    "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+    "defect": "Tab's accessible name renders as 'QuotesN)' (projects.quotes is 'Quotes', followed by the count and a stray ')'). The test drives the tab switch but does not assert its name."
+   }
+  ]
+ }
+]

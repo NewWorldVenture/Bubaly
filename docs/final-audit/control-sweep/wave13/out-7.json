@@ -1,0 +1,92 @@
+{
+ "file": "components/onboarding/complete-setup.tsx",
+ "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1FC6A76EA667",
+   "status": "covered",
+   "it": "CONTROL-1FC6A76EA667 the Fewer button lowers a count by one and stops at the stepper minimum",
+   "note": "Stepper Fewer button (line 38). Clicked via its aria-label 'Fewer Adults'; count text updates, disabled at min, saved householdAdults=1."
+  },
+  {
+   "id": "CONTROL-631FE7B285CD",
+   "status": "covered",
+   "it": "CONTROL-631FE7B285CD the More button raises a count by one and stops at the maximum of 20",
+   "note": "Stepper More button (line 43). 'More Kids' raises 1->2, adds an age box, saved; disabled at 20."
+  },
+  {
+   "id": "CONTROL-A2A77C5C41E8",
+   "status": "covered",
+   "it": "CONTROL-A2A77C5C41E8 the Adults stepper is labelled Adults, will not go below one adult, and its count is saved",
+   "note": "Adults Stepper (line 106), min=1; stored 0 shown as 1; raised to 3 and saved."
+  },
+  {
+   "id": "CONTROL-F3BBB938B162",
+   "status": "covered",
+   "it": "CONTROL-F3BBB938B162 the Kids stepper sets the number of children, trimming the ages and hiding them at zero",
+   "note": "Kids Stepper (line 107): trims ages, hides the ages block at 0, saves householdChildren 0 and childAges []."
+  },
+  {
+   "id": "CONTROL-942FDFF9BC48",
+   "status": "covered",
+   "it": "CONTROL-942FDFF9BC48 a child age box takes digits only, caps at 21, and the typed age is saved",
+   "note": "Age input (line 117) located by aria-label 'Child 2 age', inputMode numeric; '7 yrs'->7, '99'->21, blank not sent."
+  },
+  {
+   "id": "CONTROL-01066ACC22DD",
+   "status": "covered",
+   "it": "CONTROL-01066ACC22DD a goal button toggles that goal on and off and the chosen goals are saved",
+   "note": "Goal toggle (line 135): check mark and brand border appear/disappear; saved goals ['meals']. It carries no aria-pressed, so the on/off state is visual only (recorded as a minor a11y defect, not fixed)."
+  },
+  {
+   "id": "CONTROL-29A454D9F5EC",
+   "status": "covered",
+   "it": "CONTROL-29A454D9F5EC the referral label names its select \"How did you hear about us? (optional)\"",
+   "note": "Wrapping label (line 147) gives the select its accessible name."
+  },
+  {
+   "id": "CONTROL-7D4ECF1300EE",
+   "status": "covered",
+   "it": "CONTROL-7D4ECF1300EE the referral select picks where they heard of us, and an empty pick is sent as nothing",
+   "note": "Select (line 149): option values and translated labels; 'podcast' shown and saved; '' sent as undefined."
+  },
+  {
+   "id": "CONTROL-CFCC6BE0B3A6",
+   "status": "defect",
+   "it": "CONTROL-CFCC6BE0B3A6 Save my setup sends the answers for this family, shows it is working, then goes to the dashboard",
+   "note": "Covered for success (payload, pending spinner/disabled, toast, push /dashboard, refresh) and refusal (CONTROL-CFCC6BE0B3A6 a refused save says why and stays on the form). Defect: a save that rejects (offline / new deploy) leaves the button disabled with a spinner forever and says nothing."
+  },
+  {
+   "id": "CONTROL-5A702CC71AF6",
+   "status": "defect",
+   "it": "CONTROL-5A702CC71AF6 Reset onboarding calls the reset with no arguments, shows it is working, then refreshes the page",
+   "note": "Covered for success (no-arg call, pending, toast, refresh) and refusal (CONTROL-5A702CC71AF6 a refused reset says so and does not refresh). Defect: a rejected reset leaves the button stuck and silent. No confirm added: the reset only clears the onboardingComplete flag and keeps every answer, so it is not destructive."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Save my setup sticks on a spinner with no message when saveFamilyDetailsAction rejects (network failure, new deploy)",
+   "evidence": "components/onboarding/complete-setup.tsx save(): `const res = await saveFamilyDetailsAction(...)` has no try/catch, so setSaving(false) and the error toast never run on a rejection; the button stays disabled."
+  },
+  {
+   "summary": "Reset onboarding sticks on a spinner with no message when resetOnboardingAction rejects",
+   "evidence": "components/onboarding/complete-setup.tsx reset(): `await resetOnboardingAction()` has no try/catch; setResetting(false) and the error toast never run."
+  },
+  {
+   "summary": "Goal toggle buttons do not expose their on/off state (no aria-pressed) to assistive tech",
+   "evidence": "components/onboarding/complete-setup.tsx line 135: the selected state is only a border colour and a check icon. Minor a11y, not fixed in this wave."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Save my setup sticks on a spinner with no message when saveFamilyDetailsAction rejects",
+   "commit": "324fabe77"
+  },
+  {
+   "summary": "Reset onboarding sticks on a spinner with no message when resetOnboardingAction rejects",
+   "commit": "324fabe77"
+  }
+ ]
+}

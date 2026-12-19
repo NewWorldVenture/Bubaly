@@ -1,0 +1,157 @@
+{
+ "file": "components/modules/homework-module.tsx",
+ "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+ "tests_passed": 30,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8F2B24D00838",
+   "status": "defect",
+   "it": "the Add homework button in the header opens a blank Add homework form with the first student picked",
+   "note": "Opens the blank Add form (first student preselected) - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-2EB23339906B",
+   "status": "covered",
+   "it": "a student's filter button narrows the board, the tiles and the completed count to that student, and Everyone brings the rest back",
+   "note": "Bo and Cy land on different assignments and tiles; Everyone restores. \"Everyone\" is hard-coded English and the buttons carry no aria-pressed (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-BF26E17C9BA7",
+   "status": "covered",
+   "it": "the Show completed label wraps its checkbox, so its words name the box and a tap on them ticks it",
+   "note": "The label is the checkbox's accessible name by wrapping; it has no behaviour of its own beyond that."
+  },
+  {
+   "id": "CONTROL-929D5F166625",
+   "status": "covered",
+   "it": "ticking Show completed lists finished homework under Completed with its count, and unticking hides it again",
+   "note": "Ticked, unticked, and combined with a student filter."
+  },
+  {
+   "id": "CONTROL-B4E6A760E1D3",
+   "status": "defect",
+   "it": "the empty state's Add homework button opens a blank Add homework form",
+   "note": "Opens the Add form from the empty board - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-1A0867FE1828",
+   "status": "defect",
+   "it": "is named Cycle status and moves assigned homework to in progress",
+   "note": "Each step of the cycle is written correctly (also: in progress to done with a stamp, done/submitted back to assigned, database error, zero-row write). Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); a second tap therefore re-sent the same step. Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-1BE83D010DAE",
+   "status": "defect",
+   "it": "the Edit button opens the Edit homework form filled with that assignment, its due time on the family's clock",
+   "note": "Opens the form with that row's values, due time on the family clock; two different rows checked. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-AF8B59C674A7",
+   "status": "defect",
+   "it": "asks by the assignment's name and, on yes, deletes that assignment and no other",
+   "note": "Asks with confirm.deleteNamed + confirm.cannotBeUndone, deletes on yes, nothing on no, error and zero-row paths toasted. Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit). Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-B125242BF0A5",
+   "status": "covered",
+   "it": "the dialog's own close puts the form away without saving",
+   "note": "The Modal's own onClose is invoked and the dialog is gone; titles Add homework / Edit homework asserted in the open tests."
+  },
+  {
+   "id": "CONTROL-520E367D10A7",
+   "status": "defect",
+   "it": "submitting it for a new assignment saves one row for this family, by this user, and closes with \"Homework added\"",
+   "note": "Insert and update paths, blank title, database error and zero-row edit are driven. Defects: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); and saving an edit to finished homework overwrote completed_at with now (fixed in the second commit)."
+  },
+  {
+   "id": "CONTROL-75773BFF40DD",
+   "status": "covered",
+   "it": "the Assignment field is the name the homework is saved under, trimmed",
+   "note": "Located by its label; controlled by id, it has no name attribute (the form reads state, not FormData)."
+  },
+  {
+   "id": "CONTROL-AF09D3BE6F20",
+   "status": "covered",
+   "it": "the Subject field is saved as the assignment's subject",
+   "note": "Located by its label; non-default value saved trimmed."
+  },
+  {
+   "id": "CONTROL-D6C47E685ECF",
+   "status": "covered",
+   "it": "the Student select offers Unassigned and every member, and saves the one picked",
+   "note": "Options asserted; a non-default member and Unassigned (null) both saved."
+  },
+  {
+   "id": "CONTROL-13849E83EB1E",
+   "status": "covered",
+   "it": "the Due field is a date and time read on the family's clock, not the device's",
+   "note": "Family zone New York differs from all three device zones. Its label \"Due\" is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-E201D2556064",
+   "status": "covered",
+   "it": "the Status select offers the four statuses and saves the one picked, stamping a finished one",
+   "note": "submitted saved with completed_at; in_progress saved without. Option labels are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-83DE4DF9263F",
+   "status": "covered",
+   "it": "the Details box is saved as the assignment's details",
+   "note": "Located by its label; non-default value saved trimmed."
+  },
+  {
+   "id": "CONTROL-3B7D5FA9AE08",
+   "status": "covered",
+   "it": "Cancel closes the form without saving, and the next Add starts blank",
+   "note": "type=button; dialog gone, no write, typed text discarded."
+  },
+  {
+   "id": "CONTROL-5210A81B1B29",
+   "status": "covered",
+   "it": "the submit button reads Add homework or Save changes, and is disabled reading Saving… while the save is under way",
+   "note": "Located as the form's only type=submit button; disabled + \"Saving…\" observed while a held insert is in flight. Its three labels are hard-coded English (recorded, not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing, ticking the status of, or deleting homework the board, its groups and its three tiles stay as they were until the page is reloaded.",
+   "evidence": "homework_assignments is absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel, and save/cycleStatus/remove never called refresh. A second tap on the status button re-sent the same step because the row on screen was stale."
+  },
+  {
+   "summary": "A guest is offered Add homework, Edit, Delete and the status button, all of which the database refuses.",
+   "evidence": "Migration 0481 puts household_write_is_not_a_guests() (raises 42501) on insert/update/delete of homework_assignments; the module had no role check (todos-module has readOnly = role === 'guest'). The guest got a permission toast after filling in the form."
+  },
+  {
+   "summary": "Saving an edit to homework that is already done or submitted overwrites completed_at with the current time.",
+   "evidence": "save(): completed_at: isDone ? new Date().toISOString() : null, regardless of the row's existing stamp; the finished list is ordered by completed_at, so renaming old finished work moved it to the top and lost when it was finished."
+  },
+  {
+   "summary": "Hard-coded English (not fixed).",
+   "evidence": "\"Everyone\" filter, \"Due\" field label, \"Due {date}\" on a card, submit labels \"Saving…\"/\"Save changes\"/\"Add homework\", toasts \"Homework updated\"/\"Homework added\", \"Failed to load homework\", and HOMEWORK_STATUS_LABELS / DUE_BUCKET_LABELS from lib/homework/board.ts are literals, not catalogue keys."
+  },
+  {
+   "summary": "Minor accessibility (not fixed).",
+   "evidence": "Student filter buttons have no aria-pressed; every card's buttons share the names \"Cycle status\", \"Edit\" and \"Delete\" with no assignment name, and the status button does not say the current or next status."
+  },
+  {
+   "summary": "Minor: an all-finished board is blank (not fixed).",
+   "evidence": "With every assignment (or every assignment of the picked student) finished and Show completed unticked, nothing is rendered under the filters: the empty state requires doneTotal === 0 and no bucket has rows."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The board re-reads its open list, finished list and finished count after its own add, edit, status change and delete, so the screen and tiles follow the write.",
+   "commit": "154562233"
+  },
+  {
+   "summary": "A guest is shown the board read-only: no Add homework (header or empty state), no Edit or Delete, and a disabled status button.",
+   "commit": "154562233"
+  },
+  {
+   "summary": "Editing homework that was already finished keeps its completed_at; it is stamped only when it becomes finished and cleared when reopened.",
+   "commit": "154562233"
+  }
+ ],
+ "note": "After the fix commit the test file has 35 tests (5 added, screen assertions added to 7 existing), passing in UTC, America/Los_Angeles and Asia/Tokyo."
+}

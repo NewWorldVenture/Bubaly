@@ -1,0 +1,16 @@
+{
+ "file": "components/marketing/first-brief-band.tsx",
+ "test": null,
+ "tests_passed": 0,
+ "zones_ok": false,
+ "dead_code": true,
+ "controls": [
+  {
+   "id": "CONTROL-1234EDFBDDF4",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "component is not mounted anywhere"
+  }
+ ],
+ "defects": []
+}

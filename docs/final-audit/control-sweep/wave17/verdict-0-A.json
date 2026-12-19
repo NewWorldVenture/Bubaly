@@ -1,0 +1,14 @@
+{
+  "CONTROL-A5473377CBD5": {"verdict": "sound", "reason": "Invokes the dialog's own onClose as the Modal would on Escape/backdrop and asserts the parent's onClose ran, the dialog is gone and no fetch was sent, which fails if the component wired a different or no-op close."},
+  "CONTROL-2BDE05130B22": {"verdict": "sound", "reason": "Asserts the single label contains the date input node and its visible text equals the input's aria-label, so moving the input out of the label or renaming either fails."},
+  "CONTROL-1198411A2867": {"verdict": "sound", "reason": "Drives the field's real onChange and asserts type/min/max/value, Review enabling on a new date and disabling on a cleared one, a discarded prior review, and the disabled field for a child."},
+  "CONTROL-DBFC46387157": {"verdict": "sound", "reason": "Clicks the component's own handler and asserts the exact POST body, the loading/locked state, every listed deadline with reasons, plus the 409, network-loss and role-gate outcomes."},
+  "CONTROL-3F67FA959C18": {"verdict": "sound", "reason": "Clicks Cancel after a review and asserts onClose fired once, onSaved did not, the dialog is gone and no further request was sent."},
+  "CONTROL-25915CACE154": {"verdict": "sound", "reason": "Asserts the apply body carries exactly the reviewed preview and a UUID request id, onSaved receives the result and the dialog closes, a failed apply retries with the same id, and a mismatched reply is refused."},
+  "CONTROL-4992C5647183": {"verdict": "sound", "reason": "Uses the real OtpInput, asserts the group label and six digit boxes, that five digits send nothing and the sixth calls challengeAndVerify with the verified factor and assigns the return URL, with boxes and Continue locked."},
+  "CONTROL-7753B9C32536": {"verdict": "sound", "reason": "Asserts a refused code shows the invalid-code notice with no retry and cleared, unlocked boxes, and a failed factor read shows network copy with Supabase's words and a Try again that re-reads and brings the boxes back."},
+  "CONTROL-CAA82B27525A": {"verdict": "sound", "reason": "Asserts Continue is disabled at five digits, enabled once the form's setter holds six without onComplete, and its click verifies that code with loading and Not now locked, then hands back via onVerified and clears."},
+  "CONTROL-59A8DC696E91": {"verdict": "sound", "reason": "Clicks Back to dashboard and asserts router.push('/dashboard') without navigation, and in gate mode asserts Back is absent and Not now calls onBack without another push."},
+  "CONTROL-105422D391EC": {"verdict": "sound", "reason": "Asserts the form posts to /auth/signout, and submitting it signs out the captured session, replaces to /login, refreshes and sets aria-busy true."},
+  "CONTROL-0BC8A1F9359D": {"verdict": "sound", "reason": "Finds the Sign out instead button inside the sign-out form, asserts it is type=submit and enabled, and disabled after the form submits."}
+}

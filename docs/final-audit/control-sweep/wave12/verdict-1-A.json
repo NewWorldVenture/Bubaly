@@ -1,0 +1,23 @@
+{
+ "CONTROL-C9721FB9BB76": {"verdict": "sound", "reason": ""},
+ "CONTROL-1CC03DF8735E": {"verdict": "sound", "reason": ""},
+ "CONTROL-77B5C1EC14E4": {"verdict": "sound", "reason": ""},
+ "CONTROL-D36D48428B9E": {"verdict": "concern", "reason": "The harness never runs effect cleanups, so the test cannot see that create-memory.tsx:59 (useEffect cleanup keyed on [picks]) revokes EVERY previous preview, including the surviving photo's, so in a real browser removing the first of two re-renders key 0 with the already-revoked blob:second.jpg and the kept thumbnail breaks; the test only asserts blob:first.jpg was revoked and never that the survivor's URL was not."},
+ "CONTROL-B8446FC74F81": {"verdict": "sound", "reason": ""},
+ "CONTROL-D9495AA5FE51": {"verdict": "sound", "reason": ""},
+ "CONTROL-B7C368AE4148": {"verdict": "sound", "reason": ""},
+ "CONTROL-4765A511020A": {"verdict": "sound", "reason": ""},
+ "CONTROL-29CBBD9AA8D9": {"verdict": "sound", "reason": ""},
+ "CONTROL-73C7CCCCB8F6": {"verdict": "sound", "reason": ""},
+ "CONTROL-552FAEB0F96B": {"verdict": "sound", "reason": ""},
+ "CONTROL-59E0E8D31B40": {"verdict": "sound", "reason": ""},
+ "CONTROL-5CCF0C0ABA0B": {"verdict": "sound", "reason": ""},
+ "CONTROL-1B15E4F8EE3F": {"verdict": "sound", "reason": ""},
+ "CONTROL-869EF89327F8": {"verdict": "sound", "reason": ""},
+ "CONTROL-FB599FE3D566": {"verdict": "sound", "reason": ""},
+ "CONTROL-104116995759": {"verdict": "sound", "reason": ""},
+ "CONTROL-9C03DD87349B": {"verdict": "sound", "reason": ""},
+ "CONTROL-A310BF3000AF": {"verdict": "sound", "reason": ""},
+ "CONTROL-71E52CF34E0D": {"verdict": "concern", "reason": "The test asserts href=/feedback, but that page is the shared public ideas/bug board (upvotes, public roadmap, only idea|bug kinds, no private channel), so sending a family's account-deletion request there is questionable as correct privacy behaviour; the test locks in the destination without checking it can carry a private deletion request."},
+ "CONTROL-57F6A97BF644": {"verdict": "sound", "reason": ""}
+}

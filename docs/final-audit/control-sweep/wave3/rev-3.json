@@ -1,0 +1,369 @@
+[
+ {
+  "component": "components/modules/sports-module.tsx",
+  "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DA845F068581",
+    "it": "CONTROL-DA845F068581 the header Add Event button opens the add-event dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6C669A081EBC",
+    "it": "CONTROL-6C669A081EBC each tab shows its own sections, and Overview shows them all",
+    "note": "All four tabs driven; see defect on missing tab semantics."
+   },
+   {
+    "id": "CONTROL-BCEB11F0E12E",
+    "it": "CONTROL-BCEB11F0E12E the \"View full schedule\" link in the card header switches to the Schedule tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D70090FCCD3B",
+    "it": "CONTROL-D70090FCCD3B with no events, the empty state says so and its Add Event button opens the add-event dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-78234F2BD75D",
+    "it": "CONTROL-78234F2BD75D the row button, named for the event, deletes that event once confirmed and reports a refusal",
+    "note": "The handler-less \"more options\" button is now the row delete button (Trash2, aria-label Delete \u201c<title>\u201d?); covered as that."
+   },
+   {
+    "id": "CONTROL-3C50493AADF7",
+    "it": "CONTROL-3C50493AADF7 the \"View full schedule\" link under the table switches to the Schedule tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-492D65AE3C3B",
+    "it": "CONTROL-492D65AE3C3B the Add Team button in the My Teams header opens the add-team dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-11C5FD3C6A33",
+    "it": "CONTROL-11C5FD3C6A33 with no teams, the empty state says so and its Add Team button opens the add-team dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F0C224A20F45",
+    "it": "CONTROL-F0C224A20F45 the Add Result button in the Recent Results header opens the log-result dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6EC4F419D26D",
+    "it": "CONTROL-6EC4F419D26D with no results, the empty state says so and its Add Result button opens the log-result dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A1A097B5CB3C",
+    "it": "CONTROL-A1A097B5CB3C \"View schedule\" above the upcoming games switches to the Schedule tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A76BF778496B",
+    "it": "CONTROL-A76BF778496B \"View all\" above the standings switches to the Standings tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-17D4D01F5180",
+    "it": "CONTROL-17D4D01F5180 the four quick actions open the event, team and result dialogs and the Schedule tab",
+    "note": "One mapped button, four quick actions; all four driven."
+   },
+   {
+    "id": "CONTROL-B182B6000DBF",
+    "it": "CONTROL-B182B6000DBF Ask AI opens the sports assistant, sends the question typed, and shows the answer or the error",
+    "note": "The plain Button is now <AiInsight kind=\"sports\" label=\"Ask AI\">; the real AiInsight is rendered and driven, fetch mocked. See defect on its accessible name."
+   },
+   {
+    "id": "CONTROL-E1DB75AF2963",
+    "it": "CONTROL-E1DB75AF2963 closing the dialog takes it off the screen and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A58B776816B8",
+    "it": "CONTROL-A58B776816B8 the Title typed is the event saved and the name on its row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AEA3B507E04A",
+    "it": "CONTROL-AEA3B507E04A the Type picked is saved and shown on the row, and a tournament counts as an upcoming game",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-72F19F1748D1",
+    "it": "CONTROL-72F19F1748D1 the Sport typed is saved and shown on the row with its emoji",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8B6B08EC5150",
+    "it": "CONTROL-8B6B08EC5150 the Team Name typed is saved and shown under the event title",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9E72C95E73AE",
+    "it": "CONTROL-9E72C95E73AE the Athlete picked from the family is saved and shown on the row",
+    "note": "Blank option is the hardcoded English \"All\" (see i18n defect)."
+   },
+   {
+    "id": "CONTROL-66691230D5C7",
+    "it": "CONTROL-66691230D5C7 the Date & Time entered is a time on the family clock, saved as that instant and shown as entered",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1481E873F0D6",
+    "it": "CONTROL-1481E873F0D6 the Location typed is saved and shown on the row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-478F979B22D1",
+    "it": "CONTROL-478F979B22D1 Add Event is disabled until a title and a time are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+    "note": "Not a form submit: a type=button with onClick inside a div (no <form>), so the type===submit check does not apply; disabled, pending, failure and success states asserted."
+   },
+   {
+    "id": "CONTROL-AAF7C681DDCB",
+    "it": "CONTROL-AAF7C681DDCB closing the dialog takes it off the screen and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6D64E0C9F66",
+    "it": "CONTROL-A6D64E0C9F66 the Sport typed is saved and shown on the team line with its emoji",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5FF07BE2F791",
+    "it": "CONTROL-5FF07BE2F791 the Team Name typed is the team saved, active, and listed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9ED021C656C7",
+    "it": "CONTROL-9ED021C656C7 the Season typed is saved and shown on the team line",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FDC46F497EB8",
+    "it": "CONTROL-FDC46F497EB8 the Coach typed is saved and shown beside the team record",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DA0BC942A48E",
+    "it": "CONTROL-DA0BC942A48E the Athlete picked from the family is saved and named on the team line",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C659905B1D0E",
+    "it": "CONTROL-C659905B1D0E Add Team is disabled until a sport and a name are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+    "note": "Not a form submit (type=button onClick, no <form>); disabled, pending, failure and success states asserted."
+   },
+   {
+    "id": "CONTROL-E1D792AC149E",
+    "it": "CONTROL-E1D792AC149E closing the dialog takes it off the screen and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7AE9E5D7A159",
+    "it": "CONTROL-7AE9E5D7A159 the Team picked from the active teams is the team the result and the standings count for",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F7A93CB14850",
+    "it": "CONTROL-F7A93CB14850 the Opponent typed is saved and named on the result line",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DF9A1B7AAD0F",
+    "it": "CONTROL-DF9A1B7AAD0F Our Score entered is saved as a number and shown first in the score",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9AE39C4E60A5",
+    "it": "CONTROL-9AE39C4E60A5 Their Score entered is saved as a number and shown second in the score",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EE3C4D8D9212",
+    "it": "CONTROL-EE3C4D8D9212 the Date picked is saved as that calendar day and shown as that day",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3EFB5B4162FB",
+    "it": "CONTROL-3EFB5B4162FB the Result picked is saved, badged on the result line and counted in the standings",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9050792F14E9",
+    "it": "CONTROL-9050792F14E9 Log Result is disabled until a team, an opponent and a date are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed",
+    "note": "Not a form submit (type=button onClick, no <form>); disabled, pending, failure and success states asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/pets-module.tsx",
+  "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-60995AFCEEF4",
+    "it": "CONTROL-60995AFCEEF4 a failed read shows the error with a retry that re-reads the pets and their care records",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E01262F87412",
+    "it": "CONTROL-E01262F87412 the header Add pet button opens the add-a-pet dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8E9E636D932B",
+    "it": "CONTROL-8E9E636D932B each pet card opens that pet's own detail",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8820E1E84CBD",
+    "it": "CONTROL-8820E1E84CBD shows the chosen pet's profile and only its own care history, newest first",
+    "note": "Detail shows the pet's profile and only its own records. Note the weight_kg 0 rendering defect (see defects)."
+   },
+   {
+    "id": "CONTROL-3C57DD3A7EDB",
+    "it": "CONTROL-3C57DD3A7EDB is titled Add a pet and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-17EFB35F0764",
+    "it": "CONTROL-17EFB35F0764 CONTROL-F68F1D8F4FAB submitting the form saves the pet for this family, says so and closes; a failed save is reported and keeps the form open",
+    "note": "Form submit writes the row, toasts, closes; failure keeps it open. The stale list after the save is recorded against CONTROL-F68F1D8F4FAB."
+   },
+   {
+    "id": "CONTROL-8CB576594922",
+    "it": "CONTROL-8CB576594922 the Name field is required: a blank name is refused, a typed one is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FEF68D05EDFC",
+    "it": "CONTROL-FEF68D05EDFC the Species select offers every species, starts on dog and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-117B242FC638",
+    "it": "CONTROL-117B242FC638 the Breed field is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D39F8BD3FB57",
+    "it": "CONTROL-D39F8BD3FB57 the Birthday field is a date and is saved as that calendar day",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6A2808CF128D",
+    "it": "CONTROL-6A2808CF128D the Weight field is a non-negative number and is saved as a number",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9D9C7D28AF15",
+    "it": "CONTROL-9D9C7D28AF15 the Color field is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8AC73BDFC3AA",
+    "it": "CONTROL-8AC73BDFC3AA the Microchip ID field is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8526BAB3467A",
+    "it": "CONTROL-8526BAB3467A the Vet name field is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-27EF30A15808",
+    "it": "CONTROL-27EF30A15808 the Vet phone field is a telephone input and is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B5FB52629500",
+    "it": "CONTROL-B5FB52629500 the Notes box is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-030FA736D2EC",
+    "it": "CONTROL-030FA736D2EC Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-957C46108932",
+    "it": "CONTROL-957C46108932 the Add pet button is the form's submit, and is disabled while the pet is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C4F87345C97A",
+    "it": "CONTROL-C4F87345C97A is titled for the pet and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E78E1908F7C1",
+    "it": "CONTROL-E78E1908F7C1 CONTROL-F01487B24763 submitting the form files the record under that pet and this family, says so and closes; a failed save is reported and keeps the form open",
+    "note": "Form submit writes the row under the right pet, toasts, closes; failure keeps it open. The stale screen after the save is recorded against CONTROL-F01487B24763."
+   },
+   {
+    "id": "CONTROL-58EDF1EFCE36",
+    "it": "CONTROL-58EDF1EFCE36 the Type select offers every kind of care, starts on vet visit and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-666E110A7AE6",
+    "it": "CONTROL-666E110A7AE6 the Date field starts on the family's today, saves the day picked, and falls back to the family's today when cleared",
+    "note": "Uses a Kiritimati family so the default is the family's day, not the device's, in all three zones."
+   },
+   {
+    "id": "CONTROL-C120125650A6",
+    "it": "CONTROL-C120125650A6 the Title field is required: a blank title is refused, a typed one is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7174BC613627",
+    "it": "CONTROL-7174BC613627 the Next due field is a date and is saved as that calendar day",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6DE310AF7217",
+    "it": "CONTROL-6DE310AF7217 the Dose field is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D61C9F7D9CA0",
+    "it": "CONTROL-D61C9F7D9CA0 the Weight field is a non-negative number and is saved as a number",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-741E8E2809BF",
+    "it": "CONTROL-741E8E2809BF the Notes box is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-356B03B78015",
+    "it": "CONTROL-356B03B78015 Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FD43BEF85A00",
+    "it": "CONTROL-FD43BEF85A00 the Save record button is the form's submit, and is disabled while the record is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-05940263575B",
+    "it": "CONTROL-05940263575B is titled with the pet's name and its own close dismisses it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6FA4F926E9D",
+    "it": "CONTROL-A6FA4F926E9D the vet's phone number is a link that dials it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D68D372046FE",
+    "it": "CONTROL-D68D372046FE Add care swaps the detail for the add-care dialog of that same pet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-072E1E123281",
+    "it": "CONTROL-072E1E123281 Close dismisses the detail and changes nothing",
+    "note": ""
+   }
+  ]
+ }
+]

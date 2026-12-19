@@ -1,0 +1,163 @@
+{
+ "file": "components/modules/rides-module.tsx",
+ "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+ "tests_passed": 26,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-84E66CDBE051",
+   "status": "covered",
+   "it": "CONTROL-84E66CDBE051 the header Add ride button opens a blank Add ride dialog dated the family's today, for a parent or adult only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-295C84B725B2",
+   "status": "covered",
+   "it": "CONTROL-295C84B725B2 the Upcoming button goes back to today-and-later rides that are still on, and says so when there are none",
+   "note": "No aria-pressed: the selected view is shown by colour only (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-D1E80A0715B8",
+   "status": "covered",
+   "it": "CONTROL-D1E80A0715B8 the All rides button adds the past, completed and cancelled rides to the list and becomes the lit one",
+   "note": "No aria-pressed: the selected view is shown by colour only (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-18478E1C4FD0",
+   "status": "covered",
+   "it": "CONTROL-18478E1C4FD0 with no rides the empty state offers Add ride, which opens the blank dialog; a teen is told none are scheduled",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BBFE22447AFC",
+   "status": "defect",
+   "it": "CONTROL-BBFE22447AFC the Mark completed button sets that ride to completed, is not offered on a finished ride, and reports a failed or refused change",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  {
+   "id": "CONTROL-F5B6D9C41D3C",
+   "status": "covered",
+   "it": "CONTROL-F5B6D9C41D3C the Edit button opens that ride in the Edit ride dialog with its saved values",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8BC9B1C20806",
+   "status": "defect",
+   "it": "CONTROL-8BC9B1C20806 the Delete button asks by name first, keeps the ride on a decline, deletes it on a yes, and reports a failed or refused delete",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  {
+   "id": "CONTROL-995102A73125",
+   "status": "covered",
+   "it": "CONTROL-995102A73125 the dialog is titled Add ride or Edit ride, and closing it puts it away without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-94CAD53AE386",
+   "status": "defect",
+   "it": "CONTROL-94CAD53AE386 submitting the form adds a ride for this family with the defaults, and saves an edit to that ride only",
+   "note": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+  },
+  {
+   "id": "CONTROL-9DC77C1E161D",
+   "status": "covered",
+   "it": "CONTROL-9DC77C1E161D the What's the ride for? field is the title: it is required, and what is typed is saved trimmed",
+   "note": "Controlled input with no name attribute; located by its label."
+  },
+  {
+   "id": "CONTROL-3C780B06D7F2",
+   "status": "defect",
+   "it": "CONTROL-3C780B06D7F2 the Date field is a date picker, and the day picked is the day the ride is saved on",
+   "note": "Picking a day is covered; but the field marked required can be emptied and the blank date is sent to the database, which answers with a generic error instead of 'date is required'."
+  },
+  {
+   "id": "CONTROL-8EEC29ACA9F2",
+   "status": "covered",
+   "it": "CONTROL-8EEC29ACA9F2 the Status select offers the four statuses, and the one picked is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-15166C4CE874",
+   "status": "covered",
+   "it": "CONTROL-15166C4CE874 the Pickup time field is a time picker, saved as typed, and cleared on an edit it is saved as no time",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07383B3EED66",
+   "status": "covered",
+   "it": "CONTROL-07383B3EED66 the Drop-off time field is a time picker, saved as typed, and cleared on an edit it is saved as no time",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8679766B9F0E",
+   "status": "covered",
+   "it": "CONTROL-8679766B9F0E the Pickup location field is saved trimmed, and left blank it is saved as none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-90540B5F32D4",
+   "status": "covered",
+   "it": "CONTROL-90540B5F32D4 the Drop-off location field is saved trimmed, and left blank it is saved as none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-596748D704C0",
+   "status": "covered",
+   "it": "CONTROL-596748D704C0 the Driver select lists Needs a driver and each family member, saves the one picked, and saves no driver when put back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9FC86606748B",
+   "status": "covered",
+   "it": "CONTROL-9FC86606748B each rider button puts that member on the ride and lights up, a second press takes them off, and the riders chosen are saved",
+   "note": "No aria-pressed: who is on the ride is shown by colour only (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-838326A8EE07",
+   "status": "covered",
+   "it": "CONTROL-838326A8EE07 the Notes box is saved trimmed, and emptied on an edit it is saved as no notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2691DD1DD2E5",
+   "status": "covered",
+   "it": "CONTROL-2691DD1DD2E5 the Cancel button closes the dialog without saving what was typed, and the next Add starts blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ED344D4FD8A6",
+   "status": "covered",
+   "it": "CONTROL-ED344D4FD8A6 the submit button reads Add ride or Save changes, and is disabled and reads Saving… while the save is in flight",
+   "note": "Type submit, labels and the in-flight disabled state asserted. Its three labels are hard-coded English (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "An added, edited, completed or deleted ride does not show on the list until the page is reloaded.",
+   "evidence": "components/modules/rides-module.tsx: save(), setStatus() and remove() write and never re-read; `rides` is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so useRealtimeQuery opens no channel and nothing else refreshes the list. Mark completed gives no feedback at all: no toast and the ride stays in Upcoming."
+  },
+  {
+   "summary": "A ride can be submitted with the required Date emptied; the blank date goes to the database and the user sees only a generic error.",
+   "evidence": "save() checks only form.title; Field `required` sets aria-required, not a native required, and ride_date: form.ride_date is written as ''. Postgres rejects '' for a date column and describeDbError has no branch for it."
+  },
+  {
+   "summary": "Hard-coded English in a translated screen.",
+   "evidence": "'Ride updated' / 'Ride added' toasts, 'Saving…' / 'Save changes' / 'Add ride' on the submit button, 'Driver:', the alert fragments 'ride(s) have/has/need(s)', RIDE_STATUS_LABELS (card badge and Status options), 'Failed to load rides'. Not fixed (pure wording)."
+  },
+  {
+   "summary": "Toggle buttons expose no pressed state.",
+   "evidence": "The Upcoming / All rides buttons and the rider buttons mark selection with a class only; no aria-pressed. Not fixed (minor a11y)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Each confirmed save, Mark completed and delete now re-reads the rides list, so the change shows at once; the save button stays busy until it has.",
+   "commit": "3a93b813a"
+  },
+  {
+   "summary": "A ride submitted with the Date emptied is stopped with a translated 'Date is required' (new key ridesModule.dateIsRequired in all 7 catalogues) instead of a generic database error.",
+   "commit": "3a93b813a"
+  }
+ ],
+ "tests_passed_after_fix": 32
+}

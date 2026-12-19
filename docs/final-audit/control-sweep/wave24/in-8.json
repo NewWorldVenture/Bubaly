@@ -1,0 +1,20 @@
+{
+ "file": "components/ai/why-this.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EF093A1543AB",
+   "desc": "button at line 53",
+   "then": "  return (\n    <div className={cn('text-xs', className)}>\n      <button\n        type=\"button\"\n        onClick={() => setOpen((v) => !v)}\n        aria-expanded={open}"
+  },
+  {
+   "id": "CONTROL-BFAE88377F89",
+   "desc": "button at line 95",
+   "then": "                <>\n                  <span className=\"text-[11px] text-muted\">{t('whyThis.wasThisHelpful')}</span>\n                  <button\n                    type=\"button\" onClick={() => send('helpful')} disabled={pending}\n                    aria-label={t('whyThis.helpful')}\n                    className=\"inline-flex items-center gap-1 rounded-full border border-border px-2 py-1 text-[11px] transition hover:border-success/50 hover:text-success\""
+  },
+  {
+   "id": "CONTROL-7957C3BDFB30",
+   "desc": "button at line 102",
+   "then": "                    <ThumbsUp className=\"h-3.5 w-3.5\" /> Yes\n                  </button>\n                  <button\n                    type=\"button\" onClick={() => send('not_helpful')} disabled={pending}\n                    aria-label={t('whyThis.notHelpful')}\n                    className=\"inline-flex items-center gap-1 rounded-full border border-border px-2 py-1 text-[11px] transition hover:border-danger/50 hover:text-danger\""
+  }
+ ]
+}

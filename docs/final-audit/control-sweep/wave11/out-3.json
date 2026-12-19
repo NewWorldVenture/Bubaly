@@ -1,0 +1,106 @@
+{
+ "file": "components/settings/security-panel.tsx",
+ "test": "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts",
+ "tests_passed": 17,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EC34EE357A76",
+   "status": "covered",
+   "it": "CONTROL-EC34EE357A76 a failed read shows Supabase's refusal with a Try again that re-reads and then shows the real state",
+   "note": "Now line 181. Failed listFactors shows the alert with Supabase's message and couldNotLoad, no fake 'Not set up'; its Try again re-reads and the card then shows Not set up."
+  },
+  {
+   "id": "CONTROL-A323FCED80A7",
+   "status": "covered",
+   "it": "CONTROL-A323FCED80A7 each Remove opens the removal dialog for its own authenticator",
+   "note": "Now line 216. Two verified factors; the second row's Remove opens the dialog and its confirm unenrols factor-tablet, not the first."
+  },
+  {
+   "id": "CONTROL-C3C4F31C02C9",
+   "status": "covered",
+   "it": "CONTROL-C3C4F31C02C9 a refused enrolment shows Supabase's words and its Try again enrols again",
+   "note": "Now line 223. mfa_totp_enroll_not_enabled shows errorNotEnabled + Supabase's words, no QR; the notice's Try again calls enroll again and the QR appears."
+  },
+  {
+   "id": "CONTROL-AE4C9282FA83",
+   "status": "covered",
+   "it": "CONTROL-AE4C9282FA83 Set up authenticator enrols a TOTP factor named for today and shows its QR code and key",
+   "note": "Now line 228. Asserts enroll args (friendlyName 'Bubaly 2026-12-18' at 23:30 UTC), spinner/disabled while in flight, QR src/alt and key. Second it covers the 'Start again' label for a pending factor, which unenrols the stale factor before enrolling."
+  },
+  {
+   "id": "CONTROL-45AAC68988F9",
+   "status": "covered",
+   "it": "CONTROL-45AAC68988F9 Copy key puts the setup key on the clipboard and says so",
+   "note": "Now line 254. aria-label 'Copy key'; clipboard.writeText(secret) and 'Key copied' toast."
+  },
+  {
+   "id": "CONTROL-ABBB5619BEC5",
+   "status": "covered",
+   "it": "CONTROL-ABBB5619BEC5 typing the six-digit code verifies the new factor and the card then reads enrolled",
+   "note": "Now line 261. Real OtpInput typed digit by digit; auto-verify calls challengeAndVerify(factorId, code), toast, card reads enrolled + stepped up and lists the factor. Wrong-code case in a second it: alert, boxes cleared, factor still unverified."
+  },
+  {
+   "id": "CONTROL-C93169AB440B",
+   "status": "covered",
+   "it": "CONTROL-C93169AB440B Verify and turn on stays off until six digits are in and cannot send a second verification while one is in flight",
+   "note": "Now line 265. Disabled with 0 and 5 digits; spins while the auto-verify runs, and a click then sends no second challengeAndVerify. OtpInput's onComplete always verifies as the 6th digit lands, so the enabled-and-idle click path is not reachable by typing."
+  },
+  {
+   "id": "CONTROL-ED5D9D734540",
+   "status": "covered",
+   "it": "CONTROL-ED5D9D734540 Cancel during setup discards the unfinished factor and returns to Set up",
+   "note": "Now line 266. unenroll(new factor id); QR gone; card re-reads Not set up with no pending notice; Set up is back."
+  },
+  {
+   "id": "CONTROL-A1030E8F809C",
+   "status": "covered",
+   "it": "CONTROL-A1030E8F809C the removal dialog asks for a code only when the session has not stepped up",
+   "note": "Now line 278. aal1 with a verified factor: code group present, confirm disabled; aal2: no code group, confirm enabled. The aal2 dialog still tells the user to enter a code: recorded as a defect."
+  },
+  {
+   "id": "CONTROL-D3FAD7F7EEE2",
+   "status": "covered",
+   "it": "CONTROL-D3FAD7F7EEE2 closing the removal dialog dismisses it and removes nothing",
+   "note": "Now line 324. Invokes the Modal's own onClose; dialog gone, no unenroll. Its onClose is not blocked while a removal is in flight: recorded as a defect."
+  },
+  {
+   "id": "CONTROL-213B61563231",
+   "status": "covered",
+   "it": "CONTROL-213B61563231 typing a current code in the dialog steps up, removes that authenticator and the list drops it",
+   "note": "Now line 329. challengeAndVerify then unenroll for factor-tablet, toast, dialog gone, list keeps only Work phone. Wrong-code case in a second it: alert, boxes cleared, nothing removed."
+  },
+  {
+   "id": "CONTROL-D4B0C553C4F4",
+   "status": "covered",
+   "it": "CONTROL-D4B0C553C4F4 Cancel in the dialog closes it and removes nothing",
+   "note": "Now line 334. type=button, enabled; click closes the dialog, no unenroll, both factors still listed."
+  },
+  {
+   "id": "CONTROL-6C5BB4902BD3",
+   "status": "covered",
+   "it": "CONTROL-6C5BB4902BD3 Remove authenticator in a stepped-up session removes that factor, spins while it runs and the list drops it",
+   "note": "Now line 335. type=button; spinner and Cancel disabled in flight; unenroll(factor-phone) once, no challenge; toast; list drops Work phone. Refusal case in a second it: dialog stays with Supabase's words, factor still listed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "In a stepped-up (aal2) session the Remove authenticator dialog tells the user to 'Enter a current code from your authenticator to confirm' but shows no code field.",
+   "evidence": "components/settings/security-panel.tsx:324 always passes description={t('securityPanel.removeHelp')}, while the OtpInput at :326 renders only when needsCode (currentLevel !== 'aal2')."
+  },
+  {
+   "summary": "The removal dialog can be dismissed (Escape, backdrop, X) while the removal is in flight; Cancel is disabled while busy but the Modal's onClose is not, so if Supabase then refuses, the error is lost with the dialog.",
+   "evidence": "components/settings/security-panel.tsx:324 <Modal open onClose={onClose}> vs :334 Cancel disabled={busy}; the error at :317 is set on an unmounted modal."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "In a stepped-up session the Remove authenticator dialog now says only 'After this, your password alone signs you in again.' (new key securityPanel.removeHelpSteppedUp in all 7 catalogues) and no longer asks for a code it does not show.",
+   "commit": "1dd7bac89"
+  },
+  {
+   "summary": "The Remove authenticator dialog can no longer be dismissed while a removal is in flight, so a Supabase refusal is still shown.",
+   "commit": "1dd7bac89"
+  }
+ ]
+}

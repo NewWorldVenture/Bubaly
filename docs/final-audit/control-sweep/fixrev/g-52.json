@@ -1,0 +1,85 @@
+[
+ {
+  "file": "components/modules/rides-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BBFE22447AFC",
+    "file": "components/modules/rides-module.tsx",
+    "control": "button at line 250",
+    "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+    "defect": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+   },
+   {
+    "id": "CONTROL-8BC9B1C20806",
+    "file": "components/modules/rides-module.tsx",
+    "control": "button at line 253",
+    "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+    "defect": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+   },
+   {
+    "id": "CONTROL-94CAD53AE386",
+    "file": "components/modules/rides-module.tsx",
+    "control": "form at line 268",
+    "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+    "defect": "Driven and asserted against the database and toasts, but the list on screen is not re-read after the write (rides is not realtime-published), so the change does not show until a reload."
+   },
+   {
+    "id": "CONTROL-3C780B06D7F2",
+    "file": "components/modules/rides-module.tsx",
+    "control": "Input at line 274",
+    "test": "tests/the-rides-planner-keeps-who-drives-whom-when-and-where.test.ts",
+    "defect": "Picking a day is covered; but the field marked required can be emptied and the blank date is sent to the database, which answers with a generic error instead of 'date is required'."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/scan-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-199C34291B11",
+    "file": "components/modules/scan-module.tsx",
+    "control": "Button at line 176",
+    "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+    "defect": "Discard clears the list but leaves the discarded flyer's name and preview in the drop zone, and the file input keeps its value, so picking the same flyer again fires no change and nothing is rescanned."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/school-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0CE1E3187CD9",
+    "file": "components/modules/school-module.tsx",
+    "control": "Button at line 527",
+    "test": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+    "defect": "The named it drives the button from a fresh page (dialog opens with Type = assignment) and passes. Defect not encoded: the button only opens the dialog and never sets the type, so after Add Announcement is opened and closed it opens preselected to 'announcement' (see defects[0])."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/screen-time-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2FA13722D792",
+    "file": "components/modules/screen-time-module.tsx",
+    "control": "button at line 187",
+    "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+    "defect": "Delete is confirmed (translated window.confirm) and manager-only, but the deleted row stayed on the screen until a reload. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-D265E2D90A4B",
+    "file": "components/modules/screen-time-module.tsx",
+    "control": "form at line 195",
+    "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+    "defect": "Row saved correctly, but (a) the new entry did not appear on the screen until a reload and (b) the form saved an entry for no one when Child was left blank. Both fixed in the second commit. Success toast \"Logged\" is hard-coded English (not fixed)."
+   },
+   {
+    "id": "CONTROL-E992731DAA06",
+    "file": "components/modules/screen-time-module.tsx",
+    "control": "form at line 227",
+    "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+    "defect": "Upsert is correct, but the member card kept showing the old limit until a reload. Fixed in the second commit."
+   }
+  ]
+ }
+]

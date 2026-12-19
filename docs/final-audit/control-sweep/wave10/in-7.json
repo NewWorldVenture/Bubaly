@@ -1,0 +1,75 @@
+{
+ "file": "components/settings/navigation-choices.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C4CC0F9E201B",
+   "desc": "Button at line 215",
+   "then": "          </p>\n        </div>\n        <Button size=\"sm\" variant=\"ghost\" onClick={reset} disabled={isDefault || saving} title={t('navigationChoices.resetToTheDefaultLayout')}>\n          <RotateCcw className=\"h-4 w-4\" /> {t('navigationChoices.reset')}\n        </Button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-618CA13FA42C",
+   "desc": "Button at line 227",
+   "then": "      <div className=\"mb-4 rounded-xl border border-brand/25 bg-brand/5 p-3\">\n        <p className=\"mb-2 text-sm text-muted\">{t('outcomeDiscovery.navigationDescription')}</p>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => void applyOutcomePreset()} disabled={!loaded || saving}>{t('outcomeDiscovery.navigationPreset')}</Button>\n        {loadError && <p role=\"alert\" className=\"mt-2 text-sm text-danger\">{t('outcomeDiscovery.navigationUnavailable')}{' '}<button type=\"button\" className=\"underline\" onClick={() => setReload((value) => value + 1)}>{t('outcomeDiscovery.refresh')}</button></p>}\n      </div>\n      <ul className=\"space-y-1.5\">"
+  },
+  {
+   "id": "CONTROL-2FE821E9326A",
+   "desc": "button at line 228",
+   "then": "        <p className=\"mb-2 text-sm text-muted\">{t('outcomeDiscovery.navigationDescription')}</p>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => void applyOutcomePreset()} disabled={!loaded || saving}>{t('outcomeDiscovery.navigationPreset')}</Button>\n        {loadError && <p role=\"alert\" className=\"mt-2 text-sm text-danger\">{t('outcomeDiscovery.navigationUnavailable')}{' '}<button type=\"button\" className=\"underline\" onClick={() => setReload((value) => value + 1)}>{t('outcomeDiscovery.refresh')}</button></p>}\n      </div>\n      <ul className=\"space-y-1.5\">\n        {items.map((item, index) => {"
+  },
+  {
+   "id": "CONTROL-9EC38849F3A1",
+   "desc": "button at line 248",
+   "then": "                  <p className=\"truncate text-sm font-medium\">{item.label}</p>\n                  {hasGroup && (\n                    <button type=\"button\" onClick={() => toggleGroup(item.href)}\n                      className=\"inline-flex items-center gap-1 text-xs text-muted transition hover:text-fg\">\n                      <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />\n                      {kidItems.length} sub-page{kidItems.length === 1 ? '' : 's'}"
+  },
+  {
+   "id": "CONTROL-8FD031D3A768",
+   "desc": "button at line 256",
+   "then": "                </div>\n                <div className=\"flex items-center gap-0.5\">\n                  <button type=\"button\" onClick={() => move(index, -1)} disabled={index === 0 || saving}\n                    aria-label={`Move ${item.label} up`} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\">\n                    <ArrowUp className=\"h-4 w-4\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-EE6B765057A5",
+   "desc": "button at line 260",
+   "then": "                    <ArrowUp className=\"h-4 w-4\" />\n                  </button>\n                  <button type=\"button\" onClick={() => move(index, 1)} disabled={index === items.length - 1 || saving}\n                    aria-label={`Move ${item.label} down`} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\">\n                    <ArrowDown className=\"h-4 w-4\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-AA401BD7E504",
+   "desc": "button at line 264",
+   "then": "                    <ArrowDown className=\"h-4 w-4\" />\n                  </button>\n                  <button type=\"button\" onClick={() => remove(item.href)} disabled={items.length <= 1 || saving}\n                    aria-label={`Remove ${item.label}`} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30\">\n                    <X className=\"h-4 w-4\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-F49B30CC7854",
+   "desc": "button at line 282",
+   "then": "                          <span className=\"grid h-7 w-7 shrink-0 place-items-center rounded-md bg-elevated text-muted\"><kid.icon className=\"h-3.5 w-3.5\" /></span>\n                          <span className=\"min-w-0 flex-1 truncate text-sm\">{kid.label}</span>\n                          <button type=\"button\" onClick={() => moveChild(item.href, ki, -1)} disabled={ki === 0 || saving}\n                            aria-label={`Move ${kid.label} up`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\"><ArrowUp className=\"h-3.5 w-3.5\" /></button>\n                          <button type=\"button\" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || saving}\n                            aria-label={`Move ${kid.label} down`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\"><ArrowDown className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-4B71BD77B71D",
+   "desc": "button at line 284",
+   "then": "                          <button type=\"button\" onClick={() => moveChild(item.href, ki, -1)} disabled={ki === 0 || saving}\n                            aria-label={`Move ${kid.label} up`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\"><ArrowUp className=\"h-3.5 w-3.5\" /></button>\n                          <button type=\"button\" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || saving}\n                            aria-label={`Move ${kid.label} down`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\"><ArrowDown className=\"h-3.5 w-3.5\" /></button>\n                          <button type=\"button\" onClick={() => removeChild(item.href, kid.href)} disabled={saving}\n                            aria-label={`Remove ${kid.label}`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30\"><X className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-00B98851BCB5",
+   "desc": "button at line 286",
+   "then": "                          <button type=\"button\" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || saving}\n                            aria-label={`Move ${kid.label} down`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30\"><ArrowDown className=\"h-3.5 w-3.5\" /></button>\n                          <button type=\"button\" onClick={() => removeChild(item.href, kid.href)} disabled={saving}\n                            aria-label={`Remove ${kid.label}`} className=\"grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30\"><X className=\"h-3.5 w-3.5\" /></button>\n                        </li>\n                      ))}"
+  },
+  {
+   "id": "CONTROL-1A2F277A9D10",
+   "desc": "button at line 296",
+   "then": "                    <div className=\"flex flex-wrap gap-1.5 pt-1\">\n                      {kidAvailable.map((kid) => (\n                        <button key={kid.href} type=\"button\" onClick={() => addChild(item.href, kid.href)} disabled={saving}\n                          className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-40\">\n                          <Plus className=\"h-3 w-3\" /> {kid.label}\n                        </button>"
+  },
+  {
+   "id": "CONTROL-0BEE2A5BD4CF",
+   "desc": "button at line 305",
+   "then": "\n                  {!childArrayIsDefault(item.href, kids) && (\n                    <button type=\"button\" onClick={() => resetChild(item.href)} disabled={saving}\n                      className=\"mt-2 inline-flex items-center gap-1 text-xs text-muted transition hover:text-fg\">\n                      <RotateCcw className=\"h-3 w-3\" /> Reset {item.label} sub-pages\n                    </button>"
+  },
+  {
+   "id": "CONTROL-F93B3AD16935",
+   "desc": "button at line 320",
+   "then": "        <span>{items.length} of {MAX_SIDEBAR_NAV} destinations{loaded ? '' : ' \u00b7 loading\u2026'}</span>\n        {available.length > 0 && (\n          <button type=\"button\" onClick={() => setAdding((v) => !v)} className=\"inline-flex items-center gap-1 font-semibold text-brand-text hover:underline\">\n            <Plus className=\"h-3.5 w-3.5\" /> {adding ? 'Close' : 'Add a destination'}\n          </button>\n        )}"
+  },
+  {
+   "id": "CONTROL-D24644DCDEDB",
+   "desc": "button at line 332",
+   "then": "          <div className=\"grid gap-1.5 sm:grid-cols-2\">\n            {available.map((item) => (\n              <button key={item.href} type=\"button\" onClick={() => add(item.href)} disabled={saving || keys.length >= MAX_SIDEBAR_NAV}\n                className=\"flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition hover:bg-elevated disabled:opacity-40\">\n                <span className=\"grid h-7 w-7 shrink-0 place-items-center rounded-md bg-elevated text-muted\"><item.icon className=\"h-3.5 w-3.5\" /></span>\n                <span className=\"min-w-0 flex-1 truncate font-medium\">{item.label}</span>"
+  }
+ ]
+}

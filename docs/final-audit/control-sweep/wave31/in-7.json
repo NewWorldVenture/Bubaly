@@ -1,0 +1,10 @@
+{
+ "file": "components/modules/handle-it-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9B1A8176AF88",
+   "desc": "button at line 42",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={run}\n      disabled={busy}"
+  }
+ ]
+}

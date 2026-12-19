@@ -1,0 +1,4 @@
+{"file":"app/global-error.tsx","test":"tests/the-root-error-page-offers-a-retry-and-a-full-reload-when-the-root-layout-itself-fails.test.ts","tests_passed":4,"zones_ok":true,"controls":[
+{"id":"CONTROL-5786845C3121","status":"covered","it":"CONTROL-5786845C3121 the Try again button is a named, enabled plain button that calls the boundary reset once","note":"Clicked via the harness; asserts accessible name 'Try again', type=button, sole button, and reset called exactly once."},
+{"id":"CONTROL-AE6FCECBA6B5","status":"covered","it":"CONTROL-AE6FCECBA6B5 the Reload Bubaly control is one named plain link that loads the home route as a fresh document","note":"Asserts the sole <a> is named 'Reload Bubaly', href=/home, the route app/(app)/home/page.tsx exists, and it is a plain document link (no onClick, no nested button)."}
+],"defects":[]}

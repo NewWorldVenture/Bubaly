@@ -1,0 +1,30 @@
+{
+ "file": "components/billing/selected-plan-review.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C2199F7AD72D",
+   "desc": "button at line 48",
+   "then": "        <div className=\"grid grid-cols-2 gap-2\">\n          {([1, 2] as const).map(level => (\n            <button key={level} type=\"button\" aria-pressed={chosen.level === level}\n              onClick={() => setSelected(stripePlanFor(level, chosen.interval))}\n              className={cn('rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50', chosen.level === level ? 'border-brand bg-brand text-white' : 'border-border bg-surface')}>\n              {name(level)}"
+  },
+  {
+   "id": "CONTROL-A98DB8BC25B0",
+   "desc": "button at line 60",
+   "then": "        <div className=\"grid grid-cols-2 gap-2\">\n          {(['monthly', 'annual'] as const).map(interval => (\n            <button key={interval} type=\"button\" aria-pressed={chosen.interval === interval}\n              onClick={() => setSelected(stripePlanFor(chosen.level, interval))}\n              className={cn('rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50', chosen.interval === interval ? 'border-brand bg-brand text-white' : 'border-border bg-surface')}>\n              {cadence(interval === 'annual')}"
+  },
+  {
+   "id": "CONTROL-90C54CE5E065",
+   "desc": "Button at line 77",
+   "then": "      </div>\n      <p className=\"text-sm text-muted\" role={syncPending ? 'status' : undefined}>{tr(syncPending ? 'changePlan.stripeChangedThePlanBut' : isCurrent ? 'billingReview.alreadyCurrent' : 'billingReview.confirmationRequired')}</p>\n      <Button className=\"w-full whitespace-normal\" loading={pending} disabled={pending || syncPending || isCurrent} onClick={() => { if (!pending && !syncPending && !isCurrent) onConfirm(selected); }}>\n        {tr(isCurrent ? 'billingReview.currentPlan' : 'billingReview.confirm')}\n      </Button>\n      {syncPending && <Button className=\"w-full whitespace-normal\" variant=\"secondary\" loading={pending} onClick={onRefresh}>{tr('billingReview.refreshStatus')}</Button>}"
+  },
+  {
+   "id": "CONTROL-4C282E98A276",
+   "desc": "Button at line 80",
+   "then": "        {tr(isCurrent ? 'billingReview.currentPlan' : 'billingReview.confirm')}\n      </Button>\n      {syncPending && <Button className=\"w-full whitespace-normal\" variant=\"secondary\" loading={pending} onClick={onRefresh}>{tr('billingReview.refreshStatus')}</Button>}\n      <Link href=\"/dashboard/billing?view=manage\" className=\"block text-center text-sm underline underline-offset-2\">{tr('billingReview.dismiss')}</Link>\n    </section>\n  );"
+  },
+  {
+   "id": "CONTROL-FB1F3141A969",
+   "desc": "Link at line 81",
+   "then": "      </Button>\n      {syncPending && <Button className=\"w-full whitespace-normal\" variant=\"secondary\" loading={pending} onClick={onRefresh}>{tr('billingReview.refreshStatus')}</Button>}\n      <Link href=\"/dashboard/billing?view=manage\" className=\"block text-center text-sm underline underline-offset-2\">{tr('billingReview.dismiss')}</Link>\n    </section>\n  );\n}"
+  }
+ ]
+}

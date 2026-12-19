@@ -1,0 +1,135 @@
+{
+ "close": [
+  [
+   "CONTROL-67FC6FFD47E6",
+   "tests/the-homepage-outcome-rail-deep-links-six-family-outcomes-into-their-features-cards.test.ts"
+  ],
+  [
+   "CONTROL-4ABF4020D3B8",
+   "tests/the-homepage-outcome-rail-deep-links-six-family-outcomes-into-their-features-cards.test.ts"
+  ],
+  [
+   "CONTROL-629232FF9EAD",
+   "tests/the-homepage-outcome-rail-deep-links-six-family-outcomes-into-their-features-cards.test.ts"
+  ],
+  [
+   "CONTROL-DF7E61153736",
+   "tests/the-graph-completeness-card-scores-what-bubaly-knows-and-links-each-gap-to-the-page-that-fills-it.test.ts"
+  ],
+  [
+   "CONTROL-6DFE662D3060",
+   "tests/the-graph-completeness-card-scores-what-bubaly-knows-and-links-each-gap-to-the-page-that-fills-it.test.ts"
+  ],
+  [
+   "CONTROL-30DC91A16CF2",
+   "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts"
+  ],
+  [
+   "CONTROL-DB04DD9CB130",
+   "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts"
+  ],
+  [
+   "CONTROL-F00E0481B0B6",
+   "tests/the-vacation-reports-page-totals-every-trip-and-links-each-to-its-budget.test.ts"
+  ],
+  [
+   "CONTROL-AE2F8D1EECFE",
+   "tests/the-vacation-reports-page-totals-every-trip-and-links-each-to-its-budget.test.ts"
+  ],
+  [
+   "CONTROL-AE10930C7CDC",
+   "tests/the-social-posts-list-links-each-post-to-its-detail-and-tabs-between-post-states.test.ts"
+  ],
+  [
+   "CONTROL-74ADC5EA0AC0",
+   "tests/the-social-posts-list-links-each-post-to-its-detail-and-tabs-between-post-states.test.ts"
+  ],
+  [
+   "CONTROL-B1D7553417BD",
+   "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts"
+  ],
+  [
+   "CONTROL-BE3CFDF5812E",
+   "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts"
+  ],
+  [
+   "CONTROL-C1753A0DCC1B",
+   "tests/the-toast-stack-shows-notices-with-an-optional-action-and-a-dismiss-button.test.ts"
+  ],
+  [
+   "CONTROL-09234B201C13",
+   "tests/the-toast-stack-shows-notices-with-an-optional-action-and-a-dismiss-button.test.ts"
+  ],
+  [
+   "CONTROL-573501FB9C27",
+   "tests/the-handled-today-tile-lists-what-bubaly-finished-today-and-offers-a-retry-when-it-could-not-read.test.ts"
+  ],
+  [
+   "CONTROL-0DF421A58843",
+   "tests/the-handled-today-tile-lists-what-bubaly-finished-today-and-offers-a-retry-when-it-could-not-read.test.ts"
+  ],
+  [
+   "CONTROL-5786845C3121",
+   "tests/the-root-error-page-offers-a-retry-and-a-full-reload-when-the-root-layout-itself-fails.test.ts"
+  ],
+  [
+   "CONTROL-AE6FCECBA6B5",
+   "tests/the-root-error-page-offers-a-retry-and-a-full-reload-when-the-root-layout-itself-fails.test.ts"
+  ],
+  [
+   "CONTROL-B490DF5B47B7",
+   "tests/the-shared-modal-closes-from-its-backdrop-and-its-named-close-button.test.ts"
+  ],
+  [
+   "CONTROL-B30EAF9E077A",
+   "tests/the-shared-modal-closes-from-its-backdrop-and-its-named-close-button.test.ts"
+  ],
+  [
+   "CONTROL-F8EC0212971E",
+   "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts"
+  ]
+ ],
+ "hold": [],
+ "defects": [
+  [
+   "CONTROL-6AF405BB1374",
+   {
+    "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+    "status": "defect",
+    "note": "Covered (line 38 now): pre-opens tab in gesture, calls adminGetDocumentUrlAction(documentId, storagePath), both buttons disabled while pending, tab navigated to signed URL; refusal closes tab and toasts the server reason; blocked pre-open falls back to same-tab. Defect: an action that throws leaves busy set (both row buttons disabled forever), leaves the blank tab open, and shows no error."
+   }
+  ],
+  [
+   "CONTROL-4ECB82ADE868",
+   {
+    "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+    "status": "defect",
+    "note": "Covered (line 41 now): translated confirm asked first, adminDeleteDocumentAction(documentId, storagePath), both buttons disabled while pending, 'Document deleted' toast and router.refresh (server-rendered table); No cancels; refusal toasts reason without refresh. Defect: an action that throws leaves both row buttons disabled forever with no error shown."
+   }
+  ],
+  [
+   "CONTROL-D85CAAC0666C",
+   {
+    "test": "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts",
+    "status": "defect",
+    "note": "Now at line 107. Confirm, family-scoped delete, failure and zero-row toasts all correct; but after a successful disconnect the card keeps showing Connected with a Disconnect button (family_connections is not in the realtime publication and the handler never refreshes)."
+   }
+  ],
+  [
+   "CONTROL-EB39FA1737BA",
+   {
+    "test": "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts",
+    "status": "defect",
+    "note": "Prompt button (current line 114): type=button, accessible name is the translated prompt, aria-pressed and the chat panel follow the pressed prompt (covered). Defect: the click itself does not pause the rotation, contrary to the component's own contract, so a click that arrives without a hover or focus (voice control, switch access, a scripted click) is replaced by the next prompt within 4.2s."
+   }
+  ],
+  [
+   "CONTROL-14665134142E",
+   {
+    "test": "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts",
+    "status": "defect",
+    "note": "Links render with correct labels and hrefs, but are keyed by href alone; Bedtime's 'Routines' and 'Tomorrow's plan' both point to /dashboard/calendar, giving duplicate sibling React keys."
+   }
+  ]
+ ]
+}

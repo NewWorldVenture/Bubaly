@@ -1,0 +1,50 @@
+{
+ "file": "components/vacations/trip-budget.tsx",
+ "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D76BD56AC4D2",
+   "status": "covered",
+   "it": "CONTROL-D76BD56AC4D2 a failed read shows the error with a retry that re-reads the budgets and the expenses",
+   "note": "ErrorState now at line 75; retry clicked, both reads re-run, screen heals."
+  },
+  {
+   "id": "CONTROL-FDDEED32EF7A",
+   "status": "defect",
+   "it": "CONTROL-FDDEED32EF7A saves a typed amount on Enter, updates the existing plan, and shows it at once",
+   "note": "Input now at line 106 (aria-label Planned, type number). Enter save, blur save (insert path), failure and RLS zero-row paths all covered and pass. Defect: Enter then leaving the field before the reply saves twice (duplicate insert -> 23505 error toast after the success toast); opening and leaving without a change writes a row and toasts 'Budget updated'."
+  },
+  {
+   "id": "CONTROL-1903EC17A380",
+   "status": "defect",
+   "it": "CONTROL-1903EC17A380 a category's spent/planned button opens the planned-amount field filled with the current plan",
+   "note": "Button now at line 109; opens the field with the current plan ('500', or empty when none). Minor a11y defect: its accessible name is only '$120 / $500 ✎' - it names neither the category nor the action, so the nine buttons are indistinguishable to a screen reader. Not fixed (minor a11y)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Planned-amount field saves twice when Enter is followed by leaving the field before the save answers; for a category with no plan the second insert hits UNIQUE (vacation_id, category) and the user gets a duplicate-key error toast right after 'Budget updated'.",
+   "evidence": "components/vacations/trip-budget.tsx:106 onBlur and onKeyDown both call savePlanned(cat.value); savePlanned (line 57) has no in-flight guard and setEditing(null) runs only after the await (line 71), so the same input's onBlur still fires a second write."
+  },
+  {
+   "summary": "Opening a category's planned amount and leaving it unchanged writes to the database and toasts 'Budget updated' (a 0-cent row is inserted for a category with no plan).",
+   "evidence": "components/vacations/trip-budget.tsx:57-72 savePlanned always writes; nothing compares the draft with the current planned_cents."
+  },
+  {
+   "summary": "The category amount button's accessible name is only the amounts ('$0 / $0 ✎'), naming neither the category nor that it edits the plan.",
+   "evidence": "components/vacations/trip-budget.tsx:109-111 has no aria-label; eight categories without a plan all read '$0 / $0 ✎'."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Planned-amount field saved twice when Enter was followed by leaving the field before the save answered (duplicate insert error after 'Budget updated').",
+   "commit": "7da73f928"
+  },
+  {
+   "summary": "Opening a category's planned amount and leaving it unchanged wrote a row and toasted 'Budget updated'.",
+   "commit": "7da73f928"
+  }
+ ]
+}

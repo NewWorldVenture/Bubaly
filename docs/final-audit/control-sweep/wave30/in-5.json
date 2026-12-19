@@ -1,0 +1,10 @@
+{
+ "file": "components/metrics/signal-precision-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7546ACB46DF9",
+   "desc": "a at line 19",
+   "then": "        <div role=\"alert\" className=\"mt-3 text-sm text-danger\">\n          <p>{t('signalPrecision.unavailable')}</p>\n          <a href={retryHref} className=\"mt-2 inline-block font-medium underline\">{t('signalPrecision.retry')}</a>\n        </div>\n      ) : result.data.precision === null ? (\n        <p className=\"mt-3 text-sm text-muted\">{t('signalPrecision.noDecisions')}</p>"
+  }
+ ]
+}

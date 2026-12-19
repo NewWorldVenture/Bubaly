@@ -1,0 +1,40 @@
+{
+ "file": "components/ui/phone-input.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AB4C3496AED7",
+   "desc": "input at line 100",
+   "then": "    <div className={cn('relative', className)}>\n      {/* Hidden inputs so the form's onSubmit can read these values */}\n      <input type=\"hidden\" name=\"phone\" value={e164} />\n      <input type=\"hidden\" name=\"dialCode\" value={country.dialCode} />\n      <input type=\"hidden\" name=\"countryCode\" value={country.code} />\n"
+  },
+  {
+   "id": "CONTROL-439159E5CC37",
+   "desc": "input at line 101",
+   "then": "      {/* Hidden inputs so the form's onSubmit can read these values */}\n      <input type=\"hidden\" name=\"phone\" value={e164} />\n      <input type=\"hidden\" name=\"dialCode\" value={country.dialCode} />\n      <input type=\"hidden\" name=\"countryCode\" value={country.code} />\n\n      {/* Unified input wrapper \u2014 handles the shared focus ring */}"
+  },
+  {
+   "id": "CONTROL-D9B6FCE7960A",
+   "desc": "input at line 102",
+   "then": "      <input type=\"hidden\" name=\"phone\" value={e164} />\n      <input type=\"hidden\" name=\"dialCode\" value={country.dialCode} />\n      <input type=\"hidden\" name=\"countryCode\" value={country.code} />\n\n      {/* Unified input wrapper \u2014 handles the shared focus ring */}\n      <div className=\"flex h-11 overflow-hidden rounded-xl border border-border bg-surface/60 transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30\">"
+  },
+  {
+   "id": "CONTROL-E78F82AD067A",
+   "desc": "button at line 107",
+   "then": "      <div className=\"flex h-11 overflow-hidden rounded-xl border border-border bg-surface/60 transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30\">\n        {/* Dial-code picker button */}\n        <button\n          type=\"button\"\n          onClick={() => setOpen((o) => !o)}\n          aria-expanded={open}"
+  },
+  {
+   "id": "CONTROL-E49835E0A8D1",
+   "desc": "input at line 123",
+   "then": "\n        {/* Local number */}\n        <input\n          type=\"tel\"\n          inputMode=\"tel\"\n          value={localNumber}"
+  },
+  {
+   "id": "CONTROL-3A9E03B2A8F1",
+   "desc": "input at line 145",
+   "then": "          <div className=\"flex items-center gap-2 border-b border-border px-3 py-2.5\">\n            <Search className=\"h-3.5 w-3.5 shrink-0 text-muted\" />\n            <input\n              ref={searchRef}\n              type=\"text\"\n              placeholder={tr('phoneInput.searchCountryOrCode')}"
+  },
+  {
+   "id": "CONTROL-0CBCA2A7311D",
+   "desc": "button at line 161",
+   "then": "              return (\n                <li key={c.code}>\n                  <button\n                    type=\"button\"\n                    role=\"option\"\n                    aria-selected={active}"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "component": "components/auth/sign-out-button.tsx",
+  "test": "tests/the-sign-out-button-asks-before-ending-the-session-and-sends-the-member-to-login.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-01E465DF5F4A",
+    "it": "CONTROL-01E465DF5F4A the Sign out trigger is a named plain button that opens the confirmation sheet without signing out",
+    "note": "Trigger button (now line 26): asserts type=button, className passthrough, accessible name 'Sign out', click opens the dialog titled Sign out with its description, no sign-out yet. A second it covers custom children labels."
+   },
+   {
+    "id": "CONTROL-8497005958E8",
+    "it": "CONTROL-8497005958E8 the sheet\u2019s own close (Escape, backdrop, X) dismisses it and keeps the session",
+    "note": "Modal (now line 30): invokes the Modal's own onClose, asserts the dialog is gone and no sign-out/navigation happened."
+   },
+   {
+    "id": "CONTROL-0BA69F2FF4D0",
+    "it": "CONTROL-0BA69F2FF4D0 CONTROL-84BB9724A095 the sheet\u2019s Sign out submits the form, ends this session and goes to the login page",
+    "note": "The inline form moved into the shared SignOutForm (components/auth/sign-out-form.tsx, rendered at sign-out-button.tsx line 36). Asserts action=/auth/signout method=post, submit signs out with the captured intent, router.replace('/login') + refresh, aria-busy and no double submit. Failure paths (session-changed with review, unavailable) covered in two further its."
+   },
+   {
+    "id": "CONTROL-B875FDA0F066",
+    "it": "CONTROL-B875FDA0F066 Cancel closes the sheet without signing out",
+    "note": "Cancel (now line 38): type=button, enabled, click closes the sheet, no sign-out. Disabled-while-signing-out asserted in the submit it."
+   },
+   {
+    "id": "CONTROL-84BB9724A095",
+    "it": "CONTROL-0BA69F2FF4D0 CONTROL-84BB9724A095 the sheet\u2019s Sign out submits the form, ends this session and goes to the login page",
+    "note": "Confirm Button (now line 41): located inside the form by name, type=submit, enabled; after submit it is loading and disabled."
+   }
+  ]
+ },
+ {
+  "component": "components/home/diagnose-client.tsx",
+  "test": "tests/repair-help-sends-the-picked-item-and-symptom-for-an-ai-diagnosis-and-links-to-the-recommended-pro.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D74708D1CDFD",
+    "it": "CONTROL-D74708D1CDFD the Category picker sets the category sent when no item is picked",
+    "note": "Options listed, water_heater picked, screen shows it and request carries it."
+   },
+   {
+    "id": "CONTROL-7D4506D99287",
+    "it": "CONTROL-7D4506D99287 the What is happening box holds the symptom, and Diagnose stays off while it is blank",
+    "note": "Located by its label; blank and whitespace keep Diagnose disabled; typed text is sent."
+   },
+   {
+    "id": "CONTROL-76FAC6D29387",
+    "it": "CONTROL-76FAC6D29387 the Diagnose button is busy while asking, then shows the answer; a refusal or a network failure shows its message",
+    "note": "Pending disabled/loading state, answer shown, route error, fallback error and network error each shown."
+   },
+   {
+    "id": "CONTROL-183C7EE97B77",
+    "it": "CONTROL-183C7EE97B77 the Find a pro link opens the pros page filtered to the recommended trade",
+    "note": "href /dashboard/home/pros?trade=roofing; pros page reads ?trade as initialTrade. Link text suffix 'pro' is hard-coded English (minor)."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/photo-upload.tsx",
+  "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DE7503C7839A",
+    "it": "CONTROL-DE7503C7839A Add a photo opens the file picker, and is disabled while an upload runs",
+    "note": "Asserts type=button, the click opens the hidden input, and the button is disabled while a gated upload runs, then the preview replaces it. The pending label 'Uploading\u2026' is hard-coded English (minor, recorded)."
+   },
+   {
+    "id": "CONTROL-9FCD73291C05",
+    "it": "CONTROL-9FCD73291C05 the hidden file input uploads a picked image to the user\u2019s folder and shows it",
+    "note": "Also: 'CONTROL-9FCD73291C05 the file input refuses a non-image and an image over 10 MB, and says when the upload fails'."
+   },
+   {
+    "id": "CONTROL-1F72787D2865",
+    "it": "CONTROL-1F72787D2865 or paste a link swaps the button for a URL field",
+    "note": "Asserts type=button, the URL field appears and the link button goes."
+   }
+  ]
+ }
+]

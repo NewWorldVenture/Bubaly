@@ -1,0 +1,31 @@
+{
+  "file": "app/(app)/admin/marketing/lead-scores/lead-scores-client.tsx",
+  "test": "tests/the-lead-scores-page-recomputes-every-contacts-score-and-opens-a-lead-to-show-why-it-scored.test.ts",
+  "tests_passed": 5,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-F0856AEEBC8B",
+      "status": "covered",
+      "it": "CONTROL-F0856AEEBC8B Recompute reruns every score through the action, is disabled and spinning while it runs, and toasts how many it scored",
+      "note": "RecomputeButton (current line 16). Located by name as the only button; click calls recomputeLeadScoresAction with no args; while pending it is disabled, relabelled 'Recomputing…' and the icon spins; on success toasts 'Recomputed 42 lead scores' and re-enables. Singular toast and the refused-action error toast are covered by the two sibling its. The server re-render after revalidatePath is not observable in the harness."
+    },
+    {
+      "id": "CONTROL-B2B513F6D461",
+      "status": "covered",
+      "it": "CONTROL-B2B513F6D461 the lead row button opens the score breakdown with each factor and its points, and closes it again",
+      "note": "LeadRow toggle (current line 45). Click opens the breakdown (each factor label and +points, score bar at score%, sum note, chevron rotated); a second click closes it. Empty-factors message covered by a sibling it. Toggle has no aria-expanded (recorded as minor a11y)."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Minor i18n: hard-coded English in the client: the Recompute button label 'Recompute' / 'Recomputing…' and the row's 'no email' fallback bypass the translation catalogue.",
+      "evidence": "lead-scores-client.tsx line 24 `{pending ? 'Recomputing…' : 'Recompute'}` and line 54 `{email ?? 'no email'}`; every other string in the file uses t()."
+    },
+    {
+      "summary": "Minor a11y: the lead row's expand/collapse button does not expose its state (no aria-expanded / aria-controls), so screen readers cannot tell whether the breakdown is open.",
+      "evidence": "lead-scores-client.tsx line 45 `<button onClick={() => setOpen((v) => !v)} ...>` carries no aria-expanded; the open state is shown only by the chevron rotation."
+    }
+  ],
+  "fixed": []
+}

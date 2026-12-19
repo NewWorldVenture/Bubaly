@@ -1,0 +1,55 @@
+{
+ "file": "components/settings/ai-settings.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-674097E5D7F0",
+   "desc": "button at line 56",
+   "then": "    <div className=\"inline-flex rounded-lg border border-border p-0.5\" role=\"radiogroup\" aria-label={name} aria-describedby={describedBy}>\n      {LEVELS.map((level) => (\n        <button\n          key={level.value}\n          type=\"button\"\n          role=\"radio\""
+  },
+  {
+   "id": "CONTROL-B9C8EE00219A",
+   "desc": "Button at line 130",
+   "then": "            <p className=\"mt-1 text-sm text-muted\">{t('aiSettings.whatBubalyMayDoWithout')}</p>\n          </div>\n          <Button\n            variant={settings.enabled ? 'secondary' : 'primary'}\n            disabled={!canManage || saving === 'enabled'}\n            onClick={() => save('enabled', { enabled: !settings.enabled }, (prev) => ({ ...prev, enabled: !prev.enabled }))}"
+  },
+  {
+   "id": "CONTROL-0EF2E385FA1F",
+   "desc": "LevelPicker at line 151",
+   "then": "            <p id=\"default-behavior-hint\" className=\"text-sm text-muted\">{t('aiSettings.theLevelBubalyUsesWhereYou')}</p>\n          </div>\n          <LevelPicker\n            name=\"Default autonomy\"\n            describedBy=\"default-behavior-hint\"\n            value={settings.behavior}"
+  },
+  {
+   "id": "CONTROL-3753323A060A",
+   "desc": "LevelPicker at line 168",
+   "then": "              <p id={`ai-cat-${category.domain}`} className=\"text-sm text-muted\">{category.description}</p>\n            </div>\n            <LevelPicker\n              name={`${category.label} autonomy`}\n              describedBy={`ai-cat-${category.domain}`}\n              value={categoryLevel(category)}"
+  },
+  {
+   "id": "CONTROL-B983110C8045",
+   "desc": "Button at line 191",
+   "then": "            </p>\n          </div>\n          <Button\n            variant=\"secondary\"\n            aria-describedby=\"memory-hint\"\n            disabled={!canManage || saving === 'memory'}"
+  },
+  {
+   "id": "CONTROL-FC0694EE3634",
+   "desc": "label at line 209",
+   "then": "        <p id=\"quiet-hint\" className=\"mt-1 text-sm text-muted\">{t('aiSettings.bubalyHoldsNotificationsRaisedIn')}</p>\n        <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n          <label className=\"text-sm text-muted\" htmlFor=\"quiet-start\">{t('aiSettings.from')}</label>\n          <select\n            id=\"quiet-start\"\n            aria-describedby=\"quiet-hint\""
+  },
+  {
+   "id": "CONTROL-8DACAA286CDB",
+   "desc": "select at line 210",
+   "then": "        <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n          <label className=\"text-sm text-muted\" htmlFor=\"quiet-start\">{t('aiSettings.from')}</label>\n          <select\n            id=\"quiet-start\"\n            aria-describedby=\"quiet-hint\"\n            className=\"rounded-lg border border-border bg-surface px-2 py-1.5 text-sm\""
+  },
+  {
+   "id": "CONTROL-7E7CE4F83D2D",
+   "desc": "label at line 225",
+   "then": "            {HOURS.map((h) => <option key={h} value={h}>{hourLabel(h)}</option>)}\n          </select>\n          <label className=\"text-sm text-muted\" htmlFor=\"quiet-end\">until</label>\n          <select\n            id=\"quiet-end\"\n            aria-describedby=\"quiet-hint\""
+  },
+  {
+   "id": "CONTROL-4C8C9E9664F7",
+   "desc": "select at line 226",
+   "then": "          </select>\n          <label className=\"text-sm text-muted\" htmlFor=\"quiet-end\">until</label>\n          <select\n            id=\"quiet-end\"\n            aria-describedby=\"quiet-hint\"\n            className=\"rounded-lg border border-border bg-surface px-2 py-1.5 text-sm\""
+  },
+  {
+   "id": "CONTROL-1ABCF12B4005",
+   "desc": "Button at line 242",
+   "then": "          </select>\n          {settings.quietHours && (\n            <Button\n              variant=\"secondary\"\n              disabled={!canManage || saving === 'quietHours'}\n              onClick={() => save('quietHours', { quietHours: null }, (prev) => ({ ...prev, quietHours: null }))}"
+  }
+ ]
+}

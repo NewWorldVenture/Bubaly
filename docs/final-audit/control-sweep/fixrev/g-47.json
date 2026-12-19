@@ -1,0 +1,52 @@
+[
+ {
+  "file": "components/modules/notes-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D1230093440D",
+    "file": "components/modules/notes-module.tsx",
+    "control": "input at line 158",
+    "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+    "defect": "Filtering works and is asserted. Defect: when the search (or the Pinned tab) matches nothing, the board says \"No notes yet\" and invites the family to create notes, although it has notes. Also minor: the input has only a placeholder, no accessible label."
+   },
+   {
+    "id": "CONTROL-62FBA64947CE",
+    "file": "components/modules/notes-module.tsx",
+    "control": "button at line 430",
+    "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+    "defect": "The swatch names and aria-pressed are asserted. Defect: the picked colour is never sent to saveNoteAction and never shown on a card (public.notes has no color column; documented in the source and docs/SPEC_GAP_LEDGER.md section 7). Needs a migration, so not fixed here."
+   },
+   {
+    "id": "CONTROL-035C6C54934B",
+    "file": "components/modules/notes-module.tsx",
+    "control": "button at line 455",
+    "test": "tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts",
+    "defect": "Request, pending state, result and the server-refusal toast are asserted. Defect: a non-JSON reply (a platform 502/504 page) makes res.json() throw and the family is shown the JSON parser message. Labels \"AI Assist\"/\"Thinking\u2026\" and the two toasts are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/notifications-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C5A7319107A0",
+    "file": "components/modules/notifications-module.tsx",
+    "control": "Button at line 150",
+    "test": "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts",
+    "defect": "Works: POST to /api/notifications/generate, disabled while running, toast, list re-read. Also driven by the refused/network-error it. Defect: its success toasts and the 'Could not scan.' fallback are hard-coded English (not fixed: pure i18n)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/outcomes-launcher.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-421B30E9C497",
+    "file": "components/modules/outcomes-launcher.tsx",
+    "control": "Button at line 141",
+    "test": "tests/the-outcomes-launcher-picks-a-goal-shows-its-steps-and-hands-it-to-bubaly.test.ts",
+    "defect": "Covered for the single-launch path (POST body text/context/idempotency key, disabled+loading while filing, result line). Defect: one shared launch state for all outcomes, so a second outcome's in-flight launch is overwritten when the first one answers (button re-enabled mid-flight, duplicate request possible, first outcome's result lost later)."
+   }
+  ]
+ }
+]

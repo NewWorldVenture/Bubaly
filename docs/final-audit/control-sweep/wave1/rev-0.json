@@ -1,0 +1,839 @@
+[
+ {
+  "component": "components/wallet/wallet-hub.tsx",
+  "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C91DD4496281",
+    "it": "CONTROL-C91DD4496281 the retry on a failed wallet read re-reads the accounts and the transactions and shows the wallet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8F4D5C2DE79D",
+    "it": "CONTROL-8F4D5C2DE79D CONTROL-00472A014D64 the Add to Wallet button opens a menu whose five items each open their own add form and close the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FB3FA4522DB8",
+    "it": "CONTROL-FB3FA4522DB8 a click outside the Add to Wallet menu, or Escape, closes it without opening a form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-00472A014D64",
+    "it": "CONTROL-8F4D5C2DE79D CONTROL-00472A014D64 the Add to Wallet button opens a menu whose five items each open their own add form and close the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C4F954944FD3",
+    "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-95CA0E8DDFFD",
+    "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3F267AAECD8B",
+    "it": "CONTROL-3F267AAECD8B a click outside the More menu, or Escape, closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8ECAD02C94D2",
+    "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1A1B86C8508B",
+    "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-551B65A897B8",
+    "it": "CONTROL-551B65A897B8 View Full Summary switches to the Transactions tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-369E0310689C",
+    "it": "CONTROL-369E0310689C each tab button shows its own panel and marks itself active",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C9C768F181E3",
+    "it": "CONTROL-C9C768F181E3 the Add on the bank-accounts panel opens the Add Account form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-20859B3AAA9B",
+    "it": "CONTROL-20859B3AAA9B with no accounts yet, the Add Account button in the empty panel opens the Add Account form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-32D5F131E22B",
+    "it": "CONTROL-32D5F131E22B CONTROL-4F74B3B2A15C removing an account asks first, deletes that account, says Removed and re-reads the accounts",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-457EFE84916F",
+    "it": "CONTROL-457EFE84916F View All on Recent Transactions switches to the Transactions tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC02B5D3D0DD",
+    "it": "CONTROL-EC02B5D3D0DD CONTROL-94B33F373B1B removing a recent transaction deletes that transaction and re-reads the transactions",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6AC24381C5C7",
+    "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F4A647BDBCBF",
+    "it": "CONTROL-F4A647BDBCBF CONTROL-A5995E2E9EB8 with no cards, the empty Cards panel offers Add Card, which opens the card form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-41D556BE1FAD",
+    "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DC32E9E209B4",
+    "it": "CONTROL-DC32E9E209B4 CONTROL-43CF758A5DD0 on the Passes tab, Add Pass opens its form and a pass's Remove deletes that pass and re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2EF1F8333BC9",
+    "it": "CONTROL-2EF1F8333BC9 with no passes, the empty Passes panel offers Add Pass, which opens the pass form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-43CF758A5DD0",
+    "it": "CONTROL-DC32E9E209B4 CONTROL-43CF758A5DD0 on the Passes tab, Add Pass opens its form and a pass's Remove deletes that pass and re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0BD474B8E9A7",
+    "it": "CONTROL-0BD474B8E9A7 CONTROL-D526D00A6844 on the Rewards tab, Add Program opens its form and a program's Remove deletes that program and re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-569A5D53B041",
+    "it": "CONTROL-569A5D53B041 with no rewards, the empty Rewards panel offers Add Program, which opens the reward form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D526D00A6844",
+    "it": "CONTROL-0BD474B8E9A7 CONTROL-D526D00A6844 on the Rewards tab, Add Program opens its form and a program's Remove deletes that program and re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9C5E055D1111",
+    "it": "CONTROL-9C5E055D1111 typing in the transactions search narrows the list by name, merchant or category, and says when nothing matches",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BB9B1984E56E",
+    "it": "CONTROL-BB9B1984E56E removing a transaction on the Transactions tab deletes that transaction and re-reads the transactions",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-688428BC46D9",
+    "it": "CONTROL-688428BC46D9 the Documents tab links to the family Files vault",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DF4CBA05D5F7",
+    "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1B51B4EFA328",
+    "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D628C8E76F20",
+    "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-455A08423305",
+    "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E5F4FF20E435",
+    "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-23D29AF9093E",
+    "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4AF7433E3049",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1C07D7652350",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C648DC21D044",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BB29EC191489",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1C0825CA644D",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4F74B3B2A15C",
+    "it": "CONTROL-32D5F131E22B CONTROL-4F74B3B2A15C removing an account asks first, deletes that account, says Removed and re-reads the accounts",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EF9C1EF51DC2",
+    "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-94B33F373B1B",
+    "it": "CONTROL-EC02B5D3D0DD CONTROL-94B33F373B1B removing a recent transaction deletes that transaction and re-reads the transactions",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC3ADD3BE3D1",
+    "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-910E374D760E",
+    "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E0409E1FA615",
+    "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A5995E2E9EB8",
+    "it": "CONTROL-F4A647BDBCBF CONTROL-A5995E2E9EB8 with no cards, the empty Cards panel offers Add Card, which opens the card form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0B4ADF1FA477",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-834769F6542D",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": "form submitted through its onSubmit with the typed values"
+   },
+   {
+    "id": "CONTROL-51275A60CDB8",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-65CAFA4DF0E1",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-22CBF446EADA",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-59AD439CB2BB",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9C016D4C4A32",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C3E853C44B6F",
+    "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-09D6EC94B867",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B50C244EBB0D",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": "form submitted through its onSubmit with the typed values"
+   },
+   {
+    "id": "CONTROL-37E2A8FA2B95",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6A8365B77641",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B2D475ACE7F1",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6B214FD0C0EF",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-988C8FEBB11A",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-82709555AEA6",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A72DE6DAC3AA",
+    "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-732D43A550B7",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DCB8F5FA8D71",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": "form submitted through its onSubmit with the typed values"
+   },
+   {
+    "id": "CONTROL-7D45524C3179",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5548D4AD0BCA",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9EF01B10AD6C",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2802FEE3F4C1",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B80BAD129B33",
+    "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3A3CF8ED6D97",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D45A96104A5C",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": "form submitted through its onSubmit with the typed values"
+   },
+   {
+    "id": "CONTROL-C22B56539250",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3B1D99C81DF2",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A149BDF2FC85",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EF1BA69E7A8E",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E91A134690C2",
+    "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4C0BEB84190B",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2897FBC34B1F",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": "form submitted through its onSubmit with the typed values"
+   },
+   {
+    "id": "CONTROL-5ADFBABC091C",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-03ED03B32AF1",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-378601726985",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D6085EC45D70",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4D562502D97A",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F2584CE49F14",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0E053B839EEA",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-45FC166FB8F5",
+    "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7DEA6D5CB939",
+    "it": "CONTROL-7DEA6D5CB939 Cancel closes the add form without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8615A073C76B",
+    "it": "CONTROL-8615A073C76B the Add button is the form's submit, shows it is saving while the save runs, and a refused save keeps the form open and says why",
+    "note": "submit button: disabled/loading state asserted; submission driven via form onSubmit"
+   }
+  ]
+ },
+ {
+  "component": "components/modules/billing-module.tsx",
+  "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-3EEDCE9496CF",
+    "it": "CONTROL-3EEDCE9496CF CONTROL-9941D3D82CA2 a tier button posts its plan to change-plan, confirms it and re-reads the subscription; the current plan is named and disabled",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9F23E6F916BB",
+    "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9CFAEE583A05",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5D25AC77DAB2",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-80CA8F37E856",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9B82C88038E0",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D986A4490304",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AC4A74229742",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-50B8BF35CDCF",
+    "it": "CONTROL-9CFAEE583A05 CONTROL-5D25AC77DAB2 CONTROL-80CA8F37E856 CONTROL-9B82C88038E0 CONTROL-D986A4490304 CONTROL-AC4A74229742 CONTROL-50B8BF35CDCF the account form saves the account with every field the family typed and shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-40DC5E9DD35B",
+    "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-27D6D3F33A4E",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3DDAB8395776",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7937A8155A19",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1EE2AEFF4A5F",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D2207A99107C",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0A87F07FAA59",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-86619C0D1140",
+    "it": "CONTROL-27D6D3F33A4E CONTROL-3DDAB8395776 CONTROL-7937A8155A19 CONTROL-1EE2AEFF4A5F CONTROL-D2207A99107C CONTROL-0A87F07FAA59 CONTROL-86619C0D1140 CONTROL-18BC73BEC7D7 the transaction form sends name, unsigned amount, type, category, date and account to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-149E14090D5D",
+    "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C89CE736EB3D",
+    "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C61EB46279A4",
+    "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1F1F653663DB",
+    "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D9506AB25B86",
+    "it": "CONTROL-C89CE736EB3D CONTROL-C61EB46279A4 CONTROL-1F1F653663DB CONTROL-D9506AB25B86 CONTROL-65B8F3104283 the budget form sets the chosen category, amount and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-27BDDE5226FE",
+    "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6B82EB2E52D",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B6B31CE0A7D9",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8E2DC6A3B7F9",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-49C18E1DA2C4",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": "Due date input now also sets the anchor day (line 516)."
+   },
+   {
+    "id": "CONTROL-D18E93DDC3A0",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8B49987D7E50",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0BC15F716F26",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BEC9CD8126A7",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7B755492449E",
+    "it": "CONTROL-A6B82EB2E52D CONTROL-B6B31CE0A7D9 CONTROL-8E2DC6A3B7F9 CONTROL-49C18E1DA2C4 CONTROL-D18E93DDC3A0 CONTROL-8B49987D7E50 CONTROL-0BC15F716F26 CONTROL-BEC9CD8126A7 CONTROL-7B755492449E the bill form saves a recurring bill with its cadence and day of month",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-535E53F2E4E7",
+    "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-38BECCEF0414",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1A7E3442B4A9",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9C9B8650696A",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C70953EABB2B",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-43AE65B30D18",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0158F5A24D4E",
+    "it": "CONTROL-38BECCEF0414 CONTROL-1A7E3442B4A9 CONTROL-9C9B8650696A CONTROL-C70953EABB2B CONTROL-43AE65B30D18 CONTROL-0158F5A24D4E CONTROL-4DABC031AB39 the goal form sends name, emoji, target, saved so far and target date to the server action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-00AF9D98BD0C",
+    "it": "CONTROL-00AF9D98BD0C a failed read shows its error, and Try again re-reads every list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0AAF3017D095",
+    "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+    "note": "Now setTab('reports') at line 1178."
+   },
+   {
+    "id": "CONTROL-F5274435DA2E",
+    "it": "CONTROL-F5274435DA2E Set a monthly budget opens the budgets tab when there is no budget",
+    "note": "line 1256"
+   },
+   {
+    "id": "CONTROL-DA6F0EEB3902",
+    "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+    "note": "line 1265"
+   },
+   {
+    "id": "CONTROL-69E31E186F21",
+    "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+    "note": "line 1302"
+   },
+   {
+    "id": "CONTROL-F992EC860890",
+    "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+    "note": "line 1387"
+   },
+   {
+    "id": "CONTROL-23A5E82017DB",
+    "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6CF148A5A567",
+    "it": "CONTROL-6CF148A5A567 a transaction's Delete asks first, removes it through the server action and reports a lost request",
+    "note": "Now has aria-label Delete (line 1440)."
+   },
+   {
+    "id": "CONTROL-927EA1F838F9",
+    "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3BE17F5DCAB0",
+    "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B9A8D5723481",
+    "it": "CONTROL-B9A8D5723481 a budget's Delete asks first and removes it through the server action",
+    "note": "line 1476"
+   },
+   {
+    "id": "CONTROL-7A84B3F70B5D",
+    "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+    "note": "Now openBillForm, managers only (line 1499)."
+   },
+   {
+    "id": "CONTROL-FFB3AA248A2B",
+    "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+    "note": "line 1503"
+   },
+   {
+    "id": "CONTROL-B504B813CC70",
+    "it": "CONTROL-B504B813CC70 Mark paid marks a one-off bill paid in the database",
+    "note": "Now markBillPaid(b) (line 1526)."
+   },
+   {
+    "id": "CONTROL-E24541AF78D6",
+    "it": "CONTROL-E24541AF78D6 a bill's Delete asks first, then removes it",
+    "note": "line 1530"
+   },
+   {
+    "id": "CONTROL-1DF9F1D8ECA9",
+    "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4D075E920602",
+    "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5FC9DC614D3B",
+    "it": "CONTROL-5FC9DC614D3B a goal's Delete asks first and removes it through the server action",
+    "note": "line 1564"
+   },
+   {
+    "id": "CONTROL-229762A5B1E6",
+    "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6C7EB69ACD42",
+    "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+    "note": "Now openAccount, managers only (line 1780)."
+   },
+   {
+    "id": "CONTROL-3F8B0C00346C",
+    "it": "CONTROL-3F8B0C00346C each tab button opens its tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1F4D5BC5A7C3",
+    "it": "CONTROL-1F4D5BC5A7C3 a failed subscription read says so, and Try again re-reads it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A3A4DC5EAC9B",
+    "it": "CONTROL-A3A4DC5EAC9B Payment & invoices opens the billing portal, and says so when it cannot",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-118B90E147D7",
+    "it": "CONTROL-118B90E147D7 Resume plan undoes a scheduled cancel and re-reads the subscription",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9941D3D82CA2",
+    "it": "CONTROL-3EEDCE9496CF CONTROL-9941D3D82CA2 a tier button posts its plan to change-plan, confirms it and re-reads the subscription; the current plan is named and disabled",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1986DD0AC3A1",
+    "it": "CONTROL-1986DD0AC3A1 a plan chosen on the pricing page is reviewed, and only its Confirm button pays for it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C309D50062BA",
+    "it": "CONTROL-C309D50062BA an unreadable plan choice says so and links back to pricing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A087FEE3A07A",
+    "it": "CONTROL-A087FEE3A07A Cancel & downgrade to Free schedules the cancel for a paying family",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-80BD1324BD0B",
+    "it": "CONTROL-80BD1324BD0B an account's Delete asks first, then removes it from the household",
+    "note": "line 1827"
+   },
+   {
+    "id": "CONTROL-FCC1FC1B5671",
+    "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+    "note": "line 1841"
+   },
+   {
+    "id": "CONTROL-5C3160C01C9E",
+    "it": "CONTROL-0AAF3017D095 CONTROL-DA6F0EEB3902 CONTROL-69E31E186F21 CONTROL-F992EC860890 CONTROL-5C3160C01C9E the overview and sidebar links open the full report, transactions, bills and savings goals tabs",
+    "note": "line 1850"
+   },
+   {
+    "id": "CONTROL-5F5EAC1D5277",
+    "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D81D32DC69E4",
+    "it": "CONTROL-6C7EB69ACD42 CONTROL-FCC1FC1B5671 CONTROL-9F23E6F916BB CONTROL-D81D32DC69E4 Link Account and Add Account open the account form, and closing it closes it",
+    "note": "line 1885"
+   },
+   {
+    "id": "CONTROL-CED9F1364B1F",
+    "it": "CONTROL-229762A5B1E6 CONTROL-6DCA69D7CDB2 CONTROL-23A5E82017DB CONTROL-40DC5E9DD35B CONTROL-CED9F1364B1F every Add Transaction button opens the transaction form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A6DD0C70F963",
+    "it": "CONTROL-927EA1F838F9 CONTROL-3BE17F5DCAB0 CONTROL-149E14090D5D CONTROL-A6DD0C70F963 both Add Budget buttons open the budget form, and closing it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-094C5C8B91F0",
+    "it": "CONTROL-7A84B3F70B5D CONTROL-FFB3AA248A2B CONTROL-27BDDE5226FE CONTROL-094C5C8B91F0 both Add Bill buttons open the bill form for a parent or adult, and closing it closes it",
+    "note": "line 1888"
+   },
+   {
+    "id": "CONTROL-631AE440E484",
+    "it": "CONTROL-1DF9F1D8ECA9 CONTROL-4D075E920602 CONTROL-5F5EAC1D5277 CONTROL-535E53F2E4E7 CONTROL-631AE440E484 every Add Goal button opens the goal form, and closing it closes it",
+    "note": ""
+   }
+  ]
+ }
+]

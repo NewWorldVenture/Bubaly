@@ -1,0 +1,260 @@
+{
+ "file": "components/modules/family-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D464CA682485",
+   "desc": "ErrorState at line 175",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (loadError) return <ErrorState message={loadError} onRetry={() => { setLoading(true); void load(); }} />;\n\n  const famName = family?.name ?? 'Your Family';\n  const location = shortLocation(family?.address ?? null);"
+  },
+  {
+   "id": "CONTROL-5AE7593F8273",
+   "desc": "Button at line 203",
+   "then": "          action={\n            <div className=\"flex flex-wrap items-center gap-2\">\n              {canManage && <Button onClick={() => { setEditMember(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('family.addMember')}</Button>}\n              <Button variant=\"secondary\" onClick={() => setInviteOpen(true)}><UserPlus className=\"h-4 w-4\" /> {t('family.inviteFamily')}</Button>\n            </div>\n          }"
+  },
+  {
+   "id": "CONTROL-7B61693E3397",
+   "desc": "Button at line 204",
+   "then": "            <div className=\"flex flex-wrap items-center gap-2\">\n              {canManage && <Button onClick={() => { setEditMember(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('family.addMember')}</Button>}\n              <Button variant=\"secondary\" onClick={() => setInviteOpen(true)}><UserPlus className=\"h-4 w-4\" /> {t('family.inviteFamily')}</Button>\n            </div>\n          }\n        />"
+  },
+  {
+   "id": "CONTROL-E429F4A67DE9",
+   "desc": "button at line 226",
+   "then": "            </div>\n            {canManage && (\n              <button onClick={() => setEditOpen(true)} className=\"flex items-center gap-1 text-sm font-semibold text-brand-text hover:underline\">\n                <Edit3 className=\"h-3.5 w-3.5\" /> {t('family.editFamilyProfile')}\n              </button>\n            )}"
+  },
+  {
+   "id": "CONTROL-05703FFE79AE",
+   "desc": "button at line 256",
+   "then": "                    {canManage && (\n                      <div className=\"absolute right-1.5 top-1.5\">\n                        <button onClick={() => setMenuId(menuId === m.id ? null : m.id)} aria-label={`Manage ${m.display_name}`} className=\"grid h-6 w-6 place-items-center rounded-lg text-muted/60 opacity-0 transition hover:bg-elevated group-hover:opacity-100\">\n                          <MoreHorizontal className=\"h-4 w-4\" />\n                        </button>\n                        {menuId === m.id && ("
+  },
+  {
+   "id": "CONTROL-2EC1F9785B8E",
+   "desc": "button at line 261",
+   "then": "                        {menuId === m.id && (\n                          <>\n                            <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden tabIndex={-1} onClick={() => setMenuId(null)} />\n                            <div className=\"absolute right-0 z-20 mt-1 w-32 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                              <button onClick={() => { setMenuId(null); setEditMember(m); setAddOpen(true); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Edit3 className=\"h-3.5 w-3.5\" /> {t('family.edit')}</button>\n                              <button onClick={() => { setMenuId(null); setRemoveMember(m); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('family.remove')}</button>"
+  },
+  {
+   "id": "CONTROL-71BBEEB796C7",
+   "desc": "button at line 263",
+   "then": "                            <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden tabIndex={-1} onClick={() => setMenuId(null)} />\n                            <div className=\"absolute right-0 z-20 mt-1 w-32 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                              <button onClick={() => { setMenuId(null); setEditMember(m); setAddOpen(true); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Edit3 className=\"h-3.5 w-3.5\" /> {t('family.edit')}</button>\n                              <button onClick={() => { setMenuId(null); setRemoveMember(m); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('family.remove')}</button>\n                            </div>\n                          </>"
+  },
+  {
+   "id": "CONTROL-1292EDB821A6",
+   "desc": "button at line 264",
+   "then": "                            <div className=\"absolute right-0 z-20 mt-1 w-32 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                              <button onClick={() => { setMenuId(null); setEditMember(m); setAddOpen(true); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Edit3 className=\"h-3.5 w-3.5\" /> {t('family.edit')}</button>\n                              <button onClick={() => { setMenuId(null); setRemoveMember(m); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('family.remove')}</button>\n                            </div>\n                          </>\n                        )}"
+  },
+  {
+   "id": "CONTROL-9B9005CDE107",
+   "desc": "button at line 284",
+   "then": "          )}\n          {activeMembers.length > 12 && (\n            <button onClick={() => setShowAllMembers((v) => !v)} className=\"mt-3 w-full text-center text-sm font-semibold text-brand-text hover:underline\">\n              {showAllMembers ? 'Show fewer' : `View all ${activeMembers.length} members`}\n            </button>\n          )}"
+  },
+  {
+   "id": "CONTROL-24C7EA92E552",
+   "desc": "button at line 289",
+   "then": "          )}\n          {canManage && (\n            <button onClick={() => { setEditMember(null); setAddOpen(true); }} className=\"mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border py-3 text-sm font-semibold text-muted transition hover:border-brand/50 hover:text-fg\">\n              <Plus className=\"h-4 w-4\" /> {t('family.addMember')}\n            </button>\n          )}"
+  },
+  {
+   "id": "CONTROL-E0AA949A7AFD",
+   "desc": "Link at line 300",
+   "then": "            <div className=\"mb-4 flex items-center justify-between\">\n              <h2 className=\"font-semibold\">{t('family.familyCalendar')}</h2>\n              <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('family.viewCalendar')}</Link>\n            </div>\n            {events.length === 0 ? (\n              <p className=\"py-6 text-center text-sm text-muted\">{t('family.nothingScheduledYet')}</p>"
+  },
+  {
+   "id": "CONTROL-CF53AC8088A5",
+   "desc": "Link at line 309",
+   "then": "                  const who = e.assignee_id ? memberById.get(e.assignee_id) : undefined;\n                  return (\n                    <Link key={e.id} href=\"/dashboard/calendar\" className=\"flex items-center gap-3 rounded-xl px-1.5 py-1.5 hover:bg-elevated\">\n                      <span className=\"grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text\"><CalendarIcon className=\"h-4 w-4\" /></span>\n                      <div className=\"min-w-0 flex-1\">\n                        <p className=\"truncate text-sm font-semibold\">{e.title}</p>"
+  },
+  {
+   "id": "CONTROL-5E1688204A8B",
+   "desc": "Link at line 321",
+   "then": "              </div>\n            )}\n            <Link href=\"/dashboard/calendar\" className=\"mt-3 flex items-center justify-center gap-1 text-sm font-semibold text-brand-text hover:underline\">{t('family.viewFullCalendar')}</Link>\n          </div>\n\n          <div className=\"rounded-2xl border border-border bg-surface/40 p-5\">"
+  },
+  {
+   "id": "CONTROL-72A01EFAD5D0",
+   "desc": "Link at line 327",
+   "then": "            <div className=\"mb-4 flex items-center justify-between\">\n              <h2 className=\"font-semibold\">{t('family.familyHighlights')}</h2>\n              <Link href=\"/dashboard/memories\" className=\"flex items-center gap-0.5 text-xs font-semibold text-brand-text hover:underline\">{t('family.viewAll')} <ChevronRight className=\"h-3.5 w-3.5\" /></Link>\n            </div>\n            {highlights.length === 0 ? (\n              <p className=\"py-6 text-center text-sm text-muted\">{t('family.noHighlightsYet')}</p>"
+  },
+  {
+   "id": "CONTROL-E8416717E977",
+   "desc": "Link at line 334",
+   "then": "              <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-4\">\n                {highlights.map((a) => (\n                  <Link key={a.id} href=\"/dashboard/memories\" className=\"group overflow-hidden rounded-xl border border-border bg-surface/40\">\n                    <div className=\"h-20 w-full\">\n                      {a.cover_url ? (\n                        // eslint-disable-next-line @next/next/no-img-element"
+  },
+  {
+   "id": "CONTROL-B4D355581E6F",
+   "desc": "Link at line 349",
+   "then": "              </div>\n            )}\n            <Link href=\"/dashboard/memories/create\" className=\"mt-3 flex items-center justify-center gap-1 text-sm font-semibold text-brand-text hover:underline\"><Plus className=\"h-3.5 w-3.5\" /> {t('family.addMemory')}</Link>\n          </div>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-D2DEAACA904F",
+   "desc": "Link at line 358",
+   "then": "          <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5\">\n            {sharedCards.map((c) => (\n              <Link key={c.label} href={c.href} className=\"flex flex-col gap-2 rounded-2xl border border-border bg-surface/20 p-4 transition hover:bg-elevated\">\n                <span className={cn('grid h-10 w-10 place-items-center rounded-xl', c.tint)}><c.icon className=\"h-5 w-5\" /></span>\n                <div>\n                  <p className=\"text-sm font-semibold\">{c.label}</p>"
+  },
+  {
+   "id": "CONTROL-1AE1CF5E2533",
+   "desc": "button at line 377",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{t('family.familyInfo')}</h2>\n            {canManage && <button onClick={() => setEditOpen(true)} className=\"text-xs font-semibold text-brand-text hover:underline\">{t('family.edit')}</button>}\n          </div>\n          <div className=\"space-y-3.5\">\n            <InfoRow icon={Users} tint=\"bg-brand/10 text-brand-text\" label={t('family.familyName')} value={famName} />"
+  },
+  {
+   "id": "CONTROL-C7CA4EBF1D03",
+   "desc": "button at line 392",
+   "then": "              </div>\n              {family?.family_code && (\n                <button onClick={copyCode} aria-label={t('family.copyFamilyCode')} className=\"grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg\"><Copy className=\"h-4 w-4\" /></button>\n              )}\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-149587AA0127",
+   "desc": "Link at line 402",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{t('family.upcomingBirthdays')}</h2>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text hover:underline\">{t('family.viewAll')}</Link>\n          </div>\n          {birthdays.length === 0 ? (\n            <p className=\"py-2 text-center text-sm text-muted\">{t('family.noBirthdaysOnFile')}</p>"
+  },
+  {
+   "id": "CONTROL-D7CC06764FBE",
+   "desc": "Link at line 420",
+   "then": "            </div>\n          )}\n          <Link href=\"/dashboard/calendar\" className=\"mt-4 flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-text hover:underline\"><Cake className=\"h-3.5 w-3.5\" /> {t('family.addToCalendar')}</Link>\n        </div>\n\n        {/* Quick Actions */}"
+  },
+  {
+   "id": "CONTROL-E5539D5FBEAA",
+   "desc": "button at line 427",
+   "then": "          <h2 className=\"mb-4 font-semibold\">{t('family.quickActions')}</h2>\n          <div className=\"space-y-1.5\">\n            <button onClick={() => setInviteOpen(true)} className=\"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-elevated\"><UserPlus className=\"h-4 w-4 text-muted\" /> {t('family.inviteFamilyMember')}</button>\n            <QuickLink href=\"/family/permissions\" icon={ShieldCheck} label={t('family.managePermissions')} />\n            <QuickLink href=\"/dashboard/settings\" icon={SettingsIcon} label={t('family.familySettings')} />\n            <QuickLink href=\"/family/activity\" icon={Activity} label={t('family.viewFamilyActivity')} />"
+  },
+  {
+   "id": "CONTROL-A6FC1A211CD7",
+   "desc": "QuickLink at line 428",
+   "then": "          <div className=\"space-y-1.5\">\n            <button onClick={() => setInviteOpen(true)} className=\"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-elevated\"><UserPlus className=\"h-4 w-4 text-muted\" /> {t('family.inviteFamilyMember')}</button>\n            <QuickLink href=\"/family/permissions\" icon={ShieldCheck} label={t('family.managePermissions')} />\n            <QuickLink href=\"/dashboard/settings\" icon={SettingsIcon} label={t('family.familySettings')} />\n            <QuickLink href=\"/family/activity\" icon={Activity} label={t('family.viewFamilyActivity')} />\n            <QuickLink href=\"/dashboard/contacts\" icon={PhoneIcon} label={t('family.emergencyContacts')} />"
+  },
+  {
+   "id": "CONTROL-30B14F38E5C5",
+   "desc": "QuickLink at line 429",
+   "then": "            <button onClick={() => setInviteOpen(true)} className=\"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-elevated\"><UserPlus className=\"h-4 w-4 text-muted\" /> {t('family.inviteFamilyMember')}</button>\n            <QuickLink href=\"/family/permissions\" icon={ShieldCheck} label={t('family.managePermissions')} />\n            <QuickLink href=\"/dashboard/settings\" icon={SettingsIcon} label={t('family.familySettings')} />\n            <QuickLink href=\"/family/activity\" icon={Activity} label={t('family.viewFamilyActivity')} />\n            <QuickLink href=\"/dashboard/contacts\" icon={PhoneIcon} label={t('family.emergencyContacts')} />\n          </div>"
+  },
+  {
+   "id": "CONTROL-D525B0679E14",
+   "desc": "QuickLink at line 430",
+   "then": "            <QuickLink href=\"/family/permissions\" icon={ShieldCheck} label={t('family.managePermissions')} />\n            <QuickLink href=\"/dashboard/settings\" icon={SettingsIcon} label={t('family.familySettings')} />\n            <QuickLink href=\"/family/activity\" icon={Activity} label={t('family.viewFamilyActivity')} />\n            <QuickLink href=\"/dashboard/contacts\" icon={PhoneIcon} label={t('family.emergencyContacts')} />\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-8BFD1C22C904",
+   "desc": "QuickLink at line 431",
+   "then": "            <QuickLink href=\"/dashboard/settings\" icon={SettingsIcon} label={t('family.familySettings')} />\n            <QuickLink href=\"/family/activity\" icon={Activity} label={t('family.viewFamilyActivity')} />\n            <QuickLink href=\"/dashboard/contacts\" icon={PhoneIcon} label={t('family.emergencyContacts')} />\n          </div>\n        </div>\n      </aside>"
+  },
+  {
+   "id": "CONTROL-9E6F3459BFAE",
+   "desc": "MemberModal at line 437",
+   "then": "\n      {addOpen && (\n        <MemberModal\n          familyId={familyId} createdBy={userId} member={editMember}\n          onClose={() => { setAddOpen(false); setEditMember(null); }}\n          onSaved={() => { setAddOpen(false); setEditMember(null); void refreshMembers(); }}"
+  },
+  {
+   "id": "CONTROL-D95314F6C141",
+   "desc": "EditFamilyModal at line 444",
+   "then": "      )}\n      {editOpen && family && (\n        <EditFamilyModal family={family} onClose={() => setEditOpen(false)} onSaved={(f) => { setFamily(f); setEditOpen(false); }} />\n      )}\n      {inviteOpen && (\n        <InviteModal code={family?.family_code ?? null} onClose={() => setInviteOpen(false)} onCopy={copyCode} />"
+  },
+  {
+   "id": "CONTROL-04E96E8BB351",
+   "desc": "InviteModal at line 447",
+   "then": "      )}\n      {inviteOpen && (\n        <InviteModal code={family?.family_code ?? null} onClose={() => setInviteOpen(false)} onCopy={copyCode} />\n      )}\n      <Modal open={!!removeMember} title={t('family.removeMember')} onClose={() => setRemoveMember(null)}>\n        <div className=\"space-y-4\">"
+  },
+  {
+   "id": "CONTROL-451DEAA15FED",
+   "desc": "Modal at line 449",
+   "then": "        <InviteModal code={family?.family_code ?? null} onClose={() => setInviteOpen(false)} onCopy={copyCode} />\n      )}\n      <Modal open={!!removeMember} title={t('family.removeMember')} onClose={() => setRemoveMember(null)}>\n        <div className=\"space-y-4\">\n          <p className=\"text-sm text-muted\">{t('family.remove')} <span className=\"font-semibold text-fg\">{removeMember?.display_name}</span> {t('family.fromTheFamilyTheyCanBe')}</p>\n          <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-017E9E6C38BD",
+   "desc": "Button at line 453",
+   "then": "          <p className=\"text-sm text-muted\">{t('family.remove')} <span className=\"font-semibold text-fg\">{removeMember?.display_name}</span> {t('family.fromTheFamilyTheyCanBe')}</p>\n          <div className=\"flex justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setRemoveMember(null)}>{t('family.cancel')}</Button>\n            <Button variant=\"danger\" onClick={async () => {\n              if (!removeMember) return;\n              const sb = createClient();"
+  },
+  {
+   "id": "CONTROL-4968FB0A171B",
+   "desc": "Button at line 454",
+   "then": "          <div className=\"flex justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setRemoveMember(null)}>{t('family.cancel')}</Button>\n            <Button variant=\"danger\" onClick={async () => {\n              if (!removeMember) return;\n              const sb = createClient();\n              const { error: err } = await sb.from('family_members').update({ is_active: false }).eq('id', removeMember.id);"
+  },
+  {
+   "id": "CONTROL-0A96DCECA287",
+   "desc": "Link at line 492",
+   "then": "function QuickLink({ href, icon: Icon, label }: { href: string; icon: typeof Users; label: string }) {\n  return (\n    <Link href={href} className=\"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-elevated\">\n      <Icon className=\"h-4 w-4 text-muted\" /> {label}\n    </Link>\n  );"
+  },
+  {
+   "id": "CONTROL-1DF3ADC50414",
+   "desc": "Modal at line 533",
+   "then": "\n  return (\n    <Modal open title={member ? 'Edit Member' : 'Add Member'} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('family.eGEllaParker')} required />}</Field>\n        <Field label={t('family.role')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-90A299E1A612",
+   "desc": "form at line 534",
+   "then": "  return (\n    <Modal open title={member ? 'Edit Member' : 'Add Member'} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('family.eGEllaParker')} required />}</Field>\n        <Field label={t('family.role')}>{(id) => (\n          <Select id={id} value={mrole} onChange={(e) => setMrole(e.target.value as MemberRole)}>"
+  },
+  {
+   "id": "CONTROL-8B7B99F24F87",
+   "desc": "Input at line 535",
+   "then": "    <Modal open title={member ? 'Edit Member' : 'Add Member'} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('family.eGEllaParker')} required />}</Field>\n        <Field label={t('family.role')}>{(id) => (\n          <Select id={id} value={mrole} onChange={(e) => setMrole(e.target.value as MemberRole)}>\n            {ROLE_OPTIONS.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}"
+  },
+  {
+   "id": "CONTROL-3E8CC9293022",
+   "desc": "Select at line 537",
+   "then": "        <Field label={t('family.name')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('family.eGEllaParker')} required />}</Field>\n        <Field label={t('family.role')}>{(id) => (\n          <Select id={id} value={mrole} onChange={(e) => setMrole(e.target.value as MemberRole)}>\n            {ROLE_OPTIONS.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}\n          </Select>\n        )}</Field>"
+  },
+  {
+   "id": "CONTROL-97FFC5BFF3C0",
+   "desc": "Input at line 541",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={t('family.birthday')}>{(id) => <Input id={id} type=\"date\" value={birthday} onChange={(e) => setBirthday(e.target.value)} />}</Field>\n        <Field label={t('family.email')}>{(id) => <Input id={id} type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} placeholder=\"name@example.com\" />}</Field>\n        <Field label={t('family.phone')}>{(id) => <Input id={id} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder=\"(555) 555-1234\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{member ? 'Save Changes' : 'Add Member'}</Button>"
+  },
+  {
+   "id": "CONTROL-22685339A9AE",
+   "desc": "Input at line 542",
+   "then": "        )}</Field>\n        <Field label={t('family.birthday')}>{(id) => <Input id={id} type=\"date\" value={birthday} onChange={(e) => setBirthday(e.target.value)} />}</Field>\n        <Field label={t('family.email')}>{(id) => <Input id={id} type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} placeholder=\"name@example.com\" />}</Field>\n        <Field label={t('family.phone')}>{(id) => <Input id={id} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder=\"(555) 555-1234\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{member ? 'Save Changes' : 'Add Member'}</Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-2B59C2E2388D",
+   "desc": "Input at line 543",
+   "then": "        <Field label={t('family.birthday')}>{(id) => <Input id={id} type=\"date\" value={birthday} onChange={(e) => setBirthday(e.target.value)} />}</Field>\n        <Field label={t('family.email')}>{(id) => <Input id={id} type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} placeholder=\"name@example.com\" />}</Field>\n        <Field label={t('family.phone')}>{(id) => <Input id={id} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder=\"(555) 555-1234\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{member ? 'Save Changes' : 'Add Member'}</Button>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-2879BF7D74D5",
+   "desc": "Button at line 544",
+   "then": "        <Field label={t('family.email')}>{(id) => <Input id={id} type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} placeholder=\"name@example.com\" />}</Field>\n        <Field label={t('family.phone')}>{(id) => <Input id={id} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder=\"(555) 555-1234\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{member ? 'Save Changes' : 'Add Member'}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-246181907C29",
+   "desc": "Modal at line 575",
+   "then": "\n  return (\n    <Modal open title={t('family.editFamilyProfile')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.familyName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>\n        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-DBA525218212",
+   "desc": "form at line 576",
+   "then": "  return (\n    <Modal open title={t('family.editFamilyProfile')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.familyName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>\n        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>\n        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-26CC1A10AF3D",
+   "desc": "Input at line 577",
+   "then": "    <Modal open title={t('family.editFamilyProfile')} onClose={onClose}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.familyName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>\n        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>\n        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>\n        <Field label={t('family.coverPhotoUrl')} hint={t('familyModule.pasteAnImageUrlFor')}>{(id) => <Input id={id} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder=\"https://\u2026\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-EEAF54B5328E",
+   "desc": "Input at line 578",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('family.familyName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>\n        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>\n        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>\n        <Field label={t('family.coverPhotoUrl')} hint={t('familyModule.pasteAnImageUrlFor')}>{(id) => <Input id={id} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder=\"https://\u2026\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{t('family.saveChanges')}</Button>"
+  },
+  {
+   "id": "CONTROL-9A6F21976AF5",
+   "desc": "Input at line 579",
+   "then": "        <Field label={t('family.familyName')} required>{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} required />}</Field>\n        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>\n        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>\n        <Field label={t('family.coverPhotoUrl')} hint={t('familyModule.pasteAnImageUrlFor')}>{(id) => <Input id={id} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder=\"https://\u2026\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{t('family.saveChanges')}</Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-E94C4BD07A83",
+   "desc": "Input at line 580",
+   "then": "        <Field label={t('family.address')}>{(id) => <Input id={id} value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t('family.123FamilyWayAustinTx78701')} />}</Field>\n        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>\n        <Field label={t('family.coverPhotoUrl')} hint={t('familyModule.pasteAnImageUrlFor')}>{(id) => <Input id={id} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder=\"https://\u2026\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{t('family.saveChanges')}</Button>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-968529FC5EED",
+   "desc": "Button at line 581",
+   "then": "        <Field label={t('family.timeZone')}>{(id) => <Input id={id} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder=\"America/Chicago\" />}</Field>\n        <Field label={t('family.coverPhotoUrl')} hint={t('familyModule.pasteAnImageUrlFor')}>{(id) => <Input id={id} value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder=\"https://\u2026\" />}</Field>\n        <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !name.trim()}>{t('family.saveChanges')}</Button>\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-43D764CEE4FD",
+   "desc": "Modal at line 591",
+   "then": "  const t = useTranslations();\n  return (\n    <Modal open title={t('family.inviteFamily')} onClose={onClose}>\n      <div className=\"space-y-4\">\n        <p className=\"text-sm text-muted\">{t('family.shareYourFamilyCodeSoA')}</p>\n        <div className=\"flex items-center justify-between rounded-xl border border-border bg-surface/40 px-4 py-3\">"
+  },
+  {
+   "id": "CONTROL-E46D03542802",
+   "desc": "Button at line 596",
+   "then": "        <div className=\"flex items-center justify-between rounded-xl border border-border bg-surface/40 px-4 py-3\">\n          <span className=\"font-mono text-lg font-bold tracking-widest\">{code ?? '\u2014'}</span>\n          {code && <Button size=\"sm\" variant=\"secondary\" onClick={onCopy}><Copy className=\"h-4 w-4\" /> {t('family.copy')}</Button>}\n        </div>\n        <Link href=\"/family/members\" className=\"btn-cta inline-flex w-full items-center justify-center\" onClick={onClose}>{t('family.manageMembersInvites')}</Link>\n      </div>"
+  },
+  {
+   "id": "CONTROL-5B6BCF972077",
+   "desc": "Link at line 598",
+   "then": "          {code && <Button size=\"sm\" variant=\"secondary\" onClick={onCopy}><Copy className=\"h-4 w-4\" /> {t('family.copy')}</Button>}\n        </div>\n        <Link href=\"/family/members\" className=\"btn-cta inline-flex w-full items-center justify-center\" onClick={onClose}>{t('family.manageMembersInvites')}</Link>\n      </div>\n    </Modal>\n  );"
+  }
+ ]
+}

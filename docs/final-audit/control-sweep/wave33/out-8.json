@@ -1,0 +1,32 @@
+{
+ "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
+ "test": "tests/the-seo-console-tabs-switch-between-indexable-pages-the-page-registry-and-tracked-keywords.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D067BF4BCE2C",
+   "status": "defect",
+   "it": "CONTROL-D067BF4BCE2C each tab is a named type=button tab in the SEO sections tab list, and pressing one shows its panel, marks it selected and puts the others away",
+   "note": "Maps to the tab <button> at seo-tabs.tsx:26 (line 24 on 2026-09-12; the component is mounted by app/(app)/admin/marketing/seo/page.tsx:72). The press itself works and the named it drives it on the real SeoTabs: one tablist named 'SEO sections', three type=button role=tab buttons named by label and count, the first open on arrival, and each press (registry, keywords, back to indexable, the open tab again) moves aria-selected, the open look and the one visible panel. Further its cover the count format (1,001 / 0 / none), the open tab surviving a re-render with new counts and panels, the fall back to the first tab when the open one is gone, no tabs at all, and the real SeoPage (10 / 2 / 3 counts, each tab opening its own panel with its own server-action forms). Status is defect because the same press unmounts the panel being left, which throws away anything typed in its forms (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Leaving a tab throws away what was typed in it. The registry and keyword panels are uncontrolled server-action forms inside <details>; SeoTabs renders only the open tab's panel, so pressing another tab unmounts the one being left. Coming back, the audit title, meta description, score or keyword that was typed but not yet saved is gone and the row is collapsed again, with no warning.",
+   "evidence": "app/(app)/admin/marketing/seo/seo-tabs.tsx:47-49 renders one <div role=\"tabpanel\"> holding {current?.panel}; the other panels are not in the tree. The forms it drops are page.tsx:125-133 and 144-151 (page audit: path, title, meta_description, score, status, all defaultValue/uncontrolled), 187-194 (keyword edit) and 211-216 (track a keyword). The file's own header says it 'only toggles which one is visible'. Before the fix the it 'leaving a tab keeps what was typed there...' fails: one tabpanel in the tree, not three."
+  },
+  {
+   "summary": "Minor a11y: a tab does not say which panel it controls and the panel has no name. The tab buttons have no id and no aria-controls, and the tabpanel has no aria-labelledby, unlike the house tab switcher (components/assistant/workspace.tsx).",
+   "evidence": "seo-tabs.tsx:26-31 (role=\"tab\" with aria-selected only) and :47 (role=\"tabpanel\" with a class only)."
+  },
+  {
+   "summary": "Hard-coded English (not fixed, and in the page, not the component): the three tab names are English literals in every locale, while the heading inside each panel is translated, so a German operator reads the tab 'Indexable pages' above the heading 'Indexierbare Seiten'. The catalogue keys already exist.",
+   "evidence": "app/(app)/admin/marketing/seo/page.tsx:76, :99 and :158 pass label: 'Indexable pages' / 'SEO Page Registry' / 'Tracked keywords'; the same panels use t('adminMarketingSeo.indexablePages'), t('adminMarketingSeo.seoPageRegistry') and t('adminMarketingSeo.trackedKeywords') at :80, :105 and :164 (de-DE: 'Indexierbare Seiten', 'SEO-Seitenregister', 'Erfasste Keywords'). tests/marketing-seo-tabs.test.ts:14-15 pins the literals. Same file, same class: 'tracked' (:108), 'Unscored' (:122), 'of' (:166) and the 'AEO' link (:65)."
+  },
+  {
+   "summary": "Minor a11y (not fixed): the tab list has no arrow-key movement and no roving tabindex, so every tab is its own Tab stop. All three are still reachable and operable from the keyboard; the house tab switcher in components/assistant/workspace.tsx is the same.",
+   "evidence": "seo-tabs.tsx:26-43: the tab buttons have onClick only, no onKeyDown and no tabIndex."
+  }
+ ]
+}

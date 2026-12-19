@@ -1,0 +1,338 @@
+{
+ "CONTROL-0664E0DC97A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-79B3219763E7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FE17ED7D78D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34321C5D1385": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-143028A2EA2F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57BFE35B703A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F237ABD1DA18": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43754830AAA2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-20716AC33043": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EC63BC300F2C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D755FC7233D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-75C4F1BADC5A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-668236EACF06": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DD20218C205E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57065EA2AE19": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A40C4D1EAA9F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1E56FE7FCD24": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB63DE81098D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0249BDB3E040": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2F8044AEE890": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-812FB9BA9C7D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EF46C67289EB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0796467A5130": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-59E09D3D5D04": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0D08F274B31F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6BD043F08BE2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A4095A67B0C9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1AE1ECF8BB6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D9E32C9EC5D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F9BE5376A912": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-653AFD35FB2E": {
+  "verdict": "concern",
+  "reason": "The test pins the toast 'Username copied' after pressing Copy Number on a card entry, so it asserts a known-wrong message (recorded defect) as the expected behaviour rather than the correct one."
+ },
+ "CONTROL-E0584E397DEF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-16EC03487CEF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2E575CF4E003": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D5E0E052DE6B": {
+  "verdict": "concern",
+  "reason": "The confirm stub discards its arguments, so the prompt that must name the trip (confirm.deleteNamed + trips.deleteTripBody) is never asserted; a wrong or missing prompt text would stay green, and a delete matching no row is not exercised."
+ },
+ "CONTROL-72B2864CD446": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-775140D39BD1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B8A863BE1F69": {
+  "verdict": "concern",
+  "reason": "The confirm stub discards its arguments, so the prompt naming the item (confirm.removeNamed) is never asserted, and the zero-rows refusal branch of this delete is not exercised."
+ },
+ "CONTROL-893EDE7E870F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E52B288717CA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DA8FB6E54D4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-14163C060570": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A7561D0FC4E0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2B1AE2912CEC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-44E64DCCBB0D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8D3A0E69DBC8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AF88A61A45C5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-535F1AFC3AC7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EB3E2A2C33EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-695733238A81": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-14920A21EAB7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-63210403BA0B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2CED7323974A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6B46054A19C1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-17E5940BCCC4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0BC8B8B463CF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-634F4337E20A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B0126AA85BCF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4C705F944EAE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4984EB852E93": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C1E34550D488": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D7B9212671D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33941AC47423": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-69F369C38B3B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D8081AB06BEF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-299AFFB601E0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7C35A5DF2926": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B521AE360FAA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E9559C33651E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B30AE80556CC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AD666F9627F2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BB327867A7F6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-68E186EE76F1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-12F254C7548B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-762FDC88C8C1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9464463C8832": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1B5A937EA4C3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CE3EE39D91C8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7A089210FD73": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-132C1F879798": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4465556C7C68": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-487BF51E4F91": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A4B0C60AC072": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E09FBF52DA1F": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

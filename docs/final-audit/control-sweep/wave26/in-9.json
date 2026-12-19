@@ -1,0 +1,15 @@
+{
+ "file": "components/admin/invite-row-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-189FCB2E5F0E",
+   "desc": "button at line 33",
+   "then": "  return (\n    <div className=\"flex items-center gap-1\">\n      <button onClick={resend} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text disabled:opacity-50\" aria-label={t('inviteRowActions.resendInvite')} title={t('inviteRowActions.resend')}>\n        <Send className=\"h-4 w-4\" />\n      </button>\n      <button onClick={revoke} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={t('inviteRowActions.revokeInvite')} title={t('inviteRowActions.revoke')}>"
+  },
+  {
+   "id": "CONTROL-1425D26CE693",
+   "desc": "button at line 36",
+   "then": "        <Send className=\"h-4 w-4\" />\n      </button>\n      <button onClick={revoke} disabled={busy !== null} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={t('inviteRowActions.revokeInvite')} title={t('inviteRowActions.revoke')}>\n        <Ban className=\"h-4 w-4\" />\n      </button>\n    </div>"
+  }
+ ]
+}

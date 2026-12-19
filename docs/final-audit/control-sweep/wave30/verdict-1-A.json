@@ -1,0 +1,4 @@
+{
+  "CONTROL-2CF02BCCC7D2": {"verdict": "sound", "reason": "The real DoOneThingCard fed by the real pickFirstThing is rendered and its single anchor is asserted for the exact href (with the route file existing), its three text lines as accessible name, and no nested control, with all five pick reasons checked for distinct href and copy, so removing the link or breaking its destination or words fails the test."},
+  "CONTROL-0CEB664B66FB": {"verdict": "sound", "reason": "The real server component with the real translator is rendered in the failed-read state and the one anchor is asserted to sit inside the alert, be named 'Try again', carry the retryHref prop for both mount sites (each verified in the page source) and have no onClick or target, so removing the link or hard-coding its href fails the test, and a plain same-page anchor is the correct way to re-run a server read."}
+}

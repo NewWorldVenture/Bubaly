@@ -1,0 +1,60 @@
+{
+ "file": "components/marketplace/store-form.tsx",
+ "test": "tests/the-store-form-opens-or-updates-a-members-marketplace-storefront.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DE77AC9191DE",
+   "status": "defect",
+   "it": "CONTROL-DE77AC9191DE submitting the form for a member with no store creates it from every field and says it is live",
+   "note": "Create, edit and refused-save paths covered (also 'submitting the form for a member with a store saves the edit...' and 'a refused save shows the server reason...'). Defect: an upsertStoreAction that throws escapes the transition, so no toast is shown and the error goes to the route boundary, losing the typed store."
+  },
+  {
+   "id": "CONTROL-A9ADAF987910",
+   "status": "covered",
+   "it": "CONTROL-A9ADAF987910 the Store name box is required, shows the saved name and sends what the member types as the name",
+   "note": "Located by label 'Store name'; no name attribute (controlled state, not FormData)."
+  },
+  {
+   "id": "CONTROL-BB1F2E66D644",
+   "status": "covered",
+   "it": "CONTROL-BB1F2E66D644 the Emoji box takes up to four characters and sends the picked emoji",
+   "note": "Located by label 'Emoji'."
+  },
+  {
+   "id": "CONTROL-9A4DB39DCD3E",
+   "status": "covered",
+   "it": "CONTROL-9A4DB39DCD3E the Tagline box sends the one-line pitch the member types",
+   "note": "Located by label 'Tagline'."
+  },
+  {
+   "id": "CONTROL-F1FD0D530F6B",
+   "status": "covered",
+   "it": "CONTROL-F1FD0D530F6B the About box is a multi-line description sent as the store description",
+   "note": "Located by label 'About'."
+  },
+  {
+   "id": "CONTROL-E8F9BD455655",
+   "status": "defect",
+   "it": "CONTROL-E8F9BD455655 the submit button reads Create store or Save changes, submits the form, and stays off until the store has a name",
+   "note": "type=submit, inside the form, disabled for blank/whitespace name, accessible name per mode. Defect: its label ('Create store'/'Save changes'), the heading and both success toasts are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A store save whose server action throws (dropped connection, refused session) is not reported: the rejection escapes startTransition, no toast is shown, and the route error boundary replaces the form, losing what was typed.",
+   "evidence": "components/marketplace/store-form.tsx submit(): `const res = await upsertStoreAction(form);` has no try/catch inside startTransition(async ...)."
+  },
+  {
+   "summary": "Hard-coded English in a translated form: heading 'Your store'/'Open your store', button 'Save changes'/'Create store', toasts 'Store updated'/'Your store is live 🎉'.",
+   "evidence": "components/marketplace/store-form.tsx lines 25, 34, 51 use literals instead of t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A store save whose server action throws is now caught: the error (or the translated generic message) is toasted and the typed form stays.",
+   "commit": "4e1671ff1"
+  }
+ ]
+}

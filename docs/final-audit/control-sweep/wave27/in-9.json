@@ -1,0 +1,15 @@
+{
+ "file": "components/home/pending-approvals.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CAECC33D78E9",
+   "desc": "ApprovalCard at line 70",
+   "then": "        {rows.slice(0, 3).map((p) => (\n          <li key={p.id}>\n            <ApprovalCard\n              approval={toPendingCard(p)}\n              canDecide={canDecide}\n              compact"
+  },
+  {
+   "id": "CONTROL-A05C39AAB69F",
+   "desc": "Link at line 82",
+   "then": "        ))}\n      </ul>\n      <Link href=\"/dashboard/trust\" className=\"mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-brand-text hover:underline coarse:min-h-11\">\n        {t('pendingApprovals.reviewAll')}{remaining > 3 ? ` (+${remaining - 3} more)` : ''} <ChevronRight className=\"h-3 w-3\" aria-hidden />\n      </Link>\n    </>"
+  }
+ ]
+}

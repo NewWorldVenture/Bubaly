@@ -1,0 +1,150 @@
+{
+ "file": "components/dashboard/quick-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-87A5AA4B12F3",
+   "desc": "button at line 97",
+   "then": "          <div className=\"flex items-center gap-1\">\n            {canManage && (\n              <button onClick={() => setFamilyOpen(true)} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted hover:bg-elevated hover:text-fg transition\">\n                <Users className=\"h-3.5 w-3.5\" /> {t('quickActions.family')}\n              </button>\n            )}"
+  },
+  {
+   "id": "CONTROL-227830BE3056",
+   "desc": "button at line 102",
+   "then": "            )}\n            {canCustomize ? (\n              <button onClick={() => setEditing(true)} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text hover:bg-brand/10 transition\">\n                <Settings2 className=\"h-3.5 w-3.5\" /> {t('quickActions.customize')}\n              </button>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-EF4F785B3772",
+   "desc": "button at line 111",
+   "then": "        ) : (\n          <div className=\"flex flex-wrap items-center justify-end gap-1\">\n            {canManage && <button onClick={setAsFamilyDefault} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><Users className=\"h-3.5 w-3.5\" /> {t('quickActions.setFamilyDefault')}</button>}\n            <button onClick={reset} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><RotateCcw className=\"h-3.5 w-3.5\" /> {t('quickActions.reset')}</button>\n            <button onClick={cancel} disabled={saving} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">{t('quickActions.cancel')}</button>\n            <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-3.5 w-3.5\" /> {t('quickActions.save')}</button>"
+  },
+  {
+   "id": "CONTROL-5D0D3239E81A",
+   "desc": "button at line 112",
+   "then": "          <div className=\"flex flex-wrap items-center justify-end gap-1\">\n            {canManage && <button onClick={setAsFamilyDefault} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><Users className=\"h-3.5 w-3.5\" /> {t('quickActions.setFamilyDefault')}</button>}\n            <button onClick={reset} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><RotateCcw className=\"h-3.5 w-3.5\" /> {t('quickActions.reset')}</button>\n            <button onClick={cancel} disabled={saving} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">{t('quickActions.cancel')}</button>\n            <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-3.5 w-3.5\" /> {t('quickActions.save')}</button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-304C02D61BA2",
+   "desc": "button at line 113",
+   "then": "            {canManage && <button onClick={setAsFamilyDefault} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><Users className=\"h-3.5 w-3.5\" /> {t('quickActions.setFamilyDefault')}</button>}\n            <button onClick={reset} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><RotateCcw className=\"h-3.5 w-3.5\" /> {t('quickActions.reset')}</button>\n            <button onClick={cancel} disabled={saving} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">{t('quickActions.cancel')}</button>\n            <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-3.5 w-3.5\" /> {t('quickActions.save')}</button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-4907952E170B",
+   "desc": "button at line 114",
+   "then": "            <button onClick={reset} disabled={saving} className=\"flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\"><RotateCcw className=\"h-3.5 w-3.5\" /> {t('quickActions.reset')}</button>\n            <button onClick={cancel} disabled={saving} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:bg-elevated hover:text-fg transition\">{t('quickActions.cancel')}</button>\n            <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-3.5 w-3.5\" /> {t('quickActions.save')}</button>\n          </div>\n        )}\n      </div>"
+  },
+  {
+   "id": "CONTROL-D7112368DD2B",
+   "desc": "Link at line 122",
+   "then": "        {/* Fixed buttons \u2014 always present, never editable */}\n        {fixed.map((f) => (\n          <Link key={f.key} href={f.route}\n            className=\"relative flex flex-col items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/5 py-4 text-center\">\n            <div className=\"grid h-9 w-9 place-items-center rounded-xl bg-brand/15 text-brand-text\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></div>\n            <span className=\"text-[11px] font-semibold\">{f.label}</span>"
+  },
+  {
+   "id": "CONTROL-7BE2987AFB55",
+   "desc": "button at line 133",
+   "then": "        {tiles.map((f, i) => editing ? (\n          <div key={f.key} className=\"relative flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/40 py-4 text-center\">\n            <button onClick={() => remove(i)} aria-label={`Remove ${f.label}`} className=\"absolute -left-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-danger text-white shadow\"><X className=\"h-3 w-3\" /></button>\n            <button onClick={() => setPicker({ mode: 'replace', index: i })} className=\"grid h-9 w-9 place-items-center rounded-xl bg-elevated\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></button>\n            <span className=\"text-[11px] font-semibold\">{f.label}</span>\n            <div className=\"absolute bottom-1 right-1 flex flex-col\">"
+  },
+  {
+   "id": "CONTROL-EA634107D2ED",
+   "desc": "button at line 134",
+   "then": "          <div key={f.key} className=\"relative flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/40 py-4 text-center\">\n            <button onClick={() => remove(i)} aria-label={`Remove ${f.label}`} className=\"absolute -left-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-danger text-white shadow\"><X className=\"h-3 w-3\" /></button>\n            <button onClick={() => setPicker({ mode: 'replace', index: i })} className=\"grid h-9 w-9 place-items-center rounded-xl bg-elevated\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></button>\n            <span className=\"text-[11px] font-semibold\">{f.label}</span>\n            <div className=\"absolute bottom-1 right-1 flex flex-col\">\n              <button onClick={() => move(i, -1)} disabled={i === 0} aria-label={t('quickActions.moveUp')} className=\"text-muted hover:text-fg disabled:opacity-30\"><ChevronUp className=\"h-3 w-3\" /></button>"
+  },
+  {
+   "id": "CONTROL-E2BD78495EAF",
+   "desc": "button at line 137",
+   "then": "            <span className=\"text-[11px] font-semibold\">{f.label}</span>\n            <div className=\"absolute bottom-1 right-1 flex flex-col\">\n              <button onClick={() => move(i, -1)} disabled={i === 0} aria-label={t('quickActions.moveUp')} className=\"text-muted hover:text-fg disabled:opacity-30\"><ChevronUp className=\"h-3 w-3\" /></button>\n              <button onClick={() => move(i, 1)} disabled={i === tiles.length - 1} aria-label={t('quickActions.moveDown')} className=\"text-muted hover:text-fg disabled:opacity-30\"><ChevronDown className=\"h-3 w-3\" /></button>\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-AD1FCB570D34",
+   "desc": "button at line 138",
+   "then": "            <div className=\"absolute bottom-1 right-1 flex flex-col\">\n              <button onClick={() => move(i, -1)} disabled={i === 0} aria-label={t('quickActions.moveUp')} className=\"text-muted hover:text-fg disabled:opacity-30\"><ChevronUp className=\"h-3 w-3\" /></button>\n              <button onClick={() => move(i, 1)} disabled={i === tiles.length - 1} aria-label={t('quickActions.moveDown')} className=\"text-muted hover:text-fg disabled:opacity-30\"><ChevronDown className=\"h-3 w-3\" /></button>\n            </div>\n          </div>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-EF8D97AAD8BE",
+   "desc": "Link at line 142",
+   "then": "          </div>\n        ) : (\n          <Link key={f.key} href={f.route}\n            className=\"flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/40 py-4 text-center transition hover:border-brand/20 hover:bg-elevated\">\n            <div className=\"grid h-9 w-9 place-items-center rounded-xl bg-elevated\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></div>\n            <span className=\"text-[11px] font-semibold\">{f.label}</span>"
+  },
+  {
+   "id": "CONTROL-F4931DD03A56",
+   "desc": "Link at line 151",
+   "then": "        {/* Pinned Social Feed \u2014 always present by default (flagship shortcut),\n            shown right after the customizable tiles. Not removable/reorderable. */}\n        <Link href=\"/dashboard/social-feed\"\n          className=\"relative flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/40 py-4 text-center transition hover:border-brand/20 hover:bg-elevated\">\n          <div className=\"grid h-9 w-9 place-items-center rounded-xl bg-elevated text-brand-text\"><Rss className=\"h-4 w-4\" /></div>\n          <span className=\"text-[11px] font-semibold\">{t('quickActions.socialFeed')}</span>"
+  },
+  {
+   "id": "CONTROL-F7D1F4DF4725",
+   "desc": "button at line 160",
+   "then": "        {/* Add tile */}\n        {editing && keys.length < MAX_DASH_BUTTONS && addable.length > 0 && (\n          <button onClick={() => setPicker({ mode: 'add', index: keys.length })}\n            className=\"flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-border py-4 text-muted hover:border-brand/40 hover:text-brand-text transition\">\n            <Plus className=\"h-5 w-5\" /><span className=\"text-[11px] font-semibold\">Add</span>\n          </button>"
+  },
+  {
+   "id": "CONTROL-60CE6D196C1E",
+   "desc": "FeaturePicker at line 173",
+   "then": "\n      {picker && (\n        <FeaturePicker\n          mode={picker.mode}\n          features={picker.mode === 'replace' ? available.filter((f) => !keys.includes(f.key) || f.key === keys[picker.index]) : addable}\n          onClose={() => setPicker(null)}"
+  },
+  {
+   "id": "CONTROL-F9143730C44C",
+   "desc": "FamilySettingsModal at line 181",
+   "then": "      )}\n\n      {familyOpen && settings && <FamilySettingsModal settings={settings} onClose={() => setFamilyOpen(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-E2872B89E64E",
+   "desc": "button at line 215",
+   "then": "\n  const Toggle = ({ on, onToggle, label, hint }: { on: boolean; onToggle: () => void; label: string; hint: string }) => (\n    <button type=\"button\" onClick={onToggle} className=\"flex w-full items-start gap-3 rounded-xl border border-border bg-surface/40 p-3 text-left\">\n      <span className={cn('mt-0.5 flex h-5 w-9 flex-shrink-0 items-center rounded-full p-0.5 transition', on ? 'bg-brand' : 'bg-border')}>\n        <span className={cn('h-4 w-4 rounded-full bg-white transition', on && 'translate-x-4')} />\n      </span>"
+  },
+  {
+   "id": "CONTROL-449398E52311",
+   "desc": "Modal at line 224",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('quickActions.familyDashboardSettings')}>\n      <div className=\"space-y-3\">\n        <Toggle on={allowChild} onToggle={() => setAllowChild((v) => !v)} label={t('quickActions.allowChildrenToCustomize')} hint={t('quickActions.letKidAccountsPersonalizeTheir')} />\n        <Toggle on={lockAll} onToggle={() => setLockAll((v) => !v)} label={t('quickActions.useTheFamilyDefaultForEveryone')} hint=\"Everyone sees the shared default; only parents can change it.\" />"
+  },
+  {
+   "id": "CONTROL-278FA2817C4A",
+   "desc": "Toggle at line 226",
+   "then": "    <Modal open onClose={onClose} title={t('quickActions.familyDashboardSettings')}>\n      <div className=\"space-y-3\">\n        <Toggle on={allowChild} onToggle={() => setAllowChild((v) => !v)} label={t('quickActions.allowChildrenToCustomize')} hint={t('quickActions.letKidAccountsPersonalizeTheir')} />\n        <Toggle on={lockAll} onToggle={() => setLockAll((v) => !v)} label={t('quickActions.useTheFamilyDefaultForEveryone')} hint=\"Everyone sees the shared default; only parents can change it.\" />\n        <button onClick={resetEveryone} disabled={saving} className=\"flex w-full items-center gap-2 rounded-xl border border-border p-3 text-left text-sm text-muted hover:border-danger/40 hover:text-danger transition\">\n          <RotateCcw className=\"h-4 w-4\" /> {t('quickActions.resetAllMembersDashboardsToDefault')}"
+  },
+  {
+   "id": "CONTROL-A32BCDDEDCE1",
+   "desc": "Toggle at line 227",
+   "then": "      <div className=\"space-y-3\">\n        <Toggle on={allowChild} onToggle={() => setAllowChild((v) => !v)} label={t('quickActions.allowChildrenToCustomize')} hint={t('quickActions.letKidAccountsPersonalizeTheir')} />\n        <Toggle on={lockAll} onToggle={() => setLockAll((v) => !v)} label={t('quickActions.useTheFamilyDefaultForEveryone')} hint=\"Everyone sees the shared default; only parents can change it.\" />\n        <button onClick={resetEveryone} disabled={saving} className=\"flex w-full items-center gap-2 rounded-xl border border-border p-3 text-left text-sm text-muted hover:border-danger/40 hover:text-danger transition\">\n          <RotateCcw className=\"h-4 w-4\" /> {t('quickActions.resetAllMembersDashboardsToDefault')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-4530C675DB93",
+   "desc": "button at line 228",
+   "then": "        <Toggle on={allowChild} onToggle={() => setAllowChild((v) => !v)} label={t('quickActions.allowChildrenToCustomize')} hint={t('quickActions.letKidAccountsPersonalizeTheir')} />\n        <Toggle on={lockAll} onToggle={() => setLockAll((v) => !v)} label={t('quickActions.useTheFamilyDefaultForEveryone')} hint=\"Everyone sees the shared default; only parents can change it.\" />\n        <button onClick={resetEveryone} disabled={saving} className=\"flex w-full items-center gap-2 rounded-xl border border-border p-3 text-left text-sm text-muted hover:border-danger/40 hover:text-danger transition\">\n          <RotateCcw className=\"h-4 w-4\" /> {t('quickActions.resetAllMembersDashboardsToDefault')}\n        </button>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-0D0B96AE507B",
+   "desc": "button at line 232",
+   "then": "        </button>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <button onClick={onClose} className=\"rounded-lg px-3 py-2 text-sm text-muted hover:text-fg\">{t('quickActions.cancel')}</button>\n          <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-4 w-4\" /> {t('quickActions.save')}</button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-181DDF272481",
+   "desc": "button at line 233",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <button onClick={onClose} className=\"rounded-lg px-3 py-2 text-sm text-muted hover:text-fg\">{t('quickActions.cancel')}</button>\n          <button onClick={save} disabled={saving} className=\"flex items-center gap-1 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90 transition\"><Check className=\"h-4 w-4\" /> {t('quickActions.save')}</button>\n        </div>\n      </div>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-633467338B5A",
+   "desc": "Link at line 249",
+   "then": "      <div className=\"grid grid-cols-2 gap-2 sm:grid-cols-3\">\n        {locked.slice(0, 6).map((f) => (\n          <Link key={f.key} href=\"/pricing\"\n            onClick={() => { void logDashboardEventAction({ action: 'locked_feature_clicked', featureKey: f.key }); }}\n            className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/40 p-2.5 text-left transition hover:border-amber-500/40\">\n            <div className=\"grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-elevated text-muted\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></div>"
+  },
+  {
+   "id": "CONTROL-67AE42D01503",
+   "desc": "Link at line 260",
+   "then": "        ))}\n      </div>\n      <Link href=\"/pricing\" onClick={() => { void logDashboardEventAction({ action: 'upgrade_cta_clicked' }); }}\n        className=\"mt-3 block rounded-lg bg-amber-500 px-3 py-2 text-center text-xs font-semibold text-white hover:bg-amber-600 transition\">\n        {t('quickActions.seeUpgradeOptions')}\n      </Link>"
+  },
+  {
+   "id": "CONTROL-C8578EC5A0EE",
+   "desc": "Modal at line 281",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={mode === 'replace' ? 'Replace button' : 'Add a button'}>\n      <div className=\"space-y-3\">\n        <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n          <Search className=\"h-4 w-4 text-muted\" />"
+  },
+  {
+   "id": "CONTROL-406F9A838104",
+   "desc": "input at line 285",
+   "then": "        <div className=\"flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n          <Search className=\"h-4 w-4 text-muted\" />\n          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('quickActions.searchFeatures')} autoFocus className=\"w-full bg-transparent text-sm outline-none placeholder:text-muted\" />\n        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          {categories.map((c) => ("
+  },
+  {
+   "id": "CONTROL-00FFA9007A86",
+   "desc": "button at line 289",
+   "then": "        <div className=\"flex flex-wrap gap-1.5\">\n          {categories.map((c) => (\n            <button key={c} onClick={() => setCategory(c)}\n              className={cn('rounded-full px-2.5 py-1 text-xs font-medium capitalize transition', category === c ? 'bg-brand text-white' : 'bg-surface/60 text-muted hover:bg-elevated')}>\n              {c}\n            </button>"
+  },
+  {
+   "id": "CONTROL-F35372677225",
+   "desc": "button at line 299",
+   "then": "            <p className=\"col-span-3 py-6 text-center text-sm text-muted\">{t('quickActions.noFeaturesMatch')}</p>\n          ) : filtered.map((f) => (\n            <button key={f.key} onClick={() => onPick(f.key)}\n              className=\"flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/40 py-3 text-center transition hover:border-brand/40 hover:bg-elevated\">\n              <div className=\"grid h-9 w-9 place-items-center rounded-xl bg-elevated\"><FeatureIcon icon={f.icon} className=\"h-4 w-4\" /></div>\n              <span className=\"text-[11px] font-semibold\">{f.label}</span>"
+  }
+ ]
+}

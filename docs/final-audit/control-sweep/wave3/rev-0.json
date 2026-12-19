@@ -1,0 +1,449 @@
+[
+ {
+  "component": "components/modules/shopping-module.tsx",
+  "test": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5902A7F32140",
+    "it": "CONTROL-5902A7F32140 a failed read shows the error with a retry that re-reads the lists and the items",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5FD5D549F156",
+    "it": "CONTROL-5FD5D549F156 the round plus button is named and opens the new list dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5A3056A4DA16",
+    "it": "CONTROL-5A3056A4DA16 a list button makes that list the open one and shows its own items",
+    "note": "Now a button inside a div row (was the row itself). Two lists with different items; both directions driven."
+   },
+   {
+    "id": "CONTROL-4F00C85D8477",
+    "it": "CONTROL-4F00C85D8477 the pencil on the open list opens that list in the edit dialog",
+    "note": "Now a sibling of the list button (no stopPropagation needed)."
+   },
+   {
+    "id": "CONTROL-1CE76ABB5A7F",
+    "it": "CONTROL-1CE76ABB5A7F the dashed New list button opens the new list dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-47B3BE8B3180",
+    "it": "CONTROL-47B3BE8B3180 with no lists the empty state offers Create List, which opens the new list dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3A88E3E9FD36",
+    "it": "CONTROL-3A88E3E9FD36 the Bought button appears once something is ticked and opens the pantry dialog with what was ticked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7309283A7B87",
+    "it": "CONTROL-7309283A7B87 the Clear button clears the ticked items of the open list, says how many, and is held while it runs",
+    "note": "Works; label is partly hardcoded English (\"{n} done\"), see defects."
+   },
+   {
+    "id": "CONTROL-4BD1CD51B4A4",
+    "it": "CONTROL-4BD1CD51B4A4 typing in the search box narrows the list to the items that match, whatever the case",
+    "note": "Filtering works for matching searches. A search that matches nothing shows the \"List is empty\" state (defect recorded, not asserted). Input has only a hardcoded English placeholder as its name."
+   },
+   {
+    "id": "CONTROL-078B116DFCCC",
+    "it": "CONTROL-078B116DFCCC the clear-search button appears with a search, is named, and brings the whole list back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DAD4E3A33D62",
+    "it": "CONTROL-DAD4E3A33D62 a store chip is pressed by a click, hands over to another store, and is released by a second click",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-14973DF8FE2F",
+    "it": "CONTROL-14973DF8FE2F Copy list puts what is still to buy on the clipboard, says how many lines, and reports a browser that refuses",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-53318B72EE79",
+    "it": "CONTROL-53318B72EE79 the Open store link names the picked store and goes to its grocery page in a new tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B8FCF55E85CD",
+    "it": "CONTROL-B8FCF55E85CD a category heading folds its own items away and unfolds them again",
+    "note": "Works; the \"{n} item(s)\" / \"{n} done\" counts in the heading are hardcoded English, see defects."
+   },
+   {
+    "id": "CONTROL-6FA661461273",
+    "it": "CONTROL-6FA661461273 the check button ticks an item and unticks a ticked one, is held while it runs, and reports a refusal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3689CC6B6818",
+    "it": "CONTROL-3689CC6B6818 each item still to buy gets a named search link at the picked store, and a ticked item gets none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7F1213E360C2",
+    "it": "CONTROL-7F1213E360C2 the delete button removes that item from the list, is held while it runs, and reports a refusal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C0B8481448BE",
+    "it": "CONTROL-C0B8481448BE submitting the quick-add form adds the typed item to the open list and shows it there",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-254376EE0669",
+    "it": "CONTROL-254376EE0669 the category select is named, offers the eleven aisles, and files the new item under the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-383FD4EDBEA3",
+    "it": "CONTROL-383FD4EDBEA3 the item box holds what is typed and is emptied once the item is added",
+    "note": "Controlled input without a name attribute; located by its placeholder inside the quick-add form and driven through onChange."
+   },
+   {
+    "id": "CONTROL-C96B6C7A4AE7",
+    "it": "CONTROL-C96B6C7A4AE7 the Add button is the form\u2019s submit, appears once something is typed, and is held while the add runs",
+    "note": "Located as the form's only type=submit button; label \"Add\" is hardcoded English."
+   },
+   {
+    "id": "CONTROL-FC227A747BDB",
+    "it": "CONTROL-FC227A747BDB CONTROL-469B53BB475C creating a list saves it for the family, opens it, and lists it in the sidebar",
+    "note": "Mount, onCreated (new list becomes the open one) and the sidebar refresh are asserted on screen; onClose is in the CONTROL-CCE7E530C136 test."
+   },
+   {
+    "id": "CONTROL-1779FFCD21D6",
+    "it": "CONTROL-1779FFCD21D6 CONTROL-B0D041FD4919 submitting with no total puts the ticked items in the pantry, records no purchase, and takes them off the list",
+    "note": "Mount with the ticked items, onDone (closes, list re-read) asserted; onRefresh without closing is in the partial-failure test."
+   },
+   {
+    "id": "CONTROL-B4625D4CA5B6",
+    "it": "CONTROL-B4625D4CA5B6 CONTROL-366FC592A9C6 saving the edit form renames the list in the database, the sidebar and the header",
+    "note": "Mount, onSaved and the sidebar/header refresh asserted on screen; onArchive is in the CONTROL-E0EB19C3F6E9 test."
+   },
+   {
+    "id": "CONTROL-CCE7E530C136",
+    "it": "CONTROL-CCE7E530C136 closing the new list dialog takes it away and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-469B53BB475C",
+    "it": "CONTROL-FC227A747BDB CONTROL-469B53BB475C creating a list saves it for the family, opens it, and lists it in the sidebar",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0BC96239C4E6",
+    "it": "CONTROL-0BC96239C4E6 the store presets are a group named by the Quick start heading",
+    "note": "The <label> is now a <span id> naming a role=group via aria-labelledby; the link between the two is asserted."
+   },
+   {
+    "id": "CONTROL-118FA024D5D9",
+    "it": "CONTROL-118FA024D5D9 a store preset fills in the name and icon and files the list under that store",
+    "note": "Works; the selected preset is shown by colour only (no aria-pressed), see defects."
+   },
+   {
+    "id": "CONTROL-8D6D35B68F70",
+    "it": "CONTROL-8D6D35B68F70 the list name box is labelled, required of the form, and what is typed in it is the name saved",
+    "note": "Controlled input with no name attribute; located by its Field label and driven through onChange with a non-default value."
+   },
+   {
+    "id": "CONTROL-CA6A194572E9",
+    "it": "CONTROL-CA6A194572E9 an icon button in the new list dialog picks the icon the list is saved and shown with",
+    "note": "Works; the selected icon is shown by a ring only (no aria-pressed), see defects."
+   },
+   {
+    "id": "CONTROL-DAD16FC1E298",
+    "it": "CONTROL-DAD16FC1E298 Cancel in the new list dialog closes it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0671C5D94014",
+    "it": "CONTROL-0671C5D94014 Create List is the new list form\u2019s submit and is held while the list is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8F0DEBF80ECB",
+    "it": "CONTROL-8F0DEBF80ECB closing the edit dialog takes it away and leaves the list as it was",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-366FC592A9C6",
+    "it": "CONTROL-B4625D4CA5B6 CONTROL-366FC592A9C6 saving the edit form renames the list in the database, the sidebar and the header",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5E1017DF3FE0",
+    "it": "CONTROL-5E1017DF3FE0 the edit dialog\u2019s name box starts with the list\u2019s name and what is typed in it is the name saved",
+    "note": "Controlled input with no name attribute; located by its Field label; driven on the second list so the value could not come from the first."
+   },
+   {
+    "id": "CONTROL-EB2528154817",
+    "it": "CONTROL-EB2528154817 an icon button in the edit dialog changes the icon the list is saved and shown with",
+    "note": "Works; the selected icon is shown by a ring only (no aria-pressed), see defects."
+   },
+   {
+    "id": "CONTROL-E0EB19C3F6E9",
+    "it": "CONTROL-E0EB19C3F6E9 Archive stamps the list archived, takes it off the page, opens the next list, and reports a refusal",
+    "note": "The archive write, toast, screen update and refusal are covered. Archive runs on one tap with no confirmation and nothing in the app un-archives a list (defect recorded). The test mocks useConfirm answering yes, so it does not pin the missing confirmation."
+   },
+   {
+    "id": "CONTROL-2798D8B6E321",
+    "it": "CONTROL-2798D8B6E321 Cancel in the edit dialog closes it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C5E48638DA71",
+    "it": "CONTROL-C5E48638DA71 Save is the edit form\u2019s submit and is held while the change is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B66B960C4F1E",
+    "it": "CONTROL-B66B960C4F1E closing the bought dialog takes it away and records nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B0D041FD4919",
+    "it": "CONTROL-1779FFCD21D6 CONTROL-B0D041FD4919 submitting with no total puts the ticked items in the pantry, records no purchase, and takes them off the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CE8FF5D4FE79",
+    "it": "CONTROL-CE8FF5D4FE79 the Total spent box is labelled, takes a decimal comma, and a typed total is what gets recorded as the purchase",
+    "note": "Controlled input with no name attribute; located by its Field label."
+   },
+   {
+    "id": "CONTROL-9B4FEC781D9E",
+    "it": "CONTROL-9B4FEC781D9E the Store box is labelled and the store typed in it is sent, trimmed, with the purchase",
+    "note": "Controlled input with no name attribute; located by its Field label."
+   },
+   {
+    "id": "CONTROL-7514CE465857",
+    "it": "CONTROL-7514CE465857 Cancel in the bought dialog closes it and records nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9AF1923774F4",
+    "it": "CONTROL-9AF1923774F4 Put it in the pantry is the bought form\u2019s submit and is held while the shop is being recorded",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/home-module.tsx",
+  "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B724B756E80F",
+    "it": "CONTROL-B724B756E80F a failed assets read shows its error with a retry that re-reads the assets",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-60C96325CA76",
+    "it": "CONTROL-60C96325CA76 a failed tasks read shows its error with a retry that re-reads the tasks",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-512B4A065840",
+    "it": "CONTROL-512B4A065840 a failed documents read shows its error with a retry that re-reads the documents",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-65025B1EF2D1",
+    "it": "CONTROL-65025B1EF2D1 the Add asset button opens the add-asset dialog, and only a manager is offered it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A8F093B485E4",
+    "it": "CONTROL-A8F093B485E4 the Add task button opens the add-task dialog, and only a manager is offered it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CEDE5C31491C",
+    "it": "CONTROL-CEDE5C31491C a warranty row's View file button opens that warranty file in a new tab, and reports a file that cannot be opened",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A1A382776C4D",
+    "it": "CONTROL-A1A382776C4D a warranty row's Manage button opens the files dialog of that asset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0160A6A7D98E",
+    "it": "CONTROL-0160A6A7D98E a task's Done button completes that task and takes it off the list, rolls a repeating one forward, and reports a change that was not saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-882F4E199F67",
+    "it": "CONTROL-882F4E199F67 an asset's Manuals and warranty button opens the files dialog of that asset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D987E5C07A76",
+    "it": "CONTROL-D987E5C07A76 an asset's View details link goes to that asset's own page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1616A5479AA5",
+    "it": "CONTROL-1616A5479AA5 an asset's Remove button deletes the asset and its files after a confirm, leaves it on a decline, and reports a refusal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6743956B0821",
+    "it": "CONTROL-6743956B0821 the add-asset dialog closes when dismissed, and on a saved asset closes and puts the asset on the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B302167FB481",
+    "it": "CONTROL-B302167FB481 the add-task dialog is given the assets to link, closes when dismissed, and on a saved task closes and lists the task",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CD969660B2F3",
+    "it": "CONTROL-CD969660B2F3 the files dialog shows only its own asset's files, re-reads assets and documents after a change, and opens from an ?asset= link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1A92E93E4B91",
+    "it": "CONTROL-1A92E93E4B91 the dialog is titled with its asset's name and closing it takes it off the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-343D02558BDB",
+    "it": "CONTROL-343D02558BDB the Warranty expires date shows the saved date, takes a typed one, and is read-only for a non-manager",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-42AA8181951A",
+    "it": "CONTROL-42AA8181951A the Save button saves the typed warranty date, shows it in the warranties list, is busy while saving, and reports a date that was not saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6782C3C4435D",
+    "it": "CONTROL-6782C3C4435D a file's View file button opens that file in a new tab, and reports one that cannot be opened",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07410A1160A3",
+    "it": "CONTROL-07410A1160A3 a file's Remove file button deletes the object and its row after a confirm, is disabled meanwhile, and keeps the row when storage keeps the file",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2F08EE9B7D23",
+    "it": "CONTROL-2F08EE9B7D23 the File type select starts on Manual and picking Warranty files the next upload as a warranty with the typed expiry",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0A07606A5713",
+    "it": "CONTROL-0A07606A5713 the hidden file input uploads the chosen file as a manual of this asset and lists it, refuses one too large, and undoes an upload whose row was refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-221E4EFE7FA4",
+    "it": "CONTROL-221E4EFE7FA4 the upload button opens the file picker, is named for the kind being uploaded, and is busy while a file uploads",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B84D2FF140C3",
+    "it": "CONTROL-B84D2FF140C3 the dialog's View details link goes to the open asset's own page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CF26C2850546",
+    "it": "CONTROL-CF26C2850546 the Close button closes the files dialog without writing anything",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1BB88F09087A",
+    "it": "CONTROL-1BB88F09087A the dialog is titled Add home asset and closing it takes it off the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AFE960762B1A",
+    "it": "CONTROL-AFE960762B1A submitting the form adds the asset to this family, refuses a blank name, and keeps the dialog open on a failed save",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F5B6AA8B7AB8",
+    "it": "CONTROL-F5B6AA8B7AB8 the Item name field names the asset, trimmed, and is what the page lists it by",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4754DFF44D44",
+    "it": "CONTROL-4754DFF44D44 the Category field is saved on the asset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BB341E006BA5",
+    "it": "CONTROL-BB341E006BA5 the Location field is saved on the asset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BB2C1C8A7AFE",
+    "it": "CONTROL-BB2C1C8A7AFE the Brand field is saved on the asset and shown on its card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-00C2AC4ADD15",
+    "it": "CONTROL-00C2AC4ADD15 the Model field is saved on the asset and shown on its card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1F54EA7520EA",
+    "it": "CONTROL-1F54EA7520EA the Warranty until date is saved on the asset and lists it under warranties",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-566C8AD98107",
+    "it": "CONTROL-566C8AD98107 the Cancel button closes the dialog and adds nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E41ACC1E34A",
+    "it": "CONTROL-6E41ACC1E34A the Add asset button is the form's submit and is busy while the asset is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4ACCFE0D62DE",
+    "it": "CONTROL-4ACCFE0D62DE the dialog is titled Add maintenance task and closing it takes it off the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C20782F7CDB0",
+    "it": "CONTROL-C20782F7CDB0 submitting the form adds an open one-off task to this family, refuses a blank title, and keeps the dialog open on a failed save",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-23E8430DCC7B",
+    "it": "CONTROL-23E8430DCC7B the Task field titles the task, trimmed, and is what the list shows",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-17E8A2D8DC46",
+    "it": "CONTROL-17E8A2D8DC46 the Priority select starts on medium, offers low, medium and high, and the picked one is saved and shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-81F01628DCF4",
+    "it": "CONTROL-81F01628DCF4 the Related asset select offers None and each asset, and links the task to the picked asset",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DF3EE9C680E2",
+    "it": "CONTROL-DF3EE9C680E2 the Description box is saved on the task, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CB25DA862A21",
+    "it": "CONTROL-CB25DA862A21 the Cancel button closes the dialog and adds nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F4DEFF26E352",
+    "it": "CONTROL-F4DEFF26E352 the Create task button is the form's submit and is busy while the task is being saved",
+    "note": ""
+   }
+  ]
+ }
+]

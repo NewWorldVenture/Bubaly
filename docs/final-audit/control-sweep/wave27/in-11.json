@@ -1,0 +1,15 @@
+{
+ "file": "components/marketing/decisions-band.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6FA73F9BCE69",
+   "desc": "Link at line 55",
+   "then": "\n      <div className=\"mt-8 flex flex-col items-center gap-3 xs:flex-row xs:justify-center\">\n        <Link href=\"/security#ai-trust\" className=\"focus-visible:focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.025] px-5 text-sm font-semibold text-white transition hover:bg-white/[0.07]\">\n          <ShieldCheck className=\"h-4 w-4 text-emerald-400\" aria-hidden />\n          {t('decisionsBand.readTrustCenter')}\n        </Link>"
+  },
+  {
+   "id": "CONTROL-0BC2AA067DB0",
+   "desc": "Link at line 59",
+   "then": "          {t('decisionsBand.readTrustCenter')}\n        </Link>\n        <Link href=\"/ai\" className=\"focus-visible:focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold text-violet-300 transition hover:bg-white/[0.045]\">\n          <Wand2 className=\"h-4 w-4\" aria-hidden />\n          {t('decisionsBand.seeItAct')}\n        </Link>"
+  }
+ ]
+}

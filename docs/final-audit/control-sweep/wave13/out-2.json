@@ -1,0 +1,22 @@
+{"file":"components/modules/focus-module.tsx",
+ "test":"tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+ "tests_passed":13, "zones_ok":true,
+ "commit":"0ca869caf",
+ "controls":[
+  {"id":"CONTROL-B7F9716AEE28","status":"covered","it":"the Try again button on a failed load re-reads the day and shows the first item","note":"Now line 201. A faulted calendar_events read shows the alert; clicking Try again re-reads and shows the to-do."},
+  {"id":"CONTROL-492E62180115","status":"covered","it":"the Refresh button on an empty day re-reads and picks up a to-do added since","note":"Now line 217. An empty day; after a to-do is seeded, Refresh shows it (1 of 1)."},
+  {"id":"CONTROL-11A11795F808","status":"covered","it":"Mark done completes the to-do through its action, shows Saving and disables the buttons while pending, then moves on","note":"Now line 250. completeTodoAction('todo-1', true); Saving status shown and buttons disabled while pending; toast; advances to the second item; the session counter shows 1. The failure path is covered by 'Mark done that the server refuses shows the reason and keeps the to-do on screen'."},
+  {"id":"CONTROL-43C85D2AC0E6","status":"covered","it":"Submit for approval sends the chore through its action and says it waits for approval; Next event reviews an event without saving","note":"Now line 254. Event: Next event advances with no action call. Chore: setChoreStatusAction('asg-1','submitted') runs, the toast appears and the review summary shows. The 'done' outcome is also covered. The label is hard-coded English (see defects)."},
+  {"id":"CONTROL-601E6F85FB5A","status":"covered","it":"Skip moves to the next item without saving anything, and the skipped to-do stays open","note":"Now line 258. Two distinct to-dos: Skip goes to the second, then to the finished summary, with no action call. Disabled while saving is asserted in the Mark done it."},
+  {"id":"CONTROL-26DB5FCE99F9","status":"covered","it":"the Focus timer label names the duration select","note":"Now line 288. label htmlFor matches the select id; the section aria-label is 'Focus timer'."},
+  {"id":"CONTROL-0DF398E90E78","status":"covered","it":"the duration select sets the timer length, and is locked during a session","note":"Now line 289. Choosing 45 shows 45:00; the select is disabled once the timer runs. Option text 'N minutes' is hard-coded English."},
+  {"id":"CONTROL-C9E237070892","status":"covered","it":"Start timer counts down, and after expiry offers Start again without completing the task","note":"Now line 302. Counts down 5:00 to 03:59 to 00:00; expiry message; no completion call; Start again restarts at 05:00. Labels are hard-coded English."},
+  {"id":"CONTROL-F2638E8E2C16","status":"covered","it":"Pause timer freezes the remaining time","note":"Now line 304. Paused at 24:30 and still 24:30 ten minutes later; the Paused status is shown."},
+  {"id":"CONTROL-82FD92DE72C9","status":"covered","it":"Resume timer continues from where it was paused","note":"Now line 306. Resumed after a 10-minute pause, a tick 15s later shows 24:15."},
+  {"id":"CONTROL-E53E83675664","status":"covered","it":"Cancel timer resets to the chosen length and unlocks the duration","note":"Now line 308. From 13:30 of 15:00 it returns to 15:00, the select is enabled, Start timer is back and Cancel is gone."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English user-facing text in Focus Mode (not translated)","evidence":"components/modules/focus-module.tsx: 'Submit for approval' / 'Next event' (l.255), 'Nothing on your plate' / 'Focus review finished' (l.211), 'Happening today' / 'One thing at a time' / 'of' (l.237), 'All day', 'Due today', 'Open task', 'To-do', 'Chore' subtitles (l.124-134), '{n} minutes' options (l.292), timer status sentences (l.297-299), 'Start again' / 'Start timer' (l.303). This is hard-coded English only and was not fixed this wave."}
+ ],
+ "fixed":[]
+}

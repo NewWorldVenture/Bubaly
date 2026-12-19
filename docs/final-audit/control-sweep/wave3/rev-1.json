@@ -1,0 +1,429 @@
+[
+ {
+  "component": "components/modules/watchlist-module.tsx",
+  "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B0755E0FCC62",
+    "it": "CONTROL-B0755E0FCC62 a failed read shows the error with a retry that re-reads all three lists",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-510B5F3C5985",
+    "it": "CONTROL-510B5F3C5985 Add title in the header opens an empty add dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7D4DD3573B40",
+    "it": "CONTROL-7D4DD3573B40 someone who left the household is shown as unavailable and can be removed from tonight",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-02AA00743607",
+    "it": "CONTROL-02AA00743607 a time preset sets how long the family has, and a longer title stops fitting",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3B5C5EC26CC8",
+    "it": "CONTROL-3B5C5EC26CC8 the Service select narrows the picks to one service",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C63ABD8A73A4",
+    "it": "CONTROL-C63ABD8A73A4 We watched it on a pick opens the movie-night dialog for that pick",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A15578934C21",
+    "it": "CONTROL-A15578934C21 each status tab shows the titles in that status",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7047AEBE024C",
+    "it": "CONTROL-7047AEBE024C the Kind select narrows the list to one kind",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0F1790C5CA76",
+    "it": "CONTROL-0F1790C5CA76 an empty watchlist offers Add the first title, which opens the add dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-95A6F9937AB8",
+    "it": "CONTROL-95A6F9937AB8 Love it casts the reader\u2019s vote on that title, shows it, and takes it back on a second press",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F1DB8E25FCBD",
+    "it": "CONTROL-F1DB8E25FCBD Thumbs up changes the reader\u2019s earlier vote to up, and a failed change is reported",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E25072E4F300",
+    "it": "CONTROL-E25072E4F300 Thumbs down votes a title down, replaces a vote the screen had not seen yet, and reports a refused change",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C772C8E46689",
+    "it": "CONTROL-C772C8E46689 the check on a row opens the movie-night dialog for that title, and a watched title has none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-27BB5005023E",
+    "it": "CONTROL-27BB5005023E the TV button starts a wanted title, says so, and reports a failed or refused start",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A0DE8C261ACB",
+    "it": "CONTROL-A0DE8C261ACB the pencil opens the edit dialog filled with that title",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EE165261C462",
+    "it": "CONTROL-EE165261C462 the bin removes that title once confirmed, and reports a failed or refused removal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D4F39F5B24A8",
+    "it": "CONTROL-D4F39F5B24A8 the bin on a movie night deletes that night once confirmed and takes it off the screen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4D4DBD5BF36F",
+    "it": "CONTROL-4D4DBD5BF36F a saved new title closes the dialog, says so, and joins the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6EB1C140422D",
+    "it": "CONTROL-6EB1C140422D the dialog is named for what it does and its own close dismisses it without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7D882116552C",
+    "it": "CONTROL-7D882116552C submitting the form without a title is refused before anything is written",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1FA6A5E232CE",
+    "it": "CONTROL-1FA6A5E232CE the Title field names the title, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-22E390953AFB",
+    "it": "CONTROL-22E390953AFB the Kind select saves the kind chosen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1D6281DFB563",
+    "it": "CONTROL-1D6281DFB563 the Year field saves the year as a number and shows it beside the title",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A5F1E406CC3A",
+    "it": "CONTROL-A5F1E406CC3A the Runtime field saves the minutes as a number and shows them on the row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D7CBEBDE20B5",
+    "it": "CONTROL-D7CBEBDE20B5 the Age rating select saves the rating chosen and sets the minimum age from it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EA241F4A5D23",
+    "it": "CONTROL-EA241F4A5D23 the Min age override replaces the age the rating would give",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1362655D1E4F",
+    "it": "CONTROL-1362655D1E4F the Priority select saves the priority chosen, and a must-watch leads the picks",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-66B59F4A9796",
+    "it": "CONTROL-66B59F4A9796 the Where select saves the service chosen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9CA42FFB5306",
+    "it": "CONTROL-9CA42FFB5306 the Status select saves the status chosen, and the title is filed under that tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6E7A11285A35",
+    "it": "CONTROL-6E7A11285A35 the Genres field saves a tidy lower-case list from what was typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BC5E4E81D01F",
+    "it": "CONTROL-BC5E4E81D01F the Link field saves the address, trimmed, and shows it again on edit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1C616071D115",
+    "it": "CONTROL-1C616071D115 the Notes field saves the note, trimmed, and shows it again on edit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-89208CCC0E7F",
+    "it": "CONTROL-89208CCC0E7F Cancel closes the title dialog without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C38B27A4DCF8",
+    "it": "CONTROL-C38B27A4DCF8 Add title is the form\u2019s submit button, busy while the title is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-08D1044C6C81",
+    "it": "CONTROL-08D1044C6C81 the dialog is named for the title watched and its own close dismisses it without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-43C8CEC244BB",
+    "it": "CONTROL-43C8CEC244BB submitting the form logs the night for the title the dialog was opened on",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-69B55889F777",
+    "it": "CONTROL-69B55889F777 the When field starts on the family\u2019s today and saves the day chosen",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F464B614B6EF",
+    "it": "CONTROL-F464B614B6EF the Family rating select saves the stars chosen, or none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-75278AEEB06A",
+    "it": "CONTROL-75278AEEB06A a Who watched chip takes a member out of the night and puts them back",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E7AB036D8F8F",
+    "it": "CONTROL-E7AB036D8F8F the Notes field saves the note about the night, trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-29D77FC816EA",
+    "it": "CONTROL-29D77FC816EA Cancel closes the movie-night dialog without writing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3FBDC61D567D",
+    "it": "CONTROL-3FBDC61D567D Log movie night is the form\u2019s submit button, busy while the night is being saved",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/modules/sleep-module.tsx",
+  "test": "tests/the-sleep-coach-logs-nights-keeps-bedtime-routines-and-takes-a-daily-check-in.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8ED5E1207444",
+    "it": "CONTROL-8ED5E1207444 a failed read shows the error with a retry that re-reads nights, routines and check-ins",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D17FB8D3D014",
+    "it": "CONTROL-D17FB8D3D014 the check-in button opens the two-minute check-in, and reads \"Edit check-in\" once today has one",
+    "note": "Both names are hardcoded English, not translated (see defects, minor)."
+   },
+   {
+    "id": "CONTROL-83B28B14A428",
+    "it": "CONTROL-83B28B14A428 the header's \"Log last night\" opens the night form for the selected member",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B7B276BE78EF",
+    "it": "CONTROL-B7B276BE78EF a member tab switches whose nights, target and routine the page shows",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8FAB5CBF27A6",
+    "it": "CONTROL-8FAB5CBF27A6 with no nights on the chart, its own \"Log last night\" opens the night form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A4E08CD101E2",
+    "it": "CONTROL-A4E08CD101E2 the routine card's pencil is \"Create routine\" with none and \"Edit routine\" with one, and opens the routine form",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-86697C2A474D",
+    "it": "CONTROL-86697C2A474D the retire button asks first, then retires the routine and the card goes back to \"no routine\"",
+    "note": "Screen update after retire relies on the realtime UPDATE re-read (table is published); a second it covers the zero-row case."
+   },
+   {
+    "id": "CONTROL-5E019A4B18E6",
+    "it": "CONTROL-5E019A4B18E6 \"Set one up\" on an empty routine card opens the routine form for that member",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-193D8FF597EE",
+    "it": "CONTROL-193D8FF597EE opens on today's night when there is one, saves over it, closes and says \"Night logged\"",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BFF3D43AE042",
+    "it": "CONTROL-BFF3D43AE042 opens for the member on the tab with that age's defaults, saves under them, closes and says \"Routine saved\"",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-55814A88F8BE",
+    "it": "CONTROL-55814A88F8BE opens on today's check-in when there is one, saves over it, closes and says \"Check-in saved\"",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A67FC7C36FA3",
+    "it": "CONTROL-A67FC7C36FA3 the dialog is titled \"Log a night\" and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AB4F66FAFA9F",
+    "it": "CONTROL-AB4F66FAFA9F submitting files the night under the morning it ended, for this member, family and author",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2EC6B6462028",
+    "it": "CONTROL-2EC6B6462028 the \"Woke up\" box takes the wake time, and the night is filed under that morning",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E952E778326C",
+    "it": "CONTROL-E952E778326C the quality select offers Skip and 5 to 1, and the pick is saved and shown",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8FC75F8492EE",
+    "it": "CONTROL-8FC75F8492EE the \"Woke up (times)\" box saves how often the sleeper woke, and the card shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E7C1E100D4C8",
+    "it": "CONTROL-E7C1E100D4C8 the source select offers by hand, wearable and estimate, and the pick is saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2BE101F55FAC",
+    "it": "CONTROL-2BE101F55FAC the notes box saves the trimmed note, and it is there when the night is opened again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3069E9AD040F",
+    "it": "CONTROL-3069E9AD040F Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F83B4BD245CB",
+    "it": "CONTROL-F83B4BD245CB \"Save night\" is the form's submit, and is disabled while the night is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3D7A7F9B7F02",
+    "it": "CONTROL-3D7A7F9B7F02 the dialog is titled for a new or an existing routine, and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A9CAEC3B1A40",
+    "it": "CONTROL-A9CAEC3B1A40 submitting a new routine inserts it for this member, family and author, and the card shows it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4613D7BA1EEE",
+    "it": "CONTROL-4613D7BA1EEE the Name box names the routine on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F40D56C7306C",
+    "it": "CONTROL-F40D56C7306C the Wake box sets the target wake time shown on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-498E14357881",
+    "it": "CONTROL-498E14357881 the wind-down box sets the minutes shown on the card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A07C7614F5B7",
+    "it": "CONTROL-A07C7614F5B7 each night button switches that night on or off, and the saved nights follow",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CB7D959D5198",
+    "it": "CONTROL-CB7D959D5198 the steps box saves one step per non-empty line, in order, and the card lists them",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-83C66FA3444D",
+    "it": "CONTROL-83C66FA3444D Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BBE434DCE90A",
+    "it": "CONTROL-BBE434DCE90A \"Save routine\" is the form's submit, and is disabled while the routine is being saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BA87FF9CD7E5",
+    "it": "CONTROL-BA87FF9CD7E5 a scale is a labelled radio group of 1 to 5, and picking a number checks that one alone",
+    "note": "Scale's inner radio button, driven on the Energy scale."
+   },
+   {
+    "id": "CONTROL-6A28AA4ED987",
+    "it": "CONTROL-6A28AA4ED987 a habit toggle is a pressed/unpressed button that flips on each click",
+    "note": "Toggle's inner button, driven on Screens in bed."
+   },
+   {
+    "id": "CONTROL-B37F15FA6D04",
+    "it": "CONTROL-B37F15FA6D04 the dialog is titled \"Two-minute check-in\" and its own close dismisses it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BC7AC5A91A48",
+    "it": "CONTROL-BC7AC5A91A48 submitting saves today's check-in on the family's day, for this member, family and author",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F90640FFC6FE",
+    "it": "CONTROL-F90640FFC6FE the \"Energy today\" scale sets the energy that is saved, and leaves mood alone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C35CDFDA2F79",
+    "it": "CONTROL-C35CDFDA2F79 the \"Mood today\" scale sets the mood that is saved, and leaves energy alone",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C2943026304E",
+    "it": "CONTROL-C2943026304E \"Caffeine after 2pm\" saves late caffeine, and only that habit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-670B5D97252B",
+    "it": "CONTROL-670B5D97252B \"Screens in bed\" saves screens in bed, and only that habit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-44FFD23F62FA",
+    "it": "CONTROL-44FFD23F62FA \"Exercised\" saves the exercise, and only that habit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5A1E9E3C7F35",
+    "it": "CONTROL-5A1E9E3C7F35 the notes box saves the trimmed note, and it is there when the check-in is opened again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-09FAA234601E",
+    "it": "CONTROL-09FAA234601E Cancel closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EE455F132F26",
+    "it": "CONTROL-EE455F132F26 \"Save check-in\" is the form's submit, and is disabled while the check-in is being saved",
+    "note": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/marketplace-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-06B94F173468",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "button at line 341",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "Driven and saved row asserted in the named it; the board did not show the edit until a reload (defect 1, fixed in the second commit)."
+   },
+   {
+    "id": "CONTROL-9C1F93313645",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "button at line 343",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "RPC arguments and toasts asserted in the named it; the withdrawn listing stayed on the board (defect 1, fixed)."
+   },
+   {
+    "id": "CONTROL-6D46156D5DB4",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "button at line 345",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "Delete, photo removal and confirm asserted in the named it; the removed listing stayed on the board (defect 1, fixed)."
+   },
+   {
+    "id": "CONTROL-1C82E3ECFE01",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "Button at line 350",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "Insert, pending state and toasts asserted in the named it; the button stayed and \"Interest sent\" never appeared (defect 1, fixed)."
+   },
+   {
+    "id": "CONTROL-6B1E8FF8AB08",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "form at line 367",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "Insert and validation asserted in the named it; the posted listing did not appear on the board (defect 1, fixed)."
+   },
+   {
+    "id": "CONTROL-B9158280D96D",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "Button at line 452",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "RPC, held state, toast and dialog close asserted in the named it; the card still read \"2 offers\" and not claimed (defect 1, fixed)."
+   },
+   {
+    "id": "CONTROL-5426F2E46F41",
+    "file": "components/modules/marketplace-module.tsx",
+    "control": "button at line 453",
+    "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+    "defect": "RPC, held state and toasts asserted in the named it; the declined offer stayed in the dialog with live buttons (defect 1, fixed)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/money-timeline-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CDF47709DF1A",
+    "file": "components/modules/money-timeline-module.tsx",
+    "control": "button at line 168",
+    "test": "tests/the-financial-copilot-lets-a-parent-clear-its-money-insights-and-open-each-week-of-the-forecast.test.ts",
+    "defect": "Driven and asserted (action args, card removed, restored with alert on transport failure, all-caught-up line). Defect: one tap permanently clears a household-wide advisory with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/moving-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0A356BF2454C",
+    "file": "components/modules/moving-module.tsx",
+    "control": "button at line 541",
+    "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+    "defect": "toggle behaviour (aria-pressed, is_fragile saved) works, but its visible/accessible name is 'fragile \u00b7' (see defects); test finds it by position, not by name"
+   }
+  ]
+ }
+]

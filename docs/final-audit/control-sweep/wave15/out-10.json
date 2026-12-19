@@ -1,0 +1,70 @@
+{
+ "file": "components/auto/accident-client.tsx",
+ "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A315CE61EA89",
+   "status": "covered",
+   "it": "CONTROL-A315CE61EA89 the Call 911 link is named and dials 911",
+   "note": "line 44 now; class text-white became text-danger-fg. The number is hard-coded 911 for every locale (de/fr/it/nl/pt/es catalogues also say 911); GSM phones route 911 to the local emergency number, so not recorded as a defect."
+  },
+  {
+   "id": "CONTROL-C995E2971173",
+   "status": "covered",
+   "it": "CONTROL-C995E2971173 the Call insurance claims link dials the policy claims line, and is absent without one",
+   "note": "line 45; rendered only when claimsPhone is set"
+  },
+  {
+   "id": "CONTROL-160502B47C1E",
+   "status": "covered",
+   "it": "CONTROL-160502B47C1E the Vehicle select lists each vehicle by its label and sends the picked one",
+   "note": "line 53; no form, so no name attribute; located by its wrapping Field label"
+  },
+  {
+   "id": "CONTROL-FFBF38CB830A",
+   "status": "covered",
+   "it": "CONTROL-FFBF38CB830A CONTROL-4D87B58999DE the Someone may be injured checkbox toggles and is sent as injuries",
+   "note": "line 54; the label wrapping the checkbox"
+  },
+  {
+   "id": "CONTROL-4D87B58999DE",
+   "status": "covered",
+   "it": "CONTROL-FFBF38CB830A CONTROL-4D87B58999DE the Someone may be injured checkbox toggles and is sent as injuries",
+   "note": "line 54; checkbox input"
+  },
+  {
+   "id": "CONTROL-34B76897C094",
+   "status": "defect",
+   "it": "CONTROL-34B76897C094 the What happened textarea holds what was typed and is sent as the situation",
+   "note": "line 56; driven and asserted, but it has no maxLength while the route silently cuts the situation to 1500 characters (see defects)"
+  },
+  {
+   "id": "CONTROL-DF28FE1EBF0E",
+   "status": "defect",
+   "it": "CONTROL-DF28FE1EBF0E the Get step-by-step help button waits for a description, shows its pending state, then the answer or the error",
+   "note": "line 57; disabled/pending/answer/server error/fallback/network error all asserted; a non-JSON error reply is reported as a network error (see defects)"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A failed reply whose body is not JSON (e.g. the platform's HTML 504 when the AI call times out, or a proxy 502) is shown as 'Network error.' although the request reached the server.",
+   "evidence": "components/auto/accident-client.tsx run(): `const data = await res.json();` throws on a non-JSON body and the catch sets t('accidentClient.networkError') instead of t('accidentClient.requestFailed')."
+  },
+  {
+   "summary": "The 'What happened?' textarea has no length limit, but the route keeps only the first 1500 characters, so a longer description is silently cut before the model sees it and before it is logged to auto_ai_logs.",
+   "evidence": "components/auto/accident-client.tsx line 56 Textarea has no maxLength; app/api/ai/auto/accident/route.ts: `String(body.situation ?? '').slice(0, 1500).trim()`."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A non-JSON error reply (gateway timeout page) now shows 'Request failed.' instead of 'Network error.'",
+   "commit": "2638b3c0d"
+  },
+  {
+   "summary": "The 'What happened?' textarea now has maxLength 1500, matching what the route reads, so a long description is no longer cut silently",
+   "commit": "2638b3c0d"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "file": "components/auto/service-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D775717F1D70",
+   "desc": "Button at line 32",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <div><h2 className=\"text-sm font-semibold\">{t('serviceClient.serviceLog')}</h2><p className=\"text-xs text-muted\">{t('serviceClient.oilChangesTiresRepairsAFull')}</p></div>\n        <Button onClick={() => setOpen(true)}><Plus className=\"h-4 w-4\" /> {t('serviceClient.logService')}</Button>\n      </div>\n\n      {records.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-CF41C1C3A101",
+   "desc": "Button at line 36",
+   "then": "\n      {records.length === 0 ? (\n        <EmptyState icon={Wrench} title={t('serviceClient.noServiceHistory')} description={t('serviceClient.logMaintenanceAsItHappens')} action={<Button onClick={() => setOpen(true)}><Plus className=\"h-4 w-4\" /> {t('serviceClient.logService')}</Button>} />\n      ) : (\n        <>\n          <Badge tone=\"neutral\">{t('serviceClient.totalLogged')}{totalSpend.toLocaleString()}</Badge>"
+  },
+  {
+   "id": "CONTROL-F1194D1D1E8F",
+   "desc": "button at line 51",
+   "then": "                    <td className=\"px-3 py-2 text-muted\">{r.mileage != null ? `${r.mileage.toLocaleString()} mi` : '\u2014'}</td>\n                    <td className=\"px-3 py-2\">{r.cost != null ? `$${Number(r.cost).toLocaleString()}` : '\u2014'}</td>\n                    <td className=\"px-3 py-2 text-right\"><button onClick={() => start(async () => { await deleteAutoServiceAction(r.id); })} className=\"text-muted hover:text-danger\"><Trash2 className=\"h-4 w-4\" /></button></td>\n                  </tr>\n                ))}\n              </tbody>"
+  },
+  {
+   "id": "CONTROL-1EC42943CFE6",
+   "desc": "Modal at line 60",
+   "then": "      )}\n\n      <Modal open={open} onClose={() => setOpen(false)} title={t('serviceClient.logAService')}>\n        <form action={(fd) => start(async () => { await saveAutoServiceAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={t('serviceClient.whatWasDone')}><Input name=\"title\" required placeholder={t('serviceClient.oilChangeRotation')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-BECBBE731C8B",
+   "desc": "form at line 61",
+   "then": "\n      <Modal open={open} onClose={() => setOpen(false)} title={t('serviceClient.logAService')}>\n        <form action={(fd) => start(async () => { await saveAutoServiceAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={t('serviceClient.whatWasDone')}><Input name=\"title\" required placeholder={t('serviceClient.oilChangeRotation')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue=\"\"><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-F87C7E538483",
+   "desc": "Input at line 62",
+   "then": "      <Modal open={open} onClose={() => setOpen(false)} title={t('serviceClient.logAService')}>\n        <form action={(fd) => start(async () => { await saveAutoServiceAction(fd); setOpen(false); })} className=\"space-y-3\">\n          <Field label={t('serviceClient.whatWasDone')}><Input name=\"title\" required placeholder={t('serviceClient.oilChangeRotation')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue=\"\"><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n            <Field label={t('serviceClient.date')}><Input type=\"date\" name=\"service_date\" defaultValue={new Date().toISOString().slice(0, 10)} /></Field>"
+  },
+  {
+   "id": "CONTROL-45D6B57A1898",
+   "desc": "Select at line 64",
+   "then": "          <Field label={t('serviceClient.whatWasDone')}><Input name=\"title\" required placeholder={t('serviceClient.oilChangeRotation')} /></Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue=\"\"><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n            <Field label={t('serviceClient.date')}><Input type=\"date\" name=\"service_date\" defaultValue={new Date().toISOString().slice(0, 10)} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-945341176E78",
+   "desc": "Input at line 65",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.vehicle')}><Select name=\"vehicle_id\" defaultValue=\"\"><option value=\"\">\u2014</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>\n            <Field label={t('serviceClient.date')}><Input type=\"date\" name=\"service_date\" defaultValue={new Date().toISOString().slice(0, 10)} /></Field>\n          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('serviceClient.provider')}><Input name=\"provider\" /></Field>"
+  },
+  {
+   "id": "CONTROL-A02DFD09DD77",
+   "desc": "Input at line 68",
+   "then": "          </div>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('serviceClient.provider')}><Input name=\"provider\" /></Field>\n            <Field label={t('serviceClient.cost')}><Input type=\"number\" name=\"cost\" /></Field>\n            <Field label={t('serviceClient.mileage')}><Input type=\"number\" name=\"mileage\" /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-DA0C83B74F4F",
+   "desc": "Input at line 69",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('serviceClient.provider')}><Input name=\"provider\" /></Field>\n            <Field label={t('serviceClient.cost')}><Input type=\"number\" name=\"cost\" /></Field>\n            <Field label={t('serviceClient.mileage')}><Input type=\"number\" name=\"mileage\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-337100CB8DD6",
+   "desc": "Input at line 70",
+   "then": "            <Field label={t('serviceClient.provider')}><Input name=\"provider\" /></Field>\n            <Field label={t('serviceClient.cost')}><Input type=\"number\" name=\"cost\" /></Field>\n            <Field label={t('serviceClient.mileage')}><Input type=\"number\" name=\"mileage\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.nextDueDate')}><Input type=\"date\" name=\"next_due_on\" /></Field>"
+  },
+  {
+   "id": "CONTROL-50C9550E2CA1",
+   "desc": "Input at line 73",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.nextDueDate')}><Input type=\"date\" name=\"next_due_on\" /></Field>\n            <Field label={t('serviceClient.nextDueMileage')}><Input type=\"number\" name=\"next_due_mileage\" /></Field>\n          </div>\n          <Field label={t('serviceClient.notes')}><Textarea name=\"description\" rows={2} /></Field>"
+  },
+  {
+   "id": "CONTROL-F6B1AADDC8FE",
+   "desc": "Input at line 74",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('serviceClient.nextDueDate')}><Input type=\"date\" name=\"next_due_on\" /></Field>\n            <Field label={t('serviceClient.nextDueMileage')}><Input type=\"number\" name=\"next_due_mileage\" /></Field>\n          </div>\n          <Field label={t('serviceClient.notes')}><Textarea name=\"description\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('serviceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{t('serviceClient.save')}</Button></div>"
+  },
+  {
+   "id": "CONTROL-09D5E6D1F699",
+   "desc": "Textarea at line 76",
+   "then": "            <Field label={t('serviceClient.nextDueMileage')}><Input type=\"number\" name=\"next_due_mileage\" /></Field>\n          </div>\n          <Field label={t('serviceClient.notes')}><Textarea name=\"description\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('serviceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{t('serviceClient.save')}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-0F8EBFDF130D",
+   "desc": "Button at line 77",
+   "then": "          </div>\n          <Field label={t('serviceClient.notes')}><Textarea name=\"description\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('serviceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{t('serviceClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  },
+  {
+   "id": "CONTROL-2755E4AA05C3",
+   "desc": "Button at line 77",
+   "then": "          </div>\n          <Field label={t('serviceClient.notes')}><Textarea name=\"description\" rows={2} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('serviceClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{t('serviceClient.save')}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  }
+ ]
+}

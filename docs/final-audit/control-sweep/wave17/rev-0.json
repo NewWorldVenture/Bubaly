@@ -1,0 +1,74 @@
+[
+ {
+  "component": "components/modules/move-date-recalculation.tsx",
+  "test": "tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A5473377CBD5",
+    "it": "CONTROL-A5473377CBD5 the dialog is named for the review and its own close (Escape, backdrop) dismisses it without a request",
+    "note": "Modal onClose invoked; parent closes it and the dialog is gone; no fetch."
+   },
+   {
+    "id": "CONTROL-2BDE05130B22",
+    "it": "CONTROL-2BDE05130B22 the visible \"New move date\" label wraps the date field it names",
+    "note": "Label contains the input and its text equals the input's accessible name."
+   },
+   {
+    "id": "CONTROL-1198411A2867",
+    "it": "CONTROL-1198411A2867 typing a new date into the date field enables the review and a cleared date disables it again",
+    "note": "Field has no name (not a form); located by aria-label, type/min/max asserted; second it shows a date change discards a prior review; role-gating it shows it disabled for a child."
+   },
+   {
+    "id": "CONTROL-DBFC46387157",
+    "it": "CONTROL-DBFC46387157 Review date change posts the chosen date, shows pending, then lists every deadline that shifts or stays",
+    "note": "Also 409 and network-loss error its, and the non-parent/adult gate."
+   },
+   {
+    "id": "CONTROL-3F67FA959C18",
+    "it": "CONTROL-3F67FA959C18 Cancel closes the dialog without sending anything",
+    "note": "Cancel button (line 159 now)."
+   },
+   {
+    "id": "CONTROL-25915CACE154",
+    "it": "CONTROL-25915CACE154 Apply reviewed date change sends exactly the reviewed preview with a request id, then hands the saved result back and the dialog closes",
+    "note": "Also failed-apply retry with the same request id, and mismatched-response refusal."
+   }
+  ]
+ },
+ {
+  "component": "components/auth/step-up-form.tsx",
+  "test": "tests/the-step-up-form-asks-for-an-authenticator-code-before-a-protected-page.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4992C5647183",
+    "it": "CONTROL-4992C5647183 the six-box code input is labelled, and filling the last box verifies the code against the verified factor and returns to the page that asked",
+    "note": "Real OtpInput: group aria-label is stepUp.codeLabel, six Digit N boxes; typing 5 digits sends nothing, the 6th calls challengeAndVerify({factorId, code}) and window.location.assign(next); boxes and Continue lock while navigating."
+   },
+   {
+    "id": "CONTROL-7753B9C32536",
+    "it": "CONTROL-7753B9C32536 a refused code shows the error notice and clears the boxes; a failed factor read shows the notice with a Try again that reads again",
+    "note": "Refused code: invalid-code headline, no retry, boxes cleared and unlocked. Failed listFactors: network headline plus Supabase's words, Try again re-reads and the boxes appear."
+   },
+   {
+    "id": "CONTROL-CAA82B27525A",
+    "it": "CONTROL-CAA82B27525A the Continue button stays disabled until a six-digit code is in, then verifies that code and hands back in place",
+    "note": "Disabled with 5 digits; a full code set through OtpInput's onChange (the form's setter, without onComplete) enables it; click verifies the code, shows loading and locks Not now; in gate mode onVerified fires and the boxes clear."
+   },
+   {
+    "id": "CONTROL-59A8DC696E91",
+    "it": "CONTROL-59A8DC696E91 the Back to dashboard button pushes the dashboard, and in a gate the same slot is Not now and hands back",
+    "note": "Back to dashboard calls router.push('/dashboard'); gate mode renders Not now, which calls onBack. Also checks the serverReadFailed alert, titleId and description."
+   },
+   {
+    "id": "CONTROL-105422D391EC",
+    "it": "CONTROL-105422D391EC the sign-out form posts to /auth/signout and, submitted, signs this browser out and goes to login",
+    "note": "The form is now the shared SignOutForm (action /auth/signout, method post). Submitting signs out the captured session, then router.replace('/login') and refresh run, and aria-busy goes true."
+   },
+   {
+    "id": "CONTROL-0BC8A1F9359D",
+    "it": "CONTROL-0BC8A1F9359D the Sign out instead button is the sign-out form's submit and locks while signing out",
+    "note": "The button is type=submit inside the sign-out form and is disabled once signing out."
+   }
+  ]
+ }
+]

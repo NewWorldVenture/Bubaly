@@ -1,0 +1,30 @@
+{
+ "file": "components/ui/avatar-picker.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1B48E8862CB6",
+   "desc": "input at line 83",
+   "then": "    <div>\n      {/* Hidden form input */}\n      <input type=\"hidden\" name={name} value={selected} />\n\n      {/* Live preview + label */}\n      <div className=\"mb-3 flex items-center gap-4\">"
+  },
+  {
+   "id": "CONTROL-D5B0029D7585",
+   "desc": "button at line 101",
+   "then": "          )}\n          {selected && (\n            <button\n              type=\"button\"\n              onClick={() => setSelected('')}\n              aria-label={t('avatarPicker.removeAvatar')}"
+  },
+  {
+   "id": "CONTROL-8785511D28E6",
+   "desc": "button at line 123",
+   "then": "          const color = t(p.labelKey);\n          return (\n            <button\n              key={p.id}\n              type=\"button\"\n              onClick={() => setSelected(p.url)}"
+  },
+  {
+   "id": "CONTROL-B260505D9ADE",
+   "desc": "button at line 148",
+   "then": "\n        {/* Upload button \u2014 styled as part of the grid */}\n        <button\n          type=\"button\"\n          onClick={() => fileRef.current?.click()}\n          disabled={uploading}"
+  },
+  {
+   "id": "CONTROL-E9D69122A434",
+   "desc": "input at line 165",
+   "then": "      {error && <p className=\"mt-1.5 text-xs text-danger\" role=\"alert\">{error}</p>}\n\n      <input\n        ref={fileRef}\n        type=\"file\"\n        accept=\"image/jpeg,image/png,image/webp,image/gif,image/avif\""
+  }
+ ]
+}

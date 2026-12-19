@@ -1,0 +1,74 @@
+{
+ "file": "components/marketplace/photo-upload.tsx",
+ "test": "tests/the-listing-photo-picker-uploads-a-picked-image-or-takes-a-pasted-link-and-removes-it-again.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8D4702589428",
+   "status": "defect",
+   "it": "CONTROL-8D4702589428 Remove deletes the photo this picker uploaded and puts Add a photo back",
+   "note": "Remove of an own upload, a refused delete and a pasted link are covered (3 its). Defects: on a listing being EDITED, Remove derives a path from the saved photo_url and deletes the live listing's stored photo at once, before Save, so Cancel leaves the listing pointing at a deleted image; and it deletes on one tap with no confirmation."
+  },
+  {
+   "id": "CONTROL-DE7503C7839A",
+   "status": "covered",
+   "it": "CONTROL-DE7503C7839A Add a photo opens the file picker, and is disabled while an upload runs",
+   "note": "Asserts type=button, the click opens the hidden input, and the button is disabled while a gated upload runs, then the preview replaces it. The pending label 'Uploading\u2026' is hard-coded English (minor, recorded)."
+  },
+  {
+   "id": "CONTROL-9FCD73291C05",
+   "status": "covered",
+   "it": "CONTROL-9FCD73291C05 the hidden file input uploads a picked image to the user\u2019s folder and shows it",
+   "note": "Also: 'CONTROL-9FCD73291C05 the file input refuses a non-image and an image over 10 MB, and says when the upload fails'."
+  },
+  {
+   "id": "CONTROL-9839E0D3BAB7",
+   "status": "defect",
+   "it": "CONTROL-9839E0D3BAB7 a link pasted into the URL field becomes the photo",
+   "note": "Pasting a whole URL works. Defect: typing one character makes value non-empty, which unmounts the URL field and shows a broken preview of that character, so a URL cannot be typed. Field has only a placeholder, no label (minor)."
+  },
+  {
+   "id": "CONTROL-1F72787D2865",
+   "status": "covered",
+   "it": "CONTROL-1F72787D2865 or paste a link swaps the button for a URL field",
+   "note": "Asserts type=button, the URL field appears and the link button goes."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Remove on an edited listing deletes the saved listing's stored photo before the edit is saved",
+   "evidence": "remove(): `const path = ownedPath ?? marketplacePhotoPathFromUrl(value, ...)` then removeMarketplacePhotoPath. In marketplace-module openEdit the value is the listing's saved photo_url and ownedPath is null, so Remove deletes that object at once; closing the dialog without saving leaves marketplace_listings.photo_url pointing at a deleted object (broken image for every viewer). The same fallback is in handleFile's previousPath."
+  },
+  {
+   "summary": "Remove deletes the uploaded object from storage on one tap with no confirmation",
+   "evidence": "<button type=\"button\" onClick={() => void remove()}> calls removeMarketplacePhotoPath directly; no useConfirm."
+  },
+  {
+   "summary": "The paste-a-link field cannot be typed into: the first keystroke replaces it with a broken preview",
+   "evidence": "The field renders only under `!has`; its onChange calls onChange(e.target.value), so after one typed character `has` is true, the field unmounts and <img src=\"h\"> shows."
+  },
+  {
+   "summary": "The uploading state reads the hard-coded English 'Uploading\u2026' (also the button's accessible name while busy)",
+   "evidence": "<span className=\"text-sm font-semibold\">Uploading\u2026</span>; photoUpload has no uploading key."
+  },
+  {
+   "summary": "The paste-a-link URL field has no label, only a placeholder",
+   "evidence": "<input type=\"url\" autoFocus placeholder={t('photoUpload.orPasteAnImageUrlHttps')} ...> with no aria-label."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Remove on an edited listing deletes the saved listing's stored photo before the edit is saved",
+   "commit": "5fdb686ae"
+  },
+  {
+   "summary": "Remove deletes the uploaded object from storage on one tap with no confirmation",
+   "commit": "5fdb686ae"
+  },
+  {
+   "summary": "The paste-a-link field cannot be typed into: the first keystroke replaces it with a broken preview",
+   "commit": "5fdb686ae"
+  }
+ ]
+}

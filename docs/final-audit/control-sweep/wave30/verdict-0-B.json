@@ -1,0 +1,4 @@
+{
+  "CONTROL-814CF6C49B02": {"verdict": "sound", "reason": "The named it exists and ran (6/6 green); it renders the real RelatedOutcomes with only next/link swapped for a plain anchor that passes the component's own computed href through, and exact toEqual on three names and three hrefs guarantees the per-chip loop runs three times, so no skip, early return or zero-iteration path can pass empty."},
+  "CONTROL-F711FF96DC21": {"verdict": "sound", "reason": "The named it exists and ran (4/4 green); the anchor is the component's own unstubbed <a>, the failed result comes from the real loader over an erroring database (reads asserted non-empty), and toHaveLength(1) plus byName throwing on absence plus the exact href mean removal or breakage of the link fails the test, with sibling its proving the link is absent in the ok states."}
+}

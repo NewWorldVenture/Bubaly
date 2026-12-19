@@ -1,0 +1,50 @@
+[
+ {
+  "component": "components/wallet/wallet-activation.tsx",
+  "test": "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-79D4A615B323",
+    "it": "CONTROL-79D4A615B323 the terms label shows the terms sentence and labels the checkbox it wraps",
+    "note": "Now line 77. The <label> has no handler of its own; the test asserts its visible text is the catalogue terms sentence and that its only labelable descendant (where a label click is forwarded) is the checkbox button, which also carries the sentence as aria-label. The toggle itself is driven in the checkbox it."
+   },
+   {
+    "id": "CONTROL-70EB60980C4A",
+    "it": "CONTROL-70EB60980C4A the terms checkbox ticks and unticks and arms the activate button only while ticked",
+    "note": "Now line 78, role=checkbox with aria-checked. Clicked twice: aria-checked false->true->false and the activate button disabled->enabled->disabled; no action call."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/treasury-view.tsx",
+  "test": "tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8BB57F473C47",
+    "it": "CONTROL-8BB57F473C47 the View all goals link under the goals summary goes to the goals page",
+    "note": "Now line 148. Single link named 'View all goals' -> /wallet/goals (route exists); also asserted absent when no goal is active."
+   },
+   {
+    "id": "CONTROL-D990A4DE826A",
+    "it": "CONTROL-D990A4DE826A each child row is one link, named with that child, into that child's own wallet page",
+    "note": "Now line 273; href changed from /wallet/wallets/<id> (404) to /wallet/children/<child_wallets.id>, which exists. Two children with distinct ids each link to their own page; empty state renders no row link."
+   }
+  ]
+ },
+ {
+  "component": "components/vacations/trip-budget.tsx",
+  "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D76BD56AC4D2",
+    "it": "CONTROL-D76BD56AC4D2 a failed read shows the error with a retry that re-reads the budgets and the expenses",
+    "note": "ErrorState now at line 75; retry clicked, both reads re-run, screen heals."
+   }
+  ]
+ },
+ {
+  "component": "components/services/services-hub.tsx",
+  "test": "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts",
+  "controls": []
+ }
+]

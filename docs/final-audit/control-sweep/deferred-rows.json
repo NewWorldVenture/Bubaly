@@ -1,0 +1,81 @@
+{
+ "wave": {
+  "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts": [
+   26
+  ],
+  "tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts": [
+   19
+  ],
+  "tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts": [
+   19
+  ],
+  "tests/the-upgrade-modal-offers-a-family-admin-monthly-or-annual-checkout-for-a-locked-feature.test.ts": [
+   19
+  ],
+  "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts": [
+   2
+  ],
+  "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts": [
+   20
+  ],
+  "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts": [
+   20
+  ],
+  "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts": [
+   20
+  ],
+  "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts": [
+   23
+  ],
+  "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts": [
+   23
+  ],
+  "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts": [
+   24
+  ]
+ },
+ "per": {
+  "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts": {
+   "open": 3
+  },
+  "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts": {
+   "PASS": 2,
+   "open": 1
+  },
+  "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts": {
+   "PASS": 45,
+   "open": 2
+  },
+  "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts": {
+   "open": 2
+  },
+  "tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts": {
+   "open": 1,
+   "PASS": 4
+  },
+  "tests/the-upgrade-modal-offers-a-family-admin-monthly-or-annual-checkout-for-a-locked-feature.test.ts": {
+   "PASS": 4,
+   "open": 1
+  },
+  "tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts": {
+   "PASS": 4,
+   "open": 1
+  },
+  "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts": {
+   "open": 2,
+   "PASS": 1
+  },
+  "tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts": {
+   "open": 3,
+   "PASS": 2
+  },
+  "tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts": {
+   "PASS": 4,
+   "open": 1
+  },
+  "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts": {
+   "PASS": 2,
+   "open": 3
+  }
+ }
+}

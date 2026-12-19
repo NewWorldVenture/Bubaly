@@ -1,0 +1,450 @@
+{
+ "file": "components/wallet/wallet-hub.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C91DD4496281",
+   "desc": "ErrorState at line 110",
+   "then": "    return (\n      <div className=\"module-page\">\n        <ErrorState message={t('walletHub.couldNotLoadYourWallet')} onRetry={() => { void Promise.all([refreshAccounts(), refreshTxns()]); }} />\n      </div>\n    );\n  }"
+  },
+  {
+   "id": "CONTROL-8F4D5C2DE79D",
+   "desc": "Button at line 128",
+   "then": "        <div className=\"flex shrink-0 flex-wrap items-center gap-2\">\n          <div className=\"relative\">\n            <Button onClick={() => setAddOpen((v) => !v)}><Plus className=\"h-4 w-4\" /> {tr('wallet.addToWallet')}</Button>\n            {addOpen && (\n              <>\n                <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden onClick={() => setAddOpen(false)} />"
+  },
+  {
+   "id": "CONTROL-FB3FA4522DB8",
+   "desc": "button at line 131",
+   "then": "            {addOpen && (\n              <>\n                <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden onClick={() => setAddOpen(false)} />\n                <div className=\"absolute right-0 z-20 mt-1 w-48 overflow-hidden rounded-xl border border-border bg-elevated py-1 shadow-glass\">\n                  {([['account', 'Account'], ['card', 'Card'], ['pass', 'Pass / Membership'], ['reward', 'Reward program'], ['transaction', 'Transaction']] as [AddKind, string][]).map(([k, label]) => (\n                    <button key={k} onClick={() => { setAddOpen(false); setAdding(k); }} className=\"block w-full px-4 py-2 text-left text-sm hover:bg-surface\">{label}</button>"
+  },
+  {
+   "id": "CONTROL-00472A014D64",
+   "desc": "button at line 134",
+   "then": "                <div className=\"absolute right-0 z-20 mt-1 w-48 overflow-hidden rounded-xl border border-border bg-elevated py-1 shadow-glass\">\n                  {([['account', 'Account'], ['card', 'Card'], ['pass', 'Pass / Membership'], ['reward', 'Reward program'], ['transaction', 'Transaction']] as [AddKind, string][]).map(([k, label]) => (\n                    <button key={k} onClick={() => { setAddOpen(false); setAdding(k); }} className=\"block w-full px-4 py-2 text-left text-sm hover:bg-surface\">{label}</button>\n                  ))}\n                </div>\n              </>"
+  },
+  {
+   "id": "CONTROL-C4F954944FD3",
+   "desc": "LinkButton at line 140",
+   "then": "            )}\n          </div>\n          <LinkButton href=\"/wallet/send\"><Send className=\"h-4 w-4\" /> {tr('wallet.sendMoney')}</LinkButton>\n          <div className=\"relative\">\n            <Button variant=\"secondary\" size=\"icon\" aria-label={tr('wallet.more')} onClick={() => setMoreOpen((v) => !v)}><MoreHorizontal className=\"h-4 w-4\" /></Button>\n            {moreOpen && ("
+  },
+  {
+   "id": "CONTROL-95CA0E8DDFFD",
+   "desc": "Button at line 142",
+   "then": "          <LinkButton href=\"/wallet/send\"><Send className=\"h-4 w-4\" /> {tr('wallet.sendMoney')}</LinkButton>\n          <div className=\"relative\">\n            <Button variant=\"secondary\" size=\"icon\" aria-label={tr('wallet.more')} onClick={() => setMoreOpen((v) => !v)}><MoreHorizontal className=\"h-4 w-4\" /></Button>\n            {moreOpen && (\n              <>\n                <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden onClick={() => setMoreOpen(false)} />"
+  },
+  {
+   "id": "CONTROL-3F267AAECD8B",
+   "desc": "button at line 145",
+   "then": "            {moreOpen && (\n              <>\n                <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden onClick={() => setMoreOpen(false)} />\n                <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated py-1 shadow-glass\">\n                  <Link href=\"/wallet/settings\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.walletSettings')}</Link>\n                  <Link href=\"/wallet/activity\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.activity')}</Link>"
+  },
+  {
+   "id": "CONTROL-8ECAD02C94D2",
+   "desc": "Link at line 147",
+   "then": "                <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden onClick={() => setMoreOpen(false)} />\n                <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated py-1 shadow-glass\">\n                  <Link href=\"/wallet/settings\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.walletSettings')}</Link>\n                  <Link href=\"/wallet/activity\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.activity')}</Link>\n                </div>\n              </>"
+  },
+  {
+   "id": "CONTROL-1A1B86C8508B",
+   "desc": "Link at line 148",
+   "then": "                <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated py-1 shadow-glass\">\n                  <Link href=\"/wallet/settings\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.walletSettings')}</Link>\n                  <Link href=\"/wallet/activity\" className=\"block px-4 py-2 text-sm hover:bg-surface\" onClick={() => setMoreOpen(false)}>{tr('wallet.activity')}</Link>\n                </div>\n              </>\n            )}"
+  },
+  {
+   "id": "CONTROL-551B65A897B8",
+   "desc": "button at line 169",
+   "then": "            <div className=\"mb-3 flex items-center justify-between\">\n              <h2 className=\"text-base font-bold\">{tr('wallet.walletOverview')}</h2>\n              <button onClick={() => setTab('Transactions')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.viewFullSummary')}</button>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3 lg:grid-cols-4\">\n              <StatCard tint=\"from-violet-600/20 to-violet-600/5 text-violet-300\" icon={Wallet} label={tr('wallet.totalBalance')} value={fmtUsd(overview.totalCents)} sub=\"Across all accounts\" />"
+  },
+  {
+   "id": "CONTROL-369E0310689C",
+   "desc": "button at line 182",
+   "then": "          <div className=\"flex items-center gap-1 overflow-x-auto border-b border-border scrollbar-none\">\n            {TABS.map((t) => (\n              <button key={t} onClick={() => setTab(t)}\n                className={cn('relative shrink-0 px-3 py-2.5 text-sm font-medium transition',\n                  tab === t ? 'text-brand-text' : 'text-muted hover:text-fg')}>\n                {t}"
+  },
+  {
+   "id": "CONTROL-C9C768F181E3",
+   "desc": "button at line 193",
+   "then": "          {loading ? <SkeletonList /> : tab === 'Accounts' ? (\n            <>\n              <Panel title={tr('wallet.cashBankAccounts')} action={<button onClick={() => setAdding('account')} className=\"text-xs font-semibold text-brand-text\">Add</button>}>\n                {accounts.length === 0 ? (\n                  <EmptyState icon={Landmark} title={tr('wallet.noAccountsYet')} description={t('walletHub.addACheckingSavingsOr')}\n                    action={<Button onClick={() => setAdding('account')}><Plus className=\"h-4 w-4\" /> {tr('wallet.addAccount')}</Button>} />"
+  },
+  {
+   "id": "CONTROL-20859B3AAA9B",
+   "desc": "Button at line 196",
+   "then": "                {accounts.length === 0 ? (\n                  <EmptyState icon={Landmark} title={tr('wallet.noAccountsYet')} description={t('walletHub.addACheckingSavingsOr')}\n                    action={<Button onClick={() => setAdding('account')}><Plus className=\"h-4 w-4\" /> {tr('wallet.addAccount')}</Button>} />\n                ) : accounts.map((a) => {\n                  const Icon = ACCOUNT_ICON[a.type] ?? Banknote;\n                  const meta = ACCOUNT_KIND_META[a.type];"
+  },
+  {
+   "id": "CONTROL-32D5F131E22B",
+   "desc": "Row at line 201",
+   "then": "                  const meta = ACCOUNT_KIND_META[a.type];\n                  return (\n                    <Row key={a.id} onDelete={() => del('financial_accounts', a.id, a.name)}>\n                      <span className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', meta?.tint ?? 'bg-elevated text-muted')}><Icon className=\"h-5 w-5\" /></span>\n                      <div className=\"min-w-0 flex-1\">\n                        <p className=\"truncate text-sm font-semibold\">{a.name}</p>"
+  },
+  {
+   "id": "CONTROL-457EFE84916F",
+   "desc": "button at line 216",
+   "then": "              </Panel>\n\n              <Panel title={tr('wallet.recentTransactions')} action={<button onClick={() => setTab('Transactions')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.viewAll')}</button>}>\n                <TransactionList txns={txns.slice(0, 6)} onDelete={(t) => del('transactions', t.id, t.name)} />\n              </Panel>\n            </>"
+  },
+  {
+   "id": "CONTROL-EC02B5D3D0DD",
+   "desc": "TransactionList at line 217",
+   "then": "\n              <Panel title={tr('wallet.recentTransactions')} action={<button onClick={() => setTab('Transactions')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.viewAll')}</button>}>\n                <TransactionList txns={txns.slice(0, 6)} onDelete={(t) => del('transactions', t.id, t.name)} />\n              </Panel>\n            </>\n          ) : tab === 'Cards' ? ("
+  },
+  {
+   "id": "CONTROL-6AC24381C5C7",
+   "desc": "button at line 221",
+   "then": "            </>\n          ) : tab === 'Cards' ? (\n            <Panel title={tr('wallet.myCards')} action={<button onClick={() => setAdding('card')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addCard')}</button>}>\n              {cards.length === 0 ? <EmptyBlock label={tr('wallet.noCardsYet')} onAdd={() => setAdding('card')} addLabel=\"Add Card\" /> : (\n                <div className=\"grid gap-3 sm:grid-cols-2\">{cards.map((c) => <CardRow key={c.id} card={c} onDelete={() => del('wallet_cards', c.id, c.name)} />)}</div>\n              )}"
+  },
+  {
+   "id": "CONTROL-F4A647BDBCBF",
+   "desc": "EmptyBlock at line 222",
+   "then": "          ) : tab === 'Cards' ? (\n            <Panel title={tr('wallet.myCards')} action={<button onClick={() => setAdding('card')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addCard')}</button>}>\n              {cards.length === 0 ? <EmptyBlock label={tr('wallet.noCardsYet')} onAdd={() => setAdding('card')} addLabel=\"Add Card\" /> : (\n                <div className=\"grid gap-3 sm:grid-cols-2\">{cards.map((c) => <CardRow key={c.id} card={c} onDelete={() => del('wallet_cards', c.id, c.name)} />)}</div>\n              )}\n            </Panel>"
+  },
+  {
+   "id": "CONTROL-41D556BE1FAD",
+   "desc": "CardRow at line 223",
+   "then": "            <Panel title={tr('wallet.myCards')} action={<button onClick={() => setAdding('card')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addCard')}</button>}>\n              {cards.length === 0 ? <EmptyBlock label={tr('wallet.noCardsYet')} onAdd={() => setAdding('card')} addLabel=\"Add Card\" /> : (\n                <div className=\"grid gap-3 sm:grid-cols-2\">{cards.map((c) => <CardRow key={c.id} card={c} onDelete={() => del('wallet_cards', c.id, c.name)} />)}</div>\n              )}\n            </Panel>\n          ) : tab === 'Passes' ? ("
+  },
+  {
+   "id": "CONTROL-DC32E9E209B4",
+   "desc": "button at line 227",
+   "then": "            </Panel>\n          ) : tab === 'Passes' ? (\n            <Panel title={tr('wallet.passesMemberships')} action={<button onClick={() => setAdding('pass')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addPass')}</button>}>\n              {passes.length === 0 ? <EmptyBlock label={tr('wallet.noPassesOrMembershipsYet')} onAdd={() => setAdding('pass')} addLabel=\"Add Pass\" /> : passes.map((p) => (\n                <Row key={p.id} onDelete={() => del('wallet_passes', p.id, p.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-300\"><Ticket className=\"h-5 w-5\" /></span>"
+  },
+  {
+   "id": "CONTROL-2EF1F8333BC9",
+   "desc": "EmptyBlock at line 228",
+   "then": "          ) : tab === 'Passes' ? (\n            <Panel title={tr('wallet.passesMemberships')} action={<button onClick={() => setAdding('pass')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addPass')}</button>}>\n              {passes.length === 0 ? <EmptyBlock label={tr('wallet.noPassesOrMembershipsYet')} onAdd={() => setAdding('pass')} addLabel=\"Add Pass\" /> : passes.map((p) => (\n                <Row key={p.id} onDelete={() => del('wallet_passes', p.id, p.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-300\"><Ticket className=\"h-5 w-5\" /></span>\n                  <div className=\"min-w-0 flex-1\"><p className=\"truncate text-sm font-semibold\">{p.name}</p><p className=\"truncate text-xs text-muted\">{[p.status, p.detail].filter(Boolean).join(' \u00b7 ')}</p></div>"
+  },
+  {
+   "id": "CONTROL-43CF758A5DD0",
+   "desc": "Row at line 229",
+   "then": "            <Panel title={tr('wallet.passesMemberships')} action={<button onClick={() => setAdding('pass')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addPass')}</button>}>\n              {passes.length === 0 ? <EmptyBlock label={tr('wallet.noPassesOrMembershipsYet')} onAdd={() => setAdding('pass')} addLabel=\"Add Pass\" /> : passes.map((p) => (\n                <Row key={p.id} onDelete={() => del('wallet_passes', p.id, p.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-300\"><Ticket className=\"h-5 w-5\" /></span>\n                  <div className=\"min-w-0 flex-1\"><p className=\"truncate text-sm font-semibold\">{p.name}</p><p className=\"truncate text-xs text-muted\">{[p.status, p.detail].filter(Boolean).join(' \u00b7 ')}</p></div>\n                </Row>"
+  },
+  {
+   "id": "CONTROL-0BD474B8E9A7",
+   "desc": "button at line 236",
+   "then": "            </Panel>\n          ) : tab === 'Rewards' ? (\n            <Panel title={tr('wallet.rewards')} action={<button onClick={() => setAdding('reward')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addProgram')}</button>}>\n              {rewards.length === 0 ? <EmptyBlock label={tr('wallet.noRewardProgramsYet')} onAdd={() => setAdding('reward')} addLabel=\"Add Program\" /> : rewards.map((r) => (\n                <Row key={r.id} onDelete={() => del('wallet_rewards', r.id, r.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-300\"><Award className=\"h-5 w-5\" /></span>"
+  },
+  {
+   "id": "CONTROL-569A5D53B041",
+   "desc": "EmptyBlock at line 237",
+   "then": "          ) : tab === 'Rewards' ? (\n            <Panel title={tr('wallet.rewards')} action={<button onClick={() => setAdding('reward')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addProgram')}</button>}>\n              {rewards.length === 0 ? <EmptyBlock label={tr('wallet.noRewardProgramsYet')} onAdd={() => setAdding('reward')} addLabel=\"Add Program\" /> : rewards.map((r) => (\n                <Row key={r.id} onDelete={() => del('wallet_rewards', r.id, r.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-300\"><Award className=\"h-5 w-5\" /></span>\n                  <div className=\"min-w-0 flex-1\"><p className=\"truncate text-sm font-semibold\">{r.name}</p><p className=\"truncate text-xs text-muted\">{fmtCount(r.balance)} {r.unit}{r.program ? ` \u00b7 ${r.program}` : ''}</p></div>"
+  },
+  {
+   "id": "CONTROL-D526D00A6844",
+   "desc": "Row at line 238",
+   "then": "            <Panel title={tr('wallet.rewards')} action={<button onClick={() => setAdding('reward')} className=\"text-xs font-semibold text-brand-text\">{tr('wallet.addProgram')}</button>}>\n              {rewards.length === 0 ? <EmptyBlock label={tr('wallet.noRewardProgramsYet')} onAdd={() => setAdding('reward')} addLabel=\"Add Program\" /> : rewards.map((r) => (\n                <Row key={r.id} onDelete={() => del('wallet_rewards', r.id, r.name)}>\n                  <span className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-300\"><Award className=\"h-5 w-5\" /></span>\n                  <div className=\"min-w-0 flex-1\"><p className=\"truncate text-sm font-semibold\">{r.name}</p><p className=\"truncate text-xs text-muted\">{fmtCount(r.balance)} {r.unit}{r.program ? ` \u00b7 ${r.program}` : ''}</p></div>\n                  <p className=\"text-sm font-bold tabular-nums\">{fmtUsd(r.value_cents)}</p>"
+  },
+  {
+   "id": "CONTROL-9C5E055D1111",
+   "desc": "input at line 249",
+   "then": "              <div className=\"relative\">\n                <Search className=\"pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted\" />\n                <input value={txnSearch} onChange={(e) => setTxnSearch(e.target.value)} placeholder={tr('wallet.search')}\n                  className=\"h-8 w-40 rounded-lg border border-border bg-surface/60 pl-8 pr-2 text-xs outline-none focus:border-brand\" />\n              </div>}>\n              <TransactionList txns={filteredTxns} onDelete={(t) => del('transactions', t.id, t.name)} emptyLabel={txnSearch ? 'No matching transactions.' : 'No transactions yet.'} />"
+  },
+  {
+   "id": "CONTROL-BB9B1984E56E",
+   "desc": "TransactionList at line 252",
+   "then": "                  className=\"h-8 w-40 rounded-lg border border-border bg-surface/60 pl-8 pr-2 text-xs outline-none focus:border-brand\" />\n              </div>}>\n              <TransactionList txns={filteredTxns} onDelete={(t) => del('transactions', t.id, t.name)} emptyLabel={txnSearch ? 'No matching transactions.' : 'No transactions yet.'} />\n            </Panel>\n          ) : (\n            // Documents"
+  },
+  {
+   "id": "CONTROL-688428BC46D9",
+   "desc": "LinkButton at line 260",
+   "then": "                <span className=\"grid h-12 w-12 place-items-center rounded-full bg-elevated text-muted\"><FolderLock className=\"h-6 w-6\" /></span>\n                <p className=\"text-sm text-muted\">{tr('wallet.storeStatementsReceiptsAndWarrantiesIn')}</p>\n                <LinkButton href=\"/dashboard/documents\">{tr('wallet.openFiles')}</LinkButton>\n              </div>\n            </Panel>\n          )}"
+  },
+  {
+   "id": "CONTROL-DF4CBA05D5F7",
+   "desc": "LinkButton at line 274",
+   "then": "              </div>\n            </div>\n            <LinkButton href=\"/wallet/settings\"><ShieldCheck className=\"h-4 w-4\" /> {tr('wallet.securitySettings')}</LinkButton>\n          </div>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-1B51B4EFA328",
+   "desc": "RailCard at line 280",
+   "then": "        {/* RIGHT RAIL */}\n        <aside className=\"space-y-5\">\n          <RailCard title={tr('wallet.myCards')} onViewAll={() => setTab('Cards')}>\n            {cards.length === 0 ? <RailEmpty label={tr('wallet.noCards')} /> : cards.slice(0, 4).map((c) => (\n              <div key={c.id} className=\"flex items-center gap-3\">\n                <span className={cn('grid h-8 w-11 shrink-0 place-items-center rounded-md text-[10px] font-bold text-white', CARD_TINT[c.brand] ?? CARD_TINT.other)}>{CARD_BRAND_LABEL[c.brand] ?? 'CARD'}</span>"
+  },
+  {
+   "id": "CONTROL-D628C8E76F20",
+   "desc": "RailAdd at line 288",
+   "then": "              </div>\n            ))}\n            <RailAdd label={tr('wallet.addCard')} onClick={() => setAdding('card')} />\n          </RailCard>\n\n          <RailCard title={tr('wallet.passesMemberships')} onViewAll={() => setTab('Passes')}>"
+  },
+  {
+   "id": "CONTROL-455A08423305",
+   "desc": "RailCard at line 291",
+   "then": "          </RailCard>\n\n          <RailCard title={tr('wallet.passesMemberships')} onViewAll={() => setTab('Passes')}>\n            {passes.length === 0 ? <RailEmpty label={tr('wallet.noPasses')} /> : passes.slice(0, 3).map((p) => (\n              <div key={p.id} className=\"flex items-center gap-3\">\n                <span className=\"grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-elevated text-muted\"><Ticket className=\"h-4 w-4\" /></span>"
+  },
+  {
+   "id": "CONTROL-E5F4FF20E435",
+   "desc": "RailAdd at line 298",
+   "then": "              </div>\n            ))}\n            <RailAdd label={tr('wallet.addPass')} onClick={() => setAdding('pass')} />\n          </RailCard>\n\n          <RailCard title={tr('wallet.rewards')} onViewAll={() => setTab('Rewards')} viewAllLabel=\"View All\">"
+  },
+  {
+   "id": "CONTROL-23D29AF9093E",
+   "desc": "RailCard at line 301",
+   "then": "          </RailCard>\n\n          <RailCard title={tr('wallet.rewards')} onViewAll={() => setTab('Rewards')} viewAllLabel=\"View All\">\n            {rewards.length === 0 ? <RailEmpty label={tr('wallet.noRewards')} /> : rewards.slice(0, 3).map((r) => (\n              <div key={r.id} className=\"flex items-center gap-3\">\n                <span className=\"grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-500/15 text-amber-300\"><Star className=\"h-4 w-4\" /></span>"
+  },
+  {
+   "id": "CONTROL-4AF7433E3049",
+   "desc": "AddAccountModal at line 313",
+   "then": "\n      {/* Add modals */}\n      {adding === 'account' && <AddAccountModal onClose={() => setAdding(null)} onDone={refreshAccounts} />}\n      {adding === 'card' && <AddCardModal onClose={() => setAdding(null)} onDone={refreshCards} />}\n      {adding === 'pass' && <AddPassModal onClose={() => setAdding(null)} onDone={refreshPasses} />}\n      {adding === 'reward' && <AddRewardModal onClose={() => setAdding(null)} onDone={refreshRewards} />}"
+  },
+  {
+   "id": "CONTROL-1C07D7652350",
+   "desc": "AddCardModal at line 314",
+   "then": "      {/* Add modals */}\n      {adding === 'account' && <AddAccountModal onClose={() => setAdding(null)} onDone={refreshAccounts} />}\n      {adding === 'card' && <AddCardModal onClose={() => setAdding(null)} onDone={refreshCards} />}\n      {adding === 'pass' && <AddPassModal onClose={() => setAdding(null)} onDone={refreshPasses} />}\n      {adding === 'reward' && <AddRewardModal onClose={() => setAdding(null)} onDone={refreshRewards} />}\n      {adding === 'transaction' && <AddTransactionModal accounts={accounts} onClose={() => setAdding(null)} onDone={refreshTxns} />}"
+  },
+  {
+   "id": "CONTROL-C648DC21D044",
+   "desc": "AddPassModal at line 315",
+   "then": "      {adding === 'account' && <AddAccountModal onClose={() => setAdding(null)} onDone={refreshAccounts} />}\n      {adding === 'card' && <AddCardModal onClose={() => setAdding(null)} onDone={refreshCards} />}\n      {adding === 'pass' && <AddPassModal onClose={() => setAdding(null)} onDone={refreshPasses} />}\n      {adding === 'reward' && <AddRewardModal onClose={() => setAdding(null)} onDone={refreshRewards} />}\n      {adding === 'transaction' && <AddTransactionModal accounts={accounts} onClose={() => setAdding(null)} onDone={refreshTxns} />}\n    </div>"
+  },
+  {
+   "id": "CONTROL-BB29EC191489",
+   "desc": "AddRewardModal at line 316",
+   "then": "      {adding === 'card' && <AddCardModal onClose={() => setAdding(null)} onDone={refreshCards} />}\n      {adding === 'pass' && <AddPassModal onClose={() => setAdding(null)} onDone={refreshPasses} />}\n      {adding === 'reward' && <AddRewardModal onClose={() => setAdding(null)} onDone={refreshRewards} />}\n      {adding === 'transaction' && <AddTransactionModal accounts={accounts} onClose={() => setAdding(null)} onDone={refreshTxns} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-1C0825CA644D",
+   "desc": "AddTransactionModal at line 317",
+   "then": "      {adding === 'pass' && <AddPassModal onClose={() => setAdding(null)} onDone={refreshPasses} />}\n      {adding === 'reward' && <AddRewardModal onClose={() => setAdding(null)} onDone={refreshRewards} />}\n      {adding === 'transaction' && <AddTransactionModal accounts={accounts} onClose={() => setAdding(null)} onDone={refreshTxns} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-4F74B3B2A15C",
+   "desc": "button at line 354",
+   "then": "      {children}\n      {onDelete && (\n        <button onClick={onDelete} className=\"rounded-lg p-1 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={tr('wallet.remove')}>\n          <Trash2 className=\"h-4 w-4\" />\n        </button>\n      )}"
+  },
+  {
+   "id": "CONTROL-EF9C1EF51DC2",
+   "desc": "button at line 372",
+   "then": "      </div>\n      <div className=\"text-right\"><p className=\"text-sm font-bold tabular-nums\">{fmtUsd(card.available_cents)}</p><p className=\"text-[10px] text-muted\">{tr('wallet.available')}</p></div>\n      <button onClick={onDelete} className=\"absolute right-1 top-1 rounded-lg p-1 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={tr('wallet.remove')}><Trash2 className=\"h-3.5 w-3.5\" /></button>\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-94B33F373B1B",
+   "desc": "Row at line 385",
+   "then": "        const income = signed >= 0;\n        return (\n          <Row key={t.id} onDelete={() => onDelete(t)}>\n            <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-lg', income ? 'bg-emerald-500/15 text-emerald-400' : 'bg-elevated text-muted')}>\n              {income ? <ArrowDownLeft className=\"h-4 w-4\" /> : <ArrowUpRight className=\"h-4 w-4\" />}\n            </span>"
+  },
+  {
+   "id": "CONTROL-EC3ADD3BE3D1",
+   "desc": "button at line 409",
+   "then": "      <div className=\"mb-3 flex items-center justify-between\">\n        <h3 className=\"font-semibold\">{title}</h3>\n        {onViewAll && <button onClick={onViewAll} className=\"text-xs font-semibold text-brand-text\">{viewAllLabel}</button>}\n      </div>\n      <div className=\"space-y-3\">{children}</div>\n    </div>"
+  },
+  {
+   "id": "CONTROL-910E374D760E",
+   "desc": "Link at line 417",
+   "then": "function LinkButton({ href, children }: { href: string; children: React.ReactNode }) {\n  return (\n    <Link href={href} className=\"inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-elevated px-5 text-sm font-semibold text-fg transition hover:bg-elevated/70\">\n      {children}\n    </Link>\n  );"
+  },
+  {
+   "id": "CONTROL-E0409E1FA615",
+   "desc": "button at line 424",
+   "then": "function RailEmpty({ label }: { label: string }) { return <p className=\"py-2 text-center text-xs text-muted\">{label}</p>; }\nfunction RailAdd({ label, onClick }: { label: string; onClick: () => void }) {\n  return <button onClick={onClick} className=\"mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-border py-2 text-xs font-semibold text-muted transition hover:border-brand/40 hover:text-brand-text\"><Plus className=\"h-3.5 w-3.5\" /> {label}</button>;\n}\nfunction EmptyBlock({ label, onAdd, addLabel }: { label: string; onAdd: () => void; addLabel: string }) {\n  return ("
+  },
+  {
+   "id": "CONTROL-A5995E2E9EB8",
+   "desc": "Button at line 431",
+   "then": "      <span className=\"grid h-12 w-12 place-items-center rounded-full bg-elevated text-muted\"><Sparkles className=\"h-6 w-6\" /></span>\n      <p className=\"text-sm text-muted\">{label}</p>\n      <Button onClick={onAdd}><Plus className=\"h-4 w-4\" /> {addLabel}</Button>\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-0B4ADF1FA477",
+   "desc": "Modal at line 459",
+   "then": "  const [v, setV] = useState({ name: '', type: 'checking', institution: '', last_four: '', balance: '' });\n  return (\n    <Modal open onClose={onClose} title={tr('wallet.addAccount')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.accountName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyChecking')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-834769F6542D",
+   "desc": "form at line 460",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('wallet.addAccount')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.accountName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyChecking')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['checking', 'savings', 'credit', 'investment', 'retirement'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-51275A60CDB8",
+   "desc": "Input at line 461",
+   "then": "    <Modal open onClose={onClose} title={tr('wallet.addAccount')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.accountName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyChecking')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['checking', 'savings', 'credit', 'investment', 'retirement'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"3456\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-65CAFA4DF0E1",
+   "desc": "Select at line 463",
+   "then": "        <Field label={tr('wallet.accountName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyChecking')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['checking', 'savings', 'credit', 'investment', 'retirement'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"3456\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-22CBF446EADA",
+   "desc": "Input at line 464",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['checking', 'savings', 'credit', 'investment', 'retirement'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"3456\" />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.institution')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.institution} onChange={(e) => setV({ ...v, institution: e.target.value })} placeholder={t('walletHub.chase')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-59AD439CB2BB",
+   "desc": "Input at line 467",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.institution')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.institution} onChange={(e) => setV({ ...v, institution: e.target.value })} placeholder={t('walletHub.chase')} />}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"2735.40\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />"
+  },
+  {
+   "id": "CONTROL-9C016D4C4A32",
+   "desc": "Input at line 468",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.institution')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.institution} onChange={(e) => setV({ ...v, institution: e.target.value })} placeholder={t('walletHub.chase')} />}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"2735.40\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>"
+  },
+  {
+   "id": "CONTROL-C3E853C44B6F",
+   "desc": "ModalFooter at line 470",
+   "then": "          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"2735.40\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-09D6EC94B867",
+   "desc": "Modal at line 482",
+   "then": "  const [v, setV] = useState({ name: '', brand: 'visa', kind: 'credit', last_four: '', available: '', limit: '' });\n  return (\n    <Modal open onClose={onClose} title={tr('wallet.addCard')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.cardName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyCreditCard')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-B50C244EBB0D",
+   "desc": "form at line 483",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('wallet.addCard')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.cardName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyCreditCard')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.brand')}>{(id) => <Select id={id} value={v.brand} onChange={(e) => setV({ ...v, brand: e.target.value })}>{['visa', 'mastercard', 'amex', 'discover', 'other'].map((b) => <option key={b} value={b}>{CARD_BRAND_LABEL[b]}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-37E2A8FA2B95",
+   "desc": "Input at line 484",
+   "then": "    <Modal open onClose={onClose} title={tr('wallet.addCard')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.cardName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyCreditCard')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.brand')}>{(id) => <Select id={id} value={v.brand} onChange={(e) => setV({ ...v, brand: e.target.value })}>{['visa', 'mastercard', 'amex', 'discover', 'other'].map((b) => <option key={b} value={b}>{CARD_BRAND_LABEL[b]}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['credit', 'debit', 'gas', 'store', 'prepaid', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-6A8365B77641",
+   "desc": "Select at line 486",
+   "then": "        <Field label={tr('wallet.cardName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.familyCreditCard')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.brand')}>{(id) => <Select id={id} value={v.brand} onChange={(e) => setV({ ...v, brand: e.target.value })}>{['visa', 'mastercard', 'amex', 'discover', 'other'].map((b) => <option key={b} value={b}>{CARD_BRAND_LABEL[b]}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['credit', 'debit', 'gas', 'store', 'prepaid', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-B2D475ACE7F1",
+   "desc": "Select at line 487",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.brand')}>{(id) => <Select id={id} value={v.brand} onChange={(e) => setV({ ...v, brand: e.target.value })}>{['visa', 'mastercard', 'amex', 'discover', 'other'].map((b) => <option key={b} value={b}>{CARD_BRAND_LABEL[b]}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['credit', 'debit', 'gas', 'store', 'prepaid', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"4242\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-6B214FD0C0EF",
+   "desc": "Input at line 490",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"4242\" />}</Field>\n          <Field label={tr('wallet.available')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.available} onChange={(e) => setV({ ...v, available: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.limit')} hint={t('walletHub.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.limit} onChange={(e) => setV({ ...v, limit: e.target.value })} placeholder=\"5000\" />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-988C8FEBB11A",
+   "desc": "Input at line 491",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"4242\" />}</Field>\n          <Field label={tr('wallet.available')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.available} onChange={(e) => setV({ ...v, available: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.limit')} hint={t('walletHub.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.limit} onChange={(e) => setV({ ...v, limit: e.target.value })} placeholder=\"5000\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />"
+  },
+  {
+   "id": "CONTROL-82709555AEA6",
+   "desc": "Input at line 492",
+   "then": "          <Field label={tr('wallet.last4')}>{(id) => <Input id={id} value={v.last_four} onChange={(e) => setV({ ...v, last_four: e.target.value })} maxLength={4} placeholder=\"4242\" />}</Field>\n          <Field label={tr('wallet.available')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.available} onChange={(e) => setV({ ...v, available: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.limit')} hint={t('walletHub.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.limit} onChange={(e) => setV({ ...v, limit: e.target.value })} placeholder=\"5000\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>"
+  },
+  {
+   "id": "CONTROL-A72DE6DAC3AA",
+   "desc": "ModalFooter at line 494",
+   "then": "          <Field label={tr('wallet.limit')} hint={t('walletHub.optional')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.limit} onChange={(e) => setV({ ...v, limit: e.target.value })} placeholder=\"5000\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-732D43A550B7",
+   "desc": "Modal at line 506",
+   "then": "  const [v, setV] = useState({ name: '', kind: 'membership', status: '', detail: '', member_no: '' });\n  return (\n    <Modal open onClose={onClose} title={tr('wallet.addPassMembership')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.samSClub')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-DCB8F5FA8D71",
+   "desc": "form at line 507",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('wallet.addPassMembership')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.samSClub')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['membership', 'loyalty', 'ticket', 'insurance', 'transit', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-7D45524C3179",
+   "desc": "Input at line 508",
+   "then": "    <Modal open onClose={onClose} title={tr('wallet.addPassMembership')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.samSClub')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['membership', 'loyalty', 'ticket', 'insurance', 'transit', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.status')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })} placeholder={t('walletHub.member')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5548D4AD0BCA",
+   "desc": "Select at line 510",
+   "then": "        <Field label={tr('wallet.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.samSClub')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['membership', 'loyalty', 'ticket', 'insurance', 'transit', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.status')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })} placeholder={t('walletHub.member')} />}</Field>\n        </div>\n        <Field label={tr('wallet.detail')} hint={t('walletHub.eGExpiresDec31')}>{(id) => <Input id={id} value={v.detail} onChange={(e) => setV({ ...v, detail: e.target.value })} placeholder={t('walletHub.expiresDec312025')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-9EF01B10AD6C",
+   "desc": "Input at line 511",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['membership', 'loyalty', 'ticket', 'insurance', 'transit', 'other'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.status')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })} placeholder={t('walletHub.member')} />}</Field>\n        </div>\n        <Field label={tr('wallet.detail')} hint={t('walletHub.eGExpiresDec31')}>{(id) => <Input id={id} value={v.detail} onChange={(e) => setV({ ...v, detail: e.target.value })} placeholder={t('walletHub.expiresDec312025')} />}</Field>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />"
+  },
+  {
+   "id": "CONTROL-2802FEE3F4C1",
+   "desc": "Input at line 513",
+   "then": "          <Field label={tr('wallet.status')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })} placeholder={t('walletHub.member')} />}</Field>\n        </div>\n        <Field label={tr('wallet.detail')} hint={t('walletHub.eGExpiresDec31')}>{(id) => <Input id={id} value={v.detail} onChange={(e) => setV({ ...v, detail: e.target.value })} placeholder={t('walletHub.expiresDec312025')} />}</Field>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-B80BAD129B33",
+   "desc": "ModalFooter at line 514",
+   "then": "        </div>\n        <Field label={tr('wallet.detail')} hint={t('walletHub.eGExpiresDec31')}>{(id) => <Input id={id} value={v.detail} onChange={(e) => setV({ ...v, detail: e.target.value })} placeholder={t('walletHub.expiresDec312025')} />}</Field>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-3A3CF8ED6D97",
+   "desc": "Modal at line 526",
+   "then": "  const [v, setV] = useState({ name: '', kind: 'points', balance: '', value: '', program: '' });\n  return (\n    <Modal open onClose={onClose} title={tr('wallet.addRewardProgram')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.programName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.chaseUltimateRewards')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D45A96104A5C",
+   "desc": "form at line 527",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('wallet.addRewardProgram')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.programName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.chaseUltimateRewards')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['points', 'miles', 'cashback'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-C22B56539250",
+   "desc": "Input at line 528",
+   "then": "    <Modal open onClose={onClose} title={tr('wallet.addRewardProgram')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.programName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.chaseUltimateRewards')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['points', 'miles', 'cashback'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"1250\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-3B1D99C81DF2",
+   "desc": "Select at line 530",
+   "then": "        <Field label={tr('wallet.programName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.chaseUltimateRewards')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['points', 'miles', 'cashback'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.value')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.value} onChange={(e) => setV({ ...v, value: e.target.value })} placeholder=\"125\" />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-A149BDF2FC85",
+   "desc": "Input at line 531",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['points', 'miles', 'cashback'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.value')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.value} onChange={(e) => setV({ ...v, value: e.target.value })} placeholder=\"125\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />"
+  },
+  {
+   "id": "CONTROL-EF1BA69E7A8E",
+   "desc": "Input at line 532",
+   "then": "          <Field label={tr('wallet.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{['points', 'miles', 'cashback'].map((k) => <option key={k} value={k}>{k[0].toUpperCase() + k.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.balance')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.balance} onChange={(e) => setV({ ...v, balance: e.target.value })} placeholder=\"1250\" />}</Field>\n          <Field label={tr('wallet.value')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.value} onChange={(e) => setV({ ...v, value: e.target.value })} placeholder=\"125\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>"
+  },
+  {
+   "id": "CONTROL-E91A134690C2",
+   "desc": "ModalFooter at line 534",
+   "then": "          <Field label={tr('wallet.value')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.value} onChange={(e) => setV({ ...v, value: e.target.value })} placeholder=\"125\" />}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim()} />\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-4C0BEB84190B",
+   "desc": "Modal at line 546",
+   "then": "  const [v, setV] = useState({ name: '', merchant: '', amount: '', type: 'expense', status: 'posted', category: '', account_id: '', date: new Date().toISOString().slice(0, 10) });\n  return (\n    <Modal open onClose={onClose} title={tr('wallet.addTransaction')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.description')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.groceryStore')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2897FBC34B1F",
+   "desc": "form at line 547",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('wallet.addTransaction')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.description')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.groceryStore')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"87.65\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-5ADFBABC091C",
+   "desc": "Input at line 548",
+   "then": "    <Modal open onClose={onClose} title={tr('wallet.addTransaction')}>\n      <form onSubmit={(e) => { e.preventDefault(); void submit(v); }} className=\"space-y-4\">\n        <Field label={tr('wallet.description')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.groceryStore')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"87.65\" required />}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['expense', 'income', 'transfer'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-03ED03B32AF1",
+   "desc": "Input at line 550",
+   "then": "        <Field label={tr('wallet.description')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('walletHub.groceryStore')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"87.65\" required />}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['expense', 'income', 'transfer'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-378601726985",
+   "desc": "Select at line 551",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"87.65\" required />}</Field>\n          <Field label={tr('wallet.type')}>{(id) => <Select id={id} value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{['expense', 'income', 'transfer'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.status')}>{(id) => <Select id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })}>{['posted', 'pending', 'cleared', 'scheduled'].map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-D6085EC45D70",
+   "desc": "Select at line 554",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.status')}>{(id) => <Select id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })}>{['posted', 'pending', 'cleared', 'scheduled'].map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.date')}>{(id) => <Input id={id} type=\"date\" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-4D562502D97A",
+   "desc": "Input at line 555",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.status')}>{(id) => <Select id={id} value={v.status} onChange={(e) => setV({ ...v, status: e.target.value })}>{['posted', 'pending', 'cleared', 'scheduled'].map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}</Select>}</Field>\n          <Field label={tr('wallet.date')}>{(id) => <Input id={id} type=\"date\" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.category')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })} placeholder={t('walletHub.groceries')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F2584CE49F14",
+   "desc": "Input at line 558",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.category')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })} placeholder={t('walletHub.groceries')} />}</Field>\n          <Field label={tr('wallet.account')} hint={t('walletHub.optional')}>{(id) => <Select id={id} value={v.account_id} onChange={(e) => setV({ ...v, account_id: e.target.value })}><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim() || !v.amount} />"
+  },
+  {
+   "id": "CONTROL-0E053B839EEA",
+   "desc": "Select at line 559",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('wallet.category')} hint={t('walletHub.optional')}>{(id) => <Input id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })} placeholder={t('walletHub.groceries')} />}</Field>\n          <Field label={tr('wallet.account')} hint={t('walletHub.optional')}>{(id) => <Select id={id} value={v.account_id} onChange={(e) => setV({ ...v, account_id: e.target.value })}><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim() || !v.amount} />\n      </form>"
+  },
+  {
+   "id": "CONTROL-45FC166FB8F5",
+   "desc": "ModalFooter at line 561",
+   "then": "          <Field label={tr('wallet.account')} hint={t('walletHub.optional')}>{(id) => <Select id={id} value={v.account_id} onChange={(e) => setV({ ...v, account_id: e.target.value })}><option value=\"\">\u2014</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}</Field>\n        </div>\n        <ModalFooter saving={saving} onClose={onClose} disabled={!v.name.trim() || !v.amount} />\n      </form>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-7DEA6D5CB939",
+   "desc": "Button at line 571",
+   "then": "  return (\n    <div className=\"flex justify-end gap-2 pt-2\">\n      <Button type=\"button\" variant=\"outline\" onClick={onClose}>{tr('wallet.cancel')}</Button>\n      <Button type=\"submit\" loading={saving} disabled={disabled}>Add</Button>\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-8615A073C76B",
+   "desc": "Button at line 572",
+   "then": "    <div className=\"flex justify-end gap-2 pt-2\">\n      <Button type=\"button\" variant=\"outline\" onClick={onClose}>{tr('wallet.cancel')}</Button>\n      <Button type=\"submit\" loading={saving} disabled={disabled}>Add</Button>\n    </div>\n  );\n}"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "file": "components/theme/theme-toggle.tsx",
+ "test": "tests/the-theme-toggle-switches-between-dark-and-light-saves-the-choice-and-names-where-it-will-take-you.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0586505756C3",
+   "status": "covered",
+   "it": "CONTROL-0586505756C3 the button flips the site from dark to light and back, saves each choice, applies it to the page and renames itself",
+   "note": "The aria-label is now translated (root.switchToLightMode / root.switchToDarkMode) instead of the 2026-09-12 template string. Clicked through the real useTheme: localStorage 'bubaly-theme', <html> class and color-scheme, the new accessible name and the Moon/Sun icon are all asserted after each tap. Defects recorded below are in the hook it calls (components/theme/use-theme.ts), not in the happy path."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "With site storage blocked or full, the theme toggle breaks: reading localStorage on mount throws out of an effect (taking down the layout that mounts it: auth, onboarding, admin, marketing header), and a tap throws before the theme is applied so nothing changes.",
+   "evidence": "components/theme/use-theme.ts: `localStorage.getItem(THEME_KEY)` in the mount effect and `localStorage.setItem(THEME_KEY, next)` as the first line of setTheme, neither guarded, while theme-script.tsx wraps the same read in try/catch. Tests 'a browser that blocks site storage still gets a working button...' and 'a browser whose storage is full still switches the theme on a tap' failed with SecurityError / QuotaExceededError before the fix."
+  },
+  {
+   "summary": "While the saved choice is 'system', an OS light/dark flip re-themes the page but the toggle keeps its old name and icon until something else re-renders it (minor, not fixed).",
+   "evidence": "components/theme/use-theme.ts: the matchMedia change handler only calls apply('system') and sets no state, and theme-toggle.tsx reads matchMedia during render. The slot harness re-renders on demand, so it cannot show the missing re-render; no test was written for it."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The theme toggle (and every other useTheme caller) no longer throws when site storage is blocked or full: the read falls back to the default and the write is skipped, so the page renders and a tap still switches the theme for the visit.",
+   "commit": "2ddd5c56d"
+  }
+ ]
+}

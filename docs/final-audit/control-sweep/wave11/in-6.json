@@ -1,0 +1,70 @@
+{
+ "file": "components/marketplace/quick-post.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5FA3FE7EB277",
+   "desc": "form at line 151",
+   "then": "\n      {!draft ? (\n        <form\n          className=\"mt-3 flex flex-col gap-2 sm:flex-row\"\n          onSubmit={(e) => { e.preventDefault(); makeDraft(); }}\n        >"
+  },
+  {
+   "id": "CONTROL-56F78D9A9362",
+   "desc": "input at line 155",
+   "then": "          onSubmit={(e) => { e.preventDefault(); makeDraft(); }}\n        >\n          <input\n            value={input}\n            onChange={(e) => setInput(e.target.value)}\n            maxLength={300}"
+  },
+  {
+   "id": "CONTROL-C2D0CB60C3EA",
+   "desc": "button at line 162",
+   "then": "            className=\"h-11 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 text-sm outline-none placeholder:text-muted/70 focus:border-brand\"\n          />\n          <button\n            type=\"submit\"\n            className=\"inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:opacity-90\"\n          >"
+  },
+  {
+   "id": "CONTROL-BC3235E79002",
+   "desc": "input at line 181",
+   "then": "          )}\n\n          <input\n            value={draft.title}\n            onChange={(e) => set('title', e.target.value)}\n            maxLength={80}"
+  },
+  {
+   "id": "CONTROL-62089641522A",
+   "desc": "PhotoUpload at line 189",
+   "then": "          />\n\n          <PhotoUpload\n            value={photo}\n            onChange={setPhoto}\n            onOwnedPathChange={setOwnedPhotoPath}"
+  },
+  {
+   "id": "CONTROL-ABE9D22FB2D6",
+   "desc": "select at line 197",
+   "then": "\n          <div className=\"grid grid-cols-2 gap-2 sm:grid-cols-4\">\n            <select\n              value={draft.kind}\n              onChange={(e) => set('kind', e.target.value as ListingKind)}\n              aria-label={t('quickPost.listingType')}"
+  },
+  {
+   "id": "CONTROL-9FC67104E332",
+   "desc": "select at line 205",
+   "then": "              {KIND_ORDER.map((k) => <option key={k} value={k}>{KIND_LABELS[k]}</option>)}\n            </select>\n            <select\n              value={draft.category}\n              onChange={(e) => set('category', e.target.value as ListingCategory)}\n              aria-label={t('quickPost.category')}"
+  },
+  {
+   "id": "CONTROL-2A8A914C8C6F",
+   "desc": "select at line 213",
+   "then": "              {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}\n            </select>\n            <select\n              value={draft.condition ?? ''}\n              onChange={(e) => set('condition', (e.target.value || null) as ListingCondition | null)}\n              aria-label={t('quickPost.condition')}"
+  },
+  {
+   "id": "CONTROL-FF7806662FF6",
+   "desc": "input at line 225",
+   "then": "              <div className=\"relative\">\n                <span className=\"pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted\">$</span>\n                <input\n                  value={price}\n                  onChange={(e) => setPrice(e.target.value)}\n                  inputMode=\"decimal\""
+  },
+  {
+   "id": "CONTROL-000F85EB3379",
+   "desc": "button at line 240",
+   "then": "\n          {suggested != null && kindHasPrice(draft.kind) && dollarsToCents(price) !== suggested && (\n            <button\n              type=\"button\"\n              onClick={() => setPrice(String(suggested / 100))}\n              className=\"inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/30 transition hover:bg-emerald-500/20\""
+  },
+  {
+   "id": "CONTROL-BDAB1136A39F",
+   "desc": "textarea at line 249",
+   "then": "          )}\n\n          <textarea\n            value={draft.description}\n            onChange={(e) => set('description', e.target.value)}\n            rows={2}"
+  },
+  {
+   "id": "CONTROL-B2ACAFF06B06",
+   "desc": "button at line 259",
+   "then": "\n          <div className=\"flex items-center gap-2\">\n            <button\n              type=\"button\"\n              onClick={post}\n              disabled={posting}"
+  },
+  {
+   "id": "CONTROL-84068094B85F",
+   "desc": "button at line 267",
+   "then": "              {posting ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Zap className=\"h-4 w-4\" />} {t('quickPost.postNow')}\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => reset()}\n              disabled={posting}"
+  }
+ ]
+}

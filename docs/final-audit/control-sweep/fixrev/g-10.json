@@ -1,0 +1,78 @@
+[
+ {
+  "file": "components/auth/join-invite.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9178B65A9A14",
+    "file": "components/auth/join-invite.tsx",
+    "control": "Button at line 78",
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "defect": "the Sign in Button is nested inside the Link: a button inside an <a> (A11Y-001), listed as the last offender in tests/a-link-is-not-wrapped-around-a-button.test.ts"
+   },
+   {
+    "id": "CONTROL-8FD0D9B86A95",
+    "file": "components/auth/join-invite.tsx",
+    "control": "Button at line 81",
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "defect": "Create account Button nested inside the Link (A11Y-001)"
+   },
+   {
+    "id": "CONTROL-DD4A1C5AFFF1",
+    "file": "components/auth/join-invite.tsx",
+    "control": "Button at line 104",
+    "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+    "defect": "Go to dashboard Button nested inside the Link (A11Y-001)"
+   }
+  ]
+ },
+ {
+  "file": "components/auth/phone-auth.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BD000A60CC96",
+    "file": "components/auth/phone-auth.tsx",
+    "control": "button at line 112",
+    "test": "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts",
+    "defect": "Behaviour covered (hidden during 30 s countdown with fake intervals, then resends to the same number, 'Code sent' toast, countdown restarts). Defects: the label 'Resend code' is hard-coded English, and while sending its only content is a spinner with no accessible name."
+   }
+  ]
+ },
+ {
+  "file": "components/auto/accident-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-34B76897C094",
+    "file": "components/auto/accident-client.tsx",
+    "control": "Textarea at line 56",
+    "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+    "defect": "line 56; driven and asserted, but it has no maxLength while the route silently cuts the situation to 1500 characters (see defects)"
+   },
+   {
+    "id": "CONTROL-DF28FE1EBF0E",
+    "file": "components/auto/accident-client.tsx",
+    "control": "Button at line 57",
+    "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+    "defect": "line 57; disabled/pending/answer/server error/fallback/network error all asserted; a non-JSON error reply is reported as a network error (see defects)"
+   }
+  ]
+ },
+ {
+  "file": "components/auto/insurance-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E869D525E972",
+    "file": "components/auto/insurance-client.tsx",
+    "control": "button at line 85",
+    "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+    "defect": "As first tested the delete worked but asked nothing: one tap blanked the policy for good. Fixed in the second commit; 'the Delete button asks first...' fails before it."
+   },
+   {
+    "id": "CONTROL-4199B254A034",
+    "file": "components/auto/insurance-client.tsx",
+    "control": "form at line 96",
+    "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+    "defect": "The save itself is driven through the form's own action. A refused save's reason was rendered on the page behind the open dialog, not on the form. Fixed in the second commit; this it now asserts the alert is inside the form and fails before the fix."
+   }
+  ]
+ }
+]

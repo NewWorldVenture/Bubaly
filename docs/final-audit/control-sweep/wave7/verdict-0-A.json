@@ -1,0 +1,194 @@
+{
+ "CONTROL-0F792801D138": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FF906B7ACD79": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C3140095C35E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0A38D7819F7F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CF58AE03C918": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8887EE347EA8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DEC164382B4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-15EB70B496A2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5093E9CAEEA7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3353DDB94E40": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5AD8271B973A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5785BADD521A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-01958273FC01": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-61316EFFBED3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-56B4427DF7DA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-48E58F90F194": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11FB7642D5D0": {
+  "verdict": "concern",
+  "reason": "Minor: the it drives the field and proves the trimmed number is saved and linked, but it pins href \"tel:+44 20 7946 0958\" (spaces inside a tel: URI, not valid per RFC 3966) as the expected output, so it locks in an unnormalised dial link rather than checking a correct one."
+ },
+ "CONTROL-D88E95069A65": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BA5FA88FE6BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-05E69D604F73": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2433998DFA57": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2CF408C50938": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6A998D870847": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-443B9FBBEB17": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BF40E93AE3A3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-831E1154BFA8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F3BF684BE088": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B99D7DB8D901": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A43A58280DC1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DDDDBE531F8F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-83AEF90AD38A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-76384C3B52F6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A0874146FF8A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2057AEC8AE27": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-883BBE004297": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-434682849514": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5E8C63DE2516": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CC723825C084": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-673DBC6DD2A5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2467CF1824EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0A29A2AE57BD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-318B29851546": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9DE03851F864": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C15A5746B9CA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-141EE8076F9C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F4204E2D4513": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-401B81533DE2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-370244CE0CDA": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "close": [
+  [
+   "CONTROL-8D02D3EA91C9",
+   "tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts"
+  ],
+  [
+   "CONTROL-0254A1A95911",
+   "tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts"
+  ],
+  [
+   "CONTROL-1EEE738A793C",
+   "tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts"
+  ],
+  [
+   "CONTROL-AC8FB13DE092",
+   "tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts"
+  ],
+  [
+   "CONTROL-C95EE8094CC4",
+   "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts"
+  ],
+  [
+   "CONTROL-CDC6FAA1E9DE",
+   "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts"
+  ],
+  [
+   "CONTROL-EBA530C47BC0",
+   "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts"
+  ],
+  [
+   "CONTROL-A21B70959F9F",
+   "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts"
+  ],
+  [
+   "CONTROL-B0CC5401C933",
+   "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts"
+  ],
+  [
+   "CONTROL-8451F923F467",
+   "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts"
+  ],
+  [
+   "CONTROL-C68171BAFE5D",
+   "tests/a-trips-emergency-tab-sums-up-its-contacts-and-medical-detail-for-print-and-a-call.test.ts"
+  ],
+  [
+   "CONTROL-C9A504B2BD7B",
+   "tests/a-trips-emergency-tab-sums-up-its-contacts-and-medical-detail-for-print-and-a-call.test.ts"
+  ],
+  [
+   "CONTROL-DE6EBC2C2874",
+   "tests/a-trips-emergency-tab-sums-up-its-contacts-and-medical-detail-for-print-and-a-call.test.ts"
+  ],
+  [
+   "CONTROL-42865F5119E3",
+   "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts"
+  ],
+  [
+   "CONTROL-FD66128C995A",
+   "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts"
+  ],
+  [
+   "CONTROL-73A6D27EB75F",
+   "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts"
+  ],
+  [
+   "CONTROL-79D4A615B323",
+   "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts"
+  ],
+  [
+   "CONTROL-70EB60980C4A",
+   "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts"
+  ],
+  [
+   "CONTROL-8BB57F473C47",
+   "tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts"
+  ],
+  [
+   "CONTROL-D990A4DE826A",
+   "tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts"
+  ],
+  [
+   "CONTROL-D76BD56AC4D2",
+   "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-F3C85A9C10CB",
+   {
+    "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The POST body, the busy/disabled state, the toast, the snapshot re-read, the cards and the failure paths are all driven through the component's own handler, but the assertion type='button' checks the harness Button stub's injected default: the real components/ui/button.tsx sets no type, so that part of the claim is never checked against the component."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The click, busy state, POST body, toast and re-read are genuinely driven through the component's own refresh handler, but the asserted type=button is supplied by the harness Button stub's default (the component passes no type and the real Button sets none), so that part of the claim is vacuous."
+    }
+   }
+  ],
+  [
+   "CONTROL-0F571B368CDC",
+   {
+    "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "The real SubmitButton renders inside the real form; only useFormStatus is mocked, and the test asserts the button is type=submit, named Disconnect, and enabled and not busy when idle, then disabled with aria-busy=true while pending."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The lock is shown only by forcing a mocked useFormStatus to pending=true, but this form has a string URL action submitted natively via form.submit(), for which React never reports pending, so the test asserts a state the real control cannot reach and would stay green even though nothing in production locks the button."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-2EE7D91111F5",
+   {
+    "test": "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts",
+    "status": "defect",
+    "note": "Form action driven with the FormData of its own named fields; asserts posted fields+revision, success toast, screen re-seeded, second save uses new revision. Also covered: stale refusal (alert + reload link + Save disabled), transient failure, and server-rejected field. Defect: the partial-rejection toast names the field by its raw key ('facebook', 'x') instead of the platform label."
+   }
+  ],
+  [
+   "CONTROL-402B633A8E4C",
+   {
+    "test": "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts",
+    "status": "defect",
+    "note": "Now line 84. Success path (pending/disabled state, action called once with no args, success toast, router.refresh) and the {ok:false,error} path (error toast, no refresh, button re-armed) pass. Defect: a thrown/rejected action leaves the button busy forever and shows no error; the {ok:false} fallback text is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-672AC8D82127",
+   {
+    "test": "tests/the-family-treasury-sums-every-childs-wallet-and-links-to-each-child-goals-and-wallet-sections.test.ts",
+    "status": "defect",
+    "note": "Now lines 197-207. All four hrefs and routes verified. Labels 'Allowance'/'Goals'/'Gift Links'/'Activity' are hard-coded English (catalogue keys walletSubnav.* exist) and the emoji is not aria-hidden, so it is part of the accessible name. Not fixed: pure hard-coded-English / minor a11y."
+   }
+  ],
+  [
+   "CONTROL-9866275D1929",
+   {
+    "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+    "status": "defect",
+    "note": "now line 68; typed non-default place is sent trimmed, blank box with no destination toasts and sends nothing (second it: 'CONTROL-9866275D1929 a blank location box on a trip with no destination asks for one and sends nothing'). Defect: fetching a second place leaves the first place's days on screen mixed with the new ones."
+   }
+  ],
+  [
+   "CONTROL-FDDEED32EF7A",
+   {
+    "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+    "status": "defect",
+    "note": "Input now at line 106 (aria-label Planned, type number). Enter save, blur save (insert path), failure and RLS zero-row paths all covered and pass. Defect: Enter then leaving the field before the reply saves twice (duplicate insert -> 23505 error toast after the success toast); opening and leaving without a change writes a row and toasts 'Budget updated'."
+   }
+  ],
+  [
+   "CONTROL-1903EC17A380",
+   {
+    "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+    "status": "defect",
+    "note": "Button now at line 109; opens the field with the current plan ('500', or empty when none). Minor a11y defect: its accessible name is only '$120 / $500 \u270e' - it names neither the category nor the action, so the nine buttons are indistinguishable to a screen reader. Not fixed (minor a11y)."
+   }
+  ],
+  [
+   "CONTROL-D700B6379039",
+   {
+    "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "status": "defect",
+    "note": "Works: POSTs {provider} to /api/sync/run, disables and reads 'Syncing\u2026' while in flight, shows counts, route error, status fallback and network error (5 its). Defect: after a sync the page's account badge (sync_status) and 'Last synced' line stay stale because the component never refreshes the server-rendered page, although the route writes sync_accounts.sync_status/last_synced_at. Also hard-coded English: 'Sync now', 'Syncing\u2026', ', N conflict(s) need review'."
+   }
+  ],
+  [
+   "CONTROL-04293D5189DE",
+   {
+    "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "status": "defect",
+    "note": "Form posts to /api/sync/{provider}/disconnect (route exists). Defect: one tap deletes every sync_accounts row for the provider (cascading tokens, connections and mappings) and revokes the grant, with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-6E30094BD6B7",
+   {
+    "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "status": "defect",
+    "note": "Form posts to /api/sync/google/disconnect with method post (asserted). It submits on one tap with no confirmation, and the route revokes the Google grant and deletes every connected Google account row."
+   }
+  ],
+  [
+   "CONTROL-0161ADE07102",
+   {
+    "test": "tests/the-google-sync-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+    "status": "defect",
+    "note": "Named 'Disconnect', type=submit, the form's only button (asserted). Same defect as the form: one tap disconnects with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-FABEACFFD242",
+   {
+    "test": "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts",
+    "status": "defect",
+    "note": "Card href, title, description, live count and Off-hiding are covered. Defect: the count ignores the viewer's role (resolveItems called without isManager/isGuest), so a guest's Finances and Home Safety cards count pages the guest is sent away from; the 'Tools'/'Integrations' count word is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-7D0FE7190964",
+   {
+    "test": "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts",
+    "status": "defect",
+    "note": "Href and plan/super-admin hiding covered. Defect: a guest is shown the banner, but /dashboard/billing is withheld from guests (refuseGuest redirects them), so it is a dead end."
+   }
+  ],
+  [
+   "CONTROL-149FAEF868EF",
+   {
+    "test": "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts",
+    "status": "defect",
+    "note": "All four named links and hrefs covered. Defect: Quick Actions skip plan and role gating, so a feature an admin turned Off (e.g. Messages) and Add Expense for a guest (withheld /dashboard/expenses) are still offered."
+   }
+  ],
+  [
+   "CONTROL-8F5310E7D8BF",
+   {
+    "test": "tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts",
+    "status": "defect",
+    "note": "Plan gating covered (Off hidden, in-plan link active on its route, above-plan lock button opens the prompt naming the feature and Family+/Family Basic; empty-category message). Defect: the entries ignore the member's role, so a guest is offered links to pages withheld from guests (billing, wallet, expenses, health, medications, inbox, ...) that the sidebar hides."
+   }
+  ],
+  [
+   "CONTROL-2E6757ADB1BF",
+   {
+    "test": "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts",
+    "status": "defect",
+    "note": "Button at current line 55: action called once, disabled while pending, card gone on ok; refused save toasts the reason and keeps the card (second it). Defect: a rejected request escapes the transition to the error boundary."
+   }
+  ]
+ ]
+}

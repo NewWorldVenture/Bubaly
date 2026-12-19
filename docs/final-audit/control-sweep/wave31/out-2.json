@@ -1,0 +1,50 @@
+{
+ "file": "components/admin/ticket-status-control.tsx",
+ "test": "tests/a-super-admin-moves-a-support-ticket-between-open-pending-resolved-and-closed-from-its-row.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7A611F3F27D7",
+   "status": "defect",
+   "it": "CONTROL-7A611F3F27D7 picking a status saves it for that ticket, shows it, says \"Marked Resolved\" and refreshes the page",
+   "note": "The select (now at line 39) is driven by five passing its: its name, value and four options; a pick calls adminUpdateTicketStatusAction(ticketId, status), toasts and refreshes; all four statuses; disabled while the save is in flight; a refused save reverts and shows the server's error. Held as defect for three faults in the same control: a thrown save is lost, a status changed on the server is never shown, and CSS capitalize re-cases the translated labels."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A save that never reaches the server (connection dropped, new deploy, expired session) is lost: no message, the row keeps showing the status that was NOT saved, and the rejection leaves the transition for the route error boundary.",
+   "evidence": "components/admin/ticket-status-control.tsx onChange: `const res = await adminUpdateTicketStatusAction(ticketId, next)` inside start(async …) has no try/catch; setValue(next) ran before it and only the `!res.ok` branch calls setValue(previous) and toastError."
+  },
+  {
+   "summary": "The picker ignores the status the server sends after first mount. The row is keyed by ticket id, so after router.refresh() (which this control itself triggers for every row) a ticket another admin moved keeps showing its old status while the stat cards above show the new counts.",
+   "evidence": "`const [value, setValue] = useState<TicketStatus>(status)` is the only read of the `status` prop; app/(app)/admin/support/page.tsx renders `<li key={t.id}>…<TicketStatusControl ticketId={t.id} status={t.status} />`, so the state survives every refresh. Rendering the same row with status 'open' and then 'resolved' leaves select.value at 'open'."
+  },
+  {
+   "summary": "The select carries the CSS class `capitalize`, which re-cases the translated labels: French 'En attente' is shown as 'En Attente', Italian 'In attesa' as 'In Attesa', Dutch 'In behandeling' as 'In Behandeling'. The component's own comment says the class must not be there.",
+   "evidence": "className=\"… text-xs font-medium capitalize outline-none …\" two lines under the comment `properly cased per language, so no CSS capitalize (which would turn \"En attente\" into \"En Attente\")`; lib/i18n/messages/fr-FR.json ticketStatusControl.statusPending = 'En attente'."
+  },
+  {
+   "summary": "Minor a11y, not fixed: every row's picker has the same accessible name 'Ticket status', so a screen-reader user tabbing the list cannot tell which ticket a picker belongs to.",
+   "evidence": "aria-label={t('ticketStatusControl.ticketStatus')} takes no ticket subject; the component receives only ticketId and status."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A save that throws is caught: the row goes back to the last saved status, a toast says 'Could not update that support ticket.' (existing key actions.couldNotUpdateThatSupport, all catalogues), the picker is free again and nothing reaches the route error page.",
+   "commit": "8023ca116"
+  },
+  {
+   "summary": "The picker shows the status the server sends on every render; the admin's own pick stands only until the page brings a different status, and a refused second pick falls back to the last saved one.",
+   "commit": "8023ca116"
+  },
+  {
+   "summary": "Removed the CSS `capitalize` class so translated labels keep their own casing ('En attente', 'In attesa', 'In behandeling').",
+   "commit": "8023ca116"
+  }
+ ],
+ "notes": [
+  "Pre-existing and unrelated: tests/mobile-assistant-i18n.test.ts 'is reproducibly generated…' fails on this branch before and after these commits (scripts/generate-mobile-assistant-messages.mjs --check says the mobile catalogue needs regenerating); no catalogue was touched here.",
+  "The minor a11y defect (every row's picker is named 'Ticket status') is recorded and not fixed."
+ ]
+}

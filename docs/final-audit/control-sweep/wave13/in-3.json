@@ -1,0 +1,60 @@
+{
+ "file": "components/modules/autopilot-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-06BD2F45B257",
+   "desc": "ErrorState at line 165",
+   "then": "\n  if (loading && !scannedOnce) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-27EC2D78F9BE",
+   "desc": "Button at line 173",
+   "then": "        description={t('autopilotModule.missionControlBubalyPredictsWhat')}\n        action={\n          <Button variant=\"ghost\" onClick={runScan} loading={scanning}>\n            <RefreshCw className={cn('h-4 w-4', scanning && 'animate-spin')} /> {t('autopilotResolution.rescan')}\n          </Button>\n        }"
+  },
+  {
+   "id": "CONTROL-7F1CD624FDC0",
+   "desc": "Button at line 208",
+   "then": "        <EmptyState icon={Rocket} title={t('autopilot.allClear')}\n          description={t('autopilotModule.autopilotScannedYourFamilyAnd')}\n          action={<Button onClick={runScan} loading={scanning}><RefreshCw className=\"h-4 w-4\" /> {t('autopilot.scanAgain')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {handled.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-D5A487D8095B",
+   "desc": "SuggestionRow at line 222",
+   "then": "            <Section icon={CircleDot} title={t('autopilotResolution.previouslyApproved')} tone=\"muted\">\n              <p className=\"text-sm text-muted\">{t('autopilotResolution.completionUnknown')}</p>\n              {approved.map((s) => <SuggestionRow key={s.id} s={s} busy={busyIds.includes(s.id)} outcome={outcomes[s.id]} onRefresh={() => refreshSuggestion(s.id)}\n                onApprove={() => resolve(s)} onDismiss={() => resolve(s, true)} />)}\n            </Section>\n          )}"
+  },
+  {
+   "id": "CONTROL-C12F7302BF52",
+   "desc": "SuggestionRow at line 230",
+   "then": "            <Section icon={ShieldCheck} title={t('autopilotResolution.nextSteps')} tone=\"brand\">\n              {approveItems.map((s) => (\n                <SuggestionRow key={s.id} s={s} busy={busyIds.includes(s.id)} outcome={outcomes[s.id]} onRefresh={() => refreshSuggestion(s.id)}\n                  onApprove={() => resolve(s)} onDismiss={() => resolve(s, true)} />\n              ))}\n            </Section>"
+  },
+  {
+   "id": "CONTROL-FCEC346D97AB",
+   "desc": "SuggestionRow at line 239",
+   "then": "            <Section icon={AlertTriangle} title={t('autopilot.headsUp')} tone=\"muted\">\n              {askItems.map((s) => (\n                <SuggestionRow key={s.id} s={s} busy={busyIds.includes(s.id)} outcome={outcomes[s.id]} onRefresh={() => refreshSuggestion(s.id)}\n                  onApprove={() => resolve(s)} onDismiss={() => resolve(s, true)} />\n              ))}\n            </Section>"
+  },
+  {
+   "id": "CONTROL-5BD53F45329C",
+   "desc": "Link at line 296",
+   "then": "        <span className=\"hidden text-[10px] font-medium uppercase tracking-wide text-muted sm:block\">{s.confidence}%</span>\n        <div className=\"flex flex-shrink-0 items-center gap-1\">\n          {action.kind === 'review' ? <Link href={action.href} className=\"rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white\">{t(action.labelKey)}</Link>\n            : action.kind === 'unavailable' ? <span className=\"max-w-40 text-xs text-muted\">{t(action.labelKey)}</span>\n            : <button onClick={onApprove} disabled={busy || !!(outcome && !outcome.ok && outcome.code === 'sourceChanged')}\n            className=\"flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 transition\">"
+  },
+  {
+   "id": "CONTROL-AA59074A84C7",
+   "desc": "button at line 298",
+   "then": "          {action.kind === 'review' ? <Link href={action.href} className=\"rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white\">{t(action.labelKey)}</Link>\n            : action.kind === 'unavailable' ? <span className=\"max-w-40 text-xs text-muted\">{t(action.labelKey)}</span>\n            : <button onClick={onApprove} disabled={busy || !!(outcome && !outcome.ok && outcome.code === 'sourceChanged')}\n            className=\"flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 transition\">\n            <Check className=\"h-3.5 w-3.5\" /> {t(outcome && !outcome.ok && outcome.code === 'resolutionPending' ? 'autopilotResolution.retryStatus' : action.labelKey)}\n          </button>}"
+  },
+  {
+   "id": "CONTROL-9C08DAF75566",
+   "desc": "button at line 302",
+   "then": "            <Check className=\"h-3.5 w-3.5\" /> {t(outcome && !outcome.ok && outcome.code === 'resolutionPending' ? 'autopilotResolution.retryStatus' : action.labelKey)}\n          </button>}\n          <button onClick={onDismiss} disabled={busy} aria-label={t('autopilot.dismiss')}\n            className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger transition\">\n            <X className=\"h-3.5 w-3.5\" />\n          </button>"
+  },
+  {
+   "id": "CONTROL-47B75A3C542E",
+   "desc": "Link at line 311",
+   "then": "      {outcome && !outcome.ok && <div role=\"status\" className=\"mt-2 text-sm text-danger\">\n        <p>{t(`autopilotResolution.${outcome.code}`)}</p>\n        {outcome.saved && <Link href=\"/dashboard/reminders\" className=\"underline\">{t('autopilotResolution.openReminders')}</Link>}\n        {['changed', 'sourceChanged', 'contextChanged'].includes(outcome.code) && <button type=\"button\" onClick={onRefresh} className=\"ml-3 underline\">{t('autopilotResolution.refresh')}</button>}\n      </div>}\n      <div className=\"mt-1.5 pl-7\">"
+  },
+  {
+   "id": "CONTROL-8C88578F89DD",
+   "desc": "button at line 312",
+   "then": "        <p>{t(`autopilotResolution.${outcome.code}`)}</p>\n        {outcome.saved && <Link href=\"/dashboard/reminders\" className=\"underline\">{t('autopilotResolution.openReminders')}</Link>}\n        {['changed', 'sourceChanged', 'contextChanged'].includes(outcome.code) && <button type=\"button\" onClick={onRefresh} className=\"ml-3 underline\">{t('autopilotResolution.refresh')}</button>}\n      </div>}\n      <div className=\"mt-1.5 pl-7\">\n        <WhyThis"
+  }
+ ]
+}

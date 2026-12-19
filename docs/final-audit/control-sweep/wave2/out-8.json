@@ -1,0 +1,308 @@
+{
+ "file": "components/onboarding/onboarding-wizard.tsx",
+ "test": "tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts",
+ "tests_passed": 53,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E92EFE0F8834",
+   "status": "covered",
+   "it": "CONTROL-E92EFE0F8834 the Review family plans link goes to pricing when a calendar connection was unavailable and no plan is under review",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-96AC5F116E42",
+   "status": "covered",
+   "it": "CONTROL-96AC5F116E42 the profile panel opens first, and Enter in the name field continues only once there is a name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-98CC87D918A9",
+   "status": "covered",
+   "it": "CONTROL-98CC87D918A9 the family panel names the detected time zone, and Enter in the name field continues only with a name of two letters or more",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC1B1BE2127B",
+   "status": "covered",
+   "it": "CONTROL-AC1B1BE2127B the calendar panel says how the previewed import was read: the zone used for floating times, and that repeats are not expanded",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-07190BBBB946",
+   "status": "covered",
+   "it": "CONTROL-07190BBBB946 the done panel greets the member by first name and sums up the family, the people added and the brief the server built",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-90E6CAB91836",
+   "status": "covered",
+   "it": "CONTROL-90E6CAB91836 Back returns to the step before, where Continue goes to the step after, and the first step has no Back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-87135D764F36",
+   "status": "covered",
+   "it": "CONTROL-87135D764F36 Continue waits for a name, moves on a step at a time, and on the last step is Finish setup, which sends the draft once and reports a refusal",
+   "note": "Name gate, step-by-step advance, Finish label on the last step, refusal and thrown-error toasts, disabled footer and single send while saving, done screen and cleared draft."
+  },
+  {
+   "id": "CONTROL-7B8A13A54057",
+   "status": "defect",
+   "it": "CONTROL-7B8A13A54057 the skip link moves past the calendar and the household step without answering them, finishes from the PIN step, and is not offered on the two required steps",
+   "note": "Skip on calendar/about/PIN steps, householdAnswered:false, absence on profile/family, and a half-typed PIN being dropped are driven and asserted. DEFECT: 'Skip — I'll add a PIN later' pressed with a valid, confirmed PIN in the fields still saves that PIN; not encoded in the test."
+  },
+  {
+   "id": "CONTROL-48313A022999",
+   "status": "covered",
+   "it": "CONTROL-48313A022999 the avatar picker previews the avatar picked, lets it be removed, and Finish saves the one left chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FBBB16C883E",
+   "status": "covered",
+   "it": "CONTROL-1FBBB16C883E the Your name label wraps the required name field, and what is typed there becomes the initials in the avatar preview",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-685504D86F7C",
+   "status": "covered",
+   "it": "CONTROL-685504D86F7C the name field keeps what is typed, suggests the family name from it, and is saved as the first name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F78A260C12EC",
+   "status": "covered",
+   "it": "CONTROL-F78A260C12EC the How old are you label wraps the optional age list, which opens on Prefer not to say",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F2AB71B7ACB",
+   "status": "covered",
+   "it": "CONTROL-8F2AB71B7ACB the age list offers 1 to 99 and the age picked is saved, where none picked is saved as no age",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-450202D84579",
+   "status": "defect",
+   "it": "CONTROL-450202D84579 a colour swatch becomes the pressed one, colours the family tile on the next step, and is saved",
+   "note": "Selection, aria-pressed, the family tile colour and the saved colour are driven and asserted (swatches located by their background colour). DEFECT: each swatch's accessible name is the raw hex code, e.g. 'Colour #7c6dff'; the test deliberately does not assert the name."
+  },
+  {
+   "id": "CONTROL-FAD83D55C02D",
+   "status": "covered",
+   "it": "CONTROL-FAD83D55C02D the Family name label wraps the required family field, and what is typed there is the family the invite notice names",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-093EF944EFD8",
+   "status": "covered",
+   "it": "CONTROL-093EF944EFD8 a family name typed by hand is kept when the profile name later changes, and is the name saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3422C57AB47C",
+   "status": "covered",
+   "it": "CONTROL-3422C57AB47C the fewer button takes one off, is named for what it counts, and is off at the minimum",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-094C913F075F",
+   "status": "covered",
+   "it": "CONTROL-094C913F075F the more button adds one, is named for what it counts, and is off at twenty",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11E862BAC3FE",
+   "status": "covered",
+   "it": "CONTROL-11E862BAC3FE Import a different calendar drops the preview and its events and brings the empty paste box back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7FD905A0C125",
+   "status": "covered",
+   "it": "CONTROL-7FD905A0C125 the connected-calendar block starts a connection for the provider pressed, with the family and name typed so far, and shows a refusal",
+   "note": "Real ConnectedCalendar rendered; only its two server actions and window.location.assign are mocked. Two further its cover the returned-connection preview and the retry."
+  },
+  {
+   "id": "CONTROL-0E0F716C1D56",
+   "status": "covered",
+   "it": "CONTROL-0E0F716C1D56 the Paste your calendar export label points at the paste box",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-193CF9EDA2B7",
+   "status": "covered",
+   "it": "CONTROL-193CF9EDA2B7 the paste box keeps what is pasted, and Build my day stays off until it holds more than blank space",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2868216474D3",
+   "status": "covered",
+   "it": "CONTROL-2868216474D3 Build my day previews the pasted calendar, shows the day it built, and Finish imports those events",
+   "note": "Pending state, single-flight, preview arguments, built day on screen and the imported events at Finish; a second it covers the refused/empty/thrown errors."
+  },
+  {
+   "id": "CONTROL-1DD02C08530A",
+   "status": "covered",
+   "it": "CONTROL-1DD02C08530A See it with a sample family week previews the demo calendar without a paste, and Finish carries it as the demo",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DFAE8A68436E",
+   "status": "covered",
+   "it": "CONTROL-DFAE8A68436E the Adults stepper opens on one, cannot go below it, and Continue saves the count as the family’s answer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3375E8FBF2B0",
+   "status": "covered",
+   "it": "CONTROL-3375E8FBF2B0 the Kids stepper opens on none, adds an age box per child, and keeps the ages already typed when a child is taken off",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ACAB411556B7",
+   "status": "covered",
+   "it": "CONTROL-ACAB411556B7 a child’s age box takes digits only, tops out at 21, and each child’s age is saved in order",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AB871AA90852",
+   "status": "covered",
+   "it": "CONTROL-AB871AA90852 a goal button adds that goal, shows it as picked, and takes it back off when pressed again",
+   "note": "Toggle on/off asserted on screen (picked styling) and in the saved goals. Low-severity a11y gap recorded in defects: no aria-pressed, so the picked state is visual only."
+  },
+  {
+   "id": "CONTROL-C6B06C769F3A",
+   "status": "covered",
+   "it": "CONTROL-C6B06C769F3A the How did you hear about us label wraps the optional referral list, which opens on Select one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-50F481A9219E",
+   "status": "covered",
+   "it": "CONTROL-50F481A9219E the referral list offers the eight sources and the one picked is saved, where none picked saves none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-384022FB2DEB",
+   "status": "covered",
+   "it": "CONTROL-384022FB2DEB a member’s remove button takes that member, and only that member, off the list and out of what Finish saves",
+   "note": "Fixture has three members and removes the middle then the first. Every remove button is named just 'Remove' (noted in defects, low)."
+  },
+  {
+   "id": "CONTROL-91F2FE79D500",
+   "status": "covered",
+   "it": "CONTROL-91F2FE79D500 Add a person shows the name form again after the invite form was open",
+   "note": "Low-severity a11y gap recorded in defects: the two mode buttons expose no selected/pressed state."
+  },
+  {
+   "id": "CONTROL-E392528F586F",
+   "status": "covered",
+   "it": "CONTROL-E392528F586F Invite by email swaps the name form for the email form and says who the invite is to join",
+   "note": "Low-severity a11y gap recorded in defects: the two mode buttons expose no selected/pressed state."
+  },
+  {
+   "id": "CONTROL-5DB92444CB08",
+   "status": "covered",
+   "it": "CONTROL-5DB92444CB08 the person name field adds the person on Enter, lists them, and empties itself; Enter on a blank name adds nobody",
+   "note": "Located by placeholder: the field has no label or aria-label (noted in defects, low)."
+  },
+  {
+   "id": "CONTROL-9CF3B5E0179A",
+   "status": "covered",
+   "it": "CONTROL-9CF3B5E0179A the person Role list offers every role a profile without a login can have, the one picked is the one added, and it returns to Child",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9E2B6A592002",
+   "status": "covered",
+   "it": "CONTROL-9E2B6A592002 Add is off until a name is typed, then adds each person with the next colour, and Finish saves them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-917AB1A07577",
+   "status": "covered",
+   "it": "CONTROL-917AB1A07577 the invite email field adds the invite on Enter with the address tidied, lists it, and empties itself; Enter on a bad address adds nothing",
+   "note": "Located by placeholder: the field has no label or aria-label (noted in defects, low)."
+  },
+  {
+   "id": "CONTROL-87F0F4333C09",
+   "status": "covered",
+   "it": "CONTROL-87F0F4333C09 the invite Role list offers the roles that can sign in by email, the one picked is the one invited, and it returns to Adult",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-56657E612FCE",
+   "status": "covered",
+   "it": "CONTROL-56657E612FCE Invite is off until the address looks like an email, then queues the invite, and Finish saves it",
+   "note": "Disabled/enabled gating, list rows and saved invites asserted. Low-severity gap recorded in defects: a duplicate address is ignored with no message."
+  },
+  {
+   "id": "CONTROL-6F54206C3704",
+   "status": "covered",
+   "it": "CONTROL-6F54206C3704 the Create a 4-digit PIN label wraps the hidden numeric PIN field",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BA38E096D9C0",
+   "status": "covered",
+   "it": "CONTROL-BA38E096D9C0 the PIN field keeps four digits and nothing else, warns about an easy one, and a confirmed PIN is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-34BB55BEA75F",
+   "status": "covered",
+   "it": "CONTROL-34BB55BEA75F the eye button shows both PIN fields as text and hides them again, and is named for what it will do",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B6B5993E7EA",
+   "status": "covered",
+   "it": "CONTROL-9B6B5993E7EA the Confirm PIN label wraps the second hidden numeric field",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E1FD68549876",
+   "status": "covered",
+   "it": "CONTROL-E1FD68549876 the Confirm PIN field keeps four digits, says when the two PINs differ, and only a match lets Finish save the PIN",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-050305A2B84D",
+   "status": "covered",
+   "it": "CONTROL-050305A2B84D Review selected plan opens billing for the plan that was under review",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-09B61547C846",
+   "status": "covered",
+   "it": "CONTROL-09B61547C846 Start exploring opens the dashboard, with or without a plan under review",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8C39C09F9DA7",
+   "status": "covered",
+   "it": "CONTROL-8C39C09F9DA7 the kid login link names the children and teens added without an email and goes to family access; with none it is absent",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Skip on the PIN step saves a PIN the user chose to skip: with a valid, matching PIN typed in both fields, 'Skip — I'll add a PIN later' still sends that PIN to finalizeOnboardingAction.",
+   "evidence": "components/onboarding/onboarding-wizard.tsx skip onClick: `if (step === 'pin') { void finish(); return; }`; finish() sends buildFinalizePayload(draft), and lib/onboarding/flow.ts keeps appearance.pin whenever pin is 4 digits and equals confirmPin. The comment only considers partial/invalid PINs. Throwaway probe through the real wizard: PIN 4826 / confirm 4826, press Skip -> payload.appearance = {color:'#7c6dff', age:null, pin:'4826'}. (CONTROL-7B8A13A54057)"
+  },
+  {
+   "summary": "The eight profile colour swatches are named by hex code for assistive technology ('Colour #7c6dff' ... 'Colour #5fd0c5'), so a screen-reader user cannot tell the colours apart.",
+   "evidence": "onboarding-wizard.tsx ProfilePanel: aria-label={tr('onboardingCopy.colourLabel', { colour: c })} with c a MEMBER_COLORS hex; en-US 'onboardingCopy.colourLabel' = 'Colour {colour}'. Probe of the rendered names: [\"Colour #7c6dff\",\"Colour #f4996e\",\"Colour #4ac99b\",\"Colour #f0bf5f\",\"Colour #f57171\",\"Colour #6aa9ff\",\"Colour #b07cff\",\"Colour #5fd0c5\"]. The AvatarPicker beside it uses colour words ('Teal avatar'). (CONTROL-450202D84579)"
+  },
+  {
+   "summary": "Low: inviting an address that is already queued does nothing and says nothing; the Invite button stays enabled and the address stays in the field.",
+   "evidence": "MembersPanel.addInvite: `if (!isLikelyEmail(e) || hasInviteEmail(draft.members, e)) return;` with no toast or inline message. Probe: invite a@b.co, then A@b.co -> list still one row, field still 'A@b.co', button enabled, no toast, no alert. (CONTROL-56657E612FCE, CONTROL-917AB1A07577)"
+  },
+  {
+   "summary": "Low (accessibility): toggle state is visual only on the goal buttons and on the Add a person / Invite by email switch (no aria-pressed or tab role/aria-selected); the member name and invite email fields have a placeholder but no label or aria-label; every member row's remove button is named just 'Remove'.",
+   "evidence": "onboarding-wizard.tsx AboutPanel goal <button> and MembersPanel mode <button>s carry only a className change (the colour swatches in the same file do set aria-pressed); MembersPanel inputs have placeholder only while the selects beside them have aria-label={tr('fieldName.role')}; remove button aria-label={tr('onboardingWizard.remove')}. (CONTROL-AB871AA90852, CONTROL-91F2FE79D500, CONTROL-E392528F586F, CONTROL-5DB92444CB08, CONTROL-917AB1A07577, CONTROL-384022FB2DEB)"
+  }
+ ]
+}

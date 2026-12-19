@@ -1,0 +1,85 @@
+{
+ "file": "components/admin/report-moderation.tsx",
+ "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AEFC98047593",
+   "status": "defect",
+   "it": "CONTROL-AEFC98047593 Start review claims an open report and says it is done",
+   "note": "Drives the button: startReviewAction(id) called, 'Done.' shown, refusal shown (second it). Defect: a rejected action (network failure) is not caught, so it escapes the transition and nothing is shown on the control; 'Done.'/'Failed.' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-3AE0B02D1DCE",
+   "status": "defect",
+   "it": "CONTROL-3AE0B02D1DCE the resolution note is named by its prompt and what is typed is sent with the resolution",
+   "note": "Typed note reaches resolveReportAction. Defect: no maxLength while the server silently cuts the note to 1000 characters, so a longer note is saved truncated without warning; the field is named only by its placeholder."
+  },
+  {
+   "id": "CONTROL-4CB5C5253934",
+   "status": "covered",
+   "it": "CONTROL-4CB5C5253934 CONTROL-6C3903C29416 the withdraw tick is labelled, on by default, and unticking it keeps the listing up when actioning",
+   "note": "Label wraps the checkbox with its text."
+  },
+  {
+   "id": "CONTROL-6C3903C29416",
+   "status": "covered",
+   "it": "CONTROL-4CB5C5253934 CONTROL-6C3903C29416 the withdraw tick is labelled, on by default, and unticking it keeps the listing up when actioning",
+   "note": "Default true; untick sends withdrawListing:false, re-tick sends true."
+  },
+  {
+   "id": "CONTROL-86E4FEE1D9F1",
+   "status": "defect",
+   "it": "CONTROL-86E4FEE1D9F1 Action resolves the report as actioned with the note and the withdrawal, and says it is done",
+   "note": "Arguments, Done, pending/disabled/spinner and server error asserted. Defect: with the withdraw tick on (the default) one tap withdraws the seller's listing and closes the report with no confirmation; a rejected action is lost."
+  },
+  {
+   "id": "CONTROL-8890E61C11C0",
+   "status": "defect",
+   "it": "CONTROL-8890E61C11C0 Dismiss closes the report as dismissed with the note and never withdraws the listing",
+   "note": "Arguments (no withdrawListing), Done and server error asserted. Defect: a rejected action is lost (no message)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A server action that rejects (network/transport failure) is not caught in run(): the error escapes the async transition to the route error boundary and the control shows no message.",
+   "evidence": "components/admin/report-moderation.tsx:21-25 `start(async () => { const res = await fn(); setMsg(...) })` with no try/catch."
+  },
+  {
+   "summary": "Action with 'Withdraw the listing' ticked (the default) withdraws the seller's listing and irreversibly closes the report on one tap, with no confirmation.",
+   "evidence": "components/admin/report-moderation.tsx:15 useState(true); :42 onClick runs resolveReportAction({status:'actioned', withdrawListing: withdraw}) directly."
+  },
+  {
+   "summary": "The resolution note has no length limit, but resolveReportAction saves only the first 1000 characters, so a longer note is silently truncated.",
+   "evidence": "report-moderation.tsx:35 textarea without maxLength; actions.ts:81 `input.resolution?.trim().slice(0, 1000)`."
+  },
+  {
+   "summary": "Status messages 'Done.' and 'Failed.' are hard-coded English.",
+   "evidence": "report-moderation.tsx:24."
+  },
+  {
+   "summary": "The resolved label shows the raw English status value, e.g. 'Resolved (actioned)', in every locale (de-DE: 'Geloest (actioned)').",
+   "evidence": "report-moderation.tsx:19 `{t('reportModeration.resolved')}{status})`."
+  },
+  {
+   "summary": "The resolution note textarea has no label or aria-label; it is named only by its placeholder.",
+   "evidence": "report-moderation.tsx:35-37."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Action with the withdraw tick on now asks (translated confirm) before withdrawing the listing and closing the report.",
+   "commit": "1f496b7249aedd2621e374aa2dac5c417f6fe7b4"
+  },
+  {
+   "summary": "A server action that rejects is caught; the control shows a translated could-not-reach message and is released (Done./Failed. also translated).",
+   "commit": "1f496b7249aedd2621e374aa2dac5c417f6fe7b4"
+  },
+  {
+   "summary": "The resolution note is capped at 1000 characters (maxLength), matching what resolveReportAction saves.",
+   "commit": "1f496b7249aedd2621e374aa2dac5c417f6fe7b4"
+  }
+ ],
+ "tests_after_fix": 14
+}

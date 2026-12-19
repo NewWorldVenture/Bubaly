@@ -1,0 +1,35 @@
+{
+ "file": "components/admin/admin-notifications-list.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-37D8ADE4D373",
+   "desc": "button at line 85",
+   "then": "      {/* Filters */}\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <button\n          type=\"button\"\n          onClick={() => setKind('all')}\n          className={cn("
+  },
+  {
+   "id": "CONTROL-1F15E742A46F",
+   "desc": "button at line 98",
+   "then": "          const meta = adminNoteKindMeta(k);\n          return (\n            <button\n              key={k}\n              type=\"button\"\n              onClick={() => setKind(k)}"
+  },
+  {
+   "id": "CONTROL-028059C08E80",
+   "desc": "button at line 113",
+   "then": "\n        <div className=\"ml-auto flex items-center gap-2\">\n          <button\n            type=\"button\"\n            onClick={() => setUnreadOnly((v) => !v)}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-A3109C5D3CCE",
+   "desc": "button at line 124",
+   "then": "          </button>\n          {unread > 0 && (\n            <button\n              type=\"button\"\n              onClick={() => markRead()}\n              disabled={pending}"
+  },
+  {
+   "id": "CONTROL-C9D6736FC6AC",
+   "desc": "Link at line 168",
+   "then": "                    <div className=\"mt-2 flex items-center gap-3\">\n                      {n.url && (\n                        <Link\n                          href={n.url}\n                          className=\"inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline\"\n                        >{t('adminNotificationsList.open')}{' '}<ArrowUpRight className=\"h-3 w-3\" />"
+  },
+  {
+   "id": "CONTROL-AF1CD7464757",
+   "desc": "button at line 175",
+   "then": "                      )}\n                      {!n.is_read && (\n                        <button\n                          type=\"button\"\n                          onClick={() => markRead([n.id])}\n                          disabled={pending}"
+  }
+ ]
+}

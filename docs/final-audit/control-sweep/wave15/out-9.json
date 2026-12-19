@@ -1,0 +1,13 @@
+{"file":"components/modules/trust-sharing-section.tsx",
+ "test":"tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts",
+ "tests_passed":8,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-112F500F5F11","status":"covered","it":"CONTROL-112F500F5F11 a preset card opens that preset (and only a manager sees the cards)","note":"Preset card button (now line 85): asserts type=button, its label/description/duration, that clicking opens the dialog titled with that preset and its domains, and that canManage=false renders no cards."},
+  {"id":"CONTROL-B4C4904B5C6A","status":"covered","it":"CONTROL-B4C4904B5C6A CONTROL-5469673ABC1D the preset dialog shows the preview and its own close removes it without sharing","note":"SharePresetModal (now line 174): mounted with the chosen preset; its onClose (setPreset(null)) removes the dialog."},
+  {"id":"CONTROL-5469673ABC1D","status":"covered","it":"CONTROL-B4C4904B5C6A CONTROL-5469673ABC1D the preset dialog shows the preview and its own close removes it without sharing","note":"Modal (now line 231): title, domain preview and expiry in the family zone asserted; Modal's own onClose invoked and dialog gone, no share sent."},
+  {"id":"CONTROL-10E4967474FF","status":"covered","it":"CONTROL-10E4967474FF the Handing over select picks who hands authority over, and the recipients never include them","note":"Select located by its 'Handing over' label; default is first manager (Ada, not members[0]); changed to non-default Ben; recipients exclude Ben; Share sends fromMemberId 'ben'."},
+  {"id":"CONTROL-D05BB7B2251A","status":"covered","it":"CONTROL-D05BB7B2251A the Sharing with select picks the recipient, and a sender switched onto them moves the choice on","note":"Select located by its 'Sharing with' label; changed to non-default Sam; Share sends toMemberId 'sam'; switching the sender onto the chosen recipient moves the recipient on."},
+  {"id":"CONTROL-6732C30AF870","status":"covered","it":"CONTROL-6732C30AF870 Cancel closes the dialog and shares nothing","note":"Cancel button (now line 261): type=button, closes the dialog, no action call, no refresh."},
+  {"id":"CONTROL-DDC814A4FF8B","status":"covered","it":"CONTROL-DDC814A4FF8B Share access writes the preset delegation, closes, refreshes the page and shows the share on screen","note":"Share access button (now line 262): type=button, calls createSharingPresetAction with preset key and both ids, success toast, dialog closes, router.refresh, refreshed rows show 'Shared with them now'. Further its cover pending-disabled + double-tap guard + error toast keeping the dialog open, and disabled with no recipient."}
+ ],
+ "defects":[]}

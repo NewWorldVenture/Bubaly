@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/dining-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2185EF9EF489",
+   "desc": "Button at line 101",
+   "then": "        action={\n          <>\n            <Button variant=\"outline\" onClick={() => setLogOpen(true)}><Receipt className=\"h-4 w-4\" /> {t('dining.logVisit')}</Button>\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('dining.addPlace')}</Button>\n          </>\n        }"
+  },
+  {
+   "id": "CONTROL-611FB10E2219",
+   "desc": "Button at line 102",
+   "then": "          <>\n            <Button variant=\"outline\" onClick={() => setLogOpen(true)}><Receipt className=\"h-4 w-4\" /> {t('dining.logVisit')}</Button>\n            <Button onClick={() => setAddOpen(true)}><Plus className=\"h-4 w-4\" /> {t('dining.addPlace')}</Button>\n          </>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-FB0960F9C232",
+   "desc": "button at line 147",
+   "then": "                  {r.distance_km != null && <span className=\"hidden sm:inline\">{r.distance_km} mi</span>}\n                  {r.rating != null && <span className=\"flex items-center gap-1 text-amber-400\"><Star className=\"h-3.5 w-3.5 fill-current\" />{r.rating}</span>}\n                  <button onClick={() => toggleFav(r)} disabled={pending && busyId === r.id}\n                    aria-label={r.is_favorite ? `Unfavorite ${r.name}` : `Favorite ${r.name}`}\n                    className=\"rounded-lg p-1.5 transition hover:bg-elevated\">\n                    {busyId === r.id"
+  },
+  {
+   "id": "CONTROL-F06F17A02D46",
+   "desc": "Modal at line 189",
+   "then": "      {/* Add place */}\n      {addOpen && (\n        <Modal open onClose={() => setAddOpen(false)} title={t('dining.addAPlace')}>\n          <form onSubmit={submitAdd} className=\"space-y-3\">\n            <Field label={t('dining.name')}>{(id) => <Input id={id} value={addForm.name} onChange={e => setAddForm({ ...addForm, name: e.target.value })} placeholder={t('diningModule.nonnaSTrattoria')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-754DCD7E0285",
+   "desc": "form at line 190",
+   "then": "      {addOpen && (\n        <Modal open onClose={() => setAddOpen(false)} title={t('dining.addAPlace')}>\n          <form onSubmit={submitAdd} className=\"space-y-3\">\n            <Field label={t('dining.name')}>{(id) => <Input id={id} value={addForm.name} onChange={e => setAddForm({ ...addForm, name: e.target.value })} placeholder={t('diningModule.nonnaSTrattoria')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.cuisine')}>{(id) => <Input id={id} value={addForm.cuisine} onChange={e => setAddForm({ ...addForm, cuisine: e.target.value })} placeholder={t('dining.italian')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-046209D28ECD",
+   "desc": "Input at line 191",
+   "then": "        <Modal open onClose={() => setAddOpen(false)} title={t('dining.addAPlace')}>\n          <form onSubmit={submitAdd} className=\"space-y-3\">\n            <Field label={t('dining.name')}>{(id) => <Input id={id} value={addForm.name} onChange={e => setAddForm({ ...addForm, name: e.target.value })} placeholder={t('diningModule.nonnaSTrattoria')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.cuisine')}>{(id) => <Input id={id} value={addForm.cuisine} onChange={e => setAddForm({ ...addForm, cuisine: e.target.value })} placeholder={t('dining.italian')} />}</Field>\n              <Field label={t('dining.price')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-6072297EE01A",
+   "desc": "Input at line 193",
+   "then": "            <Field label={t('dining.name')}>{(id) => <Input id={id} value={addForm.name} onChange={e => setAddForm({ ...addForm, name: e.target.value })} placeholder={t('diningModule.nonnaSTrattoria')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.cuisine')}>{(id) => <Input id={id} value={addForm.cuisine} onChange={e => setAddForm({ ...addForm, cuisine: e.target.value })} placeholder={t('dining.italian')} />}</Field>\n              <Field label={t('dining.price')}>{(id) => (\n                <Select id={id} value={addForm.priceLevel} onChange={e => setAddForm({ ...addForm, priceLevel: e.target.value })}>\n                  {['1', '2', '3', '4'].map(p => <option key={p} value={p}>{'$'.repeat(Number(p))}</option>)}"
+  },
+  {
+   "id": "CONTROL-EB9680C619EC",
+   "desc": "Select at line 195",
+   "then": "              <Field label={t('dining.cuisine')}>{(id) => <Input id={id} value={addForm.cuisine} onChange={e => setAddForm({ ...addForm, cuisine: e.target.value })} placeholder={t('dining.italian')} />}</Field>\n              <Field label={t('dining.price')}>{(id) => (\n                <Select id={id} value={addForm.priceLevel} onChange={e => setAddForm({ ...addForm, priceLevel: e.target.value })}>\n                  {['1', '2', '3', '4'].map(p => <option key={p} value={p}>{'$'.repeat(Number(p))}</option>)}\n                </Select>\n              )}</Field>"
+  },
+  {
+   "id": "CONTROL-CE8986EAABC6",
+   "desc": "Input at line 199",
+   "then": "                </Select>\n              )}</Field>\n              <Field label={t('dining.rating')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" max=\"5\" step=\"0.1\" value={addForm.rating} onChange={e => setAddForm({ ...addForm, rating: e.target.value })} placeholder=\"4.5\" />}</Field>\n            </div>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setAddOpen(false)}>{t('dining.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-5CCE82DA367D",
+   "desc": "Button at line 202",
+   "then": "            </div>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setAddOpen(false)}>{t('dining.cancel')}</Button>\n              <Button type=\"submit\" loading={pending}>{t('dining.savePlace')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-49E167EC0842",
+   "desc": "Button at line 203",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setAddOpen(false)}>{t('dining.cancel')}</Button>\n              <Button type=\"submit\" loading={pending}>{t('dining.savePlace')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-798F57B4817B",
+   "desc": "Modal at line 211",
+   "then": "      {/* Log visit */}\n      {logOpen && (\n        <Modal open onClose={() => setLogOpen(false)} title={t('dining.logAVisit')}>\n          <form onSubmit={submitLog} className=\"space-y-3\">\n            <Field label={t('dining.restaurant')}>{(id) => <Input id={id} value={logForm.name} onChange={e => setLogForm({ ...logForm, name: e.target.value })} placeholder={t('dining.whereDidYouEat')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-E6B80A87D71F",
+   "desc": "form at line 212",
+   "then": "      {logOpen && (\n        <Modal open onClose={() => setLogOpen(false)} title={t('dining.logAVisit')}>\n          <form onSubmit={submitLog} className=\"space-y-3\">\n            <Field label={t('dining.restaurant')}>{(id) => <Input id={id} value={logForm.name} onChange={e => setLogForm({ ...logForm, name: e.target.value })} placeholder={t('dining.whereDidYouEat')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.total')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={logForm.amount} onChange={e => setLogForm({ ...logForm, amount: e.target.value })} placeholder=\"64.20\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-BBB2B44BA692",
+   "desc": "Input at line 213",
+   "then": "        <Modal open onClose={() => setLogOpen(false)} title={t('dining.logAVisit')}>\n          <form onSubmit={submitLog} className=\"space-y-3\">\n            <Field label={t('dining.restaurant')}>{(id) => <Input id={id} value={logForm.name} onChange={e => setLogForm({ ...logForm, name: e.target.value })} placeholder={t('dining.whereDidYouEat')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.total')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={logForm.amount} onChange={e => setLogForm({ ...logForm, amount: e.target.value })} placeholder=\"64.20\" />}</Field>\n              <Field label={t('dining.items')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={logForm.items} onChange={e => setLogForm({ ...logForm, items: e.target.value })} placeholder=\"5\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-E17552925814",
+   "desc": "Input at line 215",
+   "then": "            <Field label={t('dining.restaurant')}>{(id) => <Input id={id} value={logForm.name} onChange={e => setLogForm({ ...logForm, name: e.target.value })} placeholder={t('dining.whereDidYouEat')} autoFocus />}</Field>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.total')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={logForm.amount} onChange={e => setLogForm({ ...logForm, amount: e.target.value })} placeholder=\"64.20\" />}</Field>\n              <Field label={t('dining.items')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={logForm.items} onChange={e => setLogForm({ ...logForm, items: e.target.value })} placeholder=\"5\" />}</Field>\n              <Field label={t('dining.when')}>{(id) => <Input id={id} type=\"date\" value={logForm.when} onChange={e => setLogForm({ ...logForm, when: e.target.value })} />}</Field>\n            </div>"
+  },
+  {
+   "id": "CONTROL-568DF7AA26C2",
+   "desc": "Input at line 216",
+   "then": "            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('dining.total')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={logForm.amount} onChange={e => setLogForm({ ...logForm, amount: e.target.value })} placeholder=\"64.20\" />}</Field>\n              <Field label={t('dining.items')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={logForm.items} onChange={e => setLogForm({ ...logForm, items: e.target.value })} placeholder=\"5\" />}</Field>\n              <Field label={t('dining.when')}>{(id) => <Input id={id} type=\"date\" value={logForm.when} onChange={e => setLogForm({ ...logForm, when: e.target.value })} />}</Field>\n            </div>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-B96E13FBADA9",
+   "desc": "Input at line 217",
+   "then": "              <Field label={t('dining.total')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={logForm.amount} onChange={e => setLogForm({ ...logForm, amount: e.target.value })} placeholder=\"64.20\" />}</Field>\n              <Field label={t('dining.items')}>{(id) => <Input id={id} type=\"number\" min=\"0\" value={logForm.items} onChange={e => setLogForm({ ...logForm, items: e.target.value })} placeholder=\"5\" />}</Field>\n              <Field label={t('dining.when')}>{(id) => <Input id={id} type=\"date\" value={logForm.when} onChange={e => setLogForm({ ...logForm, when: e.target.value })} />}</Field>\n            </div>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setLogOpen(false)}>{t('dining.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-89D373C78D84",
+   "desc": "Button at line 220",
+   "then": "            </div>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setLogOpen(false)}>{t('dining.cancel')}</Button>\n              <Button type=\"submit\" loading={pending}>{t('dining.logIt')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-05DF5F0076CC",
+   "desc": "Button at line 221",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setLogOpen(false)}>{t('dining.cancel')}</Button>\n              <Button type=\"submit\" loading={pending}>{t('dining.logIt')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

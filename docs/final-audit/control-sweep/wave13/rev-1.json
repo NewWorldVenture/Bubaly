@@ -1,0 +1,160 @@
+[
+ {
+  "component": "components/modules/autopilot-module.tsx",
+  "test": "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-06BD2F45B257",
+    "it": "CONTROL-06BD2F45B257 a failed read shows the error with a Try again that re-reads the suggestions",
+    "note": "Now line 190. The list read fails after the scan on open, so the alert shows the read error. Try again re-reads with the component's own fetcher, and the card appears."
+   },
+   {
+    "id": "CONTROL-27EC2D78F9BE",
+    "it": "CONTROL-27EC2D78F9BE the Re-scan button posts a scan, spins while it runs, and shows what the scan recorded",
+    "note": "Now line 201. The test checks the POST to /api/autopilot/scan, the loading and disabled state while it is in flight, the scanRecorded toast, and the re-read card under Recorded executions. A second it covers a refused scan: error toast, no forecast and the nothingCheckedYet alert."
+   },
+   {
+    "id": "CONTROL-7F1CD624FDC0",
+    "it": "CONTROL-7F1CD624FDC0 the all-clear Scan again button runs another scan and shows what it found",
+    "note": "Now line 245. The test checks the second fetch, the loading state, and the newly found card under Suggested next steps."
+   },
+   {
+    "id": "CONTROL-D5A487D8095B",
+    "it": "CONTROL-D5A487D8095B a previously approved card links to its reminders and can be dismissed from the screen",
+    "note": "Now line 259. An approved card shows the Open reminders link. Dismiss calls resolveAutopilotSuggestionAction with the exact arguments, and the card and the section leave the screen."
+   },
+   {
+    "id": "CONTROL-C12F7302BF52",
+    "it": "CONTROL-C12F7302BF52 a suggested next step saves its reminder and moves to recorded executions",
+    "note": "Now line 267. Save reminder calls the action with action 'reminder', the toast shows, and the card moves to Recorded executions."
+   },
+   {
+    "id": "CONTROL-FCEC346D97AB",
+    "it": "CONTROL-FCEC346D97AB a heads-up policy card is trusted through the manager-checked action and moves to previously approved",
+    "note": "Now line 276. Trust Bubaly with this calls acceptPolicySuggestionAction({suggestionId}), and the card moves to Previously approved with an Open trust settings link. A second it covers a refused policy: the server reason shows as a toast and the card stays."
+   },
+   {
+    "id": "CONTROL-5BD53F45329C",
+    "it": "CONTROL-5BD53F45329C a card the screen cannot complete links to the page that handles it, and says opening it does not complete it",
+    "note": "Now line 342. nudge links to /dashboard/chores and plan_celebration to /dashboard/celebrations. A card with no mapped page shows the noDirectAction note and no link."
+   },
+   {
+    "id": "CONTROL-AA59074A84C7",
+    "it": "CONTROL-AA59074A84C7 the Save reminder button is disabled while it saves, shows an unconfirmed save on the card, and relabels to retry a pending status",
+    "note": "Now line 344. Covers the busy-disabled state, the 'unavailable' notice when the action throws, and the relabel to Retry status update on resolutionPending; the retry then lands the card in Recorded executions. A second it covers the button disabled after sourceChanged."
+   },
+   {
+    "id": "CONTROL-9C08DAF75566",
+    "it": "CONTROL-9C08DAF75566 the named Dismiss button dismisses that card only and takes it off the screen",
+    "note": "Now line 348. The button's aria-label is 'Dismiss'. Only that card is dismissed and it leaves the screen. A second it covers a refused dismiss: the notFound notice shows on the card. A dismiss with no confirm is not counted as destructive: it is a triage status change, not a delete."
+   },
+   {
+    "id": "CONTROL-47B75A3C542E",
+    "it": "CONTROL-47B75A3C542E a reminder saved under a changed card is linked from the card to the reminders page",
+    "note": "Now line 357. Shown only when outcome.saved is set (sourceChanged), inside the card's status region, with href /dashboard/reminders."
+   },
+   {
+    "id": "CONTROL-8C88578F89DD",
+    "it": "CONTROL-8C88578F89DD Refresh suggestion re-reads the card and clears the changed notice",
+    "note": "Now line 358. The button has type=button. Clicking it re-reads the list, the changed title shows, and the notice is gone."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/weather-module.tsx",
+  "test": "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F451262A5F17",
+    "it": "CONTROL-F451262A5F17 a location chip switches the forecast to that place and back",
+    "note": "Paris -> Tokyo -> Paris with distinct forecasts; asserts fetchForecast coords, active chip styling and the place label on screen. Chips carry no aria-pressed (minor a11y)."
+   },
+   {
+    "id": "CONTROL-FA3CD1D093C0",
+    "it": "CONTROL-FA3CD1D093C0 the Add city button opens the city search and closes it again",
+    "note": "toggle open/closed; no aria-expanded (minor a11y)."
+   },
+   {
+    "id": "CONTROL-93BD30D24EA9",
+    "it": "CONTROL-96F4D33BC987 CONTROL-93BD30D24EA9 typing a city and submitting the search form lists what the geocoder found",
+    "note": "blank submit does not call the geocoder; typed query submitted and results listed. A thrown geocode (network/timeout) is lost: see defects."
+   },
+   {
+    "id": "CONTROL-96F4D33BC987",
+    "it": "CONTROL-96F4D33BC987 CONTROL-93BD30D24EA9 typing a city and submitting the search form lists what the geocoder found",
+    "note": "Input has no name attribute and no label (placeholder only); located by placeholder, typed non-default value 'Springfield' reaches geocodeCity. Placeholder-only label recorded as minor a11y defect."
+   },
+   {
+    "id": "CONTROL-F26F7935EB9A",
+    "it": "CONTROL-F26F7935EB9A the Search button submits the form and shows it is busy while the geocoder answers",
+    "note": "type=submit inside the form; disabled+loading while the geocoder is pending, re-enabled after."
+   },
+   {
+    "id": "CONTROL-80DD328BE811",
+    "it": "CONTROL-80DD328BE811 the close button shuts the search and forgets the query and results",
+    "note": "aria-label Close, type=button; panel closes and reopens empty."
+   },
+   {
+    "id": "CONTROL-419EC35A4012",
+    "it": "CONTROL-419EC35A4012 a search result adds that city, shows it as the chosen place, and reports a failed save",
+    "note": "insert row fields asserted, success toast, new chip active and its forecast shown; failed insert toasts and keeps panel open."
+   },
+   {
+    "id": "CONTROL-0931F2DB062D",
+    "it": "CONTROL-0931F2DB062D the view tabs switch between today\u2019s figures and a 5, 10 or 14-day list",
+    "note": "Today/5/10/14 row counts and tiles. Tab labels and 'Today'/'Tomorrow'/'High / Low' are hard-coded English (minor)."
+   },
+   {
+    "id": "CONTROL-FE0079C4702B",
+    "it": "CONTROL-FE0079C4702B Set default makes the chosen city the only default and moves the star",
+    "note": "single default in db, toast, screen updates; zero-row set reports not saved."
+   }
+  ]
+ },
+ {
+  "component": "components/onboarding/complete-setup.tsx",
+  "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1FC6A76EA667",
+    "it": "CONTROL-1FC6A76EA667 the Fewer button lowers a count by one and stops at the stepper minimum",
+    "note": "Stepper Fewer button (line 38). Clicked via its aria-label 'Fewer Adults'; count text updates, disabled at min, saved householdAdults=1."
+   },
+   {
+    "id": "CONTROL-631FE7B285CD",
+    "it": "CONTROL-631FE7B285CD the More button raises a count by one and stops at the maximum of 20",
+    "note": "Stepper More button (line 43). 'More Kids' raises 1->2, adds an age box, saved; disabled at 20."
+   },
+   {
+    "id": "CONTROL-A2A77C5C41E8",
+    "it": "CONTROL-A2A77C5C41E8 the Adults stepper is labelled Adults, will not go below one adult, and its count is saved",
+    "note": "Adults Stepper (line 106), min=1; stored 0 shown as 1; raised to 3 and saved."
+   },
+   {
+    "id": "CONTROL-F3BBB938B162",
+    "it": "CONTROL-F3BBB938B162 the Kids stepper sets the number of children, trimming the ages and hiding them at zero",
+    "note": "Kids Stepper (line 107): trims ages, hides the ages block at 0, saves householdChildren 0 and childAges []."
+   },
+   {
+    "id": "CONTROL-942FDFF9BC48",
+    "it": "CONTROL-942FDFF9BC48 a child age box takes digits only, caps at 21, and the typed age is saved",
+    "note": "Age input (line 117) located by aria-label 'Child 2 age', inputMode numeric; '7 yrs'->7, '99'->21, blank not sent."
+   },
+   {
+    "id": "CONTROL-01066ACC22DD",
+    "it": "CONTROL-01066ACC22DD a goal button toggles that goal on and off and the chosen goals are saved",
+    "note": "Goal toggle (line 135): check mark and brand border appear/disappear; saved goals ['meals']. It carries no aria-pressed, so the on/off state is visual only (recorded as a minor a11y defect, not fixed)."
+   },
+   {
+    "id": "CONTROL-29A454D9F5EC",
+    "it": "CONTROL-29A454D9F5EC the referral label names its select \"How did you hear about us? (optional)\"",
+    "note": "Wrapping label (line 147) gives the select its accessible name."
+   },
+   {
+    "id": "CONTROL-7D4ECF1300EE",
+    "it": "CONTROL-7D4ECF1300EE the referral select picks where they heard of us, and an empty pick is sent as nothing",
+    "note": "Select (line 149): option values and translated labels; 'podcast' shown and saved; '' sent as undefined."
+   }
+  ]
+ }
+]

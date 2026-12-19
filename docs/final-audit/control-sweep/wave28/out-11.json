@@ -1,0 +1,9 @@
+{"file":"mobile/app/(tabs)/_layout.tsx",
+ "test":"tests/the-phone-tab-bar-offers-today-calendar-chores-grocery-and-the-assistant-in-the-theme-colours.test.ts",
+ "tests_passed":3,
+ "zones_ok":true,
+ "commit":"df838c63c",
+ "controls":[{"id":"CONTROL-16E157E2BC45","status":"covered","it":"offers exactly the five tabs, in order, each labelled and each reaching a screen that exists","note":"Expo Router file-based layout (mounted for every signed-in screen via app/_layout.tsx Stack.Screen name=\"(tabs)\"). Rendered the real layout with expo-router Tabs and Ionicons mocked at the module boundary. Also covered by 'lays out the tab navigator with no header and the theme colours for active, inactive, bar and scene' (screenOptions in dark and light palettes) and 'draws each tab icon filled when the tab is focused and outlined when it is not, in the colour and size the bar passes' (tabBarIcon focused/unfocused). Native tab presses cannot be driven without the native navigator; the test asserts each tab names an existing route file and no route file is left without a tab."}],
+ "defects":[{"summary":"Tab labels are hard-coded English (Today, Calendar, Chores, Grocery, Assistant) though the phone app has a 7-locale catalogue (mobile/src/lib/assistant-messages.json via mobileTranslate). Minor, hard-coded-English only; same pattern as the screens' own Screen titles, so not fixed in this wave.","evidence":"mobile/app/(tabs)/_layout.tsx lines 7-13: TABS titles are literal strings; no mobileTranslate/deviceLocale call."}],
+ "fixed":[]
+}

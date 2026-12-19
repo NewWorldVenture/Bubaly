@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/faq-accordion.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8A8543AB18D9",
+   "desc": "button at line 17",
+   "then": "        return (\n          <div key={item.q} className=\"glass-card overflow-hidden p-0\">\n            <button\n              className=\"flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-ring\"\n              onClick={() => setOpen(isOpen ? null : i)}\n              aria-expanded={isOpen}"
+  }
+ ]
+}

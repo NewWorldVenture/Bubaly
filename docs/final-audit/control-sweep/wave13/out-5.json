@@ -1,0 +1,17 @@
+{"file":"components/marketing/site-header.tsx",
+ "test":"tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts",
+ "tests_passed":13,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-AAEAA404696A","status":"covered","it":"CONTROL-AAEAA404696A the header closes the open menu when focus leaves it, and keeps it open when focus moves within it","note":"Invokes the header's onBlur with relatedTarget inside, outside and null; also covered by the Escape/outside-tap and route-change/desktop-width its."},
+  {"id":"CONTROL-07A2B19D6304","status":"covered","it":"CONTROL-07A2B19D6304 the desktop navigation links each public page by name and marks the current one, including its sub-pages","note":"Asserts names, hrefs (routes exist), aria-current on /pricing/family, none on /pricingx."},
+  {"id":"CONTROL-65EAFE0C4FFE","status":"covered","it":"CONTROL-65EAFE0C4FFE the theme toggle switches the site from dark to light and back, saves the choice and renames itself","note":"Real ThemeToggle + useTheme: localStorage, <html> class/colorScheme and accessible name asserted both ways."},
+  {"id":"CONTROL-E80FD92005CF","status":"covered","it":"CONTROL-E80FD92005CF the phone-only Get started pill goes to sign-up and is the first sign-up link on the page","note":"href /welcome, sm:hidden, outside the drawer, first /welcome link."},
+  {"id":"CONTROL-8D27A114B538","status":"covered","it":"CONTROL-8D27A114B538 the header Log in link goes to the login page on tablets and desktops","note":"href /login, route exists, hidden sm:inline-flex."},
+  {"id":"CONTROL-9C4AD17BD214","status":"covered","it":"CONTROL-9C4AD17BD214 the header Get Started Free link goes to sign-up on tablets and desktops","note":"href /welcome, sm:inline-flex."},
+  {"id":"CONTROL-A7578672549D","status":"covered","it":"CONTROL-A7578672549D the menu button is disabled until the page is interactive, then opens and closes the phone drawer","note":"Pre-effect render is disabled; after mount type=button, aria-controls matches drawer id, aria-expanded and drawer hidden toggle on click."},
+  {"id":"CONTROL-180BCB8E71F0","status":"not_exercisable","it":"CONTROL-180BCB8E71F0 the menu button shows a menu icon when closed and a close icon when open","note":"Decorative lucide icon inside the menu button; its swap is asserted but it is not a control."},
+  {"id":"CONTROL-0AFB751B41B6","status":"covered","it":"CONTROL-0AFB751B41B6 the phone drawer links each public page, marks the current one, and closes when one is followed","note":"Clicking the current page's link (no route change) closes the drawer; also another link."},
+  {"id":"CONTROL-FA5F666288F5","status":"covered","it":"CONTROL-FA5F666288F5 the drawer Log in button goes to the login page and closes the drawer","note":"href /login, click closes drawer."},
+  {"id":"CONTROL-EC628377C7B9","status":"covered","it":"CONTROL-EC628377C7B9 the drawer Get Started Free button goes to sign-up and closes the drawer","note":"href /welcome, click closes drawer."}
+ ],
+ "defects":[]}

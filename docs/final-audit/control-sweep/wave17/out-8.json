@@ -1,0 +1,14 @@
+{"file":"components/assistant/conversation-pane.tsx","test":"tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts","tests_passed":8,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-E3C050D81ED6","status":"covered","it":"CONTROL-E3C050D81ED6 the header button opens and closes the saved-chat list and names the active chat","note":"Disclosure toggle (now line 47). Clicks twice; asserts aria-expanded and the list's hidden flip, and the active title shown. Its visible count '{n} saved' is hard-coded English (recorded as a minor defect, not fixed)."},
+{"id":"CONTROL-4C03FC2EA6B2","status":"covered","it":"CONTROL-4C03FC2EA6B2 the New chat button is named and starts a new conversation","note":"Now line 59. Accessible name 'New chat' (translated); click calls onNew once. The visible 'New' span is hard-coded English (minor, not fixed)."},
+{"id":"CONTROL-F6537D4361BC","status":"covered","it":"CONTROL-F6537D4361BC a failed list load shows the error in place of the list, and Try again retries it","note":"Now line 68. Real ErrorState: message shown, Load more hidden, Try again calls onRetry; a later load replaces the error with the list."},
+{"id":"CONTROL-381D92819C5E","status":"covered","it":"CONTROL-381D92819C5E tapping a saved chat opens that chat and folds the list away","note":"Now line 75. Click on the second chat calls onSelect('c2') and closes the disclosure; aria-current moves to it on re-render."},
+{"id":"CONTROL-35601EF17F82","status":"covered","it":"CONTROL-35601EF17F82 each chat has a named Rename button that hands the module its id and current title","note":"Now line 84. Named 'Rename: <title>' via itemAction.renameTitled; calls onRename(id, title), and ('c3','') for an untitled chat."},
+{"id":"CONTROL-AB17ED2CE934","status":"covered","it":"CONTROL-AB17ED2CE934 each chat has a named Delete button that reports that chat, and the module drops it from the list","note":"Now line 87. Calls onDelete('c2'); the pane is presentational and the mounted handler (components/modules/assistant-module.tsx deleteConversation, line 425) asks confirm() before deleting, so not a one-tap delete. Re-render with the shorter list drops the row and the count."}
+],
+"defects":[
+{"summary":"Disclosure header shows a hard-coded English count '{n} saved' instead of a translated, pluralised string (minor i18n, not fixed this wave).","evidence":"components/assistant/conversation-pane.tsx:56 `${conversations.length} saved`"},
+{"summary":"New chat button's visible label 'New' is hard-coded English (its aria-label is translated) (minor i18n, not fixed this wave).","evidence":"components/assistant/conversation-pane.tsx:60 <span className=\"hidden sm:inline\">New</span>"}
+],
+"fixed":[]}

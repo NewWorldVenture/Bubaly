@@ -1,0 +1,175 @@
+{
+ "file": "components/auto/rentals-client.tsx",
+ "test": "tests/the-rentals-page-keeps-the-familys-rental-car-bookings-and-lets-them-be-added-edited-and-deleted.test.ts",
+ "tests_passed": 27,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-91F3413C2F37",
+   "status": "covered",
+   "it": "CONTROL-91F3413C2F37 the Add rental button opens a blank Add rental dialog, even after an edit was open",
+   "note": "header Add rental button"
+  },
+  {
+   "id": "CONTROL-2977160124E7",
+   "status": "covered",
+   "it": "CONTROL-2977160124E7 with no rentals the empty state says so and its own Add rental button opens the Add rental dialog",
+   "note": "empty-state Add rental button; the empty-state description beside it is hard-coded English (recorded)"
+  },
+  {
+   "id": "CONTROL-3FA63A53ABBE",
+   "status": "covered",
+   "it": "CONTROL-3FA63A53ABBE the Edit button on a rental opens the Edit rental dialog filled with that rental",
+   "note": "two rentals, each Edit opens its own"
+  },
+  {
+   "id": "CONTROL-ECA86176479F",
+   "status": "defect",
+   "it": "CONTROL-ECA86176479F the Delete button on a rental deletes that rental, and shows the reason when the delete is refused",
+   "note": "deleted on one tap with no confirmation; fixed in the second commit (now asks, naming the rental)"
+  },
+  {
+   "id": "CONTROL-84F81A9BBE0D",
+   "status": "covered",
+   "it": "CONTROL-84F81A9BBE0D the dialog is titled for what it does, and closing it takes it off the screen without saving",
+   "note": "Modal onClose invoked for add and edit; title is now translated (dialogTitle.*)"
+  },
+  {
+   "id": "CONTROL-0071CFC4CAA8",
+   "status": "defect",
+   "it": "CONTROL-0071CFC4CAA8 submitting the form saves a new rental once with everything typed and closes the dialog, and a refused save keeps it open and says why",
+   "note": "save path works, but a refused save printed its reason on the page behind the open dialog; fixed in the second commit (shown inside the dialog)"
+  },
+  {
+   "id": "CONTROL-1D9C64D228D1",
+   "status": "covered",
+   "it": "CONTROL-1D9C64D228D1 an edit carries the id of the rental being edited so the save updates it, and a new rental carries none",
+   "note": "hidden id input"
+  },
+  {
+   "id": "CONTROL-1C3E8A67A52B",
+   "status": "covered",
+   "it": "CONTROL-1C3E8A67A52B the Company box sends the company typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0E4634FCFF74",
+   "status": "covered",
+   "it": "CONTROL-0E4634FCFF74 the Confirmation # box sends the confirmation number typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BAA3A4EBF334",
+   "status": "covered",
+   "it": "CONTROL-BAA3A4EBF334 the Vehicle box sends the car typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-45F3BBBD8B17",
+   "status": "covered",
+   "it": "CONTROL-45F3BBBD8B17 the Pickup box is a date and time box showing the family's clock and sends the time picked",
+   "note": "family zone New York, independent of process TZ"
+  },
+  {
+   "id": "CONTROL-1F32499283DC",
+   "status": "covered",
+   "it": "CONTROL-1F32499283DC the Return box is a date and time box showing the family's clock and sends the time picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B2AE455070A3",
+   "status": "covered",
+   "it": "CONTROL-B2AE455070A3 the Pickup location box sends the place typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6313B18B4A6",
+   "status": "covered",
+   "it": "CONTROL-A6313B18B4A6 the Dropoff location box sends the place typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-10ED4064A2A7",
+   "status": "defect",
+   "it": "CONTROL-10ED4064A2A7 the Daily rate box is a number box and sends the rate typed",
+   "note": "number box had no step, so a browser refuses cents (45.99) on a new rental; fixed in the second commit (step 0.01, min 0)"
+  },
+  {
+   "id": "CONTROL-E92C32B815D9",
+   "status": "defect",
+   "it": "CONTROL-E92C32B815D9 the Total cost box is a number box and sends the total typed",
+   "note": "same missing step as Daily rate; fixed in the second commit"
+  },
+  {
+   "id": "CONTROL-657DDA2B4DEC",
+   "status": "covered",
+   "it": "CONTROL-657DDA2B4DEC the Status list offers upcoming, active, returned and cancelled and sends the one picked",
+   "note": "option labels are the raw database words, untranslated (recorded, not fixed)"
+  },
+  {
+   "id": "CONTROL-53E226358196",
+   "status": "covered",
+   "it": "CONTROL-53E226358196 the Coverage box sends the cover typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F12EC026F195",
+   "status": "covered",
+   "it": "CONTROL-F12EC026F195 the Notes box sends the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A270033E03DF",
+   "status": "covered",
+   "it": "CONTROL-A270033E03DF the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D0DF33D4D248",
+   "status": "covered",
+   "it": "CONTROL-D0DF33D4D248 the Save button is the form submit and is busy and disabled while the save is in flight",
+   "note": "type === submit asserted"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Delete removed a rental booking on one tap with no confirmation",
+   "evidence": "components/auto/rentals-client.tsx line 61 before the fix: onClick={() => start(async () => { await run(() => deleteRentalAction(r.id)); })} with no confirm; nothing on the page restores a soft-deleted rental"
+  },
+  {
+   "summary": "A refused save printed its reason on the page behind the open dialog, and a refused delete's message lingered into a dialog opened afterwards",
+   "evidence": "<ActionError> was rendered only at the top of the page, outside the Modal, and never cleared on open/close"
+  },
+  {
+   "summary": "Daily rate and Total cost could not take cents on a new rental",
+   "evidence": "<Input type=\"number\"> with no step: the browser's default step of 1 rejects 45.99 at submit; the columns are numeric(10,2) and the card prints cents"
+  },
+  {
+   "summary": "Hard-coded English on the page (recorded, not fixed except the \"Rental\" fallback name)",
+   "evidence": "empty-state description \"Track rental reservations — ...\", card words \"Pick up\", \"Return\", \"Total\", and status shown as the raw database word (badge and option labels: upcoming/active/returned/cancelled)"
+  },
+  {
+   "summary": "The card shows only the day of a pickup or return, not the time that was entered (recorded, not fixed: display choice)",
+   "evidence": "fmtDate(r.pickup_at) prints \"Wed, Oct 14\" for a 22:30 pickup; the time is visible only in the Edit dialog"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delete now asks first, naming the rental (company, else car, else a translated \"Rental\"), and deletes nothing on No",
+   "commit": "32d272d98"
+  },
+  {
+   "summary": "A refused save is shown inside the dialog; opening or closing the dialog clears the message so a delete's complaint is not carried into it",
+   "commit": "32d272d98"
+  },
+  {
+   "summary": "Daily rate and Total cost accept cents (step 0.01, min 0, decimal keypad)",
+   "commit": "32d272d98"
+  },
+  {
+   "summary": "The unnamed-rental heading \"Rental\" is translated (new key rentalsClient.rental in all 7 catalogues)",
+   "commit": "32d272d98"
+  }
+ ],
+ "notes": "First commit 6a2700541 had 22 passing tests; the fix commit adds 5 (27). The fix commit also adds a no-op `clear` to the useActionError mock in tests/family-life-screens-count-the-familys-day-and-the-right-rows.test.ts, which renders RentalsClient."
+}

@@ -1,0 +1,30 @@
+{
+ "file": "components/admin/admin-notification-bell.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-52B8D7509A98",
+   "desc": "button at line 76",
+   "then": "  return (\n    <div className=\"relative\" ref={ref}>\n      <button\n        type=\"button\"\n        onClick={() => setOpen((v) => !v)}\n        aria-label={`Notifications${unread ? ` (${unread} unread)` : ''}`}"
+  },
+  {
+   "id": "CONTROL-F1407F69A784",
+   "desc": "button at line 96",
+   "then": "            <p className=\"text-sm font-bold\">{t('adminNotificationBell.notifications')}</p>\n            {unread > 0 && (\n              <button type=\"button\" onClick={markAll} disabled={pending}\n                className=\"inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline disabled:opacity-50\">\n                <Check className=\"h-3.5 w-3.5\" /> {t('adminNotificationBell.markAllRead')}\n              </button>"
+  },
+  {
+   "id": "CONTROL-6EA4BB6E9550",
+   "desc": "Link at line 108",
+   "then": "            {/* Pending invites \u2014 a live count, not an admin_notifications row */}\n            {pendingInviteCount > 0 && (\n              <Link href=\"/admin/users?tab=invitations\" onClick={() => setOpen(false)}\n                className=\"flex items-start gap-3 border-b border-border/40 bg-brand/5 px-4 py-3 transition hover:bg-elevated\">\n                <span className=\"mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand/15 text-brand-text\"><UserPlus className=\"h-4 w-4\" /></span>\n                <div className=\"min-w-0 flex-1\">"
+  },
+  {
+   "id": "CONTROL-2F617A096424",
+   "desc": "Link at line 140",
+   "then": "                const cls = cn('flex items-start gap-3 border-b border-border/40 px-4 py-3 transition hover:bg-elevated', !n.is_read && 'bg-brand/[0.04]');\n                return n.url\n                  ? <Link key={n.id} href={n.url} onClick={() => setOpen(false)} className={cls}>{inner}</Link>\n                  : <div key={n.id} className={cls}>{inner}</div>;\n              })\n            )}"
+  },
+  {
+   "id": "CONTROL-14C766909E10",
+   "desc": "Link at line 146",
+   "then": "          </div>\n\n          <Link href=\"/admin/notifications\" onClick={() => setOpen(false)}\n            className=\"block border-t border-border/60 px-4 py-2.5 text-center text-xs font-semibold text-brand-text hover:bg-elevated\">\n            {t('adminNotificationBell.seeAllNotifications')}\n          </Link>"
+  }
+ ]
+}

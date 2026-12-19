@@ -1,0 +1,18 @@
+{
+  "file": "components/wishlists/before-you-buy.tsx",
+  "test": "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-DE08C237B0F4", "status": "covered", "it": "CONTROL-DE08C237B0F4 the Before you buy button opens the dialog, asks the advisor about this wish (excluding the wish itself) and shows the verdict", "note": "Trigger located by its name and type=button; click opens the dialog, shows the pending line, calls adviseBeforeBuying with text/price/url/excludeWishId, then renders verdict, matches, budget and the Market ideas params. A second it covers the null-price/no-link wish."},
+    {"id": "CONTROL-59BFC1C5C0C7", "status": "defect", "it": "CONTROL-59BFC1C5C0C7 the dialog closes on its own onClose and reopening keeps the answer without asking again", "note": "Modal's own onClose removes the dialog and reopening shows the kept answer. Defect: the kept answer was never dropped when the wish's title/price changed, so reopening showed a verdict for the old wish (fixed; see 'reopening after the wish changed asks about the wish as it is now, not the old answer')."},
+    {"id": "CONTROL-625CDDDFB71E", "status": "covered", "it": "CONTROL-625CDDDFB71E a refused check shows the advisor error with Try again, which asks again and shows the answer", "note": "Real ErrorState: the action's error is shown, Try again re-calls the action with the same input and the answer replaces the error. A second it covers a thrown action showing the translated error."},
+    {"id": "CONTROL-2FF3D898B9C1", "status": "covered", "it": "CONTROL-2FF3D898B9C1 Check again asks the advisor again and replaces the verdict on screen", "note": "type=button; second call returns a different verdict and budget and the screen shows the new one."}
+  ],
+  "defects": [
+    {"summary": "Before you buy kept its first answer for the life of the wish card: after the wish's title or price changed (list re-read), reopening the panel showed the new title above the old verdict and budget, and never asked again.", "evidence": "components/wishlists/before-you-buy.tsx: result state was not tied to the inputs, and the effect only ran `if (open && !result && !loading)`; the test 'reopening after the wish changed...' failed with adviseBeforeBuying called 1 time instead of 2."}
+  ],
+  "fixed": [
+    {"summary": "The panel's answer records which wish (text, price, url, id) it was for and is dropped when they change, so reopening asks about the wish as it is now.", "commit": "06662963ee16696955c04c96e903224709092e3d"}
+  ]
+}

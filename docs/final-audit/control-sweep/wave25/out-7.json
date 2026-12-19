@@ -1,0 +1,6 @@
+{"file":"components/ui/modal.tsx","test":"tests/the-shared-modal-closes-from-its-backdrop-and-its-named-close-button.test.ts","tests_passed":4,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-B490DF5B47B7","status":"covered","it":"CONTROL-B490DF5B47B7 a click on the backdrop outside the panel closes the dialog","note":"Backdrop scrim (now line 56). Real Modal inside a host owning open state: clicking the scrim calls onClose once and the dialog and its content leave the rendered tree; asserts scrim is aria-hidden and a sibling of the panel (clicks inside the panel do not reach it)."},
+{"id":"CONTROL-B30EAF9E077A","status":"covered","it":"CONTROL-B30EAF9E077A the header X button is named \"Close dialog\", sits after the header action, and closes the dialog","note":"Close button (now line 83). Located by its accessible name from the real en-US catalogue (modal.closeDialog), ordered after headerAction; clicking calls onClose once and the dialog leaves the screen."}
+],
+"defects":[]}

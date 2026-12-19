@@ -1,0 +1,47 @@
+[
+ {
+  "file": "components/guardian/contact-list.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-61BAF77E8231",
+    "file": "components/guardian/contact-list.tsx",
+    "control": "input at line 110",
+    "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+    "defect": "Search box. Name, email and stored-digit search are driven and asserted. Defect: a number typed the way the row prints it, e.g. (555) 123, finds nothing. Also placeholder-only name."
+   },
+   {
+    "id": "CONTROL-F1E57215D4AE",
+    "file": "components/guardian/contact-list.tsx",
+    "control": "button at line 228",
+    "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+    "defect": "Menu option: action args, group move, toast and refusal are asserted. Defect: a rejected server action (offline, deploy mid-tap) is uncaught, so the tap says nothing."
+   },
+   {
+    "id": "CONTROL-AF900E0DF694",
+    "file": "components/guardian/contact-list.tsx",
+    "control": "button at line 243",
+    "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+    "defect": "Row delete button. Defect: one tap deletes with no confirmation; and a rejected server action is uncaught. Name, action args, screen and refusal are asserted."
+   },
+   {
+    "id": "CONTROL-63CFF04FF02B",
+    "file": "components/guardian/contact-list.tsx",
+    "control": "button at line 309",
+    "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+    "defect": "Editor Save button (a click button; the editor has no <form>). Args, screen, disabled/pending state and refusal are asserted. Defect: a rejected server action leaves the button on 'Saving\u2026' and disabled for good, with no message. 'Save'/'Saving\u2026' and the two toasts are hard-coded English (recorded)."
+   }
+  ]
+ },
+ {
+  "file": "components/guardian/routing-settings.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8EF9E13CD282",
+    "file": "components/guardian/routing-settings.tsx",
+    "control": "button at line 259",
+    "test": "tests/the-guardian-routing-form-sets-how-each-caller-and-context-is-handled-and-saves-it.test.ts",
+    "defect": "Now line 234. Pending, success and refused paths covered (also 'Save Settings shows the server error and is usable again when the save is refused'). Defect: a save whose action call throws leaves the button stuck on 'Saving\u2026' with no error. 'Save Settings'/'Saving\u2026' hard-coded English."
+   }
+  ]
+ }
+]

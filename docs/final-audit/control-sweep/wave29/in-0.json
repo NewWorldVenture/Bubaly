@@ -1,0 +1,10 @@
+{
+ "file": "components/voice/mic-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0ABB8686A9BC",
+   "desc": "button at line 158",
+   "then": "  return (\n    <span className=\"relative inline-flex shrink-0 items-center\">\n      <button\n        type=\"button\"\n        onClick={() => dispatch({ type: 'press', support, transcript: speech.transcript })}\n        disabled={disabled || busy}"
+  }
+ ]
+}

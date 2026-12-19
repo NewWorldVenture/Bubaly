@@ -1,0 +1,58 @@
+{
+ "file": "components/admin/admin-notification-bell.tsx",
+ "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-52B8D7509A98",
+   "status": "covered",
+   "it": "CONTROL-52B8D7509A98 the bell button is named with the unread count, badges unread plus invites, and opens and closes the dropdown",
+   "note": "Now line 87. Asserts type=button, aria-label 'Notifications (5 unread)', aria-expanded, badge = unread + invites, toggle open/closed, outside mousedown closes and inside does not. Its aria-label is hard-coded English and leaves out pending invites (see defects)."
+  },
+  {
+   "id": "CONTROL-F1407F69A784",
+   "status": "covered",
+   "it": "CONTROL-F1407F69A784 Mark all read marks every unread notification through the action, then refreshes the bell to an empty badge",
+   "note": "Now line 107. Also covered: the error path ('...shows the action's error and does not refresh when the write is refused') and the pending/disabled state ('...is disabled while its write is pending')."
+  },
+  {
+   "id": "CONTROL-6EA4BB6E9550",
+   "status": "defect",
+   "it": "CONTROL-6EA4BB6E9550 the pending invites item counts the invites and links to the invitations tab, closing the dropdown",
+   "note": "Now line 126. Link href, count text, and close-on-click are covered in en-US. Its label builds the plural by adding a literal 's' to the translated singular, so every non-English locale gets a broken label."
+  },
+  {
+   "id": "CONTROL-2F617A096424",
+   "status": "covered",
+   "it": "CONTROL-2F617A096424 a notification with a url is a link to it that closes the dropdown; one without is not a link",
+   "note": "Now line 160."
+  },
+  {
+   "id": "CONTROL-14C766909E10",
+   "status": "covered",
+   "it": "CONTROL-14C766909E10 See all notifications links to the notification history and closes the dropdown",
+   "note": "Now line 166."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The pending-invites label adds an English 's' to the translated singular, so every non-English locale shows a broken plural (e.g. de-DE '3 ausstehende Einladungs', fr-FR '3 invitation en attentes').",
+   "evidence": "components/admin/admin-notification-bell.tsx:130: {pendingInviteCount} {t('adminNotificationBell.pendingInvite')}{pendingInviteCount === 1 ? '' : 's'}; de-DE.json has 'ausstehende Einladung'."
+  },
+  {
+   "summary": "The bell's accessible name is hard-coded English, and it leaves out pending invites and the '!' read-failure state. A screen reader hears just 'Notifications' when the badge shows a count from invites, or shows '!'.",
+   "evidence": "components/admin/admin-notification-bell.tsx:90: aria-label={`Notifications${unread ? ` (${unread} unread)` : ''}`}; badge (line 61-63) also counts pendingInviteCount and shows '!' when a count is null."
+  },
+  {
+   "summary": "Relative times ('2h ago', 'just now') and kind labels ('Support ticket') are hard-coded English in an otherwise translated dropdown.",
+   "evidence": "timeAgo() at components/admin/admin-notification-bell.tsx:32-38; ADMIN_NOTE_KIND_META labels in lib/admin/notifications.ts:15-25."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The pending-invites label now uses one/other plural forms (usePlural) in all 7 catalogues, so it no longer adds an English 's' to the translated singular. The new test 'CONTROL-6EA4BB6E9550 the pending invites item says its count in the reader's own language, singular and plural' failed before the fix.",
+   "commit": "8407fbad0cf5d193623c83ca68192dc51f0ee1f8"
+  }
+ ]
+}

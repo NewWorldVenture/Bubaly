@@ -1,0 +1,75 @@
+{
+ "file": "components/modules/trip-memories-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1DAD0DD7B78D",
+   "desc": "ErrorState at line 108",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('tripMemoriesModule.couldNotLoadTripMemories')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-E3F55C62E0D6",
+   "desc": "Button at line 116",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"memories\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {t('tripMemories.addMemory')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-D9DA10C89D94",
+   "desc": "button at line 143",
+   "then": "                    <div className=\"flex items-start justify-between gap-2\">\n                      <p className=\"font-medium\">{m.title}</p>\n                      <button onClick={() => remove(m)} className=\"text-muted hover:text-danger\" aria-label={t('tripMemories.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>\n                    <p className=\"mt-0.5 text-xs text-muted\">\n                      {fmtDate(m.memory_date)}{m.location ? <> \u00b7 <MapPin className=\"inline h-3 w-3\" /> {m.location}</> : ''}{mem ? ` \u00b7 ${mem.display_name}` : ''}"
+  },
+  {
+   "id": "CONTROL-5066FB2564D4",
+   "desc": "Modal at line 158",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('tripMemories.addTripMemory')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('tripMemories.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('tripMemories.sunsetAtTheBeach')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C5ACE7C0F3BB",
+   "desc": "form at line 159",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('tripMemories.addTripMemory')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('tripMemories.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('tripMemories.sunsetAtTheBeach')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('tripMemories.date')}>{(id) => <Input id={id} type=\"date\" value={form.memory_date} onChange={(e) => setForm({ ...form, memory_date: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-99EE07424591",
+   "desc": "Input at line 160",
+   "then": "        <Modal open onClose={() => setForm(null)} title={t('tripMemories.addTripMemory')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('tripMemories.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('tripMemories.sunsetAtTheBeach')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('tripMemories.date')}>{(id) => <Input id={id} type=\"date\" value={form.memory_date} onChange={(e) => setForm({ ...form, memory_date: e.target.value })} />}</Field>\n              <Field label={t('tripMemories.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder={t('tripMemories.mauiHi')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-97AE812D01A7",
+   "desc": "Input at line 162",
+   "then": "            <Field label={t('tripMemories.title')}>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('tripMemories.sunsetAtTheBeach')} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('tripMemories.date')}>{(id) => <Input id={id} type=\"date\" value={form.memory_date} onChange={(e) => setForm({ ...form, memory_date: e.target.value })} />}</Field>\n              <Field label={t('tripMemories.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder={t('tripMemories.mauiHi')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-42D84E8BC5E7",
+   "desc": "Input at line 163",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('tripMemories.date')}>{(id) => <Input id={id} type=\"date\" value={form.memory_date} onChange={(e) => setForm({ ...form, memory_date: e.target.value })} />}</Field>\n              <Field label={t('tripMemories.location')}>{(id) => <Input id={id} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder={t('tripMemories.mauiHi')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              {(vacations ?? []).length > 0 && ("
+  },
+  {
+   "id": "CONTROL-024189F6AD06",
+   "desc": "Select at line 167",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              {(vacations ?? []).length > 0 && (\n                <Field label={t('tripMemories.trip')}>{(id) => <Select id={id} value={form.vacation_id} onChange={(e) => setForm({ ...form, vacation_id: e.target.value })}><option value=\"\">{t('tripMemories.none')}</option>{(vacations ?? []).map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}</Select>}</Field>\n              )}\n              <Field label={t('tripMemories.member')}>{(id) => <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}><option value=\"\">{t('tripMemories.none')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>"
+  },
+  {
+   "id": "CONTROL-64596AB25EAC",
+   "desc": "Select at line 169",
+   "then": "                <Field label={t('tripMemories.trip')}>{(id) => <Select id={id} value={form.vacation_id} onChange={(e) => setForm({ ...form, vacation_id: e.target.value })}><option value=\"\">{t('tripMemories.none')}</option>{(vacations ?? []).map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}</Select>}</Field>\n              )}\n              <Field label={t('tripMemories.member')}>{(id) => <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}><option value=\"\">{t('tripMemories.none')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={t('tripMemories.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('tripMemories.whatMadeThisSpecial')} />}</Field>\n            <Field label={t('tripMemories.photoOptional')}>"
+  },
+  {
+   "id": "CONTROL-BF8B83C539BA",
+   "desc": "Textarea at line 171",
+   "then": "              <Field label={t('tripMemories.member')}>{(id) => <Select id={id} value={form.member_id} onChange={(e) => setForm({ ...form, member_id: e.target.value })}><option value=\"\">{t('tripMemories.none')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            </div>\n            <Field label={t('tripMemories.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('tripMemories.whatMadeThisSpecial')} />}</Field>\n            <Field label={t('tripMemories.photoOptional')}>\n              {(id) => <input id={id} type=\"file\" accept=\"image/*\" onChange={(e) => {\n                const f = e.target.files?.[0] ?? null;"
+  },
+  {
+   "id": "CONTROL-837E7BA71025",
+   "desc": "input at line 173",
+   "then": "            <Field label={t('tripMemories.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('tripMemories.whatMadeThisSpecial')} />}</Field>\n            <Field label={t('tripMemories.photoOptional')}>\n              {(id) => <input id={id} type=\"file\" accept=\"image/*\" onChange={(e) => {\n                const f = e.target.files?.[0] ?? null;\n                if (f && f.size > DOCUMENT_MAX_BYTES) { toastError(`\u201c${f.name}\u201d is too large (max ${DOCUMENT_MAX_MB} MB).`); e.target.value = ''; return; }\n                setForm({ ...form, file: f });"
+  },
+  {
+   "id": "CONTROL-B6BD4DC47227",
+   "desc": "Button at line 180",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('tripMemories.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{t('tripMemories.saveMemory')}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-451B23AFFB02",
+   "desc": "Button at line 181",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('tripMemories.cancel')}</Button>\n              <Button type=\"submit\" loading={saving}>{t('tripMemories.saveMemory')}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

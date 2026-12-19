@@ -1,0 +1,197 @@
+{
+ "file": "components/modules/knowledge-base-module.tsx",
+ "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+ "tests_passed": 23,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-01B0DCE03693",
+   "status": "covered",
+   "it": "CONTROL-01B0DCE03693 the What Bubaly believes link goes to the AI tab of Settings",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-743F002F9F6F",
+   "status": "unmapped",
+   "it": "",
+   "note": "The \"Seed test data\" link (canSeed) no longer exists in the current source; the settings-link test asserts the page has exactly one link."
+  },
+  {
+   "id": "CONTROL-1047348C81EB",
+   "status": "covered",
+   "it": "CONTROL-1047348C81EB the header Add a fact button opens a blank Add a fact dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3CE8600C9A94",
+   "status": "covered",
+   "it": "CONTROL-3CE8600C9A94 typing in the search box narrows the list by label, value or notes, whatever the case",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F62621D1DE36",
+   "status": "covered",
+   "it": "CONTROL-F62621D1DE36 CONTROL-894D9130D26F CONTROL-3F83982715CD CONTROL-3E7C992F81FD the Everyone, Whole family and per-member chips filter by who a fact is about and show which is active",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-894D9130D26F",
+   "status": "covered",
+   "it": "CONTROL-F62621D1DE36 CONTROL-894D9130D26F CONTROL-3F83982715CD CONTROL-3E7C992F81FD the Everyone, Whole family and per-member chips filter by who a fact is about and show which is active",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3F83982715CD",
+   "status": "covered",
+   "it": "CONTROL-F62621D1DE36 CONTROL-894D9130D26F CONTROL-3F83982715CD CONTROL-3E7C992F81FD the Everyone, Whole family and per-member chips filter by who a fact is about and show which is active",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-099F622286E4",
+   "status": "covered",
+   "it": "CONTROL-099F622286E4 CONTROL-7B966E8F8D80 the All and per-category chips filter by category, together with the member filter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7B966E8F8D80",
+   "status": "covered",
+   "it": "CONTROL-099F622286E4 CONTROL-7B966E8F8D80 the All and per-category chips filter by category, together with the member filter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-491C4AEC2B0F",
+   "status": "covered",
+   "it": "CONTROL-491C4AEC2B0F with nothing saved the empty state offers Add a fact, which opens the dialog",
+   "note": "Empty-state Add opens the dialog. The same empty state is wrongly shown when a filter matches nothing (defect 2)."
+  },
+  {
+   "id": "CONTROL-451E051C01E4",
+   "status": "covered",
+   "it": "CONTROL-451E051C01E4 the Copy value button puts the fact value on the clipboard and shows a tick for a second and a half",
+   "note": "Success path and the 1.5 s tick. A clipboard failure is swallowed silently (defect 3)."
+  },
+  {
+   "id": "CONTROL-4C07F6A5737E",
+   "status": "defect",
+   "it": "CONTROL-4C07F6A5737E the Pin button pins an unpinned fact and Unpin unpins a pinned one, and a refusal is shown",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result."
+  },
+  {
+   "id": "CONTROL-B06C7AB81042",
+   "status": "covered",
+   "it": "CONTROL-B06C7AB81042 the Edit button opens the Edit fact dialog filled with that fact, and saving sends the edit by id",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2846D92540C2",
+   "status": "defect",
+   "it": "CONTROL-2846D92540C2 the Remove button asks first, forgets the fact only on a yes, and shows a refusal",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Confirmation is asked first (useConfirm, translated)."
+  },
+  {
+   "id": "CONTROL-307941EB651C",
+   "status": "covered",
+   "it": "CONTROL-307941EB651C the dialog closes through its own close and the page behind is unchanged",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BF765BB39E06",
+   "status": "defect",
+   "it": "CONTROL-BF765BB39E06 submitting the form without a label or a value is refused with a message and nothing is sent",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Validation and server-refusal paths are covered."
+  },
+  {
+   "id": "CONTROL-AAE1BEA6BDC9",
+   "status": "covered",
+   "it": "CONTROL-AAE1BEA6BDC9 the About select offers Whole family and each member, and the choice is saved as the member",
+   "note": "Controlled field without a name attribute; located by its label, id asserted, non-default member saved."
+  },
+  {
+   "id": "CONTROL-07B8CCCC18D9",
+   "status": "covered",
+   "it": "CONTROL-07B8CCCC18D9 the Category select offers every category and the choice is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D3F539499DE0",
+   "status": "covered",
+   "it": "CONTROL-D3F539499DE0 the Label input takes what is typed and saves it trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1700CA4E1E2E",
+   "status": "covered",
+   "it": "CONTROL-1700CA4E1E2E the Value input takes what is typed and saves it trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-24A45C3B6D20",
+   "status": "covered",
+   "it": "CONTROL-24A45C3B6D20 the Notes box is optional: typed notes are saved trimmed and an empty box saves none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B16ED6EE9444",
+   "status": "covered",
+   "it": "CONTROL-B16ED6EE9444 the Cancel button closes the dialog without saving, and the next Add starts blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-96321239185D",
+   "status": "covered",
+   "it": "CONTROL-96321239185D the Add fact button is the form submit: it sends the new fact once, is disabled while saving, then confirms and closes",
+   "note": "type=submit asserted; pending state, single call with all five field values, toast and close. Label/toasts are hard-coded English (defect 5)."
+  },
+  {
+   "id": "CONTROL-3E7C992F81FD",
+   "status": "covered",
+   "it": "CONTROL-F62621D1DE36 CONTROL-894D9130D26F CONTROL-3F83982715CD CONTROL-3E7C992F81FD the Everyone, Whole family and per-member chips filter by who a fact is about and show which is active",
+   "note": "The Chip button itself; driven through every member chip. No aria-pressed (defect 4)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing, pinning/unpinning or removing a fact the list on screen does not change until the page is reloaded.",
+   "evidence": "save(), togglePin() and remove() never call the useRealtimeQuery refresh (it is not even destructured, line 54). family_facts is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so no realtime event re-reads it, and revalidatePath in the action does not re-run a client hook. The user sees \"Saved to family memory\" / \"Removed\" while the list is unchanged; Pin shows no feedback at all."
+  },
+  {
+   "summary": "When a search or filter matches nothing, the page says \"Nothing saved yet\" and invites the user to capture their first fact, even though facts exist.",
+   "evidence": "Line 164: `visible.length === 0` (the filtered list) drives the EmptyState whose copy is the never-used-yet message; it does not distinguish readable.length === 0."
+  },
+  {
+   "summary": "A failed copy is silent: no tick and no message.",
+   "evidence": "copyValue() line 118: `catch { /* clipboard unavailable — no-op */ }`. Other modules toast \"Could not copy\"."
+  },
+  {
+   "summary": "Filter chips do not expose which one is selected (no aria-pressed); the active filter is colour only. Minor a11y.",
+   "evidence": "Chip() line 245-254 renders a plain <button> with only a class change."
+  },
+  {
+   "summary": "Hard-coded English in a translated page: \"All\" chip, the category labels (FACT_CATEGORY_LABELS), \"The family\", \"Saving…\", \"Save changes\", \"Add fact\", toasts \"Updated\" and \"Saved to family memory\", and \"Failed to load family memory\". Not fixed (pure i18n).",
+   "evidence": "Lines 59, 97, 122, 157, 159, 172, 221, 237."
+  },
+  {
+   "summary": "Minor: the load-error state offers no retry, and remove() creates an unused Supabase client.",
+   "evidence": "Line 122 ErrorState without onRetry; line 103 `const sb = createClient();` never used."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The list is re-read after a successful add, edit, pin/unpin and remove, so the screen shows the result.",
+   "commit": "ab71cad38"
+  },
+  {
+   "summary": "A search or filter that matches nothing now says \"No matches / Try a different search or clear the filter.\" (existing translated keys) instead of \"Nothing saved yet\".",
+   "commit": "ab71cad38"
+  },
+  {
+   "summary": "A refused clipboard copy shows the translated \"Could not copy\" toast instead of failing silently.",
+   "commit": "ab71cad38"
+  },
+  {
+   "summary": "Filter chips carry aria-pressed and type=\"button\".",
+   "commit": "ab71cad38"
+  }
+ ],
+ "tests_passed_after_fix": 29
+}

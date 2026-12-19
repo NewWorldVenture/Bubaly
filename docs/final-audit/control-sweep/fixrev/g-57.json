@@ -1,0 +1,61 @@
+[
+ {
+  "file": "components/modules/trips-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-EA3DFD77D471",
+    "file": "components/modules/trips-module.tsx",
+    "control": "Input at line 389",
+    "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+    "defect": "The field itself saves and shows the date, but an end date before the start date is accepted and saved (see defects)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/trust-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9DEE3E715FCC",
+    "file": "components/modules/trust-module.tsx",
+    "control": "form at line 383",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "Create/refusal paths are driven and pass. DEFECT (not encoded): saving the form rebuilds `conditions` from its four inputs only, so editing an Autopilot-accepted policy drops `source` and `tags` and widens it from one tool to its whole domain; and a window with only one of Time from/Time to is dropped with no error."
+   },
+   {
+    "id": "CONTROL-ADB2C03AB740",
+    "file": "components/modules/trust-module.tsx",
+    "control": "button at line 539",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "The allow -> deny -> clear cycle, pending lock, busy guard, failure toasts and refresh are driven. DEFECT: the cell has no accessible name saying what it changes \u2014 only a `title` with the state; a needs-approval cell's content is the text '~', so its name is '~'. All 32 cells are otherwise named identically."
+   },
+   {
+    "id": "CONTROL-6AF2D3AB3042",
+    "file": "components/modules/trust-module.tsx",
+    "control": "button at line 609",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "Revoke call, pending lock, toasts and refresh are driven (located by row). DEFECT: its text is the hardcoded English literal 'Revoke'."
+   },
+   {
+    "id": "CONTROL-62D6F20B9CA6",
+    "file": "components/modules/trust-module.tsx",
+    "control": "Select at line 654",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "Default, options and the saved toMemberId are driven (located by position/name). DEFECT: its label is the hardcoded English literal \"To\", not a catalogue key."
+   },
+   {
+    "id": "CONTROL-5292FC7F33B4",
+    "file": "components/modules/trust-module.tsx",
+    "control": "Input at line 669",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "Input type, name and that an instant is sent are driven. DEFECT (not encoded): its label is the catalogue's list fragment `trust.expires` = \"\u00b7 expires\"; and the box is resolved in the device's zone (new Date(value)) while the console prints expiries in the family's zone, so the exact instant is not asserted."
+   },
+   {
+    "id": "CONTROL-6B036B86079D",
+    "file": "components/modules/trust-module.tsx",
+    "control": "button at line 825",
+    "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+    "defect": "End call, pending lock, toasts and refresh are driven (located by banner). DEFECT: its text is the hardcoded English literal 'End'."
+   }
+  ]
+ }
+]

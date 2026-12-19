@@ -1,0 +1,55 @@
+{
+ "file": "components/modules/weather-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F451262A5F17",
+   "desc": "button at line 192",
+   "then": "      <div className=\"flex flex-wrap items-center gap-2\">\n        {places.map((p) => (\n          <button\n            key={p.key}\n            onClick={() => setActiveKey(p.key)}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-FA3CD1D093C0",
+   "desc": "button at line 205",
+   "then": "          </button>\n        ))}\n        <button onClick={() => setAdding((v) => !v)} className=\"inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-3 py-1.5 text-sm text-muted hover:bg-elevated\">\n          <Plus className=\"h-3.5 w-3.5\" /> {t('weather.addCity')}\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-93BD30D24EA9",
+   "desc": "form at line 213",
+   "then": "      {adding && (\n        <div className=\"rounded-2xl border border-border bg-surface/40 p-4\">\n          <form onSubmit={runSearch} className=\"flex gap-2\">\n            <div className=\"flex h-10 flex-1 items-center gap-2 rounded-xl border border-border bg-surface/60 px-3\">\n              <Search className=\"h-4 w-4 text-muted\" />\n              <input autoFocus value={query} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setQuery(e.target.value)} placeholder={t('weather.searchForACity')} className=\"min-w-0 flex-1 bg-transparent text-sm outline-none\" />"
+  },
+  {
+   "id": "CONTROL-96F4D33BC987",
+   "desc": "input at line 216",
+   "then": "            <div className=\"flex h-10 flex-1 items-center gap-2 rounded-xl border border-border bg-surface/60 px-3\">\n              <Search className=\"h-4 w-4 text-muted\" />\n              <input autoFocus value={query} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setQuery(e.target.value)} placeholder={t('weather.searchForACity')} className=\"min-w-0 flex-1 bg-transparent text-sm outline-none\" />\n            </div>\n            <Button type=\"submit\" loading={searching}>{t('weather.search')}</Button>\n            <button type=\"button\" onClick={() => { setAdding(false); setQuery(''); setResults([]); }} className=\"grid h-10 w-10 place-items-center rounded-xl border border-border text-muted hover:bg-elevated\"><X className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-F26F7935EB9A",
+   "desc": "Button at line 218",
+   "then": "              <input autoFocus value={query} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setQuery(e.target.value)} placeholder={t('weather.searchForACity')} className=\"min-w-0 flex-1 bg-transparent text-sm outline-none\" />\n            </div>\n            <Button type=\"submit\" loading={searching}>{t('weather.search')}</Button>\n            <button type=\"button\" onClick={() => { setAdding(false); setQuery(''); setResults([]); }} className=\"grid h-10 w-10 place-items-center rounded-xl border border-border text-muted hover:bg-elevated\"><X className=\"h-4 w-4\" /></button>\n          </form>\n          {results.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-80DD328BE811",
+   "desc": "button at line 219",
+   "then": "            </div>\n            <Button type=\"submit\" loading={searching}>{t('weather.search')}</Button>\n            <button type=\"button\" onClick={() => { setAdding(false); setQuery(''); setResults([]); }} className=\"grid h-10 w-10 place-items-center rounded-xl border border-border text-muted hover:bg-elevated\"><X className=\"h-4 w-4\" /></button>\n          </form>\n          {results.length > 0 && (\n            <ul className=\"mt-3 divide-y divide-border/60\">"
+  },
+  {
+   "id": "CONTROL-419EC35A4012",
+   "desc": "button at line 225",
+   "then": "              {results.map((r, i) => (\n                <li key={`${r.latitude}-${r.longitude}-${i}`}>\n                  <button onClick={() => addCity(r)} className=\"flex w-full items-center justify-between gap-3 px-1 py-2.5 text-left text-sm hover:text-brand-text\">\n                    <span>{[r.name, r.admin1, r.country].filter(Boolean).join(', ')}</span>\n                    <Plus className=\"h-4 w-4 shrink-0 text-muted\" />\n                  </button>"
+  },
+  {
+   "id": "CONTROL-0931F2DB062D",
+   "desc": "button at line 241",
+   "then": "        <div className=\"tab-bar\">\n          {VIEWS.map((v) => (\n            <button key={v.key} onClick={() => setView(v.key)} className={cn('tab-item', view === v.key ? 'tab-item-active' : 'tab-item-inactive')}>{v.label}</button>\n          ))}\n        </div>\n        {active && !active.isGeo && active.id && ("
+  },
+  {
+   "id": "CONTROL-FE0079C4702B",
+   "desc": "button at line 246",
+   "then": "        {active && !active.isGeo && active.id && (\n          <div className=\"flex items-center gap-2\">\n            {!active.isDefault && <button onClick={() => makeDefault(active.id!)} className=\"inline-flex items-center gap-1 text-xs text-muted hover:text-amber-400\"><Star className=\"h-3.5 w-3.5\" /> {t('weather.setDefault')}</button>}\n            <button onClick={() => removeCity(active.id!)} className=\"inline-flex items-center gap-1 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('weather.remove')}</button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-944F6627C742",
+   "desc": "button at line 247",
+   "then": "          <div className=\"flex items-center gap-2\">\n            {!active.isDefault && <button onClick={() => makeDefault(active.id!)} className=\"inline-flex items-center gap-1 text-xs text-muted hover:text-amber-400\"><Star className=\"h-3.5 w-3.5\" /> {t('weather.setDefault')}</button>}\n            <button onClick={() => removeCity(active.id!)} className=\"inline-flex items-center gap-1 text-xs text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('weather.remove')}</button>\n          </div>\n        )}\n      </div>"
+  }
+ ]
+}

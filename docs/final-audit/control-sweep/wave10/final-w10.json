@@ -1,0 +1,908 @@
+{
+ "close": [
+  [
+   "CONTROL-A3C99D1B1774",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-2966B6815AFA",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-0FD9A7962EA4",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-E50A62CF176E",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-0EF3221261D2",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-C27D0549028C",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-19E43CD850B0",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-F288E6FA5CCE",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-F2A0FB3EE4AA",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-5A3F8305CD23",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-60D7052A445D",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-BF0F8C1C4163",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-1BE8421BFB67",
+   "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts"
+  ],
+  [
+   "CONTROL-C7399DA5866F",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-0C147C1EA017",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-8731AB0F4805",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-443323990C45",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-A5FC52901D91",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-953121F70F46",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-86E3F94F4EC0",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-435A70456048",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-93D0461D8854",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-6C42BEFFC3B1",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-15F8272E4D19",
+   "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts"
+  ],
+  [
+   "CONTROL-618CA13FA42C",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-2FE821E9326A",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-8FD031D3A768",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-EE6B765057A5",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-AA401BD7E504",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-F49B30CC7854",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-4B71BD77B71D",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-00B98851BCB5",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-1A2F277A9D10",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-D24644DCDEDB",
+   "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts"
+  ],
+  [
+   "CONTROL-0EA2A8E63CFE",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-BFE01DB67751",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-0579FDE0D36B",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-8840C4EE2393",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-A53A0BE0616E",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-F99E9A3CDF76",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-1DF025D50D46",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-2A5413B5558B",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-A8B93220FFAD",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-9D54D0F8C83A",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-C160290A06E1",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-2F9EC0F067C0",
+   "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts"
+  ],
+  [
+   "CONTROL-1901DA0E53DA",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-7F715D958AD5",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-A488E20E90F4",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-4EE8927031AC",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-B213FEB8A9B5",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-CC76E51629B7",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-2ABCAADB94FE",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-6F03D8092B77",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-90A5FA797200",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-9914894B612C",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-92F3FEDF6C96",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-2F44DFF31DD6",
+   "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts"
+  ],
+  [
+   "CONTROL-F3F254284163",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-61E25010AF8C",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-B06BBA8E4FDD",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-6DD4690A40E8",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-3BCA86A96787",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-EE9CB7928C6F",
+   "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts"
+  ],
+  [
+   "CONTROL-608BAFD00F13",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-99DC2B0FAB86",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-232D606E769C",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-5A8B210B8978",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-9864A45E095D",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-5852760A54E6",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-52CFADE7A3F9",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-DB8A2138E58D",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-4245D060494D",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-5D160787D9CD",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-3712397E03E4",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-F201E9E2DE99",
+   "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts"
+  ],
+  [
+   "CONTROL-301FCED12B8C",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-C0B933E1505E",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-2DA5EE47C565",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-2DEEFBAC89EB",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-C3097D535E18",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-8D257866F673",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-72BB45B6A8F1",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-0DD321D00E25",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-29D48D8436AE",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-059A39118102",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-35E504EF26B7",
+   "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts"
+  ],
+  [
+   "CONTROL-163FECDE1039",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-2454F96047A9",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-ECC2823BF771",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-D7020210E2B6",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-5BEFD29EB94A",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-2AB77D125FD9",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-DF6FFE96CEAB",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-7DCB7A679A75",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-207F4869D191",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-CFA84C530948",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-0A78C0ADCAFE",
+   "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts"
+  ],
+  [
+   "CONTROL-30F7ABFDDD99",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-18FF49DE1894",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-877F2203188A",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-5DBF68AF271B",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-42A0108C7AC4",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-4EB834DCED80",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-A9574F0957D2",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-C8B2C0C6FFFD",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-3A66852545A7",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-55CE2D43994F",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-77DF5AE1AA6D",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-8888745C4CF6",
+   "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts"
+  ],
+  [
+   "CONTROL-1DAD0DD7B78D",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-E3F55C62E0D6",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-5066FB2564D4",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-99EE07424591",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-97AE812D01A7",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-42D84E8BC5E7",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-024189F6AD06",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-64596AB25EAC",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-BF8B83C539BA",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-837E7BA71025",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-B6BD4DC47227",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-451B23AFFB02",
+   "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts"
+  ],
+  [
+   "CONTROL-E1D4629586B4",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-F31AA67B61C0",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-E482F69646C7",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-F580FB9056B5",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-EDBA2F8876FC",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-3F0F173C8076",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-148C44856225",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-16FBBB3095C6",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-57A5F1EBA740",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ],
+  [
+   "CONTROL-D5C50C22A48A",
+   "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-668E3CB72F3E",
+   {
+    "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The button's double-submit guard (disabled={pending}) is never exercised because the harness useTransition is synchronous and always reports pending=false, so deleting disabled={pending} would leave the test green and a double click could send two proposals unchecked."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-68CC7EEEF38B",
+   {
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The type=button assertion is vacuous: the harness Button stub defaults type to 'button' while the real components/ui/button.tsx sets no default, so deleting type=\"button\" from Cancel would leave the test green although in the browser Cancel would then submit the form and insert a row."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-83C1E0FB407F",
+   {
+    "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The note claims every field is hydrated, but the Booked checkbox's hydration is never asserted and the seeded row has booked:false (the blank default), so a broken checkbox branch in fromRow would pass unnoticed."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ],
+  [
+   "CONTROL-6622B7F55071",
+   {
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The it only checks Split it at rest (not disabled, not loading) and that a submit saves; it never holds the insert to check the button is busy and disabled while saving, so removing loading={saving} (or the if (saving) guard against a double submit) would still pass, unlike the matching Save memory test that does hold the insert."
+    },
+    "B": {
+     "verdict": "sound"
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-C06EE9440D21",
+   {
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "status": "defect",
+    "note": "Request body, pending state, insight and tips covered. Defect: a non-OK reply (403/429/400 with {error}) is shown as an empty insight, the server's message is lost; the network-failure text is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-D932E3FFCAB1",
+   {
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "status": "defect",
+    "note": "Asks via confirm, deletes, reports failed and filtered deletes. Defect: behavior_logs is not realtime-published and the handler never re-reads, so the deleted entry stays on screen."
+   }
+  ],
+  [
+   "CONTROL-B07DDCD6E9C5",
+   {
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "status": "defect",
+    "note": "Insert row, toast and closing covered. Defect: the new entry does not appear on screen after logging (no re-read, table not realtime-published). Fields are controlled and carry no name attribute; save reads React state, not FormData, so each field is driven through its own onChange."
+   }
+  ],
+  [
+   "CONTROL-E25A4F6540D6",
+   {
+    "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+    "status": "defect",
+    "note": "Cancel works (action, toast, refresh, error) but cancels on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-1BB239EFC340",
+   {
+    "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+    "status": "defect",
+    "note": "Works, but cancels a confirmed pickup (voids the hand-off code, removes the calendar event) on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-DF7B41C81510",
+   {
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "status": "defect",
+    "note": "Confirm (translated, window.confirm) and delete work, but the deleted bill stays on screen: utility_bills is not in the realtime publication and remove() never refreshes."
+   }
+  ],
+  [
+   "CONTROL-EB2C539C012A",
+   {
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "status": "defect",
+    "note": "Row saved correctly and failure keeps the dialog open with the error, but the new bill never appears on screen (no refresh, table not realtime-published)."
+   }
+  ],
+  [
+   "CONTROL-C268A6F78BDA",
+   {
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "status": "defect",
+    "note": "Dollars to cents works, but a blank amount silently saves a $0.00 bill (parseFloat(form.amount || '0'))."
+   }
+  ],
+  [
+   "CONTROL-36D56F194171",
+   {
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "status": "defect",
+    "note": "type=submit, disabled while saving, Enter re-submit guarded (one insert). Its label 'Add' is hard-coded English, not a t() lookup."
+   }
+  ],
+  [
+   "CONTROL-364086DC4BB5",
+   {
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "status": "defect",
+    "note": "Links, hrefs, routes and active highlighting (incl. sub-page and /admin/usersx prefix boundary) all asserted. Defect: labels render ADMIN_NAV English raw instead of navLabel(t, label); test asserts navLabel text (equal in en-US) so it does not encode the bug."
+   }
+  ],
+  [
+   "CONTROL-AD958FDE6B79",
+   {
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "status": "defect",
+    "note": "Opens/closes the menu as asserted. Defect (a11y): no aria-label and no aria-expanded/aria-haspopup; its name is initials + a first-name span that is display:none below sm, so on a phone a screen reader hears only 'GH'. The family app's equivalent is named 'Account menu' (nav.accountMenu)."
+   }
+  ],
+  [
+   "CONTROL-53124FF2FEF7",
+   {
+    "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+    "status": "defect",
+    "note": "hrefs and single active tab on a sub-page asserted. Same defect as the sidebar: English ADMIN_NAV labels rendered raw instead of navLabel(t, label)."
+   }
+  ],
+  [
+   "CONTROL-CEF72F9B2681",
+   {
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "status": "defect",
+    "note": "Edit opens the entry pre-filled and the update lands on that row only, but the card keeps showing the old value: household_info is not in the realtime publication and save() never re-reads."
+   }
+  ],
+  [
+   "CONTROL-5E1C4503E1BE",
+   {
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "status": "defect",
+    "note": "Asks via confirm(), declined/failed/zero-row paths handled; but the deleted entry stays on screen (no realtime on household_info, no re-read)."
+   }
+  ],
+  [
+   "CONTROL-00031900EA73",
+   {
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "status": "defect",
+    "note": "Submit inserts the trimmed entry for this family and closes; but the new entry never appears on screen (no re-read), and a blank label is dropped silently with no message."
+   }
+  ],
+  [
+   "CONTROL-EC0BDFCB5CD0",
+   {
+    "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+    "status": "defect",
+    "note": "Ticking files is_sensitive true, unticking files false; but it is offered to children/teens, whose sensitive write RLS (0408) always refuses."
+   }
+  ],
+  [
+   "CONTROL-50BAF0FD2DD4",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Driven and asserted (opens the dialog named New meal vote). Defect: it is offered to a guest, whose create the meal_votes insert policy refuses (0481)."
+   }
+  ],
+  [
+   "CONTROL-F62472407C5F",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Now calls addToGrocery (describeGroceryAdd toast) instead of the old act(..., 'Added to grocery list'). Success, already-listed and refusal paths covered. Defect: offered to a guest, whose grocery write the 0464 trigger refuses."
+   }
+  ],
+  [
+   "CONTROL-EFEED10FD68C",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Calls reopenMealVote(voteId); refusal shown. Defect: offered to a guest, whose update the meal_votes update policy refuses."
+   }
+  ],
+  [
+   "CONTROL-B8A6255E1F97",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Calls closeMealVote(voteId), toasts 'Vote closed' (hard-coded English). Defect: offered to a guest, whose update the policy refuses."
+   }
+  ],
+  [
+   "CONTROL-E2D8EE88E3BF",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "castBallot({voteId, optionId, choice}) asserted for two different options/choices; held choice is marked. Defects: offered to a guest (ballot insert policy refuses a guest); labels 'yes'/'maybe'/'no' are untranslated, every option's buttons share the same names, and the held choice is colour only (no aria-pressed)."
+   }
+  ],
+  [
+   "CONTROL-6BF344902109",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Typed title reaches createMealVote; blank refused with 'Add a title.'. Defect (a11y): the field has no label or name, only a placeholder; located by placeholder."
+   }
+  ],
+  [
+   "CONTROL-57288B1D832E",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Case-insensitive filter and empty message asserted. Defect (a11y): no label, placeholder only."
+   }
+  ],
+  [
+   "CONTROL-085301B2D7BF",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Trimmed non-blank lines become options; <2 refused. Defect (a11y/i18n): no label (the heading <p> is not associated) and the placeholder 'Pizza night\\nTacos' is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-22EF72DD8334",
+   {
+    "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+    "status": "defect",
+    "note": "Not a form: a type=button with onClick. Loading/disabled while pending, refusal toast, dialog kept with input. Defects: more than 12 options are silently cut to 12 by createMealVote while the dialog says 'Vote created'; a rejected createMealVote leaves the button loading forever with no message."
+   }
+  ],
+  [
+   "CONTROL-F5B3DA543E4F",
+   {
+    "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+    "status": "defect",
+    "note": "Option select (optional 'Type' saved as 'flight', options listed with the blank '\u2014'). Defect: a REQUIRED select gets no blank option, so a new form shows its first option while holding '' (see defects)."
+   }
+  ],
+  [
+   "CONTROL-C4CC0F9E201B",
+   {
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "status": "defect",
+    "note": "Header Reset button (line 254). Drives save with DEFAULT keys and {} children, success toast, default-layout note and disabled state. Defect: one tap discards the whole custom layout (order, removals and every sub-page change) with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-9EC38849F3A1",
+   {
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "status": "defect",
+    "note": "Group toggle (line 295) opens and closes the sub-page editor. Defects: label \"{n} sub-page(s)\" is hard-coded English, and the disclosure has no aria-expanded."
+   }
+  ],
+  [
+   "CONTROL-0BEE2A5BD4CF",
+   {
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "status": "defect",
+    "note": "Line 352. Works; defect: label \"Reset {label} sub-pages\" is hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-F93B3AD16935",
+   {
+    "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+    "status": "defect",
+    "note": "Line 367. Works; defect: \"Add a destination\"/\"Close\" and the \"{n} of {max} destinations \u00b7 loading\u2026\" counter beside it are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-D9DA10C89D94",
+   {
+    "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+    "status": "defect",
+    "note": "Now line 163, manager-only, asks via translated window.confirm. Defect: the deleted memory stays on screen (trip_memories is not in the realtime publication and remove() never re-reads)."
+   }
+  ],
+  [
+   "CONTROL-C5ACE7C0F3BB",
+   {
+    "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+    "status": "defect",
+    "note": "Defects: the saved memory does not appear on screen until reload (no re-read, table not realtime); a photo uploaded before a refused insert is left in the bucket with nothing pointing at it; a blank title makes Save do nothing, silently."
+   }
+  ],
+  [
+   "CONTROL-33CF7A6B982D",
+   {
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "status": "defect",
+    "note": "Line 181. The write is correct and a refusal is reported, but the screen does not change after a successful resolve/reopen (no re-read; table is not in the realtime publication)."
+   }
+  ],
+  [
+   "CONTROL-359B0000228B",
+   {
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "status": "defect",
+    "note": "Line 182. Asks via native confirm and deletes, but the deleted event stays on screen (no re-read)."
+   }
+  ],
+  [
+   "CONTROL-CA35412BB6C4",
+   {
+    "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+    "status": "defect",
+    "note": "Line 192. Insert is correct, but the new event does not appear on screen; a blank title is dropped silently; an emptied When box throws instead of saying so."
+   }
+  ],
+  [
+   "CONTROL-942F1766944F",
+   {
+    "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+    "status": "defect",
+    "note": "Filtering by caller, number and summary (case-insensitive) works and is asserted, but the input has no accessible name: no label, no aria-label, only a placeholder."
+   }
+  ],
+  [
+   "CONTROL-2C7CEB567A30",
+   {
+    "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+    "status": "defect",
+    "note": "Save (args, toast, Added state), medium priority for a non-urgent call, pending state (all disabled, spinner) and refused save (error toast, same submission id on retry) all covered. Defect: the Added/busy state is keyed by item index only, so after adding a call's first item, opening another call shows ITS first item as Added and disabled. Also the reminder notes fall back to the English word 'caller' for a call with no name or number."
+   }
+  ],
+  [
+   "CONTROL-22050C3B1B85",
+   {
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "status": "defect",
+    "note": "asks via window.confirm, deletes, toasts; a refused delete toasts the error. DEFECT: the deleted split stays on screen (expense_splits is not in the realtime publication and the handler never re-reads)"
+   }
+  ],
+  [
+   "CONTROL-53E9A158407B",
+   {
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "status": "defect",
+    "note": "settle and unsettle land in the database with settled_at; a refused update toasts. DEFECT: the chip, Outstanding and Settle up do not change on screen (expense_split_shares is unpublished; no re-read)"
+   }
+  ],
+  [
+   "CONTROL-8BC3B91F0F7D",
+   {
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "status": "defect",
+    "note": "insert of split plus even shares, payer share settled, success toast, dialog closes; refused share insert rolls the split back and toasts. DEFECT: the new split never appears on screen (no re-read, tables unpublished)"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "file": "components/finance/bills-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-22B98F6D8298",
+   "desc": "button at line 87",
+   "then": "        <div className=\"flex shrink-0 items-center gap-1\">\n          {mode !== 'due' && (\n            <button onClick={() => toggleAutopay(b)} title={t('bills.toggleAutoPay')}\n              className={cn('rounded-lg p-1.5 transition', b.autopay ? 'text-brand-text' : 'text-muted/50 hover:text-fg')}><Repeat className=\"h-4 w-4\" /></button>\n          )}\n          <button onClick={() => markPaid(b)} title={b.status === 'paid' ? 'Reopen' : 'Mark paid'}"
+  },
+  {
+   "id": "CONTROL-6FBDD3F59083",
+   "desc": "button at line 90",
+   "then": "              className={cn('rounded-lg p-1.5 transition', b.autopay ? 'text-brand-text' : 'text-muted/50 hover:text-fg')}><Repeat className=\"h-4 w-4\" /></button>\n          )}\n          <button onClick={() => markPaid(b)} title={b.status === 'paid' ? 'Reopen' : 'Mark paid'}\n            className=\"rounded-lg p-1.5 text-muted/50 transition hover:text-emerald-400\">{b.status === 'paid' ? <RotateCcw className=\"h-4 w-4\" /> : <Check className=\"h-4 w-4\" />}</button>\n          <button onClick={() => remove(b.id)} className=\"rounded-lg p-1.5 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('bills.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-DDB4DC854DC7",
+   "desc": "button at line 92",
+   "then": "          <button onClick={() => markPaid(b)} title={b.status === 'paid' ? 'Reopen' : 'Mark paid'}\n            className=\"rounded-lg p-1.5 text-muted/50 transition hover:text-emerald-400\">{b.status === 'paid' ? <RotateCcw className=\"h-4 w-4\" /> : <Check className=\"h-4 w-4\" />}</button>\n          <button onClick={() => remove(b.id)} className=\"rounded-lg p-1.5 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('bills.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n        </div>\n      </div>\n    );"
+  },
+  {
+   "id": "CONTROL-1BE89D1D3CCD",
+   "desc": "Button at line 109",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={meta.title} description={meta.desc}\n        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('bills.addBill')}</Button>} />\n\n      {!loading && !stale && !error && mode !== 'autopay' && visible.length > 0 && (\n        <div className=\"rounded-2xl border border-border bg-surface/40 p-4\">"
+  },
+  {
+   "id": "CONTROL-2B37B21BF43F",
+   "desc": "Button at line 121",
+   "then": "        <EmptyState icon={meta.icon} title={mode === 'autopay' ? 'No Auto Pay bills' : mode === 'due' ? 'Nothing due' : 'No bills yet'}\n          description={mode === 'autopay' ? 'Turn on Auto Pay for a bill to see it here.' : 'Add a bill to start tracking due dates.'}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('bills.addBill')}</Button>} />\n      ) : grouped ? (\n        <div className=\"space-y-5\">\n          {(['overdue', 'due_soon', 'upcoming'] as const).map((k) => grouped[k].length > 0 && ("
+  },
+  {
+   "id": "CONTROL-62036E420ADE",
+   "desc": "BillModal at line 135",
+   "then": "      )}\n\n      {form && <BillModal familyId={familyId} userId={userId} defaultAutopay={mode === 'autopay'} onClose={() => setForm(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-7E9AB1CEB8DE",
+   "desc": "Modal at line 162",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('bills.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('bills.billName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('billsView.electricBill')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-9885E16A82A2",
+   "desc": "form at line 163",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('bills.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('bills.billName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('billsView.electricBill')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('bills.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"120.00\" required />}</Field>"
+  },
+  {
+   "id": "CONTROL-B6B7EE12270C",
+   "desc": "Input at line 164",
+   "then": "    <Modal open onClose={onClose} title={t('bills.addBill')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('bills.billName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('billsView.electricBill')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('bills.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"120.00\" required />}</Field>\n          <Field label={t('bills.dueDate')}>{(id) => <Input id={id} type=\"date\" value={v.due_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-02B045D60B25",
+   "desc": "Input at line 166",
+   "then": "        <Field label={t('bills.billName')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('billsView.electricBill')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('bills.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"120.00\" required />}</Field>\n          <Field label={t('bills.dueDate')}>{(id) => <Input id={id} type=\"date\" value={v.due_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />}</Field>\n        </div>\n        <Field label={t('bills.category')}>{(id) => <Select id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-89C1F9BA7E51",
+   "desc": "Input at line 167",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('bills.amount')}>{(id) => <Input id={id} type=\"number\" step=\"0.01\" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} placeholder=\"120.00\" required />}</Field>\n          <Field label={t('bills.dueDate')}>{(id) => <Input id={id} type=\"date\" value={v.due_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />}</Field>\n        </div>\n        <Field label={t('bills.category')}>{(id) => <Select id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n        <div className=\"flex items-center gap-4\">"
+  },
+  {
+   "id": "CONTROL-EFA32C612787",
+   "desc": "Select at line 169",
+   "then": "          <Field label={t('bills.dueDate')}>{(id) => <Input id={id} type=\"date\" value={v.due_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />}</Field>\n        </div>\n        <Field label={t('bills.category')}>{(id) => <Select id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n        <div className=\"flex items-center gap-4\">\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.is_recurring} onChange={(e) => setV({ ...v, is_recurring: e.target.checked })} /> {t('bills.recurring')}</label>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.autopay} onChange={(e) => setV({ ...v, autopay: e.target.checked })} /> {t('bills.autoPay')}</label>"
+  },
+  {
+   "id": "CONTROL-1580E38CC77B",
+   "desc": "label at line 171",
+   "then": "        <Field label={t('bills.category')}>{(id) => <Select id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n        <div className=\"flex items-center gap-4\">\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.is_recurring} onChange={(e) => setV({ ...v, is_recurring: e.target.checked })} /> {t('bills.recurring')}</label>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.autopay} onChange={(e) => setV({ ...v, autopay: e.target.checked })} /> {t('bills.autoPay')}</label>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-8D43CCED1A77",
+   "desc": "input at line 171",
+   "then": "        <Field label={t('bills.category')}>{(id) => <Select id={id} value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select>}</Field>\n        <div className=\"flex items-center gap-4\">\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.is_recurring} onChange={(e) => setV({ ...v, is_recurring: e.target.checked })} /> {t('bills.recurring')}</label>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.autopay} onChange={(e) => setV({ ...v, autopay: e.target.checked })} /> {t('bills.autoPay')}</label>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-AFFB7EFA5609",
+   "desc": "label at line 172",
+   "then": "        <div className=\"flex items-center gap-4\">\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.is_recurring} onChange={(e) => setV({ ...v, is_recurring: e.target.checked })} /> {t('bills.recurring')}</label>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.autopay} onChange={(e) => setV({ ...v, autopay: e.target.checked })} /> {t('bills.autoPay')}</label>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('bills.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-ED0A53363D89",
+   "desc": "input at line 172",
+   "then": "        <div className=\"flex items-center gap-4\">\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.is_recurring} onChange={(e) => setV({ ...v, is_recurring: e.target.checked })} /> {t('bills.recurring')}</label>\n          <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={v.autopay} onChange={(e) => setV({ ...v, autopay: e.target.checked })} /> {t('bills.autoPay')}</label>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('bills.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-A645B0B99A01",
+   "desc": "Button at line 175",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('bills.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim() || !v.amount}>Add</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-4176D45C20EB",
+   "desc": "Button at line 176",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('bills.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim() || !v.amount}>Add</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

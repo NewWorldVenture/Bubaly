@@ -1,0 +1,65 @@
+{
+ "file": "components/vacations/trip-packing.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CC07AA9DE051",
+   "desc": "ErrorState at line 109",
+   "then": "\n  if (loading) return <LoadingBlock />;\n  if (readError) return <ErrorState message={tr('tripPacking.couldNotLoadThePacking')} onRetry={refreshAll} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-9995E83BB743",
+   "desc": "Button at line 116",
+   "then": "        <h2 className=\"flex items-center gap-2 text-lg font-semibold\"><Luggage className=\"h-5 w-5 text-brand-text\" /> {tr('tripPacking.packing')}</h2>\n        <div className=\"flex gap-2\">\n          <Button size=\"sm\" variant=\"secondary\" onClick={generate} loading={busy}><Wand2 className=\"h-4 w-4\" /> {tr('tripPacking.smartList')}</Button>\n          <Button size=\"sm\" onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-5BEEFDC1BE86",
+   "desc": "Button at line 117",
+   "then": "        <div className=\"flex gap-2\">\n          <Button size=\"sm\" variant=\"secondary\" onClick={generate} loading={busy}><Wand2 className=\"h-4 w-4\" /> {tr('tripPacking.smartList')}</Button>\n          <Button size=\"sm\" onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> Add</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-5541DA97FF28",
+   "desc": "input at line 138",
+   "then": "                {byCategory.get(cat.value)!.map((it) => (\n                  <li key={it.id} className=\"group flex items-center gap-2 text-sm\">\n                    <input type=\"checkbox\" checked={it.packed} onChange={() => toggle(it)} className=\"h-4 w-4 rounded border-border\" />\n                    <span className={it.packed ? 'flex-1 text-muted line-through' : 'flex-1'}>{it.name}{it.quantity > 1 ? ` \u00d7${it.quantity}` : ''}</span>\n                    {it.ai_suggested && <Sparkles className=\"h-3 w-3 text-brand-text/60\" />}\n                    <button onClick={() => remove(it.id)} className=\"hidden text-muted hover:text-danger group-hover:block\"><Trash2 className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-A2E321186407",
+   "desc": "button at line 141",
+   "then": "                    <span className={it.packed ? 'flex-1 text-muted line-through' : 'flex-1'}>{it.name}{it.quantity > 1 ? ` \u00d7${it.quantity}` : ''}</span>\n                    {it.ai_suggested && <Sparkles className=\"h-3 w-3 text-brand-text/60\" />}\n                    <button onClick={() => remove(it.id)} className=\"hidden text-muted hover:text-danger group-hover:block\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </li>\n                ))}\n              </ul>"
+  },
+  {
+   "id": "CONTROL-57D35557232E",
+   "desc": "Modal at line 151",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('tripPacking.addPackingItem')}>\n          <form onSubmit={add} className=\"space-y-3\">\n            <Field label={tr('tripPacking.item')} required>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-CF072B1DDA15",
+   "desc": "form at line 152",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={tr('tripPacking.addPackingItem')}>\n          <form onSubmit={add} className=\"space-y-3\">\n            <Field label={tr('tripPacking.item')} required>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('tripPacking.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as VacPackCategory })}>{PACK_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-281D57454725",
+   "desc": "Input at line 153",
+   "then": "        <Modal open onClose={() => setForm(null)} title={tr('tripPacking.addPackingItem')}>\n          <form onSubmit={add} className=\"space-y-3\">\n            <Field label={tr('tripPacking.item')} required>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('tripPacking.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as VacPackCategory })}>{PACK_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select>}</Field>\n              <Field label={tr('tripPacking.quantity')}>{(id) => <Input id={id} type=\"number\" min=\"1\" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-91F6F870C96A",
+   "desc": "Select at line 155",
+   "then": "            <Field label={tr('tripPacking.item')} required>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('tripPacking.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as VacPackCategory })}>{PACK_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select>}</Field>\n              <Field label={tr('tripPacking.quantity')}>{(id) => <Input id={id} type=\"number\" min=\"1\" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />}</Field>\n            </div>\n            <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-5FC5FE256968",
+   "desc": "Input at line 156",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={tr('tripPacking.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as VacPackCategory })}>{PACK_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select>}</Field>\n              <Field label={tr('tripPacking.quantity')}>{(id) => <Input id={id} type=\"number\" min=\"1\" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />}</Field>\n            </div>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{tr('tripPacking.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-B2061B3EDF4F",
+   "desc": "Button at line 159",
+   "then": "            </div>\n            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{tr('tripPacking.cancel')}</Button>\n              <Button type=\"submit\">Add</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-C4D93D403E23",
+   "desc": "Button at line 160",
+   "then": "            <div className=\"flex justify-end gap-2 pt-1\">\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setForm(null)}>{tr('tripPacking.cancel')}</Button>\n              <Button type=\"submit\">Add</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

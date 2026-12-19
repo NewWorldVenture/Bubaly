@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/vacations/shared.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F5B3DA543E4F",
+    "file": "components/vacations/shared.tsx",
+    "control": "Select at line 185",
+    "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+    "defect": "Option select (optional 'Type' saved as 'flight', options listed with the blank '\u2014'). Defect: a REQUIRED select gets no blank option, so a new form shows its first option while holding '' (see defects)."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-budget.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FDDEED32EF7A",
+    "file": "components/vacations/trip-budget.tsx",
+    "control": "Input at line 92",
+    "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+    "defect": "Input now at line 106 (aria-label Planned, type number). Enter save, blur save (insert path), failure and RLS zero-row paths all covered and pass. Defect: Enter then leaving the field before the reply saves twice (duplicate insert -> 23505 error toast after the success toast); opening and leaving without a change writes a row and toasts 'Budget updated'."
+   },
+   {
+    "id": "CONTROL-1903EC17A380",
+    "file": "components/vacations/trip-budget.tsx",
+    "control": "button at line 95",
+    "test": "tests/a-trips-budget-tab-sets-a-planned-amount-per-category-against-what-was-spent.test.ts",
+    "defect": "Button now at line 109; opens the field with the current plan ('500', or empty when none). Minor a11y defect: its accessible name is only '$120 / $500 \u270e' - it names neither the category nor the action, so the nine buttons are indistinguishable to a screen reader. Not fixed (minor a11y)."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-concierge.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F38E3FA2CD01",
+    "file": "components/vacations/trip-concierge.tsx",
+    "control": "button at line 86",
+    "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+    "defect": "Drives the 2nd of 4 prompts; asserts the request body, both bubbles on screen, prompts gone, and the follow-up continuing the returned conversationId. Defect: a prompt (or typed question) sent while the history read is still in flight goes out with conversationId null, starting a second conversation, and the landing history then overwrites the screen. The 4 prompts are also hard-coded English (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-544A09EB5DEF",
+    "file": "components/vacations/trip-concierge.tsx",
+    "control": "form at line 102",
+    "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+    "defect": "Also 'a refused or failed question is reported and taken off the screen' and 'a failed history read shows an alert and the form refuses to start a second conversation'. Defect: on a refused (non-2xx) or failed (network) send the typed question is removed from the screen AND the box was already cleared, so the user's text is lost and must be retyped. 'Thinking\u2026' and the 'Failed' toast fallback are hard-coded English (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-32E5E399ECFF",
+    "file": "components/vacations/trip-concierge.tsx",
+    "control": "input at line 103",
+    "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+    "defect": "Located by its placeholder (it has no name, no <label> and no aria-label); typed a non-default question and asserted it is the exact message sent and shown. Minor a11y defect: its only accessible name is the placeholder 'Ask your concierge\u2026', which disappears once typing starts (not fixed: minor a11y)."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-confirmation-import.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-16B48FF983E8",
+    "file": "components/vacations/trip-confirmation-import.tsx",
+    "control": "form at line 239",
+    "test": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+    "defect": "Submit is driven and the preview request, review, 403, mismatched answer, network failure and offset validation are asserted. Defects: raw validator text shown for blank inputs, and a refused re-preview leaves the old review saveable."
+   },
+   {
+    "id": "CONTROL-8F085F86AD2C",
+    "file": "components/vacations/trip-confirmation-import.tsx",
+    "control": "Button at line 256",
+    "test": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+    "defect": "Click fills the six fields and lists warnings; asserted. Defect: with an empty text box it shows the raw validator message \"Too small: expected string to have >=1 characters\"."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-documents.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3AE7F6A37F15",
+    "file": "components/vacations/trip-documents.tsx",
+    "control": "a at line 50",
+    "test": "tests/the-trip-documents-tab-lists-a-familys-travel-documents-and-opens-each-stored-file.test.ts",
+    "defect": "The Open file anchor (now href={safeWebLink(d.file_url) ?? undefined}) is covered for a valid https file: href, target=_blank, rel noopener noreferrer, accessible name, absent for a document with no file. Defect: when file_url is not a safe web link (e.g. 'drive.example.com/x.pdf' or 'javascript:...'), the anchor still renders with no href, so the user sees an 'Open file' link that does nothing and the stored link text is hidden."
+   }
+  ]
+ }
+]

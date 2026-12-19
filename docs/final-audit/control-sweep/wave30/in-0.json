@@ -1,0 +1,10 @@
+{
+ "file": "components/outcomes/related-outcomes.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-814CF6C49B02",
+   "desc": "Link at line 12",
+   "then": "  return <section className=\"mb-4 flex flex-wrap items-center gap-2 px-1\" aria-label={t('outcomeDiscovery.related')}>\n    <span className=\"text-xs font-medium text-muted\">{t('outcomeDiscovery.related')}</span>\n    {outcomes.map((outcome) => <Link key={outcome.id} href={outcomePath(outcome.id)} className=\"inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm hover:border-brand/50\">\n      {t(outcome.titleKey)}<ArrowRight className=\"h-3.5 w-3.5\" />\n    </Link>)}\n  </section>;"
+  }
+ ]
+}

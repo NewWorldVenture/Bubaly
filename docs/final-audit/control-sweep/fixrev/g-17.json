@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/family/driving-safety-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5B50BEA2E98C",
+    "file": "components/family/driving-safety-view.tsx",
+    "control": "button at line 82",
+    "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Decline, database error, success and a delete that removed nothing are all driven and asserted on the database and toasts; manager-only rendering is asserted in the teen test. Defect: the deleted trip stays on screen (no re-read; driving_trips is not in the realtime publication). Also asks through window.confirm, not the app's confirm dialog."
+   },
+   {
+    "id": "CONTROL-656BAE652879",
+    "file": "components/family/driving-safety-view.tsx",
+    "control": "form at line 130",
+    "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Every field typed with a non-default value, the inserted row asserted column by column, toast and close asserted. Defect: the new trip does not appear in the list or the summary after saving (no re-read; table not published)."
+   },
+   {
+    "id": "CONTROL-F6615A1EB7E2",
+    "file": "components/family/driving-safety-view.tsx",
+    "control": "Select at line 132",
+    "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Located by label; the field is controlled and has no name attribute. Options and saved member_id asserted. Defect: for a reader who sees only their own trips (teen, child) the default is nobody, so their trip saves, toasts \"Trip logged\" and can never be shown to them."
+   },
+   {
+    "id": "CONTROL-D03F8399D21E",
+    "file": "components/family/driving-safety-view.tsx",
+    "control": "Input at line 133",
+    "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Located by label (no name attribute; type datetime-local). Typed value saved as the family-zone instant. Defects: an emptied box makes submit throw (RangeError) with the button left busy and no message; and the list prints the saved time on the device clock, not the family clock the box was typed on."
+   },
+   {
+    "id": "CONTROL-AF08DC67D699",
+    "file": "components/family/driving-safety-view.tsx",
+    "control": "Input at line 137",
+    "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+    "defect": "Located by label (no name attribute); 12.6 saved. Defect: no minimum, so a negative distance is saved and lowers the Miles total (same for the other four number boxes)."
+   }
+  ]
+ },
+ {
+  "file": "components/family/invite-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AFAE79933BC3",
+    "file": "components/family/invite-form.tsx",
+    "control": "button at line 129",
+    "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+    "defect": "Tiles work (aria-pressed, role box value, described-by note, invite role). Defect: the Another parent or adult tile's note says the invitee gets 'the same authority as you', but only a parent (admin) can open the invite form, and an adult is not an admin."
+   }
+  ]
+ },
+ {
+  "file": "components/family/quick-add.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1E19A9892C53",
+    "file": "components/family/quick-add.tsx",
+    "control": "form at line 93",
+    "test": "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts",
+    "defect": "Form (line 93) submits through a function `action`; React 19 resets every uncontrolled field of such a form on submit (startHostTransition -> requestFormReset), so a refused save shows the error over an emptied form. Success/error paths are covered; also a server action that rejects (offline) escapes the transition to the route error page."
+   }
+  ]
+ }
+]

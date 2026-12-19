@@ -1,0 +1,15 @@
+{
+ "file": "components/app/sidebar-account.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A4B5DE1098C8",
+   "desc": "Link at line 47",
+   "then": "        </span>\n\n        <Link\n          href=\"/dashboard/profile\"\n          className=\"mt-3 flex w-full items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-elevated\"\n        >"
+  },
+  {
+   "id": "CONTROL-A94ACC20854E",
+   "desc": "ThemeSwitch at line 55",
+   "then": "      </div>\n\n      <ThemeSwitch />\n    </div>\n  );\n}"
+  }
+ ]
+}

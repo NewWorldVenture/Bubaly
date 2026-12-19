@@ -1,0 +1,84 @@
+{
+ "file": "components/modules/planning-module.tsx",
+ "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C55AE2C9F785",
+   "status": "defect",
+   "it": "CONTROL-C55AE2C9F785 the header Generate plans button asks the assistant to look ahead, shows it is working, and announces what it prepared",
+   "note": "Header PageHeader action (now line 116). Drives the click; asserts action called with no args, busy label + disabled while pending, success toast. Defects: the new plans never reach the screen (prep_plans/prep_plan_steps are not in the realtime publication and generate does not re-read), and a rejected action leaves the button stuck on 'Looking ahead…' with no error. Label text 'Generate plans'/'Looking ahead…' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-C0852EFEC06A",
+   "status": "covered",
+   "it": "CONTROL-C0852EFEC06A Try again on the load error re-reads plans and steps and shows the list",
+   "note": "ErrorState onRetry (now line 122); clicking Try again re-reads both tables and the list replaces the alert."
+  },
+  {
+   "id": "CONTROL-3BB5912E2423",
+   "status": "defect",
+   "it": "CONTROL-3BB5912E2423 the empty-state Generate plans button runs the same generation and shows it is working",
+   "note": "Empty-state button (now line 128). Same generate handler and same defects as the header button: after a success toast the empty state stays on screen until reload; a rejected action leaves it stuck."
+  },
+  {
+   "id": "CONTROL-4B5D1B113D5A",
+   "status": "defect",
+   "it": "CONTROL-4B5D1B113D5A the dismiss button marks that plan dismissed and says so",
+   "note": "Dismiss X button (now line 152), named by planning.dismissPlan. Write and toast asserted. Defects: dismisses on one tap with no confirmation (a dismissed plan is never regenerated and has no undo), and the dismissed plan stays on screen after 'Plan dismissed'."
+  },
+  {
+   "id": "CONTROL-6B618FEA71D1",
+   "status": "defect",
+   "it": "CONTROL-6B618FEA71D1 a step’s checkbox is named for what it does and flips the step done or not done",
+   "note": "Step checkbox (now line 159), aria-label now translated (uiText.markDone / markNotDone). Writes asserted both directions. Defect: the screen does not update after a successful toggle (checkbox, strike-through and 'n/m done' stay stale until reload)."
+  },
+  {
+   "id": "CONTROL-7409702763E4",
+   "status": "covered",
+   "it": "CONTROL-7409702763E4 a step’s link opens its in-app page, and a link that leaves the app goes nowhere",
+   "note": "Step anchor (now line 166), href passes through inAppHref: an in-app path is kept, an external URL becomes '#'; a done step is struck through."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Ticking a prep-plan step off does not change the screen",
+   "evidence": "toggleStep updates prep_plan_steps but never re-reads; prep_plan_steps is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so the hook opens no channel and the checkbox, strike-through and 'n/m done' count stay stale until reload."
+  },
+  {
+   "summary": "Dismissing a plan says 'Plan dismissed' but the plan stays on screen, and it is dismissed on one tap with no confirmation",
+   "evidence": "dismiss() updates prep_plans.status to 'dismissed' with no useConfirm and no re-read; prep_plans is not in the realtime publication. A dismissed plan is not regenerated (tests/a-dismissed-plan-stays-dismissed-when-plans-are-regenerated.test.ts) and the page has no undo."
+  },
+  {
+   "summary": "Generated plans never appear until reload",
+   "evidence": "generate() toasts '{count} prep plans ready' but never refreshes the two queries; neither table is published, so the empty state (or old list) stays."
+  },
+  {
+   "summary": "A failed generate request leaves the button stuck on 'Looking ahead…' with no error",
+   "evidence": "generate() has no try/finally: if generatePrepPlansAction rejects (network drop, server action failure), setGenerating(false) never runs and no toast is shown; both Generate buttons stay disabled until reload."
+  },
+  {
+   "summary": "Hard-coded English on the page",
+   "evidence": "'Generate plans', 'Looking ahead…', 'today', 'in N days', 'N days ago', '· n/m done' and 'by MM-DD' bypass t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Ticking a prep-plan step off now updates the checkbox, strike-through and done count at once (re-reads prep_plan_steps after a saved toggle)",
+   "commit": "1ed4d9974"
+  },
+  {
+   "summary": "Dismissing a plan now asks first (translated question, 7 catalogues) and takes the plan off the page after the write",
+   "commit": "1ed4d9974"
+  },
+  {
+   "summary": "Generated plans now appear without a reload (re-reads both tables after a successful generate)",
+   "commit": "1ed4d9974"
+  },
+  {
+   "summary": "A rejected generate request now re-enables the Generate buttons and shows 'Could not generate plans'",
+   "commit": "1ed4d9974"
+  }
+ ]
+}

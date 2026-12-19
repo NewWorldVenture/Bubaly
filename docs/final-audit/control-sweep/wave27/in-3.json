@@ -1,0 +1,15 @@
+{
+ "file": "components/marketplace/alert-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-ACB84FF39899",
+   "desc": "button at line 24",
+   "then": "    <div className=\"flex items-center gap-1\">\n      {newCount > 0 && (\n        <button\n          type=\"button\" disabled={pending} onClick={() => run(() => markSearchSeenAction(id))}\n          className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted transition hover:text-fg\"\n        >"
+  },
+  {
+   "id": "CONTROL-C7E800EC43A0",
+   "desc": "button at line 31",
+   "then": "        </button>\n      )}\n      <button\n        type=\"button\" disabled={pending} onClick={() => run(() => deleteSavedSearchAction(id))}\n        aria-label={t('alertActions.deleteAlert')}\n        className=\"rounded-lg border border-border p-1.5 text-muted transition hover:text-rose-500\""
+  }
+ ]
+}

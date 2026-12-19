@@ -1,0 +1,32 @@
+{
+ "CONTROL-6AF405BB1374": {
+  "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+  "status": "defect",
+  "note": "Covered (line 38 now): pre-opens tab in gesture, calls adminGetDocumentUrlAction(documentId, storagePath), both buttons disabled while pending, tab navigated to signed URL; refusal closes tab and toasts the server reason; blocked pre-open falls back to same-tab. Defect: an action that throws leaves busy set (both row buttons disabled forever), leaves the blank tab open, and shows no error."
+ },
+ "CONTROL-B86173766E1C": {
+  "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative ExternalLink icon inside the View button; the button carries the accessible name."
+ },
+ "CONTROL-4ECB82ADE868": {
+  "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+  "status": "defect",
+  "note": "Covered (line 41 now): translated confirm asked first, adminDeleteDocumentAction(documentId, storagePath), both buttons disabled while pending, 'Document deleted' toast and router.refresh (server-rendered table); No cancels; refusal toasts reason without refresh. Defect: an action that throws leaves both row buttons disabled forever with no error shown."
+ },
+ "CONTROL-D85CAAC0666C": {
+  "test": "tests/the-connections-hub-lists-a-familys-calendar-services-and-lets-a-member-disconnect-one-or-open-its-secure-setup.test.ts",
+  "status": "defect",
+  "note": "Now at line 107. Confirm, family-scoped delete, failure and zero-row toasts all correct; but after a successful disconnect the card keeps showing Connected with a Disconnect button (family_connections is not in the realtime publication and the handler never refreshes)."
+ },
+ "CONTROL-EB39FA1737BA": {
+  "test": "tests/the-ai-page-demo-rotates-through-sample-prompts-and-shows-the-one-a-visitor-picks.test.ts",
+  "status": "defect",
+  "note": "Prompt button (current line 114): type=button, accessible name is the translated prompt, aria-pressed and the chat panel follow the pressed prompt (covered). Defect: the click itself does not pause the rotation, contrary to the component's own contract, so a click that arrives without a hover or focus (voice control, switch access, a scripted click) is replaced by the next prompt within 4.2s."
+ },
+ "CONTROL-14665134142E": {
+  "test": "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts",
+  "status": "defect",
+  "note": "Links render with correct labels and hrefs, but are keyed by href alone; Bedtime's 'Routines' and 'Tomorrow's plan' both point to /dashboard/calendar, giving duplicate sibling React keys."
+ }
+}

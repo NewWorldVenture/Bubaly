@@ -1,0 +1,13 @@
+{
+  "CONTROL-088E043C962A": {"verdict": "sound", "reason": "Clicks the real Leave a review button's own onClick and asserts the radiogroup with five stars and Post review appear while the opener disappears, which would fail if setOpen(true) were broken."},
+  "CONTROL-7213263C6048": {"verdict": "sound", "reason": "Clicks the 2 stars radio, asserts aria-checked moves from 5 alone to 2 alone, and asserts leaveReviewAction receives rating 2, covering both the visible state and the submitted value."},
+  "CONTROL-423322AF9B4C": {"verdict": "sound", "reason": "Types through the textarea's own onChange, asserts the controlled value re-renders with the text, and asserts the exact text reaches leaveReviewAction."},
+  "CONTROL-83C5307BAC2D": {"verdict": "sound", "reason": "Drives Post review through the component's submit handler for both a refusal (error toast, comment kept, no thanks) and a success (exact payload, success toast, thanks line replacing the form), which is the correct behaviour."},
+  "CONTROL-14737C07A98C": {"verdict": "sound", "reason": "Clicks the form's Cancel, asserts no review is posted, the radiogroup is gone and Leave a review is back, which would fail if setOpen(false) were removed."},
+  "CONTROL-A9ADAF987910": {"verdict": "sound", "reason": "Finds the input by its Store name label, asserts required, placeholder and the saved value, then types through its onChange and asserts the re-rendered value and the upsert payload's name."},
+  "CONTROL-BB1F2E66D644": {"verdict": "sound", "reason": "Asserts the Emoji input's maxLength 4, placeholder and empty start, then types an emoji and asserts it is kept and sent as emoji in the upsert payload."},
+  "CONTROL-9A4DB39DCD3E": {"verdict": "sound", "reason": "Asserts the Tagline input shows the saved tagline, types a new one through onChange, and asserts the re-rendered value and the exact upsert payload."},
+  "CONTROL-F1FD0D530F6B": {"verdict": "sound", "reason": "Asserts About is a 3-row textarea showing the saved description, types multi-line text and asserts it is kept and sent as description in the upsert payload."},
+  "CONTROL-29AB98995048": {"verdict": "sound", "reason": "Renders the real PrimaryLink with real next/link for two different callers and asserts a single anchor carrying the caller's href and the given words as its name, so a hard-coded or broken href would fail."},
+  "CONTROL-1635AA31759E": {"verdict": "sound", "reason": "Renders the real WatchDemoLink, asserts href #a-day and a name made only of its words with an untitled svg, and confirms the real DayWithBubaly section carries id a-day so the jump lands."}
+}

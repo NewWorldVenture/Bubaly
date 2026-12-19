@@ -1,0 +1,35 @@
+{
+ "file": "components/marketplace/store-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DE77AC9191DE",
+   "desc": "form at line 31",
+   "then": "\n  return (\n    <form onSubmit={submit} className=\"space-y-3 rounded-2xl border border-border bg-surface/60 p-4\">\n      <div className=\"flex items-center gap-2\">\n        <Building2 className=\"h-4 w-4 text-brand-text\" />\n        <h2 className=\"text-sm font-semibold\">{initial ? 'Your store' : 'Open your store'}</h2>"
+  },
+  {
+   "id": "CONTROL-A9ADAF987910",
+   "desc": "Input at line 38",
+   "then": "      <div className=\"grid gap-3 sm:grid-cols-[1fr_120px]\">\n        <Field label={t('store.storeName')} required>\n          {(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('storeForm.eGBabyGearCo')} required />}\n        </Field>\n        <Field label={t('store.emoji')}>\n          {(id) => <Input id={id} value={form.emoji} onChange={(e) => setForm({ ...form, emoji: e.target.value })} placeholder=\"\ud83e\uddf8\" maxLength={4} />}"
+  },
+  {
+   "id": "CONTROL-BB1F2E66D644",
+   "desc": "Input at line 41",
+   "then": "        </Field>\n        <Field label={t('store.emoji')}>\n          {(id) => <Input id={id} value={form.emoji} onChange={(e) => setForm({ ...form, emoji: e.target.value })} placeholder=\"\ud83e\uddf8\" maxLength={4} />}\n        </Field>\n      </div>\n      <Field label={t('store.tagline')}>"
+  },
+  {
+   "id": "CONTROL-9A4DB39DCD3E",
+   "desc": "Input at line 45",
+   "then": "      </div>\n      <Field label={t('store.tagline')}>\n        {(id) => <Input id={id} value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} placeholder={t('storeForm.qualityHandMeDownsPriced')} />}\n      </Field>\n      <Field label={t('store.about')}>\n        {(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} placeholder={t('storeForm.whatDoYouList')} />}"
+  },
+  {
+   "id": "CONTROL-F1FD0D530F6B",
+   "desc": "Textarea at line 48",
+   "then": "      </Field>\n      <Field label={t('store.about')}>\n        {(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} placeholder={t('storeForm.whatDoYouList')} />}\n      </Field>\n      <Button type=\"submit\" disabled={pending || !form.name.trim()}>\n        {initial ? 'Save changes' : 'Create store'}"
+  },
+  {
+   "id": "CONTROL-E8F9BD455655",
+   "desc": "Button at line 50",
+   "then": "        {(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} placeholder={t('storeForm.whatDoYouList')} />}\n      </Field>\n      <Button type=\"submit\" disabled={pending || !form.name.trim()}>\n        {initial ? 'Save changes' : 'Create store'}\n      </Button>\n    </form>"
+  }
+ ]
+}

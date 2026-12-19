@@ -1,0 +1,39 @@
+[
+ {
+  "component": "app/(app)/error.tsx",
+  "test": "tests/the-in-app-error-card-keeps-the-app-shell-and-offers-a-retry-and-a-way-home.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-23B8E5FA8D76",
+    "it": "CONTROL-23B8E5FA8D76 the Try again button is named and calls the boundary reset once",
+    "note": "Sole button, accessible name 'Try again', type=button, enabled; click calls reset exactly once."
+   },
+   {
+    "id": "CONTROL-81B87A7069F7",
+    "it": "CONTROL-81B87A7069F7 the Go home link is one named link to the dashboard route",
+    "note": "Sole link, accessible name 'Go home', href /dashboard (route exists), no nested button."
+   }
+  ]
+ },
+ {
+  "component": "mobile/src/components/Button.tsx",
+  "test": "tests/the-phone-button-presses-once-shows-a-spinner-while-busy-and-refuses-presses-when-disabled.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-116C78EC6138",
+    "it": "presses once and reports itself to a screen reader as an enabled button named by its title",
+    "note": "Pressable still at the same place. Also driven by the disabled, loading, pressed-style, variant and accessibilityLabel its. Rendered with the real Button and AppText on real design tokens; only react-native hosts and useTheme mocked. Minor a11y defect recorded (name lost while loading), not fixed per wave rules."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/tier-features/tier-features-client.tsx",
+  "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+  "controls": []
+ },
+ {
+  "component": "mobile/src/components/Field.tsx",
+  "test": "tests/the-phone-text-field-names-itself-by-its-label-passes-typing-through-and-shows-its-error.test.ts",
+  "controls": []
+ }
+]

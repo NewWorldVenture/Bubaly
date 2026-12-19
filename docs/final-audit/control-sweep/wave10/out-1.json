@@ -1,0 +1,124 @@
+{
+  "file": "components/marketplace/handoff-panel.tsx",
+  "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+  "tests_passed": 20,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-A3C99D1B1774",
+      "status": "covered",
+      "it": "CONTROL-A3C99D1B1774 the Arrange pickup button opens the propose form, also after a cancelled pickup",
+      "note": "Located by name, clicked, propose form shown; also for a cancelled pickup."
+    },
+    {
+      "id": "CONTROL-2966B6815AFA",
+      "status": "covered",
+      "it": "CONTROL-2966B6815AFA CONTROL-668E3CB72F3E the Propose pickup button sends the defaults (first slot, first safe spot), toasts, refreshes and closes the form",
+      "note": "ProposeForm onSubmit wiring: proposeHandoffAction called with orderId + form defaults, success toast, router.refresh, form closes, refreshed props show 'Pickup proposed'. onCancel covered by CONTROL-60D7052A445D."
+    },
+    {
+      "id": "CONTROL-0FD9A7962EA4",
+      "status": "covered",
+      "it": "CONTROL-0FD9A7962EA4 Confirm pickup is offered to the other party only and confirms the time and place shown",
+      "note": "Hidden from the proposer; confirmHandoffAction('order-1', {meetAt, locationLabel}); success toast + refresh; refusal path in a second it."
+    },
+    {
+      "id": "CONTROL-E50A62CF176E",
+      "status": "covered",
+      "it": "CONTROL-E50A62CF176E Reschedule reopens the propose form and its proposal goes to the same order",
+      "note": "Reschedule button (proposed state)."
+    },
+    {
+      "id": "CONTROL-E25A4F6540D6",
+      "status": "defect",
+      "it": "CONTROL-E25A4F6540D6 Cancel calls off the proposed pickup and says so; a refusal is shown",
+      "note": "Cancel works (action, toast, refresh, error) but cancels on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-0EF3221261D2",
+      "status": "covered",
+      "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+      "note": "CompleteForm now gated by canEnterHandoffCode (proposer only) and labelled per loan; loan variant in 'on a rent or borrow the code button says Confirm pickup and starts the loan'."
+    },
+    {
+      "id": "CONTROL-1BB239EFC340",
+      "status": "defect",
+      "it": "CONTROL-1BB239EFC340 Cancel pickup calls off a confirmed pickup and says so",
+      "note": "Works, but cancels a confirmed pickup (voids the hand-off code, removes the calendar event) on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-C27D0549028C",
+      "status": "covered",
+      "it": "CONTROL-C27D0549028C a meet-time chip picks that slot, is shown selected, and is what gets proposed",
+      "note": "Non-default slot clicked; selected style moves; its ISO is proposed."
+    },
+    {
+      "id": "CONTROL-19E43CD850B0",
+      "status": "covered",
+      "it": "CONTROL-19E43CD850B0 the When date-and-time field overrides the chips, and a chip clicked after clears it",
+      "note": "Located by aria-label 'When' (type datetime-local); typed value proposed as that local wall-clock time in all three zones."
+    },
+    {
+      "id": "CONTROL-F288E6FA5CCE",
+      "status": "covered",
+      "it": "CONTROL-F288E6FA5CCE a safe-spot chip carries its hint and proposes that public spot",
+      "note": ""
+    },
+    {
+      "id": "CONTROL-F2A0FB3EE4AA",
+      "status": "covered",
+      "it": "CONTROL-F2A0FB3EE4AA the typed place is proposed trimmed as an \"other\" spot, and a chip clicked after replaces it",
+      "note": "Located by placeholder (it has no label or name)."
+    },
+    {
+      "id": "CONTROL-5A3F8305CD23",
+      "status": "covered",
+      "it": "CONTROL-5A3F8305CD23 the note field sends what was typed with the proposal",
+      "note": "Located by placeholder (it has no label or name)."
+    },
+    {
+      "id": "CONTROL-668E3CB72F3E",
+      "status": "covered",
+      "it": "CONTROL-2966B6815AFA CONTROL-668E3CB72F3E the Propose pickup button sends the defaults (first slot, first safe spot), toasts, refreshes and closes the form",
+      "note": "Not a form submit: an onClick button, no <form> exists. Refusal path in 'CONTROL-668E3CB72F3E a refused proposal shows the server’s error and keeps the form open'. Pending is not observable in the harness (useTransition is synchronous); disabled=false asserted."
+    },
+    {
+      "id": "CONTROL-60D7052A445D",
+      "status": "covered",
+      "it": "CONTROL-60D7052A445D the form’s Cancel closes it without proposing anything",
+      "note": ""
+    },
+    {
+      "id": "CONTROL-BF0F8C1C4163",
+      "status": "covered",
+      "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+      "note": "Located by placeholder (no label); typed code sent verbatim."
+    },
+    {
+      "id": "CONTROL-1BE8421BFB67",
+      "status": "covered",
+      "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+      "note": "Empty-code and wrong-code paths in 'CONTROL-1BE8421BFB67 Complete with no code asks for it and sends nothing; a wrong code shows the server’s error'."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Cancel (proposed pickup) and Cancel pickup (confirmed pickup) call cancelHandoffAction on one tap with no confirmation; on a confirmed pickup that voids the hand-off code and removes the calendar event.",
+      "evidence": "components/marketplace/handoff-panel.tsx cancel(): start(async () => { const res = await cancelHandoffAction(orderId); ... }) with no useConfirm."
+    },
+    {
+      "summary": "Hard-coded English on the panel: 'the seller'/'the buyer' spliced into 'Waiting for … to confirm', status labels, the meet summary ('At …', 'a spot to be decided'), the safe-spot names/hints and the meet-time chip labels.",
+      "evidence": "handoff-panel.tsx `const other = viewerRole === 'buyer' ? 'the seller' : 'the buyer'`; lib/marketplace/handoff.ts statusLabel, meetSummary, SAFE_SPOTS, suggestedMeetTimes labels. Not fixed (hard-coded English)."
+    },
+    {
+      "summary": "The typed-place, note and hand-off-code inputs have no accessible label (placeholder only).",
+      "evidence": "handoff-panel.tsx inputs with placeholder={tr('handoff.orTypeASpecificPlace')}, tr('handoff.noteOptionalEGIllBe'), tr('handoff.enterCodeToComplete') and no aria-label/label. Not fixed (minor a11y)."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Cancel (proposed) and Cancel pickup (confirmed) now ask first through useConfirm with translated text (handoff.cancelThisPickup / cancelPickupBody / keepPickup in all 7 catalogues); declining sends nothing.",
+      "commit": "238453344f6ea4c80d87b009ffe091100b2347eb"
+    }
+  ]
+}

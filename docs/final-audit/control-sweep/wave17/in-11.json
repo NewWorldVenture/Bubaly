@@ -1,0 +1,35 @@
+{
+ "file": "components/marketplace/alert-composer.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7CC019B173A5",
+   "desc": "form at line 37",
+   "then": "\n  return (\n    <form onSubmit={submit} className=\"rounded-2xl border border-border bg-surface/40 p-4\">\n      <div className=\"grid gap-3 sm:grid-cols-2 lg:grid-cols-4\">\n        <Field label={t('alertComposer.keyword')}>{(id) => <Input id={id} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('alertComposer.balanceBike')} />}</Field>\n        <Field label={t('alertComposer.type')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-C868C09FF8AC",
+   "desc": "Input at line 39",
+   "then": "    <form onSubmit={submit} className=\"rounded-2xl border border-border bg-surface/40 p-4\">\n      <div className=\"grid gap-3 sm:grid-cols-2 lg:grid-cols-4\">\n        <Field label={t('alertComposer.keyword')}>{(id) => <Input id={id} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('alertComposer.balanceBike')} />}</Field>\n        <Field label={t('alertComposer.type')}>{(id) => (\n          <Select id={id} value={kind} onChange={(e) => setKind(e.target.value)}>\n            <option value=\"\">{t('alertComposer.anyType')}</option>"
+  },
+  {
+   "id": "CONTROL-DE5C187E6D8B",
+   "desc": "Select at line 41",
+   "then": "        <Field label={t('alertComposer.keyword')}>{(id) => <Input id={id} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('alertComposer.balanceBike')} />}</Field>\n        <Field label={t('alertComposer.type')}>{(id) => (\n          <Select id={id} value={kind} onChange={(e) => setKind(e.target.value)}>\n            <option value=\"\">{t('alertComposer.anyType')}</option>\n            {KIND_ORDER.map((k) => <option key={k} value={k}>{KIND_LABELS[k as ListingKind]}</option>)}\n          </Select>"
+  },
+  {
+   "id": "CONTROL-17C33A1E5B92",
+   "desc": "Select at line 47",
+   "then": "        )}</Field>\n        <Field label={t('alertComposer.category')}>{(id) => (\n          <Select id={id} value={category} onChange={(e) => setCategory(e.target.value)}>\n            <option value=\"\">{t('alertComposer.anyCategory')}</option>\n            {(Object.keys(CATEGORY_LABELS) as ListingCategory[]).map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}\n          </Select>"
+  },
+  {
+   "id": "CONTROL-AB1122AFDF30",
+   "desc": "Input at line 52",
+   "then": "          </Select>\n        )}</Field>\n        <Field label={t('alertComposer.maxPrice')}>{(id) => <Input id={id} type=\"number\" min=\"0\" step=\"1\" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder=\"any\" />}</Field>\n      </div>\n      <div className=\"mt-3 flex justify-end\">\n        <Button type=\"submit\" disabled={pending} loading={pending}><BellPlus className=\"h-4 w-4\" /> {t('alertComposer.createAlert')}</Button>"
+  },
+  {
+   "id": "CONTROL-4219F9A067E2",
+   "desc": "Button at line 55",
+   "then": "      </div>\n      <div className=\"mt-3 flex justify-end\">\n        <Button type=\"submit\" disabled={pending} loading={pending}><BellPlus className=\"h-4 w-4\" /> {t('alertComposer.createAlert')}</Button>\n      </div>\n    </form>\n  );"
+  }
+ ]
+}

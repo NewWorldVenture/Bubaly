@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/vacations/trip-tabs.tsx",
+  "test": "tests/a-trips-tab-row-links-to-each-section-of-the-trip-and-marks-the-open-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CCE94DAF113A",
+    "it": "CONTROL-CCE94DAF113A each section tab is one named link to that section of this trip, and the open section is the only one highlighted",
+    "note": "The Link still exists, rendered once per tab in TABS.map. Tested: all 12 tabs in order, each with its accessible name, its href for this trip and a page.tsx at that route. Only the open tab carries the brand colours, the highlight moves when the pathname changes, another trip's pathname highlights nothing, and the hrefs follow the tripId prop. Two other its also drive it. Labels are hard-coded English and the open tab has no aria-current (see defects); neither is asserted either way."
+   }
+  ]
+ },
+ {
+  "component": "components/social/admin-subnav.tsx",
+  "test": "tests/the-admin-social-subnav-links-the-four-social-console-pages-and-highlights-the-one-you-are-on.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-30969B32C425",
+    "it": "CONTROL-30969B32C425 each tab link is named, goes to its console page, and is the one highlighted once followed",
+    "note": "All four links (Overview, Providers, Audit, Usage) located by accessible name; href, real target page, the page mounting the strip with that route as active, and the single brand-colour highlight after following are asserted. aria-current is not asserted because the component does not set it (see defects)."
+   }
+  ]
+ }
+]

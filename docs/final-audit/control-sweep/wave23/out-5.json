@@ -1,0 +1,38 @@
+{
+ "file": "components/vacations/trip-emergency.tsx",
+ "test": "tests/a-trips-emergency-tab-sums-up-its-contacts-and-medical-detail-for-print-and-a-call.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C68171BAFE5D",
+   "status": "covered",
+   "it": "shows the read error with a retry that re-reads both lists and then shows the summary",
+   "note": "ErrorState retry (current line 62): clicking it re-reads both tables and the summary replaces the error; a second it ('keeps the error on screen when the retry fails again') covers the failing retry."
+  },
+  {
+   "id": "CONTROL-C9A504B2BD7B",
+   "status": "covered",
+   "it": "prints the page from its Print button",
+   "note": "Print button (current line 70): type=button, named 'Print', click calls window.print once."
+  },
+  {
+   "id": "CONTROL-DE6EBC2C2874",
+   "status": "covered",
+   "it": "calls a contact from the tap-to-call link on the contact's phone number",
+   "note": "tel: link (current line 80): named by the phone number, href tel:<phone>; a contact without a phone gets no link."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The emergency summary shows a contact's category as its raw stored value, e.g. '(local_emergency)' or '(doctor)', untranslated, while the contacts list below words the same value through tripLabel ('Local emergency').",
+   "evidence": "components/vacations/trip-emergency.tsx line 79: {c.category && <span ...>({c.category})</span>} versus line 118 tripLabel(t, contactFields[1].options?.find(...)?.label ?? c.category)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The emergency summary now words a contact's type through tripLabel (e.g. 'Local emergency') instead of the raw stored value 'local_emergency'.",
+   "commit": "79cdb0079"
+  }
+ ]
+}

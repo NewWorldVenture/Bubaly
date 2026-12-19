@@ -1,0 +1,15 @@
+{
+ "file": "components/home/front-door-hero.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9E53F93490F0",
+   "desc": "Link at line 43",
+   "then": "                  ))}\n                </ul>\n                <Link href=\"/dashboard/autopilot\" className=\"mt-2 inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-brand-text\">\n                  <RotateCcw className=\"h-3 w-3\" /> Review or undo{doneCount > 3 ? ` (+${doneCount - 3} more)` : ''}\n                </Link>\n              </div>"
+  },
+  {
+   "id": "CONTROL-9B8D038474A6",
+   "desc": "Link at line 60",
+   "then": "          {/* Onward to the full quiet inbox \u2014 the deeper Chief-of-Staff surface\n              (everything the staff is tracking, only-what-needs-you first). */}\n          <Link href=\"/dashboard/calm\"\n            className=\"mt-3 inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-brand-text\">{t('frontDoorHero.seeEverythingInCalm')}{' '}<ArrowRight className=\"h-3 w-3\" />\n          </Link>\n        </div>"
+  }
+ ]
+}

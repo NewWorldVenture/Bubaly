@@ -1,0 +1,92 @@
+{
+ "file": "components/marketing/consent-manager.tsx",
+ "test": "tests/the-cookie-banner-and-preference-centre-record-a-visitors-privacy-choice.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-6ED4FAE5757F",
+   "status": "covered",
+   "it": "CONTROL-6ED4FAE5757F the Cookie Policy link in the banner goes to the cookie policy page",
+   "note": "Link now at line 147; asserts accessible name, href /cookies and that the page exists."
+  },
+  {
+   "id": "CONTROL-80EB2FBE32DF",
+   "status": "covered",
+   "it": "CONTROL-80EB2FBE32DF the Privacy Policy link in the banner goes to the privacy policy page",
+   "note": "Link now at line 149; asserts name, href /privacy and the page exists."
+  },
+  {
+   "id": "CONTROL-FD01E125563B",
+   "status": "covered",
+   "it": "CONTROL-FD01E125563B Accept all in the banner records every category granted, closes the banner and keeps it closed",
+   "note": "Asserts POST /api/mkt/consent body (all true, source banner_accept_all), local cache decided, banner gone, reopened centre shows switches on, no banner after reload."
+  },
+  {
+   "id": "CONTROL-F48A3961F47A",
+   "status": "covered",
+   "it": "CONTROL-F48A3961F47A Reject non-essential in the banner records only the necessary category, closes the banner and keeps it closed",
+   "note": "Asserts POST body (only necessary, source banner_reject), banner gone, reopened centre shows Analytics off (default is on), no banner after reload."
+  },
+  {
+   "id": "CONTROL-452DC0CC7C22",
+   "status": "covered",
+   "it": "CONTROL-452DC0CC7C22 Manage preferences swaps the banner for the preference centre without recording anything",
+   "note": "Dialog appears, banner hidden, nothing posted or stored."
+  },
+  {
+   "id": "CONTROL-0D1748A7D681",
+   "status": "covered",
+   "it": "CONTROL-0D1748A7D681 CONTROL-6C705F27E360 closing the preference centre before any choice takes the dialog away and brings the banner back",
+   "note": "PreferenceCenter onClose invoked through the Modal's own onClose; second it covers the decided branch (banner stays gone)."
+  },
+  {
+   "id": "CONTROL-6C705F27E360",
+   "status": "covered",
+   "it": "CONTROL-0D1748A7D681 CONTROL-6C705F27E360 closing the preference centre before any choice takes the dialog away and brings the banner back",
+   "note": "The hand-rolled dialog div/backdrop is now the shared <Modal open onClose={onClose} title='Privacy preferences'>; asserts the dialog's accessible name and that the Modal's own onClose removes it."
+  },
+  {
+   "id": "CONTROL-7C05A84AC2FF",
+   "status": "unmapped",
+   "it": "",
+   "note": "The component's own X close button no longer exists; the close button is now rendered by the shared components/ui/modal.tsx (stubbed here). Its onClose wiring is exercised in the CONTROL-0D1748A7D681 tests."
+  },
+  {
+   "id": "CONTROL-56F143ED4CE2",
+   "status": "covered",
+   "it": "CONTROL-56F143ED4CE2 the category switches flip on click, the necessary one is locked on, and Save choices records exactly what they show",
+   "note": "role=switch buttons: necessary disabled and stays checked when clicked; Analytics and Email updates flip aria-checked; Save posts exactly the switch states; reopen shows them."
+  },
+  {
+   "id": "CONTROL-4D92877D2B51",
+   "status": "covered",
+   "it": "CONTROL-4D92877D2B51 Reject non-essential in the preference centre turns off what the switches had on and records only necessary",
+   "note": "Personalization toggled on first so the rejection is observable; source prefs_reject; dialog closes; reopen shows off."
+  },
+  {
+   "id": "CONTROL-788E8A9E6781",
+   "status": "covered",
+   "it": "CONTROL-788E8A9E6781 Accept all in the preference centre grants every category, including ones left off, and closes it",
+   "note": "Text updates off before, all true posted with source prefs_accept_all, reopen shows Text updates on."
+  },
+  {
+   "id": "CONTROL-04679FA124D4",
+   "status": "covered",
+   "it": "CONTROL-04679FA124D4 Save choices records the switches as they stand and closes the preference centre",
+   "note": "Not inside a form (plain onClick button); Personalization on posted with source prefs_save; dialog closes; reopen shows it on."
+  },
+  {
+   "id": "CONTROL-E52476240BB7",
+   "status": "covered",
+   "it": "CONTROL-E52476240BB7 Privacy choices reopens the preference centre showing the saved choice",
+   "note": "ConsentReopenLink: type=button, named 'Privacy choices', dispatches the open event to the mounted ConsentManager; a second it covers a GPC visitor (no banner, GPC notice, saving posts gpc:true)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The banner's explanatory sentence is hard-coded English in all seven locales",
+   "evidence": "components/marketing/consent-manager.tsx lines 144-148: 'We use strictly-necessary cookies to run Bubaly, plus optional first-party analytics to improve it. No ad trackers, no fingerprinting. Choose what you allow \u2014 see our' and 'and' are literal JSX text, not t() keys; no catalogue holds them (grep of lib/i18n/messages/en-US.json finds none). Pure hard-coded-English item, so not fixed in this wave."
+  }
+ ]
+}

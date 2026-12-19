@@ -1,0 +1,71 @@
+[
+ {
+  "file": "components/app/trial-paywall-gate.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-66A23A76642F",
+    "file": "components/app/trial-paywall-gate.tsx",
+    "control": "button at line 89",
+    "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+    "defect": "Line 173. Confirm, refusal toast, success toast + reload covered. Defect: a rejected closeAccountAction leaves the paywall stuck busy with no error."
+   },
+   {
+    "id": "CONTROL-E6F46978EE9E",
+    "file": "components/app/trial-paywall-gate.tsx",
+    "control": "Button at line 112",
+    "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+    "defect": "PlanRow Button (line 198). disabled/aria-busy per row covered. Defect: 'Choose'/'Starting\u2026' are hard-coded English and both rows' buttons share the accessible name 'Choose' with no plan in it."
+   }
+  ]
+ },
+ {
+  "file": "components/approvals/approval-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-915E3861FB23",
+    "file": "components/approvals/approval-card.tsx",
+    "control": "Modal at line 336",
+    "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+    "defect": "Modal's own onClose dismisses the dialog (asserted), but it keeps the typed draft: reopening Edit shows the abandoned values and Save & approve sends them."
+   },
+   {
+    "id": "CONTROL-2D4C80D5E297",
+    "file": "components/approvals/approval-card.tsx",
+    "control": "Button at line 365",
+    "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+    "defect": "Cancel closes without saving (asserted), but does not discard the draft: reopening Edit shows the cancelled values and Save & approve would send them."
+   },
+   {
+    "id": "CONTROL-D5CA3A2B2806",
+    "file": "components/approvals/approval-card.tsx",
+    "control": "Button at line 366",
+    "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+    "defect": "Works (type=submit, locked and loading while saving, no double submit), but its accessible name 'Save & approve' / 'Approving\u2026' is hard-coded English with no aria-label, so it is unnamed in a translated UI."
+   }
+  ]
+ },
+ {
+  "file": "components/assistant/context-rail.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-A19ACF27310C",
+    "file": "components/assistant/context-rail.tsx",
+    "control": "a at line 103",
+    "test": "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts",
+    "defect": "href /dashboard/activity verified and route exists; its label is hard-coded English 'All' (not translated, vague accessible name)."
+   }
+  ]
+ },
+ {
+  "file": "components/assistant/workspace.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3CC91E175C42",
+    "file": "components/assistant/workspace.tsx",
+    "control": "button at line 62",
+    "test": "tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts",
+    "defect": "Tab button (SegmentedControl, current line 62) is driven: type=button, role=tab, aria-selected/aria-controls, click calls onChange with its own pane for all three tabs, '{count} new' badge only on non-zero counts. Defect: its visible label/accessible name comes from WORKSPACE_PANES label 'Chat'/'Plan'/'Context', hard-coded English, never passed through t(); the test asserts the name is present but not that English is correct. Not fixed (pure hard-coded-English)."
+   }
+  ]
+ }
+]

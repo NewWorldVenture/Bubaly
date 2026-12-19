@@ -1,0 +1,254 @@
+{
+ "CONTROL-9C84470C4BA1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5092036B51E5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8BE35A40EF54": {
+  "verdict": "concern",
+  "reason": "The closing 'empties once it is saved' assertion is vacuous: after the save the row is completed and the textarea is unmounted, so joining zero textarea values gives '' whether or not setOutcome('') runs; typing, sending and keep-on-refusal are properly asserted."
+ },
+ "CONTROL-AFB728BE6C6A": {
+  "verdict": "concern",
+  "reason": "Shares the it whose 'empties once it is saved' assertion passes on an unmounted textarea (zero values joined to ''), so the clear-after-save behaviour is not actually checked; the label-to-control link and typing are properly asserted."
+ },
+ "CONTROL-9813855FEAC9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-52987A4E082B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-46E710473E60": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9DE477C5354C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-99F035F7682D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B714DD9FE122": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-73E7EAB36DC6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A864BF895B07": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DC1DFC22138": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-818D225E1462": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1C7E39681EA5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D7207C27C7F8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-63790188AE87": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2E3E9F3B4E0B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2BBE8846828D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2E81D49F385C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C19B1A63D666": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2C3B09CE4878": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E02A87E4EFDF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-20AFA9430859": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5A0FF0A91853": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4542E22B56A4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-54A913272619": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-21D5F5429D37": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-94D7CFB15930": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1610043F7C3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-23343BC72F0E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EDEAA2AF5D84": {
+  "verdict": "concern",
+  "reason": "Both its cover only an {ok:false} answer; createGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so the submit stays loading/disabled forever with no toast - incorrect behaviour that no test would catch."
+ },
+ "CONTROL-B82491D3164D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-236CBF4C2508": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-34AAEE98923E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C9F18BB4DE68": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9CC696FF5BDB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-85B26ACF023E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EFE718B2832": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-46A3E6AFFA62": {
+  "verdict": "concern",
+  "reason": "Both its cover only an {ok:false} answer; fundGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so Move to goal stays loading/disabled forever with no toast and the parent cannot tell whether money moved."
+ },
+ "CONTROL-F9AB61E80B94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AD0870D088BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9A1A6334B25D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FEFA5CBC296F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-377E7F10E4DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B09C9902F495": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E3A589D01503": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4AEC4CB13854": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-58634276C8C5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1A6E873D74C1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7FCF0B26990B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-74763D9DE754": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4F5A62088AE6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-93E99AD3FEEB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7099A8D2C96A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-661C6CC248D8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F440F43A463B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E4B08A42514": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AE230A1FF21C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-63C45972E510": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6CAA3D613C32": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-950B95617F4C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C3D91D399D7A": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

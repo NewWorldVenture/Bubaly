@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/admin/stripe-setup-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9D5EA5D31F54",
+    "file": "components/admin/stripe-setup-form.tsx",
+    "control": "Input at line 93",
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "defect": "current line 93; located by its label (htmlFor=id), 1.25 -> 125 cents, negative refused. Defect: the required field left blank is saved as a $0 fee (Number('') === 0)"
+   },
+   {
+    "id": "CONTROL-7DDB9BB9DCCC",
+    "file": "components/admin/stripe-setup-form.tsx",
+    "control": "Button at line 120",
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "defect": "current line 120; type=submit inside the form, disabled while pending. Defect: if the server action rejects (offline/redeploy) the button stays on 'Saving\u2026' disabled forever with no error"
+   },
+   {
+    "id": "CONTROL-24C6AAAC4A2C",
+    "file": "components/admin/stripe-setup-form.tsx",
+    "control": "Button at line 123",
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "defect": "current line 123; disabled while running, result line shown, refusal shown. Defect: if the action rejects the spinner never stops, the button stays disabled and nothing is shown"
+   }
+  ]
+ },
+ {
+  "file": "components/admin/user-security-actions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-78AD273474FC",
+    "file": "components/admin/user-security-actions.tsx",
+    "control": "button at line 50",
+    "test": "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts",
+    "defect": "Now line 117. Ban/lift, decline, refusal and pending state covered; defects: a thrown ban action is lost and leaves the menu locked; the confirmation and success toasts are hard-coded English via window.confirm."
+   }
+  ]
+ },
+ {
+  "file": "components/admin/users-toolbar.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8891E92B94D6",
+    "file": "components/admin/users-toolbar.tsx",
+    "control": "form at line 85",
+    "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+    "defect": "Happy path and refused path covered and passing. Defects in onCreateUser: a thrown action leaves Send invite loading for good with no message; a failed answer never refreshes the list although the account may already exist."
+   },
+   {
+    "id": "CONTROL-899B36BE73A2",
+    "file": "components/admin/users-toolbar.tsx",
+    "control": "form at line 112",
+    "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+    "defect": "Happy path and refused path covered and passing. Defect in onCreateFamily: a thrown action leaves Create Family loading for good with no message."
+   }
+  ]
+ },
+ {
+  "file": "components/ai/ai-insight.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3F1579B1B3E0",
+    "file": "components/ai/ai-insight.tsx",
+    "control": "Button at line 98",
+    "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+    "defect": "Pending/disabled, answer, Regenerate, route error and network error all covered. Defect: a non-JSON error reply (e.g. a 504 timeout page) is reported as 'Network error' instead of the unavailable message. 'Thinking\u2026', 'Generate', 'Regenerate' are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/ai/why-this.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BFAE88377F89",
+    "file": "components/ai/why-this.tsx",
+    "control": "button at line 95",
+    "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+    "defect": "Now at line 95. Happy path covered (action args, thanks on screen, answers gone). Defect: when the action refuses, the thanks silently reverts and res.error is never shown; when the action throws (network), the rejection is unhandled and the optimistic thanks stays although nothing was saved. Visible label is hard-coded English 'Yes' (aria-label is translated)."
+   },
+   {
+    "id": "CONTROL-7957C3BDFB30",
+    "file": "components/ai/why-this.tsx",
+    "control": "button at line 102",
+    "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+    "defect": "Now at line 102. Same lost-error defect as Helpful (shared send()). Visible label is hard-coded English 'No'."
+   }
+  ]
+ }
+]

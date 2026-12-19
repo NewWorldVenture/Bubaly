@@ -1,0 +1,155 @@
+{
+ "file": "components/modules/settings-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4CE7518734D4",
+   "desc": "button at line 196",
+   "then": "      <div className=\"tab-bar\" role=\"tablist\" aria-label={t('settings.settingsSections')}>\n        {SETTINGS_TABS.map(({ id, labelKey, icon: Icon }) => (\n          <button\n            key={id}\n            type=\"button\"\n            role=\"tab\""
+  },
+  {
+   "id": "CONTROL-B01A6B13A90F",
+   "desc": "button at line 218",
+   "then": "          <div role=\"alert\" className=\"mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger\">\n            <span className=\"min-w-0 flex-1\">{t('settings.couldntLoadYourProfileEditingIs')}</span>\n            <button\n              type=\"button\"\n              onClick={() => { setProfileError(false); setProfileReloadKey((k) => k + 1); }}\n              className=\"inline-flex items-center gap-1.5 rounded-lg border border-danger/40 px-3 py-1.5 font-medium hover:bg-danger/10\""
+  },
+  {
+   "id": "CONTROL-A644803C9084",
+   "desc": "form at line 227",
+   "then": "          </div>\n        )}\n        <form onSubmit={saveProfile} className=\"space-y-4\">\n          {profileLoaded && (\n            <AvatarPicker\n              defaultValue={profileForm.avatarUrl}"
+  },
+  {
+   "id": "CONTROL-ABDB4C5B59E8",
+   "desc": "AvatarPicker at line 229",
+   "then": "        <form onSubmit={saveProfile} className=\"space-y-4\">\n          {profileLoaded && (\n            <AvatarPicker\n              defaultValue={profileForm.avatarUrl}\n              displayName={`${profileForm.firstName} ${profileForm.lastName}`.trim()}\n              onChange={(url) => setProfileForm((f) => ({ ...f, avatarUrl: url }))}"
+  },
+  {
+   "id": "CONTROL-2D2FDB917C29",
+   "desc": "Input at line 238",
+   "then": "            <Field label={t('settings.firstName')} required>\n              {(id) => (\n                <Input id={id} value={profileForm.firstName}\n                  onChange={(e) => setProfileForm((f) => ({ ...f, firstName: e.target.value }))}\n                  placeholder={t('settings.jordan')} disabled={!profileLoaded} />\n              )}"
+  },
+  {
+   "id": "CONTROL-31744E6C7138",
+   "desc": "Input at line 245",
+   "then": "            <Field label={t('settings.lastName')} required>\n              {(id) => (\n                <Input id={id} value={profileForm.lastName}\n                  onChange={(e) => setProfileForm((f) => ({ ...f, lastName: e.target.value }))}\n                  placeholder={t('settings.rivera')} disabled={!profileLoaded} />\n              )}"
+  },
+  {
+   "id": "CONTROL-1D658EE2D93B",
+   "desc": "PhoneInput at line 253",
+   "then": "              {() => (\n                profileLoaded ? (\n                  <PhoneInput\n                    defaultDialCode={savedDialCode}\n                    defaultCountryCode={savedCountryCode}\n                    defaultLocalNumber={extractLocalNumber(profileForm.phone, savedDialCode)}"
+  },
+  {
+   "id": "CONTROL-4693CB74DE0C",
+   "desc": "Input at line 260",
+   "then": "                  />\n                ) : (\n                  <Input type=\"tel\" inputMode=\"tel\" value={profileForm.phone}\n                    placeholder=\"(555) 123-4567\" disabled />\n                )\n              )}"
+  },
+  {
+   "id": "CONTROL-D96BE17A25BE",
+   "desc": "Input at line 266",
+   "then": "            </Field>\n            <Field label={t('settings.email')} hint={t('settingsModule.managedByYourSignIn')}>\n              {(id) => <Input id={id} value={userEmail ?? ''} readOnly className=\"opacity-60\" />}\n            </Field>\n          </div>\n          <div className=\"flex justify-end\">"
+  },
+  {
+   "id": "CONTROL-5F6C2101F288",
+   "desc": "Button at line 270",
+   "then": "          </div>\n          <div className=\"flex justify-end\">\n            <Button type=\"submit\" loading={savingProfile} disabled={!profileLoaded}>{t('settings.saveProfile')}</Button>\n          </div>\n        </form>\n      </Card>"
+  },
+  {
+   "id": "CONTROL-E0BC123ABD50",
+   "desc": "button at line 286",
+   "then": "            const selected = dashboardView === view;\n            return (\n              <button\n                key={view}\n                type=\"button\"\n                onClick={() => chooseDashboard(view)}"
+  },
+  {
+   "id": "CONTROL-1B46D94302E1",
+   "desc": "form at line 319",
+   "then": "        <Card>\n          <h2 className=\"mb-4 text-base font-semibold\">{t('settings.familySettings')}</h2>\n          <form onSubmit={saveFamilyName} className=\"space-y-4\">\n            <Field label={t('settings.familyName')} required>\n              {(id) => <Input id={id} name=\"name\" defaultValue={family.name} />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-F93DC0DD2687",
+   "desc": "Input at line 321",
+   "then": "          <form onSubmit={saveFamilyName} className=\"space-y-4\">\n            <Field label={t('settings.familyName')} required>\n              {(id) => <Input id={id} name=\"name\" defaultValue={family.name} />}\n            </Field>\n            <div className=\"flex justify-end\">\n              <Button type=\"submit\" loading={savingFamily}>{t('settings.save')}</Button>"
+  },
+  {
+   "id": "CONTROL-04B110FE1CEC",
+   "desc": "Button at line 324",
+   "then": "            </Field>\n            <div className=\"flex justify-end\">\n              <Button type=\"submit\" loading={savingFamily}>{t('settings.save')}</Button>\n            </div>\n          </form>\n        </Card>"
+  },
+  {
+   "id": "CONTROL-117EE47C230F",
+   "desc": "Button at line 337",
+   "then": "          </h2>\n          {admin && (\n            <Button size=\"sm\" onClick={() => setInviteOpen(true)}>\n              <Plus className=\"h-4 w-4\" /> {t('settings.invite')}\n            </Button>\n          )}"
+  },
+  {
+   "id": "CONTROL-CB572D425CBE",
+   "desc": "button at line 351",
+   "then": "              </div>\n              {admin && (\n                <button onClick={() => setEditMember(m)} className=\"rounded-lg p-2 text-muted hover:text-fg\" aria-label={t('settings.editMember')}>\n                  <Pencil className=\"h-4 w-4\" />\n                </button>\n              )}"
+  },
+  {
+   "id": "CONTROL-0016A3255C87",
+   "desc": "button at line 356",
+   "then": "              )}\n              {admin && m.user_id !== userId && (\n                <button onClick={() => removeMember(m.id)} className=\"rounded-lg p-2 text-muted hover:text-danger\" aria-label={t('settings.removeMember')}>\n                  <Trash2 className=\"h-4 w-4\" />\n                </button>\n              )}"
+  },
+  {
+   "id": "CONTROL-4BAE4B75639B",
+   "desc": "Link at line 377",
+   "then": "              </p>\n            </div>\n            <Link href=\"/referrals\" className=\"shrink-0 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90\">\n              {t('settingsModule.referAFamily')}\n            </Link>\n            <button type=\"button\" onClick={() => setShowReferralCta(false)} className=\"shrink-0 rounded-lg p-1.5 text-muted hover:text-fg\" aria-label={t('settingsModule.dismiss')}>"
+  },
+  {
+   "id": "CONTROL-B8B18F45D2EF",
+   "desc": "button at line 380",
+   "then": "              {t('settingsModule.referAFamily')}\n            </Link>\n            <button type=\"button\" onClick={() => setShowReferralCta(false)} className=\"shrink-0 rounded-lg p-1.5 text-muted hover:text-fg\" aria-label={t('settingsModule.dismiss')}>\n              <X className=\"h-4 w-4\" />\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-9C6F2AB7C2DF",
+   "desc": "InviteModal at line 413",
+   "then": "\n      {inviteOpen && (\n        <InviteModal\n          familyId={family.id}\n          userId={userId}\n          onClose={() => setInviteOpen(false)}"
+  },
+  {
+   "id": "CONTROL-A0A82EE21C0D",
+   "desc": "EditMemberModal at line 422",
+   "then": "\n      {editMember && (\n        <EditMemberModal\n          member={editMember}\n          isSelf={editMember.user_id === userId}\n          onClose={() => setEditMember(null)}"
+  },
+  {
+   "id": "CONTROL-2AC70C7D05DC",
+   "desc": "Modal at line 457",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('settings.editFamilyMember')} description={isSelf ? 'Changing your own role can affect your admin access.' : undefined}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('settings.name')} required>\n          {(id) => <Input id={id} name=\"display_name\" defaultValue={member.display_name} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-701F2D461206",
+   "desc": "form at line 458",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('settings.editFamilyMember')} description={isSelf ? 'Changing your own role can affect your admin access.' : undefined}>\n      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('settings.name')} required>\n          {(id) => <Input id={id} name=\"display_name\" defaultValue={member.display_name} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-8B2628D3337B",
+   "desc": "Input at line 460",
+   "then": "      <form onSubmit={save} className=\"space-y-4\">\n        <Field label={t('settings.name')} required>\n          {(id) => <Input id={id} name=\"display_name\" defaultValue={member.display_name} autoFocus />}\n        </Field>\n        <Field label={t('settings.role')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-151B75BA5172",
+   "desc": "Select at line 464",
+   "then": "        <Field label={t('settings.role')}>\n          {(id) => (\n            <Select id={id} name=\"role\" defaultValue={member.role}>\n              {(Object.keys(ROLE_LABELS) as MemberRole[]).map((r) => (\n                <option key={r} value={r}>{ROLE_LABELS[r]}</option>\n              ))}"
+  },
+  {
+   "id": "CONTROL-D9A9761D418A",
+   "desc": "Input at line 472",
+   "then": "        </Field>\n        <Field label={t('settings.birthday')} hint={t('settingsModule.powersBirthdayRemindersGiftIdeas')}>\n          {(id) => <Input id={id} name=\"birthday\" type=\"date\" defaultValue={member.birthday ?? ''} />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('settings.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-8008DFF74B9D",
+   "desc": "Button at line 475",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('settings.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : 'Save changes'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-F05E167371B4",
+   "desc": "Button at line 476",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('settings.cancel')}</Button>\n          <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : 'Save changes'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-DA499676E35A",
+   "desc": "Modal at line 489",
+   "then": "  const t = useTranslations();\n  return (\n    <Modal open onClose={onClose} title={t('settings.inviteFamilyMember')} description={t('settingsModule.theyLlReceiveAnEmail')}>\n      <InviteForm familyId={familyId} userId={userId} onSent={onSent} onCancel={onClose} />\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-3D58F291FBB7",
+   "desc": "InviteForm at line 490",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('settings.inviteFamilyMember')} description={t('settingsModule.theyLlReceiveAnEmail')}>\n      <InviteForm familyId={familyId} userId={userId} onSent={onSent} onCancel={onClose} />\n    </Modal>\n  );\n}"
+  }
+ ]
+}

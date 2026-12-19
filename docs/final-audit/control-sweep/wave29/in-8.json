@@ -1,0 +1,10 @@
+{
+ "file": "components/social/admin-subnav.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-30969B32C425",
+   "desc": "Link at line 16",
+   "then": "    <nav className=\"flex flex-wrap gap-2\" aria-label={t('adminSubnav.adminSocialSections')}>\n      {ITEMS.map((i) => (\n        <Link\n          key={i.href}\n          href={i.href}\n          className={`rounded-lg px-3 py-1.5 text-sm font-medium ${active === i.href ? 'bg-brand text-brand-fg' : 'border border-border text-muted hover:text-fg'}`}"
+  }
+ ]
+}

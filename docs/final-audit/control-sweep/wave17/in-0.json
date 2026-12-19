@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/move-date-recalculation.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A5473377CBD5",
+   "desc": "Modal at line 128",
+   "then": "\n  return (\n    <Modal open title={t('moveDateRecalculation.reviewMoveDateChange')} onClose={onClose}>\n      <div className=\"space-y-4\">\n        <p className=\"text-sm text-muted\">Recorded move date: {move.move_date}. Review every deadline before changing it.</p>\n        <label className=\"block space-y-1 text-sm\">"
+  },
+  {
+   "id": "CONTROL-2BDE05130B22",
+   "desc": "label at line 131",
+   "then": "      <div className=\"space-y-4\">\n        <p className=\"text-sm text-muted\">Recorded move date: {move.move_date}. Review every deadline before changing it.</p>\n        <label className=\"block space-y-1 text-sm\">\n          <span>{t('moveDateRecalculation.newMoveDate')}</span>\n          <Input aria-label={t('moveDateRecalculation.newMoveDate')} type=\"date\" min=\"0001-01-01\" max=\"9999-12-31\" value={date}\n            disabled={!allowed || pending !== null} onChange={(event) => changeDate(event.target.value)} />"
+  },
+  {
+   "id": "CONTROL-1198411A2867",
+   "desc": "Input at line 133",
+   "then": "        <label className=\"block space-y-1 text-sm\">\n          <span>{t('moveDateRecalculation.newMoveDate')}</span>\n          <Input aria-label={t('moveDateRecalculation.newMoveDate')} type=\"date\" min=\"0001-01-01\" max=\"9999-12-31\" value={date}\n            disabled={!allowed || pending !== null} onChange={(event) => changeDate(event.target.value)} />\n        </label>\n        <p className=\"text-xs text-muted\">{t('moveDateRecalculation.onlyUnfinishedTasksExplicitlySet')}</p>"
+  },
+  {
+   "id": "CONTROL-DBFC46387157",
+   "desc": "Button at line 139",
+   "then": "        {!allowed && <p role=\"alert\" className=\"text-sm text-muted\">{t('moveDateRecalculation.anActiveParentOrAdult')}</p>}\n        {error && <p role=\"alert\" className=\"text-sm text-rose-400\">{error}</p>}\n        <Button type=\"button\" variant=\"secondary\" onClick={() => request(false)} loading={pending === 'preview'}\n          disabled={!allowed || pending !== null || !isMoveDate(date) || date === move.move_date}>{t('moveDateRecalculation.reviewDateChange')}</Button>\n        {reviewed && (\n          <section aria-label={t('moveDateRecalculation.reviewedDeadlineChanges')} className=\"space-y-3 rounded-xl border border-border p-3\">"
+  },
+  {
+   "id": "CONTROL-3F67FA959C18",
+   "desc": "Button at line 159",
+   "then": "        )}\n        <div className=\"flex flex-wrap justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('moveDateRecalculation.cancel')}</Button>\n          <Button type=\"button\" onClick={() => request(true)} loading={pending === 'apply'}\n            disabled={!allowed || pending !== null || !reviewed || reviewed.preview.toDate !== date}>{t('moveDateRecalculation.applyReviewedDateChange')}</Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-25915CACE154",
+   "desc": "Button at line 160",
+   "then": "        <div className=\"flex flex-wrap justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('moveDateRecalculation.cancel')}</Button>\n          <Button type=\"button\" onClick={() => request(true)} loading={pending === 'apply'}\n            disabled={!allowed || pending !== null || !reviewed || reviewed.preview.toDate !== date}>{t('moveDateRecalculation.applyReviewedDateChange')}</Button>\n        </div>\n      </div>"
+  }
+ ]
+}

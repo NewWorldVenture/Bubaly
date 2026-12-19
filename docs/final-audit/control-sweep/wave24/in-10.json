@@ -1,0 +1,20 @@
+{
+ "file": "components/modules/trust-activity-tab.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7DA8F8388C09",
+   "desc": "ErrorState at line 80",
+   "then": "  // the same \u2014 see lib/trust/activity.ts.\n  if (error || !activity) {\n    return <ErrorState message={error ?? tr('trustActivity.couldNotLoadActivity')} onRetry={() => router.refresh()} />;\n  }\n\n  const policyCountFor = (domain: string) => policies.filter((p) => p.domain === domain && p.enabled).length;"
+  },
+  {
+   "id": "CONTROL-3841092CEB48",
+   "desc": "Link at line 140",
+   "then": "          })}\n        </ul>\n        <Link\n          href=\"/dashboard/settings\"\n          className=\"mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-brand-text hover:underline\"\n        >"
+  },
+  {
+   "id": "CONTROL-8F9096C4C517",
+   "desc": "Link at line 238",
+   "then": "      </div>\n      {call.runId && (\n        <Link\n          href={`/dashboard/concierge/runs/${call.runId}`}\n          className=\"flex-shrink-0 text-[11px] font-medium text-brand-text hover:underline\"\n        >"
+  }
+ ]
+}

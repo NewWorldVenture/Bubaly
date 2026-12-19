@@ -1,0 +1,95 @@
+[
+ {
+  "component": "components/marketing/reference-showcases.tsx",
+  "test": "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-26740B42DAD1",
+    "it": "CONTROL-26740B42DAD1 CONTROL-9BC6BF7398C0 the Start your free trial button is one named link that opens sign-up",
+    "note": "PrimaryButton Link (default href /signup); rendered anchor located by name, href asserted, /signup page exists"
+   },
+   {
+    "id": "CONTROL-EE270D61A3C9",
+    "it": "CONTROL-EE270D61A3C9 CONTROL-46ECF8C3FC5F the See how it works button is one named link that opens the how-it-works page",
+    "note": "OutlineButton Link (default href /how-it-works); anchor located by name, href asserted, route exists"
+   },
+   {
+    "id": "CONTROL-9BC6BF7398C0",
+    "it": "CONTROL-26740B42DAD1 CONTROL-9BC6BF7398C0 the Start your free trial button is one named link that opens sign-up",
+    "note": "Features page closing-band PrimaryButton, now line ~331"
+   },
+   {
+    "id": "CONTROL-46ECF8C3FC5F",
+    "it": "CONTROL-EE270D61A3C9 CONTROL-46ECF8C3FC5F the See how it works button is one named link that opens the how-it-works page",
+    "note": "Features page closing-band OutlineButton, now line ~332"
+   },
+   {
+    "id": "CONTROL-057405F715D2",
+    "it": "CONTROL-057405F715D2 the hero Start your free trial button opens sign-up, its arrow adding nothing to the name",
+    "note": "How-it-works hero PrimaryButton; label key now referenceShowcases.getStartedFree"
+   },
+   {
+    "id": "CONTROL-168DCBBEC4E4",
+    "it": "CONTROL-168DCBBEC4E4 the See It in Action button jumps to the five steps on the same page",
+    "note": "How-it-works hero OutlineButton href #steps; asserted the #steps section exists on the same rendered page"
+   },
+   {
+    "id": "CONTROL-BE65868BA328",
+    "it": "CONTROL-BE65868BA328 the Learn more about security link opens the security page",
+    "note": "StepsPanel security link; href /security asserted and route exists"
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/listing-questions.tsx",
+  "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7496AD199FD3",
+    "it": "CONTROL-7496AD199FD3 the question box takes what the buyer types, and sends exactly that question, trimmed",
+    "note": "Now line 69. Controlled textarea with no name attribute (state, not FormData); located by its placeholder, typed into, saved value asserted trimmed."
+   },
+   {
+    "id": "CONTROL-84854FB47B63",
+    "it": "CONTROL-84854FB47B63 the Ask button is the form's submit, named Ask, off for a blank question and while sending",
+    "note": "Now line 75. type=submit, inside the form, disabled when blank/whitespace and while the insert is in flight. Label 'Ask' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-C487BAFD2AFE",
+    "it": "CONTROL-C487BAFD2AFE each answer box keeps its own text, and the typed answer is the one saved",
+    "note": "Now line 138. Per-question state, trimmed answer saved to the right row. Placeholder 'Answer\u2026' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-A84F93903620",
+    "it": "CONTROL-A84F93903620 the Reply button is the answer form's submit, off for a blank answer and while saving",
+    "note": "Now line 142. type=submit in its form, disabled when blank and while saving."
+   }
+  ]
+ },
+ {
+  "component": "components/moments/moments-view.tsx",
+  "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4D0DA94DACDD",
+    "it": "\"Try again\" on the departure-plans warning re-runs the page so the saved plans are read again",
+    "note": "Now line 215. Locates the button inside the role=alert departure warning, asserts its name and type=button, clicks it and asserts router.refresh() ran once and nothing was saved."
+   },
+   {
+    "id": "CONTROL-11C9939A9E9E",
+    "it": "\"Open Calendar\" on the empty page links to the family calendar",
+    "note": "Now line 253. With no events, the empty state shows 'Nothing on the horizon' and a link named 'Open Calendar' to /dashboard/calendar."
+   },
+   {
+    "id": "CONTROL-282E01221E33",
+    "it": "\"Remind\" on the leave-by step sets a reminder at the leave time, waits while it runs and ticks the step",
+    "note": "Now line 344. createMomentReminderAction with title 'Leave for Soccer game' and remindAtISO 35 min before kick-off, disabled while in flight, 'Reminder set', the tick. A second it covers the packing step's night-before time and the refused-reminder toast."
+   },
+   {
+    "id": "CONTROL-19A8DB65B652",
+    "it": "the chevron on the forecast step links to Weather, named for the step",
+    "note": "Now line 352; aria-label now comes from t('itemAction.openTitled'). Asserts href /dashboard/weather and accessible name 'Open: Check the forecast'."
+   }
+  ]
+ }
+]

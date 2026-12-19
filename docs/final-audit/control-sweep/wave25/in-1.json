@@ -1,0 +1,20 @@
+{
+ "file": "components/modules/connections-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-30DC91A16CF2",
+   "desc": "ErrorState at line 63",
+   "then": "\n  if (loading) return <SkeletonList count={5} />;\n  if (error) return <ErrorState message={t('connectionsModule.couldNotLoadYourConnections')} onRetry={refresh} />;\n\n  return (\n    <div className=\"mx-auto w-full max-w-3xl\">"
+  },
+  {
+   "id": "CONTROL-D85CAAC0666C",
+   "desc": "button at line 100",
+   "then": "                      <div className=\"mt-2\">\n                        {p.connected ? (\n                          <button onClick={() => disconnect(p)} className=\"inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-rose-400\">\n                            <X className=\"h-3.5 w-3.5\" /> {t('connections.disconnect')}\n                          </button>\n                        ) : p.syncProvider ? ("
+  },
+  {
+   "id": "CONTROL-DB04DD9CB130",
+   "desc": "button at line 104",
+   "then": "                          </button>\n                        ) : p.syncProvider ? (\n                          <button onClick={() => router.push(`/dashboard/sync/accounts/${p.syncProvider}`)} className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-fg transition hover:border-brand/40 hover:bg-elevated\">\n                            <Plug className=\"h-3.5 w-3.5\" /> {t('connections.openSecureSetup')}\n                          </button>\n                        ) : ("
+  }
+ ]
+}

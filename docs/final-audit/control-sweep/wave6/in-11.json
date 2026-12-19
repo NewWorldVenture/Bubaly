@@ -1,0 +1,120 @@
+{
+ "file": "components/auto/vehicles-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-80BA1BAE7DC3",
+   "desc": "Button at line 32",
+   "then": "      <div className=\"flex items-center justify-between\">\n        <h2 className=\"text-sm font-semibold\">{t('vehiclesClient.vehicles')}</h2>\n        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('vehiclesClient.addVehicle')}</Button>\n      </div>\n\n      {vehicles.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-7633F6900846",
+   "desc": "Button at line 36",
+   "then": "\n      {vehicles.length === 0 ? (\n        <EmptyState icon={Car} title={t('vehiclesClient.noVehiclesYet')} description={tr('vehiclesClient.addYourCarsToTrack')} action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('vehiclesClient.addVehicle')}</Button>} />\n      ) : (\n        <div className=\"grid gap-3 md:grid-cols-2\">\n          {vehicles.map((v) => ("
+  },
+  {
+   "id": "CONTROL-DEE82CB9266F",
+   "desc": "button at line 55",
+   "then": "              </div>\n              <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                <button onClick={() => { setEditing(v); setOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('vehiclesClient.edit')}</button>\n                <button onClick={() => start(async () => { await deleteVehicleAction(v.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('vehiclesClient.delete')}</button>\n              </div>\n            </Card>"
+  },
+  {
+   "id": "CONTROL-8CA8E7AE1DDA",
+   "desc": "button at line 56",
+   "then": "              <div className=\"mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs\">\n                <button onClick={() => { setEditing(v); setOpen(true); }} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" />{' '}{tr('vehiclesClient.edit')}</button>\n                <button onClick={() => start(async () => { await deleteVehicleAction(v.id); })} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" />{' '}{tr('vehiclesClient.delete')}</button>\n              </div>\n            </Card>\n          ))}"
+  },
+  {
+   "id": "CONTROL-19EAB4856909",
+   "desc": "Modal at line 63",
+   "then": "      )}\n\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit vehicle' : 'Add vehicle'}>\n        <form action={(fd) => start(async () => { await saveVehicleAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-6C627D71364E",
+   "desc": "form at line 64",
+   "then": "\n      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit vehicle' : 'Add vehicle'}>\n        <form action={(fd) => start(async () => { await saveVehicleAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.year')}><Input type=\"number\" name=\"year\" defaultValue={editing?.year ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-9F23B3AC0BB3",
+   "desc": "input at line 65",
+   "then": "      <Modal open={open} onClose={() => setOpen(false)} title={editing ? 'Edit vehicle' : 'Add vehicle'}>\n        <form action={(fd) => start(async () => { await saveVehicleAction(fd); setOpen(false); })} className=\"space-y-3\">\n          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.year')}><Input type=\"number\" name=\"year\" defaultValue={editing?.year ?? ''} /></Field>\n            <Field label={t('vehiclesClient.make')}><Input name=\"make\" defaultValue={editing?.make ?? ''} placeholder={t('vehiclesClient.toyota')} /></Field>"
+  },
+  {
+   "id": "CONTROL-6EB8D3B83AED",
+   "desc": "Input at line 67",
+   "then": "          {editing && <input type=\"hidden\" name=\"id\" value={editing.id} />}\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.year')}><Input type=\"number\" name=\"year\" defaultValue={editing?.year ?? ''} /></Field>\n            <Field label={t('vehiclesClient.make')}><Input name=\"make\" defaultValue={editing?.make ?? ''} placeholder={t('vehiclesClient.toyota')} /></Field>\n            <Field label={t('vehiclesClient.model')}><Input name=\"model\" defaultValue={editing?.model ?? ''} placeholder=\"RAV4\" /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-B125B8C4EAFF",
+   "desc": "Input at line 68",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.year')}><Input type=\"number\" name=\"year\" defaultValue={editing?.year ?? ''} /></Field>\n            <Field label={t('vehiclesClient.make')}><Input name=\"make\" defaultValue={editing?.make ?? ''} placeholder={t('vehiclesClient.toyota')} /></Field>\n            <Field label={t('vehiclesClient.model')}><Input name=\"model\" defaultValue={editing?.model ?? ''} placeholder=\"RAV4\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-98B21F450C8E",
+   "desc": "Input at line 69",
+   "then": "            <Field label={t('vehiclesClient.year')}><Input type=\"number\" name=\"year\" defaultValue={editing?.year ?? ''} /></Field>\n            <Field label={t('vehiclesClient.make')}><Input name=\"make\" defaultValue={editing?.make ?? ''} placeholder={t('vehiclesClient.toyota')} /></Field>\n            <Field label={t('vehiclesClient.model')}><Input name=\"model\" defaultValue={editing?.model ?? ''} placeholder=\"RAV4\" /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.nickname')}><Input name=\"nickname\" defaultValue={editing?.nickname ?? ''} placeholder={tr('vehiclesClient.momsCar')} /></Field>"
+  },
+  {
+   "id": "CONTROL-67938EA81F41",
+   "desc": "Input at line 72",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.nickname')}><Input name=\"nickname\" defaultValue={editing?.nickname ?? ''} placeholder={tr('vehiclesClient.momsCar')} /></Field>\n            <Field label={t('vehiclesClient.color')}><Input name=\"color\" defaultValue={editing?.color ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-AF741C11353E",
+   "desc": "Input at line 73",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.nickname')}><Input name=\"nickname\" defaultValue={editing?.nickname ?? ''} placeholder={tr('vehiclesClient.momsCar')} /></Field>\n            <Field label={t('vehiclesClient.color')}><Input name=\"color\" defaultValue={editing?.color ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.licensePlate')}><Input name=\"license_plate\" defaultValue={editing?.license_plate ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-57309573F047",
+   "desc": "Input at line 76",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.licensePlate')}><Input name=\"license_plate\" defaultValue={editing?.license_plate ?? ''} /></Field>\n            <Field label={t('vehiclesClient.plateState')}><Input name=\"plate_state\" defaultValue={editing?.plate_state ?? ''} maxLength={2} placeholder=\"CA\" /></Field>\n          </div>\n          <Field label=\"VIN\"><Input name=\"vin\" defaultValue={editing?.vin ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-AC89D4812D9B",
+   "desc": "Input at line 77",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.licensePlate')}><Input name=\"license_plate\" defaultValue={editing?.license_plate ?? ''} /></Field>\n            <Field label={t('vehiclesClient.plateState')}><Input name=\"plate_state\" defaultValue={editing?.plate_state ?? ''} maxLength={2} placeholder=\"CA\" /></Field>\n          </div>\n          <Field label=\"VIN\"><Input name=\"vin\" defaultValue={editing?.vin ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-ADF8DF5A64BD",
+   "desc": "Input at line 79",
+   "then": "            <Field label={t('vehiclesClient.plateState')}><Input name=\"plate_state\" defaultValue={editing?.plate_state ?? ''} maxLength={2} placeholder=\"CA\" /></Field>\n          </div>\n          <Field label=\"VIN\"><Input name=\"vin\" defaultValue={editing?.vin ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.bodyType')}><Select name=\"body_type\" defaultValue={editing?.body_type ?? ''}><option value=\"\">\u2014</option>{BODY_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.fuel')}><Select name=\"fuel_type\" defaultValue={editing?.fuel_type ?? ''}><option value=\"\">\u2014</option>{FUEL_TYPES.map((f) => <option key={f} value={f}>{f}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-E01C8E4F7B2C",
+   "desc": "Select at line 81",
+   "then": "          <Field label=\"VIN\"><Input name=\"vin\" defaultValue={editing?.vin ?? ''} /></Field>\n          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.bodyType')}><Select name=\"body_type\" defaultValue={editing?.body_type ?? ''}><option value=\"\">\u2014</option>{BODY_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.fuel')}><Select name=\"fuel_type\" defaultValue={editing?.fuel_type ?? ''}><option value=\"\">\u2014</option>{FUEL_TYPES.map((f) => <option key={f} value={f}>{f}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.mileage')}><Input type=\"number\" name=\"mileage\" defaultValue={editing?.mileage ?? ''} /></Field>\n          </div>"
+  },
+  {
+   "id": "CONTROL-085B97071AD5",
+   "desc": "Select at line 82",
+   "then": "          <div className=\"grid grid-cols-3 gap-3\">\n            <Field label={t('vehiclesClient.bodyType')}><Select name=\"body_type\" defaultValue={editing?.body_type ?? ''}><option value=\"\">\u2014</option>{BODY_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.fuel')}><Select name=\"fuel_type\" defaultValue={editing?.fuel_type ?? ''}><option value=\"\">\u2014</option>{FUEL_TYPES.map((f) => <option key={f} value={f}>{f}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.mileage')}><Input type=\"number\" name=\"mileage\" defaultValue={editing?.mileage ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-4829B2A23C12",
+   "desc": "Input at line 83",
+   "then": "            <Field label={t('vehiclesClient.bodyType')}><Select name=\"body_type\" defaultValue={editing?.body_type ?? ''}><option value=\"\">\u2014</option>{BODY_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.fuel')}><Select name=\"fuel_type\" defaultValue={editing?.fuel_type ?? ''}><option value=\"\">\u2014</option>{FUEL_TYPES.map((f) => <option key={f} value={f}>{f}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.mileage')}><Input type=\"number\" name=\"mileage\" defaultValue={editing?.mileage ?? ''} /></Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.primaryDriver')}><Select name=\"primary_driver\" defaultValue={editing?.primary_driver ?? ''}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name ?? 'Member'}</option>)}</Select></Field>"
+  },
+  {
+   "id": "CONTROL-2B0998054208",
+   "desc": "Select at line 86",
+   "then": "          </div>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.primaryDriver')}><Select name=\"primary_driver\" defaultValue={editing?.primary_driver ?? ''}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name ?? 'Member'}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.status')}><Select name=\"status\" defaultValue={editing?.status ?? 'active'}><option value=\"active\">{t('vehiclesClient.active')}</option><option value=\"sold\">{t('vehiclesClient.sold')}</option><option value=\"stored\">{t('vehiclesClient.stored')}</option></Select></Field>\n          </div>\n          <Field label={t('vehiclesClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>"
+  },
+  {
+   "id": "CONTROL-2E784E582831",
+   "desc": "Select at line 87",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('vehiclesClient.primaryDriver')}><Select name=\"primary_driver\" defaultValue={editing?.primary_driver ?? ''}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name ?? 'Member'}</option>)}</Select></Field>\n            <Field label={t('vehiclesClient.status')}><Select name=\"status\" defaultValue={editing?.status ?? 'active'}><option value=\"active\">{t('vehiclesClient.active')}</option><option value=\"sold\">{t('vehiclesClient.sold')}</option><option value=\"stored\">{t('vehiclesClient.stored')}</option></Select></Field>\n          </div>\n          <Field label={t('vehiclesClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('vehiclesClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>"
+  },
+  {
+   "id": "CONTROL-C8E860ACB859",
+   "desc": "Textarea at line 89",
+   "then": "            <Field label={t('vehiclesClient.status')}><Select name=\"status\" defaultValue={editing?.status ?? 'active'}><option value=\"active\">{t('vehiclesClient.active')}</option><option value=\"sold\">{t('vehiclesClient.sold')}</option><option value=\"stored\">{t('vehiclesClient.stored')}</option></Select></Field>\n          </div>\n          <Field label={t('vehiclesClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('vehiclesClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-90570E7234A9",
+   "desc": "Button at line 90",
+   "then": "          </div>\n          <Field label={t('vehiclesClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('vehiclesClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  },
+  {
+   "id": "CONTROL-4D0899B32EA4",
+   "desc": "Button at line 90",
+   "then": "          </div>\n          <Field label={t('vehiclesClient.notes')}><Textarea name=\"notes\" rows={2} defaultValue={editing?.notes ?? ''} /></Field>\n          <div className=\"flex justify-end gap-2\"><Button type=\"button\" variant=\"ghost\" onClick={() => setOpen(false)}>{t('vehiclesClient.cancel')}</Button><Button type=\"submit\" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>\n        </form>\n      </Modal>\n    </div>"
+  }
+ ]
+}

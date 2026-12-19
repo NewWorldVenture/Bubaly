@@ -1,0 +1,10 @@
+{
+ "file": "components/marketplace/interest-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2780309CF434",
+   "desc": "Button at line 33",
+   "then": "\n  return (\n    <Button\n      className=\"gap-1.5\"\n      disabled={pending}\n      onClick={() =>"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+[
+ {
+  "file": "components/finance/bills-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-22B98F6D8298",
+    "file": "components/finance/bills-view.tsx",
+    "control": "button at line 87",
+    "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+    "defect": "The write, toast and aria-pressed are asserted; but the row stays as it was after the switch (button not pressed, bill still on the Auto Pay page). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+   },
+   {
+    "id": "CONTROL-DDB4DC854DC7",
+    "file": "components/finance/bills-view.tsx",
+    "control": "button at line 92",
+    "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+    "defect": "Asks through window.confirm with translated text; yes/no, failure and zero-row paths asserted. Defect: the deleted bill stays on screen. bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+   },
+   {
+    "id": "CONTROL-9885E16A82A2",
+    "file": "components/finance/bills-view.tsx",
+    "control": "form at line 163",
+    "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+    "defect": "Insert arguments, toast, close, refusal and blank guard asserted. Defect: the new bill is not on the list after the dialog closes (the empty state even stays up). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+   }
+  ]
+ },
+ {
+  "file": "components/finance/payments-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-162B92E83533",
+    "file": "components/finance/payments-view.tsx",
+    "control": "input at line 95",
+    "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+    "defect": "Now at line 163. Name/category search, case-insensitivity, combination with a filter and the no-match empty state are covered. Defect: the search ignores the merchant, which is the name the row actually shows (t.merchant // t.name)."
+   }
+  ]
+ },
+ {
+  "file": "components/finance/savings-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FF26AB3FF1B4",
+    "file": "components/finance/savings-view.tsx",
+    "control": "button at line 73",
+    "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+    "defect": "The handler asks (native confirm, translated), calls deleteSavingsGoalAction(id) and toasts, all asserted. DEFECT: after a successful delete the goal stays on screen until a reload, because savings_goals is not in the realtime publication and remove() never re-reads. Minor: the aria-label is a bare \"Delete\" that does not name the goal."
+   },
+   {
+    "id": "CONTROL-D2D64510BEC9",
+    "file": "components/finance/savings-view.tsx",
+    "control": "form at line 120",
+    "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+    "defect": "Payload, toast and dialog close asserted. DEFECTS: (1) the created goal does not appear in the list until a reload (unpublished table, no re-read); (2) createSavingsGoalAction is awaited bare, so a lost request is an unhandled rejection: no message, and the Create button stays in its loading state for good."
+   },
+   {
+    "id": "CONTROL-7DE416E39E5B",
+    "file": "components/finance/savings-view.tsx",
+    "control": "Input at line 129",
+    "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+    "defect": "The date input is driven (located by type=date inside the form) and its value reaches targetDate. DEFECT (label): the field label is the hard-coded English \"By\", not a catalogue key; recorded, not fixed (English-only)."
+   },
+   {
+    "id": "CONTROL-3077C27FCAB9",
+    "file": "components/finance/savings-view.tsx",
+    "control": "form at line 145",
+    "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+    "defect": "Single send under a double submit, toast and close asserted. DEFECTS: (1) the card keeps the old saved amount and percentage until a reload (unpublished table, no re-read); (2) a refused contribution closes the dialog and discards the amount, although a lost one keeps it open."
+   }
+  ]
+ }
+]

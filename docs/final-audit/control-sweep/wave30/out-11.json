@@ -1,0 +1,51 @@
+{
+ "file": "components/modules/workload-module.tsx",
+ "test": "tests/the-workload-page-shows-who-carries-the-household-and-moves-a-chore-to-someone-lighter-in-one-tap.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-185E422C3D07",
+   "status": "defect",
+   "it": "CONTROL-185E422C3D07 the Move it button on a rebalance row hands that row's chore to the member the row names, says so, and the refreshed page shows the new split",
+   "note": "Now at line 196 (the per-suggestion Move it button). The happy path, the second row, the in-flight spinner/disabled state and a server refusal are driven against the real moveAssignmentAction and an in-memory database and pass. Four defects recorded: a thrown call loses the error and leaves the spinner; the button is offered to members the action always refuses; the Moved badge sticks to the chore rather than the move; the label is hard-coded English and the spinner state has no accessible name."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A move whose server call throws (network drop, expired session) shows no error and leaves that row's spinner on for good; in React the uncaught rejection inside startTransition goes to the route error boundary.",
+   "evidence": "components/modules/workload-module.tsx applySuggestion (lines 84-94): `const res = await moveAssignmentAction(...)` inside startTransition has no try/catch, so `setApplying(null)` and `toastError` are skipped when it rejects."
+  },
+  {
+   "summary": "The Move it button is shown to children, teens and guests, for whom the action always refuses with the misleading reason 'That chore is no longer open — refresh and try again.'",
+   "evidence": "moveAssignmentAction (app/(app)/dashboard/workload/actions.ts) returns actions.thatChoreIsNoLonger when !isManager(role); the component renders the button with no role check (lines 196-206) and the page passes no role."
+  },
+  {
+   "summary": "The Moved badge is remembered per chore assignment, not per move: after the refresh, a new suggestion for the same chore (to a different person) renders as 'Moved' and disabled although that move never happened.",
+   "evidence": "`applied` is a Set of assignmentId (lines 37, 90, 187). Fixture: after 'Deep clean the kitchen' goes Mum -> Gran, the refreshed report offers the same assignment -> Dad, and its button reads Moved/disabled."
+  },
+  {
+   "summary": "The button label 'Move it' is hard-coded English, and while a move is in flight the button holds only a spinner icon, so it has no accessible name. (Also hard-coded English on the page: 'organized', 'now', \"'s share\", 'Heaviest share'.)",
+   "evidence": "Lines 203-205: `<Loader2 .../>` alone, else the literal 'Move it'; lines 129, 162, 231."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A move whose server call throws is caught: translated error toast (workload.couldNotMoveChore), spinner cleared, button ready again.",
+   "commit": "7a731062d"
+  },
+  {
+   "summary": "The Move it button is rendered only for roles the action accepts (isManager via useApp); children, teens and guests see the suggestions without it.",
+   "commit": "7a731062d"
+  },
+  {
+   "summary": "The Moved badge is keyed by chore+recipient, so a new suggestion for the same chore after the refresh is a live button.",
+   "commit": "7a731062d"
+  },
+  {
+   "summary": "The button label is translated (workload.moveIt, 7 catalogues) and the in-flight spinner button keeps an accessible name and aria-busy.",
+   "commit": "7a731062d"
+  }
+ ],
+ "notes": "tests/mobile-assistant-i18n.test.ts ('Regenerate mobile assistant messages') fails on this branch before and after the fix; its generator reads only mobileAssistant.* keys, which this change does not touch. Remaining hard-coded English on the page ('organized', 'now', \"'s share\", 'Heaviest share', engine headline/reason sentences) was recorded but not fixed."
+}

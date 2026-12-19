@@ -1,0 +1,10 @@
+{
+ "file": "mobile/src/components/Screen.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-51B15E123BDF",
+   "desc": "RefreshControl at line 36",
+   "then": "        <ScrollView\n          contentContainerStyle={{ paddingHorizontal: spacing[5], paddingBottom: spacing[10], gap: spacing[4] }}\n          refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.brandText} colors={[colors.brand]} /> : undefined}\n          keyboardShouldPersistTaps=\"handled\"\n        >\n          {children}"
+  }
+ ]
+}

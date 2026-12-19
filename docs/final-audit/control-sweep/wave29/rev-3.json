@@ -1,0 +1,38 @@
+[
+ {
+  "component": "components/social/subnav.tsx",
+  "test": "tests/the-social-subnav-links-every-social-section-and-marks-the-one-you-are-on.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-91067F04DB41",
+    "it": "CONTROL-91067F04DB41 each section link is named, goes to its social route, and becomes the current page once followed",
+    "note": "All 10 sections the social layout passes: translated name, href to an existing page, not current elsewhere, the only aria-current/brand-coloured link once followed. Nested pages, unlisted pages and role-filtered item lists covered by further tests."
+   }
+  ]
+ },
+ {
+  "component": "components/voice/mic-button.tsx",
+  "test": "tests/the-microphone-button-records-a-spoken-request-and-hands-its-words-to-the-ask-box.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/vacations/trip-documents.tsx",
+  "test": "tests/the-trip-documents-tab-lists-a-familys-travel-documents-and-opens-each-stored-file.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/ui/states-client.tsx",
+  "test": "tests/the-shared-error-state-shows-the-failure-and-offers-a-try-again-that-reruns-the-load.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/ui/otp-input.tsx",
+  "test": "tests/the-one-time-code-boxes-take-one-digit-each-and-move-focus-as-you-type-paste-and-delete.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/social/account-row.tsx",
+  "test": "tests/a-connected-social-account-row-shows-its-state-and-disconnects-the-account.test.ts",
+  "controls": []
+ }
+]

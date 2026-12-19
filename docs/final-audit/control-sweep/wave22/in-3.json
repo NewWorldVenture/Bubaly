@@ -1,0 +1,25 @@
+{
+ "file": "components/ai/ai-insight.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-3A173916550F",
+   "desc": "Button at line 70",
+   "then": "  return (\n    <>\n      <Button\n        type=\"button\"\n        variant={variant}\n        size={size}"
+  },
+  {
+   "id": "CONTROL-7410A6BA6156",
+   "desc": "Modal at line 82",
+   "then": "      </Button>\n\n      <Modal open={open} onClose={() => setOpen(false)} title={meta.title} description={meta.blurb}>\n        <div className=\"space-y-4\">\n          {meta.allowQuestion && (\n            <Field label={t('aiInsight.focusOptional')}>"
+  },
+  {
+   "id": "CONTROL-5F2CD79E7A14",
+   "desc": "Textarea at line 87",
+   "then": "            <Field label={t('aiInsight.focusOptional')}>\n              {(id) => (\n                <Textarea\n                  id={id}\n                  value={question}\n                  onChange={(e) => setQuestion(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-3F1579B1B3E0",
+   "desc": "Button at line 98",
+   "then": "          )}\n\n          <Button onClick={run} disabled={loading} loading={loading} className=\"w-full\">\n            {loading ? <><Loader2 className=\"h-4 w-4 animate-spin\" /> Thinking\u2026</> : <><Sparkles className=\"h-4 w-4\" /> {answer ? 'Regenerate' : 'Generate'}</>}\n          </Button>\n"
+  }
+ ]
+}

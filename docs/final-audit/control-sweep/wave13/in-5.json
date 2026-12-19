@@ -1,0 +1,60 @@
+{
+ "file": "components/marketing/site-header.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AAEAA404696A",
+   "desc": "header at line 55",
+   "then": "\n  return (\n    <header\n      ref={headerRef}\n      onBlur={(event) => {\n        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);"
+  },
+  {
+   "id": "CONTROL-07A2B19D6304",
+   "desc": "Link at line 76",
+   "then": "        <nav aria-label={t('nav.mainNavigation')} className=\"hidden h-full items-center gap-7 lg:flex\">\n          {MARKETING_NAV.map((item) => (\n            <Link\n              key={item.href}\n              href={item.href}\n              aria-current={isCurrent(item.href) ? 'page' : undefined}"
+  },
+  {
+   "id": "CONTROL-65EAFE0C4FFE",
+   "desc": "ThemeToggle at line 96",
+   "then": "          {/* Header controls stay compact on desktop-with-a-mouse but grow to the\n              44px minimum tap target on touch (coarse pointer) \u2014 WCAG 2.5.5 / Apple HIG. */}\n          <ThemeToggle className=\"h-8 w-8 border border-border/80 bg-surface/70 text-fg hover:bg-elevated coarse:min-h-11 coarse:min-w-11\" />\n          {/* Phones (< sm) hide the Log in / Get Started pills below, leaving the\n              primary CTA buried inside the closed drawer. Surface a compact\n              \"Get started\" pill next to the menu button so the homepage always"
+  },
+  {
+   "id": "CONTROL-E80FD92005CF",
+   "desc": "Link at line 102",
+   "then": "              has a visible primary action without opening a menu. Placed before\n              the desktop pill so it is the first \"Get started\" link in DOM order. */}\n          <Link href=\"/welcome\" className=\"inline-flex h-8 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-blue-500 to-violet-600 px-3 text-[10px] font-semibold text-brand-fg shadow-glow transition hover:brightness-110 coarse:min-h-11 sm:hidden\">\n            {t('marketing.getStarted')}\n          </Link>\n          <Link href=\"/login\" className=\"hidden h-8 items-center px-3 text-[10px] font-medium text-muted transition hover:text-fg coarse:min-h-11 sm:inline-flex\">"
+  },
+  {
+   "id": "CONTROL-8D27A114B538",
+   "desc": "Link at line 105",
+   "then": "            {t('marketing.getStarted')}\n          </Link>\n          <Link href=\"/login\" className=\"hidden h-8 items-center px-3 text-[10px] font-medium text-muted transition hover:text-fg coarse:min-h-11 sm:inline-flex\">\n            {t('marketing.logIn')}\n          </Link>\n          <Link href=\"/welcome\" className=\"hidden h-8 items-center rounded-full bg-gradient-to-r from-blue-500 to-violet-600 px-5 text-[10px] font-semibold text-brand-fg shadow-glow transition hover:brightness-110 coarse:min-h-11 sm:inline-flex\">"
+  },
+  {
+   "id": "CONTROL-9C4AD17BD214",
+   "desc": "Link at line 108",
+   "then": "            {t('marketing.logIn')}\n          </Link>\n          <Link href=\"/welcome\" className=\"hidden h-8 items-center rounded-full bg-gradient-to-r from-blue-500 to-violet-600 px-5 text-[10px] font-semibold text-brand-fg shadow-glow transition hover:brightness-110 coarse:min-h-11 sm:inline-flex\">\n            {t('marketing.getStartedFree')}\n          </Link>\n          <button"
+  },
+  {
+   "id": "CONTROL-A7578672549D",
+   "desc": "button at line 111",
+   "then": "            {t('marketing.getStartedFree')}\n          </Link>\n          <button\n            ref={menuButtonRef}\n            type=\"button\"\n            disabled={!ready}"
+  },
+  {
+   "id": "CONTROL-180BCB8E71F0",
+   "desc": "Menu at line 121",
+   "then": "            aria-controls=\"mobile-navigation\"\n          >\n            {open ? <X className=\"h-6 w-6\" /> : <Menu className=\"h-6 w-6\" />}\n          </button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-0AFB751B41B6",
+   "desc": "Link at line 129",
+   "then": "          <nav aria-label={t('nav.mobileNavigation')} className=\"flex flex-col gap-1\">\n            {MARKETING_NAV.map((item) => (\n              <Link\n                key={item.href}\n                href={item.href}\n                aria-current={isCurrent(item.href) ? 'page' : undefined}"
+  },
+  {
+   "id": "CONTROL-FA5F666288F5",
+   "desc": "Link at line 143",
+   "then": "            ))}\n            <div className=\"mt-3 flex gap-2\">\n              <Link href=\"/login\" className=\"focus-visible:focus-ring inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-border bg-surface px-3 py-3 text-sm font-semibold text-fg hover:bg-elevated\" onClick={() => setOpen(false)}>\n                {t('marketing.logIn')}\n              </Link>\n              <Link href=\"/welcome\" className=\"focus-visible:focus-ring inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-violet-600 px-3 py-3 text-sm font-semibold text-brand-fg hover:brightness-110\" onClick={() => setOpen(false)}>"
+  },
+  {
+   "id": "CONTROL-EC628377C7B9",
+   "desc": "Link at line 146",
+   "then": "                {t('marketing.logIn')}\n              </Link>\n              <Link href=\"/welcome\" className=\"focus-visible:focus-ring inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-violet-600 px-3 py-3 text-sm font-semibold text-brand-fg hover:brightness-110\" onClick={() => setOpen(false)}>\n                {t('marketing.getStartedFree')}\n              </Link>\n            </div>"
+  }
+ ]
+}

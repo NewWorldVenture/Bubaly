@@ -1,0 +1,10 @@
+{"file":"components/marketing/exit-intent.tsx",
+ "test":"tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts",
+ "tests_passed":6,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-DC7BB45BD812","status":"covered","it":"CONTROL-DC7BB45BD812 a click on the scrim behind the offer dismisses it","note":"The click-to-dismiss wrapper is now a sibling aria-hidden scrim (line 187); clicking it removes the dialog and releases the scroll lock and dialog behaviour, with no conversion counted."},
+  {"id":"CONTROL-DA4FE7535EC0","status":"covered","it":"CONTROL-DA4FE7535EC0 shows once as a named modal dialog on leaving through the top, counting one impression","note":"The dialog (line 188) no longer needs stopPropagation: it has no onClick and is not inside the scrim. The test asserts aria-modal, aria-labelledby pointing to the headline h2, the body text, one impression beacon, the seen marker, and no second show on a second exit gesture."},
+  {"id":"CONTROL-56ACF45AF388","status":"covered","it":"CONTROL-56ACF45AF388 the close button is named Close and dismisses the offer without counting a conversion","note":"Line 196, located by its translated aria-label."},
+  {"id":"CONTROL-80486B058F29","status":"covered","it":"CONTROL-80486B058F29 the call-to-action link goes to the offer and counts one conversion for it","note":"Line 202: href is the offer's cta_href, and a click posts a keepalive conversion beacon for that offer id. A second test covers the translated fallback label."}
+ ],
+ "defects":[]}

@@ -1,0 +1,75 @@
+{
+ "file": "components/marketplace/negotiation-panel.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9190BDF107F4",
+   "desc": "OfferOpener at line 67",
+   "then": "      </div>\n\n      {showOpener && <OfferOpener listingId={listingId} askCents={askCents} onDone={(m) => { success(m); router.refresh(); }} onError={toastError} />}\n\n      {myThread && (\n        <ThreadView thread={myThread} viewer=\"buyer\" askCents={askCents} listingId={listingId}"
+  },
+  {
+   "id": "CONTROL-8FFE8A1440D5",
+   "desc": "ThreadView at line 70",
+   "then": "\n      {myThread && (\n        <ThreadView thread={myThread} viewer=\"buyer\" askCents={askCents} listingId={listingId}\n          onDone={(m) => { success(m); router.refresh(); }} onError={toastError} />\n      )}\n"
+  },
+  {
+   "id": "CONTROL-E646272FF758",
+   "desc": "ThreadView at line 88",
+   "then": "                    </span>\n                  </div>\n                  <ThreadView thread={t} viewer=\"seller\" askCents={askCents} listingId={listingId}\n                    onDone={(m) => { success(m); router.refresh(); }} onError={toastError} />\n                </div>\n              ))}"
+  },
+  {
+   "id": "CONTROL-C6D755C15CF7",
+   "desc": "button at line 111",
+   "then": "  if (!open) {\n    return (\n      <button onClick={() => setOpen(true)}\n        className=\"inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-brand-fg transition hover:opacity-90\">\n        <CircleDollarSign className=\"h-4 w-4\" /> {tr('negotiation.makeAnOffer')}\n      </button>"
+  },
+  {
+   "id": "CONTROL-130E0DC68E49",
+   "desc": "input at line 135",
+   "then": "        <div className=\"relative flex-1\">\n          <span className=\"pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted\">$</span>\n          <input type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)}\n            className=\"h-11 w-full rounded-xl border border-border bg-bg pl-7 pr-3 text-sm outline-none focus:border-brand\" />\n        </div>\n        <button onClick={submit} disabled={pending}"
+  },
+  {
+   "id": "CONTROL-1A5B83A0F8D7",
+   "desc": "button at line 138",
+   "then": "            className=\"h-11 w-full rounded-xl border border-border bg-bg pl-7 pr-3 text-sm outline-none focus:border-brand\" />\n        </div>\n        <button onClick={submit} disabled={pending}\n          className=\"inline-flex h-11 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\">\n          {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <ArrowRight className=\"h-4 w-4\" />} {tr('negotiation.send')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-D284CFA39A40",
+   "desc": "input at line 143",
+   "then": "        </button>\n      </div>\n      <input value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={500} placeholder={tr('negotiation.addANoteOptional')}\n        className=\"h-9 w-full rounded-lg border border-border bg-bg px-3 text-xs outline-none focus:border-brand\" />\n      <p className=\"text-[11px] text-muted\">{tr('negotiation.offersBelowThe')} {money(askCents)} {tr('negotiation.askingPriceTheSellerCanAccept')}</p>\n    </div>"
+  },
+  {
+   "id": "CONTROL-AD20D1A30BD3",
+   "desc": "button at line 213",
+   "then": "            <div className=\"flex flex-wrap gap-2\">\n              {actions.includes('accept') && (\n                <button onClick={() => respond('accept')} disabled={pending}\n                  className=\"inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/25 disabled:opacity-50\">\n                  {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <Check className=\"h-3 w-3\" />} {tr('negotiation.accept')} {money(thread.currentAmountCents)}\n                </button>"
+  },
+  {
+   "id": "CONTROL-B20686BCECCA",
+   "desc": "button at line 219",
+   "then": "              )}\n              {actions.includes('counter') && (\n                <button onClick={() => setCountering(true)} disabled={pending}\n                  className=\"inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold transition hover:bg-elevated disabled:opacity-50\">\n                  <CircleDollarSign className=\"h-3 w-3\" /> {tr('negotiation.counter')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-38D428D0CA6D",
+   "desc": "button at line 225",
+   "then": "              )}\n              {actions.includes('decline') && (\n                <button onClick={() => respond('decline')} disabled={pending}\n                  className=\"inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition hover:text-rose-400 disabled:opacity-50\">\n                  <X className=\"h-3 w-3\" /> {tr('negotiation.decline')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-23C9AF29D2D4",
+   "desc": "button at line 231",
+   "then": "              )}\n              {actions.includes('withdraw') && (\n                <button onClick={() => respond('withdraw')} disabled={pending}\n                  className=\"inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition hover:text-rose-400 disabled:opacity-50\">\n                  <X className=\"h-3 w-3\" /> {tr('negotiation.withdraw')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-5272E86F5E4F",
+   "desc": "input at line 242",
+   "then": "              <div className=\"relative flex-1\">\n                <span className=\"pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted\">$</span>\n                <input type=\"number\" inputMode=\"decimal\" min=\"0\" step=\"0.01\" value={amt} onChange={(e) => setAmt(e.target.value)}\n                  className=\"h-9 w-full rounded-lg border border-border bg-bg pl-7 pr-3 text-sm outline-none focus:border-brand\" />\n              </div>\n              <button onClick={sendCounter} disabled={pending}"
+  },
+  {
+   "id": "CONTROL-01A672CE372B",
+   "desc": "button at line 245",
+   "then": "                  className=\"h-9 w-full rounded-lg border border-border bg-bg pl-7 pr-3 text-sm outline-none focus:border-brand\" />\n              </div>\n              <button onClick={sendCounter} disabled={pending}\n                className=\"inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\">\n                {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <ArrowRight className=\"h-3 w-3\" />} {tr('negotiation.send')}\n              </button>"
+  },
+  {
+   "id": "CONTROL-52CD1EE30E60",
+   "desc": "button at line 249",
+   "then": "                {pending ? <Loader2 className=\"h-3 w-3 animate-spin\" /> : <ArrowRight className=\"h-3 w-3\" />} {tr('negotiation.send')}\n              </button>\n              <button onClick={() => setCountering(false)} className=\"text-xs text-muted hover:text-fg\">{tr('negotiation.cancel')}</button>\n            </div>\n          )}\n        </div>"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "file": "components/admin/ticket-row-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-45C0952F9C27",
+   "desc": "button at line 33",
+   "then": "  return (\n    <div className=\"relative\">\n      <button\n        onClick={() => setOpen((v) => !v)}\n        disabled={isPending}\n        className=\"flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated focus-ring disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-4B493675E398",
+   "desc": "div at line 42",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-44 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {status !== 'resolved' && status !== 'closed' && (\n              <button"
+  },
+  {
+   "id": "CONTROL-244042C33861",
+   "desc": "button at line 45",
+   "then": "          <div className=\"absolute right-0 top-full z-20 mt-1 w-44 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {status !== 'resolved' && status !== 'closed' && (\n              <button\n                onClick={() => act(resolveTicketAction)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-success hover:bg-elevated\"\n              >"
+  },
+  {
+   "id": "CONTROL-341BC7E947DF",
+   "desc": "button at line 53",
+   "then": "            )}\n            {status !== 'closed' && (\n              <button\n                onClick={() => act(closeTicketAction)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated\"\n              >"
+  },
+  {
+   "id": "CONTROL-E6D20602CDFF",
+   "desc": "button at line 61",
+   "then": "            )}\n            {(status === 'resolved' || status === 'closed') && (\n              <button\n                onClick={() => act(reopenTicketAction)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-brand-text hover:bg-elevated\"\n              >"
+  },
+  {
+   "id": "CONTROL-AD1B4B649C10",
+   "desc": "button at line 68",
+   "then": "              </button>\n            )}\n            <button className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated\">\n              <User className=\"h-4 w-4\" /> {t('ticketRowActions.assignAgent')}\n            </button>\n          </div>"
+  }
+ ]
+}

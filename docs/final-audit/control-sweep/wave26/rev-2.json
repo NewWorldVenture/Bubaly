@@ -1,0 +1,45 @@
+[
+ {
+  "component": "components/billing/family-delivered-value.tsx",
+  "test": "tests/the-delivered-value-panel-shows-the-familys-last-week-of-completed-plans-and-retries-a-failed-read.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4869EA82901B",
+    "it": "CONTROL-4869EA82901B the Try again button re-asks the server after a failed read and then shows the family's numbers",
+    "note": "Real FamilyDeliveredValue; action rejects, alert shown with no zero; Try again located by name, type=button, inside the alert; click re-calls loadFamilyDeliveredValueAction, screen shows Loading then the new numbers. Second it covers an {available:false} reply."
+   },
+   {
+    "id": "CONTROL-1803168BD003",
+    "it": "CONTROL-1803168BD003 FamilyDeliveredValue hands the summary only its own family's answer, and a retry callback that re-reads",
+    "note": "Reply for another familyId renders as unreadable; the onRetry it passes starts a new read whose result shows on screen. Separate it covers a household switch hiding the previous family's numbers at once. Observation (not recorded as a defect, shared catalogue key used by 3 components): timeSaved.undatedCompletedPlans is not plural-aware and is shown even at 0 ('0 completed plans have no completion date...')."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/readiness-module.tsx",
+  "test": "tests/the-readiness-horizons-show-each-gap-as-a-link-to-fix-it-and-let-bubaly-handle-the-rest.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B458FB6E4FB2",
+    "it": "CONTROL-B458FB6E4FB2 each gap is a link, named by the gap, to the existing screen that closes it",
+    "note": "Gap Link now at line 95 inside ReadinessHorizons (mounted on app/(app)/dashboard/readiness/page.tsx; ReadinessModule itself is unmounted). Cards from the real assessReadiness: meals gap on tomorrow and bills gap on week land in their own cards with distinct hrefs; every href resolves to an existing app/(app) page."
+   },
+   {
+    "id": "CONTROL-F2CB65146EAE",
+    "it": "CONTROL-F2CB65146EAE the handle-it button files the card\u2019s gap sentence with Bubaly, shows it is asking, and opens the run page",
+    "note": "HandleItButton at line 111, label now translated (uiText.letBubalyHandleIt / uiText.anythingIAmMissing). Real HandleItButton and submitAIRequest; only fetch is stubbed. Covers POST body = card.handleIt, disabled+spinner while pending, success toast + router.push(redirect) on a plan; further its cover the clear-card answer toast and the 429 error toast with retry wait."
+   }
+  ]
+ },
+ {
+  "component": "components/i18n/language-picker.tsx",
+  "test": "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A95F42458C5F",
+    "it": "CONTROL-A95F42458C5F the Change language trigger is a named button that opens and closes the language list",
+    "note": "Trigger (current line 194): type=button, aria-label 'Change language', aria-expanded/aria-controls follow the list, click toggles the listbox open and closed."
+   }
+  ]
+ }
+]

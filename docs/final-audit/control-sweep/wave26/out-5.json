@@ -1,0 +1,32 @@
+{
+ "file": "components/app/theme-switch.tsx",
+ "test": "tests/the-theme-switch-applies-and-remembers-dark-or-light-and-marks-the-one-in-force.test.ts",
+ "tests_passed": 4,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3D8B432E2B9B",
+   "status": "covered",
+   "it": "CONTROL-3D8B432E2B9B the Dark button applies dark to the page, remembers it over a stored Light, and becomes the pressed one",
+   "note": "Dark button: type=button, writes THEME_KEY=dark, sets <html> class and colorScheme, aria-pressed follows. See defect: the other mounted switch does not follow."
+  },
+  {
+   "id": "CONTROL-4D55F619213D",
+   "status": "covered",
+   "it": "CONTROL-4D55F619213D the Light button applies light to the page, remembers it, and becomes the pressed one",
+   "note": "Light button: type=button, writes THEME_KEY=light, sets <html> class and colorScheme, aria-pressed follows. See defect: the other mounted switch does not follow."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Two ThemeSwitch instances are on screen at once on desktop (sidebar account card in the lg sidebar, and the avatar menu in the top bar), each with its own useTheme state. Choosing Light in the avatar menu applies light to the page but the sidebar switch keeps Dark marked pressed (and vice versa) until a reload.",
+   "evidence": "components/app/sidebar-account.tsx:55 and components/app/app-shell.tsx:265 both render <ThemeSwitch />; the sidebar is `hidden lg:flex` and UserMenu is always in the header. components/theme/use-theme.ts keeps theme in per-instance useState and setTheme only updates that instance; ThemeSwitch derives aria-pressed from it."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Choosing a theme in one ThemeSwitch (avatar menu) now moves the pressed mark in the other one on screen (sidebar account card) via a window event; test 'a choice made in one switch (the avatar menu) also moves the pressed mark in the other one on screen (the sidebar card)' fails before and passes after.",
+   "commit": "135af89312b56f226127a3c5e22cd61bac5ccb39"
+  }
+ ]
+}

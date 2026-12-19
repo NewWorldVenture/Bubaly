@@ -1,0 +1,80 @@
+{
+ "file": "components/modules/utilities-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-301FCED12B8C",
+   "desc": "ErrorState at line 86",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('utilitiesModule.couldNotLoadUtilityBills')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-C0B933E1505E",
+   "desc": "Button at line 94",
+   "then": "        <div className=\"flex items-center gap-2\">\n          {kinds.length > 0 && (\n            <Button variant=\"secondary\" onClick={analyze} disabled={analyzing}>\n              {analyzing ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Sparkles className=\"h-4 w-4\" />} {t('utilities.aiSavings')}\n            </Button>\n          )}"
+  },
+  {
+   "id": "CONTROL-2DA5EE47C565",
+   "desc": "Button at line 99",
+   "then": "          )}\n          <AiInsight kind=\"utilities\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {t('utilities.addBill')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-DF7B41C81510",
+   "desc": "button at line 174",
+   "then": "          <div key={b.id} className=\"flex items-center justify-between gap-3 rounded-xl border border-border bg-surface/40 p-3 text-sm\">\n            <span>{utilityLabel(b.kind)} \u00b7 <span className=\"font-medium\">{usd(b.amount_cents)}</span> \u00b7 {fmtDate(b.period_month)}{b.usage ? ` \u00b7 ${b.usage}${b.unit ?? ''}` : ''}</span>\n            <button onClick={() => remove(b.id)} className=\"text-muted hover:text-danger\" aria-label={t('utilities.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n          </div>\n        ))}\n      </div>"
+  },
+  {
+   "id": "CONTROL-2DEEFBAC89EB",
+   "desc": "Modal at line 180",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('utilities.addUtilityBill')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.utility')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{UTILITY_KINDS.map((k) => <option key={k} value={k}>{utilityLabel(k)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-EB2C539C012A",
+   "desc": "form at line 181",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={t('utilities.addUtilityBill')}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.utility')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{UTILITY_KINDS.map((k) => <option key={k} value={k}>{utilityLabel(k)}</option>)}</Select>}</Field>\n              <Field label={t('utilities.month')}>{(id) => <Input id={id} type=\"date\" value={form.period_month} onChange={(e) => setForm({ ...form, period_month: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C3097D535E18",
+   "desc": "Select at line 183",
+   "then": "          <form onSubmit={save} className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.utility')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{UTILITY_KINDS.map((k) => <option key={k} value={k}>{utilityLabel(k)}</option>)}</Select>}</Field>\n              <Field label={t('utilities.month')}>{(id) => <Input id={id} type=\"date\" value={form.period_month} onChange={(e) => setForm({ ...form, period_month: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8D257866F673",
+   "desc": "Input at line 184",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.utility')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{UTILITY_KINDS.map((k) => <option key={k} value={k}>{utilityLabel(k)}</option>)}</Select>}</Field>\n              <Field label={t('utilities.month')}>{(id) => <Input id={id} type=\"date\" value={form.period_month} onChange={(e) => setForm({ ...form, period_month: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C268A6F78BDA",
+   "desc": "Input at line 187",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={t('utilities.provider')}>{(id) => <Input id={id} value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-72BB45B6A8F1",
+   "desc": "Input at line 188",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.amount')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />}</Field>\n              <Field label={t('utilities.provider')}>{(id) => <Input id={id} value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.usageOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.usage} onChange={(e) => setForm({ ...form, usage: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-0DD321D00E25",
+   "desc": "Input at line 191",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.usageOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.usage} onChange={(e) => setForm({ ...form, usage: e.target.value })} />}</Field>\n              <Field label={t('utilities.unitKwhGal')}>{(id) => <Input id={id} value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('utilities.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-29D48D8436AE",
+   "desc": "Input at line 192",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('utilities.usageOptional')}>{(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" step=\"0.01\" value={form.usage} onChange={(e) => setForm({ ...form, usage: e.target.value })} />}</Field>\n              <Field label={t('utilities.unitKwhGal')}>{(id) => <Input id={id} value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('utilities.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-059A39118102",
+   "desc": "Textarea at line 194",
+   "then": "              <Field label={t('utilities.unitKwhGal')}>{(id) => <Input id={id} value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />}</Field>\n            </div>\n            <Field label={t('utilities.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('utilities.cancel')}</Button>\n              <Button type=\"submit\">Add</Button>"
+  },
+  {
+   "id": "CONTROL-35E504EF26B7",
+   "desc": "Button at line 196",
+   "then": "            <Field label={t('utilities.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />}</Field>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('utilities.cancel')}</Button>\n              <Button type=\"submit\">Add</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-36D56F194171",
+   "desc": "Button at line 197",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('utilities.cancel')}</Button>\n              <Button type=\"submit\">Add</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

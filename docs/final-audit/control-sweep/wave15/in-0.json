@@ -1,0 +1,45 @@
+{
+ "file": "components/capture/document-link-capture.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D0C1CF212159",
+   "desc": "label at line 60",
+   "then": "    <p className=\"text-sm text-muted\">{t('documentLink.description')}</p>\n    <p className=\"text-xs text-muted\">{t('documentLink.policy')}</p>\n    {messageId ? <label className=\"block text-sm\">{t('documentLink.choose')}\n      <select className=\"mt-2 w-full rounded-xl border border-border bg-surface p-3\" value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)}>\n        <option value=\"\">{t('documentLink.choose')}</option>\n        {candidates.map((url) => <option key={url} value={url}>{url}</option>)}"
+  },
+  {
+   "id": "CONTROL-457447AA85EC",
+   "desc": "select at line 61",
+   "then": "    <p className=\"text-xs text-muted\">{t('documentLink.policy')}</p>\n    {messageId ? <label className=\"block text-sm\">{t('documentLink.choose')}\n      <select className=\"mt-2 w-full rounded-xl border border-border bg-surface p-3\" value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)}>\n        <option value=\"\">{t('documentLink.choose')}</option>\n        {candidates.map((url) => <option key={url} value={url}>{url}</option>)}\n      </select>"
+  },
+  {
+   "id": "CONTROL-493E07CCDED4",
+   "desc": "label at line 66",
+   "then": "      </select>\n      {candidates.length === 0 && <span className=\"mt-2 block text-muted\">{t('documentLink.no_links')}</span>}\n    </label> : <label className=\"block text-sm\">{t('documentLink.url')}\n      <input className=\"mt-2 w-full rounded-xl border border-border bg-surface p-3\" type=\"url\" maxLength={2_000} value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)} />\n    </label>}\n    {result?.ok ? <div role=\"status\" className=\"space-y-2\">"
+  },
+  {
+   "id": "CONTROL-9E6CDDB07E19",
+   "desc": "input at line 67",
+   "then": "      {candidates.length === 0 && <span className=\"mt-2 block text-muted\">{t('documentLink.no_links')}</span>}\n    </label> : <label className=\"block text-sm\">{t('documentLink.url')}\n      <input className=\"mt-2 w-full rounded-xl border border-border bg-surface p-3\" type=\"url\" maxLength={2_000} value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)} />\n    </label>}\n    {result?.ok ? <div role=\"status\" className=\"space-y-2\">\n      <p>{t('documentLink.saved')}</p>"
+  },
+  {
+   "id": "CONTROL-D2D195DC2186",
+   "desc": "a at line 72",
+   "then": "      <p>{t('documentLink.saved')}</p>\n      {result.data.partial && <p className=\"text-amber-600\">{t('documentLink.partial')}</p>}\n      <a className=\"text-brand-text underline\" href={`/dashboard/paperwork#paperwork-${result.data.id}`}>{t('documentLink.review')}</a>\n    </div> : <>\n      {result && <div role=\"alert\">\n        <p>{t(result.saved && result.retryable ? 'documentLink.saved_retry' : `documentLink.${result.reason}`)}</p>"
+  },
+  {
+   "id": "CONTROL-1A128B6B1B86",
+   "desc": "a at line 76",
+   "then": "      {result && <div role=\"alert\">\n        <p>{t(result.saved && result.retryable ? 'documentLink.saved_retry' : `documentLink.${result.reason}`)}</p>\n        {result.reason === 'step_up' && result.stepUp && <a className=\"text-brand-text underline\" href={result.stepUp}>{t('documentLink.verify')}</a>}\n      </div>}\n      <button type=\"button\" onClick={() => void save()} disabled={selection.busy || !canonicalDocumentUrl(selection.url) || (!!result && !result.ok && !result.retryable)}\n        className=\"rounded-xl bg-brand px-4 py-2 font-semibold text-white disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-2AD21AEBDC8A",
+   "desc": "button at line 78",
+   "then": "        {result.reason === 'step_up' && result.stepUp && <a className=\"text-brand-text underline\" href={result.stepUp}>{t('documentLink.verify')}</a>}\n      </div>}\n      <button type=\"button\" onClick={() => void save()} disabled={selection.busy || !canonicalDocumentUrl(selection.url) || (!!result && !result.ok && !result.retryable)}\n        className=\"rounded-xl bg-brand px-4 py-2 font-semibold text-white disabled:opacity-50\">\n        {t(selection.busy ? 'documentLink.importing' : result?.retryable ? 'documentLink.retry' : 'documentLink.import')}\n      </button>"
+  },
+  {
+   "id": "CONTROL-E41BAE03A270",
+   "desc": "button at line 83",
+   "then": "      </button>\n    </>}\n    {(result || selection.busy) && <button type=\"button\" className=\"ml-3 text-sm underline\" onClick={() => choose('')}>{t('documentLink.reset')}</button>}\n  </section>;\n}\n"
+  }
+ ]
+}

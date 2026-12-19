@@ -1,0 +1,221 @@
+{
+ "file": "components/modules/concierge-calls-module.tsx",
+ "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9C84470C4BA1",
+   "status": "covered",
+   "it": "CONTROL-9C84470C4BA1 the header’s Request a call button opens the composer and, pressed again, closes it",
+   "note": "Driven by click in the rendered tree."
+  },
+  {
+   "id": "CONTROL-1F5254DF55DE",
+   "status": "defect",
+   "it": "CONTROL-1F5254DF55DE a saved plan closes the composer and says “Call plan saved.”",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A saved plan does not appear in the list."
+  },
+  {
+   "id": "CONTROL-5092036B51E5",
+   "status": "covered",
+   "it": "CONTROL-5092036B51E5 a call’s summary line opens its call plan, closes it again, and only one call is open at a time",
+   "note": "Driven by click in the rendered tree."
+  },
+  {
+   "id": "CONTROL-BDC2EB52FBAC",
+   "status": "defect",
+   "it": "CONTROL-BDC2EB52FBAC the log-what-happened box is offered only on a call still waiting to be made, and a logged outcome says “Outcome logged”",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A logged call keeps its old state pill and still offers the log box."
+  },
+  {
+   "id": "CONTROL-F5451B93FAEB",
+   "status": "defect",
+   "it": "CONTROL-F5451B93FAEB Cancel is offered only on a call that has not been made, cancels that call, and shows why a refused one was not cancelled",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. Also cancels on one tap with no confirmation, and a cancelled call cannot be put back."
+  },
+  {
+   "id": "CONTROL-E661761FEC2F",
+   "status": "defect",
+   "it": "CONTROL-E661761FEC2F Try again is offered on a failed, draft or needs-you call, puts that call back in the queue, and shows why a refused one was not",
+   "note": "DEFECT: after the write the list on screen does not change. concierge_calls is not in the realtime publication, so the module's only refresh never runs; the toast reports success over a stale list until the page is reloaded. A re-queued call keeps its Failed pill and Try again button."
+  },
+  {
+   "id": "CONTROL-8BE35A40EF54",
+   "status": "covered",
+   "it": "CONTROL-8BE35A40EF54 CONTROL-AFB728BE6C6A the Log what happened box takes what the parent types, keeps it when the save is refused and empties once it is saved",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-AFB728BE6C6A",
+   "status": "covered",
+   "it": "CONTROL-8BE35A40EF54 CONTROL-AFB728BE6C6A the Log what happened box takes what the parent types, keeps it when the save is refused and empties once it is saved",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-C2CC074D313F",
+   "status": "defect",
+   "it": "CONTROL-C2CC074D313F Save outcome needs at least two letters, sends the outcome for that call once, and is disabled while it is on its way",
+   "note": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+  },
+  {
+   "id": "CONTROL-9813855FEAC9",
+   "status": "covered",
+   "it": "CONTROL-9813855FEAC9 the composer’s Close button (the X) closes it without saving anything",
+   "note": "Driven by click in the rendered tree."
+  },
+  {
+   "id": "CONTROL-52987A4E082B",
+   "status": "covered",
+   "it": "CONTROL-52987A4E082B CONTROL-46E710473E60 What to do offers the seven kinds of call and sends the one picked",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-46E710473E60",
+   "status": "covered",
+   "it": "CONTROL-52987A4E082B CONTROL-46E710473E60 What to do offers the seven kinds of call and sends the one picked",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-9DE477C5354C",
+   "status": "covered",
+   "it": "CONTROL-9DE477C5354C CONTROL-99F035F7682D Type of place offers the nine kinds of place and sends the one picked",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-99F035F7682D",
+   "status": "covered",
+   "it": "CONTROL-9DE477C5354C CONTROL-99F035F7682D Type of place offers the nine kinds of place and sends the one picked",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-B714DD9FE122",
+   "status": "covered",
+   "it": "CONTROL-B714DD9FE122 CONTROL-73E7EAB36DC6 Who to call is required: the name typed is the name sent, and one letter is not enough to save",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-73E7EAB36DC6",
+   "status": "covered",
+   "it": "CONTROL-B714DD9FE122 CONTROL-73E7EAB36DC6 Who to call is required: the name typed is the name sent, and one letter is not enough to save",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-A864BF895B07",
+   "status": "covered",
+   "it": "CONTROL-A864BF895B07 CONTROL-4DC1DFC22138 Phone is optional: a number typed is sent and queues the call, and it asks for a telephone keypad",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-4DC1DFC22138",
+   "status": "covered",
+   "it": "CONTROL-A864BF895B07 CONTROL-4DC1DFC22138 Phone is optional: a number typed is sent and queues the call, and it asks for a telephone keypad",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-818D225E1462",
+   "status": "covered",
+   "it": "CONTROL-818D225E1462 CONTROL-1C7E39681EA5 For whom sends the family member the call is about",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-1C7E39681EA5",
+   "status": "covered",
+   "it": "CONTROL-818D225E1462 CONTROL-1C7E39681EA5 For whom sends the family member the call is about",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-D7207C27C7F8",
+   "status": "covered",
+   "it": "CONTROL-D7207C27C7F8 CONTROL-63790188AE87 Goal is required: the words typed are the goal sent, and three letters are not enough to save",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-63790188AE87",
+   "status": "covered",
+   "it": "CONTROL-D7207C27C7F8 CONTROL-63790188AE87 Goal is required: the words typed are the goal sent, and three letters are not enough to save",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-2E3E9F3B4E0B",
+   "status": "covered",
+   "it": "CONTROL-2E3E9F3B4E0B CONTROL-2BBE8846828D Preferred times sends when the family would like the appointment",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-2BBE8846828D",
+   "status": "covered",
+   "it": "CONTROL-2E3E9F3B4E0B CONTROL-2BBE8846828D Preferred times sends when the family would like the appointment",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-2E81D49F385C",
+   "status": "covered",
+   "it": "CONTROL-2E81D49F385C CONTROL-C19B1A63D666 Reference # sends the account or booking number to quote",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-C19B1A63D666",
+   "status": "covered",
+   "it": "CONTROL-2E81D49F385C CONTROL-C19B1A63D666 Reference # sends the account or booking number to quote",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-2C3B09CE4878",
+   "status": "covered",
+   "it": "CONTROL-2C3B09CE4878 CONTROL-E02A87E4EFDF Anything else sends the extra instruction for the call",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-E02A87E4EFDF",
+   "status": "covered",
+   "it": "CONTROL-2C3B09CE4878 CONTROL-E02A87E4EFDF Anything else sends the extra instruction for the call",
+   "note": "Located by its visible label/name in the rendered tree and driven; label and its control share one it."
+  },
+  {
+   "id": "CONTROL-20AFA9430859",
+   "status": "covered",
+   "it": "CONTROL-20AFA9430859 the composer’s Cancel button closes it without saving, and is disabled while a save is running",
+   "note": "Driven by click in the rendered tree."
+  },
+  {
+   "id": "CONTROL-C05138354C9F",
+   "status": "defect",
+   "it": "CONTROL-C05138354C9F Save the call plan sends the request once, is disabled while it is on its way, and shows why a refused one was not saved",
+   "note": "DEFECT: a rejected server action (offline) is not caught: the button stays disabled with its spinner forever and no error is shown. The ok/refused paths are covered by the named it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The call list never updates after a write: a saved plan, a cancel, a re-queue and a logged outcome all toast success over an unchanged list.",
+   "evidence": "components/modules/concierge-calls-module.tsx: the only setCalls() is inside the realtime handler, which is guarded by `if (!isRealtimePublished('concierge_calls')) return;` and concierge_calls is not in REALTIME_TABLES (tests/realtime-publication-drift.test.ts pins that). No action revalidates and useState(initialCalls) ignores new props."
+  },
+  {
+   "summary": "Cancel on a call acts on one tap with no confirmation, and cancelling is terminal (requeueCallAction does not accept a cancelled row).",
+   "evidence": "onCancel(id) calls cancelCallAction(id) directly; actions.ts requeue filter is .in('status', ['draft','failed','action_needed'])."
+  },
+  {
+   "summary": "A server action that rejects (offline, dropped connection) is swallowed: Save the call plan and Save outcome stay disabled and spinning forever, Cancel and Try again do nothing and say nothing.",
+   "evidence": "Composer.submit and LogOutcome.submit set saving=true and await the action with no try/finally; onCancel/onRequeue are invoked as `void onCancel(id)` with no catch."
+  },
+  {
+   "summary": "A child (non-manager) is shown every write control (Request a call, Save, Cancel, Try again, Save outcome) although every action is manager-only; each press only produces the server refusal toast. Not fixed: the component is not told the role (needs a prop from the page).",
+   "evidence": "The page renders the module for any family member; the module never reads the role; actions.ts refuses with actions.onlyParentsGuardiansCan* for non-managers."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The module re-reads the queue after each of its own writes (save plan, cancel, try again, log outcome), before the toast, so the list, state pills, buttons and stat tiles are current.",
+   "commit": "cca524fc1"
+  },
+  {
+   "summary": "Cancel asks first, naming the call (translated in all 7 catalogues); declining changes nothing.",
+   "commit": "cca524fc1"
+  },
+  {
+   "summary": "A rejected server action is reported and the Save buttons are re-enabled instead of spinning forever; Cancel and Try again no longer fail silently.",
+   "commit": "cca524fc1"
+  }
+ ],
+ "tests_passed_after_fix": 33
+}

@@ -1,0 +1,10 @@
+{
+ "file": "components/admin/strategy-metric-tiles.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-18452224D121",
+   "desc": "a at line 106",
+   "then": "              <p className=\"mt-0.5 text-xs text-muted\">{tile.detail}</p>\n              {tile.tone === 'unavailable' && (\n                <a className=\"mt-1 inline-block text-xs underline\" href=\"/admin/reports\">{t('timeSaved.tryAgain')}</a>\n              )}\n              {tile.key === 'compression' && (\n                <p className=\"mt-1 text-xs text-muted\">{t('strategyMetrics.compressionEvidenceMethodology')}</p>"
+  }
+ ]
+}

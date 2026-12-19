@@ -1,0 +1,10 @@
+{
+ "file": "components/app/close-account-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7ED9762A6797",
+   "desc": "Button at line 40",
+   "then": "            {t('closeAccount.takeABreakAnytimeClosingLocks')} <strong>{t('closeAccount.keepsAllYourData')}</strong> {t('closeAccount.reopenWheneverYouLikeAndPick')}\n          </p>\n          <Button variant=\"outline\" size=\"sm\" onClick={close} disabled={busy} aria-busy={busy}\n            className=\"mt-3 border-danger/40 text-danger hover:bg-danger/10\">\n            {busy ? 'Closing\u2026' : 'Close my account'}\n          </Button>"
+  }
+ ]
+}

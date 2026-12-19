@@ -1,0 +1,27 @@
+{
+ "CONTROL-DAA2B0987077": {
+  "test": "tests/the-run-timeline-lists-each-step-with-its-outcome-and-folds-the-activity-log-under-a-counted-disclosure.test.ts",
+  "status": "not_exercisable",
+  "note": "Now at line 252. A native <summary> with no handler of its own: the open/close is the browser's, and this suite has no DOM (no jsdom/happy-dom installed), so the toggle itself cannot be clicked. The named it asserts everything the component contributes: the summary is the first child of the only <details>, the disclosure starts closed and the click is not intercepted, the name is 'Activity (3)' counting only events with a message, the clock icon is aria-hidden, and the list it reveals holds one line per counted event with its time in the family zone. A second it proves the disclosure is absent when showActivity is false or no event has a message."
+ },
+ "CONTROL-F2405784000F": {
+  "test": "tests/the-plan-write-backs-turn-a-saved-concierge-plan-into-a-calendar-event-a-reminder-and-a-prep-task.test.ts",
+  "status": "defect",
+  "note": "The one mapped button renders three times (calendar, reminder, prep task). All three are driven by passing tests: action arguments, success toast, done label and disabled state, pending spinner, refused apply and retry, already-applied, no-date calendar, ledger read, failed ledger read. Status is defect because the handler loses a thrown action (see defects[0]); the hard-coded English is recorded only."
+ },
+ "CONTROL-1123DB6C29D2": {
+  "test": "tests/the-notification-bell-links-to-the-notification-list-and-badges-the-unread-notices-that-are-due.test.ts",
+  "status": "defect",
+  "note": "The Link is now an IntentLink (same href, class, aria-label). Driven as the real component with the real IntentLink: href /dashboard/notifications (route exists), accessible name and title from the count, badge text, 9+ cap, prefetch off until hover, live re-read on the realtime change, failed read keeps the badge, unmount removes the channel and drops a late read. Held as defect because for a member who is not a manager the badge counts shared family-wide notices they cannot mark read (see defects). The name and title are also hard-coded English."
+ },
+ "CONTROL-7ED9762A6797": {
+  "test": "tests/the-close-account-card-lets-a-parent-close-the-family-account-after-asking-first.test.ts",
+  "status": "defect",
+  "note": "Now at line 43. Driven by click: confirm sentence, closeAccountAction called once with no arguments, success toast, reload; sibling its cover the declined confirm, the busy/disabled/aria-busy state, a server refusal, and the step-up redirect back to /dashboard/billing?view=manage. Held as defect because a rejected action (network failure) leaves the button disabled for good with no message; also its label is hard-coded English."
+ },
+ "CONTROL-185E422C3D07": {
+  "test": "tests/the-workload-page-shows-who-carries-the-household-and-moves-a-chore-to-someone-lighter-in-one-tap.test.ts",
+  "status": "defect",
+  "note": "Now at line 196 (the per-suggestion Move it button). The happy path, the second row, the in-flight spinner/disabled state and a server refusal are driven against the real moveAssignmentAction and an in-memory database and pass. Four defects recorded: a thrown call loses the error and leaves the spinner; the button is offered to members the action always refuses; the Moved badge sticks to the chore rather than the move; the label is hard-coded English and the spinner state has no accessible name."
+ }
+}

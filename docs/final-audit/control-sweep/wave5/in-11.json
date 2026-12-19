@@ -1,0 +1,125 @@
+{
+ "file": "components/modules/knowledge-base-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-01B0DCE03693",
+   "desc": "Link at line 121",
+   "then": "                detected and the traits it learned \u2014 lives in Settings \u2192 Bubaly\n                AI. One click, so a family reviews all of it in one sitting. */}\n            <Link href=\"/dashboard/settings#ai\"\n              className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg\">\n              <Bot className=\"h-4 w-4\" /> {t('knowledgeBase.whatBubalyBelieves')}\n            </Link>"
+  },
+  {
+   "id": "CONTROL-743F002F9F6F",
+   "desc": "Link at line 126",
+   "then": "            </Link>\n            {canSeed && (\n              <Link href=\"/dashboard/knowledge/seed\"\n                className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg\">\n                <Database className=\"h-4 w-4\" /> {t('knowledgeBase.seedTestData')}\n              </Link>"
+  },
+  {
+   "id": "CONTROL-1047348C81EB",
+   "desc": "Button at line 131",
+   "then": "              </Link>\n            )}\n            <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('knowledgeBase.addAFact')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-3CE8600C9A94",
+   "desc": "Input at line 140",
+   "then": "        <div className=\"relative\">\n          <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <Input value={q} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setQ(e.target.value)} placeholder={t('knowledgeBase.searchFacts')} className=\"pl-9\" />\n        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <Chip active={memberFilter === 'all'} onClick={() => setMemberFilter('all')}>{t('knowledgeBase.everyone')}</Chip>"
+  },
+  {
+   "id": "CONTROL-F62621D1DE36",
+   "desc": "Chip at line 143",
+   "then": "        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <Chip active={memberFilter === 'all'} onClick={() => setMemberFilter('all')}>{t('knowledgeBase.everyone')}</Chip>\n          <Chip active={memberFilter === 'family'} onClick={() => setMemberFilter('family')}>{t('knowledgeBase.wholeFamily')}</Chip>\n          {members.map((m) => (\n            <Chip key={m.id} active={memberFilter === m.id} onClick={() => setMemberFilter(m.id)}>{m.display_name}</Chip>"
+  },
+  {
+   "id": "CONTROL-894D9130D26F",
+   "desc": "Chip at line 144",
+   "then": "        <div className=\"flex flex-wrap gap-1.5\">\n          <Chip active={memberFilter === 'all'} onClick={() => setMemberFilter('all')}>{t('knowledgeBase.everyone')}</Chip>\n          <Chip active={memberFilter === 'family'} onClick={() => setMemberFilter('family')}>{t('knowledgeBase.wholeFamily')}</Chip>\n          {members.map((m) => (\n            <Chip key={m.id} active={memberFilter === m.id} onClick={() => setMemberFilter(m.id)}>{m.display_name}</Chip>\n          ))}"
+  },
+  {
+   "id": "CONTROL-3F83982715CD",
+   "desc": "Chip at line 146",
+   "then": "          <Chip active={memberFilter === 'family'} onClick={() => setMemberFilter('family')}>{t('knowledgeBase.wholeFamily')}</Chip>\n          {members.map((m) => (\n            <Chip key={m.id} active={memberFilter === m.id} onClick={() => setMemberFilter(m.id)}>{m.display_name}</Chip>\n          ))}\n        </div>\n        <div className=\"flex flex-wrap gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-099F622286E4",
+   "desc": "Chip at line 150",
+   "then": "        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <Chip active={catFilter === 'all'} onClick={() => setCatFilter('all')} subtle>All</Chip>\n          {FACT_CATEGORY_ORDER.map((c) => (\n            <Chip key={c} active={catFilter === c} onClick={() => setCatFilter(c)} subtle>{FACT_CATEGORY_LABELS[c]}</Chip>\n          ))}"
+  },
+  {
+   "id": "CONTROL-7B966E8F8D80",
+   "desc": "Chip at line 152",
+   "then": "          <Chip active={catFilter === 'all'} onClick={() => setCatFilter('all')} subtle>All</Chip>\n          {FACT_CATEGORY_ORDER.map((c) => (\n            <Chip key={c} active={catFilter === c} onClick={() => setCatFilter(c)} subtle>{FACT_CATEGORY_LABELS[c]}</Chip>\n          ))}\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-491C4AEC2B0F",
+   "desc": "Button at line 160",
+   "then": "        <EmptyState icon={Brain} title={t('knowledgeBase.nothingSavedYet')}\n          description={t('knowledgeBaseModule.captureTheFactsYouAlways')}\n          action={<Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('knowledgeBase.addAFact')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {grouped.map(([cat, items]) => ("
+  },
+  {
+   "id": "CONTROL-451E051C01E4",
+   "desc": "button at line 180",
+   "then": "                    </div>\n                    <div className=\"flex shrink-0 items-center gap-0.5\">\n                      <button onClick={() => copyValue(f)} aria-label={t('knowledgeBase.copyValue')} title={t('knowledgeBase.copy')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-fg\">\n                        {copiedId === f.id ? <Check className=\"h-3.5 w-3.5 text-emerald-300\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n                      </button>\n                      <button onClick={() => togglePin(f)} aria-label={f.is_pinned ? 'Unpin' : 'Pin'} title={f.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-brand-text\">"
+  },
+  {
+   "id": "CONTROL-4C07F6A5737E",
+   "desc": "button at line 183",
+   "then": "                        {copiedId === f.id ? <Check className=\"h-3.5 w-3.5 text-emerald-300\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n                      </button>\n                      <button onClick={() => togglePin(f)} aria-label={f.is_pinned ? 'Unpin' : 'Pin'} title={f.is_pinned ? 'Unpin' : 'Pin'} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-brand-text\">\n                        {f.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}\n                      </button>\n                      <button onClick={() => openEdit(f)} aria-label={t('knowledgeBase.edit')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-B06C7AB81042",
+   "desc": "button at line 186",
+   "then": "                        {f.is_pinned ? <PinOff className=\"h-3.5 w-3.5\" /> : <Pin className=\"h-3.5 w-3.5\" />}\n                      </button>\n                      <button onClick={() => openEdit(f)} aria-label={t('knowledgeBase.edit')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => remove(f)} aria-label={t('knowledgeBase.remove')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-2846D92540C2",
+   "desc": "button at line 187",
+   "then": "                      </button>\n                      <button onClick={() => openEdit(f)} aria-label={t('knowledgeBase.edit')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => remove(f)} aria-label={t('knowledgeBase.remove')} className=\"rounded p-1.5 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </li>\n                ))}"
+  },
+  {
+   "id": "CONTROL-307941EB651C",
+   "desc": "Modal at line 198",
+   "then": "\n      {/* Add / edit */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit fact' : 'Add a fact'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('knowledgeBase.about')}>"
+  },
+  {
+   "id": "CONTROL-BF765BB39E06",
+   "desc": "form at line 199",
+   "then": "      {/* Add / edit */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit fact' : 'Add a fact'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('knowledgeBase.about')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-AAE1BEA6BDC9",
+   "desc": "Select at line 203",
+   "then": "            <Field label={t('knowledgeBase.about')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n                  <option value=\"\">{t('knowledgeBase.wholeFamily')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-07B8CCCC18D9",
+   "desc": "Select at line 211",
+   "then": "            <Field label={t('knowledgeBase.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as FactCategory }))}>\n                  {FACT_CATEGORY_ORDER.map((c) => <option key={c} value={c}>{FACT_CATEGORY_LABELS[c]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-D3F539499DE0",
+   "desc": "Input at line 218",
+   "then": "          </div>\n          <Field label={t('knowledgeBase.label')} required>\n            {(id) => <Input id={id} value={form.label} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} placeholder={t('knowledgeBase.eGShoeSizeAllergyPediatrician')} autoFocus />}\n          </Field>\n          <Field label={t('knowledgeBase.value')} required>\n            {(id) => <Input id={id} value={form.value} onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))} placeholder={t('knowledgeBase.eGUs2PeanutsDr')} />}"
+  },
+  {
+   "id": "CONTROL-1700CA4E1E2E",
+   "desc": "Input at line 221",
+   "then": "          </Field>\n          <Field label={t('knowledgeBase.value')} required>\n            {(id) => <Input id={id} value={form.value} onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))} placeholder={t('knowledgeBase.eGUs2PeanutsDr')} />}\n          </Field>\n          <Field label={t('knowledgeBase.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('knowledgeBase.anyExtraDetail')} />}"
+  },
+  {
+   "id": "CONTROL-24A45C3B6D20",
+   "desc": "Textarea at line 224",
+   "then": "          </Field>\n          <Field label={t('knowledgeBase.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('knowledgeBase.anyExtraDetail')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('knowledgeBase.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-B16ED6EE9444",
+   "desc": "Button at line 227",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('knowledgeBase.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add fact'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-96321239185D",
+   "desc": "Button at line 228",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('knowledgeBase.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add fact'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-3E7C992F81FD",
+   "desc": "button at line 238",
+   "then": "function Chip({ active, onClick, subtle, children }: { active: boolean; onClick: () => void; subtle?: boolean; children: React.ReactNode }) {\n  return (\n    <button onClick={onClick}\n      className={cn('rounded-lg border px-2.5 py-1 text-xs font-medium transition',\n        active ? 'border-brand bg-brand text-white'\n          : subtle ? 'border-border bg-surface/50 text-muted hover:text-fg'"
+  }
+ ]
+}

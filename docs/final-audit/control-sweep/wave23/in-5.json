@@ -1,0 +1,20 @@
+{
+ "file": "components/vacations/trip-emergency.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C68171BAFE5D",
+   "desc": "ErrorState at line 58",
+   "then": "  if (contactsLoading || medicalLoading) return <LoadingBlock />;\n  if (contactsError || medicalError) {\n    return <ErrorState message={t('tripEmergency.couldNotLoadTheEmergency')} onRetry={() => { void Promise.all([refreshContacts(), refreshMedical()]); }} />;\n  }\n  if (contacts.length === 0 && medical.length === 0) return null;\n"
+  },
+  {
+   "id": "CONTROL-C9A504B2BD7B",
+   "desc": "Button at line 66",
+   "then": "      <div className=\"flex items-center justify-between gap-2\">\n        <h2 className=\"flex items-center gap-2 text-lg font-semibold text-rose-200\"><ShieldAlert className=\"h-5 w-5\" /> {t('tripEmergency.emergencySummary')}</h2>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => window.print()}><Printer className=\"h-4 w-4\" /> {t('tripEmergency.print')}</Button>\n      </div>\n      {contacts.length > 0 && (\n        <div className=\"mt-3\">"
+  },
+  {
+   "id": "CONTROL-DE6EBC2C2874",
+   "desc": "a at line 76",
+   "then": "                <span className=\"font-medium\">{c.name}</span>\n                {c.category && <span className=\"text-xs text-muted\">({c.category})</span>}\n                {c.phone && <a href={`tel:${c.phone}`} className=\"flex items-center gap-1 text-brand-text\"><Phone className=\"h-3 w-3\" /> {c.phone}</a>}\n              </li>\n            ))}\n          </ul>"
+  }
+ ]
+}

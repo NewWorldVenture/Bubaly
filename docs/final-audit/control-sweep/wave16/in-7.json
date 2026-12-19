@@ -1,0 +1,35 @@
+{
+ "file": "components/moments/moments-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4D0DA94DACDD",
+   "desc": "button at line 165",
+   "then": "          <AlertTriangle className=\"h-3.5 w-3.5 shrink-0\" aria-hidden />\n          <span>{t('momentsView.couldNotCheckSavedDeparturePlans')}</span>\n          <button type=\"button\" onClick={() => router.refresh()} className=\"font-semibold underline underline-offset-2\">{t('momentsView.tryAgain')}</button>\n        </p>\n      )}\n"
+  },
+  {
+   "id": "CONTROL-11C9939A9E9E",
+   "desc": "Link at line 189",
+   "then": "          title={t('moments.nothingOnTheHorizon')}\n          description={t('momentsView.whenYourFamilyHasUpcoming')}\n          action={<Link href=\"/dashboard/calendar\" className=\"btn-cta\">{t('moments.openCalendar')}</Link>}\n        />\n      ) : (\n        <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-56DB48A8B679",
+   "desc": "button at line 244",
+   "then": "                    return (\n                      <li key={item.id} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2.5 transition', isDone ? 'border-border/50 bg-surface/20' : 'border-border bg-surface/40')}>\n                        <button\n                          type=\"button\"\n                          onClick={() => toggle(event.id, item.id)}\n                          aria-pressed={isDone}"
+  },
+  {
+   "id": "CONTROL-BEB759F625AE",
+   "desc": "button at line 262",
+   "then": "                        </div>\n                        {item.groceryItems?.length ? (\n                          <button\n                            type=\"button\"\n                            onClick={() => addToList(event, item)}\n                            disabled={pending.has(key)}"
+  },
+  {
+   "id": "CONTROL-282E01221E33",
+   "desc": "button at line 271",
+   "then": "                          </button>\n                        ) : item.reminderTitle ? (\n                          <button\n                            type=\"button\"\n                            onClick={() => remind(event, item, prep.leaveByISO)}\n                            disabled={pending.has(key)}"
+  },
+  {
+   "id": "CONTROL-19A8DB65B652",
+   "desc": "Link at line 279",
+   "then": "                            <Bell className=\"h-3.5 w-3.5\" />{' '}{t('momentsView.remind')}</button>\n                        ) : item.actionHref ? (\n                          <Link href={item.actionHref} className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg\" aria-label={`Open: ${item.label}`}>\n                            <ChevronRight className=\"h-4 w-4\" />\n                          </Link>\n                        ) : null}"
+  }
+ ]
+}

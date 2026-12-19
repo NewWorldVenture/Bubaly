@@ -1,0 +1,20 @@
+{
+ "file": "components/modules/next-actions-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F6A9B6DE9941",
+   "desc": "ErrorState at line 137",
+   "then": "\n  if (loading) return <SkeletonList count={6} />;\n  if (error) return <ErrorState message={i18nT('nextActionsModule.couldNotLoadNextActions')} onRetry={refresh} />;\n\n  return (\n    <div className=\"mx-auto w-full max-w-3xl\">"
+  },
+  {
+   "id": "CONTROL-6F688FA32D5C",
+   "desc": "button at line 185",
+   "then": "                          </div>\n                          {isTask && (\n                            <button onClick={() => completeTask(a.id.replace('task:', ''))} aria-label={tr('nextActions.markDone')} title={tr('nextActions.markDone')}\n                              className=\"grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:border-emerald-500/40 hover:text-emerald-300\">\n                              <Check className=\"h-4 w-4\" />\n                            </button>"
+  },
+  {
+   "id": "CONTROL-82989DF46F80",
+   "desc": "Link at line 190",
+   "then": "                            </button>\n                          )}\n                          <Link href={a.href} aria-label={tr('nextActions.open')} title={tr('nextActions.open')}\n                            className=\"grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-brand-text\">\n                            <ArrowRight className=\"h-4 w-4\" />\n                          </Link>"
+  }
+ ]
+}

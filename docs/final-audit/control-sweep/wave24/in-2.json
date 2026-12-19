@@ -1,0 +1,20 @@
+{
+ "file": "components/moments/home-moment-card.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5E9329F535A5",
+   "desc": "Link at line 102",
+   "then": "  return (\n    <div className=\"flex items-center gap-4 rounded-2xl border border-brand/30 bg-gradient-to-r from-brand/10 to-transparent p-4 sm:p-5\">\n      <Link href=\"/dashboard/moments\" className=\"group flex min-w-0 flex-1 items-center gap-4\" aria-label={`Get ready for ${event.title}`}>\n        <span className=\"grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand-text\">\n          <Sparkles className=\"h-6 w-6\" />\n        </span>"
+  },
+  {
+   "id": "CONTROL-29F69975976F",
+   "desc": "button at line 143",
+   "then": "      {/* One-tap action \u2014 set the reminder without leaving Home. */}\n      {primaryReminder ? (\n        <button\n          type=\"button\"\n          onClick={setReminder}\n          disabled={remindState !== 'idle'}"
+  },
+  {
+   "id": "CONTROL-B0C8CDB3DB53",
+   "desc": "Link at line 156",
+   "then": "        </button>\n      ) : (\n        <Link href=\"/dashboard/moments\" aria-label={t('homeMoment.openMoments')} className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:text-brand-text\">\n          <ChevronRight className=\"h-5 w-5\" />\n        </Link>\n      )}"
+  }
+ ]
+}

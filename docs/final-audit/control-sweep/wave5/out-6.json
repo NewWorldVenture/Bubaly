@@ -1,0 +1,235 @@
+{
+ "file": "components/modules/trip-intel-module.tsx",
+ "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+ "tests_passed": 52,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FDDE14E5B7D5",
+   "status": "covered",
+   "it": "CONTROL-FDDE14E5B7D5 Research opens the research dialog for the event on its row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-726BA5CBDB61",
+   "status": "covered",
+   "it": "CONTROL-726BA5CBDB61 Plan departure opens the departure dialog for a timed event, and an all-day event offers none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2D58D1358AD7",
+   "status": "covered",
+   "it": "CONTROL-2D58D1358AD7 the research dialog starts with the event’s own member, and offers no Save trip while storage is not set up",
+   "note": "Mount of ResearchModal: event, member default and canSave=false (no Save trip) asserted."
+  },
+  {
+   "id": "CONTROL-16375C7416E0",
+   "status": "covered",
+   "it": "CONTROL-16375C7416E0 the departure dialog shows where and when to arrive, and offers no calendar button while storage is not set up",
+   "note": "Mount of DepartureModal: event shown, canSave=false hides the calendar button."
+  },
+  {
+   "id": "CONTROL-60F92D40C773",
+   "status": "covered",
+   "it": "CONTROL-60F92D40C773 closing the research dialog dismisses it",
+   "note": "Modal onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-5496206AE43E",
+   "status": "covered",
+   "it": "CONTROL-5496206AE43E the member chips are a group named \"Who’s going?\" with one chip per family member",
+   "note": "Now a span labelling a role=group (was a label)."
+  },
+  {
+   "id": "CONTROL-DF7CEDAB8D06",
+   "status": "covered",
+   "it": "CONTROL-DF7CEDAB8D06 a member chip takes that person out of the trip, and puts them back",
+   "note": "Effect asserted through the request and the saved members. Chip has no aria-pressed (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-184EECAE508E",
+   "status": "covered",
+   "it": "CONTROL-184EECAE508E the interests box is labelled \"What do you like?\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-553608CB6373",
+   "status": "covered",
+   "it": "CONTROL-553608CB6373 what is typed into the interests box is sent, saved with the trip, and remembered for next time",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-63B6572C05B4",
+   "status": "covered",
+   "it": "CONTROL-63B6572C05B4 \"Research this destination\" asks the concierge about the place on the family’s date and shows what it recommends",
+   "note": "Button text is hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-566D582678BC",
+   "status": "covered",
+   "it": "CONTROL-566D582678BC Back returns from the recommendations to the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FAC285CC1FC",
+   "status": "defect",
+   "it": "CONTROL-1FAC285CC1FC Save trip stores the research against the event, then closes and reloads the page",
+   "note": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+  },
+  {
+   "id": "CONTROL-36FA746B5D42",
+   "status": "covered",
+   "it": "CONTROL-36FA746B5D42 a saved trip’s header opens its recommendations, and closes them again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F00363857070",
+   "status": "defect",
+   "it": "CONTROL-F00363857070 Remove on a saved trip deletes that trip and reloads the page",
+   "note": "Deletes on one tap with no confirmation; a rejected action leaves it spinning."
+  },
+  {
+   "id": "CONTROL-1DAB75B6B041",
+   "status": "covered",
+   "it": "CONTROL-1DAB75B6B041 closing the departure dialog dismisses it",
+   "note": "Modal onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-1827358ECA4E",
+   "status": "covered",
+   "it": "CONTROL-1827358ECA4E the starting-point box is labelled \"Starting from (home address or city)\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-99D8FCE7F4CE",
+   "status": "defect",
+   "it": "CONTROL-99D8FCE7F4CE the starting point typed is the one the drive is measured from, saved as the origin, and remembered",
+   "note": "Covered by the it; defect: editing the start after calculating keeps the old result, so the new text is saved with the old coordinates and drive time."
+  },
+  {
+   "id": "CONTROL-BE4A3A7C8394",
+   "status": "covered",
+   "it": "CONTROL-BE4A3A7C8394 the get-ready minutes are labelled \"Get ready (min)\" and start at 30",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CBB764F111F6",
+   "status": "covered",
+   "it": "CONTROL-CBB764F111F6 the get-ready minutes move when to start getting ready, and are saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-64B487580618",
+   "status": "covered",
+   "it": "CONTROL-64B487580618 the parking minutes are labelled \"Park & walk (min)\" and start at 10",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ACE9E3EFBAF6",
+   "status": "covered",
+   "it": "CONTROL-ACE9E3EFBAF6 the parking minutes move the leave-by time, and are saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-864A50FE0D60",
+   "status": "covered",
+   "it": "CONTROL-864A50FE0D60 the arrive-early minutes are labelled \"Arrive early (min)\" and start at 5",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1464F69DCBDB",
+   "status": "covered",
+   "it": "CONTROL-1464F69DCBDB the arrive-early minutes move the leave-by time, and are saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A9250829D9C",
+   "status": "defect",
+   "it": "CONTROL-9A9250829D9C \"Calculate when to leave\" works out the leave-by time from the drive, the family’s rush hour and the weather",
+   "note": "Covered by the it; defect: a forecast fetch that throws leaves the button spinning forever with no error. Button text hard-coded English."
+  },
+  {
+   "id": "CONTROL-93329D9C8694",
+   "status": "defect",
+   "it": "CONTROL-93329D9C8694 \"Add head out to calendar\" saves the plan for the event, then closes and reloads the page",
+   "note": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+  },
+  {
+   "id": "CONTROL-C9CD79339926",
+   "status": "defect",
+   "it": "CONTROL-C9CD79339926 \"Refresh live intel\" re-checks the drive, the traffic and the weather for that plan and reloads the page",
+   "note": "Covered by the it; defect: a forecast fetch that throws, or a rejected action, abandons the refresh with no message."
+  },
+  {
+   "id": "CONTROL-A1884CB366C9",
+   "status": "defect",
+   "it": "CONTROL-A1884CB366C9 Remove on a saved departure deletes that plan and reloads the page",
+   "note": "Deletes the plan and its calendar reminder on one tap with no confirmation; a rejected action leaves it spinning."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Remove on a saved trip deletes on one tap with no confirmation.",
+   "evidence": "TripPlanCard.remove() calls deleteTripPlanAction directly; no useConfirm."
+  },
+  {
+   "summary": "Remove on a saved departure deletes the plan and its head-out calendar event on one tap with no confirmation.",
+   "evidence": "DepartureCard.remove() calls deleteDeparturePlanAction directly; no useConfirm."
+  },
+  {
+   "summary": "An all-day event is listed with the wrong day and a made-up time.",
+   "evidence": "The row prints fmtDateTime(e.startsAt) for every event; an all-day row on 2026-10-17 (stored at UTC midnight) renders \"Fri, Oct 16, 5:00 PM\" for a Los Angeles family, and \"12:00 AM\" for a UTC one."
+  },
+  {
+   "summary": "Calculate when to leave spins forever when the forecast request throws.",
+   "evidence": "DepartureModal.compute awaits fetchForecast (which throws on a network error or timeout) outside any try; setComputing(false) is never reached and no error is shown."
+  },
+  {
+   "summary": "Refresh live intel is abandoned silently when the forecast request throws, although the weather is best-effort.",
+   "evidence": "DepartureCard.refresh has try/finally with no catch: the rejection is unhandled, no toast, no save."
+  },
+  {
+   "summary": "A server action that rejects (offline, deploy mismatch) leaves Save trip, Add head out to calendar and both Remove buttons disabled and spinning, with no error; Refresh loses the error.",
+   "evidence": "ResearchModal.save, DepartureModal.save, TripPlanCard.remove and DepartureCard.remove set saving/deleting true and await the action with no try/finally."
+  },
+  {
+   "summary": "Editing the starting point after calculating keeps the stale result, so the plan is saved with the new origin text but the old coordinates and drive time.",
+   "evidence": "setHome does not clear `result`; save() sends origin: home with result.originLL and result.driveSeconds."
+  },
+  {
+   "summary": "Hard-coded English (not fixed).",
+   "evidence": "\"Researching…\", \"Research this destination\", \"Checking traffic & weather…\", \"Recheck\", \"Calculate when to leave\", \"Eat\", \"Do\", \"min\", \"mi\", \"% precip\", \"Could not research this trip.\", the setup-pending paragraph, and the breakdown/status/leave-in labels from lib/trips/departure.ts."
+  },
+  {
+   "summary": "Minor accessibility (not fixed).",
+   "evidence": "Member chips carry no aria-pressed (state is colour only); the saved-trip header button has no aria-expanded; every Remove/Refresh button has the same name without the plan it acts on."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Remove on a saved trip and on a saved departure now asks first (useConfirm, confirm.deleteNamed / confirm.cannotBeUndone).",
+   "commit": "b30a68211"
+  },
+  {
+   "summary": "An all-day event is listed as its own date with no time, instead of the evening before for a family west of UTC.",
+   "commit": "b30a68211"
+  },
+  {
+   "summary": "Calculate when to leave no longer spins forever when the forecast request throws; it plans without weather.",
+   "commit": "b30a68211"
+  },
+  {
+   "summary": "Refresh live intel keeps the stored weather when the forecast request throws, instead of abandoning the refresh silently.",
+   "commit": "b30a68211"
+  },
+  {
+   "summary": "A server action that rejects is reported (network problem toast) and Save trip, Add head out to calendar, Refresh and both Remove buttons come back.",
+   "commit": "b30a68211"
+  },
+  {
+   "summary": "Editing the starting point after calculating withdraws the stale result, so it cannot be saved under the new address.",
+   "commit": "b30a68211"
+  }
+ ],
+ "notes": "Second commit also adds the confirm boundary mock to two existing tests that render this module (a-saved-trip-card-opens-on-an-empty-recommendation-set, rush-hour-is-on-the-familys-clock). INCIDENT: a git stash push/pop used for the before/after check collided with other worktrees (the stash stack is shared across worktrees): c6 briefly held c8's life-events + i18n diff (identical to what c8 still has; discarded here) and c2 briefly held this component diff (c2 no longer shows it). c6 was restored and re-verified; I changed nothing in c2 or c8, but their owners should confirm nothing of theirs was lost."
+}

@@ -1,0 +1,20 @@
+{
+ "file": "components/vacations/trip-budget.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D76BD56AC4D2",
+   "desc": "ErrorState at line 61",
+   "then": "\n  if (budgetsLoading || expensesLoading) return <LoadingBlock />;\n  if (budgetsError || expensesError) return <ErrorState message={t('tripBudget.couldNotLoadThisTrip')} onRetry={refreshAll} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-FDDEED32EF7A",
+   "desc": "Input at line 92",
+   "then": "                  {editing === cat.value ? (\n                    <span className=\"flex items-center gap-1\">\n                      <Input type=\"number\" step=\"0.01\" autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => savePlanned(cat.value)} onKeyDown={(e) => e.key === 'Enter' && savePlanned(cat.value)} className=\"h-8 w-28\" />\n                    </span>\n                  ) : (\n                    <button onClick={() => { setEditing(cat.value); setDraft(planned ? String(planned / 100) : ''); }} className=\"text-sm text-muted hover:text-brand-text\">"
+  },
+  {
+   "id": "CONTROL-1903EC17A380",
+   "desc": "button at line 95",
+   "then": "                    </span>\n                  ) : (\n                    <button onClick={() => { setEditing(cat.value); setDraft(planned ? String(planned / 100) : ''); }} className=\"text-sm text-muted hover:text-brand-text\">\n                      {dollars(spent)} / {dollars(planned)} \u270e\n                    </button>\n                  )}"
+  }
+ ]
+}

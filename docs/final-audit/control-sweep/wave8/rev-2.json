@@ -1,0 +1,260 @@
+[
+ {
+  "component": "components/modules/journal-module.tsx",
+  "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EEDD6A475D13",
+    "it": "CONTROL-EEDD6A475D13 a failed read shows the error with a Try again button that re-reads the member's own entries",
+    "note": "Real ErrorState rendered; retry re-runs the module's own fetcher and the list replaces the error."
+   },
+   {
+    "id": "CONTROL-6E8DC2BC303D",
+    "it": "CONTROL-6E8DC2BC303D the New Entry button in the header opens a blank composer with no prompt",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1083F8EADA11",
+    "it": "CONTROL-1083F8EADA11 the prompt card shows the prompt of the day under its heading",
+    "note": "Its onWrite wiring is driven by the Write about this row. See defects: the prompt rotates on the UTC day."
+   },
+   {
+    "id": "CONTROL-5238359AA215",
+    "it": "CONTROL-5238359AA215 an empty journal offers Write your first entry, which opens the composer",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-75D0039250A7",
+    "it": "CONTROL-75D0039250A7 the Edit button opens that entry in the composer and saves the change to it alone",
+    "note": "Two entries; the two Edit buttons open different entries. Accessible name is the generic 'Edit'."
+   },
+   {
+    "id": "CONTROL-FFE949726AEE",
+    "it": "CONTROL-FFE949726AEE the Delete button asks first, then removes that entry from the database and the screen",
+    "note": "Asks through the browser's window.confirm with translated text (not the app's useConfirm dialog); decline, accept, error and filtered-delete paths asserted."
+   },
+   {
+    "id": "CONTROL-76AF64B4F4D1",
+    "it": "CONTROL-76AF64B4F4D1 saving a new entry files it under the member on the family's day, closes the composer and re-reads the list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8E6C3B750F29",
+    "it": "CONTROL-8E6C3B750F29 Write about this opens the composer quoting the prompt and saves the prompt with the entry",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6348D20FC4BA",
+    "it": "CONTROL-6348D20FC4BA Personalize asks the journal AI route, waits disabled, then shows the personal prompt and writes about it",
+    "note": "Evergreen fallback, 429 refusal and empty reply have their own its."
+   },
+   {
+    "id": "CONTROL-8BCE1EC0CE88",
+    "it": "CONTROL-8BCE1EC0CE88 the dialog is titled for a new or an edited entry and its own close dismisses it without saving",
+    "note": "Modal's own onClose invoked for both new and edit."
+   },
+   {
+    "id": "CONTROL-E13F1A719B97",
+    "it": "CONTROL-E13F1A719B97 the form refuses an entry with no body and no title, and saves a title on its own",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-024C7EDE6977",
+    "it": "CONTROL-024C7EDE6977 the mood question names the group of five mood buttons",
+    "note": "Now a span that labels a role=group via aria-labelledby."
+   },
+   {
+    "id": "CONTROL-E620BD5B4B1D",
+    "it": "CONTROL-E620BD5B4B1D a mood button picks that mood, another replaces it, the same one clears it, and the pick is saved",
+    "note": "Selected state is asserted through the class; there is no aria-pressed (see defects, minor a11y)."
+   },
+   {
+    "id": "CONTROL-2C67E90059E1",
+    "it": "CONTROL-2C67E90059E1 the Title field is labelled, starts blank and its text becomes the entry's heading",
+    "note": "Located by its label, name asserted, non-default value submitted and shown on screen."
+   },
+   {
+    "id": "CONTROL-06712DB42177",
+    "it": "CONTROL-06712DB42177 the Your entry label points at the body field",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-483327DBD9DB",
+    "it": "CONTROL-483327DBD9DB the body field holds what is typed and saves it trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A06E8A8E18F2",
+    "it": "CONTROL-A06E8A8E18F2 Cancel closes the composer and saves nothing",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "component": "components/auto/licenses-client.tsx",
+  "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0DDE2C70CBF1",
+    "it": "CONTROL-0DDE2C70CBF1 the Add license button opens a blank Add license dialog, even after an edit was open",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B9F21BEDE828",
+    "it": "CONTROL-B9F21BEDE828 with no licences yet the empty state says so and its own Add license button opens the Add license dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8D8187D70068",
+    "it": "CONTROL-8D8187D70068 the Edit button on a licence opens the Edit license dialog filled with that licence",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-297487CE2EB3",
+    "it": "CONTROL-297487CE2EB3 the dialog is titled for what it does, and closing it takes it off the screen without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4DF5B9FDABC7",
+    "it": "CONTROL-4DF5B9FDABC7 an edit carries the id of the licence being edited so the save updates it, and a new licence carries none",
+    "note": "hidden id input, present only on an edit"
+   },
+   {
+    "id": "CONTROL-8BC2A7AAA16A",
+    "it": "CONTROL-8BC2A7AAA16A the Holder name box is required and sends the name typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CC0672346CF4",
+    "it": "CONTROL-CC0672346CF4 the Family member list offers no one or any family member and sends the member picked",
+    "note": "A member with no display name is offered as hard-coded English \"Member\" (recorded)."
+   },
+   {
+    "id": "CONTROL-A08547C85842",
+    "it": "CONTROL-A08547C85842 the License # box sends the number typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-519EEB14B54B",
+    "it": "CONTROL-519EEB14B54B the State box takes two letters and sends the state typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-77F662B8CC02",
+    "it": "CONTROL-77F662B8CC02 the Class box sends the class typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-96D74AAC0CC9",
+    "it": "CONTROL-96D74AAC0CC9 the Issued box is a date box and sends the date picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B873CE115697",
+    "it": "CONTROL-B873CE115697 the Expires box is a date box and sends the date picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-856CE0279577",
+    "it": "CONTROL-856CE0279577 the Endorsements box sends the endorsements typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0AC454B6C36F",
+    "it": "CONTROL-0AC454B6C36F the Restrictions box suggests corrective lenses and sends the restriction typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-89B10668537F",
+    "it": "CONTROL-89B10668537F the Notes box sends the note typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7B063518B5B5",
+    "it": "CONTROL-7B063518B5B5 the Cancel button closes the dialog and saves nothing",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-71DD0BD86B8D",
+    "it": "CONTROL-71DD0BD86B8D the Add or Save button is the form submit and is busy and disabled while the save is in flight",
+    "note": "type=submit, disabled+loading while in flight. Label is hard-coded English Save/Add (recorded)."
+   }
+  ]
+ },
+ {
+  "component": "components/meals/favorites-view.tsx",
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F0F0B870B656",
+    "it": "CONTROL-F0F0B870B656 a failed read shows the error instead of an empty list, and Try again re-reads the favorites",
+    "note": "now line 59; retry re-reads and the list heals"
+   },
+   {
+    "id": "CONTROL-B309BF7F6244",
+    "it": "CONTROL-B309BF7F6244 the header\u2019s Add favorite button opens the dialog over a list that already has favorites",
+    "note": "now line 64"
+   },
+   {
+    "id": "CONTROL-9BDFD9D90F4C",
+    "it": "CONTROL-9BDFD9D90F4C the All chip counts every favorite, starts active, and brings the whole grid back",
+    "note": "now line 68. Label is built by concatenating the fragment \"All (\" with the count and a literal \")\" (i18n fragment debt); the active chip is marked by colour only, no aria-pressed"
+   },
+   {
+    "id": "CONTROL-CE966423DE47",
+    "it": "CONTROL-CE966423DE47 with no favorites yet the empty state says so and its Add favorite button opens the dialog",
+    "note": "now line 76"
+   },
+   {
+    "id": "CONTROL-748C7B9C2999",
+    "it": "CONTROL-748C7B9C2999 opens as a dialog titled Add favorite with name, kind, rating, link and notes, all empty but the kind",
+    "note": "now line 106"
+   },
+   {
+    "id": "CONTROL-9CE6607F6C2E",
+    "it": "CONTROL-9CE6607F6C2E every chip is a button named by its label and count, and a click changes which one is marked active",
+    "note": "now line 114; active state is a class only (no aria-pressed), recorded as a minor a11y item"
+   },
+   {
+    "id": "CONTROL-C49F1E85CCE2",
+    "it": "CONTROL-C49F1E85CCE2 closing the dialog (Escape, the scrim, its X) takes it away without saving what was typed",
+    "note": "now line 147; the Modal's own onClose is invoked and the dialog is gone"
+   },
+   {
+    "id": "CONTROL-E12155D54FEC",
+    "it": "CONTROL-E12155D54FEC submitting the form saves the favorite for this family, member and user, says so, closes the dialog and shows it first",
+    "note": "now line 148"
+   },
+   {
+    "id": "CONTROL-9675AA4F02D2",
+    "it": "CONTROL-9675AA4F02D2 the Name field is required, shows what is typed, and is saved trimmed",
+    "note": "now line 149; fields in this form are controlled and carry no name attribute, so they are located by label and driven through onChange"
+   },
+   {
+    "id": "CONTROL-A17605EBE270",
+    "it": "CONTROL-A17605EBE270 the Kind select offers the six kinds and the chosen one is saved and shown on the card",
+    "note": "now line 151; option labels are hard-coded English"
+   },
+   {
+    "id": "CONTROL-32BA23AC0709",
+    "it": "CONTROL-32BA23AC0709 the Rating select offers none or one to five stars, and the chosen rating is saved as a number and drawn as stars",
+    "note": "now line 152"
+   },
+   {
+    "id": "CONTROL-0B9B5E927391",
+    "it": "CONTROL-0B9B5E927391 the Notes box is optional and what is typed is saved trimmed and shown on the card",
+    "note": "now line 155"
+   },
+   {
+    "id": "CONTROL-5BB4BB6C3503",
+    "it": "CONTROL-5BB4BB6C3503 Cancel is a plain button that closes the dialog and saves nothing",
+    "note": "now line 157"
+   },
+   {
+    "id": "CONTROL-6B7C78E27BB1",
+    "it": "CONTROL-6B7C78E27BB1 the Add button is the form\u2019s submit, is disabled until there is a name, and is busy while the save is in flight",
+    "note": "now line 158; the label \"Add\" is a hard-coded English literal, recorded as an i18n defect (not fixed: pure hard-coded English)"
+   }
+  ]
+ }
+]

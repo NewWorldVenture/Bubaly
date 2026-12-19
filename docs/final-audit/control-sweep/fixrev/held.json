@@ -1,0 +1,2046 @@
+[
+ {
+  "id": "CONTROL-2846A93D129C",
+  "file": "app/s/[slug]/survey-form.tsx",
+  "control": "label at line 79",
+  "test": "tests/the-public-survey-form-takes-a-rating-a-comment-and-an-email-and-thanks-the-respondent.test.ts",
+  "reasons": "Held by review: Only the non-empty followUp case is asserted; the empty-followUp fallback label is hard-coded English ('Anything you'd like to add?') rather than translated, a known defect in this control that no test exercises or pins."
+ },
+ {
+  "id": "CONTROL-670D6BAFB4B2",
+  "file": "components/wallet/wallet-settings-view.tsx",
+  "control": "input at line 116",
+  "test": "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts",
+  "reasons": "Held by review: The test types into the bucket inputs, checks the upper clamp (150 becomes 100), checks that a blank field becomes 0 and checks the saved split, but nothing types a negative value, so removing Math.max(0, ...) in setBucket would still pass even though the title claims the 0 to 100 clamp."
+ },
+ {
+  "id": "CONTROL-09D6EC94B867",
+  "file": "components/wallet/wallet-hub.tsx",
+  "control": "Modal at line 482",
+  "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "reasons": "Held by review: The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven). / The Modal is a harness stub and the named it never invokes its onClose (the dismiss wiring on the Add Card Modal is unexercised; only Cancel/save close the form), so removing onClose={onClose} from this Modal would stay green."
+ },
+ {
+  "id": "CONTROL-732D43A550B7",
+  "file": "components/wallet/wallet-hub.tsx",
+  "control": "Modal at line 506",
+  "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "reasons": "Held by review: The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven). / The Modal is a harness stub and the named it asserts neither its title nor its onClose; the only dialog assertion is dialogs()==0 after save, which passes vacuously if the Modal rendered no dialog at all."
+ },
+ {
+  "id": "CONTROL-3A3CF8ED6D97",
+  "file": "components/wallet/wallet-hub.tsx",
+  "control": "Modal at line 526",
+  "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "reasons": "Held by review: The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven). / The Modal is a harness stub and the named it asserts neither its title nor its onClose; the only dialog assertion is dialogs()==0 after save, which passes vacuously if the Modal rendered no dialog at all."
+ },
+ {
+  "id": "CONTROL-4C0BEB84190B",
+  "file": "components/wallet/wallet-hub.tsx",
+  "control": "Modal at line 546",
+  "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+  "reasons": "Held by review: The named it only checks this Modal renders with its title; nothing in the file ever calls this Modal's onClose (backdrop/Escape dismiss), so dropping or breaking that prop would stay green (only the account Modal's onClose is driven). / The Modal is a harness stub and the named it never invokes its onClose (the dismiss wiring on the Add Transaction Modal is unexercised; only save closes the form), so removing onClose={onClose} from this Modal would stay green."
+ },
+ {
+  "id": "CONTROL-2CD7E70ED422",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 119",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-8D231D95F2ED",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 128",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-FEFF6AE0E46B",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 161",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-8D006A398515",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 166",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-EC20109295F8",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 171",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-09F76C0B8304",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 222",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-FBBC8ADD8F0C",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 226",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-FF04EC8C57B9",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Link at line 242",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-4B546ABBB599",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "AddFundsModal at line 275",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-66204E6F6556",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "RequestSpendModal at line 276",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-9C3A8B54741B",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "SendMoneyModal at line 277",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-F0C07856C556",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 418",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-6BA7D6F2201F",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 422",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-BB0E606D8FF9",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Modal at line 458",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-3425D74508E6",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "form at line 459",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-6EE85B515D93",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Input at line 462",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-364532BA2C71",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Input at line 465",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-3F09ABED64F7",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 468",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-7AF2CE706DD3",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 469",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-39A7E42A7BD9",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Modal at line 506",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-0B0F4DD33234",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "form at line 507",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-AD15E8A064D8",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "select at line 510",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-34552350AA19",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "select at line 517",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-60FDF28A42CE",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Input at line 523",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-C7E6BF00C9BA",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Input at line 527",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-CC12FA6D5992",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 530",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-8EB4C1B937AE",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 531",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-E19BFF4006C4",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Modal at line 559",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-28F6D79E72C6",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "form at line 560",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-7CE05618D8CD",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Input at line 564",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-7ED7C8CB0EFC",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "button at line 570",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-EE34665929EB",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 577",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-5A8D4F37638F",
+  "file": "components/wallet/wallet-dashboard.tsx",
+  "control": "Button at line 578",
+  "test": "tests/the-family-wallet-dashboard-shows-balances-and-opens-its-money-dialogs.test.ts",
+  "reasons": "Held by review: components/wallet/wallet-dashboard.tsx is not mounted by any page, so no user can reach this control. / Unmounted component; a test of it proves nothing a user sees."
+ },
+ {
+  "id": "CONTROL-C06C74B88941",
+  "file": "components/wallet/money-cards-view.tsx",
+  "control": "Input at line 437",
+  "test": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+  "reasons": "Held by review: The it types '42.5' and asserts 4250 cents is ordered, but the field is type=number min=1 step=1 inside a form without noValidate, so a real browser blocks that submit (step mismatch); the test asserts an outcome a user cannot produce and never asserts min/step."
+ },
+ {
+  "id": "CONTROL-EDEAA2AF5D84",
+  "file": "components/wallet/goals-view.tsx",
+  "control": "form at line 212",
+  "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "reasons": "Held by review: Both its cover only an {ok:false} answer; createGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so the submit stays loading/disabled forever with no toast - incorrect behaviour that no test would catch."
+ },
+ {
+  "id": "CONTROL-46A3E6AFFA62",
+  "file": "components/wallet/goals-view.tsx",
+  "control": "form at line 280",
+  "test": "tests/the-wallet-goals-page-lets-a-parent-create-savings-goals-and-fund-them.test.ts",
+  "reasons": "Held by review: Both its cover only an {ok:false} answer; fundGoalAction rejecting (offline, dropped connection) is untested and the component has no try/finally, so Move to goal stays loading/disabled forever with no toast and the parent cannot tell whether money moved."
+ },
+ {
+  "id": "CONTROL-DC4E48FB7319",
+  "file": "components/wallet/gift-view.tsx",
+  "control": "Button at line 194",
+  "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "reasons": "Held by review: The busy state is tested only on a request that resolves; in CreateLinkModal.submit, setLoading(false) is not in a finally block, so a createGiftLinkAction that throws (for example a network failure) leaves Create Link disabled and spinning for good with no message, and no test drives that path."
+ },
+ {
+  "id": "CONTROL-ED1970A15B18",
+  "file": "components/wallet/child-detail-view.tsx",
+  "control": "button at line 236",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "reasons": "Held by review: The test asserts that after Dismiss no \"AI Money Coach\" text remains at all, which pins the Ask AI Money Coach entry button vanishing too (dismissed returns null for the whole card, and load()'s setDismissed(false) is unreachable), so the coach cannot be asked again until the page remounts; that is a likely product defect blessed as correct and not recorded in the note."
+ },
+ {
+  "id": "CONTROL-A9F136BDD9EF",
+  "file": "components/wallet/child-detail-view.tsx",
+  "control": "Button at line 415",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "reasons": "Held by review: The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+ },
+ {
+  "id": "CONTROL-8441E4D5A72C",
+  "file": "components/wallet/child-detail-view.tsx",
+  "control": "Button at line 471",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "reasons": "Held by review: The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+ },
+ {
+  "id": "CONTROL-CC5064DD2746",
+  "file": "components/wallet/child-detail-view.tsx",
+  "control": "Button at line 523",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "reasons": "Held by review: The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+ },
+ {
+  "id": "CONTROL-B8A4D47AE656",
+  "file": "components/wallet/child-detail-view.tsx",
+  "control": "Button at line 578",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "reasons": "Held by review: The Cancel click is driven through the component's own onClick, but the asserted type=button is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (making Cancel a submit button inside this money form) would stay green."
+ },
+ {
+  "id": "CONTROL-77CF45C5D937",
+  "file": "components/wallet/card-reveal-modal.tsx",
+  "control": "Modal at line 64",
+  "test": "tests/the-card-reveal-dialog-shows-a-childs-card-number-through-stripe-and-closes.test.ts",
+  "reasons": "Held by review: Close is tested only by calling onClose on the harness Modal stub, so the real close button, Escape and scrim are never pressed; the harness never runs effect cleanups and leaves refs null, so the test never checks that closing destroys the mounted Stripe card Elements, and its 'mounted' check accepts mount(null) instead of mounting into the dialog's own boxes."
+ },
+ {
+  "id": "CONTROL-0BA1C56442B5",
+  "file": "components/wallet/babysitters-view.tsx",
+  "control": "Modal at line 193",
+  "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "reasons": "Held by review: The title names the dialog's X, Escape and scrim, but the test only calls the stubbed Modal's onClose prop; the real close affordances are not exercised."
+ },
+ {
+  "id": "CONTROL-838745D6671C",
+  "file": "components/wallet/babysitters-view.tsx",
+  "control": "Modal at line 248",
+  "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+  "reasons": "Held by review: The title names the dialog's X, Escape and scrim, but the test only calls the stubbed Modal's onClose prop; the real close affordances are not exercised."
+ },
+ {
+  "id": "CONTROL-AF21244756E8",
+  "file": "components/wallet/allowance-view.tsx",
+  "control": "Button at line 163",
+  "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+  "reasons": "Held by review: The expect(cancel.props.type).toBe('button') check is vacuous because the harness Button stub defaults type to 'button', while the real components/ui/button.tsx sets no default; if the component dropped type=\"button\", Cancel inside the form would submit and save in production, and this test would still pass."
+ },
+ {
+  "id": "CONTROL-26FE91730827",
+  "file": "components/vacations/vacations-list.tsx",
+  "control": "ErrorState at line 127",
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "reasons": "Held by review: The only on-screen proof that the travellers re-read landed is toContain(' 1') on a card whose date 'Sat, Dec 19' already contains ' 1', so it is vacuous; the retry itself is genuinely checked through h.refreshes and the healed trip links."
+ },
+ {
+  "id": "CONTROL-BED2E049F82A",
+  "file": "components/vacations/vacations-list.tsx",
+  "control": "Link at line 135",
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "reasons": "Held by review: The second card's traveller count is asserted with toContain(' 1'), which the card's own date text 'Sat, Feb 13' already satisfies, so that check cannot fail; only the first card's count (' 3') is a real assertion, so 'each card shows its travellers' is proven for one card. / The second card's traveller count is asserted with toContain(' 1'), which 'Sat, Feb 13' already satisfies, so that check is vacuous; hrefs, status, readiness and the first card's count (' 3') are real."
+ },
+ {
+  "id": "CONTROL-A46AEF356571",
+  "file": "components/vacations/vacations-list.tsx",
+  "control": "Input at line 170",
+  "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+  "reasons": "Held by review: Drives and saves cents correctly, but the box has no min and the handler takes any parseFloat result, so a negative budget is saved as negative cents (vacations.budget_cents has no visible CHECK) and nothing here asserts or refuses it, unlike the rentals money boxes which assert min='0'."
+ },
+ {
+  "id": "CONTROL-F3C85A9C10CB",
+  "file": "components/vacations/trip-weather.tsx",
+  "control": "Button at line 64",
+  "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+  "reasons": "Held by review: The POST body, the busy/disabled state, the toast, the snapshot re-read, the cards and the failure paths are all driven through the component's own handler, but the assertion type='button' checks the harness Button stub's injected default: the real components/ui/button.tsx sets no type, so that part of the claim is never checked against the component. / The click, busy state, POST body, toast and re-read are genuinely driven through the component's own refresh handler, but the asserted type=button is supplied by the harness Button stub's default (the component passes no type and the real Button sets none), so that part of the claim is vacuous."
+ },
+ {
+  "id": "CONTROL-B2061B3EDF4F",
+  "file": "components/vacations/trip-packing.tsx",
+  "control": "Button at line 159",
+  "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+  "reasons": "Held by review: The test's type==='button' check is satisfied by the harness Button stub's own default type 'button' (the real Button has no default and would submit inside the form), and the click calls onClick directly, so removing type=\"button\" from Cancel would leave the test green while in a browser Cancel would submit the add form."
+ },
+ {
+  "id": "CONTROL-83C1E0FB407F",
+  "file": "components/vacations/shared.tsx",
+  "control": "button at line 157",
+  "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+  "reasons": "Held by review: The note claims every field is hydrated, but the Booked checkbox's hydration is never asserted and the seeded row has booked:false (the blank default), so a broken checkbox branch in fromRow would pass unnoticed."
+ },
+ {
+  "id": "CONTROL-0F571B368CDC",
+  "file": "components/sync/provider-controls.tsx",
+  "control": "button at line 51",
+  "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+  "reasons": "Held by review: The lock is shown only by forcing a mocked useFormStatus to pending=true, but this form has a string URL action submitted natively via form.submit(), for which React never reports pending, so the test asserts a state the real control cannot reach and would stay green even though nothing in production locks the button."
+ },
+ {
+  "id": "CONTROL-C93169AB440B",
+  "file": "components/settings/security-panel.tsx",
+  "control": "Button at line 263",
+  "test": "tests/the-two-step-sign-in-card-enrols-verifies-and-removes-an-authenticator-app.test.ts",
+  "reasons": "Held by review: The test only clicks Verify while it is disabled and busy (something a user cannot do) and never shows that Verify sends challengeAndVerify, so replacing its onClick with a no-op would still pass; only the disabled state is really tested. / The button's onClick is only invoked while busy, where verifyEnrolment's own guard returns early, and the in-flight disabled assertion is guaranteed by the harness Button stub (disabled = disabled // loading); replacing onClick={() => verifyEnrolment(code)} with a no-op would stay green, so the button's verify action is never exercised."
+ },
+ {
+  "id": "CONTROL-71E52CF34E0D",
+  "file": "components/settings/privacy-center.tsx",
+  "control": "Link at line 285",
+  "test": "tests/the-privacy-center-exports-family-data-shows-the-trust-ledger-and-signs-this-device-out.test.ts",
+  "reasons": "Held by review: The test asserts href=/feedback, but that page is the shared public ideas/bug board (upvotes, public roadmap, only idea/bug kinds, no private channel), so sending a family's account-deletion request there is questionable as correct privacy behaviour; the test locks in the destination without checking it can carry a private deletion request."
+ },
+ {
+  "id": "CONTROL-5E9329F535A5",
+  "file": "components/moments/home-moment-card.tsx",
+  "control": "Link at line 102",
+  "test": "tests/the-home-moment-card-shows-the-next-moment-to-get-ready-for-and-sets-its-reminder-in-one-tap.test.ts",
+  "reasons": "Held by review: The href, accessible name, title, 'Get ready' and the correct 5:25 PM leave-by are asserted, but the 'when' text (momentWhen output) that the it title claims is shown is never asserted, so breaking it would not fail this test."
+ },
+ {
+  "id": "CONTROL-3E77F068D4F6",
+  "file": "components/dashboard/personal-dashboard.tsx",
+  "control": "Link at line 164",
+  "test": "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts",
+  "reasons": "Held by review: The 'header' locator (first div with an h1 descendant) is actually the page's root div, so byName also reaches the quick-action Family Dashboard link with the same href, and the test would still pass if the header link were removed. / The 'header' lookup finds the first div with an h1 below it, which is the page's root div, so byName can match the quick-action 'Family Dashboard' link with the same href and the test would still pass if the header link were removed."
+ },
+ {
+  "id": "CONTROL-ECA5E2927457",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 234",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The it renders only the empty household, so the footer link is never checked beside a populated schedule (or the calendar-unavailable state); a regression moving it into the empty branch would stay green despite the 'also when' title."
+ },
+ {
+  "id": "CONTROL-0A13F3F51599",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 271",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The it renders only the empty household, so the footer link is never checked when upcoming events are listed; a regression moving it into the empty branch would stay green despite the 'also when' title."
+ },
+ {
+  "id": "CONTROL-C6C7FFD80024",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 453",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The it renders only the caught-up household, so the View all tasks footer is never checked when tasks are listed; a regression moving it into the empty branch would stay green despite the 'also when' title."
+ },
+ {
+  "id": "CONTROL-30E2EC6060AF",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 462",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The test pins the Recent Activity card's View all to /dashboard/calendar as correct, though the app has an Activity Feed page at /dashboard/activity and the card also lists members, so the asserted destination is questionable; the it also asserts nothing about the card's content."
+ },
+ {
+  "id": "CONTROL-27BD105231FD",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 496",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The it.each asserts an adult gets Manage -> /dashboard/settings#members as correct, but settings-module gates member edit, remove and invite on isAdmin (parent only), so for an adult the link leads to a page with nothing to manage; the test only checks href and that the route file exists."
+ },
+ {
+  "id": "CONTROL-8FFB97A8934A",
+  "file": "components/dashboard/family-dashboard.tsx",
+  "control": "Link at line 513",
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "reasons": "Held by review: The it.each asserts an adult gets 'Invite a family member' -> /dashboard/settings#members as correct, but settings-module shows the Invite button only to isAdmin (parent), so an adult lands where no invite control exists; the test only checks href and that the route file exists."
+ },
+ {
+  "id": "CONTROL-3C76776D1A83",
+  "file": "components/dashboard/ai-home-dashboard.tsx",
+  "control": "Link at line 635",
+  "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+  "reasons": "Held by review: The it claims each task 'says why it is listed', but nothing asserts the reason badge (item.reason, e.g. overdue vs due today); only hrefs, the chore title and the ordering are checked, so a wrong or missing reason would still pass."
+ },
+ {
+  "id": "CONTROL-1B642D20AB76",
+  "file": "app/(app)/missions/new/plan-generator.tsx",
+  "control": "button at line 58",
+  "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+  "reasons": "Held by review: The enabled and disabled states for blank and whitespace input, the generatePlanAction call, the drafted plan and the refusal alert are asserted, but the harness useTransition always returns pending=false, so the pending half of the disabled condition (the guard against a second Generate while drafting) and the spinner are never exercised, and removing them would still pass."
+ },
+ {
+  "id": "CONTROL-5DC5E195C849",
+  "file": "components/concierge/run-controls.tsx",
+  "control": "Button at line 244",
+  "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "reasons": "Held by review: The click-closes-without-saving part is real, but `toMatchObject({type:'button'})` cannot fail: the harness Button stub defaults type to 'button' and the real Button does not, so a Cancel that lost type=\"button\" (and would submit the edit in a browser) still passes."
+ },
+ {
+  "id": "CONTROL-A00CDB8C7B3A",
+  "file": "components/migrate/migrate-wizard.tsx",
+  "control": "Link at line 222",
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "reasons": "Held by review: The five tallies are 1,2,3,1,2 (events=notes, tasks=contacts), not five distinct values as the note claims, so a count wired to the wrong card (e.g. counts.notes shown on Calendar events) would still pass; hrefs and labels are asserted soundly."
+ },
+ {
+  "id": "CONTROL-FDBE85DBE7E0",
+  "file": "components/approvals/approval-card.tsx",
+  "control": "EditApprovalModal at line 281",
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "reasons": "Held by review: The test title claims the dialog is 'titled for the request', but it asserts only the generic 'Edit before approving' aria-label; the request title is passed as the Modal's description, which the harness Modal stub drops, so removing or breaking description={title} would not fail the test. / The harness Modal stub returns null whenever open=false, so the 'mounted only for an editable request' check (zero dialogs for a viewer) passes even if the modal were mounted for everyone, and 'titled for the request' is not checked: the asserted aria-label is the generic 'Edit before approving', and the request title passed as description is never asserted."
+ },
+ {
+  "id": "CONTROL-C19DF19D0743",
+  "file": "components/approvals/approval-card.tsx",
+  "control": "Input at line 352",
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "reasons": "Held by review: The 'labelled' part rests entirely on the harness Field stub, which wraps the input in a <label> and so always names it; the real Field links its label by id, and nothing asserts that the component passes id={id} to Input, so dropping that link would leave this test green (the parse and blank-keeps-original behaviour is exercised for real)."
+ },
+ {
+  "id": "CONTROL-D36D48428B9E",
+  "file": "components/memories/create-memory.tsx",
+  "control": "button at line 234",
+  "test": "tests/create-memory-saves-a-family-moment-as-captioned-photos-and-can-undo-it.test.ts",
+  "reasons": "Held by review: The harness never runs effect cleanups, so the test cannot see that create-memory.tsx:59 (useEffect cleanup keyed on [picks]) revokes EVERY previous preview, including the surviving photo's, so in a real browser removing the first of two re-renders key 0 with the already-revoked blob:second.jpg and the kept thumbnail breaks; the test only asserts blob:first.jpg was revoked and never that the survivor's URL was not."
+ },
+ {
+  "id": "CONTROL-AD3D49755654",
+  "file": "components/app/section-error.tsx",
+  "control": "Button at line 42",
+  "test": "tests/a-failing-section-shows-an-inline-card-that-retries-or-goes-home-and-keeps-the-app-shell.test.ts",
+  "reasons": "Held by review: Clicking does call the component's own reset, but the test stubs @/components/ui/button with a harness stub that injects type='button' and disabled=false, so the type=button and enabled assertions check only the stub; the real Button sets no type (so it defaults to submit), and those assertions would stay green whatever production renders."
+ },
+ {
+  "id": "CONTROL-BCCF1ED34BFF",
+  "file": "components/app/app-shell.tsx",
+  "control": "button at line 86",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-725C17D6F0A2",
+  "file": "components/app/app-shell.tsx",
+  "control": "div at line 100",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-8FD8C3A1768D",
+  "file": "components/app/app-shell.tsx",
+  "control": "button at line 103",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. It has the same ignored-refusal bug as the account menu's family buttons. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-C7A3A7052534",
+  "file": "components/app/app-shell.tsx",
+  "control": "Link at line 113",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: FamilySwitcher is still defined in app-shell.tsx but nothing renders it (not exported, no JSX use), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-8AAA60F73887",
+  "file": "components/app/app-shell.tsx",
+  "control": "Link at line 212",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: The test pins href /dashboard/settings#families and that the settings page file exists, but that hash only opens the settings Family tab (rename family, members, referral link) which has no way to create a family, so the asserted destination is not correct behaviour for a link labelled 'New family'; the test locks in a link that does not deliver what it names."
+ },
+ {
+  "id": "CONTROL-61141C78B73C",
+  "file": "components/app/app-shell.tsx",
+  "control": "Link at line 261",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-E1D32BCDEFD6",
+  "file": "components/app/app-shell.tsx",
+  "control": "AiAssistantNavButton at line 285",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-90A4739A27DE",
+  "file": "components/app/app-shell.tsx",
+  "control": "NavEntry at line 301",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-FEE03E0A8DC5",
+  "file": "components/app/app-shell.tsx",
+  "control": "NavEntry at line 307",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: SidebarNav / SidebarDashboardLinks are still defined in app-shell.tsx but nothing renders them (SidebarBody returns FreeTierSidebar), so no user can reach this control. Dead code. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-E835E177088A",
+  "file": "components/app/app-shell.tsx",
+  "control": "Menu at line 370",
+  "test": "tests/the-app-shell-frames-every-signed-in-page-with-search-account-menu-navigation-and-upgrade-prompts.test.ts",
+  "reasons": "Held by review: Not exercisable: Decorative Menu icon inside the Open menu button (CONTROL-E83531ED50E5); the button carries the name and the click. / Not rendered by the test."
+ },
+ {
+  "id": "CONTROL-A5D3885FEB3F",
+  "file": "components/auto/registration-client.tsx",
+  "control": "Select at line 122",
+  "test": "tests/the-registration-page-keeps-each-vehicles-registration-and-inspection-stickers.test.ts",
+  "reasons": "Held by review: The test asserts only the option values of the Type select, never the text the user reads (the sibling Vehicle and Result tests assert it), so blank or wrong option labels (today the raw untranslated enum) would stay green."
+ },
+ {
+  "id": "CONTROL-FF2B12118DE7",
+  "file": "components/auto/insurance-client.tsx",
+  "control": "button at line 66",
+  "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "reasons": "Held by review: Minor: the toggle is found by position and its own state is never asserted (no aria-expanded, and the 'Full policy details'/'Hide' label swap is unchecked), so a toggle whose label stayed wrong or blank would pass; only the details panel is asserted."
+ },
+ {
+  "id": "CONTROL-C9C71741BBC4",
+  "file": "components/auto/insurance-client.tsx",
+  "control": "Button at line 128",
+  "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+  "reasons": "Held by review: Minor: the submit button's accessible name is never asserted in either mode ('Add policy' when adding, 'Save' when editing), so a blank or wrong label passes; only type=submit, not-disabled and the form action's effect are checked."
+ },
+ {
+  "id": "CONTROL-4D48F91436F3",
+  "file": "components/modules/weekend-module.tsx",
+  "control": "Input at line 145",
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "reasons": "Held by review: Enter calls discover() directly, not through a form, so the disabled Find button does not stop it and discover has no re-entrance guard: Enter during an in-flight search sends a second POST, and the test never drives Enter while busy."
+ },
+ {
+  "id": "CONTROL-4ED78D276748",
+  "file": "components/modules/weekend-module.tsx",
+  "control": "button at line 174",
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "reasons": "Held by review: The test pins the native window.confirm() with a generic unnamed question (asserted via stubGlobal('confirm')), which the repo treats as a defect elsewhere (trip-itinerary uses useConfirm naming the item; this module already has askConfirm), so a fix to the app dialog would fail this test."
+ },
+ {
+  "id": "CONTROL-22D2163B9DAB",
+  "file": "components/modules/weekend-module.tsx",
+  "control": "Button at line 183",
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "reasons": "Held by review: The slowInsert gate stays armed when addFeed re-reads the list, so sb.from('weekend_feeds').select is not a function: an unhandled rejection that makes vitest exit 1 for this file (25 pass, 1 error), and the post-save re-read is never exercised here. / The it passes its assertions but leaves an unhandled rejection (TypeError: sb.from(...).select is not a function): the test-local slowInsert gate returns an insert-only builder that is still in place when addFeed re-reads weekend_feeds, so vitest reports Errors: 1 and the file run is not clean, and the post-save re-read of the list is never actually exercised in this it."
+ },
+ {
+  "id": "CONTROL-002F00CC436F",
+  "file": "components/modules/weekend-module.tsx",
+  "control": "a at line 254",
+  "test": "tests/the-weekend-planner-searches-near-a-zip-keeps-local-sources-and-a-shortlist.test.ts",
+  "reasons": "Held by review: Only an https URL and a null URL are driven, so the safeWebLink guard on the Tickets href (event URLs come from external feeds) is unexercised: href={e.url} would pass, and a javascript: URL case like the feed-link test has is missing."
+ },
+ {
+  "id": "CONTROL-F1DB8E25FCBD",
+  "file": "components/modules/watchlist-module.tsx",
+  "control": "button at line 236",
+  "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "reasons": "Held by review: The failed-change case is driven through the Love it button, not Thumbs up."
+ },
+ {
+  "id": "CONTROL-E25072E4F300",
+  "file": "components/modules/watchlist-module.tsx",
+  "control": "button at line 237",
+  "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+  "reasons": "Held by review: The refused-change case is driven through Thumbs up, not Thumbs down."
+ },
+ {
+  "id": "CONTROL-1FF24174CB80",
+  "file": "components/modules/voting-module.tsx",
+  "control": "Input at line 319",
+  "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "reasons": "Held by review: The test types '120.50' and asserts 12050 cents, but the real input is type=number min=0 with no step and the form has no noValidate, so a browser refuses any non-whole amount (step mismatch) before onSubmit runs; the harness calls onSubmit directly, so the asserted cents behaviour is unreachable for a user and the missing step is not caught."
+ },
+ {
+  "id": "CONTROL-784F62068293",
+  "file": "components/modules/voting-module.tsx",
+  "control": "Input at line 336",
+  "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+  "reasons": "Held by review: The test types '45.5' and asserts 4550 cents, but the option cost input is type=number min=0 with no step in a form without noValidate, so a browser blocks a fractional cost before onSubmit; the harness bypasses constraint validation, so the test asserts behaviour a user cannot reach and does not pin a step."
+ },
+ {
+  "id": "CONTROL-4BC216F2E7A1",
+  "file": "components/modules/trust-module.tsx",
+  "control": "EndEmergencyButton at line 124",
+  "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "reasons": "Held by review: The named test checks the End button exists with a handler but does not press it."
+ },
+ {
+  "id": "CONTROL-17BE4FEED361",
+  "file": "components/modules/trust-module.tsx",
+  "control": "PoliciesTab at line 157",
+  "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "reasons": "Held by review: The it pins the condition summary '$26' for a 2550-cent ceiling (amountIn rounds to whole dollars), so it asserts a display that overstates the policy's $25.50 cap as correct rather than exposing it."
+ },
+ {
+  "id": "CONTROL-39915E5B4D5D",
+  "file": "components/modules/trust-module.tsx",
+  "control": "Select at line 402",
+  "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "reasons": "Held by review: The it never picks 'member', so the 'or member picker' half of its title is unasserted here (only role shown / ai hidden); a broken member branch would pass this it."
+ },
+ {
+  "id": "CONTROL-54DAEDEBBF1D",
+  "file": "components/modules/trust-module.tsx",
+  "control": "Input at line 451",
+  "test": "tests/the-trust-console-lets-a-manager-decide-approvals-and-set-policies-grants-delegations-and-emergency-mode.test.ts",
+  "reasons": "Held by review: The title's second half ('blank leaves no ceiling') is never driven in this it: only a 19.99 submit is asserted, so a regression that wrote a ceiling for a blank field would not fail here."
+ },
+ {
+  "id": "CONTROL-A315CE61EA89",
+  "file": "components/auto/accident-client.tsx",
+  "control": "a at line 44",
+  "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+  "reasons": "Held by review: The test asserts the hard-coded tel:911 and the 'call 911 first' text for every family, though the app ships de/fr/it/nl/pt/es and has no region-aware emergency number, so it enshrines a possibly wrong number for non-US families and would not catch it."
+ },
+ {
+  "id": "CONTROL-D5E0E052DE6B",
+  "file": "components/modules/trips-module.tsx",
+  "control": "button at line 226",
+  "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "reasons": "Held by review: The confirm stub discards its arguments, so the prompt that must name the trip (confirm.deleteNamed + trips.deleteTripBody) is never asserted; a wrong or missing prompt text would stay green, and a delete matching no row is not exercised."
+ },
+ {
+  "id": "CONTROL-B8A863BE1F69",
+  "file": "components/modules/trips-module.tsx",
+  "control": "button at line 278",
+  "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+  "reasons": "Held by review: The confirm stub discards its arguments, so the prompt naming the item (confirm.removeNamed) is never asserted, and the zero-rows refusal branch of this delete is not exercised."
+ },
+ {
+  "id": "CONTROL-10BF7181A67A",
+  "file": "components/meals/nutrition-view.tsx",
+  "control": "form at line 137",
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "reasons": "Held by review: Neither `it` for the form's onSubmit checks that the handler calls preventDefault (the harness passes a no-op), so deleting e.preventDefault() in LogModal.submit, which in a browser would reload the page on submit, leaves the test green."
+ },
+ {
+  "id": "CONTROL-551E95D6687C",
+  "file": "components/modules/todos-module.tsx",
+  "control": "button at line 343",
+  "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "reasons": "Held by review: Lists and counts per tab are well asserted, but which tab is selected is read only from a CSS class (bg-brand/15): the tab buttons expose no aria-pressed/aria-selected, the same gap that was fixed and tested for the contact tabs."
+ },
+ {
+  "id": "CONTROL-5F99E7352052",
+  "file": "components/modules/todos-module.tsx",
+  "control": "input at line 354",
+  "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "reasons": "Held by review: The it asserts that a search with no match shows the 'All clear!' / 'No tasks here yet' empty state, pinning misleading copy for a failed search as correct (the contact book distinguishes an empty search); the narrowing itself is well asserted."
+ },
+ {
+  "id": "CONTROL-18E9E559F533",
+  "file": "components/modules/todos-module.tsx",
+  "control": "Button at line 366",
+  "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "reasons": "Held by review: The primary click is really driven and asserted, but the second clause ('the empty Completed tab offers none') is unguarded: `none` is found with `nodes(...).find(...) as Node` and never asserted defined, and `allByName(undefined, ...)` returns [] so `toHaveLength(0)` would pass vacuously if the 'No completed tasks' empty state were not located (it is located today, so this is a latent empty-green, fixable with expect(none).toBeDefined())."
+ },
+ {
+  "id": "CONTROL-746C331E286A",
+  "file": "components/modules/todos-module.tsx",
+  "control": "button at line 566",
+  "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+  "reasons": "Held by review: Pick, save and display are asserted, but the selected icon is verified only by a ring-2 CSS class: the icon buttons expose no aria-pressed (the colour swatches beside them do) and are named only by an emoji, so the test passes with the selection invisible to assistive technology."
+ },
+ {
+  "id": "CONTROL-700FA36A1BF1",
+  "file": "components/modules/timetable-module.tsx",
+  "control": "Button at line 246",
+  "test": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "reasons": "Held by review: The click-closes-without-saving part is real, but the `type` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (which would make Cancel submit and save the form in a browser) leaves the test green."
+ },
+ {
+  "id": "CONTROL-E12155D54FEC",
+  "file": "components/meals/favorites-view.tsx",
+  "control": "form at line 132",
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "reasons": "Held by review: The title claims the new favorite is 'shown first', but the test only asserts shown(tree) contains 'Pho night' and 'Luigi's' (toContain), never their order, so the newest-first claim is unasserted."
+ },
+ {
+  "id": "CONTROL-81972A770DD3",
+  "file": "components/modules/tax-vault-module.tsx",
+  "control": "Button at line 153",
+  "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "reasons": "Held by review: The it proves type=submit and busy/disabled in flight, but never sends a second submit while saving, and tax-vault save() has no `if (saving) return` guard (devices-module has one and its test asserts it), so a repeated submit that reaches the form would upload and insert twice and this test would stay green."
+ },
+ {
+  "id": "CONTROL-DB2DB10557D8",
+  "file": "components/modules/subscription-price-history-review.tsx",
+  "control": "Button at line 64",
+  "test": "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts",
+  "reasons": "Held by review: The fetch, pending, no-double-request and refresh behaviour are asserted well, but the test pins the hard-coded English labels 'Review recorded charges', 'Reading charges...' and 'Refresh recorded charges' as correct while the aria-label stays 'Review recorded charges for X', so the button's accessible name never matches its visible text and the test enshrines that wrong behaviour instead of catching it."
+ },
+ {
+  "id": "CONTROL-DF9A1B7AAD0F",
+  "file": "components/modules/sports-module.tsx",
+  "control": "Input at line 446",
+  "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "reasons": "Held by review: The test asserts min='0' as if it guarded the score, but the field is not in a form and saveGameResult does no validation, so a negative or fractional score is sent unchecked and that path is untested; it also pins a blank opposing score being saved as 0 rather than unknown."
+ },
+ {
+  "id": "CONTROL-9AE39C4E60A5",
+  "file": "components/modules/sports-module.tsx",
+  "control": "Input at line 447",
+  "test": "tests/the-sports-hub-keeps-a-familys-teams-events-and-game-results.test.ts",
+  "reasons": "Held by review: Same gap as Our Score: min='0' is asserted but unenforced (no form, no handler check), so a negative or fractional score is untested, and a blank Our Score is pinned as a saved 0."
+ },
+ {
+  "id": "CONTROL-8D6D35B68F70",
+  "file": "components/modules/shopping-module.tsx",
+  "control": "Input at line 507",
+  "test": "tests/the-shopping-page-keeps-a-familys-store-lists-and-what-is-left-to-buy.test.ts",
+  "reasons": "Held by review: The title claims the box is 'required of the form' but nothing in this it asserts it (the harness Field stub drops `required`, and the blank-name refusal lives in a separate non-CONTROL test), and `id` toBe 'field' only checks the stub's own constant; the typed-name-is-saved part is real."
+ },
+ {
+  "id": "CONTROL-6E7A808C6EE4",
+  "file": "components/modules/screen-time-module.tsx",
+  "control": "Select at line 198",
+  "test": "tests/the-screen-time-page-logs-childrens-screen-time-and-sets-their-daily-limits.test.ts",
+  "reasons": "Held by review: The it pins ['', 'ada', 'kit', 'leo'] as correct, so a parent is asserted as a valid pick in a list labelled \"Child\" on a children's screen-time page; the picking and saving are driven properly, but the asserted option set is questionable behaviour locked in, and `required` is only checked in a separate unnumbered it."
+ },
+ {
+  "id": "CONTROL-D8AD2E635A54",
+  "file": "components/modules/scan-module.tsx",
+  "control": "div at line 115",
+  "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+  "reasons": "Held by review: Space activation of the idle drop zone is never driven (Space is only sent while busy, where a no-op passes), so removing the ' ' branch of onKeyDown would leave the test green even though role=button requires Space to activate."
+ },
+ {
+  "id": "CONTROL-624212AFB84B",
+  "file": "components/modules/renewals-module.tsx",
+  "control": "a at line 206",
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "reasons": "Held by review: The test pins that an unsafe address still renders a second 'Renew' anchor (target=_blank, no href), i.e. a dead link the user can see and click, where safe-link.ts's own contract says to render no anchor; the asserted behaviour is safe but not the correct one."
+ },
+ {
+  "id": "CONTROL-D14190EE4116",
+  "file": "components/modules/relationship-module.tsx",
+  "control": "Input at line 511",
+  "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "reasons": "Held by review: The title says the Title field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+ },
+ {
+  "id": "CONTROL-7FBD3142B1AD",
+  "file": "components/modules/relationship-module.tsx",
+  "control": "Input at line 552",
+  "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+  "reasons": "Held by review: The title says the Gift field 'is required' but this it never submits it blank or asserts any required marker (the Field stub drops `required`); only trim and card text are checked."
+ },
+ {
+  "id": "CONTROL-6D870B5EBC5F",
+  "file": "components/modules/recipes-module.tsx",
+  "control": "button at line 331",
+  "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "reasons": "Held by review: the toggle and its save are well asserted, but 'without opening the recipe' is vacuous: the harness click never bubbles to the card and passes a no-op stopPropagation, so removing e.stopPropagation() would stay green"
+ },
+ {
+  "id": "CONTROL-712F7C79BCBA",
+  "file": "components/modules/recipes-module.tsx",
+  "control": "a at line 489",
+  "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "reasons": "Held by review: href/target/rel are asserted for a web address, but for a javascript: source the it pins a still-visible 'View original' anchor with no href (a dead control) as the correct behaviour rather than the link being hidden"
+ },
+ {
+  "id": "CONTROL-AEE115ADC5A8",
+  "file": "components/modules/recipes-module.tsx",
+  "control": "ExternalLink at line 491",
+  "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "reasons": "Held by review: the ExternalLink icon is never located or asserted; the it would pass unchanged if the icon were removed / No assertion touches the ExternalLink icon (the test stays green if it is removed); it is a decorative icon with no behaviour, so 'covered' rests only on the link test and it should be reclassified rather than counted."
+ },
+ {
+  "id": "CONTROL-4E55F33F0393",
+  "file": "components/modules/recipes-module.tsx",
+  "control": "Input at line 670",
+  "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+  "reasons": "Held by review: Cuisine input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks up the cuisine field) / The Cuisine input is never located or asserted in this it or anywhere in the file; 'cuisine' reaches the handler only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ {
+  "id": "CONTROL-248EECD24F8E",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 258",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit project opens the form filled in'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit project opens the form filled in\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-C031F255A03E",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 270",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-ABB62AAAEF8E",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 271",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'labor' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-9DE7B11DF834",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 275",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'target_end' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-0CBD8B508D10",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Textarea at line 278",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-1A00868B6657",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 503",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it '+ Material opens the add-material form\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-98FF6E443FF9",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 505",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'quantity' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it '+ Material opens the add-material form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it '+ Material opens the add-material form\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-A4FD560C1FC7",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 506",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'unit' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-AAAB1296D481",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 507",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'est' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit on a material opens its form filled in'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit on a material opens its form filled in\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-E1F8C5462BB6",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 510",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'actual' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-040BC36A6474",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 511",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'store' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-9B74B3AF6969",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 513",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'url' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-3E7053BB2AA7",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Textarea at line 515",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-3961CFC48AF5",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 562",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'amount' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit quote opens the quote filled in\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-EBB4046C1B5E",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 564",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'lead_time_days' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit quote opens the quote filled in'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit quote opens the quote filled in\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-E9FFAD810E9E",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Input at line 568",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'valid_until' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-1922FB2DF157",
+  "file": "components/modules/projects-module.tsx",
+  "control": "Textarea at line 571",
+  "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-FE04BE40A47F",
+  "file": "components/modules/photos-module.tsx",
+  "control": "div at line 380",
+  "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "reasons": "Held by review: The test calls the row div's onClick, but a user's click on the thumbnail/caption (and any keyboard activation) lands on the nested button, which stops propagation and has its own handler that is never driven; breaking that button leaves the test green."
+ },
+ {
+  "id": "CONTROL-4D1A5E35D230",
+  "file": "components/modules/photos-module.tsx",
+  "control": "div at line 576",
+  "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "reasons": "Held by review: The drop zone is a role=button with tabIndex 0, but its Enter/Space onKeyDown is never driven, and neither is the busy guard on click/drop, so breaking keyboard activation or the guard leaves the test green."
+ },
+ {
+  "id": "CONTROL-812FB9BA9C7D",
+  "file": "components/modules/passwords-module.tsx",
+  "control": "button at line 272",
+  "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "reasons": "Held by review: The no-submit claim rests on a type=button check that the harness Button stub may supply by default; the empty-database assertion cannot fail in this harness."
+ },
+ {
+  "id": "CONTROL-653AFD35FB2E",
+  "file": "components/modules/passwords-module.tsx",
+  "control": "button at line 313",
+  "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+  "reasons": "Held by review: The test pins the toast 'Username copied' after pressing Copy Number on a card entry, so it asserts a known-wrong message (recorded defect) as the expected behaviour rather than the correct one."
+ },
+ {
+  "id": "CONTROL-9147F4CB5D7C",
+  "file": "components/modules/pantry-module.tsx",
+  "control": "Button at line 105",
+  "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "reasons": "Held by review: Sound for the button itself; note the 'even after an edit' part cannot fail, because Cancel already clears the edited item, so the header handler's own reset is not separately proven."
+ },
+ {
+  "id": "CONTROL-B1E72AB8F0AD",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 412",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'with no move, Plan a move opens the empty Plan a move form' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-7FCA3D925260",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 413",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'move_date' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'with no move, Plan a move opens the empty Plan a move form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'with no move, Plan a move opens the empty Plan a move form' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-7E7596159154",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 417",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'from_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit move opens the move form filled with the move\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-3A581EFE1DED",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 418",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'to_address' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-1C0FF0EF20BD",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 430",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'budget' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit move opens the move form filled with the move'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit move opens the move form filled with the move\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-8623F45256AF",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 431",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'spent' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-874D5B439F12",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 432",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'mover_quote' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-677669E48282",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 435",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'mover_name' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-97CD19C9C76D",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 436",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'mover_phone' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-949BC1F6086D",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Textarea at line 438",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-156F8340FE19",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Button at line 441",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it calls the form's onSubmit directly and never references the 'Save move' button (no type=submit or presence check), so it passes with the button removed or turned into type=button. / the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+ },
+ {
+  "id": "CONTROL-A5D5EBCE4982",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 481",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'title' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Task button opens the Add a task form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Task button opens the Add a task form\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-9E0916F0F409",
+  "file": "components/modules/moving-module.tsx",
+  "control": "label at line 486",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it finds the checkbox by type inside the dialog and never references the label or its 'Follow the move date' text, so it passes if the label is removed or mislabelled. / the named it finds any checkbox input in the dialog and never locates the label or its 'Follow the move date' text, so it stays green with the label wrapper removed or renamed"
+ },
+ {
+  "id": "CONTROL-9A9028E96539",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Textarea at line 489",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-11A66AA80AD1",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Button at line 492",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it calls the form's onSubmit directly and never references the 'Save task' button (no type=submit or presence check), so it passes with the button removed or turned into type=button. / the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+ },
+ {
+  "id": "CONTROL-7775D50381E3",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 532",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'box_number' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Box button opens a new box form\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-76E70B365199",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 533",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'label' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit box opens the box form filled with the box' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-9BDF64DE787C",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 536",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'from_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-7D5F66C838C7",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Input at line 537",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'to_room' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-1F9E75B5FFF0",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Textarea at line 539",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'contents' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'Edit box opens the box form filled with the box'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'Edit box opens the box form filled with the box' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-E21D302729D0",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Select at line 546",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'packed_by' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (presence is only checked in the sibling it 'the header Box button opens a new box form'). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (only the sibling it 'the header Box button opens a new box form\u2026' asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-9A3E58706CB8",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Textarea at line 548",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it never locates the uncontrolled 'notes' field; its value is injected only through a submit() override, so the test still passes if the field is removed or its name changes (no it in the file locates this field). / the named it never locates this field: its value reaches the handler only through the harness submit() override, which sets a name whether or not the field is rendered, so the it stays green with the control removed (no it in the file asserts the field exists)"
+ },
+ {
+  "id": "CONTROL-FD5149F0C6DD",
+  "file": "components/modules/moving-module.tsx",
+  "control": "Button at line 551",
+  "test": "tests/the-move-planner-plans-a-move-works-its-checklist-and-tracks-its-boxes.test.ts",
+  "reasons": "Held by review: The named it calls the form's onSubmit directly and never references the 'Save box' button (no type=submit or presence check), so it passes with the button removed or turned into type=button. / the named it never locates the Save button: submit() calls the form's onSubmit directly, and no it in the file looks the button up, so it stays green with the button removed"
+ },
+ {
+  "id": "CONTROL-3A39B99760CB",
+  "file": "components/modules/medical-records-module.tsx",
+  "control": "button at line 289",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "reasons": "Held by review: Delete policy: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ {
+  "id": "CONTROL-2A3A6CE85432",
+  "file": "components/modules/medical-records-module.tsx",
+  "control": "button at line 345",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "reasons": "Held by review: Delete doctor: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ {
+  "id": "CONTROL-F92D54D6405E",
+  "file": "components/modules/medical-records-module.tsx",
+  "control": "Button at line 411",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "reasons": "Held by review: Add Doctor / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ {
+  "id": "CONTROL-F62433AEA1E4",
+  "file": "components/modules/medical-records-module.tsx",
+  "control": "Button at line 452",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "reasons": "Held by review: Add Insurance / Save Changes: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ {
+  "id": "CONTROL-B72E1EC9A0E2",
+  "file": "components/modules/medical-records-module.tsx",
+  "control": "Button at line 480",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "reasons": "Held by review: Save Profile: health_providers/insurance_policies/medical_profiles are not in the realtime publication and the module never calls refresh or setData after this write, so the page stays stale until reload; the test asserts only the database row and toast, never the screen, so it is green over that."
+ },
+ {
+  "id": "CONTROL-89857CD42C9C",
+  "file": "components/modules/meals-module.tsx",
+  "control": "RecipeGrid at line 468",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The named search it only checks which recipes the grid lists and never drives its onToggleFavorite; that half is exercised only by the sibling it 'CONTROL-C634A3F98E21 CONTROL-89857CD42C9C the heart on a recipe\u2026', so the claim points at the weaker test."
+ },
+ {
+  "id": "CONTROL-F6CC8087FC8B",
+  "file": "components/modules/meals-module.tsx",
+  "control": "button at line 570",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The fixture has exactly two dinners, where stepping back and stepping forward land on the same dish, so the assertions cannot tell Previous dinner from Next dinner (swapped or wrong-direction handlers would pass)."
+ },
+ {
+  "id": "CONTROL-5942F1D8FAD8",
+  "file": "components/modules/meals-module.tsx",
+  "control": "button at line 572",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The fixture has exactly two dinners, where stepping forward and stepping back land on the same dish, so the assertions cannot tell Next dinner from Previous dinner (swapped or wrong-direction handlers would pass)."
+ },
+ {
+  "id": "CONTROL-B93534365D2E",
+  "file": "components/modules/meals-module.tsx",
+  "control": "Modal at line 618",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The named it never invokes the picker Modal's onClose (the dialog only closes through onSaved); the sibling it 'CONTROL-B93534365D2E the picker dialog closes from its own close and from Cancel\u2026' is the one that drives it, so the claim points at the wrong test."
+ },
+ {
+  "id": "CONTROL-7FEDC9F4D5FD",
+  "file": "components/modules/meals-module.tsx",
+  "control": "Modal at line 770",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The auto-plan Modal's own onClose is never invoked in any test in the file (the named it closes via onPlanned, the Cancel it via the Cancel button), so removing onClose={close} from the Modal would leave every test green. / The auto-plan Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onPlanned or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+ },
+ {
+  "id": "CONTROL-7A8D38D2432E",
+  "file": "components/modules/meals-module.tsx",
+  "control": "Modal at line 912",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The Add Meal Modal's own onClose is never invoked in any test in the file (the named it closes via onSaved, the Cancel it via the Cancel button), so removing onClose={close} from the Modal would leave every test green. / The Add Meal Modal is the harness stub and its onClose prop is never invoked in the named it or anywhere in the file (the dialog only closes via onSaved or the Cancel button), so the Modal's own dismiss handler could be removed with the run still green."
+ },
+ {
+  "id": "CONTROL-F8C3FD810E10",
+  "file": "components/modules/meals-module.tsx",
+  "control": "Input at line 919",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "reasons": "Held by review: The recipe-link input is only submitted empty (recipe_url: '' asserted as recipeUrl: null), so no test shows a typed link reaching createMealAction; a handler that always sent null would pass. / The recipe link value is supplied only as an empty submit override and asserted as recipeUrl null, so apart from the name='recipe_url' check nothing would fail if the component ignored this field; a non-empty link is never sent through."
+ },
+ {
+  "id": "CONTROL-D030D8ECF09F",
+  "file": "components/modules/locator-module.tsx",
+  "control": "button at line 241",
+  "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "reasons": "Held by review: Minor: the dialog is opened from a clean state only, so the test cannot tell openNewPlace from a bare setPlaceModal(true); after an edit this item could reopen the edited place and the test would stay green (only the header Add Place button's reset is proven, in the BDD959FADC19 test)."
+ },
+ {
+  "id": "CONTROL-1F2D2717BA6A",
+  "file": "components/modules/locator-module.tsx",
+  "control": "button at line 413",
+  "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "reasons": "Held by review: Only the dialog title is asserted, from a clean state, so a Manage that failed to reset the form after an edit would pass; the asserted behaviour (a button named Manage opening a blank Add place dialog) is itself the recorded defect and is pinned as-is."
+ },
+ {
+  "id": "CONTROL-65BDFAB5303E",
+  "file": "components/modules/locator-module.tsx",
+  "control": "button at line 439",
+  "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+  "reasons": "Held by review: The title claims a blank dialog but the Name is read from a clean state where it is blank regardless; no edit is left behind first, so a handler that opened the dialog without resetting the form would pass."
+ },
+ {
+  "id": "CONTROL-34066214656A",
+  "file": "components/modules/life-events-module.tsx",
+  "control": "Textarea at line 414",
+  "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "reasons": "Held by review: The named it only asserts a non-empty note being saved; its title's second half (\"left empty it saves no note\") is never driven or asserted there (an untouched Notes saving null is only incidentally pinned by sibling its, and a cleared or whitespace-only note is checked nowhere)."
+ },
+ {
+  "id": "CONTROL-626403D5B502",
+  "file": "components/modules/language-module.tsx",
+  "control": "Modal at line 353",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: The goal Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test. / The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+ },
+ {
+  "id": "CONTROL-18473DC66E2B",
+  "file": "components/modules/language-module.tsx",
+  "control": "Textarea at line 366",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: Goal notes is only submitted blank and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank goal note. / The goal Notes field is only asserted to exist with name `notes`; submit overrides it with whitespace and the row is asserted `notes: null`, which is also what a handler ignoring the field would write, so the value path is vacuous."
+ },
+ {
+  "id": "CONTROL-5691405DB985",
+  "file": "components/modules/language-module.tsx",
+  "control": "Modal at line 399",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: The card Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test. / The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+ },
+ {
+  "id": "CONTROL-67E75D6C9CDB",
+  "file": "components/modules/language-module.tsx",
+  "control": "Textarea at line 410",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: Card notes is only submitted as '' and asserted as null, which HOUSEHOLD_DEFAULTS already supplies (notes: null), so a handler that ignored the field would still pass; no test saves a non-blank card note. / The card Notes field is only asserted to exist with name `notes`; submit passes `notes: ''` and asserts `notes: null`, identical to what a handler that ignored the field would write, so the value path is vacuous."
+ },
+ {
+  "id": "CONTROL-8F6B67A84725",
+  "file": "components/modules/language-module.tsx",
+  "control": "Modal at line 443",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: The practice Modal's own onClose is never invoked (only its title is read and Cancel is clicked), so dropping onClose from the Modal would not fail any test. / The stubbed Modal's own onClose is never invoked in the named `it` (nor anywhere in this file); the test only finds the dialog by title and closes it through onSaved, so deleting the Modal's onClose wiring would stay green."
+ },
+ {
+  "id": "CONTROL-AC8B2FF0A0CB",
+  "file": "components/modules/language-module.tsx",
+  "control": "Input at line 448",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "reasons": "Held by review: Only the default date is checked; no test submits a picked date other than today, and the handler falls back to clock.todayKey(), so a handler that ignored practiced_on would still pass. / The When field is never given a date other than its default; the handler falls back to clock.todayKey() when the field is empty, so the `practiced_on: TODAY` row assertion passes whether or not the field's value is read (only its name/type/defaultValue props are checked)."
+ },
+ {
+  "id": "CONTROL-DBE1834B48F4",
+  "file": "components/modules/kitchen-dashboard.tsx",
+  "control": "button at line 297",
+  "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "reasons": "Held by review: The success toast is asserted only by count (toHaveLength(1)), so the 'Marked eaten' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+ },
+ {
+  "id": "CONTROL-D3035C5F9AD4",
+  "file": "components/modules/kitchen-dashboard.tsx",
+  "control": "button at line 301",
+  "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "reasons": "Held by review: The success toast is asserted only by count (toHaveLength(1)), so the 'Frozen' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+ },
+ {
+  "id": "CONTROL-6E463FC45A21",
+  "file": "components/modules/kitchen-dashboard.tsx",
+  "control": "button at line 418",
+  "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "reasons": "Held by review: Sound, with a note: the last three chips are clicked on nodes from the pre-answer render (chips are off screen once a plan shows), but each still runs the component's own handler and the posted bodies are asserted."
+ },
+ {
+  "id": "CONTROL-2C67E90059E1",
+  "file": "components/modules/journal-module.tsx",
+  "control": "Input at line 224",
+  "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+  "reasons": "Held by review: The title says the Title field 'is labelled', but the label comes from the harness Field stub and the test never asserts the Input carries the id the Field hands it (id={id}), so dropping that wiring - which breaks the real htmlFor label association - would stay green."
+ },
+ {
+  "id": "CONTROL-325272243C60",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 409",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Purchased input leaves the test green; no test in the file locates purchased_on. / The named it never looks up the 'purchased_on' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+ },
+ {
+  "id": "CONTROL-AEB065AC3DCE",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 412",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Brand input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates brand). / The named it never looks up the 'brand' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+ },
+ {
+  "id": "CONTROL-58D11730ACF9",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 413",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Model input leaves the test green; no test in the file locates model. / The named it never looks up the 'model' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+ },
+ {
+  "id": "CONTROL-C954AD5689E4",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 414",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Serial input leaves the test green; no test in the file locates serial_number. / The named it never looks up the 'serial_number' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+ },
+ {
+  "id": "CONTROL-B171035CEE4D",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 417",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Warranty-until input leaves the test green; no test in the file locates warranty_until. / The named it never looks up the 'warranty_until' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references it either)."
+ },
+ {
+  "id": "CONTROL-B34A318C8A8A",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 418",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Tags input leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates tags). / The named it never looks up the 'tags' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+ },
+ {
+  "id": "CONTROL-E06F9FD57586",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Textarea at line 431",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the Notes textarea leaves this `it` green (only the separate Edit test CONTROL-5366E042AF22 locates notes). / The named it never looks up the 'notes' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed; only the separate Edit it (CONTROL-5366E042AF22) reads the element."
+ },
+ {
+  "id": "CONTROL-3D393B466725",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Modal at line 466",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-476A762B7B31",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Select at line 472",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: The it checks the select's options and default but submits its default '' and asserts parent_id null, which is what a handler ignoring the select would also write; a picked parent is never driven (only the container it's default flows through)."
+ },
+ {
+  "id": "CONTROL-5F2C01C237D5",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Textarea at line 473",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: submit() injects overrides by name whether or not a field with that name exists, and the named `it` never locates this field, so removing the room form's Notes textarea leaves the test green; no room-form test locates notes. / The named it never looks up the 'notes' element; its value is injected through submit() overrides (a fake FormData), so the test stays green if this control is removed or renamed (no other it references the room form's notes textarea)."
+ },
+ {
+  "id": "CONTROL-335DFF90DA69",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Modal at line 508",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-B41F7FECC997",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Button at line 514",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: The named `it` calls the form's onSubmit directly and never locates or asserts the Log move submit button (its existence, type or busy state), so removing it leaves this `it` green; only the separate refused-move test touches it. / The named it calls the form's onSubmit directly and never looks up the Log move submit button, so it passes with the button removed (only the separate refused-move it reads its disabled state)."
+ },
+ {
+  "id": "CONTROL-12D031312F2C",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Modal at line 539",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-0CAEAB2EA07F",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Input at line 543",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: Only the default date flows through, which equals the handler's own todayKey() fallback, and the one user-picked lent_on is submitted against a missing row; nothing proves a date the user picks is stored. / The asserted lent_on equals both the input's default and the handler's todayKey() fallback, so the test cannot tell whether the field's value is used; the only it that types a date targets a deleted row and asserts no stored value."
+ },
+ {
+  "id": "CONTROL-340BA15734E0",
+  "file": "components/modules/inventory-module.tsx",
+  "control": "Button at line 547",
+  "test": "tests/the-home-inventory-finds-moves-lends-and-catalogues-the-familys-things.test.ts",
+  "reasons": "Held by review: No test in the file locates the Mark as lent submit button: the form's onSubmit is invoked directly, so the button could be removed or made type=button with every test still green. / The named it calls the form's onSubmit directly and never looks up the Mark as lent submit button, and no other it references it, so it passes with the button removed."
+ },
+ {
+  "id": "CONTROL-17E8A2D8DC46",
+  "file": "components/modules/home-module.tsx",
+  "control": "Select at line 616",
+  "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+  "reasons": "Held by review: The select is checked by name/options and its value is injected through the harness FormData override, which is acceptable, but the 'shown' half asserts the task row contains lowercase 'high', pinning the raw enum the Badge prints ({t.priority}) instead of the translated label (home.high = 'High'), so the test asserts an i18n defect as correct and would fail once it is fixed."
+ },
+ {
+  "id": "CONTROL-69A31C3B1F08",
+  "file": "components/admin/member-row-actions.tsx",
+  "control": "Input at line 72",
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "reasons": "Held by review: Field and Input are harness stubs that nest the input inside a <label>, so the 'is labelled' claim is satisfied by the stub: dropping id={id} from the component (which breaks the real Field's htmlFor association) would stay green, although the name/defaultValue/blank-refusal behaviour is genuinely exercised."
+ },
+ {
+  "id": "CONTROL-8FB91E20D924",
+  "file": "components/admin/member-row-actions.tsx",
+  "control": "Select at line 76",
+  "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+  "reasons": "Held by review: Field and Select are stubs that wrap the control in a <label>, so 'is labelled' is not checked against the real Field's htmlFor/id wiring (removing id={id} would still pass); the options and the saved role are genuinely asserted, but the role value is injected by the submit override, not picked through the select's own onChange."
+ },
+ {
+  "id": "CONTROL-10A39FE2AF5F",
+  "file": "components/modules/graph-module.tsx",
+  "control": "Button at line 109",
+  "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "reasons": "Held by review: The busy state is sampled only before the first await (the gated projection), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setProjecting(false) ahead of the read-back would still pass."
+ },
+ {
+  "id": "CONTROL-41B72872318C",
+  "file": "components/modules/graph-module.tsx",
+  "control": "AddEntityModal at line 255",
+  "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "reasons": "Held by review: The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+ },
+ {
+  "id": "CONTROL-1001FA0B2281",
+  "file": "components/modules/graph-module.tsx",
+  "control": "AddEdgeModal at line 263",
+  "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "reasons": "Held by review: The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+ },
+ {
+  "id": "CONTROL-24322D1C91C4",
+  "file": "components/modules/graph-module.tsx",
+  "control": "Button at line 321",
+  "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "reasons": "Held by review: The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+ },
+ {
+  "id": "CONTROL-E037234E0F52",
+  "file": "components/modules/graph-module.tsx",
+  "control": "Button at line 375",
+  "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "reasons": "Held by review: The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+ },
+ {
+  "id": "CONTROL-F2638E8E2C16",
+  "file": "components/modules/focus-module.tsx",
+  "control": "button at line 268",
+  "test": "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+  "reasons": "Held by review: The 'still 24:30 ten minutes later' freeze check is vacuous: after pausing the test only re-renders and never fires a tick, so a Pause that let ticks keep counting down would still pass (only the Paused text and the absent Pause button are really checked)."
+ },
+ {
+  "id": "CONTROL-82FD92DE72C9",
+  "file": "components/modules/focus-module.tsx",
+  "control": "button at line 270",
+  "test": "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+  "reasons": "Held by review: The hook-slots harness never runs effect cleanups, so the interval from the first Start is still in the map, and the 24:15 tick fires it too; a Resume that failed to restart ticking would still pass, and no tick is fired during the pause."
+ },
+ {
+  "id": "CONTROL-DD3D77390D64",
+  "file": "components/modules/finances-module.tsx",
+  "control": "BillsCalendar at line 341",
+  "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "reasons": "Held by review: The fixture's family zone, the process zone and the clock are all UTC at midday, so 'opens on the family's month / marks the family's today' is not told apart from the device's month and day (a calendar built from new Date() would pass), and the overdue-over-upcoming-over-paid precedence for two bills on one day is never exercised."
+ },
+ {
+  "id": "CONTROL-AF574A6CE4B8",
+  "file": "components/modules/finances-module.tsx",
+  "control": "Input at line 620",
+  "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "reasons": "Held by review: The title claims 'left empty it is zero' but the it only submits 815.4; no test in the file asserts that an empty Balance is stored as 0, so breaking the `// 0` fallback (NaN/null balance) would stay green. / The title claims 'left empty it is zero' but neither this it nor any other in the file submits an empty balance and asserts 0, so that half of the claim is checked by nothing (only the 815.4 path is asserted)."
+ },
+ {
+  "id": "CONTROL-C072591042F7",
+  "file": "components/modules/finances-module.tsx",
+  "control": "Input at line 623",
+  "test": "tests/the-finances-dashboard-shows-the-familys-money-and-adds-a-transaction-or-links-an-account.test.ts",
+  "reasons": "Held by review: The title claims 'left empty it is stored as none' but this it only submits a filled Institution; the empty-to-null case is asserted only incidentally in the CONTROL-4F931316911B it, not here."
+ },
+ {
+  "id": "CONTROL-52B8D7509A98",
+  "file": "components/admin/admin-notification-bell.tsx",
+  "control": "button at line 76",
+  "test": "tests/the-admin-notification-bell-shows-unread-alerts-and-pending-invites-and-marks-them-read.test.ts",
+  "reasons": "Held by review: The test pins the accessible name to the hard-coded English 'Notifications (5 unread)', which is not translated and leaves out the pending invites that make the visible badge 6, so it locks in incorrect behaviour rather than checking the correct one."
+ },
+ {
+  "id": "CONTROL-0BABD249FE4E",
+  "file": "components/modules/family-tree-module.tsx",
+  "control": "Input at line 287",
+  "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "reasons": "Held by review: The it pins a whitespace-only name on the add form as a silent no-op (asserts toasts.error is empty) while the edit path toasts 'Name is required'; the test locks in the missing feedback rather than correct behaviour, though the save-under-typed-name half is sound."
+ },
+ {
+  "id": "CONTROL-5AE7593F8273",
+  "file": "components/modules/family-module.tsx",
+  "control": "Button at line 203",
+  "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "reasons": "Held by review: The non-manager check counts zero buttons without first confirming the hub loaded, and the blank-after-dismiss check cannot tell the button reset from the dialog reset."
+ },
+ {
+  "id": "CONTROL-E429F4A67DE9",
+  "file": "components/modules/family-module.tsx",
+  "control": "button at line 226",
+  "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "reasons": "Held by review: The non-manager check counts zero buttons without first confirming the hub loaded."
+ },
+ {
+  "id": "CONTROL-05703FFE79AE",
+  "file": "components/modules/family-module.tsx",
+  "control": "button at line 256",
+  "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "reasons": "Held by review: The non-manager check counts zero buttons without first confirming the hub loaded."
+ },
+ {
+  "id": "CONTROL-24C7EA92E552",
+  "file": "components/modules/family-module.tsx",
+  "control": "button at line 289",
+  "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+  "reasons": "Held by review: The blank-after-dismiss check cannot tell the button reset from the dialog reset."
+ },
+ {
+  "id": "CONTROL-6622B7F55071",
+  "file": "components/modules/expenses-module.tsx",
+  "control": "Button at line 240",
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "reasons": "Held by review: The it only checks Split it at rest (not disabled, not loading) and that a submit saves; it never holds the insert to check the button is busy and disabled while saving, so removing loading={saving} (or the if (saving) guard against a double submit) would still pass, unlike the matching Save memory test that does hold the insert."
+ },
+ {
+  "id": "CONTROL-09185A0E0037",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Modal at line 359",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: zone-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail / Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ {
+  "id": "CONTROL-6E30225C241E",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Input at line 363",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: zone Room input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element / Room input: 'room' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (a different it, CONTROL-7DC568B0D334, does assert the field and saves its real default)."
+ },
+ {
+  "id": "CONTROL-F7C1E0E0FD40",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Input at line 372",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: zone target_state input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-zone it (7DC568B0D334) binds the element / Target-state input: 'target_state' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (CONTROL-7DC568B0D334's it asserts the field exists, but not here)."
+ },
+ {
+  "id": "CONTROL-9A824F5D2938",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Textarea at line 373",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: zone-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up) / Zone notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ {
+  "id": "CONTROL-26FB9E7F3EC1",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Modal at line 415",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: mission-form Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail / Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ {
+  "id": "CONTROL-728AFA154F83",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Input at line 418",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: mission Title input: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed; only the separate Edit-mission and template-chip its bind the element / Mission title input is not located in the named it; 'title' is supplied only as a submit() override; the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed (the edit and template-chip its do assert it)."
+ },
+ {
+  "id": "CONTROL-693C3940452D",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Textarea at line 426",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: mission-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up) / Mission notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ {
+  "id": "CONTROL-98DF5AFD9BE2",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Modal at line 464",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: finish-mission Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail / Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ {
+  "id": "CONTROL-277FF84428E0",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Textarea at line 471",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: finish-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up) / Finish-form notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ {
+  "id": "CONTROL-4F426BEDCEF8",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Modal at line 502",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: log-a-session Modal: the named it only finds the dialog by title; the Modal's onClose (Esc/backdrop/X dismissal) is never invoked anywhere in the file, so dropping it would not fail / Modal is the harness stub and no it in the file ever calls its onClose prop (only the title is read and the Cancel Button is pressed), so the Modal's own close wiring could be dropped and the run stay green."
+ },
+ {
+  "id": "CONTROL-A2F8C371DD6C",
+  "file": "components/modules/declutter-module.tsx",
+  "control": "Textarea at line 512",
+  "test": "tests/the-declutter-page-tracks-zones-plans-missions-and-logs-tidy-sessions.test.ts",
+  "reasons": "Held by review: session-form Notes textarea: the named it supplies this field's value only through submit()'s override map and never locates the element, so it stays green if the control is removed or renamed (no it in the file looks it up) / Session notes textarea is never located or asserted in any it in the file; 'notes' is supplied only as a submit() override, and the harness submit() injects override values whether or not the field exists, and the named it never looks at this field, so it stays green with the control removed."
+ },
+ {
+  "id": "CONTROL-8BE35A40EF54",
+  "file": "components/modules/concierge-calls-module.tsx",
+  "control": "label at line 238",
+  "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "reasons": "Held by review: The closing 'empties once it is saved' assertion is vacuous: after the save the row is completed and the textarea is unmounted, so joining zero textarea values gives '' whether or not setOutcome('') runs; typing, sending and keep-on-refusal are properly asserted."
+ },
+ {
+  "id": "CONTROL-AFB728BE6C6A",
+  "file": "components/modules/concierge-calls-module.tsx",
+  "control": "textarea at line 240",
+  "test": "tests/the-call-queue-lets-a-parent-plan-a-call-cancel-it-retry-it-and-log-what-happened.test.ts",
+  "reasons": "Held by review: Shares the it whose 'empties once it is saved' assertion passes on an unmounted textarea (zero values joined to ''), so the clear-after-save behaviour is not actually checked; the label-to-control link and typing are properly asserted. / The 'empties once it is saved' check joins the values of every textarea left in the card, but the successful save moves the call to logged and unmounts LogOutcome, so the list is empty and the assertion passes vacuously: deleting setOutcome('') would not fail it (typing, sending and keep-on-refusal are genuinely asserted)."
+ },
+ {
+  "id": "CONTROL-A9CEAD58FE0A",
+  "file": "components/modules/chores-module.tsx",
+  "control": "ErrorState at line 212",
+  "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "reasons": "Held by review: onRetry re-reads three lists (assignments, rewards, member spending) but the test only proves the first two; dropping refreshSpending() would stay green although a failed spending read would then never recover from the error screen."
+ },
+ {
+  "id": "CONTROL-2A2958FC1DE1",
+  "file": "components/modules/chores-module.tsx",
+  "control": "Button at line 231",
+  "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+  "reasons": "Held by review: The header button's setPrefill(null) half is unproven: the form is only opened with no template ever picked, so removing the reset (a stale template then prefilling the header's Add Chore form) would not fail this test; only the empty-state button's reset is proven."
+ },
+ {
+  "id": "CONTROL-8B23BF121CCD",
+  "file": "components/modules/celebrations-module.tsx",
+  "control": "Button at line 143",
+  "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+  "reasons": "Held by review: The harness Button stub defaults type to 'button' while the real Button has no default (so a native button submits), which makes expect(cancel.props.type).toBe('button') pass even if the component dropped type=\"button\", and click() only fires onClick and never models a form submit, so a Cancel that would really submit and save the filled dialog would still go green."
+ },
+ {
+  "id": "CONTROL-6635FD9CEED6",
+  "file": "components/modules/career-module.tsx",
+  "control": "ExternalLink at line 152",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: The ExternalLink icon is never asserted to exist: the only check touching it is text(safe).trim()==='' which passes equally with the icon removed. / No assertion references the ExternalLink icon; the it only checks the link's text is empty, so it passes with the icon removed."
+ },
+ {
+  "id": "CONTROL-EC7EEEB9CE94",
+  "file": "components/modules/career-module.tsx",
+  "control": "Modal at line 355",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-34418AB10C91",
+  "file": "components/modules/career-module.tsx",
+  "control": "form at line 356",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: Only the insert branch of the form's onSubmit is driven; the edit (update) submit is never exercised and is known broken (disabled Who select drops member_id from FormData), and the harness submit() reads disabled fields so it could not reveal that defect anyway."
+ },
+ {
+  "id": "CONTROL-9F64E6BA8E52",
+  "file": "components/modules/career-module.tsx",
+  "control": "Modal at line 420",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-346DFF986AD9",
+  "file": "components/modules/career-module.tsx",
+  "control": "Input at line 428",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: The applied-on date is only ever submitted as '' (fallback to today), so no test proves a date the user picks is stored; the handler could ignore the field's value and the test would still pass. / The it submits applied_on as '' and asserts the today fallback, so a typed date is never shown to reach the row (in this or any other it); only the field's name and type are checked."
+ },
+ {
+  "id": "CONTROL-4AA381C0FE3F",
+  "file": "components/modules/career-module.tsx",
+  "control": "Modal at line 496",
+  "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+  "reasons": "Held by review: The harness Modal stub only proves the dialog renders with its title; the named it never invokes the Modal's own onClose, so a mis-wired dismiss (X/Escape/backdrop) would stay green."
+ },
+ {
+  "id": "CONTROL-55562BEA75A7",
+  "file": "components/modules/briefing-module.tsx",
+  "control": "KitchenMode at line 879",
+  "test": "tests/the-daily-briefing-generates-each-brief-shows-what-needs-a-decision-and-opens-kitchen-mode.test.ts",
+  "reasons": "Held by review: Ben's 'now' status is checked only with has(tree,'School run'), which an upcoming row would also satisfy, and nothing asserts that started events are left out of Coming Up, so a broken now status or a started event leaking into the upcoming list would still pass."
+ },
+ {
+  "id": "CONTROL-00AF9D98BD0C",
+  "file": "components/modules/billing-module.tsx",
+  "control": "ErrorState at line 945",
+  "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+  "reasons": "Held by review: Retry is clicked and the error clears, but only savings_goals fails, so the title's 're-reads every list' is unproven: refreshAll could drop the accounts, transactions, budgets or bills re-read and the test would still pass (no per-list re-read assertion)."
+ },
+ {
+  "id": "CONTROL-68CC7EEEF38B",
+  "file": "components/modules/behavior-module.tsx",
+  "control": "Button at line 254",
+  "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+  "reasons": "Held by review: The type=button assertion is vacuous: the harness Button stub defaults type to 'button' while the real components/ui/button.tsx sets no default, so deleting type=\"button\" from Cancel would leave the test green although in the browser Cancel would then submit the form and insert a row."
+ },
+ {
+  "id": "CONTROL-66736E4FB505",
+  "file": "components/modules/assistant-module.tsx",
+  "control": "AssistantWorkspace at line 598",
+  "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "reasons": "Held by review: The test checks only the panels' hidden flags and the badge, so it passes while the phone Chat tab renders the welcome hero instead of the ConversationPane (workspace.tsx `hero ?? conversation`), leaving saved chats unreachable on a phone until a message is sent; that is the documented defect and nothing asserts against it."
+ },
+ {
+  "id": "CONTROL-97FFB8A0591A",
+  "file": "components/modules/assistant-module.tsx",
+  "control": "ContextRail at line 632",
+  "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "reasons": "Held by review: The 'Tasks due' count asserted as 3 comes from every todo/in_progress chore_assignment with no due_at filter, unlike 'Reminders due', which is cut off at the end of today; the seeded chores have no due_at, so the test cannot tell whether a chore due next month is wrongly counted as due, and it locks in that unfiltered count."
+ },
+ {
+  "id": "CONTROL-1D2B225883B4",
+  "file": "components/modules/announcements-module.tsx",
+  "control": "Button at line 172",
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "reasons": "Held by review: The harness Button stub defaults type to 'button' while the real components/ui/button.tsx sets no type (so it is a submit inside the form), which means expect(cancel.props.type).toBe('button') would still pass if the component dropped type=\"button\", even though Cancel would then submit and post the draft. / The harness Button stub defaults type to 'button' while the real components/ui/button.tsx sets no default (native submit inside the form), so expect(cancel.props.type).toBe('button') would still pass if the component dropped type=\"button\" and Cancel started submitting the post."
+ },
+ {
+  "id": "CONTROL-D2509007358F",
+  "file": "components/modules/announcements-module.tsx",
+  "control": "Button at line 173",
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "reasons": "Held by review: The 'released after' check reads the button only after a successful post and a reopen, and showComposer() clears pending on both, so a broken release in post()'s finally block (e.g. Post left disabled after a failed post) would not fail this test. / The 'released after' assertion is vacuous: it is read only after openComposer(), whose showComposer() bumps composer.instance and calls setPending(null), so the submit button would read enabled even if post()'s finally never released the pending state (and the failed-post case, where the dialog stays open, is not checked)."
+ },
+ {
+  "id": "CONTROL-3A173916550F",
+  "file": "components/ai/ai-insight.tsx",
+  "control": "Button at line 70",
+  "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+  "reasons": "Held by review: The test asserts as correct that a button showing 'Look at our money' has the accessible name 'AI finance insight', which locks in a WCAG 2.5.3 label-in-name mismatch (aria-label always meta.label) instead of flagging it."
+ },
+ {
+  "id": "CONTROL-FE8754BB2A3F",
+  "file": "components/auth/kid-login-form.tsx",
+  "control": "form at line 41",
+  "test": "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts",
+  "reasons": "Held by review: The submit path (normalised 'emma.k'/'4821' to the action, token exchange, push /home, refresh) is driven and asserted, but the method=post the note names as the fix is never asserted (only noValidate is), so deleting it would leave the test green."
+ },
+ {
+  "id": "CONTROL-5D018402685E",
+  "file": "components/auth/kid-login-form.tsx",
+  "control": "button at line 62",
+  "test": "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts",
+  "reasons": "Held by review: The reveal and hide toggle is driven and asserted, but the 'in the reader's language' claim runs only against en-US, where the catalogue strings equal 'Show PIN'/'Hide PIN', and 'Hide PIN' is matched as a literal, so a hardcoded English aria-label would still pass."
+ },
+ {
+  "id": "CONTROL-108EDB22405B",
+  "file": "components/family/driving-safety-view.tsx",
+  "control": "Button at line 150",
+  "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "reasons": "Held by review: The title claims 'Cancel is a plain button' but the type assertion is vacuous: the harness Button stub supplies type='button' by default, the real Button does not, so removing type=\"button\" (Cancel would then submit and log the trip) is not detected; only the onClick close is really tested."
+ },
+ {
+  "id": "CONTROL-C863B444B3AB",
+  "file": "components/family/check-in-view.tsx",
+  "control": "a at line 111",
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "reasons": "Held by review: The href, target and rel checks are right, but the test asserts the link text is exactly the hard-coded English 'map', which locks in an untranslated label (no t() key) as correct behaviour and leaves the link without a localized accessible name."
+ },
+ {
+  "id": "CONTROL-17DC02BF9B18",
+  "file": "components/family/invite-form.tsx",
+  "control": "Button at line 167",
+  "test": "tests/the-family-invite-form-picks-a-role-from-who-is-invited-and-sends-the-invite.test.ts",
+  "reasons": "Held by review: The click-calls-onCancel-without-writing half is real, but the type=button assertion is masked by the harness Button stub defaulting type to 'button', so removing type=\"button\" from Cancel (which with the real Button, which sets no default, would make it a form submit) would still pass."
+ },
+ {
+  "id": "CONTROL-11FB7642D5D0",
+  "file": "components/family/play-dates-view.tsx",
+  "control": "Input at line 145",
+  "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "reasons": "Held by review: Minor: the it drives the field and proves the trimmed number is saved and linked, but it pins href \"tel:+44 20 7946 0958\" (spaces inside a tel: URI, not valid per RFC 3966) as the expected output, so it locks in an unnormalised dial link rather than checking a correct one."
+ },
+ {
+  "id": "CONTROL-BA5FA88FE6BE",
+  "file": "components/family/play-dates-view.tsx",
+  "control": "Button at line 149",
+  "test": "tests/the-play-dates-page-schedules-play-dates-and-marks-cancels-and-deletes-them.test.ts",
+  "reasons": "Held by review: The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ {
+  "id": "CONTROL-668E3CB72F3E",
+  "file": "components/marketplace/handoff-panel.tsx",
+  "control": "button at line 187",
+  "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+  "reasons": "Held by review: The button's double-submit guard (disabled={pending}) is never exercised because the harness useTransition is synchronous and always reports pending=false, so deleting disabled={pending} would leave the test green and a double click could send two proposals unchecked."
+ },
+ {
+  "id": "CONTROL-4219F9A067E2",
+  "file": "components/marketplace/alert-composer.tsx",
+  "control": "Button at line 55",
+  "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+  "reasons": "Held by review: The named test only checks the button's static props (type=submit, enabled, inside the form, its label); it never presses the button or observes what pressing does, and it cannot observe the pending disabled/loading state the component wires to useTransition, so breaking disabled={pending} or loading={pending} would stay green. / The named it only inspects static props on the harness's Button stub and never activates the button; its disabled={pending}/loading={pending} wiring cannot be observed because the stubbed useTransition always returns false, so removing that wiring would leave the test green."
+ },
+ {
+  "id": "CONTROL-1A5B83A0F8D7",
+  "file": "components/marketplace/negotiation-panel.tsx",
+  "control": "button at line 138",
+  "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+  "reasons": "Held by review: The success toast is asserted only by count, so its hard-coded untranslated English text (a defect) is accepted, and the disabled-while-pending guard against a double offer is never observed because the harness useTransition never reports pending."
+ },
+ {
+  "id": "CONTROL-00E65114B76D",
+  "file": "components/marketplace/marketplace-nav.tsx",
+  "control": "Link at line 108",
+  "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+  "reasons": "Held by review: The link's href '/marketplace/browse?post=1' and its place outside the nav are asserted exactly, but the title's claim that it opens the post modal rests only on existsSync('app/(app)/marketplace/browse/page.tsx'), which stays green even if the browse page stopped reading ?post."
+ },
+ {
+  "id": "CONTROL-83AEF90AD38A",
+  "file": "components/finance/savings-view.tsx",
+  "control": "Button at line 132",
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "reasons": "Held by review: The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ {
+  "id": "CONTROL-883BBE004297",
+  "file": "components/finance/savings-view.tsx",
+  "control": "Button at line 148",
+  "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+  "reasons": "Held by review: The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ {
+  "id": "CONTROL-2201592084D7",
+  "file": "components/finance/payments-view.tsx",
+  "control": "button at line 89",
+  "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+  "reasons": "Held by review: The narrowing itself is driven by clicking each of the four real buttons and asserted strongly (list contents, month grouping, tiles unchanged), but the test locks in the defects that the labels are raw untranslated keys ('all', 'income' ...) and that the selected filter shows only as a CSS class with no aria-pressed, so assistive tech gets no selected state and the test would stay green if those were never fixed."
+ },
+ {
+  "id": "CONTROL-7BC616AB04EB",
+  "file": "components/finance/affordability-scenario.tsx",
+  "control": "label at line 87",
+  "test": "tests/the-can-we-afford-it-form-tries-a-commitment-against-the-forecast-and-shows-the-verdict.test.ts",
+  "reasons": "Held by review: The amount input carries step={1} (affordability-scenario.tsx:94) while inputMode=decimal invites cents; a browser's constraint validation blocks submitting 412.5 ('nearest valid values are 412 and 413'), and the test never checks step, so it calls a field 'decimal' that the real form refuses decimals in (compare the gift test, which asserts the step admits cents)."
+ },
+ {
+  "id": "CONTROL-C637AAB4C3A1",
+  "file": "components/finance/affordability-scenario.tsx",
+  "control": "input at line 88",
+  "test": "tests/the-can-we-afford-it-form-tries-a-commitment-against-the-forecast-and-shows-the-verdict.test.ts",
+  "reasons": "Held by review: The test asserts 412.5 reaches the server as amountDollars, but it calls onSubmit directly and bypasses native validation; in a real browser step={1} makes 412.5 an invalid value and the form will not submit, so the asserted behaviour is not what a user gets."
+ },
+ {
+  "id": "CONTROL-4DB4B2EC8A2D",
+  "file": "components/home/warranties-client.tsx",
+  "control": "Button at line 55",
+  "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "reasons": "Held by review: The dialog is only ever opened fresh (Add, or Add then Edit); no test opens Add after an Edit, so openNew() failing to clear `editing` (an Add dialog prefilled with, and carrying the hidden id of, the last edited warranty) would stay green."
+ },
+ {
+  "id": "CONTROL-6BD5C18DA86A",
+  "file": "components/home/warranties-client.tsx",
+  "control": "form at line 106",
+  "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "reasons": "Held by review: The form is uncontrolled and submitted through React 19 `<form action>`, whose action returns at once so React resets the fields even when the save is refused; the refused-save test cannot see this in the DOM-less harness and re-supplies the name on retry, so 'keeps the dialog open' does not show that what was typed survives (very likely a real loss of input)."
+ },
+ {
+  "id": "CONTROL-FB6A211874B7",
+  "file": "components/home/warranties-client.tsx",
+  "control": "Button at line 159",
+  "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "reasons": "Held by review: The submit button's `loading={pending}` double-submit guard is never observed (harness useTransition always reports false), so removing it would not fail the test; only type, label and the form action are asserted."
+ },
+ {
+  "id": "CONTROL-47C265DE3C89",
+  "file": "components/home/service-client.tsx",
+  "control": "Button at line 83",
+  "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+  "reasons": "Held by review: The 'is not a submit' assertion (type === 'button') is satisfied by the harness Button stub's own type:'button' default, while the real Button has no default type, so deleting type=\"button\" from the component (making Cancel submit and save the form) would still pass. / The 'is not a submit' half is vacuous: the harness Button stub defaults type to 'button' while the real Button sets no type (so a typeless button in the form would submit), and click() only calls onClick, so dropping type=\"button\" from Cancel would leave the test green while Cancel submitted the form in a browser."
+ },
+ {
+  "id": "CONTROL-1B496EED8DCB",
+  "file": "components/guardian/guardian-dashboard.tsx",
+  "control": "button at line 201",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "reasons": "Held by review: The handler, per-member lock, toast and refresh are all asserted, but the current status is shown only by a 'border-brand' class with no aria-pressed or other non-colour cue, and the test checks that class, so it confirms a state that assistive technology cannot read."
+ },
+ {
+  "id": "CONTROL-487F845FD98B",
+  "file": "components/guardian/guardian-dashboard.tsx",
+  "control": "button at line 229",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "reasons": "Held by review: The scan's pending lock, the many/zero/throw outcomes and refresh-only-when-found are asserted, but the button label is the hard-coded English 'Scan for tips'/'Scanning\u2026' rather than t('guardianDashboard.scanForTips'), and the test matches it against the en-US catalogue (and the literal 'Scanning'), so it cannot catch the untranslated label."
+ },
+ {
+  "id": "CONTROL-0DB70ECAF7C6",
+  "file": "components/guardian/guardian-dashboard.tsx",
+  "control": "button at line 257",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "reasons": "Held by review: The call reviewSuggestionAction('s-block','approved'), the lock on that card only, refresh and the refusal toast are asserted, but the success toast is the hard-coded English 'Applied!' and the test checks only that one success toast exists, not its text."
+ },
+ {
+  "id": "CONTROL-854ABB439278",
+  "file": "components/guardian/guardian-dashboard.tsx",
+  "control": "button at line 262",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "reasons": "Held by review: The call reviewSuggestionAction('s-trust','dismissed'), refresh and the throw path that unlocks the card are asserted, but the success toast is the hard-coded English 'Dismissed' and the test checks only the toast count, not its text."
+ },
+ {
+  "id": "CONTROL-2E296EB2ABEC",
+  "file": "components/guardian/call-history.tsx",
+  "control": "button at line 101",
+  "test": "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts",
+  "reasons": "Held by review: Filtering is driven and asserted for all five chips plus search, but the test pins the chip labels to the untranslated raw ids ['all','calls','sms','scams','blocked'], which enshrines the i18n defect as expected behaviour, so a correct translated fix would fail it."
+ },
+ {
+  "id": "CONTROL-31805E9EA9E5",
+  "file": "app/(app)/admin/wallet/reconciliation/reconciliation-client.tsx",
+  "control": "SeverityCard at line 77",
+  "test": "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts",
+  "reasons": "Held by review: The test checks that Info filters to the three low anomalies and that the filter switches to Critical, but never taps Info a second time, so a broken toggle-back branch on line 79 (filter === 'low' ? 'all' : 'low') would still pass."
+ },
+ {
+  "id": "CONTROL-23B8E5FA8D76",
+  "file": "app/(app)/error.tsx",
+  "control": "Button at line 35",
+  "test": "tests/the-in-app-error-card-keeps-the-app-shell-and-offers-a-retry-and-a-way-home.test.ts",
+  "reasons": "Held by review: The click-calls-reset-once assertion is real and would fail if the handler broke, but the type=button and disabled=false assertions only check the harness Button stub, which injects type 'button'; the real components/ui/button.tsx sets no type, so the test asserts a property production does not have. / The click really reaches the component's own onClick={reset}, but the type='button' and disabled=false checks only test the harness Button stub, which adds both itself; the real components/ui/button.tsx sets no type, so those two checks pass whatever AppError does."
+ },
+ {
+  "id": "CONTROL-8FC81BE63801",
+  "file": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+  "control": "form at line 48",
+  "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+  "reasons": "Held by review: The 'closes' claim is unverified: after submit the test re-renders with status 'fulfilled', which hides the form regardless of open state, so deleting setOpen(false) from the action would still pass. / Sending id, code and notes to the action is checked, but the 'closes' claim is vacuous: after the action the test re-renders with status 'fulfilled', which hides the form whatever setOpen does, so dropping setOpen(false) would stay green."
+ },
+ {
+  "id": "CONTROL-8CBE65AB9D27",
+  "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+  "control": "button at line 77",
+  "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+  "reasons": "Held by review: The 'Saving\u2026' and disabled assertions pass only because the harness calls the form action as a plain function, but in React 19 (installed 19.3.0) a <form action> runs inside an async transition, so the setSaving(true) before the await is held until the action finishes and a real user never sees Saving\u2026 or a disabled Save; the test asserts behaviour the browser does not show (useFormStatus or useActionState pending is needed)."
+ },
+ {
+  "id": "CONTROL-15699776F6DC",
+  "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+  "control": "button at line 38",
+  "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+  "reasons": "Held by review: The test asserts the hard-coded English 'Create'/'Creating\u2026' labels (experiments-client.tsx:45) as correct, so it pins an untranslated label in an i18n app instead of catching it; the submit/pending wiring itself is well asserted."
+ }
+]

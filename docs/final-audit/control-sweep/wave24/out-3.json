@@ -1,0 +1,5 @@
+{"file":"components/dashboard/home-ask-bar.tsx","test":null,"tests_passed":0,"zones_ok":true,"dead_code":true,"controls":[
+{"id":"CONTROL-652F3416CA07","status":"not_exercisable","it":"","note":"component is not mounted anywhere"},
+{"id":"CONTROL-8DB6F2BBA18B","status":"not_exercisable","it":"","note":"component is not mounted anywhere"},
+{"id":"CONTROL-A3513DD47ED2","status":"not_exercisable","it":"","note":"component is not mounted anywhere"}
+],"defects":[]}

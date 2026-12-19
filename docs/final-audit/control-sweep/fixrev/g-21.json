@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/home/maintenance-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CC3EFA1EA6E6",
+    "file": "components/home/maintenance-client.tsx",
+    "control": "button at line 129",
+    "test": "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts",
+    "defect": "Now line 131, gated by canSchedule. Happy path covered by 'schedules that asset's tasks and says how many it added'. A refused schedule is shown in the success (green) style, so a failure reads as a success. Pending state not observable (harness useTransition is always idle)."
+   }
+  ]
+ },
+ {
+  "file": "components/home/pros-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6E03EA8EC539",
+    "file": "components/home/pros-client.tsx",
+    "control": "a at line 102",
+    "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+    "defect": "Defect: a website typed without a scheme (or any non-web value) rendered a Site link with no href. Fixed in the second commit. The working case is covered by \"CONTROL-6E03EA8EC539 the Site link opens the contractor's website in a new tab, and a contractor with no website has none\"."
+   },
+   {
+    "id": "CONTROL-26605E1119AE",
+    "file": "components/home/pros-client.tsx",
+    "control": "button at line 103",
+    "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+    "defect": "Defect: delete acted on one tap with no confirmation (it blanks phone, email and notes for good). Fixed in the second commit with useConfirm."
+   },
+   {
+    "id": "CONTROL-2A67FE57F541",
+    "file": "components/home/pros-client.tsx",
+    "control": "form at line 111",
+    "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+    "defect": "Defect: a refused save's error was rendered on the page behind the open dialog, not in it. Fixed in the second commit. The success path is covered by \"CONTROL-2A67FE57F541 submitting the form saves the contractor for this family, re-reads the page and closes the dialog\"."
+   }
+  ]
+ },
+ {
+  "file": "components/home/service-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-746A6A2FD33F",
+    "file": "components/home/service-client.tsx",
+    "control": "button at line 60",
+    "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+    "defect": "now line 72; named Delete, sends the row id, failure reported; but deletes on one tap with no confirmation"
+   },
+   {
+    "id": "CONTROL-E89BCCAFBD53",
+    "file": "components/home/service-client.tsx",
+    "control": "Modal at line 68",
+    "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+    "defect": "now line 80; onClose closes it. Defect: a failed save's error renders on the page behind the dialog (ActionError is outside the Modal), and a stale error is not cleared on open/close"
+   }
+  ]
+ },
+ {
+  "file": "components/home/warranties-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-DA211F29204A",
+    "file": "components/home/warranties-client.tsx",
+    "control": "button at line 97",
+    "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+    "defect": "As first found, Delete soft-deleted the warranty (and scrubbed its policy number) on one tap with no confirmation. Fixed in the second commit; the named it was added with the fix. The refused-delete it existed from the first commit."
+   },
+   {
+    "id": "CONTROL-C3FA51CA8318",
+    "file": "components/home/warranties-client.tsx",
+    "control": "Select at line 129",
+    "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+    "defect": "As first found, the status was saved but shown nowhere except the Edit dialog, and a cancelled warranty still counted as Active. Fixed in the second commit; the it was extended to assert the card and the counts."
+   }
+  ]
+ },
+ {
+  "file": "components/i18n/language-picker.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D2E3A2DF3EEF",
+    "file": "components/i18n/language-picker.tsx",
+    "control": "button at line 111",
+    "test": "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts",
+    "defect": "Option buttons (current line 156) drive setLocale(code) + router.refresh and close the list; pending state, active-language no-op and refused-save retry are covered by sibling its. Defect: a save that fails (ok:false, or the server action throws) shows the visitor nothing, and a throw escapes as an unhandled rejection."
+   }
+  ]
+ }
+]

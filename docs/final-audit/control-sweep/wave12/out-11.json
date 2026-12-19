@@ -1,0 +1,24 @@
+{
+  "file": "components/settings/privacy-center.tsx",
+  "test": "tests/the-privacy-center-exports-family-data-shows-the-trust-ledger-and-signs-this-device-out.test.ts",
+  "tests_passed": 11,
+  "zones_ok": true,
+  "commit": "612daaac2",
+  "controls": [
+    {"id": "CONTROL-59E0E8D31B40", "status": "covered", "it": "CONTROL-5CCF0C0ABA0B CONTROL-59E0E8D31B40 the export error Try again button re-runs the export and clears the error", "note": "RetryNotice's own button (now line 50): type=button, named 'Try again' inside the role=alert; clicking re-runs onRetry. Also driven for each of the three read retries."},
+    {"id": "CONTROL-5CCF0C0ABA0B", "status": "covered", "it": "CONTROL-5CCF0C0ABA0B CONTROL-59E0E8D31B40 the export error Try again button re-runs the export and clears the error", "note": "Now line 193. A 429 shows the rate-limit notice; its retry fetches again, saves the file, toasts, and the notice is gone."},
+    {"id": "CONTROL-1B15E4F8EE3F", "status": "covered", "it": "CONTROL-1B15E4F8EE3F the Download export button fetches the export, saves the file under the server name, and shows the new ledger row", "note": "Now line 196. Asserts fetch URL/init, pending text + disabled while building, anchor download name from Content-Disposition, revoke, success toast, and the re-read ledger list on screen. Failure paths (named sections, step-up redirect) in the sibling it."},
+    {"id": "CONTROL-6B83368C978A", "status": "not_exercisable", "it": "CONTROL-6B83368C978A the Download glyph is decorative: the button is named by its text", "note": "Decorative lucide Download icon inside the export button (now line 197)."},
+    {"id": "CONTROL-869EF89327F8", "status": "covered", "it": "CONTROL-869EF89327F8 the recent exports Try again button re-reads the ledger and shows the exports", "note": "Now line 208. Ledger read fault shows the alert; retry re-reads and the list shows only this family's export by Ada."},
+    {"id": "CONTROL-FB599FE3D566", "status": "covered", "it": "CONTROL-FB599FE3D566 the access log Try again button re-reads the last 50 ledger rows for this family only", "note": "Now line 240. Asserts the query (family_id eq, order desc, limit 50) and the rendered row (decision, domain/capability, Bubaly actor, reason); other family's row absent."},
+    {"id": "CONTROL-104116995759", "status": "covered", "it": "CONTROL-104116995759 the session Try again button re-reads this device and shows its sign-in and assurance", "note": "Now line 275. getUser error shows the alert; retry shows This device, email, last sign-in in the family zone, and the aal2 label."},
+    {"id": "CONTROL-9C03DD87349B", "status": "covered", "it": "CONTROL-9C03DD87349B CONTROL-A310BF3000AF the Sign out of this device button submits the sign-out form and sends the device to the login page", "note": "The form moved into components/auth/sign-out-form.tsx (rendered at line 286 via SignOutForm). Asserts action=/auth/signout, method=post, the route exists, and submit signs the browser session out and replaces to /login."},
+    {"id": "CONTROL-A310BF3000AF", "status": "covered", "it": "CONTROL-9C03DD87349B CONTROL-A310BF3000AF the Sign out of this device button submits the sign-out form and sends the device to the login page", "note": "Now line 287. type=submit, inside the sign-out form; after submit it is disabled/loading."},
+    {"id": "CONTROL-71E52CF34E0D", "status": "covered", "it": "CONTROL-71E52CF34E0D the Request deletion link goes to the feedback board", "note": "Now line 301. href=/feedback; app/(app)/feedback/page.tsx exists."},
+    {"id": "CONTROL-57F6A97BF644", "status": "covered", "it": "CONTROL-57F6A97BF644 the Close the account instead link goes to Billing", "note": "Now line 304. href=/dashboard/billing; app/(app)/dashboard/billing/page.tsx exists."}
+  ],
+  "defects": [
+    {"summary": "Minor i18n: the access log shows raw ledger values (decision with underscores replaced, domain, capability) in English for every locale.", "evidence": "components/settings/privacy-center.tsx:248-249 render r.decision.replace(/_/g, ' ') and r.domain/r.capability untranslated; a de-DE reader sees 'needs approval'. Hard-coded English only, so not fixed this wave."}
+  ],
+  "fixed": []
+}

@@ -1,0 +1,592 @@
+{
+ "close": {
+  "CONTROL-87A5AA4B12F3": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-227830BE3056": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-EF4F785B3772": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-304C02D61BA2": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-4907952E170B": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-D7112368DD2B": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-7BE2987AFB55": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-EA634107D2ED": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-E2BD78495EAF": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-AD1FCB570D34": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-EF8D97AAD8BE": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-F4931DD03A56": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-F7D1F4DF4725": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-60CE6D196C1E": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-F9143730C44C": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-E2872B89E64E": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-449398E52311": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-278FA2817C4A": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-A32BCDDEDCE1": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-4530C675DB93": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-0D0B96AE507B": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-181DDF272481": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-633467338B5A": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-67AE42D01503": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-C8578EC5A0EE": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-406F9A838104": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-00FFA9007A86": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-F35372677225": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+  "CONTROL-65EA02466BE8": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-DA52EEF9198A": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-474401B8525A": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-19A4E398B872": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-63B1F6FF9DF3": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-D96B4CB35967": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-C06ADE769E08": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-11B31538279A": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-ACA14435276E": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-E2A9294890AC": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-87B10481DE80": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-CDC6266B8BE8": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-DD23D5F0C503": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-8F7865CCE167": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-158A0ABB10E5": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-0DABF58DAFC9": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-1FE12C1735BB": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-45C0FB022FA4": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-CD87F45E572B": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-F8F8DA5B17FD": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-4F1935BA1DD0": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+  "CONTROL-1EDF7B23F70F": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-6F154536E97F": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-B01CA3614918": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-DB5C08A878A1": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-4BAA9B1F1E63": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-58923FFA0DCB": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-4FB2648ABDA8": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-D0EB4655D90A": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-688073782FFB": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-0024138B459E": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-7E2DF4C9F553": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-88ACE8753043": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-9F293B2CB39D": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-4BFDB0D1DC4A": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-C8C86686F170": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-23B82F0DBD7E": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-98FE36BB7022": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+  "CONTROL-BB394A2DEE9C": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-9DCDD628E698": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-53C345587701": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-13F05F85B862": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-FABF204EC18B": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-34F7C6F4C90C": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-A5C7B94A2912": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-913BCA7CB2E8": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-85859FBA2A18": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-D38330D1B479": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-9DF5AAE953E8": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-E40452E623D9": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-071EE843A270": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-37A611DDC902": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-80609A3DBEDE": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-EB8F79B0E874": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-C3DA66AB33AE": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-D83578FCF2E2": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-D08DE5FAC586": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-948FAB4BEF8C": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-FC79FD1B200D": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-2DC00A9C62CD": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-A8EC2365A6A5": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+  "CONTROL-73D82E22610D": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-4F2F3F69EAD9": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-53096A330025": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-0DF6BC73A0B4": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-2A2F8F62BF76": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-C3D30C1BCBE0": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-04472AA0778E": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-88935765ED78": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-82217A9D54CC": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-0B679838E6CA": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-2DB39BB12B73": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-2653676D7689": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-1F89A1BA30AF": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-0A8E54226D7D": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-2D9192D3BA24": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-9B5F11336D0F": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-C4E1F8D61BBD": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-E178CD189FD5": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-F63D73FCF797": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-2D1195A7A14C": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-53D74D864F44": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+  "CONTROL-FDDE14E5B7D5": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-726BA5CBDB61": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-2D58D1358AD7": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-16375C7416E0": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-60F92D40C773": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-5496206AE43E": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-DF7CEDAB8D06": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-184EECAE508E": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-553608CB6373": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-63B6572C05B4": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-566D582678BC": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-36FA746B5D42": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-1DAB75B6B041": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-1827358ECA4E": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-BE4A3A7C8394": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-CBB764F111F6": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-64B487580618": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-ACE9E3EFBAF6": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-864A50FE0D60": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-1464F69DCBDB": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+  "CONTROL-BA695CB782F8": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-A8D3ECC80CEC": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-0A2283461B2A": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-237759632979": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-2AF24E74971F": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-5DC3F83C7945": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-F76FC82DB25B": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-95501386A166": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-DD3C501E4147": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-1F58DA74A48F": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-97CEB015E872": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-C5BB0E6F3842": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-50AA461AF759": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-1FFD5A5D1017": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-475AD56F01A3": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-BA57FF9FCE8C": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-F9706C206C6B": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-2A4BE8622E6F": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-263FCEA73EAA": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-1BD2DF3C9808": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-1576898DB6A4": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-C53C2364F928": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-0E1B00E6EFFD": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+  "CONTROL-7500B98872B8": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-A85EA7D8C8CE": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-FFAD08D59849": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-FC609ACC3535": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-E735BA292DA3": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-351293689102": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-13D9CFA2FF7D": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-EF0E1F8CC0CB": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-4DF2156CEF90": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-CA65DC462712": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-C5A30A290F7A": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-BF45E4B07E83": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-805D6C9F189B": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-7F93B113BFB1": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-DE60C04AF6F8": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-9E59BB86B370": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-3273121FBDA1": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-C9284ACA02FE": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-FFE0DD415E63": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-60744ECA6251": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-E0F7D9A28D8E": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-500510754A03": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-FE54036931E1": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-9AF19BD78568": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-8CFC789C308A": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-096AE2AA4D60": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+  "CONTROL-2607011E8E5E": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-D4EE3630E105": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-8E6CD9D1E775": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-E94AD5D6AED5": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-1E67AE5F720B": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-2E6D31A91510": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-A62B2D5041FB": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-5E7FDAA6FAE9": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-80629AA474C2": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-E7B13EBDF361": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-EBAE0B23793E": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-4844D7F7E526": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-F555BCA7C25F": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-F2F54ACF43A3": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-5280456B7544": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-D0F4F3FBF880": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-86E5435C2F6D": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+  "CONTROL-C538D4BA6D2F": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-7FAAC7E5366B": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-862898E308C2": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-E203135AF3D2": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-484BAA1DDCCA": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-49440E6AD6BC": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-6ABC8B571A8B": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-97D483168A6B": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-904387541EDC": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-7894AD42167C": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-4DACF27AC4BF": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-09A1A84E27E8": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-72202CC7970D": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-7124D5621A5E": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-8B8DB130D1C1": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-12B41B72CC90": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-4651CCA5C599": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-395D4DAE0965": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-07369196F7AD": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-AA921A33A754": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-43E35F2C57CB": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-9A825130E20B": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-83E78B581E1B": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-CE9FA44D4E7F": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-5612F5B57564": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-DD3D57AB7769": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+  "CONTROL-95B8475047E7": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-DE285EBEDD10": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-0EC44F55F9E6": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-ABB8BC9707FB": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-4E24ABB2EFBA": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-002E4679859D": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-C1F4F9CCDEA6": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-21292D0819E0": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-BCFAA4F9F270": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-8E86A86340C0": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-32C151B5B9F2": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-77C5772CF155": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-5DCC0B54D7B7": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-A29039CF1F47": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-6813D51ACD67": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-A7B75F7CDBEB": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-283B28C12E65": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-8C61894E03CE": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-6847E9979327": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-E19906A8B534": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-73B3EE2B17BA": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-FE4D0BD70B86": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-7951542A5F12": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-120A91FA2D64": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+  "CONTROL-01B0DCE03693": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-1047348C81EB": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-3CE8600C9A94": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-F62621D1DE36": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-894D9130D26F": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-3F83982715CD": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-099F622286E4": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-7B966E8F8D80": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-491C4AEC2B0F": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-451E051C01E4": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-B06C7AB81042": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-307941EB651C": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-AAE1BEA6BDC9": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-07B8CCCC18D9": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-D3F539499DE0": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-1700CA4E1E2E": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-24A45C3B6D20": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-B16ED6EE9444": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-96321239185D": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+  "CONTROL-3E7C992F81FD": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts"
+ },
+ "hold": {
+  "CONTROL-4DB4B2EC8A2D": {
+   "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The dialog is only ever opened fresh (Add, or Add then Edit); no test opens Add after an Edit, so openNew() failing to clear `editing` (an Add dialog prefilled with, and carrying the hidden id of, the last edited warranty) would stay green."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-6BD5C18DA86A": {
+   "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The form is uncontrolled and submitted through React 19 `<form action>`, whose action returns at once so React resets the fields even when the save is refused; the refused-save test cannot see this in the DOM-less harness and re-supplies the name on retry, so 'keeps the dialog open' does not show that what was typed survives (very likely a real loss of input)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-FB6A211874B7": {
+   "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The submit button's `loading={pending}` double-submit guard is never observed (harness useTransition always reports false), so removing it would not fail the test; only type, label and the form action are asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-34066214656A": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "The named it only asserts a non-empty note being saved; its title's second half (\"left empty it saves no note\") is never driven or asserted there (an untouched Notes saving null is only incidentally pinned by sibling its, and a cleared or whitespace-only note is checked nowhere)."
+   }
+  },
+  "CONTROL-10A39FE2AF5F": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The busy state is sampled only before the first await (the gated projection), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setProjecting(false) ahead of the read-back would still pass."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-41B72872318C": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-1001FA0B2281": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The 'read back before the dialog closes' ordering in the title is not asserted: only the final state is read, so closing the dialog first and reading back afterwards would still pass (read-back, toast and close themselves are asserted)."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-24322D1C91C4": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-E037234E0F52": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The busy state is sampled only before the first await (the insert), never during the read-back, so the titled claim that it stays disabled until the read-back finishes is unasserted: moving setSaving(false) ahead of the read-back would still pass."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-DBE1834B48F4": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The success toast is asserted only by count (toHaveLength(1)), so the 'Marked eaten' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-D3035C5F9AD4": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The success toast is asserted only by count (toHaveLength(1)), so the 'Frozen' wording the user sees is unchecked and a swapped or wrong status message would still pass; args, store, refresh, screen and the refused case are otherwise well asserted."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-6E463FC45A21": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Sound, with a note: the last three chips are clicked on nodes from the pre-answer render (chips are off screen once a plan shows), but each still runs the component's own handler and the posted bodies are asserted."
+   }
+  },
+  "CONTROL-9147F4CB5D7C": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "A": {
+    "verdict": "sound",
+    "reason": ""
+   },
+   "B": {
+    "verdict": "concern",
+    "reason": "Sound for the button itself; note the 'even after an edit' part cannot fail, because Cancel already clears the edited item, so the header handler's own reset is not separately proven."
+   }
+  },
+  "CONTROL-0BABD249FE4E": {
+   "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it pins a whitespace-only name on the add form as a silent no-op (asserts toasts.error is empty) while the edit path toasts 'Name is required'; the test locks in the missing feedback rather than correct behaviour, though the save-under-typed-name half is sound."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-5D0D3239E81A": {
+   "test": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+   "note": "Reset deletes the personal layout on one tap with no confirmation, and after it the screen keeps showing the unsaved draft / old tiles instead of the default. The it covers the action call, toasts, refresh and failure only."
+  },
+  "CONTROL-67EF0C861C12": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "note": "The card is rendered and its four states asserted, but each row was titled `sourceMeal || name`, so the required name was hidden whenever a source meal was given. Fixed in the second commit."
+  },
+  "CONTROL-AA9300F0B63F": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "note": "Deleted on one tap with no confirmation. The first-commit it drives the delete, the screen and the refused case; the fix commit adds the ask-first assertions and a decline case."
+  },
+  "CONTROL-DC0E52536A66": {
+   "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+   "note": "Typing and Cmd/Ctrl+Enter are driven and asserted. Cmd/Ctrl+Enter while a request was out sent it again (ask() had no loading guard); fixed in the second commit. The textarea has only a placeholder for an accessible name (not fixed)."
+  },
+  "CONTROL-23E65A6D3AC7": {
+   "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+   "note": "Defect: a typed strength of 0 was saved as 0.8. Typed value and clamp are covered by this it; the zero case by the second it with this id (added with the fix)."
+  },
+  "CONTROL-4AEF5AF07847": {
+   "test": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+   "note": "The mount closes the dialog and toasts Policy added, but onSaved never re-reads the list: family_insurance_policies is not in the realtime publication, so the new policy does not appear on the page until a reload. The it covers the close, the toast and the row; the screen update is the defect."
+  },
+  "CONTROL-FFC3271E5D41": {
+   "test": "tests/the-insurance-hub-keeps-a-households-policies-their-renewals-and-their-claim-numbers.test.ts",
+   "note": "Remove asks (native confirm with a translated question), retires the row and closes the dialog, but the list is not re-read and the table is unpublished, so the removed policy card and its premium stay on the page. The it covers the confirm, the write, the toast and the close; the stale card is the defect."
+  },
+  "CONTROL-C4E4CD77F4EA": {
+   "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+   "note": "Asks with the browser's own confirm() and an unnamed question, not the app's confirm dialog. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect)."
+  },
+  "CONTROL-268CD5FA4A07": {
+   "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+   "note": "Add and edit both write correctly (see also 'submitting the edit form saves the changes to that person only and closes the form'). The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Also, an edit with a whitespace-only name saves an empty name (add guards against it, edit does not)."
+  },
+  "CONTROL-3DCCD91565AD": {
+   "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+   "note": "Browser confirm() with an unnamed question. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Hover-only container, as above."
+  },
+  "CONTROL-AD4ADF5BAED8": {
+   "test": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+   "note": "Mount wiring is driven (save closes the dialog and toasts Decision created; onError toasts), but onSaved never re-reads family_decisions, so the new decision is not on screen. See defects[0]."
+  },
+  "CONTROL-D4E903D33C6A": {
+   "test": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+   "note": "Mount wiring is driven (option is saved against the selected decision, dialog closes, toast), but onSaved never re-reads decision_options, so the new option is not on screen. See defects[0]."
+  },
+  "CONTROL-1FAC285CC1FC": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+  },
+  "CONTROL-F00363857070": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Deletes on one tap with no confirmation; a rejected action leaves it spinning."
+  },
+  "CONTROL-99D8FCE7F4CE": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Covered by the it; defect: editing the start after calculating keeps the old result, so the new text is saved with the old coordinates and drive time."
+  },
+  "CONTROL-9A9250829D9C": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Covered by the it; defect: a forecast fetch that throws leaves the button spinning forever with no error. Button text hard-coded English."
+  },
+  "CONTROL-93329D9C8694": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Covered by the it; defect: a rejected server action leaves the button spinning forever with no error."
+  },
+  "CONTROL-C9CD79339926": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Covered by the it; defect: a forecast fetch that throws, or a rejected action, abandons the refresh with no message."
+  },
+  "CONTROL-A1884CB366C9": {
+   "test": "tests/trip-intelligence-researches-a-destination-and-plans-when-to-leave.test.ts",
+   "note": "Deletes the plan and its calendar reminder on one tap with no confirmation; a rejected action leaves it spinning."
+  },
+  "CONTROL-DA211F29204A": {
+   "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+   "note": "As first found, Delete soft-deleted the warranty (and scrubbed its policy number) on one tap with no confirmation. Fixed in the second commit; the named it was added with the fix. The refused-delete it existed from the first commit."
+  },
+  "CONTROL-C3FA51CA8318": {
+   "test": "tests/the-warranties-page-keeps-a-homes-warranties-with-one-tap-claim-links.test.ts",
+   "note": "As first found, the status was saved but shown nowhere except the Edit dialog, and a cancelled warranty still counted as Active. Fixed in the second commit; the it was extended to assert the card and the counts."
+  },
+  "CONTROL-D61F0B4980FE": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Pin/Unpin: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  "CONTROL-7499F804453B": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Remove: asks first (native confirm), but the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  "CONTROL-356B57298FCD": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Complete: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  "CONTROL-5237D4E6FBEA": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Reopen: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)"
+  },
+  "CONTROL-4C84E3337A68": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Archive acts on one tap with no confirmation, and an archived playbook cannot be brought back from any screen; also the card stays on screen afterwards. No test was written for the one-tap behaviour; the it named here was added with the fix."
+  },
+  "CONTROL-4694AA215035": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Tick: the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit). The tick also exposes no checked/pressed state to assistive tech (minor, not fixed)."
+  },
+  "CONTROL-2421755E5491": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Start playbook: the launch is sent and reported, but the new playbook does not appear under Your playbooks until a reload (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit))"
+  },
+  "CONTROL-18BECEE0BD32": {
+   "test": "tests/life-and-milestones-keeps-what-the-family-told-bubaly-and-runs-its-playbooks.test.ts",
+   "note": "Submit: saves and closes, but the new or edited fact is not shown afterwards (the write reaches the server, but the screen does not change afterwards: the table is not in the realtime publication and the module never re-reads (fixed in the second commit)). Its labels Add / Save / Saving\u2026 are hard-coded English."
+  },
+  "CONTROL-6E03EA8EC539": {
+   "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+   "note": "Defect: a website typed without a scheme (or any non-web value) rendered a Site link with no href. Fixed in the second commit. The working case is covered by \"CONTROL-6E03EA8EC539 the Site link opens the contractor's website in a new tab, and a contractor with no website has none\"."
+  },
+  "CONTROL-26605E1119AE": {
+   "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+   "note": "Defect: delete acted on one tap with no confirmation (it blanks phone, email and notes for good). Fixed in the second commit with useConfirm."
+  },
+  "CONTROL-2A67FE57F541": {
+   "test": "tests/the-find-a-pro-screen-gets-hiring-guidance-and-keeps-a-familys-saved-contractors.test.ts",
+   "note": "Defect: a refused save's error was rendered on the page behind the open dialog, not in it. Fixed in the second commit. The success path is covered by \"CONTROL-2A67FE57F541 submitting the form saves the contractor for this family, re-reads the page and closes the dialog\"."
+  },
+  "CONTROL-CB0DCDDE19CD": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled. The grocery summary toast is hard-coded English (lib/groceries/add-summary.ts)."
+  },
+  "CONTROL-CF5FC204A43B": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. The button's only name is a title attribute (no aria-label)."
+  },
+  "CONTROL-EA90FABB7A6E": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  "CONTROL-4FA60B97BC72": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  "CONTROL-091613672840": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+  },
+  "CONTROL-EFA655EA382D": {
+   "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+   "note": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. Its aria-label is a bare 'Remove' that does not name the item."
+  },
+  "CONTROL-4C07F6A5737E": {
+   "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result."
+  },
+  "CONTROL-2846D92540C2": {
+   "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Confirmation is asked first (useConfirm, translated)."
+  },
+  "CONTROL-BF765BB39E06": {
+   "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+   "note": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Validation and server-refusal paths are covered."
+  }
+ }
+}

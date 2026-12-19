@@ -1,0 +1,140 @@
+{
+ "file": "components/modules/assistant-module.tsx",
+ "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+ "tests_passed": 32,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DC7016178372",
+   "status": "covered",
+   "it": "CONTROL-DC7016178372 a suggestion chip above the thread sends its own sentence, each chip a different one",
+   "note": "Two different chips are tapped and each posts its own sentence to /api/ai; the member bubble is on screen. Note: unlike the popular cards, chips are not disabled while a reply is pending (the tap is silently ignored)."
+  },
+  {
+   "id": "CONTROL-46597CC81E90",
+   "status": "covered",
+   "it": "CONTROL-46597CC81E90 on a phone, a result chip in the thread opens the Plan tab with its own card highlighted",
+   "note": "Two chips, two cards: each chip switches the phone to Plan and rings its own card. A second it covers the desktop (highlight, no pane change)."
+  },
+  {
+   "id": "CONTROL-344F7CC5EC3F",
+   "status": "covered",
+   "it": "CONTROL-344F7CC5EC3F a popular-request card sends its own prompt as the member’s message",
+   "note": "All five cards located by title; the grocery card posts its own prompt, which differs from the first card’s."
+  },
+  {
+   "id": "CONTROL-6219ED1C910B",
+   "status": "covered",
+   "it": "CONTROL-6219ED1C910B the Voice settings button opens the voice menu and closes it again, and Escape closes it too",
+   "note": "aria-label, aria-expanded and the menu toggled open/closed; Escape closes it."
+  },
+  {
+   "id": "CONTROL-C8EFDF97AB9D",
+   "status": "covered",
+   "it": "CONTROL-C8EFDF97AB9D a click away from the voice menu closes it and leaves the voice mode as it was",
+   "note": "The click-away layer closes the menu and the stored mode is untouched."
+  },
+  {
+   "id": "CONTROL-4B5300875AC0",
+   "status": "covered",
+   "it": "CONTROL-4B5300875AC0 a voice mode is kept on this device, closes the menu, and decides whether the next reply is spoken",
+   "note": "Each of the three modes is picked: localStorage value, menu closed, next reply spoken or not, Text only stops speech. Note: labels and hints come from VOICE_MODES in lib/ai/voice.ts in hard-coded English, and the current mode is not exposed to assistive tech (no aria-pressed/checked)."
+  },
+  {
+   "id": "CONTROL-1854A93B6668",
+   "status": "covered",
+   "it": "CONTROL-1854A93B6668 New chat, named for what it does, leaves the thread for a fresh conversation with an empty box",
+   "note": "Accessible name, thread replaced by the welcome, draft cleared, a new conversation id stored and used by the next request."
+  },
+  {
+   "id": "CONTROL-66736E4FB505",
+   "status": "covered",
+   "it": "CONTROL-66736E4FB505 on a phone, Chat | Plan | Context show one pane at a time and Plan counts the cards not yet looked at",
+   "note": "All three tabs clicked; exactly one panel shown each time; the Plan badge counts unseen cards and clears once Plan is opened. See defects: on a phone the Chat tab shows the welcome INSTEAD of the conversation pane, so saved chats cannot be reached before a message is sent."
+  },
+  {
+   "id": "CONTROL-DD5FD52FF750",
+   "status": "covered",
+   "it": "CONTROL-DD5FD52FF750 the conversation pane lists only this member’s saved chats, and opening one shows that chat’s own messages and results",
+   "note": "Driven on the desktop column: list disclosure, open one of two chats (different messages each), plus four more its with the same id: resume on reload, rename (cancel / refused / saved and shown), delete (declined / refused / deleted and removed from the list / deleting the open chat), New chat, More chats and list retry. Notes: delete asks through native window.confirm with a generic sentence and rename through window.prompt, not the shared useConfirm; \"N saved\" and \"New\" are hard-coded English."
+  },
+  {
+   "id": "CONTROL-FB8E1F3A3D37",
+   "status": "covered",
+   "it": "CONTROL-FB8E1F3A3D37 the result pane shows each turn’s cards under the request that made them, and a card’s follow-up is sent as a new message",
+   "note": "Empty state, cards grouped under their request, the second of three Swap buttons posts its own day. A second it checks canDecide reaches the approval card for a parent and not for a child (the shared ApprovalCard itself is stubbed: it calls server actions)."
+  },
+  {
+   "id": "CONTROL-97FFB8A0591A",
+   "status": "covered",
+   "it": "CONTROL-97FFB8A0591A the context rail counts the family’s day, lists what is coming up, and a Try asking prompt is sent from the Chat tab",
+   "note": "Counts from the database (family-scoped), upcoming events in the family zone, a Try asking prompt sent and the phone returned to Chat. A second it covers the failed read and its retry. The calendar read (lib/calendar/assistant-rail) is mocked as a data boundary."
+  },
+  {
+   "id": "CONTROL-5C10D96ECC62",
+   "status": "covered",
+   "it": "CONTROL-5C10D96ECC62 the microphone records on one tap, and on the next sends what was said as the member’s message",
+   "note": "Real MicButton and useVoice over a fake MediaRecorder and transcribe route: tap, listening banner, tap, transcript posted as the message. A second it checks it is disabled while a reply is pending."
+  },
+  {
+   "id": "CONTROL-B0D48572DA2E",
+   "status": "covered",
+   "it": "CONTROL-B0D48572DA2E a microphone problem is said beside the composer, and its Dismiss button clears it",
+   "note": "A denied microphone produces the banner; Dismiss (aria-label) removes it."
+  },
+  {
+   "id": "CONTROL-027100B9B141",
+   "status": "covered",
+   "it": "CONTROL-027100B9B141 Stop speaking appears while a reply is read aloud and silences it",
+   "note": "Appears while the reply is spoken, cancels speech, disappears."
+  },
+  {
+   "id": "CONTROL-81E22083517D",
+   "status": "defect",
+   "it": "CONTROL-81E22083517D the welcome box, named \"Ask Bubaly\", holds what is typed and sends it on Enter but not on Shift+Enter",
+   "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+  },
+  {
+   "id": "CONTROL-66D22605D694",
+   "status": "covered",
+   "it": "CONTROL-66D22605D694 the welcome Send button stays off until there is something to send, then posts it and the saved chat appears in the list",
+   "note": "type=button, disabled for empty and whitespace-only drafts, posts the trimmed text, and the saved chat appears in the list."
+  },
+  {
+   "id": "CONTROL-078883D1A8F0",
+   "status": "defect",
+   "it": "CONTROL-078883D1A8F0 the docked box, named \"Message Bubaly\", holds what is typed and sends it on Enter but not on Shift+Enter",
+   "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+  },
+  {
+   "id": "CONTROL-BFCE616AF1FE",
+   "status": "covered",
+   "it": "CONTROL-BFCE616AF1FE the docked Send button posts the message, locks the composer while Bubaly answers, and Stop ends the wait",
+   "note": "Disabled when empty, posts, composer locked and thinking shown while pending, Stop aborts the request and unlocks."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Both composers send on Enter while an IME composition is open, so confirming a Japanese/Chinese/Korean candidate sends the half-typed request to the assistant (which can act on the family’s data).",
+   "evidence": "components/modules/assistant-module.tsx Composer: onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); } }} on the hero textarea and on the bar input; no isComposing / keyCode 229 check. components/modules/messages-module.tsx already guards its composer with shouldSendOnEnter (lib/messages/thread-state.ts)."
+  },
+  {
+   "summary": "On a phone or tablet (and in the AI orb sheet) the saved conversations cannot be reached until a message has been sent: before a conversation exists the Chat tab renders the welcome hero instead of the conversation pane, and the pane is the only place the saved-chat list lives. NOT FIXED: the layout decision is in components/assistant/workspace.tsx (`hero ?? conversation`), outside this component, and is pinned by tests/assistant-workspace.test.ts and the e2e lifecycle spec.",
+   "evidence": "components/assistant/workspace.tsx: <section id=\"assistant-pane-chat\" …>{hero ?? conversation}</section>; assistant-module passes hero={hasConversation ? undefined : hero}. A member opening Family AI in a new tab on a phone (no conversation id in sessionStorage) sees no history control on any of the three tabs."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed, i18n only): the three voice-mode labels and hints (VOICE_MODES in lib/ai/voice.ts, rendered by the voice menu), the BETA badge, “N saved” and “New” in the conversation pane, the Chat/Plan/Context tab labels, “All” in the context rail, and the “Results” section label.",
+   "evidence": "assistant-module.tsx renders {m.label}/{m.hint} and the literal BETA; conversation-pane.tsx `${conversations.length} saved` and <span>New</span>; workspace.tsx WORKSPACE_PANES labels; context-rail.tsx >All<; result-pane.tsx aria-label={group.prompt ?? 'Results'}."
+  },
+  {
+   "summary": "Minor: suggestion chips above the thread stay enabled while a reply is pending and the tap is silently dropped; the voice-mode options do not expose which mode is selected (no aria-pressed/checked); deleting a chat asks through native window.confirm with a sentence that does not name the chat, and rename uses window.prompt, rather than the shared confirm dialog. Not fixed.",
+   "evidence": "send() returns early on pendingSend.current with no feedback, while the popular cards carry disabled={loading || threadLoading}; deleteConversation: confirm(t('assistantModule.deleteThisConversation')); renameConversation: window.prompt(…)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Enter that only confirms an IME composition no longer sends the request, in the welcome box and in the docked box (both now use shouldSendOnEnter).",
+   "commit": "b712c202d"
+  }
+ ]
+}

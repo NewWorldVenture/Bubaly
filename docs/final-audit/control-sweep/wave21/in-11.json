@@ -1,0 +1,25 @@
+{
+ "file": "components/modules/subscription-price-history-review.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DB2DB10557D8",
+   "desc": "Button at line 64",
+   "then": "  return (\n    <section aria-label={`Recorded charge history for ${subscription.name}`} className=\"mt-3 space-y-3 border-t border-border pt-3\">\n      <Button type=\"button\" variant=\"secondary\" disabled={!canReview || visible.loading} aria-label={`Review recorded charges for ${subscription.name}`}\n        onClick={() => { void load(); }}>{visible.loading ? 'Reading charges...' : visible.result || visible.error ? 'Refresh recorded charges' : 'Review recorded charges'}</Button>\n      {!canReview && <p className=\"text-xs text-muted\">{t('subscriptionPriceHistoryReview.aCurrentParentOrAdultMembership')}</p>}\n      {visible.loading && <p role=\"status\" className=\"text-sm text-muted\">{t('subscriptionPriceHistoryReview.readingAuthorizedRecordedCharges')}</p>}"
+  },
+  {
+   "id": "CONTROL-486EFB2C29F4",
+   "desc": "summary at line 79",
+   "then": "          {history.groups.map((group) => (\n            <details key={group.id} open={history.state === 'matched' || undefined} className=\"min-w-0 rounded-xl border border-border p-3\">\n              <summary className=\"cursor-pointer break-words font-medium focus-visible:outline focus-visible:outline-2\">{group.name}: {group.evidence.length} {t('subscriptionPriceHistoryReview.uniquelyDatedRecordedCharges')}{group.cadence ? `, approximately ${group.cadence}` : ', cadence unconfirmed'}</summary>\n              <div className=\"mt-3 space-y-3\">\n                <p className=\"break-words text-xs text-muted\">Account: <code className=\"break-all\">{group.accountId}</code>{t('subscriptionPriceHistoryReview.recordedMember')} <code className=\"break-all\">{group.memberId ?? 'not assigned in source'}</code>.</p>\n                {group.observed && <p className=\"text-xs text-muted\">{t('subscriptionPriceHistoryReview.observedWindow')} {group.observed.from} to {group.observed.to}.</p>}"
+  },
+  {
+   "id": "CONTROL-71F658B1DDF4",
+   "desc": "a at line 93",
+   "then": "                        <p className=\"text-xs text-muted\">{charge.differenceFromTrackedCents === null ? 'Not comparable to the tracked billing amount.' : `Compared with tracked amount: ${difference(charge.differenceFromTrackedCents)}.`}\n                          {charge.differenceFromPreviousCents !== null ? ` Difference from previous recorded charge: ${difference(charge.differenceFromPreviousCents)}.` : ' First charge in the observed group.'}</p>\n                        <a href={`#${sourceId}`} className=\"block break-all text-xs text-brand-text underline\">{t('subscriptionPriceHistoryReview.sourceTransactions')}{charge.recordId}</a>\n                        <div id={sourceId} className=\"break-words text-xs text-muted\">{t('subscriptionPriceHistoryReview.recordedSource')} {group.name}, {charge.date}, {dollars(charge.amountCents)}{t('subscriptionPriceHistoryReview.account')} <code className=\"break-all\">{group.accountId}</code>{t('subscriptionPriceHistoryReview.member')} <code className=\"break-all\">{group.memberId ?? 'unassigned'}</code>.</div>\n                        {selected && <Button type=\"button\" variant=\"secondary\" onClick={() => {\n                          if (canReview && currentKey.current === key && generation.current === visible.generation && request.current?.signal.aborted !== true) onPrefill(selected);"
+  },
+  {
+   "id": "CONTROL-661B524714EC",
+   "desc": "Button at line 95",
+   "then": "                        <a href={`#${sourceId}`} className=\"block break-all text-xs text-brand-text underline\">{t('subscriptionPriceHistoryReview.sourceTransactions')}{charge.recordId}</a>\n                        <div id={sourceId} className=\"break-words text-xs text-muted\">{t('subscriptionPriceHistoryReview.recordedSource')} {group.name}, {charge.date}, {dollars(charge.amountCents)}{t('subscriptionPriceHistoryReview.account')} <code className=\"break-all\">{group.accountId}</code>{t('subscriptionPriceHistoryReview.member')} <code className=\"break-all\">{group.memberId ?? 'unassigned'}</code>.</div>\n                        {selected && <Button type=\"button\" variant=\"secondary\" onClick={() => {\n                          if (canReview && currentKey.current === key && generation.current === visible.generation && request.current?.signal.aborted !== true) onPrefill(selected);\n                        }}>Use {dollars(charge.amountCents)} {t('subscriptionPriceHistoryReview.inEditForm')}</Button>}\n                      </li>"
+  }
+ ]
+}

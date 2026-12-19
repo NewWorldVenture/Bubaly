@@ -1,0 +1,10 @@
+{
+ "file": "components/services/service-tooltip.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-69CB32793DC1",
+   "desc": "div at line 76",
+   "then": "\n  return (\n    <div\n      ref={ref}\n      onMouseEnter={show}\n      onMouseLeave={hide}"
+  }
+ ]
+}

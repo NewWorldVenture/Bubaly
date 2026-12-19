@@ -1,0 +1,85 @@
+[
+ {
+  "file": "components/modules/expenses-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-22050C3B1B85",
+    "file": "components/modules/expenses-module.tsx",
+    "control": "button at line 189",
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "defect": "asks via window.confirm, deletes, toasts; a refused delete toasts the error. DEFECT: the deleted split stays on screen (expense_splits is not in the realtime publication and the handler never re-reads)"
+   },
+   {
+    "id": "CONTROL-53E9A158407B",
+    "file": "components/modules/expenses-module.tsx",
+    "control": "button at line 195",
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "defect": "settle and unsettle land in the database with settled_at; a refused update toasts. DEFECT: the chip, Outstanding and Settle up do not change on screen (expense_split_shares is unpublished; no re-read)"
+   },
+   {
+    "id": "CONTROL-8BC3B91F0F7D",
+    "file": "components/modules/expenses-module.tsx",
+    "control": "form at line 213",
+    "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+    "defect": "insert of split plus even shares, payer share settled, success toast, dialog closes; refused share insert rolls the split back and toasts. DEFECT: the new split never appears on screen (no re-read, tables unpublished)"
+   }
+  ]
+ },
+ {
+  "file": "components/modules/family-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9A6F21976AF5",
+    "file": "components/modules/family-module.tsx",
+    "control": "Input at line 579",
+    "test": "tests/the-family-hub-shows-the-household-and-lets-a-manager-add-edit-and-remove-members.test.ts",
+    "defect": "The field itself works (validated, trimmed, written, shown in Family Info) and that is what the it asserts. Defect recorded: after saving a new zone the hub only calls setFamily(); the FamilyTimeZoneProvider/app context keep the old zone, so Today/Tomorrow, event times and birthdays on this screen and the rest of the app stay on the old zone until a reload. Not asserted either way."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/family-signals-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-87BD889BA707",
+    "file": "components/modules/family-signals-module.tsx",
+    "control": "Button at line 76",
+    "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+    "defect": "Now line 96. Driven: refreshSignalsAction called, every write control disabled while pending, success toast, router.refresh and the new pattern on screen; failure path covered by 'CONTROL-87BD889BA707 Refresh shows the server error and leaves the page as it was when the scan fails'. Defect: the success toast is hard-coded English (line 74), not translated; test asserts only that it carries the count."
+   },
+   {
+    "id": "CONTROL-3C45171AE018",
+    "file": "components/modules/family-signals-module.tsx",
+    "control": "button at line 159",
+    "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+    "defect": "Now line 180. Opens and closes the handled list and shows the count. Defect: the disclosure button has no aria-expanded/aria-controls, so assistive tech cannot tell whether the list is open (minor a11y)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/family-tree-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C4E4CD77F4EA",
+    "file": "components/modules/family-tree-module.tsx",
+    "control": "button at line 243",
+    "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+    "defect": "Asks with the browser's own confirm() and an unnamed question, not the app's confirm dialog. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect)."
+   },
+   {
+    "id": "CONTROL-268CD5FA4A07",
+    "file": "components/modules/family-tree-module.tsx",
+    "control": "form at line 285",
+    "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+    "defect": "Add and edit both write correctly (see also 'submitting the edit form saves the changes to that person only and closes the form'). The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Also, an edit with a whitespace-only name saves an empty name (add guards against it, edit does not)."
+   },
+   {
+    "id": "CONTROL-3DCCD91565AD",
+    "file": "components/modules/family-tree-module.tsx",
+    "control": "button at line 395",
+    "test": "tests/the-family-tree-page-shows-adds-edits-and-removes-the-people-on-a-familys-tree.test.ts",
+    "defect": "Browser confirm() with an unnamed question. The write lands in the database, but the screen is not re-read afterwards and family_tree_nodes is not in the realtime publication, so the tree does not change until a reload (recorded as a defect). Hover-only container, as above."
+   }
+  ]
+ }
+]

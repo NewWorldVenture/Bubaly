@@ -1,0 +1,20 @@
+{
+ "file": "components/vacations/trip-weather.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8451F923F467",
+   "desc": "ErrorState at line 53",
+   "then": "\n  if (loading) return <LoadingBlock />;\n  if (readError) return <ErrorState message={t('tripWeather.couldNotLoadTripWeather')} onRetry={refreshAll} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-9866275D1929",
+   "desc": "Input at line 62",
+   "then": "          <div className=\"flex items-center gap-1 rounded-xl border border-border bg-surface/60 px-2\">\n            <MapPin className=\"h-4 w-4 text-muted\" />\n            <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={trip?.destination || 'Destination'} className=\"h-9 border-0 bg-transparent px-1\" />\n          </div>\n          <Button size=\"sm\" onClick={refresh} loading={busy}><RefreshCw className=\"h-4 w-4\" /> {t('tripWeather.fetch')}</Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-F3C85A9C10CB",
+   "desc": "Button at line 64",
+   "then": "            <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={trip?.destination || 'Destination'} className=\"h-9 border-0 bg-transparent px-1\" />\n          </div>\n          <Button size=\"sm\" onClick={refresh} loading={busy}><RefreshCw className=\"h-4 w-4\" /> {t('tripWeather.fetch')}</Button>\n        </div>\n      </div>\n"
+  }
+ ]
+}

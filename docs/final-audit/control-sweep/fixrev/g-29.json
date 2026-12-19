@@ -1,0 +1,47 @@
+[
+ {
+  "file": "components/modules/assistant-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-81E22083517D",
+    "file": "components/modules/assistant-module.tsx",
+    "control": "textarea at line 716",
+    "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+    "defect": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+   },
+   {
+    "id": "CONTROL-078883D1A8F0",
+    "file": "components/modules/assistant-module.tsx",
+    "control": "input at line 741",
+    "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+    "defect": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/behavior-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C06EE9440D21",
+    "file": "components/modules/behavior-module.tsx",
+    "control": "Button at line 132",
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "defect": "Request body, pending state, insight and tips covered. Defect: a non-OK reply (403/429/400 with {error}) is shown as an empty insight, the server's message is lost; the network-failure text is hard-coded English."
+   },
+   {
+    "id": "CONTROL-D932E3FFCAB1",
+    "file": "components/modules/behavior-module.tsx",
+    "control": "button at line 213",
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "defect": "Asks via confirm, deletes, reports failed and filtered deletes. Defect: behavior_logs is not realtime-published and the handler never re-reads, so the deleted entry stays on screen."
+   },
+   {
+    "id": "CONTROL-B07DDCD6E9C5",
+    "file": "components/modules/behavior-module.tsx",
+    "control": "form at line 221",
+    "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+    "defect": "Insert row, toast and closing covered. Defect: the new entry does not appear on screen after logging (no re-read, table not realtime-published). Fields are controlled and carry no name attribute; save reads React state, not FormData, so each field is driven through its own onChange."
+   }
+  ]
+ }
+]

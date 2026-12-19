@@ -1,0 +1,63 @@
+[
+ {
+  "file": "components/modules/health-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D878F382B2BF",
+    "file": "components/modules/health-module.tsx",
+    "control": "button at line 535",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The active styling moves (tested), but no tab changes what the page shows: see defect 2."
+   },
+   {
+    "id": "CONTROL-D0F2E097A32B",
+    "file": "components/modules/health-module.tsx",
+    "control": "button at line 728",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-0FFA587F2CA1",
+    "file": "components/modules/health-module.tsx",
+    "control": "button at line 730",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-81586E68C8C6",
+    "file": "components/modules/health-module.tsx",
+    "control": "Button at line 836",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-8549ACD15891",
+    "file": "components/modules/health-module.tsx",
+    "control": "Button at line 847",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-4465890F6450",
+    "file": "components/modules/health-module.tsx",
+    "control": "Button at line 865",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-FFBF2A32A6E8",
+    "file": "components/modules/health-module.tsx",
+    "control": "Button at line 880",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   },
+   {
+    "id": "CONTROL-87CB0014A34D",
+    "file": "components/modules/health-module.tsx",
+    "control": "Button at line 894",
+    "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+    "defect": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+   }
+  ]
+ }
+]

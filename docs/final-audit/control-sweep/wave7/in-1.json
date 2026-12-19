@@ -1,0 +1,110 @@
+{
+ "file": "components/modules/rides-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-84E66CDBE051",
+   "desc": "Button at line 158",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"rides\" iconOnly />\n            {canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('rides.addRide')}</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-295C84B725B2",
+   "desc": "button at line 187",
+   "then": "\n      <div className=\"flex items-center gap-1.5 mb-4\">\n        <button onClick={() => setShowPast(false)}\n          className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', !showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>\n          {t('rides.upcoming')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-D1E80A0715B8",
+   "desc": "button at line 191",
+   "then": "          {t('rides.upcoming')}\n        </button>\n        <button onClick={() => setShowPast(true)}\n          className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>\n          {t('rides.allRides')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-18478E1C4FD0",
+   "desc": "Button at line 200",
+   "then": "        <EmptyState icon={Car} title={showPast ? 'No rides yet' : 'No upcoming rides'}\n          description={canEdit ? 'Add a ride to coordinate pickups, drop-offs, and drivers across the family.' : 'No rides are scheduled.'}\n          action={canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('rides.addRide')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {grouped.map(([date, dayRides]) => ("
+  },
+  {
+   "id": "CONTROL-BBFE22447AFC",
+   "desc": "button at line 250",
+   "then": "                          <div className=\"flex items-center gap-1 flex-shrink-0\">\n                            {r.status !== 'completed' && r.status !== 'cancelled' && (\n                              <button onClick={() => setStatus(r, 'completed')} aria-label={t('rides.markCompleted')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                            )}\n                            <button onClick={() => openEdit(r)} aria-label={t('rides.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => remove(r)} aria-label={t('rides.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-F5B6D9C41D3C",
+   "desc": "button at line 252",
+   "then": "                              <button onClick={() => setStatus(r, 'completed')} aria-label={t('rides.markCompleted')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                            )}\n                            <button onClick={() => openEdit(r)} aria-label={t('rides.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => remove(r)} aria-label={t('rides.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                          </div>\n                        )}"
+  },
+  {
+   "id": "CONTROL-8BC9B1C20806",
+   "desc": "button at line 253",
+   "then": "                            )}\n                            <button onClick={() => openEdit(r)} aria-label={t('rides.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                            <button onClick={() => remove(r)} aria-label={t('rides.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                          </div>\n                        )}\n                      </div>"
+  },
+  {
+   "id": "CONTROL-995102A73125",
+   "desc": "Modal at line 267",
+   "then": "\n      {/* Ride modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit ride' : 'Add ride'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={tr('rides.whatsTheRideFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('rides.eGSoccerPracticeDropOff')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-94CAD53AE386",
+   "desc": "form at line 268",
+   "then": "      {/* Ride modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit ride' : 'Add ride'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={tr('rides.whatsTheRideFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('rides.eGSoccerPracticeDropOff')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-9DC77C1E161D",
+   "desc": "Input at line 270",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={tr('rides.whatsTheRideFor')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('rides.eGSoccerPracticeDropOff')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('rides.date')} required>"
+  },
+  {
+   "id": "CONTROL-3C780B06D7F2",
+   "desc": "Input at line 274",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('rides.date')} required>\n              {(id) => <Input id={id} type=\"date\" value={form.ride_date} onChange={(e) => setForm((f) => ({ ...f, ride_date: e.target.value }))} />}\n            </Field>\n            <Field label={t('rides.status')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-8EEC29ACA9F2",
+   "desc": "Select at line 278",
+   "then": "            <Field label={t('rides.status')}>\n              {(id) => (\n                <Select id={id} value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as RideStatus }))}>\n                  {(Object.keys(RIDE_STATUS_LABELS) as RideStatus[]).map((s) => <option key={s} value={s}>{RIDE_STATUS_LABELS[s]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-15166C4CE874",
+   "desc": "Input at line 286",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('rides.pickupTime')}>\n              {(id) => <Input id={id} type=\"time\" value={form.pickup_time} onChange={(e) => setForm((f) => ({ ...f, pickup_time: e.target.value }))} />}\n            </Field>\n            <Field label={t('rides.dropOffTime')}>\n              {(id) => <Input id={id} type=\"time\" value={form.dropoff_time} onChange={(e) => setForm((f) => ({ ...f, dropoff_time: e.target.value }))} />}"
+  },
+  {
+   "id": "CONTROL-07383B3EED66",
+   "desc": "Input at line 289",
+   "then": "            </Field>\n            <Field label={t('rides.dropOffTime')}>\n              {(id) => <Input id={id} type=\"time\" value={form.dropoff_time} onChange={(e) => setForm((f) => ({ ...f, dropoff_time: e.target.value }))} />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-8679766B9F0E",
+   "desc": "Input at line 294",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('rides.pickupLocation')}>\n              {(id) => <Input id={id} value={form.pickup_location} onChange={(e) => setForm((f) => ({ ...f, pickup_location: e.target.value }))} placeholder={t('rides.home')} />}\n            </Field>\n            <Field label={t('rides.dropOffLocation')}>\n              {(id) => <Input id={id} value={form.dropoff_location} onChange={(e) => setForm((f) => ({ ...f, dropoff_location: e.target.value }))} placeholder={t('rides.field3')} />}"
+  },
+  {
+   "id": "CONTROL-90540B5F32D4",
+   "desc": "Input at line 297",
+   "then": "            </Field>\n            <Field label={t('rides.dropOffLocation')}>\n              {(id) => <Input id={id} value={form.dropoff_location} onChange={(e) => setForm((f) => ({ ...f, dropoff_location: e.target.value }))} placeholder={t('rides.field3')} />}\n            </Field>\n          </div>\n          <Field label={t('rides.driver')}>"
+  },
+  {
+   "id": "CONTROL-596748D704C0",
+   "desc": "Select at line 302",
+   "then": "          <Field label={t('rides.driver')}>\n            {(id) => (\n              <Select id={id} value={form.driver_id} onChange={(e) => setForm((f) => ({ ...f, driver_id: e.target.value }))}>\n                <option value=\"\">{t('rides.needsADriver')}</option>\n                {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n              </Select>"
+  },
+  {
+   "id": "CONTROL-9FC86606748B",
+   "desc": "button at line 312",
+   "then": "            <div className=\"flex max-h-32 flex-wrap gap-1.5 overflow-y-auto\">\n              {members.map((m) => (\n                <button key={m.id} type=\"button\" onClick={() => toggleRider(m.id)}\n                  className={cn('inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition',\n                    form.rider_ids.includes(m.id) ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>\n                  <Avatar name={m.display_name} size={16} />{m.display_name}"
+  },
+  {
+   "id": "CONTROL-838326A8EE07",
+   "desc": "Textarea at line 321",
+   "then": "          </div>\n          <Field label={t('rides.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('rides.carSeatNeededBringCleats')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('rides.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-2691DD1DD2E5",
+   "desc": "Button at line 324",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('rides.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add ride'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-ED344D4FD8A6",
+   "desc": "Button at line 325",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('rides.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add ride'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

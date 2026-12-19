@@ -1,0 +1,44 @@
+{
+  "file": "app/(app)/admin/settings/social-links/social-links-form.tsx",
+  "test": "tests/the-social-links-form-saves-the-brands-profile-urls-and-previews-the-footer.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-2EE7D91111F5",
+      "status": "defect",
+      "it": "CONTROL-2EE7D91111F5 submitting the form posts every field and its revision, shows what was saved, and checks the next save against the new revision",
+      "note": "Form action driven with the FormData of its own named fields; asserts posted fields+revision, success toast, screen re-seeded, second save uses new revision. Also covered: stale refusal (alert + reload link + Save disabled), transient failure, and server-rejected field. Defect: the partial-rejection toast names the field by its raw key ('facebook', 'x') instead of the platform label."
+    },
+    {
+      "id": "CONTROL-EBA530C47BC0",
+      "status": "covered",
+      "it": "CONTROL-EBA530C47BC0 each platform field is labelled by its platform name and shows what is stored",
+      "note": "Each of the six labels located by its visible platform text; its single input asserted by name, stored value, type=url, inputMode=url."
+    },
+    {
+      "id": "CONTROL-A21B70959F9F",
+      "status": "covered",
+      "it": "CONTROL-A21B70959F9F typing a URL into a field updates it, flags a non-https URL inline, and lights its preview icon once valid",
+      "note": "Types http then https URL into the X field (located by label, name asserted): inline https error and aria-invalid appear/disappear, preview icon undims; clearing a stored field is not flagged; typed value is what Save posts."
+    },
+    {
+      "id": "CONTROL-B0CC5401C933",
+      "status": "covered",
+      "it": "CONTROL-B0CC5401C933 the Save social links button is the form submit, and is disabled with a spinner while saving",
+      "note": "Located by its text, type=submit, inside the form; disabled with spinner while the action is pending, re-enabled after."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "When the server drops a submitted URL, the error toast names the platform by its internal key (e.g. 'Saved, but facebook was not a valid https URL', or 'x') rather than the label the admin sees on the field (Facebook, X).",
+      "evidence": "social-links-form.tsx onSubmit: t('socialLinksForm.savedButRejected', { fields: res.rejected.join(', ') }) where res.rejected holds platform keys from actions.ts; test got 'Saved, but facebook was not a valid https URL and is not published.'"
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The partial-rejection toast now names dropped fields by their platform label (Facebook, X, TikTok) instead of the internal key.",
+      "commit": "1d6436bb6"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "file": "components/metric/time-saved-banner.tsx",
+ "test": "tests/the-planning-time-banner-shows-the-weeks-recorded-completed-plans-or-a-retry-link-when-they-cannot-be-read.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0CEB664B66FB",
+   "status": "covered",
+   "it": "CONTROL-0CEB664B66FB the Try again link is the one control of the failed-read alert and reloads the page it was mounted on",
+   "note": "Server component, real translator; only next/headers stubbed. The link is the alert's only control, named 'Try again' ('Erneut versuchen' under a de-DE cookie), href is the retryHref prop for both mount sites (/home, /dashboard/experience), plain anchor so following it re-runs the read."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The banner's counts are not pluralised: with exactly one plan it reads '· 1 recorded completed plans', '1 completed plans have no completion date and are excluded', and a chip '1 recorded completed plans' (same fixed plural in all 7 languages).",
+   "evidence": "components/metric/time-saved-banner.tsx renders t('timeSaved.nThingsHandledForYou',{count}), t('timeSaved.undatedCompletedPlans',{count}) and '{r.count} {t(r.labelKey)}' through the plain translator, whose catalogue strings are fixed plurals in all 7 languages; tests/completed-plans-banner.test.ts pins the text '1 completed plans have no completion date'. Not on the Try again control."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Banner counts (headline count, chip, undated line) now go through getPlurals with new .one/.other keys in all 7 catalogues; tests/completed-plans-banner.test.ts, which pinned '1 completed plans', corrected and given the getPlurals mock binding.",
+   "commit": "a3dcb8c12"
+  }
+ ]
+}

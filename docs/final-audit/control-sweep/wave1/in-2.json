@@ -1,0 +1,385 @@
+{
+ "file": "components/modules/projects-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1508B3966B23",
+   "desc": "ErrorState at line 89",
+   "then": "  const refresh = () => { void projects.refresh(); void materials.refresh(); void quotes.refresh(); void contractors.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('projectsModule.couldNotLoadYourProjects')} onRetry={refresh} />;\n\n  const Card = ({ p }: { p: Project }) => {\n  const tr = useTranslations();"
+  },
+  {
+   "id": "CONTROL-BB9F3AB696FA",
+   "desc": "button at line 99",
+   "then": "    return (\n      <li>\n        <button onClick={() => setOpenId(p.id)} className={cn('w-full rounded-2xl border p-4 text-left transition hover:border-brand/40', sc.state === 'overdue' ? 'border-rose-500/30 bg-rose-500/5' : bh.status === 'over' ? 'border-amber-500/30 bg-amber-500/5' : 'border-border bg-surface/40')}>\n          <div className=\"flex items-start gap-2\">\n            <span className=\"text-xl\" aria-hidden>{kindMeta(p.kind).emoji}</span>\n            <div className=\"min-w-0 flex-1\">"
+  },
+  {
+   "id": "CONTROL-365822685745",
+   "desc": "Link at line 132",
+   "then": "          <div className=\"flex flex-wrap items-center gap-2\">\n            <AiInsight kind=\"projects\" iconOnly />\n            <Link href=\"/dashboard/home\" className=\"inline-flex items-center gap-1 rounded-xl border border-border px-3 py-2 text-sm text-muted hover:text-fg coarse:min-h-11\"><Users className=\"h-4 w-4\" /> {tr('projects.contractors')}</Link>\n            <Button onClick={() => setProjectForm({ open: true, project: null })}><Plus className=\"h-4 w-4\" /> {tr('projects.newProject')}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-E7809AB5C73D",
+   "desc": "Button at line 133",
+   "then": "            <AiInsight kind=\"projects\" iconOnly />\n            <Link href=\"/dashboard/home\" className=\"inline-flex items-center gap-1 rounded-xl border border-border px-3 py-2 text-sm text-muted hover:text-fg coarse:min-h-11\"><Users className=\"h-4 w-4\" /> {tr('projects.contractors')}</Link>\n            <Button onClick={() => setProjectForm({ open: true, project: null })}><Plus className=\"h-4 w-4\" /> {tr('projects.newProject')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-863F3B326946",
+   "desc": "Button at line 162",
+   "then": "\n      {projects.data.length === 0 ? (\n        <EmptyState icon={Hammer} title={tr('projects.noProjectsYet')} description={tr('projectsModule.startWithTheThingYou')} action={<Button onClick={() => setProjectForm({ open: true, project: null })}><Plus className=\"h-4 w-4\" /> {tr('projects.firstProject')}</Button>} />\n      ) : (\n        <div className=\"grid gap-4 lg:grid-cols-4\">\n          {BOARD.map((col) => {"
+  },
+  {
+   "id": "CONTROL-80B68C2D5A31",
+   "desc": "button at line 177",
+   "then": "                </div>\n                <ul className=\"space-y-2\">{list.map((p) => <Card key={p.id} p={p} />)}</ul>\n                {col.key === 'done' && total > 3 && <button onClick={() => setShowDone((v) => !v)} className=\"mt-2 text-xs text-muted hover:text-fg\">{showDone ? 'Show fewer' : `Show all ${total}`}</button>}\n                {list.length === 0 && <p className=\"rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted\">{tr('projects.nothingHere')}</p>}\n              </section>\n            );"
+  },
+  {
+   "id": "CONTROL-751192F696CF",
+   "desc": "ProjectForm at line 186",
+   "then": "\n      {projectForm.open && (\n        <ProjectForm familyId={familyId} userId={userId} members={members} contractors={contractors.data} project={projectForm.project} defaultOwner={selfMember?.id ?? null}\n          onClose={() => setProjectForm({ open: false, project: null })} onSaved={(id) => { setProjectForm({ open: false, project: null }); setOpenId(id); success(tr('projectsModule.projectSaved')); }} />\n      )}\n      {openProject && ("
+  },
+  {
+   "id": "CONTROL-96CFF2ADCD72",
+   "desc": "ProjectDetail at line 190",
+   "then": "      )}\n      {openProject && (\n        <ProjectDetail project={openProject} familyId={familyId} userId={userId} members={members} contractors={contractors.data} materials={materials.data.filter((m) => m.project_id === openProject.id)} quotes={quotes.data.filter((q) => q.project_id === openProject.id)} today={today}\n          onClose={() => setOpenId(null)} onEdit={() => setProjectForm({ open: true, project: openProject })} onStatus={(s) => setStatus(openProject, s)} onDelete={() => deleteProject(openProject)} />\n      )}\n    </div>"
+  },
+  {
+   "id": "CONTROL-90B2B10F6AB5",
+   "desc": "Modal at line 239",
+   "then": "\n  return (\n    <Modal open title={project ? 'Edit project' : 'New project'} description={tr('projectsModule.describeItInASentence')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.project')} required>{(id) => <Input id={id} name=\"title\" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('projects.paintTheKidsRoom')} autoFocus />}</Field>\n        <Field label={tr('projects.scopeDescription')}>{(id) => <Textarea id={id} name=\"description\" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('projects.twoWallsLightBlueCeilingWhite')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-B90DFA5D013B",
+   "desc": "form at line 240",
+   "then": "  return (\n    <Modal open title={project ? 'Edit project' : 'New project'} description={tr('projectsModule.describeItInASentence')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.project')} required>{(id) => <Input id={id} name=\"title\" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('projects.paintTheKidsRoom')} autoFocus />}</Field>\n        <Field label={tr('projects.scopeDescription')}>{(id) => <Textarea id={id} name=\"description\" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('projects.twoWallsLightBlueCeilingWhite')} />}</Field>\n        {suggestions.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-5F9762C733B6",
+   "desc": "Input at line 241",
+   "then": "    <Modal open title={project ? 'Edit project' : 'New project'} description={tr('projectsModule.describeItInASentence')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.project')} required>{(id) => <Input id={id} name=\"title\" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('projects.paintTheKidsRoom')} autoFocus />}</Field>\n        <Field label={tr('projects.scopeDescription')}>{(id) => <Textarea id={id} name=\"description\" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('projects.twoWallsLightBlueCeilingWhite')} />}</Field>\n        {suggestions.length > 0 && (\n          <div className=\"rounded-xl border border-brand/20 bg-brand/5 p-3\">"
+  },
+  {
+   "id": "CONTROL-A834DEDE2A3C",
+   "desc": "Textarea at line 242",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.project')} required>{(id) => <Input id={id} name=\"title\" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('projects.paintTheKidsRoom')} autoFocus />}</Field>\n        <Field label={tr('projects.scopeDescription')}>{(id) => <Textarea id={id} name=\"description\" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('projects.twoWallsLightBlueCeilingWhite')} />}</Field>\n        {suggestions.length > 0 && (\n          <div className=\"rounded-xl border border-brand/20 bg-brand/5 p-3\">\n            <p className=\"text-xs font-semibold text-brand-text\"><Wand2 className=\"mr-1 inline h-3.5 w-3.5\" />{tr('projects.starterScopes')}</p>"
+  },
+  {
+   "id": "CONTROL-261424400154",
+   "desc": "button at line 248",
+   "then": "            <div className=\"mt-2 flex flex-wrap gap-2\">\n              {suggestions.map((t) => (\n                <button type=\"button\" key={t.key} onClick={() => applyTemplate(t)} aria-pressed={applied?.key === t.key} className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-9', applied?.key === t.key ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:text-fg')}>\n                  {kindMeta(t.kind).emoji} {t.key.replace('-', ' ')} \u00b7 {t.materials.length} {tr('projects.materials')} {t.diy ? 'DIY' : 'hire'}\n                </button>\n              ))}"
+  },
+  {
+   "id": "CONTROL-41B4DA1ACF3B",
+   "desc": "Select at line 257",
+   "then": "        )}\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.kind')}>{(id) => <Select id={id} name=\"kind\" value={kind} onChange={(e) => setKind(e.target.value as HomeProjectKind)}>{PROJECT_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={project?.room ?? ''} placeholder={tr('projects.kidsRoom')} />}</Field>\n        </div>\n        <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-248EECD24F8E",
+   "desc": "Input at line 258",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.kind')}>{(id) => <Select id={id} name=\"kind\" value={kind} onChange={(e) => setKind(e.target.value as HomeProjectKind)}>{PROJECT_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.room')}>{(id) => <Input id={id} name=\"room\" defaultValue={project?.room ?? ''} placeholder={tr('projects.kidsRoom')} />}</Field>\n        </div>\n        <div className=\"flex flex-wrap gap-2\">\n          <button type=\"button\" aria-pressed={diy} onClick={() => setDiy(true)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', diy ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.wellDoIt')}</button>"
+  },
+  {
+   "id": "CONTROL-E7DA8C02B696",
+   "desc": "button at line 261",
+   "then": "        </div>\n        <div className=\"flex flex-wrap gap-2\">\n          <button type=\"button\" aria-pressed={diy} onClick={() => setDiy(true)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', diy ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.wellDoIt')}</button>\n          <button type=\"button\" aria-pressed={!diy} onClick={() => setDiy(false)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', !diy ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.hireAPro')}</button>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C9E76FF8487C",
+   "desc": "button at line 262",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          <button type=\"button\" aria-pressed={diy} onClick={() => setDiy(true)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', diy ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.wellDoIt')}</button>\n          <button type=\"button\" aria-pressed={!diy} onClick={() => setDiy(false)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', !diy ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.hireAPro')}</button>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.priority')}>{(id) => <Select id={id} name=\"priority\" defaultValue={project?.priority ?? 'medium'}>{PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-9906E40BD8B3",
+   "desc": "Select at line 265",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.priority')}>{(id) => <Select id={id} name=\"priority\" defaultValue={project?.priority ?? 'medium'}>{PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={project?.status ?? 'idea'}>{PROJECT_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.owner')}>{(id) => <Select id={id} name=\"owner_id\" defaultValue={project?.owner_id ?? defaultOwner ?? ''}><option value=\"\">{tr('projects.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-DBD0C20FBB45",
+   "desc": "Select at line 266",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.priority')}>{(id) => <Select id={id} name=\"priority\" defaultValue={project?.priority ?? 'medium'}>{PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={project?.status ?? 'idea'}>{PROJECT_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.owner')}>{(id) => <Select id={id} name=\"owner_id\" defaultValue={project?.owner_id ?? defaultOwner ?? ''}><option value=\"\">{tr('projects.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-BFA9D222171E",
+   "desc": "Select at line 267",
+   "then": "          <Field label={tr('projects.priority')}>{(id) => <Select id={id} name=\"priority\" defaultValue={project?.priority ?? 'medium'}>{PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={project?.status ?? 'idea'}>{PROJECT_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.owner')}>{(id) => <Select id={id} name=\"owner_id\" defaultValue={project?.owner_id ?? defaultOwner ?? ''}><option value=\"\">{tr('projects.anyone')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.budget')}>{(id) => <Input id={id} name=\"budget\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(project?.budget_cents)} placeholder=\"500\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-C031F255A03E",
+   "desc": "Input at line 270",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.budget')}>{(id) => <Input id={id} name=\"budget\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(project?.budget_cents)} placeholder=\"500\" />}</Field>\n          <Field label={tr('projects.labourPaidSoFar')}>{(id) => <Input id={id} name=\"labor\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(project?.labor_cents ?? 0)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-ABB62AAAEF8E",
+   "desc": "Input at line 271",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.budget')}>{(id) => <Input id={id} name=\"budget\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(project?.budget_cents)} placeholder=\"500\" />}</Field>\n          <Field label={tr('projects.labourPaidSoFar')}>{(id) => <Input id={id} name=\"labor\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(project?.labor_cents ?? 0)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.start')}>{(id) => <Input id={id} name=\"target_start\" type=\"date\" defaultValue={project?.target_start ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-C271DE470229",
+   "desc": "Input at line 274",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.start')}>{(id) => <Input id={id} name=\"target_start\" type=\"date\" defaultValue={project?.target_start ?? ''} />}</Field>\n          <Field label={tr('projects.finishBy')}>{(id) => <Input id={id} name=\"target_end\" type=\"date\" defaultValue={project?.target_end ?? ''} />}</Field>\n        </div>\n        {!diy && <Field label={tr('projects.contractorFromHomeMaintenance')}>{(id) => <Select id={id} name=\"contractor_id\" defaultValue={project?.contractor_id ?? ''}><option value=\"\">{tr('projects.notChosenYet')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>}"
+  },
+  {
+   "id": "CONTROL-9DE7B11DF834",
+   "desc": "Input at line 275",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.start')}>{(id) => <Input id={id} name=\"target_start\" type=\"date\" defaultValue={project?.target_start ?? ''} />}</Field>\n          <Field label={tr('projects.finishBy')}>{(id) => <Input id={id} name=\"target_end\" type=\"date\" defaultValue={project?.target_end ?? ''} />}</Field>\n        </div>\n        {!diy && <Field label={tr('projects.contractorFromHomeMaintenance')}>{(id) => <Select id={id} name=\"contractor_id\" defaultValue={project?.contractor_id ?? ''}><option value=\"\">{tr('projects.notChosenYet')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>}\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={project?.notes ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-8D44071EEF30",
+   "desc": "Select at line 277",
+   "then": "          <Field label={tr('projects.finishBy')}>{(id) => <Input id={id} name=\"target_end\" type=\"date\" defaultValue={project?.target_end ?? ''} />}</Field>\n        </div>\n        {!diy && <Field label={tr('projects.contractorFromHomeMaintenance')}>{(id) => <Select id={id} name=\"contractor_id\" defaultValue={project?.contractor_id ?? ''}><option value=\"\">{tr('projects.notChosenYet')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>}\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={project?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-0CBD8B508D10",
+   "desc": "Textarea at line 278",
+   "then": "        </div>\n        {!diy && <Field label={tr('projects.contractorFromHomeMaintenance')}>{(id) => <Select id={id} name=\"contractor_id\" defaultValue={project?.contractor_id ?? ''}><option value=\"\">{tr('projects.notChosenYet')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>}\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={project?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveProject')}</Button>"
+  },
+  {
+   "id": "CONTROL-3A451B0D7F1D",
+   "desc": "Button at line 280",
+   "then": "        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={project?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveProject')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-70637B72DDA9",
+   "desc": "Button at line 281",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveProject')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-800F3194418C",
+   "desc": "Modal at line 360",
+   "then": "\n  return (\n    <Modal open title={`${kindMeta(project.kind).emoji} ${project.title}`} description={`${statusLabel(project.status)} \u00b7 ${project.priority} priority${project.room ? ` \u00b7 ${project.room}` : ''} \u00b7 ${project.is_diy ? 'DIY' : 'hiring'}`} onClose={onClose} className=\"max-w-3xl\">\n      <div className=\"space-y-4\">\n        <div className=\"flex flex-wrap items-center gap-2\">\n          {nextStatuses.map((s) => <Button key={s} size=\"sm\" variant={s === 'done' ? 'primary' : 'secondary'} onClick={() => onStatus(s)}>{s === 'done' ? <Check className=\"h-3.5 w-3.5\" /> : s === 'cancelled' ? <XCircle className=\"h-3.5 w-3.5\" /> : <ArrowRight className=\"h-3.5 w-3.5\" />} {statusLabel(s)}</Button>)}"
+  },
+  {
+   "id": "CONTROL-FB0F02A8CA18",
+   "desc": "Button at line 363",
+   "then": "      <div className=\"space-y-4\">\n        <div className=\"flex flex-wrap items-center gap-2\">\n          {nextStatuses.map((s) => <Button key={s} size=\"sm\" variant={s === 'done' ? 'primary' : 'secondary'} onClick={() => onStatus(s)}>{s === 'done' ? <Check className=\"h-3.5 w-3.5\" /> : s === 'cancelled' ? <XCircle className=\"h-3.5 w-3.5\" /> : <ArrowRight className=\"h-3.5 w-3.5\" />} {statusLabel(s)}</Button>)}\n          <span className=\"ml-auto flex items-center gap-1\">\n            <button onClick={onEdit} aria-label={tr('projects.editProject')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={onDelete} aria-label={tr('projects.deleteProject')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-4DE3F0921806",
+   "desc": "button at line 365",
+   "then": "          {nextStatuses.map((s) => <Button key={s} size=\"sm\" variant={s === 'done' ? 'primary' : 'secondary'} onClick={() => onStatus(s)}>{s === 'done' ? <Check className=\"h-3.5 w-3.5\" /> : s === 'cancelled' ? <XCircle className=\"h-3.5 w-3.5\" /> : <ArrowRight className=\"h-3.5 w-3.5\" />} {statusLabel(s)}</Button>)}\n          <span className=\"ml-auto flex items-center gap-1\">\n            <button onClick={onEdit} aria-label={tr('projects.editProject')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={onDelete} aria-label={tr('projects.deleteProject')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </span>\n        </div>"
+  },
+  {
+   "id": "CONTROL-91C7EBCACF33",
+   "desc": "button at line 366",
+   "then": "          <span className=\"ml-auto flex items-center gap-1\">\n            <button onClick={onEdit} aria-label={tr('projects.editProject')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={onDelete} aria-label={tr('projects.deleteProject')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </span>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-C9004DA53152",
+   "desc": "button at line 391",
+   "then": "\n        <div className=\"flex items-center gap-2 border-b border-border\" role=\"tablist\">\n          <button role=\"tab\" aria-selected={tab === 'materials'} onClick={() => setTab('materials')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'materials' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.materials')}{mt.count})</button>\n          <button role=\"tab\" aria-selected={tab === 'quotes'} onClick={() => setTab('quotes')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'quotes' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.quotes')}{quotes.length})</button>\n          <span className=\"ml-auto flex items-center gap-1 pb-1\">\n            {tab === 'materials' && templates.length > 0 && <Button size=\"sm\" variant=\"secondary\" onClick={suggestMaterials} loading={suggesting}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('projects.suggest')}</Button>}"
+  },
+  {
+   "id": "CONTROL-B4550E8F0696",
+   "desc": "button at line 392",
+   "then": "        <div className=\"flex items-center gap-2 border-b border-border\" role=\"tablist\">\n          <button role=\"tab\" aria-selected={tab === 'materials'} onClick={() => setTab('materials')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'materials' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.materials')}{mt.count})</button>\n          <button role=\"tab\" aria-selected={tab === 'quotes'} onClick={() => setTab('quotes')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'quotes' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.quotes')}{quotes.length})</button>\n          <span className=\"ml-auto flex items-center gap-1 pb-1\">\n            {tab === 'materials' && templates.length > 0 && <Button size=\"sm\" variant=\"secondary\" onClick={suggestMaterials} loading={suggesting}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('projects.suggest')}</Button>}\n            {tab === 'materials' ? <Button size=\"sm\" onClick={() => setMaterialForm({ open: true, material: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.material')}</Button> : <Button size=\"sm\" onClick={() => setQuoteForm({ open: true, quote: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.quote')}</Button>}"
+  },
+  {
+   "id": "CONTROL-A84E711BF19F",
+   "desc": "Button at line 394",
+   "then": "          <button role=\"tab\" aria-selected={tab === 'quotes'} onClick={() => setTab('quotes')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'quotes' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.quotes')}{quotes.length})</button>\n          <span className=\"ml-auto flex items-center gap-1 pb-1\">\n            {tab === 'materials' && templates.length > 0 && <Button size=\"sm\" variant=\"secondary\" onClick={suggestMaterials} loading={suggesting}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('projects.suggest')}</Button>}\n            {tab === 'materials' ? <Button size=\"sm\" onClick={() => setMaterialForm({ open: true, material: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.material')}</Button> : <Button size=\"sm\" onClick={() => setQuoteForm({ open: true, quote: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.quote')}</Button>}\n          </span>\n        </div>"
+  },
+  {
+   "id": "CONTROL-A23AE1343B69",
+   "desc": "Button at line 395",
+   "then": "          <span className=\"ml-auto flex items-center gap-1 pb-1\">\n            {tab === 'materials' && templates.length > 0 && <Button size=\"sm\" variant=\"secondary\" onClick={suggestMaterials} loading={suggesting}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('projects.suggest')}</Button>}\n            {tab === 'materials' ? <Button size=\"sm\" onClick={() => setMaterialForm({ open: true, material: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.material')}</Button> : <Button size=\"sm\" onClick={() => setQuoteForm({ open: true, quote: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.quote')}</Button>}\n          </span>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-2676DE62ACAE",
+   "desc": "Button at line 395",
+   "then": "          <span className=\"ml-auto flex items-center gap-1 pb-1\">\n            {tab === 'materials' && templates.length > 0 && <Button size=\"sm\" variant=\"secondary\" onClick={suggestMaterials} loading={suggesting}><Wand2 className=\"h-3.5 w-3.5\" /> {tr('projects.suggest')}</Button>}\n            {tab === 'materials' ? <Button size=\"sm\" onClick={() => setMaterialForm({ open: true, material: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.material')}</Button> : <Button size=\"sm\" onClick={() => setQuoteForm({ open: true, quote: null })}><Plus className=\"h-3.5 w-3.5\" /> {tr('projects.quote')}</Button>}\n          </span>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-0D62A2FA24B0",
+   "desc": "button at line 406",
+   "then": "              {materials.map((m) => (\n                <li key={m.id} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2', m.is_purchased ? 'border-border/60 bg-surface/30' : 'border-border bg-surface/60')}>\n                  <button onClick={() => togglePurchased(m)} aria-label={m.is_purchased ? `Mark ${m.name} not purchased` : `Mark ${m.name} purchased`} className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full border coarse:h-8 coarse:w-8', m.is_purchased ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border hover:border-brand')}>{m.is_purchased ? <Check className=\"h-3.5 w-3.5\" /> : <ShoppingCart className=\"h-3 w-3 text-muted\" />}</button>\n                  <div className=\"min-w-0 flex-1\">\n                    <p className={cn('truncate text-sm', m.is_purchased && 'text-muted line-through')}>{m.name} <span className=\"text-xs text-muted\">\u00d7{m.quantity}{m.unit ? ` ${m.unit}` : ''}</span></p>\n                    <p className=\"text-[11px] text-muted\">{money(materialLineCents(m))}{m.is_purchased && m.actual_cost_cents !== null && m.est_cost_cents !== null && m.actual_cost_cents !== m.est_cost_cents ? ` (est. ${money(Math.round(m.est_cost_cents * m.quantity))})` : ''}{m.store ? ` \u00b7 ${m.store}` : ''}</p>"
+  },
+  {
+   "id": "CONTROL-B5CE2DE20BE8",
+   "desc": "a at line 411",
+   "then": "                    <p className=\"text-[11px] text-muted\">{money(materialLineCents(m))}{m.is_purchased && m.actual_cost_cents !== null && m.est_cost_cents !== null && m.actual_cost_cents !== m.est_cost_cents ? ` (est. ${money(Math.round(m.est_cost_cents * m.quantity))})` : ''}{m.store ? ` \u00b7 ${m.store}` : ''}</p>\n                  </div>\n                  {m.url && <a href={m.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('projects.openLink')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n                  <button onClick={() => setMaterialForm({ open: true, material: m })} aria-label={`Edit ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => deleteMaterial(m)} aria-label={`Delete ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                </li>"
+  },
+  {
+   "id": "CONTROL-B3945553AB95",
+   "desc": "ExternalLink at line 411",
+   "then": "                    <p className=\"text-[11px] text-muted\">{money(materialLineCents(m))}{m.is_purchased && m.actual_cost_cents !== null && m.est_cost_cents !== null && m.actual_cost_cents !== m.est_cost_cents ? ` (est. ${money(Math.round(m.est_cost_cents * m.quantity))})` : ''}{m.store ? ` \u00b7 ${m.store}` : ''}</p>\n                  </div>\n                  {m.url && <a href={m.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('projects.openLink')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n                  <button onClick={() => setMaterialForm({ open: true, material: m })} aria-label={`Edit ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => deleteMaterial(m)} aria-label={`Delete ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                </li>"
+  },
+  {
+   "id": "CONTROL-EEFF99BF89D7",
+   "desc": "button at line 412",
+   "then": "                  </div>\n                  {m.url && <a href={m.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('projects.openLink')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n                  <button onClick={() => setMaterialForm({ open: true, material: m })} aria-label={`Edit ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => deleteMaterial(m)} aria-label={`Delete ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                </li>\n              ))}"
+  },
+  {
+   "id": "CONTROL-1603EB606D79",
+   "desc": "button at line 413",
+   "then": "                  {m.url && <a href={m.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('projects.openLink')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n                  <button onClick={() => setMaterialForm({ open: true, material: m })} aria-label={`Edit ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                  <button onClick={() => deleteMaterial(m)} aria-label={`Delete ${m.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                </li>\n              ))}\n              <li className=\"flex justify-between px-3 pt-1 text-xs text-muted\"><span>{mt.purchased}/{mt.count} {tr('projects.bought')} {money(mt.actualCents)} spent</span><span>{money(mt.remainingCents)} {tr('projects.stillToBuy')}</span></li>"
+  },
+  {
+   "id": "CONTROL-1C24BD79989E",
+   "desc": "Button at line 452",
+   "then": "                      </div>\n                      <div className=\"flex shrink-0 items-center gap-0.5\">\n                        {q.status === 'requested' && <Button size=\"sm\" variant=\"secondary\" onClick={() => setQuoteForm({ open: true, quote: q })}>{tr('projects.received')}</Button>}\n                        {q.status === 'received' && !q.isExpired && <Button size=\"sm\" onClick={() => setQuoteStatus(q, 'accepted')}>{tr('projects.accept')}</Button>}\n                        {q.status === 'received' && <button onClick={() => setQuoteStatus(q, 'declined')} aria-label={tr('projects.declineQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><XCircle className=\"h-4 w-4\" /></button>}\n                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}"
+  },
+  {
+   "id": "CONTROL-C1DF95010129",
+   "desc": "Button at line 453",
+   "then": "                      <div className=\"flex shrink-0 items-center gap-0.5\">\n                        {q.status === 'requested' && <Button size=\"sm\" variant=\"secondary\" onClick={() => setQuoteForm({ open: true, quote: q })}>{tr('projects.received')}</Button>}\n                        {q.status === 'received' && !q.isExpired && <Button size=\"sm\" onClick={() => setQuoteStatus(q, 'accepted')}>{tr('projects.accept')}</Button>}\n                        {q.status === 'received' && <button onClick={() => setQuoteStatus(q, 'declined')} aria-label={tr('projects.declineQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><XCircle className=\"h-4 w-4\" /></button>}\n                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}\n                        <button onClick={() => setQuoteForm({ open: true, quote: q })} aria-label={tr('projects.editQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-36A9A0B4ED3E",
+   "desc": "button at line 454",
+   "then": "                        {q.status === 'requested' && <Button size=\"sm\" variant=\"secondary\" onClick={() => setQuoteForm({ open: true, quote: q })}>{tr('projects.received')}</Button>}\n                        {q.status === 'received' && !q.isExpired && <Button size=\"sm\" onClick={() => setQuoteStatus(q, 'accepted')}>{tr('projects.accept')}</Button>}\n                        {q.status === 'received' && <button onClick={() => setQuoteStatus(q, 'declined')} aria-label={tr('projects.declineQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><XCircle className=\"h-4 w-4\" /></button>}\n                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}\n                        <button onClick={() => setQuoteForm({ open: true, quote: q })} aria-label={tr('projects.editQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                        <button onClick={() => deleteQuote(q)} aria-label={tr('projects.deleteQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-4BC79C3D43F0",
+   "desc": "button at line 455",
+   "then": "                        {q.status === 'received' && !q.isExpired && <Button size=\"sm\" onClick={() => setQuoteStatus(q, 'accepted')}>{tr('projects.accept')}</Button>}\n                        {q.status === 'received' && <button onClick={() => setQuoteStatus(q, 'declined')} aria-label={tr('projects.declineQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><XCircle className=\"h-4 w-4\" /></button>}\n                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}\n                        <button onClick={() => setQuoteForm({ open: true, quote: q })} aria-label={tr('projects.editQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                        <button onClick={() => deleteQuote(q)} aria-label={tr('projects.deleteQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                      </div>"
+  },
+  {
+   "id": "CONTROL-B42643473764",
+   "desc": "button at line 456",
+   "then": "                        {q.status === 'received' && <button onClick={() => setQuoteStatus(q, 'declined')} aria-label={tr('projects.declineQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><XCircle className=\"h-4 w-4\" /></button>}\n                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}\n                        <button onClick={() => setQuoteForm({ open: true, quote: q })} aria-label={tr('projects.editQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                        <button onClick={() => deleteQuote(q)} aria-label={tr('projects.deleteQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                      </div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-B1572F674876",
+   "desc": "button at line 457",
+   "then": "                        {q.status === 'accepted' && <button onClick={() => setQuoteStatus(q, 'received')} className=\"text-xs text-muted hover:text-fg\">{tr('projects.undo')}</button>}\n                        <button onClick={() => setQuoteForm({ open: true, quote: q })} aria-label={tr('projects.editQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                        <button onClick={() => deleteQuote(q)} aria-label={tr('projects.deleteQuote')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                      </div>\n                    </div>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-C9DF0C3817D0",
+   "desc": "MaterialForm at line 467",
+   "then": "        )}\n\n        {materialForm.open && <MaterialForm familyId={familyId} userId={userId} projectId={project.id} material={materialForm.material} onClose={() => setMaterialForm({ open: false, material: null })} onSaved={() => { setMaterialForm({ open: false, material: null }); success(tr('projectsModule.materialSaved')); }} />}\n        {quoteForm.open && <QuoteForm familyId={familyId} userId={userId} projectId={project.id} contractors={contractors} quote={quoteForm.quote} onClose={() => setQuoteForm({ open: false, quote: null })} onSaved={() => { setQuoteForm({ open: false, quote: null }); success(tr('projectsModule.quoteSaved')); }} />}\n      </div>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-247C1CECDE50",
+   "desc": "QuoteForm at line 468",
+   "then": "\n        {materialForm.open && <MaterialForm familyId={familyId} userId={userId} projectId={project.id} material={materialForm.material} onClose={() => setMaterialForm({ open: false, material: null })} onSaved={() => { setMaterialForm({ open: false, material: null }); success(tr('projectsModule.materialSaved')); }} />}\n        {quoteForm.open && <QuoteForm familyId={familyId} userId={userId} projectId={project.id} contractors={contractors} quote={quoteForm.quote} onClose={() => setQuoteForm({ open: false, quote: null })} onSaved={() => { setQuoteForm({ open: false, quote: null }); success(tr('projectsModule.quoteSaved')); }} />}\n      </div>\n    </Modal>\n  );"
+  },
+  {
+   "id": "CONTROL-76AED331A087",
+   "desc": "Modal at line 501",
+   "then": "\n  return (\n    <Modal open title={material ? 'Edit material' : 'Add material'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.material')} required>{(id) => <Input id={id} name=\"name\" defaultValue={material?.name ?? ''} placeholder={tr('projects.interiorPaintGallon')} autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-FB60886531AA",
+   "desc": "form at line 502",
+   "then": "  return (\n    <Modal open title={material ? 'Edit material' : 'Add material'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.material')} required>{(id) => <Input id={id} name=\"name\" defaultValue={material?.name ?? ''} placeholder={tr('projects.interiorPaintGallon')} autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Qty\">{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0.01} step={0.5} defaultValue={material?.quantity ?? 1} />}</Field>"
+  },
+  {
+   "id": "CONTROL-1A00868B6657",
+   "desc": "Input at line 503",
+   "then": "    <Modal open title={material ? 'Edit material' : 'Add material'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.material')} required>{(id) => <Input id={id} name=\"name\" defaultValue={material?.name ?? ''} placeholder={tr('projects.interiorPaintGallon')} autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Qty\">{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0.01} step={0.5} defaultValue={material?.quantity ?? 1} />}</Field>\n          <Field label={tr('projects.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={material?.unit ?? ''} placeholder={tr('projects.galSqFt')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-98FF6E443FF9",
+   "desc": "Input at line 505",
+   "then": "        <Field label={tr('projects.material')} required>{(id) => <Input id={id} name=\"name\" defaultValue={material?.name ?? ''} placeholder={tr('projects.interiorPaintGallon')} autoFocus />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Qty\">{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0.01} step={0.5} defaultValue={material?.quantity ?? 1} />}</Field>\n          <Field label={tr('projects.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={material?.unit ?? ''} placeholder={tr('projects.galSqFt')} />}</Field>\n          <Field label={tr('projects.estUnitCost')}>{(id) => <Input id={id} name=\"est\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.est_cost_cents)} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-A4FD560C1FC7",
+   "desc": "Input at line 506",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label=\"Qty\">{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0.01} step={0.5} defaultValue={material?.quantity ?? 1} />}</Field>\n          <Field label={tr('projects.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={material?.unit ?? ''} placeholder={tr('projects.galSqFt')} />}</Field>\n          <Field label={tr('projects.estUnitCost')}>{(id) => <Input id={id} name=\"est\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.est_cost_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-AAAB1296D481",
+   "desc": "Input at line 507",
+   "then": "          <Field label=\"Qty\">{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0.01} step={0.5} defaultValue={material?.quantity ?? 1} />}</Field>\n          <Field label={tr('projects.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={material?.unit ?? ''} placeholder={tr('projects.galSqFt')} />}</Field>\n          <Field label={tr('projects.estUnitCost')}>{(id) => <Input id={id} name=\"est\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.est_cost_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.actualUnitCost')}>{(id) => <Input id={id} name=\"actual\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.actual_cost_cents)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E1F8C5462BB6",
+   "desc": "Input at line 510",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.actualUnitCost')}>{(id) => <Input id={id} name=\"actual\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.actual_cost_cents)} />}</Field>\n          <Field label={tr('projects.store')}>{(id) => <Input id={id} name=\"store\" defaultValue={material?.store ?? ''} placeholder={tr('projects.hardwareStore')} />}</Field>\n        </div>\n        <Field label={tr('projects.link')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={material?.url ?? ''} placeholder=\"https://\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-040BC36A6474",
+   "desc": "Input at line 511",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.actualUnitCost')}>{(id) => <Input id={id} name=\"actual\" type=\"number\" min={0} step={0.5} defaultValue={centsToDollars(material?.actual_cost_cents)} />}</Field>\n          <Field label={tr('projects.store')}>{(id) => <Input id={id} name=\"store\" defaultValue={material?.store ?? ''} placeholder={tr('projects.hardwareStore')} />}</Field>\n        </div>\n        <Field label={tr('projects.link')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={material?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <button type=\"button\" aria-pressed={purchased} onClick={() => setPurchased(!purchased)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', purchased ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.purchased')}</button>"
+  },
+  {
+   "id": "CONTROL-9B74B3AF6969",
+   "desc": "Input at line 513",
+   "then": "          <Field label={tr('projects.store')}>{(id) => <Input id={id} name=\"store\" defaultValue={material?.store ?? ''} placeholder={tr('projects.hardwareStore')} />}</Field>\n        </div>\n        <Field label={tr('projects.link')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={material?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <button type=\"button\" aria-pressed={purchased} onClick={() => setPurchased(!purchased)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', purchased ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.purchased')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={material?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-EE4F234B5C3A",
+   "desc": "button at line 514",
+   "then": "        </div>\n        <Field label={tr('projects.link')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={material?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <button type=\"button\" aria-pressed={purchased} onClick={() => setPurchased(!purchased)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', purchased ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.purchased')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={material?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-3E7053BB2AA7",
+   "desc": "Textarea at line 515",
+   "then": "        <Field label={tr('projects.link')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={material?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <button type=\"button\" aria-pressed={purchased} onClick={() => setPurchased(!purchased)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', purchased ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{tr('projects.purchased')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={material?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveMaterial')}</Button>"
+  },
+  {
+   "id": "CONTROL-984DB8528F54",
+   "desc": "Button at line 517",
+   "then": "        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={material?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveMaterial')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-19B4998C42FA",
+   "desc": "Button at line 518",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveMaterial')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-B079D7F1DF73",
+   "desc": "Modal at line 557",
+   "then": "\n  return (\n    <Modal open title={quote ? 'Edit quote' : 'Log a quote'} description={tr('projectsModule.fromYourContractorBookOr')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.fromYourContractorBook')}>{(id) => <Select id={id} name=\"contractor_id\" value={contractorId} onChange={(e) => setContractorId(e.target.value)}><option value=\"\">{tr('projects.someoneNew')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.is_preferred ? '\u2b50 ' : ''}{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('projects.contractorName')} required={!chosen}>{(id) => <Input id={id} name=\"contractor_name\" defaultValue={quote?.contractor_name ?? ''} placeholder={chosen?.name ?? 'Bell Plumbing'} />}</Field>"
+  },
+  {
+   "id": "CONTROL-A48FA324910D",
+   "desc": "form at line 558",
+   "then": "  return (\n    <Modal open title={quote ? 'Edit quote' : 'Log a quote'} description={tr('projectsModule.fromYourContractorBookOr')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.fromYourContractorBook')}>{(id) => <Select id={id} name=\"contractor_id\" value={contractorId} onChange={(e) => setContractorId(e.target.value)}><option value=\"\">{tr('projects.someoneNew')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.is_preferred ? '\u2b50 ' : ''}{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('projects.contractorName')} required={!chosen}>{(id) => <Input id={id} name=\"contractor_name\" defaultValue={quote?.contractor_name ?? ''} placeholder={chosen?.name ?? 'Bell Plumbing'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-36007C255EF9",
+   "desc": "Select at line 559",
+   "then": "    <Modal open title={quote ? 'Edit quote' : 'Log a quote'} description={tr('projectsModule.fromYourContractorBookOr')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.fromYourContractorBook')}>{(id) => <Select id={id} name=\"contractor_id\" value={contractorId} onChange={(e) => setContractorId(e.target.value)}><option value=\"\">{tr('projects.someoneNew')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.is_preferred ? '\u2b50 ' : ''}{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('projects.contractorName')} required={!chosen}>{(id) => <Input id={id} name=\"contractor_name\" defaultValue={quote?.contractor_name ?? ''} placeholder={chosen?.name ?? 'Bell Plumbing'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.amount')}>{(id) => <Input id={id} name=\"amount\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(quote?.amount_cents)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-22519BB8C461",
+   "desc": "Input at line 560",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('projects.fromYourContractorBook')}>{(id) => <Select id={id} name=\"contractor_id\" value={contractorId} onChange={(e) => setContractorId(e.target.value)}><option value=\"\">{tr('projects.someoneNew')}</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.is_preferred ? '\u2b50 ' : ''}{c.name}{c.company ? ` \u00b7 ${c.company}` : ''}{c.trade ? ` (${c.trade})` : ''}</option>)}</Select>}</Field>\n        <Field label={tr('projects.contractorName')} required={!chosen}>{(id) => <Input id={id} name=\"contractor_name\" defaultValue={quote?.contractor_name ?? ''} placeholder={chosen?.name ?? 'Bell Plumbing'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.amount')}>{(id) => <Input id={id} name=\"amount\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(quote?.amount_cents)} />}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={quote?.status === 'requested' ? 'received' : (quote?.status ?? 'received')}>{QUOTE_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-3961CFC48AF5",
+   "desc": "Input at line 562",
+   "then": "        <Field label={tr('projects.contractorName')} required={!chosen}>{(id) => <Input id={id} name=\"contractor_name\" defaultValue={quote?.contractor_name ?? ''} placeholder={chosen?.name ?? 'Bell Plumbing'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.amount')}>{(id) => <Input id={id} name=\"amount\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(quote?.amount_cents)} />}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={quote?.status === 'requested' ? 'received' : (quote?.status ?? 'received')}>{QUOTE_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.leadTimeDays')}>{(id) => <Input id={id} name=\"lead_time_days\" type=\"number\" min={0} defaultValue={quote?.lead_time_days ?? ''} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-3FEAA8E37E30",
+   "desc": "Select at line 563",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('projects.amount')}>{(id) => <Input id={id} name=\"amount\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(quote?.amount_cents)} />}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={quote?.status === 'requested' ? 'received' : (quote?.status ?? 'received')}>{QUOTE_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.leadTimeDays')}>{(id) => <Input id={id} name=\"lead_time_days\" type=\"number\" min={0} defaultValue={quote?.lead_time_days ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-EBB4046C1B5E",
+   "desc": "Input at line 564",
+   "then": "          <Field label={tr('projects.amount')}>{(id) => <Input id={id} name=\"amount\" type=\"number\" min={0} step={10} defaultValue={centsToDollars(quote?.amount_cents)} />}</Field>\n          <Field label={tr('projects.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={quote?.status === 'requested' ? 'received' : (quote?.status ?? 'received')}>{QUOTE_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('projects.leadTimeDays')}>{(id) => <Input id={id} name=\"lead_time_days\" type=\"number\" min={0} defaultValue={quote?.lead_time_days ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.receivedOn')}>{(id) => <Input id={id} name=\"received_on\" type=\"date\" defaultValue={quote?.received_on ?? isoDate(new Date())} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D577C7CB8DE8",
+   "desc": "Input at line 567",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.receivedOn')}>{(id) => <Input id={id} name=\"received_on\" type=\"date\" defaultValue={quote?.received_on ?? isoDate(new Date())} />}</Field>\n          <Field label={tr('projects.validUntil')}>{(id) => <Input id={id} name=\"valid_until\" type=\"date\" defaultValue={quote?.valid_until ?? ''} />}</Field>\n        </div>\n        <button type=\"button\" aria-pressed={includesMaterials} onClick={() => setIncludesMaterials(!includesMaterials)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', includesMaterials ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}><Package className=\"mr-1 inline h-3.5 w-3.5\" />{tr('projects.includesMaterials')}</button>"
+  },
+  {
+   "id": "CONTROL-E9FFAD810E9E",
+   "desc": "Input at line 568",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('projects.receivedOn')}>{(id) => <Input id={id} name=\"received_on\" type=\"date\" defaultValue={quote?.received_on ?? isoDate(new Date())} />}</Field>\n          <Field label={tr('projects.validUntil')}>{(id) => <Input id={id} name=\"valid_until\" type=\"date\" defaultValue={quote?.valid_until ?? ''} />}</Field>\n        </div>\n        <button type=\"button\" aria-pressed={includesMaterials} onClick={() => setIncludesMaterials(!includesMaterials)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', includesMaterials ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}><Package className=\"mr-1 inline h-3.5 w-3.5\" />{tr('projects.includesMaterials')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={quote?.notes ?? ''} placeholder={tr('projects.twoDayJobNeedsTheWater')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-32FCEF2052C5",
+   "desc": "button at line 570",
+   "then": "          <Field label={tr('projects.validUntil')}>{(id) => <Input id={id} name=\"valid_until\" type=\"date\" defaultValue={quote?.valid_until ?? ''} />}</Field>\n        </div>\n        <button type=\"button\" aria-pressed={includesMaterials} onClick={() => setIncludesMaterials(!includesMaterials)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', includesMaterials ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}><Package className=\"mr-1 inline h-3.5 w-3.5\" />{tr('projects.includesMaterials')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={quote?.notes ?? ''} placeholder={tr('projects.twoDayJobNeedsTheWater')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-1922FB2DF157",
+   "desc": "Textarea at line 571",
+   "then": "        </div>\n        <button type=\"button\" aria-pressed={includesMaterials} onClick={() => setIncludesMaterials(!includesMaterials)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', includesMaterials ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}><Package className=\"mr-1 inline h-3.5 w-3.5\" />{tr('projects.includesMaterials')}</button>\n        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={quote?.notes ?? ''} placeholder={tr('projects.twoDayJobNeedsTheWater')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveQuote')}</Button>"
+  },
+  {
+   "id": "CONTROL-A5B5F31893FE",
+   "desc": "Button at line 573",
+   "then": "        <Field label={tr('projects.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={quote?.notes ?? ''} placeholder={tr('projects.twoDayJobNeedsTheWater')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveQuote')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-9F8FECC600E8",
+   "desc": "Button at line 574",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('projects.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('projects.saveQuote')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

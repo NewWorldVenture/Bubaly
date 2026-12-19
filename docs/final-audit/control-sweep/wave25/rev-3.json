@@ -1,0 +1,45 @@
+[
+ {
+  "component": "app/global-error.tsx",
+  "test": "tests/the-root-error-page-offers-a-retry-and-a-full-reload-when-the-root-layout-itself-fails.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5786845C3121",
+    "it": "CONTROL-5786845C3121 the Try again button is a named, enabled plain button that calls the boundary reset once",
+    "note": "Clicked via the harness; asserts accessible name 'Try again', type=button, sole button, and reset called exactly once."
+   },
+   {
+    "id": "CONTROL-AE6FCECBA6B5",
+    "it": "CONTROL-AE6FCECBA6B5 the Reload Bubaly control is one named plain link that loads the home route as a fresh document",
+    "note": "Asserts the sole <a> is named 'Reload Bubaly', href=/home, the route app/(app)/home/page.tsx exists, and it is a plain document link (no onClick, no nested button)."
+   }
+  ]
+ },
+ {
+  "component": "components/ui/modal.tsx",
+  "test": "tests/the-shared-modal-closes-from-its-backdrop-and-its-named-close-button.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B490DF5B47B7",
+    "it": "CONTROL-B490DF5B47B7 a click on the backdrop outside the panel closes the dialog",
+    "note": "Backdrop scrim (now line 56). Real Modal inside a host owning open state: clicking the scrim calls onClose once and the dialog and its content leave the rendered tree; asserts scrim is aria-hidden and a sibling of the panel (clicks inside the panel do not reach it)."
+   },
+   {
+    "id": "CONTROL-B30EAF9E077A",
+    "it": "CONTROL-B30EAF9E077A the header X button is named \"Close dialog\", sits after the header action, and closes the dialog",
+    "note": "Close button (now line 83). Located by its accessible name from the real en-US catalogue (modal.closeDialog), ordered after headerAction; clicking calls onClose once and the dialog leaves the screen."
+   }
+  ]
+ },
+ {
+  "component": "components/moments/moment-organizer.tsx",
+  "test": "tests/the-moments-band-shows-the-familys-live-moments-links-each-to-its-tools-and-dismisses-one-for-the-day.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F8EC0212971E",
+    "it": "CONTROL-F8EC0212971E the X dismisses that moment for the day: it hides at once, every X waits while the server works, then the page refreshes",
+    "note": "Named 'Dismiss <label>' via itemAction.dismiss, type=button; click calls dismissMomentAction('bedtime'), hides the card optimistically, disables the other X while pending, refreshes on ok. Failure rollback + toast and last-card removal covered in the two following its. Not destructive (hides for today only), so no confirm needed."
+   }
+  ]
+ }
+]

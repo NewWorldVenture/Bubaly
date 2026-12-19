@@ -1,0 +1,8 @@
+{"file":"components/concierge/needs-you-actions.tsx","test":"tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts","tests_passed":8,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-11241C3F90B8","status":"covered","it":"CONTROL-11241C3F90B8 Confirm saves the inferred memory for that suggestion and the card then says it was saved","note":"Confirm button (line 54) in FactSuggestionActions, mounted by the real NeedsAttention list; asserts type=button, confirmFactSuggestionAction(id), success toast, router refresh, card shows 'Saved to family memory'; pending/disabled and error paths in sibling its."},
+{"id":"CONTROL-B54BC2B6C31B","status":"covered","it":"CONTROL-B54BC2B6C31B Dismiss dismisses that suggestion and the card then says it was dismissed","note":"Dismiss button (line 62); asserts dismissFactSuggestionAction(id), toast, refresh, card shows 'Dismissed'."},
+{"id":"CONTROL-02474F45D76F","status":"covered","it":"CONTROL-02474F45D76F Reply is a named link to that message in the Contact Center, and it writes nothing","note":"Reply Link (line 79); asserts accessible name and href /dashboard/contact-center#inbox-message-<id>."},
+{"id":"CONTROL-E3C7882B4C38","status":"covered","it":"CONTROL-E3C7882B4C38 Archive archives that message and the card then says it was archived","note":"Archive button (line 85); asserts archiveInboxMessageAction(id), toast, refresh, card shows 'Archived'; failure path in sibling it."}
+],
+"defects":[]}

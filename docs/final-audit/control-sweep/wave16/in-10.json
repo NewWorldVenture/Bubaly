@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/playbook-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9F4FB116EE2B",
+   "desc": "Button at line 91",
+   "then": "        description={t('playbookModule.bubalyLearnsWhatMattersTo')}\n        action={\n          <Button onClick={onRefresh} disabled={refreshing} variant=\"secondary\">\n            <RefreshCw className={cn('h-4 w-4', refreshing && 'animate-spin')} />\n            {refreshing ? 'Learning\u2026' : 'Find new insights'}\n          </Button>"
+  },
+  {
+   "id": "CONTROL-489A51CC359E",
+   "desc": "Link at line 102",
+   "then": "        <StatTile icon={Wand2} label={t('playbook.toReview')} value={suggested.length} />\n        <StatTile icon={BookHeart} label={t('playbook.savedToPlaybook')} value={savedCount} />\n        <Link\n          href=\"/dashboard/knowledge\"\n          className=\"group flex items-center justify-between rounded-2xl border border-border bg-card p-4 transition hover:border-brand/40\"\n        >"
+  },
+  {
+   "id": "CONTROL-2591D5EC851C",
+   "desc": "ErrorState at line 117",
+   "then": "        <SkeletonList count={4} />\n      ) : error ? (\n        <ErrorState message={error} onRetry={refresh} />\n      ) : suggested.length === 0 ? (\n        <EmptyState\n          icon={Sparkles}"
+  },
+  {
+   "id": "CONTROL-686F4EA6DA9B",
+   "desc": "Button at line 124",
+   "then": "          description={t('playbookModule.asYourFamilyPlansMeals')}\n          action={\n            <Button onClick={onRefresh} disabled={refreshing}>\n              <Wand2 className=\"h-4 w-4\" />\n              {t('playbook.findNewInsights')}\n            </Button>"
+  },
+  {
+   "id": "CONTROL-6F9F62DF7F35",
+   "desc": "button at line 174",
+   "then": "                  </div>\n                  <div className=\"flex shrink-0 items-center gap-1.5\">\n                    <button\n                      onClick={() => onDismiss(s)}\n                      disabled={busy}\n                      aria-label={t('playbook.dismiss')}"
+  },
+  {
+   "id": "CONTROL-1F6BD0A1E8B1",
+   "desc": "Button at line 183",
+   "then": "                      <X className=\"h-4 w-4\" />\n                    </button>\n                    <Button onClick={() => onAccept(s)} disabled={busy || expired || invalidExpiry} size=\"sm\">\n                      <Check className=\"h-4 w-4\" />\n                      {t('playbook.save')}\n                    </Button>"
+  }
+ ]
+}

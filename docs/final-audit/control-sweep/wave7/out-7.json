@@ -1,0 +1,164 @@
+{
+ "file": "components/finance/savings-view.tsx",
+ "test": "tests/the-savings-page-lets-a-family-set-goals-add-funds-and-delete-them.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2433998DFA57",
+   "status": "covered",
+   "it": "CONTROL-2433998DFA57 the header \"Add goal\" button opens the new-goal dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2CF408C50938",
+   "status": "covered",
+   "it": "CONTROL-2CF408C50938 the empty page offers its own \"Add goal\" button, which opens the new-goal dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FF26AB3FF1B4",
+   "status": "defect",
+   "it": "CONTROL-FF26AB3FF1B4 the bin asks first, then deletes that goal and says so; declined, refused or lost, it says what happened",
+   "note": "The handler asks (native confirm, translated), calls deleteSavingsGoalAction(id) and toasts, all asserted. DEFECT: after a successful delete the goal stays on screen until a reload, because savings_goals is not in the realtime publication and remove() never re-reads. Minor: the aria-label is a bare \"Delete\" that does not name the goal."
+  },
+  {
+   "id": "CONTROL-6A998D870847",
+   "status": "covered",
+   "it": "CONTROL-6A998D870847 \"Add funds\" on a card opens the add-funds dialog for that goal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-443B9FBBEB17",
+   "status": "covered",
+   "it": "CONTROL-443B9FBBEB17 the new-goal dialog opens blank, with the target icon picked and nothing to create yet",
+   "note": "GoalModal mount: opens blank, target icon picked, Create disabled. Its familyId/userId props are unused by the modal."
+  },
+  {
+   "id": "CONTROL-BF40E93AE3A3",
+   "status": "covered",
+   "it": "CONTROL-BF40E93AE3A3 the add-funds dialog sends the amount to the goal it was opened from, not to another",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-831E1154BFA8",
+   "status": "covered",
+   "it": "CONTROL-831E1154BFA8 dismissing the new-goal dialog closes it without saving anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D2D64510BEC9",
+   "status": "defect",
+   "it": "CONTROL-D2D64510BEC9 submitting the form creates the goal with everything typed, once",
+   "note": "Payload, toast and dialog close asserted. DEFECTS: (1) the created goal does not appear in the list until a reload (unpublished table, no re-read); (2) createSavingsGoalAction is awaited bare, so a lost request is an unhandled rejection: no message, and the Create button stays in its loading state for good."
+  },
+  {
+   "id": "CONTROL-F3BF684BE088",
+   "status": "covered",
+   "it": "CONTROL-F3BF684BE088 the goal name is required, and is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B99D7DB8D901",
+   "status": "covered",
+   "it": "CONTROL-B99D7DB8D901 an icon button picks that icon for the goal, and the picked one is marked",
+   "note": "One of the ten icon buttons is clicked and the picked icon reaches the action. Minor a11y: the picked state is a CSS ring only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-A43A58280DC1",
+   "status": "covered",
+   "it": "CONTROL-A43A58280DC1 the target amount is a required number, saved as typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DDDDBE531F8F",
+   "status": "covered",
+   "it": "CONTROL-DDDDBE531F8F the amount already saved is optional, and is saved as typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7DE416E39E5B",
+   "status": "defect",
+   "it": "CONTROL-7DE416E39E5B the target date is optional, and is saved as the day picked",
+   "note": "The date input is driven (located by type=date inside the form) and its value reaches targetDate. DEFECT (label): the field label is the hard-coded English \"By\", not a catalogue key; recorded, not fixed (English-only)."
+  },
+  {
+   "id": "CONTROL-83AEF90AD38A",
+   "status": "covered",
+   "it": "CONTROL-83AEF90AD38A \"Cancel\" closes the new-goal dialog and creates nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-76384C3B52F6",
+   "status": "covered",
+   "it": "CONTROL-76384C3B52F6 \"Create\" is the form’s submit: off until there is a name and a target, busy while saving, and done with a toast",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A0874146FF8A",
+   "status": "covered",
+   "it": "CONTROL-A0874146FF8A dismissing the add-funds dialog closes it without adding anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3077C27FCAB9",
+   "status": "defect",
+   "it": "CONTROL-3077C27FCAB9 submitting the add-funds form adds the amount once, says \"Updated\" and closes the dialog",
+   "note": "Single send under a double submit, toast and close asserted. DEFECTS: (1) the card keeps the old saved amount and percentage until a reload (unpublished table, no re-read); (2) a refused contribution closes the dialog and discards the amount, although a lost one keeps it open."
+  },
+  {
+   "id": "CONTROL-2057AEC8AE27",
+   "status": "covered",
+   "it": "CONTROL-2057AEC8AE27 the amount is a required number, added as typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-883BBE004297",
+   "status": "covered",
+   "it": "CONTROL-883BBE004297 \"Cancel\" closes the add-funds dialog and adds nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-434682849514",
+   "status": "covered",
+   "it": "CONTROL-434682849514 \"Add funds\" is the form’s submit: off until an amount is typed, busy while it is sent, and a lost request is reported with the dialog left open",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A created goal, added funds and a deleted goal do not show on the page until it is reloaded.",
+   "evidence": "savings_goals is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so useRealtimeQuery opens no channel; GoalModal.submit, addAmount and remove in components/finance/savings-view.tsx never call refresh() on success (remove only refreshes on a rejected request)."
+  },
+  {
+   "summary": "A create request that never answers shows no error and leaves the Create button loading forever.",
+   "evidence": "GoalModal.submit awaits createSavingsGoalAction with no try/catch: setSaving(false) is skipped on a rejection and nothing is toasted (addAmount and remove both handle this case)."
+  },
+  {
+   "summary": "A refused contribution closes the add-funds dialog and throws away the typed amount.",
+   "evidence": "addAmount calls setContribute(null) after both branches of `if (!res.ok) reportRefusal(...) else success(...)`; the new-goal dialog stays open on a refusal and addAmount itself stays open on a lost request."
+  },
+  {
+   "summary": "Hard-coded English on the page: the date field label \"By\", the card text \"by <date>\" and \"of <target> · n%\".",
+   "evidence": "components/finance/savings-view.tsx lines 86, 93 and 145 are literals, not t() lookups. Recorded only."
+  },
+  {
+   "summary": "Minor a11y: every bin is labelled just \"Delete\", and the icon picker marks the picked icon with a CSS ring only (no aria-pressed).",
+   "evidence": "components/finance/savings-view.tsx lines 89 and 140. Recorded only."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A created, funded or deleted savings goal now shows on the page at once (each write re-reads the unpublished savings_goals list).",
+   "commit": "fed14fef88dfe6e0c091c20cb0ba899c5575a453"
+  },
+  {
+   "summary": "A create request that never answers is now reported, releases the Create button and re-reads the list, instead of an unhandled rejection with the button stuck loading.",
+   "commit": "fed14fef88dfe6e0c091c20cb0ba899c5575a453"
+  },
+  {
+   "summary": "A refused contribution now leaves the add-funds dialog open with the amount, and a lost one re-reads the list.",
+   "commit": "fed14fef88dfe6e0c091c20cb0ba899c5575a453"
+  }
+ ]
+}

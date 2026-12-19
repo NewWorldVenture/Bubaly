@@ -1,0 +1,252 @@
+{
+ "file": "components/modules/pets-module.tsx",
+ "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+ "tests_passed": 35,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-60995AFCEEF4",
+   "status": "covered",
+   "it": "CONTROL-60995AFCEEF4 a failed read shows the error with a retry that re-reads the pets and their care records",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E01262F87412",
+   "status": "covered",
+   "it": "CONTROL-E01262F87412 the header Add pet button opens the add-a-pet dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8E9E636D932B",
+   "status": "covered",
+   "it": "CONTROL-8E9E636D932B each pet card opens that pet's own detail",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F68F1D8F4FAB",
+   "status": "defect",
+   "it": "CONTROL-17EFB35F0764 CONTROL-F68F1D8F4FAB submitting the form saves the pet for this family, says so and closes; a failed save is reported and keeps the form open",
+   "note": "DEFECT: onSaved closes the form and toasts 'Pet added' but never refreshes the list; the new pet is not on screen. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it drives the form and asserts the saved row, toast, close and failure path only."
+  },
+  {
+   "id": "CONTROL-8820E1E84CBD",
+   "status": "covered",
+   "it": "CONTROL-8820E1E84CBD shows the chosen pet's profile and only its own care history, newest first",
+   "note": "Detail shows the pet's profile and only its own records. Note the weight_kg 0 rendering defect (see defects)."
+  },
+  {
+   "id": "CONTROL-F01487B24763",
+   "status": "defect",
+   "it": "CONTROL-E78E1908F7C1 CONTROL-F01487B24763 submitting the form files the record under that pet and this family, says so and closes; a failed save is reported and keeps the form open",
+   "note": "DEFECT: onSaved closes the form and toasts 'Care record added' but never refreshes; the record does not appear in Upcoming care, Care status or the pet's history. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts the saved row, toast, close and failure path only."
+  },
+  {
+   "id": "CONTROL-3C57DD3A7EDB",
+   "status": "covered",
+   "it": "CONTROL-3C57DD3A7EDB is titled Add a pet and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-17EFB35F0764",
+   "status": "covered",
+   "it": "CONTROL-17EFB35F0764 CONTROL-F68F1D8F4FAB submitting the form saves the pet for this family, says so and closes; a failed save is reported and keeps the form open",
+   "note": "Form submit writes the row, toasts, closes; failure keeps it open. The stale list after the save is recorded against CONTROL-F68F1D8F4FAB."
+  },
+  {
+   "id": "CONTROL-8CB576594922",
+   "status": "covered",
+   "it": "CONTROL-8CB576594922 the Name field is required: a blank name is refused, a typed one is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FEF68D05EDFC",
+   "status": "covered",
+   "it": "CONTROL-FEF68D05EDFC the Species select offers every species, starts on dog and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-117B242FC638",
+   "status": "covered",
+   "it": "CONTROL-117B242FC638 the Breed field is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D39F8BD3FB57",
+   "status": "covered",
+   "it": "CONTROL-D39F8BD3FB57 the Birthday field is a date and is saved as that calendar day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6A2808CF128D",
+   "status": "covered",
+   "it": "CONTROL-6A2808CF128D the Weight field is a non-negative number and is saved as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9D9C7D28AF15",
+   "status": "covered",
+   "it": "CONTROL-9D9C7D28AF15 the Color field is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8AC73BDFC3AA",
+   "status": "covered",
+   "it": "CONTROL-8AC73BDFC3AA the Microchip ID field is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8526BAB3467A",
+   "status": "covered",
+   "it": "CONTROL-8526BAB3467A the Vet name field is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-27EF30A15808",
+   "status": "covered",
+   "it": "CONTROL-27EF30A15808 the Vet phone field is a telephone input and is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B5FB52629500",
+   "status": "covered",
+   "it": "CONTROL-B5FB52629500 the Notes box is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-030FA736D2EC",
+   "status": "covered",
+   "it": "CONTROL-030FA736D2EC Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-957C46108932",
+   "status": "covered",
+   "it": "CONTROL-957C46108932 the Add pet button is the form's submit, and is disabled while the pet is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C4F87345C97A",
+   "status": "covered",
+   "it": "CONTROL-C4F87345C97A is titled for the pet and its own close dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E78E1908F7C1",
+   "status": "covered",
+   "it": "CONTROL-E78E1908F7C1 CONTROL-F01487B24763 submitting the form files the record under that pet and this family, says so and closes; a failed save is reported and keeps the form open",
+   "note": "Form submit writes the row under the right pet, toasts, closes; failure keeps it open. The stale screen after the save is recorded against CONTROL-F01487B24763."
+  },
+  {
+   "id": "CONTROL-58EDF1EFCE36",
+   "status": "covered",
+   "it": "CONTROL-58EDF1EFCE36 the Type select offers every kind of care, starts on vet visit and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-666E110A7AE6",
+   "status": "covered",
+   "it": "CONTROL-666E110A7AE6 the Date field starts on the family's today, saves the day picked, and falls back to the family's today when cleared",
+   "note": "Uses a Kiritimati family so the default is the family's day, not the device's, in all three zones."
+  },
+  {
+   "id": "CONTROL-C120125650A6",
+   "status": "covered",
+   "it": "CONTROL-C120125650A6 the Title field is required: a blank title is refused, a typed one is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7174BC613627",
+   "status": "covered",
+   "it": "CONTROL-7174BC613627 the Next due field is a date and is saved as that calendar day",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6DE310AF7217",
+   "status": "covered",
+   "it": "CONTROL-6DE310AF7217 the Dose field is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D61C9F7D9CA0",
+   "status": "covered",
+   "it": "CONTROL-D61C9F7D9CA0 the Weight field is a non-negative number and is saved as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-741E8E2809BF",
+   "status": "covered",
+   "it": "CONTROL-741E8E2809BF the Notes box is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-356B03B78015",
+   "status": "covered",
+   "it": "CONTROL-356B03B78015 Cancel closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FD43BEF85A00",
+   "status": "covered",
+   "it": "CONTROL-FD43BEF85A00 the Save record button is the form's submit, and is disabled while the record is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-05940263575B",
+   "status": "covered",
+   "it": "CONTROL-05940263575B is titled with the pet's name and its own close dismisses it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6FA4F926E9D",
+   "status": "covered",
+   "it": "CONTROL-A6FA4F926E9D the vet's phone number is a link that dials it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D68D372046FE",
+   "status": "covered",
+   "it": "CONTROL-D68D372046FE Add care swaps the detail for the add-care dialog of that same pet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-948C3DE476FC",
+   "status": "defect",
+   "it": "CONTROL-948C3DE476FC the Delete record button asks first, then deletes that one record; a failed or refused delete is reported",
+   "note": "DEFECT: a confirmed, successful delete removes the row from the database but the record stays listed in the open detail, with no success feedback at all. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the deleted row, and the failed/zero-row error toasts only."
+  },
+  {
+   "id": "CONTROL-C79292DA31C2",
+   "status": "defect",
+   "it": "CONTROL-C79292DA31C2 Remove pet asks first, then retires the pet, says so and closes the detail; a failed or refused removal is reported and leaves it open",
+   "note": "DEFECT: a successful removal marks the pet inactive, toasts 'Pet removed' and closes the detail, but the pet's card stays in the grid (and can be reopened). pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the row, toasts and dialog state only."
+  },
+  {
+   "id": "CONTROL-072E1E123281",
+   "status": "covered",
+   "it": "CONTROL-072E1E123281 Close dismisses the detail and changes nothing",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Pets screen never shows the result of its own writes: adding a pet, adding a care record, deleting a care record and removing a pet all succeed in the database (three of them with a success toast) while the list on screen stays as it was until a reload.",
+   "evidence": "components/modules/pets-module.tsx: onSaved for PetForm/CareForm only closes and toasts; removePet only setSelected(null)+toast; deleteRecord does nothing on success. None calls pets.refresh()/allRecords.refresh() or setData. lib/realtime/published-tables.ts REALTIME_TABLES contains neither 'pets' nor 'pet_care_records', so useRealtimeQuery opens no channel (realtimeChannelFor returns null) and only refetches on mount/online. Probe with the harness (no deliver): after add, has(screen,'Biscuit')===false and h.refreshes===[]; after a confirmed delete 'Nail trim' is still listed; after removal Rex's card is still in the grid."
+  },
+  {
+   "summary": "Deleting a care record gives no success feedback at all (no toast, no list change), so a working delete looks like a dead button.",
+   "evidence": "PetDetail.deleteRecord: `if (error) toastError(...) else if (wroteNoRows(removed)) toastError(...)` and nothing on success; combined with the missing refresh above."
+  },
+  {
+   "summary": "A pet saved with weight 0 renders a stray '0' in its detail header.",
+   "evidence": "PetDetail: `{pet.weight_kg && <span>{pet.weight_kg} kg</span>}` \u2014 with weight_kg 0 React renders the number 0. The Add-a-pet weight input has min=\"0\" so 0 is enterable. Probe: detail text for such a pet starts 'Dog0Care history'."
+  },
+  {
+   "summary": "Several user-visible strings in the module are hard-coded English rather than translated.",
+   "evidence": "pets-module.tsx: `pet.vet_name || 'Veterinarian'`, `{age} old`, `'Overdue'` / `Due ${...}`, `${n}d overdue`, `pet{... ? '' : 's'}`; species and care-kind labels come untranslated from lib/pets/care.ts."
+  },
+  {
+   "summary": "The remove-pet confirmation says the care records are removed, but the pet is only marked inactive and its records are kept.",
+   "evidence": "en-US petsModule.removeThisPetAndAll = 'Remove this pet and all its care records?'; removePet runs update({ is_active: false }) only (the module's own comment says the records stay). The test asserts 3 care records remain after removal."
+  }
+ ]
+}

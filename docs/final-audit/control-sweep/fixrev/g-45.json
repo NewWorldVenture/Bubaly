@@ -1,0 +1,28 @@
+[
+ {
+  "file": "components/modules/locator-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-337943DFEBB6",
+    "file": "components/modules/locator-module.tsx",
+    "control": "a at line 375",
+    "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+    "defect": "The link itself works (href, preventDefault, smooth scroll are asserted), but its target, the right rail, is `hidden xl:flex` while the card is `xl:hidden`: at every width the card is shown, it scrolls to a display:none element. See defects[0]."
+   },
+   {
+    "id": "CONTROL-59F310F866C3",
+    "file": "components/modules/locator-module.tsx",
+    "control": "button at line 389",
+    "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+    "defect": "\"View all\" only calls scrollIntoView on the rail that already contains it; it never shows more than the six newest arrivals. No test encodes that. See defects[1]. The named it was added with the fix commit."
+   },
+   {
+    "id": "CONTROL-58861B04AB63",
+    "file": "components/modules/locator-module.tsx",
+    "control": "form at line 483",
+    "test": "tests/the-family-locator-shares-a-members-location-and-keeps-the-familys-places-and-geofences.test.ts",
+    "defect": "Happy paths, validation and refusal are covered by three passing its; but a blank Latitude/Longitude passes validation (Number(\"\") is 0) and the place is saved at 0. See defects[2]."
+   }
+  ]
+ }
+]

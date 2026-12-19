@@ -1,0 +1,155 @@
+[
+ {
+  "component": "components/marketing/site-header.tsx",
+  "test": "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AAEAA404696A",
+    "it": "CONTROL-AAEAA404696A the header closes the open menu when focus leaves it, and keeps it open when focus moves within it",
+    "note": "Invokes the header's onBlur with relatedTarget inside, outside and null; also covered by the Escape/outside-tap and route-change/desktop-width its."
+   },
+   {
+    "id": "CONTROL-07A2B19D6304",
+    "it": "CONTROL-07A2B19D6304 the desktop navigation links each public page by name and marks the current one, including its sub-pages",
+    "note": "Asserts names, hrefs (routes exist), aria-current on /pricing/family, none on /pricingx."
+   },
+   {
+    "id": "CONTROL-65EAFE0C4FFE",
+    "it": "CONTROL-65EAFE0C4FFE the theme toggle switches the site from dark to light and back, saves the choice and renames itself",
+    "note": "Real ThemeToggle + useTheme: localStorage, <html> class/colorScheme and accessible name asserted both ways."
+   },
+   {
+    "id": "CONTROL-E80FD92005CF",
+    "it": "CONTROL-E80FD92005CF the phone-only Get started pill goes to sign-up and is the first sign-up link on the page",
+    "note": "href /welcome, sm:hidden, outside the drawer, first /welcome link."
+   },
+   {
+    "id": "CONTROL-8D27A114B538",
+    "it": "CONTROL-8D27A114B538 the header Log in link goes to the login page on tablets and desktops",
+    "note": "href /login, route exists, hidden sm:inline-flex."
+   },
+   {
+    "id": "CONTROL-9C4AD17BD214",
+    "it": "CONTROL-9C4AD17BD214 the header Get Started Free link goes to sign-up on tablets and desktops",
+    "note": "href /welcome, sm:inline-flex."
+   },
+   {
+    "id": "CONTROL-A7578672549D",
+    "it": "CONTROL-A7578672549D the menu button is disabled until the page is interactive, then opens and closes the phone drawer",
+    "note": "Pre-effect render is disabled; after mount type=button, aria-controls matches drawer id, aria-expanded and drawer hidden toggle on click."
+   },
+   {
+    "id": "CONTROL-0AFB751B41B6",
+    "it": "CONTROL-0AFB751B41B6 the phone drawer links each public page, marks the current one, and closes when one is followed",
+    "note": "Clicking the current page's link (no route change) closes the drawer; also another link."
+   },
+   {
+    "id": "CONTROL-FA5F666288F5",
+    "it": "CONTROL-FA5F666288F5 the drawer Log in button goes to the login page and closes the drawer",
+    "note": "href /login, click closes drawer."
+   },
+   {
+    "id": "CONTROL-EC628377C7B9",
+    "it": "CONTROL-EC628377C7B9 the drawer Get Started Free button goes to sign-up and closes the drawer",
+    "note": "href /welcome, click closes drawer."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/missions/review-card.tsx",
+  "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-75E558167364",
+    "it": "CONTROL-75E558167364 each proof photo is a link that opens that photo in a new tab, named \"Proof\"",
+    "note": "Now at line 89. Asserts one link per proof URL with that href, target=_blank, rel=noreferrer, and the img alt 'Proof' as its name; none when there are no photos."
+   },
+   {
+    "id": "CONTROL-D73699F03F39",
+    "it": "CONTROL-D73699F03F39 CONTROL-B7C184BB6633 the Approve button submits the approve form and calls the approve action with this submission",
+    "note": "Approve form now at line 120 (routes through review()). Also driven by the pending and refusal its: buttons disabled + spinner while in flight; refusal shown in role=alert and cleared on the next attempt."
+   },
+   {
+    "id": "CONTROL-241F2DA70B14",
+    "it": "CONTROL-241F2DA70B14 the hidden submission_id field carries this card's submission, not another's",
+    "note": "Hidden submission_id at line 121; a non-default id reaches approveSubmissionAction."
+   },
+   {
+    "id": "CONTROL-CD5C65952734",
+    "it": "CONTROL-CD5C65952734 the hidden score field sends the AI score, and is left out when there is none",
+    "note": "Hidden score at line 122; score 41 is sent, and the field is absent when aiScore is null (server then falls back)."
+   },
+   {
+    "id": "CONTROL-B7C184BB6633",
+    "it": "CONTROL-D73699F03F39 CONTROL-B7C184BB6633 the Approve button submits the approve form and calls the approve action with this submission",
+    "note": "Approve button at line 126: inside the approve form only, effective type submit, enabled, calls approve with submission_id and score."
+   },
+   {
+    "id": "CONTROL-7D25DE399D30",
+    "it": "CONTROL-7D25DE399D30 CONTROL-5A8B185FD808 Ask to redo submits the reject form with redo=1",
+    "note": "Reject form at line 132; also its pending it shows all decision buttons disabled while a rejection is in flight."
+   },
+   {
+    "id": "CONTROL-E7690CFBB180",
+    "it": "CONTROL-E7690CFBB180 the reject form's hidden submission_id carries this card's submission",
+    "note": "Hidden submission_id at line 133; a non-default id reaches rejectSubmissionAction."
+   },
+   {
+    "id": "CONTROL-5A8B185FD808",
+    "it": "CONTROL-7D25DE399D30 CONTROL-5A8B185FD808 Ask to redo submits the reject form with redo=1",
+    "note": "Button at line 134; submitter name/value redo=1 reaches rejectSubmissionAction."
+   },
+   {
+    "id": "CONTROL-0F55CEF57314",
+    "it": "CONTROL-0F55CEF57314 Reject submits the reject form with redo=0, and a refusal is shown on the card",
+    "note": "Button at line 137; redo=0 reaches rejectSubmissionAction; a refusal is shown in role=alert. Rejection is reversible by the child's dispute and is not on the destructive-click list, so no confirm is required."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/stripe-setup-form.tsx",
+  "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9B28CB623C45",
+    "it": "the form submits the whole Stripe setup to saveStripeSettingsAction and the screen shows it saved",
+    "note": "current line 79; submit sends every field, success toast, router.refresh; refusal path in 'the form shows the server refusal and does not refresh when the save is refused'"
+   },
+   {
+    "id": "CONTROL-A9A5614F8C7A",
+    "it": "the \"Charge the service fee\" checkbox is labelled and turning it off saves enabled: false",
+    "note": "current line 82; label wraps the checkbox and carries its accessible name"
+   },
+   {
+    "id": "CONTROL-1DAC259EA4ED",
+    "it": "the \"Charge the service fee\" checkbox is labelled and turning it off saves enabled: false",
+    "note": "current line 83; off->false asserted, and on->true in 'the checkbox turns charging on when it was off'"
+   },
+   {
+    "id": "CONTROL-ADDD8FC23E44",
+    "it": "the Stripe Price ID field saves the typed price id",
+    "note": "current line 99; cleared -> null also asserted"
+   },
+   {
+    "id": "CONTROL-51E9A3047B78",
+    "it": "the publishable key field saves the typed key",
+    "note": "current line 106"
+   },
+   {
+    "id": "CONTROL-ED009170B9AF",
+    "it": "the Connect platform account ID field saves the typed account",
+    "note": "current line 109"
+   },
+   {
+    "id": "CONTROL-FBCED31C048F",
+    "it": "the secret key field is a password field, sends the typed key, and is emptied on screen after the save",
+    "note": "current line 112; blank keeps saved key (null) asserted separately. Hint/placeholder text is hard-coded English (recorded)"
+   },
+   {
+    "id": "CONTROL-46059BBF1BDF",
+    "it": "the webhook signing secret field is a password field, sends the typed secret, and is emptied on screen after the save",
+    "note": "current line 115. Hint text is hard-coded English (recorded)"
+   }
+  ]
+ }
+]

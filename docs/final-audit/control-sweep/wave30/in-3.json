@@ -1,0 +1,10 @@
+{
+ "file": "components/concierge/run-timeline.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-DAA2B0987077",
+   "desc": "summary at line 247",
+   "then": "      {showActivity && activity.length > 0 && (\n        <details className=\"rounded-2xl border border-border bg-surface/40\">\n          <summary className=\"flex min-h-11 cursor-pointer select-none items-center gap-2 px-4 text-sm font-medium text-fg focus-ring\">\n            <Clock className=\"h-4 w-4 text-muted\" aria-hidden /> {t('runTimeline.activity')}{activity.length})\n          </summary>\n          <ol className=\"space-y-2 border-t border-border px-4 py-3\" aria-label={t('runTimeline.activity')}>"
+  }
+ ]
+}

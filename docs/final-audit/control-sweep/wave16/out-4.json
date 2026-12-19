@@ -1,0 +1,51 @@
+{
+ "file": "components/marketing/reference-showcases.tsx",
+ "test": "tests/the-features-and-how-it-works-pages-send-a-visitor-to-sign-up-the-walkthrough-and-security.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-26740B42DAD1",
+   "status": "covered",
+   "it": "CONTROL-26740B42DAD1 CONTROL-9BC6BF7398C0 the Start your free trial button is one named link that opens sign-up",
+   "note": "PrimaryButton Link (default href /signup); rendered anchor located by name, href asserted, /signup page exists"
+  },
+  {
+   "id": "CONTROL-EE270D61A3C9",
+   "status": "covered",
+   "it": "CONTROL-EE270D61A3C9 CONTROL-46ECF8C3FC5F the See how it works button is one named link that opens the how-it-works page",
+   "note": "OutlineButton Link (default href /how-it-works); anchor located by name, href asserted, route exists"
+  },
+  {
+   "id": "CONTROL-9BC6BF7398C0",
+   "status": "covered",
+   "it": "CONTROL-26740B42DAD1 CONTROL-9BC6BF7398C0 the Start your free trial button is one named link that opens sign-up",
+   "note": "Features page closing-band PrimaryButton, now line ~331"
+  },
+  {
+   "id": "CONTROL-46ECF8C3FC5F",
+   "status": "covered",
+   "it": "CONTROL-EE270D61A3C9 CONTROL-46ECF8C3FC5F the See how it works button is one named link that opens the how-it-works page",
+   "note": "Features page closing-band OutlineButton, now line ~332"
+  },
+  {
+   "id": "CONTROL-057405F715D2",
+   "status": "covered",
+   "it": "CONTROL-057405F715D2 the hero Start your free trial button opens sign-up, its arrow adding nothing to the name",
+   "note": "How-it-works hero PrimaryButton; label key now referenceShowcases.getStartedFree"
+  },
+  {
+   "id": "CONTROL-168DCBBEC4E4",
+   "status": "covered",
+   "it": "CONTROL-168DCBBEC4E4 the See It in Action button jumps to the five steps on the same page",
+   "note": "How-it-works hero OutlineButton href #steps; asserted the #steps section exists on the same rendered page"
+  },
+  {
+   "id": "CONTROL-BE65868BA328",
+   "status": "covered",
+   "it": "CONTROL-BE65868BA328 the Learn more about security link opens the security page",
+   "note": "StepsPanel security link; href /security asserted and route exists"
+  }
+ ],
+ "defects": []
+}

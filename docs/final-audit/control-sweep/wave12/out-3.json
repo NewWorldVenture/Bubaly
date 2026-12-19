@@ -1,0 +1,104 @@
+{
+ "file": "components/app/free-tier-sidebar.tsx",
+ "test": "tests/the-sidebar-lists-a-members-pinned-services-and-lets-them-pin-unpin-or-reset-them-from-all-services.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-37141CDAC209",
+   "status": "covered",
+   "it": "CONTROL-37141CDAC209 the All Services dialog counts the services in the plan and closes from its own close",
+   "note": "Modal now at line 252; its own onClose is invoked and the dialog is gone; in-plan count asserted against the catalog."
+  },
+  {
+   "id": "CONTROL-F89B6AD574D4",
+   "status": "covered",
+   "it": "CONTROL-F89B6AD574D4 Pin all in my plan pins every unlocked service onto the member’s own layout",
+   "note": "Now line 258. Asserts type=button, saved keys (own layout + every unlocked service, locked one kept once), toast, and the rail showing the new pins."
+  },
+  {
+   "id": "CONTROL-9C63831D8C88",
+   "status": "defect",
+   "it": "CONTROL-9C63831D8C88 Unpin these takes the plan’s services off the rail and leaves the locked pin",
+   "note": "Now line 265. Behaviour works and is asserted (save, toast, rail, disabled when nothing left), but its label 'Unpin all'/'Unpin these' and its toast 'Unpinned those services.' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-895927940788",
+   "status": "defect",
+   "it": "CONTROL-895927940788 Reset puts the rail back to the plan default, and is off when it already is",
+   "note": "Now line 272. Discards the whole layout (sub-pages included) on one tap with no confirmation, and a failed reset leaves the rail showing defaults so the next pin writes over the saved layout."
+  },
+  {
+   "id": "CONTROL-0B042F42C6E6",
+   "status": "covered",
+   "it": "CONTROL-0B042F42C6E6 a locked service in the catalog closes the dialog and opens the upgrade prompt for it",
+   "note": "Now line 316; title now translated via nav.upgradeToUnlock."
+  },
+  {
+   "id": "CONTROL-995FBD958763",
+   "status": "covered",
+   "it": "CONTROL-995FBD958763 an unlocked service in the catalog links to its page and closes the dialog",
+   "note": "Now line 324."
+  },
+  {
+   "id": "CONTROL-7D0BEEC1BB83",
+   "status": "covered",
+   "it": "CONTROL-7D0BEEC1BB83 the star pins a service to the rail, unpins it again, and puts it back when the save fails",
+   "note": "Now line 332. Accessible name, aria-pressed, save args, rail update, cache, and failure revert asserted."
+  },
+  {
+   "id": "CONTROL-64D3471A7179",
+   "status": "covered",
+   "it": "CONTROL-64D3471A7179 Bubaly Bot sits at the top of the rail as a named link to the assistant, marked current on its page",
+   "note": "Now line 428; real AiAssistantNavButton rendered."
+  },
+  {
+   "id": "CONTROL-0D54458846BD",
+   "status": "covered",
+   "it": "CONTROL-0D54458846BD the pinned entries link to their pages, carry the unread badge, expand a group and send a locked pin to the upgrade prompt",
+   "note": "Now line 434; real NavEntry rendered (link, badge, locked button, expandable chevron)."
+  },
+  {
+   "id": "CONTROL-37756CA7C6E9",
+   "status": "covered",
+   "it": "CONTROL-37756CA7C6E9 the All Services launcher opens the full catalog",
+   "note": "Now line 447."
+  },
+  {
+   "id": "CONTROL-53906181CDFA",
+   "status": "covered",
+   "it": "CONTROL-53906181CDFA the footer always links to Settings and Help & Support",
+   "note": "Now line 473."
+  },
+  {
+   "id": "CONTROL-0038209CF754",
+   "status": "covered",
+   "it": "CONTROL-0038209CF754 the catalog shows the member’s pins starred, and is read-only until their layout has loaded",
+   "note": "Now line 483; pinned/busy wiring asserted; open/close/onLocked wiring also driven by the Modal and locked-service its."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Reset in All Services discards the member's whole sidebar layout (order, removed destinations and every sub-page change) on one tap with no confirmation.",
+   "evidence": "components/app/free-tier-sidebar.tsx reset(): calls resetToDefault() directly; Settings > Navigation Choices asks navigationChoices.resetQ/resetBody before the same reset (components/settings/navigation-choices.tsx:213)."
+  },
+  {
+   "summary": "A failed reset leaves the rail showing the plan default and caches it, while the server still holds the member's layout; the next pin then saves default+pin over the real layout.",
+   "evidence": "resetToDefault() sets keys/childMap to defaults, writes localStorage and broadcasts before saveSidebarNavAction; reset() on !res.ok only toasts, with no rollback (unlike save(), which re-persists prev)."
+  },
+  {
+   "summary": "The unpin control's label ('Unpin all' / 'Unpin these') and its success toast ('Unpinned those services.') are hard-coded English, as are the save/reset error fallbacks.",
+   "evidence": "components/app/free-tier-sidebar.tsx lines 270, 397, 411, 419."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Reset in All Services now asks first (navigationChoices.resetQ/resetBody, already translated in all catalogues) before discarding the member's layout; tested by 'Reset asks before it replaces the member’s layout, and keeps the layout when they decline'.",
+   "commit": "d7f48945c88cdbe89346c6f27a55cb66de6746b6"
+  },
+  {
+   "summary": "A reset the server refuses now restores the member's layout and sub-pages on screen, in the cache and in the broadcast, so the next pin is added to their layout instead of saving defaults+pin over it; tested by 'a reset the server refuses puts the member’s layout back on the rail, so the next pin is added to it and not to the defaults'.",
+   "commit": "d7f48945c88cdbe89346c6f27a55cb66de6746b6"
+  }
+ ]
+}

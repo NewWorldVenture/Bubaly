@@ -1,0 +1,290 @@
+{
+ "file": "components/modules/meals-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2CA903FE8939",
+   "desc": "img at line 85",
+   "then": "  }\n  // eslint-disable-next-line @next/next/no-img-element\n  return <img src={src} alt=\"\" loading=\"lazy\" onError={() => setBroken(true)} className={cn('object-cover', className)} />;\n}\n\nexport function MealsModule() {"
+  },
+  {
+   "id": "CONTROL-0E03BA79C539",
+   "desc": "ErrorState at line 277",
+   "then": "\n  if (loading) return <SkeletonList count={5} />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-with-sidebar\">"
+  },
+  {
+   "id": "CONTROL-5AA63295BBC1",
+   "desc": "Button at line 290",
+   "then": "            action={\n              <div className=\"flex items-center gap-2\">\n                <Button size=\"sm\" onClick={() => setNewMealOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('meals.addMeal')}</Button>\n                <Button variant=\"outline\" size=\"sm\" onClick={() => { setTab('recipes'); }}>\n                  <Search className=\"h-4 w-4\" /> {tr('meals.recipeSearch')}\n                </Button>"
+  },
+  {
+   "id": "CONTROL-D916D231A931",
+   "desc": "Button at line 291",
+   "then": "              <div className=\"flex items-center gap-2\">\n                <Button size=\"sm\" onClick={() => setNewMealOpen(true)}><Plus className=\"h-4 w-4\" /> {tr('meals.addMeal')}</Button>\n                <Button variant=\"outline\" size=\"sm\" onClick={() => { setTab('recipes'); }}>\n                  <Search className=\"h-4 w-4\" /> {tr('meals.recipeSearch')}\n                </Button>\n                <div className=\"relative\">"
+  },
+  {
+   "id": "CONTROL-77247B7954A4",
+   "desc": "Button at line 295",
+   "then": "                </Button>\n                <div className=\"relative\">\n                  <Button variant=\"outline\" size=\"sm\" onClick={() => setMoreOpen((v) => !v)} aria-label={tr('meals.more')}>\n                    <MoreHorizontal className=\"h-4 w-4\" /> {tr('meals.more')}\n                  </Button>\n                  {moreOpen && ("
+  },
+  {
+   "id": "CONTROL-A0EE19D10EED",
+   "desc": "div at line 300",
+   "then": "                  {moreOpen && (\n                    <>\n                      <div className=\"fixed inset-0 z-10\" onClick={() => setMoreOpen(false)} />\n                      <div className=\"absolute right-0 z-20 mt-1 w-52 rounded-xl border border-border bg-elevated p-1 shadow-lg\">\n                        <button onClick={() => { setMoreOpen(false); setAutoPlanOpen(true); }}\n                          className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface\">"
+  },
+  {
+   "id": "CONTROL-6ABC2AD78047",
+   "desc": "button at line 302",
+   "then": "                      <div className=\"fixed inset-0 z-10\" onClick={() => setMoreOpen(false)} />\n                      <div className=\"absolute right-0 z-20 mt-1 w-52 rounded-xl border border-border bg-elevated p-1 shadow-lg\">\n                        <button onClick={() => { setMoreOpen(false); setAutoPlanOpen(true); }}\n                          className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface\">\n                          <Sparkles className=\"h-4 w-4 text-brand-text\" /> {tr('meals.autoPlanTheWeek')}\n                        </button>"
+  },
+  {
+   "id": "CONTROL-D1DB7A8C0489",
+   "desc": "button at line 318",
+   "then": "          <div className=\"tab-bar mt-3 border-b border-border pb-2\">\n            {TABS.map((t) => (\n              <button key={t.id} onClick={() => setTab(t.id)}\n                className={cn('tab-item', tab === t.id ? 'tab-item-active' : 'tab-item-inactive')}>\n                {t.label}\n              </button>"
+  },
+  {
+   "id": "CONTROL-9B1EB3052403",
+   "desc": "button at line 331",
+   "then": "            {/* Week navigator */}\n            <div className=\"flex flex-wrap items-center gap-2 py-3\">\n              <button onClick={() => setWeekOffset(w => w - 1)} aria-label={tr('meals.previousWeek')} className=\"rounded-lg p-1.5 hover:bg-elevated transition\"><ChevronLeft className=\"h-4 w-4\" /></button>\n              <button onClick={() => setWeekOffset(w => w + 1)} aria-label={tr('meals.nextWeek')} className=\"rounded-lg p-1.5 hover:bg-elevated transition\"><ChevronRight className=\"h-4 w-4\" /></button>\n              <span className=\"flex items-center gap-2 text-sm font-semibold\">\ud83d\udcc5 {dateRange}</span>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => setWeekOffset(0)}>{tr('meals.thisWeek')}</Button>"
+  },
+  {
+   "id": "CONTROL-3660A3C18BA6",
+   "desc": "button at line 332",
+   "then": "            <div className=\"flex flex-wrap items-center gap-2 py-3\">\n              <button onClick={() => setWeekOffset(w => w - 1)} aria-label={tr('meals.previousWeek')} className=\"rounded-lg p-1.5 hover:bg-elevated transition\"><ChevronLeft className=\"h-4 w-4\" /></button>\n              <button onClick={() => setWeekOffset(w => w + 1)} aria-label={tr('meals.nextWeek')} className=\"rounded-lg p-1.5 hover:bg-elevated transition\"><ChevronRight className=\"h-4 w-4\" /></button>\n              <span className=\"flex items-center gap-2 text-sm font-semibold\">\ud83d\udcc5 {dateRange}</span>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => setWeekOffset(0)}>{tr('meals.thisWeek')}</Button>\n              <Button size=\"sm\" onClick={addWeekToGroceryList} loading={addingPlan} disabled={plans.length === 0}>"
+  },
+  {
+   "id": "CONTROL-CFBA44EB6B79",
+   "desc": "Button at line 334",
+   "then": "              <button onClick={() => setWeekOffset(w => w + 1)} aria-label={tr('meals.nextWeek')} className=\"rounded-lg p-1.5 hover:bg-elevated transition\"><ChevronRight className=\"h-4 w-4\" /></button>\n              <span className=\"flex items-center gap-2 text-sm font-semibold\">\ud83d\udcc5 {dateRange}</span>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => setWeekOffset(0)}>{tr('meals.thisWeek')}</Button>\n              <Button size=\"sm\" onClick={addWeekToGroceryList} loading={addingPlan} disabled={plans.length === 0}>\n                <Utensils className=\"h-4 w-4\" /> {tr('mealsModule.addThisWeekToThe')}\n              </Button>"
+  },
+  {
+   "id": "CONTROL-88F211793DD2",
+   "desc": "Button at line 335",
+   "then": "              <span className=\"flex items-center gap-2 text-sm font-semibold\">\ud83d\udcc5 {dateRange}</span>\n              <Button variant=\"outline\" size=\"sm\" className=\"ml-auto\" onClick={() => setWeekOffset(0)}>{tr('meals.thisWeek')}</Button>\n              <Button size=\"sm\" onClick={addWeekToGroceryList} loading={addingPlan} disabled={plans.length === 0}>\n                <Utensils className=\"h-4 w-4\" /> {tr('mealsModule.addThisWeekToThe')}\n              </Button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-5EAC26510425",
+   "desc": "div at line 369",
+   "then": "                      const isToday = dStr === todayStr;\n                      return (\n                        <div key={di}\n                          className={cn('group relative min-h-[104px] border-l border-border p-1.5 transition', isToday && 'bg-brand/5', !plan && 'cursor-pointer hover:bg-elevated/30')}\n                          onClick={() => !plan && setAddCell({ date: dStr, type })}>\n                          {plan ? ("
+  },
+  {
+   "id": "CONTROL-50AF24ED5C6A",
+   "desc": "button at line 376",
+   "then": "                              <MealImg src={plan.meal?.image_url ?? null} emoji={MEAL_ICONS[type]} className=\"h-14 w-full\" />\n                              <div className=\"px-1.5 py-1 text-[10px] font-medium leading-tight line-clamp-2\">{plan.meal?.name ?? 'Meal'}</div>\n                              <button onClick={(e) => { e.stopPropagation(); removePlan(plan.id); }} aria-label={tr('meals.removeMeal')}\n                                className=\"absolute right-1 top-1 hidden rounded-full bg-danger/90 p-0.5 group-hover:flex\">\n                                <XIcon className=\"h-2.5 w-2.5 text-white\" />\n                              </button>"
+  },
+  {
+   "id": "CONTROL-73DAC3817052",
+   "desc": "div at line 410",
+   "then": "                        const plan = planMap.get(cellKey(dStr, type));\n                        return (\n                          <div key={type} className={cn('flex items-center gap-3 px-3 py-2.5', !plan && 'cursor-pointer hover:bg-elevated/30')}\n                            onClick={() => !plan && setAddCell({ date: dStr, type })}>\n                            {plan?.meal\n                              ? <MealImg src={plan.meal.image_url} emoji={MEAL_ICONS[type]} className=\"h-10 w-10 shrink-0 rounded-lg\" />"
+  },
+  {
+   "id": "CONTROL-77DC0B401EAD",
+   "desc": "button at line 420",
+   "then": "                            </div>\n                            {plan\n                              ? <button onClick={(e) => { e.stopPropagation(); removePlan(plan.id); }} aria-label={tr('meals.removeMeal')} className=\"rounded-full p-1 text-muted hover:text-danger\"><XIcon className=\"h-3.5 w-3.5\" /></button>\n                              : <Plus className=\"h-4 w-4 text-muted\" />}\n                          </div>\n                        );"
+  },
+  {
+   "id": "CONTROL-55D39A8410D4",
+   "desc": "button at line 436",
+   "then": "                <div className=\"mb-3 flex items-center justify-between\">\n                  <h2 className=\"text-base font-semibold\">{tr('meals.recentlyCooked')}</h2>\n                  <button onClick={() => setTab('recipes')} className=\"text-xs text-brand-text hover:underline\">{tr('meals.viewAll')}</button>\n                </div>\n                <div className=\"flex gap-3 overflow-x-auto pb-2 scrollbar-none\">\n                  {recentlyCooked.map((r) => ("
+  },
+  {
+   "id": "CONTROL-35EDBDAA0926",
+   "desc": "input at line 461",
+   "then": "            <div className=\"mb-3 flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2\">\n              <Search className=\"h-4 w-4 text-muted\" />\n              <input value={recipeSearch} onChange={(e) => setRecipeSearch(e.target.value)} placeholder={tr('meals.searchRecipes')}\n                className=\"flex-1 bg-transparent text-sm outline-none placeholder:text-muted\" />\n              {recipeSearch && <button onClick={() => setRecipeSearch('')} aria-label={tr('meals.clear')}><XIcon className=\"h-4 w-4 text-muted\" /></button>}\n            </div>"
+  },
+  {
+   "id": "CONTROL-CBE6174E2327",
+   "desc": "button at line 463",
+   "then": "              <input value={recipeSearch} onChange={(e) => setRecipeSearch(e.target.value)} placeholder={tr('meals.searchRecipes')}\n                className=\"flex-1 bg-transparent text-sm outline-none placeholder:text-muted\" />\n              {recipeSearch && <button onClick={() => setRecipeSearch('')} aria-label={tr('meals.clear')}><XIcon className=\"h-4 w-4 text-muted\" /></button>}\n            </div>\n            {filteredRecipes.length === 0 ? (\n              <EmptyState icon={Utensils} title={tr('meals.noRecipesYet')} description={tr('mealsModule.savedRecipesWillAppearHere')} />"
+  },
+  {
+   "id": "CONTROL-89857CD42C9C",
+   "desc": "RecipeGrid at line 468",
+   "then": "              <EmptyState icon={Utensils} title={tr('meals.noRecipesYet')} description={tr('mealsModule.savedRecipesWillAppearHere')} />\n            ) : (\n              <RecipeGrid recipes={filteredRecipes} onToggleFavorite={toggleFavorite} />\n            )}\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-BADEE02A3C4C",
+   "desc": "Button at line 478",
+   "then": "            <div className=\"mb-3 flex flex-wrap items-center gap-2\">\n              <h2 className=\"text-base font-semibold\">{tr('meals.groceryList')}</h2>\n              <Button size=\"sm\" variant=\"outline\" onClick={addWeekToGroceryList} loading={addingPlan} disabled={plans.length === 0}>\n                <Utensils className=\"h-4 w-4\" /> {tr('mealsModule.addThisWeekToThe')}\n              </Button>\n              <Link href=\"/dashboard/grocery\" className=\"ml-auto text-xs text-brand-text hover:underline\">{tr('meals.openFullList')}</Link>"
+  },
+  {
+   "id": "CONTROL-165385E6AB62",
+   "desc": "Link at line 481",
+   "then": "                <Utensils className=\"h-4 w-4\" /> {tr('mealsModule.addThisWeekToThe')}\n              </Button>\n              <Link href=\"/dashboard/grocery\" className=\"ml-auto text-xs text-brand-text hover:underline\">{tr('meals.openFullList')}</Link>\n            </div>\n\n            {/* What the last add actually did. Every line here describes rows"
+  },
+  {
+   "id": "CONTROL-603A80B5183E",
+   "desc": "button at line 517",
+   "then": "              <div className=\"space-y-1.5\">\n                {groceryItems.map((item) => (\n                  <button key={item.id} onClick={() => toggleGrocery(item)}\n                    className=\"flex w-full items-center gap-3 rounded-xl border border-border bg-surface/30 px-3 py-2.5 text-left transition hover:bg-elevated/40\">\n                    <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded border', item.is_checked ? 'border-brand bg-brand' : 'border-border')}>\n                      {item.is_checked && <Check className=\"h-3 w-3 text-white\" />}"
+  },
+  {
+   "id": "CONTROL-A40BDD43B594",
+   "desc": "RecipeGrid at line 538",
+   "then": "              <EmptyState icon={Heart} title={tr('meals.noFavoritesYet')} description={tr('mealsModule.tapTheHeartOnA')} />\n            ) : (\n              <RecipeGrid recipes={favorites} onToggleFavorite={toggleFavorite} />\n            )}\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-12CE3EB2656A",
+   "desc": "a at line 563",
+   "then": "              </div>\n              {dinners[dinnerIdx]?.meal?.recipe_url && (\n                <a href={dinners[dinnerIdx]!.meal!.recipe_url!} target=\"_blank\" rel=\"noreferrer\"\n                  className=\"mt-2 block rounded-lg bg-brand py-2 text-center text-xs font-semibold text-brand-fg transition hover:opacity-90\">\n                  {tr('meals.viewRecipe')}\n                </a>"
+  },
+  {
+   "id": "CONTROL-F6CC8087FC8B",
+   "desc": "button at line 570",
+   "then": "              {dinners.length > 1 && (\n                <>\n                  <button onClick={() => setDinnerIdx((i) => (i - 1 + dinners.length) % dinners.length)} aria-label={tr('meals.previousDinner')}\n                    className=\"absolute left-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg\"><ChevronLeft className=\"h-4 w-4\" /></button>\n                  <button onClick={() => setDinnerIdx((i) => (i + 1) % dinners.length)} aria-label={tr('meals.nextDinner')}\n                    className=\"absolute right-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg\"><ChevronRight className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-5942F1D8FAD8",
+   "desc": "button at line 572",
+   "then": "                  <button onClick={() => setDinnerIdx((i) => (i - 1 + dinners.length) % dinners.length)} aria-label={tr('meals.previousDinner')}\n                    className=\"absolute left-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg\"><ChevronLeft className=\"h-4 w-4\" /></button>\n                  <button onClick={() => setDinnerIdx((i) => (i + 1) % dinners.length)} aria-label={tr('meals.nextDinner')}\n                    className=\"absolute right-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg\"><ChevronRight className=\"h-4 w-4\" /></button>\n                  <div className=\"mt-2 flex justify-center gap-1\">\n                    {dinners.map((_, i) => <span key={i} className={cn('h-1.5 w-1.5 rounded-full', i === dinnerIdx ? 'bg-brand' : 'bg-border')} />)}"
+  },
+  {
+   "id": "CONTROL-1AB3AF7D0783",
+   "desc": "FamilyVoteCard at line 585",
+   "then": "        {/* Family Vote */}\n        {voteData && voteData.options.length > 0 && (\n          <FamilyVoteCard data={voteData} selfId={selfId} memberById={new Map(members.map((m) => [m.id, m]))} onVote={castVote} />\n        )}\n\n        {/* Grocery List */}"
+  },
+  {
+   "id": "CONTROL-31C3F69E74D8",
+   "desc": "button at line 592",
+   "then": "          <div className=\"mb-3 flex items-center justify-between\">\n            <p className=\"text-sm font-semibold\">{tr('meals.groceryList')}</p>\n            <button onClick={() => setTab('groceries')} className=\"text-[11px] font-medium text-brand-text hover:underline\">{tr('meals.viewList')}</button>\n          </div>\n          {groceryItems.length === 0 ? (\n            <p className=\"text-xs text-muted\">{tr('meals.yourGroceryListIsEmpty')}</p>"
+  },
+  {
+   "id": "CONTROL-751E14B4D0A5",
+   "desc": "button at line 600",
+   "then": "              {groceryItems.slice(0, 6).map(item => (\n                <div key={item.id} className=\"flex items-center gap-2\">\n                  <button onClick={() => toggleGrocery(item)} aria-label={tr('meals.toggle')}\n                    className={cn('flex h-4 w-4 shrink-0 items-center justify-center rounded border', item.is_checked ? 'border-brand bg-brand' : 'border-border')}>\n                    {item.is_checked && <Check className=\"h-2.5 w-2.5 text-white\" />}\n                  </button>"
+  },
+  {
+   "id": "CONTROL-B93534365D2E",
+   "desc": "Modal at line 618",
+   "then": "      {/* Add-to-cell picker */}\n      {addCell && (\n        <Modal open title={`Add ${MEAL_LABELS[addCell.type]}`} onClose={() => setAddCell(null)}>\n          <div className=\"space-y-3\">\n            <p className=\"text-xs text-muted\">For {new Date(addCell.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>\n            {library.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-CABA46042EFB",
+   "desc": "button at line 626",
+   "then": "              <div className=\"max-h-72 space-y-1.5 overflow-y-auto\">\n                {library.map(m => (\n                  <button key={m.id} onClick={() => addFromLibrary(m.id, addCell.date, addCell.type)}\n                    className=\"flex w-full items-center gap-2.5 rounded-lg border border-border bg-surface/40 px-2 py-2 text-left transition hover:bg-elevated\">\n                    <MealImg src={m.image_url} emoji={MEAL_ICONS[m.meal_type]} className=\"h-9 w-9 shrink-0 rounded-lg\" />\n                    <div className=\"min-w-0\">"
+  },
+  {
+   "id": "CONTROL-B7731E4986C6",
+   "desc": "button at line 637",
+   "then": "              </div>\n            )}\n            <button onClick={() => { setAddCell(null); setNewMealOpen(true); }} className=\"w-full rounded-lg border border-dashed border-border py-2 text-xs text-muted transition hover:border-brand/50 hover:text-brand-text\">\n              {tr('meals.createNewMeal')}\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-AA3572D12580",
+   "desc": "NewMealModal at line 645",
+   "then": "\n      {newMealOpen && (\n        <NewMealModal familyId={familyId} userId={userId} onClose={() => setNewMealOpen(false)}\n          onSaved={() => { setNewMealOpen(false); reloadLibrary(); }} />\n      )}\n"
+  },
+  {
+   "id": "CONTROL-22814D075756",
+   "desc": "AutoPlanModal at line 650",
+   "then": "\n      {autoPlanOpen && (\n        <AutoPlanModal weekStart={weekStartStr} mealTypes={MEAL_TYPES}\n          onClose={() => setAutoPlanOpen(false)}\n          onPlanned={() => { setAutoPlanOpen(false); void refresh(); }} />\n      )}"
+  },
+  {
+   "id": "CONTROL-C634A3F98E21",
+   "desc": "button at line 667",
+   "then": "            <div className=\"relative\">\n              <MealImg src={r.photo_url} emoji=\"\ud83c\udf7d\ufe0f\" className=\"h-28 w-full\" />\n              <button onClick={() => onToggleFavorite(r)} aria-label={r.is_favorite ? 'Unfavorite' : 'Favorite'}\n                className=\"absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-bg/70 backdrop-blur transition hover:bg-bg\">\n                <Heart className={cn('h-3.5 w-3.5', r.is_favorite ? 'fill-danger text-danger' : 'text-muted')} />\n              </button>"
+  },
+  {
+   "id": "CONTROL-4A9D524844BE",
+   "desc": "button at line 707",
+   "then": "          const mine = myPick === opt.id;\n          return (\n            <button key={opt.id} onClick={() => onVote(opt.id)} disabled={!selfId}\n              className=\"block w-full text-left disabled:opacity-60\">\n              <div className=\"flex items-center gap-2\">\n                {opt.photo_url"
+  },
+  {
+   "id": "CONTROL-7FEDC9F4D5FD",
+   "desc": "Modal at line 770",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('meals.autoPlanYourWeek')}\n      description={tr('mealsModule.ourPlannerFillsTheWeek')}>\n      <div className=\"space-y-4\">\n        <div>"
+  },
+  {
+   "id": "CONTROL-07EC2FDC4794",
+   "desc": "button at line 777",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            {mealTypes.map((t) => (\n              <button key={t} type=\"button\" onClick={() => toggleType(t)}\n                className={cn('rounded-lg border px-3 py-1.5 text-xs font-medium capitalize transition',\n                  selected.includes(t) ? 'border-brand bg-brand/10 text-brand-text' : 'border-border hover:bg-elevated')}>\n                {selected.includes(t) && <Check className=\"mr-1 inline h-3 w-3\" />}{MEAL_LABELS[t]}"
+  },
+  {
+   "id": "CONTROL-F13307B75465",
+   "desc": "Input at line 786",
+   "then": "        </div>\n        <Field label={tr('meals.dietaryNeeds')} hint={tr('mealsModule.commaSeparatedEGVegetarian')}>\n          {(id) => <Input id={id} value={dietary} onChange={(e) => setDietary(e.target.value)} placeholder={tr('meals.vegetarianDairyFree')} />}\n        </Field>\n        <Field label={tr('meals.anythingElse')}>\n          {(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={tr('meals.kidFriendlyQuickWeeknightsDoubleUp')} className=\"min-h-[50px]\" />}"
+  },
+  {
+   "id": "CONTROL-50F4A2F3DD62",
+   "desc": "Textarea at line 789",
+   "then": "        </Field>\n        <Field label={tr('meals.anythingElse')}>\n          {(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={tr('meals.kidFriendlyQuickWeeknightsDoubleUp')} className=\"min-h-[50px]\" />}\n        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={useExpiring} onChange={(e) => setUseExpiring(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />"
+  },
+  {
+   "id": "CONTROL-38D77A6B1C92",
+   "desc": "label at line 791",
+   "then": "          {(id) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={tr('meals.kidFriendlyQuickWeeknightsDoubleUp')} className=\"min-h-[50px]\" />}\n        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={useExpiring} onChange={(e) => setUseExpiring(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {tr('meals.useUpPantryItemsThatAre')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-8F677069BF90",
+   "desc": "input at line 792",
+   "then": "        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={useExpiring} onChange={(e) => setUseExpiring(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {tr('meals.useUpPantryItemsThatAre')}\n        </label>\n        <label className=\"flex items-center gap-2 text-sm\">"
+  },
+  {
+   "id": "CONTROL-059581A8DC6A",
+   "desc": "label at line 795",
+   "then": "          {tr('meals.useUpPantryItemsThatAre')}\n        </label>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={avoidRepeats} onChange={(e) => setAvoidRepeats(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {tr('meals.avoidRepeatingDishesThisWeek')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-92FAB6A6F409",
+   "desc": "input at line 796",
+   "then": "        </label>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={avoidRepeats} onChange={(e) => setAvoidRepeats(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {tr('meals.avoidRepeatingDishesThisWeek')}\n        </label>\n        <p className=\"rounded-lg bg-warning/10 px-3 py-2 text-xs text-muted\">"
+  },
+  {
+   "id": "CONTROL-5534CD000D2C",
+   "desc": "Button at line 803",
+   "then": "        </p>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('meals.cancel')}</Button>\n          <Button type=\"button\" loading={loading} onClick={run}><Sparkles className=\"h-4 w-4\" /> {tr('meals.generatePlan')}</Button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-21811049193F",
+   "desc": "Button at line 804",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('meals.cancel')}</Button>\n          <Button type=\"button\" loading={loading} onClick={run}><Sparkles className=\"h-4 w-4\" /> {tr('meals.generatePlan')}</Button>\n        </div>\n      </div>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-7D3C24AFA88E",
+   "desc": "Button at line 858",
+   "then": "            {planCount === 0 ? 'Plan some meals, then analyze the week.' : 'See the nutrition of this week\u2019s plan.'}\n          </p>\n          <Button size=\"sm\" variant=\"outline\" loading={loading} disabled={planCount === 0} onClick={() => analyze(false)}>\n            <Sparkles className=\"h-4 w-4\" /> {tr('meals.analyzeWeek')}\n          </Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-AA230502887C",
+   "desc": "button at line 882",
+   "then": "          })}\n          {data.summary && <p className=\"pt-1 text-[11px] text-muted\">{data.summary}</p>}\n          <button onClick={() => analyze(true)} className=\"w-full pt-1 text-center text-[11px] text-muted hover:text-brand-text\" disabled={loading}>\n            {loading ? 'Analyzing\u2026' : 'Re-analyze'}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-7A8D38D2432E",
+   "desc": "Modal at line 912",
+   "then": "\n  return (\n    <Modal open title={tr('meals.addMeal')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('meals.mealName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('meals.lemonGarlicChicken')} />}</Field>\n        <Field label={tr('meals.type')}>"
+  },
+  {
+   "id": "CONTROL-ECE021F06051",
+   "desc": "form at line 913",
+   "then": "  return (\n    <Modal open title={tr('meals.addMeal')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('meals.mealName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('meals.lemonGarlicChicken')} />}</Field>\n        <Field label={tr('meals.type')}>\n          {(id) => <Select id={id} name=\"meal_type\">{MEAL_TYPES.map(t => <option key={t} value={t}>{MEAL_LABELS[t]}</option>)}</Select>}"
+  },
+  {
+   "id": "CONTROL-9BC6A521D3FB",
+   "desc": "Input at line 914",
+   "then": "    <Modal open title={tr('meals.addMeal')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('meals.mealName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('meals.lemonGarlicChicken')} />}</Field>\n        <Field label={tr('meals.type')}>\n          {(id) => <Select id={id} name=\"meal_type\">{MEAL_TYPES.map(t => <option key={t} value={t}>{MEAL_LABELS[t]}</option>)}</Select>}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-FAF0E6C7E860",
+   "desc": "Select at line 916",
+   "then": "        <Field label={tr('meals.mealName')} required>{(id) => <Input id={id} name=\"name\" autoFocus placeholder={tr('meals.lemonGarlicChicken')} />}</Field>\n        <Field label={tr('meals.type')}>\n          {(id) => <Select id={id} name=\"meal_type\">{MEAL_TYPES.map(t => <option key={t} value={t}>{MEAL_LABELS[t]}</option>)}</Select>}\n        </Field>\n        <Field label={tr('meals.photoUrl')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"image_url\" placeholder=\"https://\u2026\" />}</Field>\n        <Field label={tr('meals.recipeLink')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"recipe_url\" placeholder=\"https://\u2026\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-5C0C1F24A35A",
+   "desc": "Input at line 918",
+   "then": "          {(id) => <Select id={id} name=\"meal_type\">{MEAL_TYPES.map(t => <option key={t} value={t}>{MEAL_LABELS[t]}</option>)}</Select>}\n        </Field>\n        <Field label={tr('meals.photoUrl')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"image_url\" placeholder=\"https://\u2026\" />}</Field>\n        <Field label={tr('meals.recipeLink')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"recipe_url\" placeholder=\"https://\u2026\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button variant=\"ghost\" type=\"button\" onClick={onClose} size=\"sm\">{tr('meals.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-F8C3FD810E10",
+   "desc": "Input at line 919",
+   "then": "        </Field>\n        <Field label={tr('meals.photoUrl')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"image_url\" placeholder=\"https://\u2026\" />}</Field>\n        <Field label={tr('meals.recipeLink')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"recipe_url\" placeholder=\"https://\u2026\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button variant=\"ghost\" type=\"button\" onClick={onClose} size=\"sm\">{tr('meals.cancel')}</Button>\n          <Button type=\"submit\" disabled={loading} loading={loading} size=\"sm\">{loading ? 'Saving\u2026' : 'Add Meal'}</Button>"
+  },
+  {
+   "id": "CONTROL-5DD81743BF54",
+   "desc": "Button at line 921",
+   "then": "        <Field label={tr('meals.recipeLink')} hint={tr('mealsModule.optional')}>{(id) => <Input id={id} name=\"recipe_url\" placeholder=\"https://\u2026\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button variant=\"ghost\" type=\"button\" onClick={onClose} size=\"sm\">{tr('meals.cancel')}</Button>\n          <Button type=\"submit\" disabled={loading} loading={loading} size=\"sm\">{loading ? 'Saving\u2026' : 'Add Meal'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-5B98B92EDF1F",
+   "desc": "Button at line 922",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button variant=\"ghost\" type=\"button\" onClick={onClose} size=\"sm\">{tr('meals.cancel')}</Button>\n          <Button type=\"submit\" disabled={loading} loading={loading} size=\"sm\">{loading ? 'Saving\u2026' : 'Add Meal'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

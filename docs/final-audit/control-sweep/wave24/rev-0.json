@@ -1,0 +1,49 @@
+[
+ {
+  "component": "components/outcomes/outcomes-strip.tsx",
+  "test": "tests/the-outcomes-strip-links-home-to-all-outcomes-and-to-the-outcomes-with-work-waiting.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-57DAD7C99CAF",
+    "it": "CONTROL-57DAD7C99CAF the All outcomes link is named and leads to the outcomes page",
+    "note": "Line 13 now. Located by accessible name in English and German; href /dashboard/outcomes; min-h-11 touch target."
+   },
+   {
+    "id": "CONTROL-03BE9DEB47FC",
+    "it": "CONTROL-03BE9DEB47FC the Refresh this page link appears only when a count failed, and reloads the page the strip is on",
+    "note": "Line 15 now. Absent with healthy counts; inside the role=status notice when a count is null; href equals the host page (/home and /dashboard/command-center); failed count not shown as 0."
+   },
+   {
+    "id": "CONTROL-35C1DA9F7EDB",
+    "it": "CONTROL-35C1DA9F7EDB each outcome card links to that outcome\u2019s steps, waiting work first, named by its title, counts and step total",
+    "note": "Line 17 now. Cards ranked feed_family, celebrate, run_today with real discovery; hrefs via outcomePath; accessible text has title, evidence counts and step total; zero counts not shown; German catalogue checked."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/next-actions-module.tsx",
+  "test": "tests/the-next-best-actions-page-ranks-the-familys-tasks-events-and-signups-and-clears-a-task-in-one-tap.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F6A9B6DE9941",
+    "it": "CONTROL-F6A9B6DE9941 a failed read shows the error, and its Try again re-reads all three lists and shows the worklist",
+    "note": "Now line 139. A faulted opportunities read shows the alert with the translated message; Try again (onRetry=refresh) re-reads calendar_events, todo_items and opportunities and the worklist replaces the alert."
+   },
+   {
+    "id": "CONTROL-6F688FA32D5C",
+    "it": "CONTROL-6F688FA32D5C the Mark done button sits on task rows only, completes that task through the server action, and the task leaves the list",
+    "note": "Now line 187. Only task rows carry it; clicking calls completeTodoAction('task-overdue', true), marks only that row done, toasts the success text, and after the realtime UPDATE re-read the task leaves the screen. The refusal path is driven in 'CONTROL-6F688FA32D5C the Mark done button reports a refused completion and keeps the task on screen'. Every row's button shares the name 'Mark done' (see defects)."
+   },
+   {
+    "id": "CONTROL-82989DF46F80",
+    "it": "CONTROL-82989DF46F80 each row has a named Open link to the page that owns the item",
+    "note": "Now line 192. Four rows, four 'Open' links: tasks -> /dashboard/todos, event -> /dashboard/calendar, opportunity -> /dashboard/signups; all three routes exist."
+   }
+  ]
+ },
+ {
+  "component": "components/dashboard/home-ask-bar.tsx",
+  "test": null,
+  "controls": []
+ }
+]

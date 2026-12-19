@@ -1,0 +1,552 @@
+{
+ "file": "components/wallet/wallet-hub.tsx",
+ "test": "tests/the-wallet-hub-shows-the-familys-money-and-adds-or-removes-each-kind-of-wallet-item.test.ts",
+ "tests_passed": 34,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C91DD4496281",
+   "status": "covered",
+   "it": "CONTROL-C91DD4496281 the retry on a failed wallet read re-reads the accounts and the transactions and shows the wallet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F4D5C2DE79D",
+   "status": "covered",
+   "it": "CONTROL-8F4D5C2DE79D CONTROL-00472A014D64 the Add to Wallet button opens a menu whose five items each open their own add form and close the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FB3FA4522DB8",
+   "status": "covered",
+   "it": "CONTROL-FB3FA4522DB8 a click outside the Add to Wallet menu, or Escape, closes it without opening a form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-00472A014D64",
+   "status": "covered",
+   "it": "CONTROL-8F4D5C2DE79D CONTROL-00472A014D64 the Add to Wallet button opens a menu whose five items each open their own add form and close the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C4F954944FD3",
+   "status": "covered",
+   "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-95CA0E8DDFFD",
+   "status": "covered",
+   "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3F267AAECD8B",
+   "status": "covered",
+   "it": "CONTROL-3F267AAECD8B a click outside the More menu, or Escape, closes it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8ECAD02C94D2",
+   "status": "covered",
+   "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1A1B86C8508B",
+   "status": "covered",
+   "it": "CONTROL-95CA0E8DDFFD CONTROL-8ECAD02C94D2 CONTROL-1A1B86C8508B the More button opens links to wallet settings and activity, and following one closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-551B65A897B8",
+   "status": "covered",
+   "it": "CONTROL-551B65A897B8 View Full Summary switches to the Transactions tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-369E0310689C",
+   "status": "covered",
+   "it": "CONTROL-369E0310689C each tab button shows its own panel and marks itself active",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9C768F181E3",
+   "status": "covered",
+   "it": "CONTROL-C9C768F181E3 the Add on the bank-accounts panel opens the Add Account form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-20859B3AAA9B",
+   "status": "covered",
+   "it": "CONTROL-20859B3AAA9B with no accounts yet, the Add Account button in the empty panel opens the Add Account form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32D5F131E22B",
+   "status": "covered",
+   "it": "CONTROL-32D5F131E22B CONTROL-4F74B3B2A15C removing an account asks first, deletes that account, says Removed and re-reads the accounts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-457EFE84916F",
+   "status": "covered",
+   "it": "CONTROL-457EFE84916F View All on Recent Transactions switches to the Transactions tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC02B5D3D0DD",
+   "status": "covered",
+   "it": "CONTROL-EC02B5D3D0DD CONTROL-94B33F373B1B removing a recent transaction deletes that transaction and re-reads the transactions",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6AC24381C5C7",
+   "status": "covered",
+   "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F4A647BDBCBF",
+   "status": "covered",
+   "it": "CONTROL-F4A647BDBCBF CONTROL-A5995E2E9EB8 with no cards, the empty Cards panel offers Add Card, which opens the card form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41D556BE1FAD",
+   "status": "covered",
+   "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DC32E9E209B4",
+   "status": "covered",
+   "it": "CONTROL-DC32E9E209B4 CONTROL-43CF758A5DD0 on the Passes tab, Add Pass opens its form and a pass's Remove deletes that pass and re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2EF1F8333BC9",
+   "status": "covered",
+   "it": "CONTROL-2EF1F8333BC9 with no passes, the empty Passes panel offers Add Pass, which opens the pass form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43CF758A5DD0",
+   "status": "covered",
+   "it": "CONTROL-DC32E9E209B4 CONTROL-43CF758A5DD0 on the Passes tab, Add Pass opens its form and a pass's Remove deletes that pass and re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0BD474B8E9A7",
+   "status": "covered",
+   "it": "CONTROL-0BD474B8E9A7 CONTROL-D526D00A6844 on the Rewards tab, Add Program opens its form and a program's Remove deletes that program and re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-569A5D53B041",
+   "status": "covered",
+   "it": "CONTROL-569A5D53B041 with no rewards, the empty Rewards panel offers Add Program, which opens the reward form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D526D00A6844",
+   "status": "covered",
+   "it": "CONTROL-0BD474B8E9A7 CONTROL-D526D00A6844 on the Rewards tab, Add Program opens its form and a program's Remove deletes that program and re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9C5E055D1111",
+   "status": "covered",
+   "it": "CONTROL-9C5E055D1111 typing in the transactions search narrows the list by name, merchant or category, and says when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BB9B1984E56E",
+   "status": "covered",
+   "it": "CONTROL-BB9B1984E56E removing a transaction on the Transactions tab deletes that transaction and re-reads the transactions",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-688428BC46D9",
+   "status": "covered",
+   "it": "CONTROL-688428BC46D9 the Documents tab links to the family Files vault",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DF4CBA05D5F7",
+   "status": "covered",
+   "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1B51B4EFA328",
+   "status": "covered",
+   "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D628C8E76F20",
+   "status": "covered",
+   "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-455A08423305",
+   "status": "covered",
+   "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E5F4FF20E435",
+   "status": "covered",
+   "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-23D29AF9093E",
+   "status": "covered",
+   "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4AF7433E3049",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C07D7652350",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C648DC21D044",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BB29EC191489",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C0825CA644D",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F74B3B2A15C",
+   "status": "covered",
+   "it": "CONTROL-32D5F131E22B CONTROL-4F74B3B2A15C removing an account asks first, deletes that account, says Removed and re-reads the accounts",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF9C1EF51DC2",
+   "status": "covered",
+   "it": "CONTROL-6AC24381C5C7 CONTROL-41D556BE1FAD CONTROL-EF9C1EF51DC2 on the Cards tab, Add Card opens its form and a card's Remove deletes that card and re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-94B33F373B1B",
+   "status": "covered",
+   "it": "CONTROL-EC02B5D3D0DD CONTROL-94B33F373B1B removing a recent transaction deletes that transaction and re-reads the transactions",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC3ADD3BE3D1",
+   "status": "covered",
+   "it": "CONTROL-1B51B4EFA328 CONTROL-455A08423305 CONTROL-23D29AF9093E CONTROL-EC3ADD3BE3D1 each rail card's View All opens its tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-910E374D760E",
+   "status": "covered",
+   "it": "CONTROL-C4F954944FD3 CONTROL-DF4CBA05D5F7 CONTROL-910E374D760E Send Money and Security Settings are named links to their pages",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0409E1FA615",
+   "status": "covered",
+   "it": "CONTROL-D628C8E76F20 CONTROL-E5F4FF20E435 CONTROL-E0409E1FA615 the rail's Add Card and Add Pass open the card and pass forms",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5995E2E9EB8",
+   "status": "covered",
+   "it": "CONTROL-F4A647BDBCBF CONTROL-A5995E2E9EB8 with no cards, the empty Cards panel offers Add Card, which opens the card form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0B4ADF1FA477",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-834769F6542D",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": "form submitted through its onSubmit with the typed values"
+  },
+  {
+   "id": "CONTROL-51275A60CDB8",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-65CAFA4DF0E1",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22CBF446EADA",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-59AD439CB2BB",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9C016D4C4A32",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C3E853C44B6F",
+   "status": "covered",
+   "it": "CONTROL-4AF7433E3049 CONTROL-0B4ADF1FA477 CONTROL-834769F6542D CONTROL-51275A60CDB8 CONTROL-65CAFA4DF0E1 CONTROL-22CBF446EADA CONTROL-59AD439CB2BB CONTROL-9C016D4C4A32 CONTROL-C3E853C44B6F the Add Account form saves what was typed, says Added to wallet, closes and shows the new account",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-09D6EC94B867",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B50C244EBB0D",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": "form submitted through its onSubmit with the typed values"
+  },
+  {
+   "id": "CONTROL-37E2A8FA2B95",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6A8365B77641",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B2D475ACE7F1",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6B214FD0C0EF",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-988C8FEBB11A",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-82709555AEA6",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A72DE6DAC3AA",
+   "status": "covered",
+   "it": "CONTROL-1C07D7652350 CONTROL-09D6EC94B867 CONTROL-B50C244EBB0D CONTROL-37E2A8FA2B95 CONTROL-6A8365B77641 CONTROL-B2D475ACE7F1 CONTROL-6B214FD0C0EF CONTROL-988C8FEBB11A CONTROL-82709555AEA6 CONTROL-A72DE6DAC3AA the Add Card form saves the card with its brand, type, last four, available and limit, then re-reads the cards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-732D43A550B7",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DCB8F5FA8D71",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": "form submitted through its onSubmit with the typed values"
+  },
+  {
+   "id": "CONTROL-7D45524C3179",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5548D4AD0BCA",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9EF01B10AD6C",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2802FEE3F4C1",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B80BAD129B33",
+   "status": "covered",
+   "it": "CONTROL-C648DC21D044 CONTROL-732D43A550B7 CONTROL-DCB8F5FA8D71 CONTROL-7D45524C3179 CONTROL-5548D4AD0BCA CONTROL-9EF01B10AD6C CONTROL-2802FEE3F4C1 CONTROL-B80BAD129B33 the Add Pass form saves the pass with its kind, status and detail, then re-reads the passes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A3CF8ED6D97",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D45A96104A5C",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": "form submitted through its onSubmit with the typed values"
+  },
+  {
+   "id": "CONTROL-C22B56539250",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3B1D99C81DF2",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A149BDF2FC85",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF1BA69E7A8E",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E91A134690C2",
+   "status": "covered",
+   "it": "CONTROL-BB29EC191489 CONTROL-3A3CF8ED6D97 CONTROL-D45A96104A5C CONTROL-C22B56539250 CONTROL-3B1D99C81DF2 CONTROL-A149BDF2FC85 CONTROL-EF1BA69E7A8E CONTROL-E91A134690C2 the Add Reward Program form saves the program with its kind, balance and value, then re-reads the rewards",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4C0BEB84190B",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2897FBC34B1F",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": "form submitted through its onSubmit with the typed values"
+  },
+  {
+   "id": "CONTROL-5ADFBABC091C",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-03ED03B32AF1",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-378601726985",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D6085EC45D70",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D562502D97A",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F2584CE49F14",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0E053B839EEA",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-45FC166FB8F5",
+   "status": "covered",
+   "it": "CONTROL-1C0825CA644D CONTROL-4C0BEB84190B CONTROL-2897FBC34B1F CONTROL-5ADFBABC091C CONTROL-03ED03B32AF1 CONTROL-378601726985 CONTROL-D6085EC45D70 CONTROL-4D562502D97A CONTROL-F2584CE49F14 CONTROL-0E053B839EEA CONTROL-45FC166FB8F5 the Add Transaction form needs a description and an amount, offers the family's accounts, and saves the transaction",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7DEA6D5CB939",
+   "status": "covered",
+   "it": "CONTROL-7DEA6D5CB939 Cancel closes the add form without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8615A073C76B",
+   "status": "covered",
+   "it": "CONTROL-8615A073C76B the Add button is the form's submit, shows it is saving while the save runs, and a refused save keeps the form open and says why",
+   "note": "submit button: disabled/loading state asserted; submission driven via form onSubmit"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A teen or child is offered household-account and transaction controls that the server always refuses",
+   "evidence": "components/wallet/wallet-hub.tsx:186-192, 251-254, 275, 310: the Add to Wallet menu ('Account', 'Transaction'), the accounts panel Add / empty-state Add Account, and Remove on the viewer's own transactions render for every role, but app/(app)/wallet/hub-actions.ts addAccountAction/addTransactionAction (lines 82,166) and deleteWalletRowAction for financial_accounts/transactions (line 197) return 'Only a parent or another adult can change the household accounts.' for a non-manager. The component already knows the role (seesAll = readsHouseholdMoney(role), line 67) but does not gate these controls on it."
+  },
+  {
+   "summary": "An add or remove whose server action throws is lost: no message, and the add form stays stuck saving",
+   "evidence": "components/wallet/wallet-hub.tsx:505-513 useAddForm.submit does setSaving(true); await action(values); with no try/catch/finally, called as `void submit(v)` (lines 524,547,571,591,612). A rejected server action (network drop, server crash) leaves saving=true so the Add button stays loading/disabled, shows no error, and produces an unhandled rejection. del() (lines 142-152) has the same shape: a thrown deleteWalletRowAction shows nothing."
+  }
+ ]
+}

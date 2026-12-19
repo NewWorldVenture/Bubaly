@@ -1,0 +1,49 @@
+[
+ {
+  "file": "components/modules/billing-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9A89563084C4",
+    "file": "components/modules/billing-module.tsx",
+    "control": "button at line 141",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Toggle works, but the selected interval is shown by colour only: no aria-pressed (the sibling SelectedPlanReview toggle has it)."
+   },
+   {
+    "id": "CONTROL-DC8023D43954",
+    "file": "components/modules/billing-module.tsx",
+    "control": "button at line 142",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Same as Monthly: selected state not exposed (no aria-pressed)."
+   },
+   {
+    "id": "CONTROL-18BC73BEC7D7",
+    "file": "components/modules/billing-module.tsx",
+    "control": "Button at line 351",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Submits correctly; but a rejected createTransactionAction is not caught: saving stays true and no error toast is shown."
+   },
+   {
+    "id": "CONTROL-65B8F3104283",
+    "file": "components/modules/billing-module.tsx",
+    "control": "Button at line 397",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Submits correctly; but a rejected setBudgetAction is not caught: saving stays true and no error toast is shown."
+   },
+   {
+    "id": "CONTROL-4DABC031AB39",
+    "file": "components/modules/billing-module.tsx",
+    "control": "Button at line 505",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Submits correctly; but a rejected createSavingsGoalAction is not caught: saving stays true and no error toast is shown."
+   },
+   {
+    "id": "CONTROL-6DCA69D7CDB2",
+    "file": "components/modules/billing-module.tsx",
+    "control": "Button at line 1196",
+    "test": "tests/the-finances-page-tracks-the-familys-money-and-lets-a-parent-manage-the-plan.test.ts",
+    "defect": "Opens the form, but its label is the hard-coded English \"Add\" rather than a catalogue string."
+   }
+  ]
+ }
+]

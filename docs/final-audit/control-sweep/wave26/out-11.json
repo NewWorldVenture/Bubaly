@@ -1,0 +1,32 @@
+{
+ "file": "components/i18n/language-picker.tsx",
+ "test": "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D2E3A2DF3EEF",
+   "status": "defect",
+   "it": "CONTROL-D2E3A2DF3EEF a language option saves that language, refreshes the page and closes the list",
+   "note": "Option buttons (current line 156) drive setLocale(code) + router.refresh and close the list; pending state, active-language no-op and refused-save retry are covered by sibling its. Defect: a save that fails (ok:false, or the server action throws) shows the visitor nothing, and a throw escapes as an unhandled rejection."
+  },
+  {
+   "id": "CONTROL-A95F42458C5F",
+   "status": "covered",
+   "it": "CONTROL-A95F42458C5F the Change language trigger is a named button that opens and closes the language list",
+   "note": "Trigger (current line 194): type=button, aria-label 'Change language', aria-expanded/aria-controls follow the list, click toggles the listbox open and closed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A language save that fails is silent: when setLocale returns {ok:false} or throws, the picker shows no message, the list just stays open, and a thrown error escapes as an unhandled promise rejection from `void choose(...)`.",
+   "evidence": "components/i18n/language-picker.tsx choose(): `try { const result = await setLocale(code); if (result.ok) {...} } finally { setPending(null); }` has no else branch and no catch; nothing in the render reads a failure."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A failed or thrown language save now shows a translated alert beside the list instead of failing silently (and no longer escapes as an unhandled rejection).",
+   "commit": "9e9a81f6450931a7152f9aacff34318239d73162"
+  }
+ ]
+}

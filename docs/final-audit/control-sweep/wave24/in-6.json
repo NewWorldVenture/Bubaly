@@ -1,0 +1,20 @@
+{
+ "file": "components/app/ai-orb.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FA80466161D6",
+   "desc": "button at line 57",
+   "then": "  return (\n    <>\n      <button\n        onClick={handleClick}\n        aria-label={t('aiOrb.askTheAiAssistant')}\n        aria-haspopup=\"dialog\""
+  },
+  {
+   "id": "CONTROL-544E73099B15",
+   "desc": "button at line 73",
+   "then": "      {open && (\n        <div className=\"fixed inset-0 z-50 lg:hidden\" role=\"dialog\" aria-modal=\"true\" aria-label={t('aiOrb.aiAssistant')}>\n          <button\n            aria-label={t('aiOrb.closeAssistant')}\n            className=\"absolute inset-0 bg-black/60 backdrop-blur-sm\"\n            onClick={() => setOpen(false)}"
+  },
+  {
+   "id": "CONTROL-329F0677061C",
+   "desc": "button at line 83",
+   "then": "          >\n            <div className=\"flex shrink-0 items-center justify-end p-2\">\n              <button\n                onClick={() => setOpen(false)}\n                aria-label={t('aiOrb.close')}\n                className=\"grid h-9 w-9 place-items-center rounded-full bg-elevated text-muted transition hover:text-fg\""
+  }
+ ]
+}

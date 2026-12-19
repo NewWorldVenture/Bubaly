@@ -1,0 +1,10 @@
+{
+ "file": "components/admin/ticket-status-control.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-7A611F3F27D7",
+   "desc": "select at line 33",
+   "then": "\n  return (\n    <select\n      value={value}\n      disabled={pending}\n      onChange={(e) => onChange(e.target.value as TicketStatus)}"
+  }
+ ]
+}

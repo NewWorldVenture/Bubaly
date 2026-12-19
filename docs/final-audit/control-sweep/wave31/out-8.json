@@ -1,0 +1,41 @@
+{
+ "file": "components/modules/experience-scorecard-module.tsx",
+ "test": "tests/the-experience-scorecard-grades-each-audited-surface-worst-first-and-retries-a-failed-read.test.ts",
+ "tests_passed": 17,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FA7CFA4A805F",
+   "status": "covered",
+   "it": "CONTROL-FA7CFA4A805F the error says the scorecard could not load and its Try again button re-reads the audits and shows the scorecard",
+   "note": "Now line 76, unchanged. Rendered with the REAL shared ErrorState (components/ui/states is not mocked). A faulted experience_audits read shows the translated could-not-load sentence (not the database message) with exactly one control, a type=button named Try again. Nothing is re-read until it is pressed; pressing it makes one more read with the component own fetcher (select *, eq family_id, gte audited_on one year back, order desc, limit 1000, asserted from the builder calls) and the screen becomes the scorecard with no error and no button left. Two more its drive the same button: a retry that fails again keeps the message and the button and the next retry works, and a family with no audits recovers to the empty state. Mutation-checked: dropping onRetry, or replacing it with a no-op, fails all three."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "With exactly one audited surface the Overall card reads \"1 surfaces · 0 below the bar\".",
+   "evidence": "components/modules/experience-scorecard-module.tsx line 111 prints {card.auditedSurfaces} followed by the fixed fragment t(\"experienceScorecard.surfaces\") = \"surfaces ·\". The catalogue has no singular form (de-DE \"Oberflächen ·\", fr-FR \"surfaces ·\"), so one surface is counted in the plural in every language. Not asserted in the first test commit; the fix commit adds the failing case."
+  },
+  {
+   "summary": "Hard-coded English on a translated page: the trend label \"new\", the word \"surface\"/\"surfaces\" in the below-the-bar callout, the six dimension names with their four-letter column heads, and the raw category value.",
+   "evidence": "Line 35 returns the literal \"new\"; line 135 builds surface{count === 1 ? \"\" : \"s\"} (one of the suffix ternaries tests/a-plural-is-not-a-suffix.test.ts counts) between a number and a translated sentence, so a German reader gets \"1 surface unter der Premium-Schwelle (Wert < 70).\"; lines 119, 136 and 150-151 print EXPERIENCE_DIMENSIONS[].label from lib/experience/scorecard.ts, which are English literals; line 161 prints experience_audits.category (\"module\" or \"journey\") as stored."
+  },
+  {
+   "summary": "Minor accessibility: each dimension column header is the first four letters of its English name (\"Empt\", \"Erro\", \"Tran\", \"Perf\", \"Acce\", \"Cons\") with the full name only in a title attribute, and the table has no caption or accessible name.",
+   "evidence": "Lines 149-153: <th title={label}>{label.slice(0, 4)}</th>; the table at line 143 has no caption, aria-label or aria-labelledby. The test tells the dimension columns apart by the full name in title and does not pin the four-letter heads or an accessible name for the table."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The Overall card counts one audited surface as \"1 surface\" (it read \"1 surfaces · …\"): the count is worded by new plural catalogue keys experienceScorecard.surfaceCount.one/.other in all 7 catalogues, replacing the fixed fragment experienceScorecard.surfaces. Failing-first cases: the English singular and the German singular.",
+   "commit": "0f23f2e9eb852b5221bf432047ccd2cbb8201d6d"
+  },
+  {
+   "summary": "The below-the-bar warning words its count from the same plural keys, so the English word \"surface(s)\" is gone from the translated sentence (German read \"2 surfaces unter der Premium-Schwelle\"). This is one part of the hard-coded-English defect; the trend label \"new\", the dimension names and the category value are still English and were left alone. Failing-first case: the German plural.",
+   "commit": "0f23f2e9eb852b5221bf432047ccd2cbb8201d6d"
+  }
+ ],
+ "notes": [
+  "tests/mobile-assistant-i18n.test.ts fails on this branch before and after these commits: base commit 07a796455 changed de-DE mobileAssistant.timedOut without regenerating mobile/src/lib/assistant-messages.json. Not touched here (outside the component and the catalogues)."
+ ]
+}

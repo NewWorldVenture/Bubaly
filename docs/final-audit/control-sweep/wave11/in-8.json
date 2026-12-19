@@ -1,0 +1,65 @@
+{
+ "file": "components/wallet/send-money-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AA4D2897AF3D",
+   "desc": "Link at line 77",
+   "then": "      {/* Header */}\n      <div className=\"flex items-center gap-3 px-4 py-4\">\n        <Link href=\"/wallet\" className=\"rounded-xl p-2 hover:bg-elevated transition\">\n          <ArrowLeft className=\"h-5 w-5\" />\n        </Link>\n        <h1 className=\"text-lg font-bold\">{t('sendMoney.sendMoney')}</h1>"
+  },
+  {
+   "id": "CONTROL-6AF2031D90B0",
+   "desc": "button at line 94",
+   "then": "            <div className=\"space-y-2\">\n              {wallets.map((c) => (\n                <button key={c.id} type=\"button\"\n                  onClick={() => { setFromChild(c); setStep('to'); }}\n                  className=\"flex w-full items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 text-left transition hover:border-brand/40 hover:bg-brand/5\">\n                  <Avatar name={c.name} color={c.color ?? undefined} size={44} className=\"rounded-full flex-shrink-0\" />"
+  },
+  {
+   "id": "CONTROL-87265832EBEA",
+   "desc": "button at line 114",
+   "then": "        <div className=\"space-y-3 px-4\">\n          <div className=\"flex items-center gap-2\">\n            <button type=\"button\" onClick={() => setStep('from')} className=\"text-sm text-brand-text hover:underline\">{t('sendMoney.back')}</button>\n            <p className=\"text-sm font-semibold text-muted\">{t('sendMoney.sendTo')}</p>\n          </div>\n          <div className=\"mb-2 flex items-center gap-3 rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5\">"
+  },
+  {
+   "id": "CONTROL-BF777A058287",
+   "desc": "button at line 126",
+   "then": "          <div className=\"space-y-2\">\n            {wallets.filter((c) => c.id !== fromChild.id).map((c) => (\n              <button key={c.id} type=\"button\"\n                onClick={() => { setToChild(c); setStep('amount'); }}\n                className=\"flex w-full items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 text-left transition hover:border-brand/40 hover:bg-brand/5\">\n                <Avatar name={c.name} color={c.color ?? undefined} size={44} className=\"rounded-full flex-shrink-0\" />"
+  },
+  {
+   "id": "CONTROL-B387F82E6F33",
+   "desc": "button at line 144",
+   "then": "      {step === 'amount' && fromChild && toChild && (\n        <div className=\"flex flex-col items-center px-4\">\n          <button type=\"button\" onClick={() => setStep('to')} className=\"mb-4 self-start text-sm text-brand-text hover:underline\">{t('sendMoney.back')}</button>\n\n          {/* Sender \u2192 recipient header */}\n          <div className=\"mb-6 flex items-center gap-3\">"
+  },
+  {
+   "id": "CONTROL-2020D6774266",
+   "desc": "button at line 172",
+   "then": "          <div className=\"mb-4 flex gap-2\">\n            {[5, 10, 20, 50].map((d) => (\n              <button key={d} type=\"button\"\n                onClick={() => setAmountDisplay(String(d))}\n                className=\"rounded-full border border-border px-3 py-1 text-sm font-semibold hover:border-brand hover:text-brand-text transition\">\n                ${d}"
+  },
+  {
+   "id": "CONTROL-774EF764C2DA",
+   "desc": "button at line 183",
+   "then": "          <div className=\"mb-4 grid w-full max-w-xs grid-cols-3 gap-2\">\n            {['1','2','3','4','5','6','7','8','9','.','0','del'].map((k) => (\n              <button key={k} type=\"button\" onClick={() => pressKey(k)}\n                className={cn('rounded-2xl border border-border py-4 text-xl font-bold transition active:scale-95',\n                  k === 'del' ? 'text-muted text-base hover:bg-elevated' : 'hover:bg-elevated hover:border-brand/30')}>\n                {k === 'del' ? '\u232b' : k}"
+  },
+  {
+   "id": "CONTROL-81FDF65F47C3",
+   "desc": "input at line 193",
+   "then": "          {/* Note */}\n          <div className=\"mb-4 w-full max-w-xs\">\n            <input\n              type=\"text\" placeholder={t('sendMoney.addANoteOptional')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={80}\n              className=\"h-10 w-full rounded-xl border border-border bg-bg px-3 text-sm focus-ring\"\n            />"
+  },
+  {
+   "id": "CONTROL-2F7D84F5B9E0",
+   "desc": "button at line 199",
+   "then": "          </div>\n\n          <button type=\"button\" onClick={() => setStep('confirm')}\n            disabled={!isValidAmount}\n            className=\"w-full max-w-xs rounded-2xl bg-brand py-3.5 text-base font-bold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50\">\n            {t('sendMoney.continue')}"
+  },
+  {
+   "id": "CONTROL-59718E16D462",
+   "desc": "button at line 213",
+   "then": "      {step === 'confirm' && fromChild && toChild && (\n        <div className=\"flex flex-col items-center px-4\">\n          <button type=\"button\" onClick={() => setStep('amount')} className=\"mb-6 self-start text-sm text-brand-text hover:underline\">{t('sendMoney.back')}</button>\n\n          <div className=\"mb-6 w-full rounded-2xl border border-border bg-surface/40 p-5\">\n            <p className=\"mb-4 text-center text-sm font-semibold text-muted\">{t('sendMoney.reviewTransfer')}</p>"
+  },
+  {
+   "id": "CONTROL-9CB75041D0EC",
+   "desc": "button at line 239",
+   "then": "          </div>\n\n          <button type=\"button\" onClick={send} disabled={sending}\n            className=\"w-full rounded-2xl bg-brand py-3.5 text-base font-bold text-white transition hover:bg-brand/90 disabled:opacity-60\">\n            {sending ? 'Sending\u2026' : `Send ${formatCents(amountCents)}`}\n          </button>"
+  },
+  {
+   "id": "CONTROL-22D8D0D4ED06",
+   "desc": "button at line 243",
+   "then": "            {sending ? 'Sending\u2026' : `Send ${formatCents(amountCents)}`}\n          </button>\n          <button type=\"button\" onClick={() => router.push('/wallet')}\n            className=\"mt-3 w-full rounded-2xl border border-border py-3 text-sm font-semibold transition hover:bg-elevated\">\n            {t('sendMoney.cancel')}\n          </button>"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/front-desk-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-942F1766944F",
+    "file": "components/modules/front-desk-module.tsx",
+    "control": "input at line 408",
+    "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+    "defect": "Filtering by caller, number and summary (case-insensitive) works and is asserted, but the input has no accessible name: no label, no aria-label, only a placeholder."
+   },
+   {
+    "id": "CONTROL-2C7CEB567A30",
+    "file": "components/modules/front-desk-module.tsx",
+    "control": "button at line 639",
+    "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+    "defect": "Save (args, toast, Added state), medium priority for a non-urgent call, pending state (all disabled, spinner) and refused save (error toast, same submission id on retry) all covered. Defect: the Added/busy state is keyed by item index only, so after adding a call's first item, opening another call shows ITS first item as Added and disabled. Also the reminder notes fall back to the English word 'caller' for a call with no name or number."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/goals-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-16CA0DC35458",
+    "file": "components/modules/goals-module.tsx",
+    "control": "Button at line 81",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+   },
+   {
+    "id": "CONTROL-7D9A05C92808",
+    "file": "components/modules/goals-module.tsx",
+    "control": "Button at line 86",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+   },
+   {
+    "id": "CONTROL-8CB56A7DB60F",
+    "file": "components/modules/goals-module.tsx",
+    "control": "div at line 134",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Click, Enter and Space open the edit form; Tab does not. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+   },
+   {
+    "id": "CONTROL-25847F5E69E6",
+    "file": "components/modules/goals-module.tsx",
+    "control": "button at line 146",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Deletes on one tap with no confirmation. Name, effect, pending state, failure and role gating are driven in the delete tests."
+   },
+   {
+    "id": "CONTROL-0592569B06C9",
+    "file": "components/modules/goals-module.tsx",
+    "control": "button at line 166",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Steps save and show progress; 100% completes; pending and failure driven. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+   },
+   {
+    "id": "CONTROL-1890F48C6F14",
+    "file": "components/modules/goals-module.tsx",
+    "control": "Input at line 231",
+    "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+    "defect": "Located by label, type=date, name=target_date, value saved. Defects: today's date is refused as past west of UTC (and the check uses the device's day, not the family's); the card shows the target day without its year."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/graph-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-23E65A6D3AC7",
+    "file": "components/modules/graph-module.tsx",
+    "control": "Input at line 371",
+    "test": "tests/the-knowledge-graph-screen-lists-entities-traces-paths-and-adds-entities-and-links.test.ts",
+    "defect": "Defect: a typed strength of 0 was saved as 0.8. Typed value and clamp are covered by this it; the zero case by the second it with this id (added with the fix)."
+   }
+  ]
+ }
+]

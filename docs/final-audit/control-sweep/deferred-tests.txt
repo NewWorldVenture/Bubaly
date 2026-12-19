@@ -1,0 +1,13 @@
+tests/the-command-bar-jumps-to-a-page-opens-a-record-captures-a-task-or-asks-bubaly.test.ts
+tests/the-family-record-buttons-delete-a-record-resolve-a-recommendation-and-approve-or-skip-an-automation-run.test.ts
+tests/the-guardian-number-form-assigns-changes-and-removes-a-members-guardian-phone-number.test.ts
+tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts
+tests/the-onboarding-wizard-walks-a-new-family-from-their-profile-to-a-finished-setup.test.ts
+tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts
+tests/the-selected-plan-review-lets-an-admin-pick-a-tier-and-billing-interval-and-confirm-it.test.ts
+tests/the-services-category-page-lists-a-categorys-features-locks-paid-ones-and-offers-the-upgrade.test.ts
+tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts
+tests/the-upgrade-modal-offers-a-family-admin-monthly-or-annual-checkout-for-a-locked-feature.test.ts
+tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts
+tests/the-ai-orb-opens-the-assistant-as-a-page-on-desktop-and-as-a-closable-sheet-on-mobile.test.ts
+tests/the-sidebar-lists-a-members-pinned-services-and-lets-them-pin-unpin-or-reset-them-from-all-services.test.ts

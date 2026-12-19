@@ -1,0 +1,52 @@
+{
+  "file": "components/modules/subscription-price-history-review.tsx",
+  "test": "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-DB2DB10557D8",
+      "status": "covered",
+      "it": "CONTROL-DB2DB10557D8 the Review recorded charges button reads this subscription's charges, shows the pending state, then the history, and refreshes",
+      "note": "Now line 64. Asserts aria-label, type=button, the fetch URL/credentials/cache/signal, disabled + 'Reading charges...' + status while pending, no second request, the history on screen, Refresh re-reads and the screen updates. Role gating and server-error/mismatch paths are asserted in two more its with the same id. The visible labels are hard-coded English and the aria-label does not follow them (see defects)."
+    },
+    {
+      "id": "CONTROL-486EFB2C29F4",
+      "status": "covered",
+      "it": "CONTROL-486EFB2C29F4 each charge group's summary names the group, its charge count and cadence, and a unique match starts expanded while ambiguous groups start collapsed",
+      "note": "Now line 79. Native <details>/<summary> with no handler; the DOM-less harness cannot toggle it, so the it asserts the summary is the details' first child (its toggle), its text, the focus outline, and the open state (open for a unique match, collapsed for ambiguous groups)."
+    },
+    {
+      "id": "CONTROL-71F658B1DDF4",
+      "status": "covered",
+      "it": "CONTROL-71F658B1DDF4 each charge's source link is named by its record and jumps to that charge's recorded source on the page",
+      "note": "Now line 93. In-page anchor; asserts its name and that its href fragment resolves to exactly one element on the page holding that charge's recorded source."
+    },
+    {
+      "id": "CONTROL-661B524714EC",
+      "status": "covered",
+      "it": "CONTROL-661B524714EC the Use amount button hands that exact recorded charge to the edit form, and only a unique complete match offers it",
+      "note": "Now line 95. Clicking calls onPrefill with that exact charge (two different charges checked); ambiguous groups offer none. A second it shows a press after a refresh started does not prefill from the stale answer."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A failed read whose body is not JSON (a 502/504 HTML page from the host) or a network failure shows the raw exception text (e.g. \"Unexpected token '<', \\\"<!DOCTYPE \\\"... is not valid JSON\" or \"Failed to fetch\") in the alert instead of the panel's retry message.",
+      "evidence": "components/modules/subscription-price-history-review.tsx load(): `await response.json()` throws before the !response.ok branch, and the catch shows `error.message` for any Error."
+    },
+    {
+      "summary": "Hard-coded English on the panel: the button's 'Review recorded charges' / 'Reading charges...' / 'Refresh recorded charges', 'Use USD x in Edit form' prefix, 'Account:', 'to', 'approximately', 'cadence unconfirmed', 'not assigned in source', 'unassigned', 'Excluded:', the truncation/bounded-review sentences, 'unchanged/higher/lower', the 'USD' amount format and the two fallback error messages.",
+      "evidence": "components/modules/subscription-price-history-review.tsx lines 13-14, 51, 54, 57, 65, 72-75, 79, 81, 94, 97."
+    },
+    {
+      "summary": "The Review button's accessible name is fixed at 'Review recorded charges for X' while its visible text changes to 'Reading charges...' and 'Refresh recorded charges', so the spoken name does not contain the visible label (WCAG 2.5.3) and the pending state is not in the name.",
+      "evidence": "components/modules/subscription-price-history-review.tsx line 64-65: aria-label={t('subscriptions.reviewChargesFor', ...)} with changing children."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A recorded-charge review that fails with a non-JSON body (host error page) or a network failure now shows the panel's retry message instead of the raw parser/browser exception text; test 'CONTROL-DB2DB10557D8 the Review button shows the retry message, not a parser or network exception, when the read fails without a JSON answer' fails before and passes after (8/8 in UTC, LA, Tokyo).",
+      "commit": "8b77a0093"
+    }
+  ]
+}

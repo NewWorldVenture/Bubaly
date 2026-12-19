@@ -1,0 +1,75 @@
+[
+ {
+  "component": "components/admin/filter-bar.tsx",
+  "test": "tests/the-admin-filter-bar-sends-its-search-and-filters-as-get-query-params-to-the-admin-list-page.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-154DF233E929",
+    "it": "CONTROL-154DF233E929 the filter form is a GET form to the list page that carries the search and every filter in the URL",
+    "note": "FilterForm (line 21): asserts action, method GET, no client onSubmit, children inside, and the exact navigation URL built from its named fields."
+   },
+   {
+    "id": "CONTROL-CA6512639DCE",
+    "it": "CONTROL-CA6512639DCE the hidden inputs keep the page context (the tab) in the URL and drop context keys that have no value",
+    "note": "Hidden inputs (line 23): non-default tab=admins kept, undefined/empty keys dropped, none without hidden prop."
+   },
+   {
+    "id": "CONTROL-180F242F6EAD",
+    "it": "CONTROL-180F242F6EAD picking a role in the named select submits the form at once with that role in the URL",
+    "note": "FilterSelect (line 37): aria-label, name, defaultValue, options; onChange calls form.requestSubmit once; null form does not throw."
+   },
+   {
+    "id": "CONTROL-0AFE564C8530",
+    "it": "CONTROL-0AFE564C8530 the search label wraps its input, so clicking anywhere in the box focuses the field, and its icon is decorative",
+    "note": "Label (line 57) implicitly wraps the q input; holds no text (Search icon decorative)."
+   },
+   {
+    "id": "CONTROL-B18BE34573D4",
+    "it": "CONTROL-B18BE34573D4 typing a search and pressing Enter sends it as q, with the filters kept",
+    "note": "Input (line 59): name q, defaultValue, placeholder; it is the form's only text field so Enter implicitly submits (no submit button exists); typed non-default value reaches the URL. Accessible name comes from the placeholder only (label has no text) - acceptable accname fallback, not recorded as a defect. The file docstring claims auto-submit on typing-pause, which the code does not do; Enter submits, so not recorded as a defect."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/outcomes-launcher.tsx",
+  "test": "tests/the-outcomes-launcher-picks-a-goal-shows-its-steps-and-hands-it-to-bubaly.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E46F924F030B",
+    "it": "CONTROL-E46F924F030B an outcome card selects that outcome: it becomes the pressed card and its plan replaces the last one",
+    "note": "Clicks Feed the Family then Plan a Trip; asserts aria-pressed moves, h2 and step links change. Minor a11y: the urgency badge number is part of the card's name with no words (e.g. '...thinking.1')."
+   },
+   {
+    "id": "CONTROL-36D3914DED29",
+    "it": "CONTROL-36D3914DED29 Follow the run links to the run the server started for that outcome",
+    "note": "href derived from runId (encoded) and from the server's redirect."
+   },
+   {
+    "id": "CONTROL-1983DDFA4711",
+    "it": "CONTROL-1983DDFA4711 Answer the question links to the run that is parked on the clarifying question it shows",
+    "note": "Question text and generic fallback both shown with the run link."
+   },
+   {
+    "id": "CONTROL-05923044C676",
+    "it": "CONTROL-05923044C676 each step of the selected plan is a link to its module, named by its label, badge and detail",
+    "note": "Step labels/details/taglines are hard-coded English in lib/outcomes/launcher.ts (not recorded as a defect)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/independence-module.tsx",
+  "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B580CE079A61",
+    "it": "CONTROL-B580CE079A61 the kid switcher shows the tapped child's level, ladder and suggestions",
+    "note": "Kid switcher (now line 92). Tapping Ada moves the selected style, swaps the age header, in-progress list, achieved list and makes Start target Ada's member id. Minor a11y: the selected chip has no aria-pressed/aria-current, only a colour change."
+   },
+   {
+    "id": "CONTROL-DEA100F1E1DC",
+    "it": "CONTROL-DEA100F1E1DC Show all unfolds every suggestion and Show fewer folds back to six",
+    "note": "Toggle (now line 195): 6 -> 32 Start buttons and label 'Show all 32' -> 'Show fewer', and back."
+   }
+  ]
+ }
+]

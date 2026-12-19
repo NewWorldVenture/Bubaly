@@ -1,0 +1,146 @@
+{
+ "file": "components/modules/paperwork-module.tsx",
+ "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+ "tests_passed": 31,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-24B0649E4A04",
+   "status": "defect",
+   "it": "CONTROL-24B0649E4A04 \"Add paperwork\" opens the capture panel and the paste form, and as \"Close\" puts them away",
+   "note": "Toggle is driven open and shut. Defects: it was offered to a view-only guest (fixed, see the guest it); its two labels are hard-coded English (not fixed); no aria-expanded (minor, not fixed)."
+  },
+  {
+   "id": "CONTROL-CEE70B9AF7CA",
+   "status": "covered",
+   "it": "CONTROL-CEE70B9AF7CA a captured file is uploaded with who it is from, and the inbox comes back to Needs action and re-reads",
+   "note": "Real DocumentCapture; only the upload fetch is mocked. A failing capture has its own it."
+  },
+  {
+   "id": "CONTROL-8C49CB5B7108",
+   "status": "covered",
+   "it": "CONTROL-8C49CB5B7108 \"Import linked document\" is a link to the link-capture page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-51AD11069174",
+   "status": "defect",
+   "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+   "note": "onDone closes the form and returns focus (covered). Defect: pasted while another chip was open, the form closed onto a list the new letter was not in (fixed; it 'a letter pasted while another chip is open is shown: the inbox comes back to Needs action')."
+  },
+  {
+   "id": "CONTROL-93D4549D53FA",
+   "status": "covered",
+   "it": "CONTROL-93D4549D53FA each status chip lists only the paperwork in that status, and an empty status says so",
+   "note": "Selected chip is shown by colour only (no aria-pressed): minor a11y, recorded, not fixed."
+  },
+  {
+   "id": "CONTROL-5DA20C91336C",
+   "status": "not_exercisable",
+   "it": "CONTROL-5DA20C91336C a partly captured letter warns, offers its excerpt behind \"View captured excerpt\", and offers no action or reply",
+   "note": "Native <details>/<summary> with no handler; no DOM in this suite to toggle it. Its structure, label and excerpt are asserted."
+  },
+  {
+   "id": "CONTROL-5FDBA326D012",
+   "status": "covered",
+   "it": "CONTROL-5FDBA326D012 \"Add to calendar\" and \"Remind me\" each send their own action of the slip, and the line then reads On calendar or Reminder set",
+   "note": "Also pending/disabled and refused/thrown/step-up its. Button and stamp labels are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-C237036DF7EA",
+   "status": "defect",
+   "it": "CONTROL-C237036DF7EA \"Draft reply with AI\" asks once for that slip, shows the draft, and then hides and shows it without asking again",
+   "note": "Defect: a draft call that throws left the button reading Drafting…, disabled, with nothing said (fixed; it 'a draft that fails outright is said, and the button comes back instead of reading \"Drafting…\" for good'). Labels hard-coded English (not fixed)."
+  },
+  {
+   "id": "CONTROL-19AA12358CF9",
+   "status": "covered",
+   "it": "CONTROL-19AA12358CF9 \"Copy reply\" puts the open draft on the clipboard and says Copied, or says it could not",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F42E5CD9655",
+   "status": "covered",
+   "it": "CONTROL-1F42E5CD9655 \"Mark done\" sends that slip as done, and it leaves Needs action for Done",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8A0377F468AE",
+   "status": "covered",
+   "it": "CONTROL-8A0377F468AE \"Archive\" sends that slip as archived, and it moves under Archived with its actions put away",
+   "note": "Reversible by Reopen, so no confirmation is expected."
+  },
+  {
+   "id": "CONTROL-AD6900CC3321",
+   "status": "covered",
+   "it": "CONTROL-AD6900CC3321 \"Reopen\" sends an archived notice back to Needs action",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DEFAF64551BC",
+   "status": "covered",
+   "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+   "note": "Now an onSubmit form, not action=. Refused, step-up and thrown saves have their own its."
+  },
+  {
+   "id": "CONTROL-BD7C8A661887",
+   "status": "covered",
+   "it": "CONTROL-BD7C8A661887 the paste box is named by its label, \"Paste the paperwork text\"",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BB7C137075C1",
+   "status": "covered",
+   "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+   "note": "Located by tag inside the form with name asserted; value sent under the field's own name. Blank paste has its own it."
+  },
+  {
+   "id": "CONTROL-649557B55535",
+   "status": "covered",
+   "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+   "note": "Named only by its placeholder (no label): minor a11y, recorded, not fixed."
+  },
+  {
+   "id": "CONTROL-C945166AEBB3",
+   "status": "covered",
+   "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+   "note": "type=submit asserted; aria-disabled while pending and the double-submit guard in '\"Triage it\" goes aria-disabled, not disabled, while the save runs, and a second press sends nothing more'."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A reply draft whose call throws leaves the button reading \"Drafting…\" and disabled for good, with no message",
+   "evidence": "draftReply awaited draftPaperworkReplyAction bare inside startTransition; setBusyKey(null) came after the await with no try/finally, unlike materialize and setStatus in the same file."
+  },
+  {
+   "summary": "A letter pasted while the In progress, Done or Archived chip is open is saved but not shown: the form closes onto a list it is not in, with no confirmation",
+   "evidence": "Composer onDone only closed the form; DocumentCapture's onSaved beside it already did setFilter('needs_action')."
+  },
+  {
+   "summary": "A view-only guest is offered Add paperwork and every action, draft and status button, each of which the server refuses",
+   "evidence": "All four paperwork actions return actionRefusal.notAllowed for role guest; the module read no role."
+  },
+  {
+   "summary": "Hard-coded English in an otherwise translated screen (not fixed)",
+   "evidence": "'Close' / 'Add paperwork', 'Inbox zero 🎉 — …', 'Nothing here yet.', 'On calendar' / 'Reminder set', 'Add to calendar' / 'Remind me', 'Drafting…' / 'Hide AI reply' / 'View AI reply' / 'Draft reply with AI', and the textarea placeholder are literals; tests/e2e/form-error-semantics.spec.ts pins 'Add paperwork'."
+  },
+  {
+   "summary": "Minor accessibility gaps (not fixed)",
+   "evidence": "The composer toggle and the reply toggle carry no aria-expanded; the selected status chip has no aria-pressed (colour only); the sender input is named only by its placeholder."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A reply draft whose call throws leaves the button reading \"Drafting…\" and disabled for good, with no message",
+   "commit": "2b3667f5e"
+  },
+  {
+   "summary": "A letter pasted while the In progress, Done or Archived chip is open is saved but not shown: the form closes onto a list it is not in, with no confirmation",
+   "commit": "2b3667f5e"
+  },
+  {
+   "summary": "A view-only guest is offered Add paperwork and every action, draft and status button, each of which the server refuses",
+   "commit": "2b3667f5e"
+  }
+ ]
+}

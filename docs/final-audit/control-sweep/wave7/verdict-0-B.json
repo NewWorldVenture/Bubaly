@@ -1,0 +1,152 @@
+{
+ "CONTROL-0F792801D138": {
+  "verdict": "sound"
+ },
+ "CONTROL-FF906B7ACD79": {
+  "verdict": "sound"
+ },
+ "CONTROL-C3140095C35E": {
+  "verdict": "sound"
+ },
+ "CONTROL-0A38D7819F7F": {
+  "verdict": "sound"
+ },
+ "CONTROL-CF58AE03C918": {
+  "verdict": "sound"
+ },
+ "CONTROL-8887EE347EA8": {
+  "verdict": "sound"
+ },
+ "CONTROL-4DEC164382B4": {
+  "verdict": "sound"
+ },
+ "CONTROL-15EB70B496A2": {
+  "verdict": "sound"
+ },
+ "CONTROL-5093E9CAEEA7": {
+  "verdict": "sound",
+  "reason": "Modal is a stub, so Escape/X/backdrop are not exercised, but the component's own onClose closure is invoked and its effect asserted."
+ },
+ "CONTROL-3353DDB94E40": {
+  "verdict": "sound"
+ },
+ "CONTROL-5AD8271B973A": {
+  "verdict": "sound"
+ },
+ "CONTROL-5785BADD521A": {
+  "verdict": "sound"
+ },
+ "CONTROL-01958273FC01": {
+  "verdict": "sound"
+ },
+ "CONTROL-61316EFFBED3": {
+  "verdict": "sound"
+ },
+ "CONTROL-56B4427DF7DA": {
+  "verdict": "sound"
+ },
+ "CONTROL-48E58F90F194": {
+  "verdict": "sound"
+ },
+ "CONTROL-11FB7642D5D0": {
+  "verdict": "sound"
+ },
+ "CONTROL-D88E95069A65": {
+  "verdict": "sound"
+ },
+ "CONTROL-BA5FA88FE6BE": {
+  "verdict": "concern",
+  "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ "CONTROL-05E69D604F73": {
+  "verdict": "sound"
+ },
+ "CONTROL-2433998DFA57": {
+  "verdict": "sound"
+ },
+ "CONTROL-2CF408C50938": {
+  "verdict": "sound"
+ },
+ "CONTROL-6A998D870847": {
+  "verdict": "sound"
+ },
+ "CONTROL-443B9FBBEB17": {
+  "verdict": "sound"
+ },
+ "CONTROL-BF40E93AE3A3": {
+  "verdict": "sound"
+ },
+ "CONTROL-831E1154BFA8": {
+  "verdict": "sound",
+  "reason": "Modal is a stub; the component's own onClose closure is invoked and its effect asserted."
+ },
+ "CONTROL-F3BF684BE088": {
+  "verdict": "sound"
+ },
+ "CONTROL-B99D7DB8D901": {
+  "verdict": "sound"
+ },
+ "CONTROL-A43A58280DC1": {
+  "verdict": "sound"
+ },
+ "CONTROL-DDDDBE531F8F": {
+  "verdict": "sound"
+ },
+ "CONTROL-83AEF90AD38A": {
+  "verdict": "concern",
+  "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ "CONTROL-76384C3B52F6": {
+  "verdict": "sound"
+ },
+ "CONTROL-A0874146FF8A": {
+  "verdict": "sound",
+  "reason": "Modal is a stub; the component's own onClose closure is invoked and its effect asserted."
+ },
+ "CONTROL-2057AEC8AE27": {
+  "verdict": "sound"
+ },
+ "CONTROL-883BBE004297": {
+  "verdict": "concern",
+  "reason": "The `expect(cancel.props.type).toBe('button')` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so removing type=\"button\" from the component (making Cancel a submit in the real form) keeps this test green; only the close/saves-nothing half is really checked."
+ },
+ "CONTROL-434682849514": {
+  "verdict": "sound"
+ },
+ "CONTROL-5E8C63DE2516": {
+  "verdict": "sound"
+ },
+ "CONTROL-CC723825C084": {
+  "verdict": "sound"
+ },
+ "CONTROL-673DBC6DD2A5": {
+  "verdict": "sound"
+ },
+ "CONTROL-2467CF1824EC": {
+  "verdict": "sound"
+ },
+ "CONTROL-0A29A2AE57BD": {
+  "verdict": "sound"
+ },
+ "CONTROL-318B29851546": {
+  "verdict": "sound"
+ },
+ "CONTROL-9DE03851F864": {
+  "verdict": "sound"
+ },
+ "CONTROL-C15A5746B9CA": {
+  "verdict": "sound"
+ },
+ "CONTROL-141EE8076F9C": {
+  "verdict": "sound"
+ },
+ "CONTROL-F4204E2D4513": {
+  "verdict": "sound"
+ },
+ "CONTROL-401B81533DE2": {
+  "verdict": "sound"
+ },
+ "CONTROL-370244CE0CDA": {
+  "verdict": "sound"
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "file": "components/modules/watchlist-module.tsx",
+ "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+ "tests_passed": 52,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B0755E0FCC62",
+   "status": "covered",
+   "it": "CONTROL-B0755E0FCC62 a failed read shows the error with a retry that re-reads all three lists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-510B5F3C5985",
+   "status": "covered",
+   "it": "CONTROL-510B5F3C5985 Add title in the header opens an empty add dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-65527B477F38",
+   "status": "defect",
+   "it": "CONTROL-65527B477F38 a member chip takes that person off the couch and puts them back, and the picks follow the youngest",
+   "note": "The it drives the chip off and on with two members and asserts aria-pressed and the picks. Defect (not encoded): taking the LAST selected person off empties the audience, and the mount effect refills it with every member, so the chip springs back on along with everyone else."
+  },
+  {
+   "id": "CONTROL-7D4DD3573B40",
+   "status": "covered",
+   "it": "CONTROL-7D4DD3573B40 someone who left the household is shown as unavailable and can be removed from tonight",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-02AA00743607",
+   "status": "covered",
+   "it": "CONTROL-02AA00743607 a time preset sets how long the family has, and a longer title stops fitting",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3B5C5EC26CC8",
+   "status": "covered",
+   "it": "CONTROL-3B5C5EC26CC8 the Service select narrows the picks to one service",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C63ABD8A73A4",
+   "status": "covered",
+   "it": "CONTROL-C63ABD8A73A4 We watched it on a pick opens the movie-night dialog for that pick",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A15578934C21",
+   "status": "covered",
+   "it": "CONTROL-A15578934C21 each status tab shows the titles in that status",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7047AEBE024C",
+   "status": "covered",
+   "it": "CONTROL-7047AEBE024C the Kind select narrows the list to one kind",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0F1790C5CA76",
+   "status": "covered",
+   "it": "CONTROL-0F1790C5CA76 an empty watchlist offers Add the first title, which opens the add dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-95A6F9937AB8",
+   "status": "covered",
+   "it": "CONTROL-95A6F9937AB8 Love it casts the reader’s vote on that title, shows it, and takes it back on a second press",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F1DB8E25FCBD",
+   "status": "covered",
+   "it": "CONTROL-F1DB8E25FCBD Thumbs up changes the reader’s earlier vote to up, and a failed change is reported",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E25072E4F300",
+   "status": "covered",
+   "it": "CONTROL-E25072E4F300 Thumbs down votes a title down, replaces a vote the screen had not seen yet, and reports a refused change",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C772C8E46689",
+   "status": "covered",
+   "it": "CONTROL-C772C8E46689 the check on a row opens the movie-night dialog for that title, and a watched title has none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-27BB5005023E",
+   "status": "covered",
+   "it": "CONTROL-27BB5005023E the TV button starts a wanted title, says so, and reports a failed or refused start",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A0DE8C261ACB",
+   "status": "covered",
+   "it": "CONTROL-A0DE8C261ACB the pencil opens the edit dialog filled with that title",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EE165261C462",
+   "status": "covered",
+   "it": "CONTROL-EE165261C462 the bin removes that title once confirmed, and reports a failed or refused removal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D4F39F5B24A8",
+   "status": "covered",
+   "it": "CONTROL-D4F39F5B24A8 the bin on a movie night deletes that night once confirmed and takes it off the screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D4DBD5BF36F",
+   "status": "covered",
+   "it": "CONTROL-4D4DBD5BF36F a saved new title closes the dialog, says so, and joins the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F6EF2A337A37",
+   "status": "defect",
+   "it": "CONTROL-F6EF2A337A37 a logged movie night is saved, marks the title watched, closes, says so, and shows under recent nights",
+   "note": "The it drives a successful log (session row, title marked watched, dialog closed, toast, screen after the realtime event). Defects (not encoded): the two writes are not atomic, so a failed status update leaves the session saved with the dialog open and a retry inserts a second session; and departed members in the couch audience are saved into member_ids without a chip to remove them."
+  },
+  {
+   "id": "CONTROL-6EB1C140422D",
+   "status": "covered",
+   "it": "CONTROL-6EB1C140422D the dialog is named for what it does and its own close dismisses it without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7D882116552C",
+   "status": "covered",
+   "it": "CONTROL-7D882116552C submitting the form without a title is refused before anything is written",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1FA6A5E232CE",
+   "status": "covered",
+   "it": "CONTROL-1FA6A5E232CE the Title field names the title, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22E390953AFB",
+   "status": "covered",
+   "it": "CONTROL-22E390953AFB the Kind select saves the kind chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1D6281DFB563",
+   "status": "covered",
+   "it": "CONTROL-1D6281DFB563 the Year field saves the year as a number and shows it beside the title",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5F1E406CC3A",
+   "status": "covered",
+   "it": "CONTROL-A5F1E406CC3A the Runtime field saves the minutes as a number and shows them on the row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D7CBEBDE20B5",
+   "status": "covered",
+   "it": "CONTROL-D7CBEBDE20B5 the Age rating select saves the rating chosen and sets the minimum age from it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EA241F4A5D23",
+   "status": "covered",
+   "it": "CONTROL-EA241F4A5D23 the Min age override replaces the age the rating would give",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1362655D1E4F",
+   "status": "covered",
+   "it": "CONTROL-1362655D1E4F the Priority select saves the priority chosen, and a must-watch leads the picks",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66B59F4A9796",
+   "status": "covered",
+   "it": "CONTROL-66B59F4A9796 the Where select saves the service chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9CA42FFB5306",
+   "status": "covered",
+   "it": "CONTROL-9CA42FFB5306 the Status select saves the status chosen, and the title is filed under that tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E7A11285A35",
+   "status": "covered",
+   "it": "CONTROL-6E7A11285A35 the Genres field saves a tidy lower-case list from what was typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BC5E4E81D01F",
+   "status": "covered",
+   "it": "CONTROL-BC5E4E81D01F the Link field saves the address, trimmed, and shows it again on edit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C616071D115",
+   "status": "covered",
+   "it": "CONTROL-1C616071D115 the Notes field saves the note, trimmed, and shows it again on edit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-89208CCC0E7F",
+   "status": "covered",
+   "it": "CONTROL-89208CCC0E7F Cancel closes the title dialog without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C38B27A4DCF8",
+   "status": "covered",
+   "it": "CONTROL-C38B27A4DCF8 Add title is the form’s submit button, busy while the title is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-08D1044C6C81",
+   "status": "covered",
+   "it": "CONTROL-08D1044C6C81 the dialog is named for the title watched and its own close dismisses it without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43C8CEC244BB",
+   "status": "covered",
+   "it": "CONTROL-43C8CEC244BB submitting the form logs the night for the title the dialog was opened on",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-69B55889F777",
+   "status": "covered",
+   "it": "CONTROL-69B55889F777 the When field starts on the family’s today and saves the day chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F464B614B6EF",
+   "status": "covered",
+   "it": "CONTROL-F464B614B6EF the Family rating select saves the stars chosen, or none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-75278AEEB06A",
+   "status": "covered",
+   "it": "CONTROL-75278AEEB06A a Who watched chip takes a member out of the night and puts them back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7AB036D8F8F",
+   "status": "covered",
+   "it": "CONTROL-E7AB036D8F8F the Notes field saves the note about the night, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-29D77FC816EA",
+   "status": "covered",
+   "it": "CONTROL-29D77FC816EA Cancel closes the movie-night dialog without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3FBDC61D567D",
+   "status": "covered",
+   "it": "CONTROL-3FBDC61D567D Log movie night is the form’s submit button, busy while the night is being saved",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deselecting the last person on tonight's couch re-selects every member",
+   "evidence": "components/modules/watchlist-module.tsx line 58: useEffect(() => { if (audience.length === 0 && members.length) setAudience(members.map((m) => m.id)); }, [members, audience.length]). It is meant to seed the audience when members load, but it also fires whenever the user empties it. Probe with Ada and Ben: click Ada off, click Ben off -> both chips are aria-pressed=true again and no role=status blocker shows. The picker's 'Select who is watching before getting recommendations.' state (lib/watchlist/picker.ts getAudienceEligibility) is unreachable while the family has members. Low severity."
+  },
+  {
+   "summary": "A movie night whose title could not be marked watched is logged anyway, and trying again logs it twice",
+   "evidence": "WatchedForm.onSubmit (lines 383-399) inserts into watch_sessions, then updates watchlist_titles.status; if the update errors or matches no row it toasts and returns, leaving the dialog open with the session already saved. Probe: with the watchlist_titles update failing, submit twice -> watch_sessions holds 2 rows, title still 'want', two error toasts, dialog still open. The user is told it went wrong, so they retry, and each retry adds another night (inflating 'watched this month' and the average rating). Nothing on the screen says the night was in fact logged."
+  },
+  {
+   "summary": "A member who left the household is silently saved into a movie night's member_ids with no chip to remove them",
+   "evidence": "WatchedForm seeds who from defaultAudience={audience} (line 289, 380) but renders chips only for current members (line 410). An id in the audience that is no longer in members (the main screen shows it as 'Unavailable participant N') has no chip in the dialog and is written to watch_sessions.member_ids. Probe: audience [member-1, member-2, member-9] with member-9 gone -> dialog chips are only Ada and Ben, saved member_ids = ['member-1','member-2','member-9'], and the recent-nights row reads 'Ada, Ben, Someone'. Low severity."
+  }
+ ]
+}

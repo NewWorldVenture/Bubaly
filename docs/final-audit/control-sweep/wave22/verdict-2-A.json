@@ -1,0 +1,11 @@
+{
+  "CONTROL-DC7BB45BD812": {"verdict": "sound", "reason": "Clicks the real aria-hidden scrim's own closeOffer handler and asserts the dialog is gone, dialog behaviour and scroll lock go inactive, and no conversion is tracked, which fails if the handler is removed."},
+  "CONTROL-DA4FE7535EC0": {"verdict": "sound", "reason": "Drives the real mouseout exit and asserts aria-modal, aria-labelledby matching the h2 id, body text, exactly one keepalive impression, the seen marker, and no second impression on a repeat exit."},
+  "CONTROL-56ACF45AF388": {"verdict": "sound", "reason": "Finds the close button inside the dialog by its translated aria-label 'Close', clicks its real handler, and asserts the offer is removed with only the impression tracked."},
+  "CONTROL-80486B058F29": {"verdict": "sound", "reason": "Asserts the link's href is the offer's cta_href and that clicking it posts a keepalive conversion for the offer id, with a second test covering the translated fallback label."},
+  "CONTROL-3A173916550F": {"verdict": "concern", "reason": "The test asserts as correct that a button showing 'Look at our money' has the accessible name 'AI finance insight', which locks in a WCAG 2.5.3 label-in-name mismatch (aria-label always meta.label) instead of flagging it."},
+  "CONTROL-7410A6BA6156": {"verdict": "sound", "reason": "Calls the component's own Modal onClose after a real answer, asserts the dialog is gone and that reopening shows no previous answer, and a companion test proves a late reply does not land."},
+  "CONTROL-5F2CD79E7A14": {"verdict": "sound", "reason": "Finds the textarea inside the 'Focus (optional)' label, types an untrimmed value through its onChange, and asserts the POST body carries the trimmed question, with a blank-input case that omits it."},
+  "CONTROL-D64A096A1720": {"verdict": "sound", "reason": "Renders two real cards with both events, overlap, location, assignees and quick-fix text, then resolves one through Apply and dismisses the other, asserting each card leaves and the all-handled state appears."},
+  "CONTROL-55FDEFF95C64": {"verdict": "sound", "reason": "Clicks the Dismiss button scoped to one card and asserts only that card leaves while the other stays, with no reschedule action or fetch made."}
+}

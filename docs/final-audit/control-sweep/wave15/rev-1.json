@@ -1,0 +1,120 @@
+[
+ {
+  "component": "components/auth/kid-login-form.tsx",
+  "test": "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FE8754BB2A3F",
+    "it": "CONTROL-FE8754BB2A3F submitting the form signs the child in with the normalised username and PIN and goes home",
+    "note": "form now has method=post; submit sends normalised username + PIN to childSignInAction, exchanges tokens, pushes /home and refreshes"
+   },
+   {
+    "id": "CONTROL-3EC0584FBC22",
+    "it": "CONTROL-3EC0584FBC22 CONTROL-9A68A4B158A1 the Username field is labelled, takes what the child types and sends it",
+    "note": "label now carries htmlFor=kid-login-username matching the wrapped input id"
+   },
+   {
+    "id": "CONTROL-9A68A4B158A1",
+    "it": "CONTROL-3EC0584FBC22 CONTROL-9A68A4B158A1 the Username field is labelled, takes what the child types and sends it",
+    "note": "located via its label, name=username; typed 'Leo_99' submitted as 'leo_99'"
+   },
+   {
+    "id": "CONTROL-D9CDEDCFC232",
+    "it": "CONTROL-D9CDEDCFC232 CONTROL-9AEAEC38420B the 4-digit PIN field is labelled, numeric, masked, keeps only four digits and sends them",
+    "note": "label htmlFor=kid-login-pin"
+   },
+   {
+    "id": "CONTROL-9AEAEC38420B",
+    "it": "CONTROL-D9CDEDCFC232 CONTROL-9AEAEC38420B the 4-digit PIN field is labelled, numeric, masked, keeps only four digits and sends them",
+    "note": "name=pin; '9a8-76 5' normalised to '9876' and submitted"
+   },
+   {
+    "id": "CONTROL-5D018402685E",
+    "it": "CONTROL-5D018402685E the Show PIN button reveals the PIN and Hide PIN masks it again, in the reader's language",
+    "note": "aria-label now translated (kidLogin.showPin/hidePin); toggles input type password/text"
+   },
+   {
+    "id": "CONTROL-1EDC198FFBCD",
+    "it": "CONTROL-1EDC198FFBCD the Sign in button is the form's submit, waits for a full username and PIN, and is busy while signing in",
+    "note": "type=submit; disabled until username>=3 and 4-digit PIN; spinner + disabled fields while pending; double submit ignored"
+   },
+   {
+    "id": "CONTROL-7946F49E959D",
+    "it": "CONTROL-7946F49E959D the Sign in here link takes a grown-up to /login and retires a sign-in in flight",
+    "note": "Link replaced by plain <a href=/login onClick=retire>; clicking during a pending sign-in stops it adopting a session or navigating"
+   }
+  ]
+ },
+ {
+  "component": "components/concierge/needs-attention.tsx",
+  "test": "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-57400A8246EC",
+    "it": "CONTROL-57400A8246EC the header See all link opens the full, uncapped list, and is absent where no full list is named",
+    "note": "Now line 101. Asserts name 'See all', href /dashboard/needs-you (route exists), placement in the header, and absence without seeAllHref."
+   },
+   {
+    "id": "CONTROL-7BB66E55FA48",
+    "it": "CONTROL-7BB66E55FA48 a money approval a manager can decide: its title links to the wallet page, beside Approve / Decline that act on that request",
+    "note": "Now line 159. Asserts href /wallet/cards, accessible name (title + subtitle), no button nested in the link, sibling Approve acts on the raw approval id."
+   },
+   {
+    "id": "CONTROL-7B8A7C88CAF5",
+    "it": "CONTROL-7B8A7C88CAF5 a recommendation a manager can decide: its title links to where it was suggested, with the first line of its reasoning, beside Accept / Dismiss",
+    "note": "Now line 167. Asserts cta_href, name uses first body line only, no nested button, Accept sends the raw id."
+   },
+   {
+    "id": "CONTROL-58CE4059C47E",
+    "it": "CONTROL-58CE4059C47E a memory Bubaly inferred: its title links to the suggestion in the playbook, beside Confirm / Dismiss",
+    "note": "Now line 175. Asserts href /dashboard/playbook#suggestion-<id>, name, Confirm calls the action with the raw id and the row then shows 'Saved to family memory'."
+   },
+   {
+    "id": "CONTROL-B4F59D050D61",
+    "it": "CONTROL-B4F59D050D61 a message waiting for an answer: its title links to the message in the Contact Center, beside Reply (same place) and Archive",
+    "note": "Now line 183. Asserts href to the Contact Center message anchor, name, Reply link shares the href, Archive calls the action with the raw id and the row shows 'Archived'."
+   },
+   {
+    "id": "CONTROL-259265B0ED71",
+    "it": "CONTROL-259265B0ED71 an item with nothing to decide in place is one whole-card link named by its title, subtitle and call to action",
+    "note": "Now line 190. Asserts renewal card href and full accessible name incl. CTA 'Renew', 44px target, and that a non-deciding viewer gets one CTA card per item with no buttons."
+   },
+   {
+    "id": "CONTROL-BAEAAEFFD3A1",
+    "it": "CONTROL-BAEAAEFFD3A1 the +N more line links to the full list when one is named, says the count right, and is plain text where there is none",
+    "note": "Now line 202. Asserts plural and singular names, href, footer placement, absent at more=0, plain text without seeAllHref."
+   }
+  ]
+ },
+ {
+  "component": "components/app/trial-paywall-gate.tsx",
+  "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A49F8298AE93",
+    "it": "CONTROL-A49F8298AE93 Choose on Family Basic starts the Basic annual checkout, shows it is starting, and sends the browser to Stripe",
+    "note": "Family Basic PlanRow (now line 153, translated name/tagline, perYear price). Click posts {plan:'basic_annual'} to /api/billing/checkout; busy state on screen; browser sent to the returned URL."
+   },
+   {
+    "id": "CONTROL-5FB5C7F37995",
+    "it": "CONTROL-5FB5C7F37995 Choose on Family+ starts the Plus annual checkout, and a refused checkout says why and lets the family try again",
+    "note": "Family+ PlanRow (now line 158). Click posts {plan:'plus_annual'}; server error and network failure toasts; button re-enabled."
+   },
+   {
+    "id": "CONTROL-04B9A4E4899E",
+    "it": "CONTROL-04B9A4E4899E the See all plans link goes to the public pricing page",
+    "note": "Link at line 167, href /pricing (marketing route exists)."
+   },
+   {
+    "id": "CONTROL-792941B051B1",
+    "it": "CONTROL-792941B051B1 the log-out form posts to the sign-out route and, once the browser session is cleared, goes to the login page",
+    "note": "The inline <form action=/auth/signout> is now the shared SignOutForm (line 169), rendered real; submit clears the browser session and router.replace('/login')."
+   },
+   {
+    "id": "CONTROL-414472FBC2DB",
+    "it": "CONTROL-414472FBC2DB the Log out button is the form's submit, named Log out, and is disabled while signing out",
+    "note": "Line 170, type=submit inside the sign-out form, disabled while signingOut."
+   }
+  ]
+ }
+]

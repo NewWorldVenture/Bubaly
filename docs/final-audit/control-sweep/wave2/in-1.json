@@ -1,0 +1,275 @@
+{
+ "file": "components/modules/relationship-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E5BF794958A0",
+   "desc": "Button at line 310",
+   "then": "        action={\n          <div className=\"flex items-center gap-2\">\n            <Button variant=\"outline\" onClick={openProfile} className=\"gap-1.5\"><SlidersHorizontal className=\"h-4 w-4\" /> {t('relationship.preferences')}</Button>\n            <Button onClick={() => runAi()} disabled={aiLoading} className=\"gap-1.5\">\n              {aiLoading ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Wand2 className=\"h-4 w-4\" />} {t('relationship.aiSuggestions')}\n            </Button>"
+  },
+  {
+   "id": "CONTROL-932D2D2815DF",
+   "desc": "Button at line 311",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <Button variant=\"outline\" onClick={openProfile} className=\"gap-1.5\"><SlidersHorizontal className=\"h-4 w-4\" /> {t('relationship.preferences')}</Button>\n            <Button onClick={() => runAi()} disabled={aiLoading} className=\"gap-1.5\">\n              {aiLoading ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Wand2 className=\"h-4 w-4\" />} {t('relationship.aiSuggestions')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-50FEB9216576",
+   "desc": "summary at line 340",
+   "then": "              {digest.giftHistory.records.length > 0 && (\n                <details className=\"mt-2 text-xs text-muted\">\n                  <summary className=\"cursor-pointer text-brand-text\">{t('relationship.viewRecordedOutcomes')}</summary>\n                  <ul className=\"mt-2 max-h-64 space-y-2 overflow-y-auto\">\n                    {digest.giftHistory.records.map((record) => (\n                      <li key={record.id}>"
+  },
+  {
+   "id": "CONTROL-F8CDFBBEB332",
+   "desc": "button at line 364",
+   "then": "                    {idea.reason && <p className=\"mt-0.5 text-xs text-muted\">{idea.reason}</p>}\n                  </div>\n                  <button onClick={() => saveAiGift(idea)} className=\"shrink-0 rounded-lg bg-brand/10 px-2.5 py-1.5 text-xs font-semibold text-brand-text hover:bg-brand/20\" aria-label={t('relationship.saveGiftIdea')}>\n                    <Plus className=\"h-3.5 w-3.5\" />\n                  </button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-3166E0721659",
+   "desc": "Button at line 379",
+   "then": "          <h2 className=\"text-sm font-semibold uppercase tracking-wide text-muted\">{t('relationship.upcoming')}</h2>\n          <div className=\"flex flex-wrap gap-1.5\">\n            <Button size=\"sm\" variant=\"outline\" onClick={() => openNewDate('date_night')} className=\"gap-1\"><Wine className=\"h-3.5 w-3.5\" /> {t('relationship.dateNight')}</Button>\n            <Button size=\"sm\" onClick={() => openNewDate('anniversary')} className=\"gap-1\"><Plus className=\"h-3.5 w-3.5\" /> {t('relationship.addDate')}</Button>\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-08D9E9B16F9A",
+   "desc": "Button at line 380",
+   "then": "          <div className=\"flex flex-wrap gap-1.5\">\n            <Button size=\"sm\" variant=\"outline\" onClick={() => openNewDate('date_night')} className=\"gap-1\"><Wine className=\"h-3.5 w-3.5\" /> {t('relationship.dateNight')}</Button>\n            <Button size=\"sm\" onClick={() => openNewDate('anniversary')} className=\"gap-1\"><Plus className=\"h-3.5 w-3.5\" /> {t('relationship.addDate')}</Button>\n          </div>\n        </div>\n        {upcoming.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-D8CE663304C8",
+   "desc": "Button at line 386",
+   "then": "          <EmptyState icon={Heart} title={t('relationship.noDatesYet')}\n            description={t('relationshipModule.addYourAnniversaryYourPartner')}\n            action={<Button onClick={() => openNewDate('anniversary')} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('relationship.addYourFirstDate')}</Button>} />\n        ) : (\n          <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3\">\n            {upcoming.map((u) => {"
+  },
+  {
+   "id": "CONTROL-2A31F5BAE647",
+   "desc": "button at line 402",
+   "then": "                    </span>\n                    <div className=\"flex items-center gap-1\">\n                      <button onClick={() => toggleCalendar(raw)} aria-label={raw.calendar_event_id ? 'Remove from calendar' : 'Add to calendar'}\n                        className={cn('rounded p-1 hover:bg-elevated', raw.calendar_event_id ? 'text-emerald-300' : 'text-muted hover:text-fg')}>\n                        {raw.calendar_event_id ? <CalendarCheck className=\"h-3.5 w-3.5\" /> : <CalendarPlus className=\"h-3.5 w-3.5\" />}\n                      </button>"
+  },
+  {
+   "id": "CONTROL-87A1304C1C65",
+   "desc": "button at line 406",
+   "then": "                        {raw.calendar_event_id ? <CalendarCheck className=\"h-3.5 w-3.5\" /> : <CalendarPlus className=\"h-3.5 w-3.5\" />}\n                      </button>\n                      <button onClick={() => openEditDate(raw)} aria-label={t('relationship.edit')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => removeDate(raw)} aria-label={t('relationship.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-32B388119576",
+   "desc": "button at line 407",
+   "then": "                      </button>\n                      <button onClick={() => openEditDate(raw)} aria-label={t('relationship.edit')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                      <button onClick={() => removeDate(raw)} aria-label={t('relationship.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                  </div>\n                  <p className=\"mt-2 font-semibold\">{u.title}</p>"
+  },
+  {
+   "id": "CONTROL-D43825A918BE",
+   "desc": "Button at line 431",
+   "then": "          <div className=\"flex flex-wrap gap-1.5\">\n            {profile?.partner_member_id && wishSuggestions.length > 0 && (\n              <Button size=\"sm\" variant=\"outline\" onClick={() => setWishModal(true)} className=\"gap-1\"><Gift className=\"h-3.5 w-3.5\" /> {t('relationship.fromWishlist')}</Button>\n            )}\n            <Button size=\"sm\" onClick={openNewGift} className=\"gap-1\"><Plus className=\"h-3.5 w-3.5\" /> {t('relationship.addIdea')}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-A6BC93D33532",
+   "desc": "Button at line 433",
+   "then": "              <Button size=\"sm\" variant=\"outline\" onClick={() => setWishModal(true)} className=\"gap-1\"><Gift className=\"h-3.5 w-3.5\" /> {t('relationship.fromWishlist')}</Button>\n            )}\n            <Button size=\"sm\" onClick={openNewGift} className=\"gap-1\"><Plus className=\"h-3.5 w-3.5\" /> {t('relationship.addIdea')}</Button>\n          </div>\n        </div>\n        {(gifts ?? []).length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-31848134482B",
+   "desc": "Button at line 439",
+   "then": "          <EmptyState icon={Gift} title={t('relationship.noGiftIdeasYet')}\n            description={`Jot down ideas as you spot them${profile?.partner_member_id ? `, pull from ${partnerName}\u2019s wishlist,` : ''} or let AI suggest a few.`}\n            action={<Button onClick={openNewGift} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('relationship.addAGiftIdea')}</Button>} />\n        ) : (\n          <>\n            {/* Shopping summary + status filter */}"
+  },
+  {
+   "id": "CONTROL-6828B9E3AD3F",
+   "desc": "button at line 451",
+   "then": "              <div className=\"flex flex-wrap gap-1 sm:ml-auto\">\n                {(['all', ...GIFT_STATUS.map((s) => s.value)] as const).map((f) => (\n                  <button key={f} onClick={() => setGiftFilter(f)}\n                    className={cn('rounded-full border px-2.5 py-1 text-xs font-medium transition',\n                      giftFilter === f ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:text-fg')}>\n                    {f === 'all' ? 'All' : GIFT_STATUS.find((s) => s.value === f)?.label}"
+  },
+  {
+   "id": "CONTROL-516ED2240B27",
+   "desc": "button at line 470",
+   "then": "                    {g.source === 'ai' && <span className=\"rounded bg-brand/10 px-1.5 py-0.5 text-[10px] text-brand-text\">AI</span>}\n                    {g.source === 'wishlist' && <span className=\"rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300\">{t('relationship.wishlist')}</span>}\n                    <button onClick={() => openEditGift(g)} aria-label={t('relationship.edit')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeGift(g)} aria-label={t('relationship.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-719F631CC6BD",
+   "desc": "button at line 471",
+   "then": "                    {g.source === 'wishlist' && <span className=\"rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300\">{t('relationship.wishlist')}</span>}\n                    <button onClick={() => openEditGift(g)} aria-label={t('relationship.edit')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeGift(g)} aria-label={t('relationship.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                </div>\n                <p className=\"mt-2 font-semibold\">{g.title}</p>"
+  },
+  {
+   "id": "CONTROL-F40BA04ED950",
+   "desc": "a at line 479",
+   "then": "                <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted\">\n                  {g.price_cents != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{dollars(g.price_cents)?.replace('$', '')}</span>}\n                  {g.url && <a href={g.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" /> {t('relationship.view')}</a>}\n                </div>\n                <div className=\"mt-3 flex items-center gap-2 border-t border-border pt-3\">\n                  {g.status === 'purchased' || g.status === 'given'"
+  },
+  {
+   "id": "CONTROL-A315E81EF4C9",
+   "desc": "ExternalLink at line 479",
+   "then": "                <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted\">\n                  {g.price_cents != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{dollars(g.price_cents)?.replace('$', '')}</span>}\n                  {g.url && <a href={g.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" /> {t('relationship.view')}</a>}\n                </div>\n                <div className=\"mt-3 flex items-center gap-2 border-t border-border pt-3\">\n                  {g.status === 'purchased' || g.status === 'given'"
+  },
+  {
+   "id": "CONTROL-9116FA59F1A3",
+   "desc": "Select at line 485",
+   "then": "                    ? <span className=\"inline-flex items-center gap-1 text-xs font-medium text-emerald-300\"><Check className=\"h-3.5 w-3.5\" />{GIFT_STATUS.find((s) => s.value === g.status)?.label}</span>\n                    : <ShoppingBag className=\"h-3.5 w-3.5 text-muted\" />}\n                  <Select aria-label={t('relationship.giftStatus')} value={g.status} onChange={(e) => setGiftStatus(g, e.target.value as RelationshipGiftStatus)} className=\"ml-auto h-7 w-auto text-xs\">\n                    {GIFT_STATUS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}\n                  </Select>\n                </div>"
+  },
+  {
+   "id": "CONTROL-974244544C37",
+   "desc": "Modal at line 498",
+   "then": "\n      {/* Date modal */}\n      <Modal open={dateModal} onClose={() => setDateModal(false)} title={dateForm.id ? 'Edit date' : 'Add a date'}>\n        <form onSubmit={saveDate} className=\"space-y-4\">\n          <Field label={t('relationship.type')}>\n            {(id) => ("
+  },
+  {
+   "id": "CONTROL-4F31443D234A",
+   "desc": "form at line 499",
+   "then": "      {/* Date modal */}\n      <Modal open={dateModal} onClose={() => setDateModal(false)} title={dateForm.id ? 'Edit date' : 'Add a date'}>\n        <form onSubmit={saveDate} className=\"space-y-4\">\n          <Field label={t('relationship.type')}>\n            {(id) => (\n              <Select id={id} value={dateForm.kind} onChange={(e) => {"
+  },
+  {
+   "id": "CONTROL-8F2FDF2CF2BA",
+   "desc": "Select at line 502",
+   "then": "          <Field label={t('relationship.type')}>\n            {(id) => (\n              <Select id={id} value={dateForm.kind} onChange={(e) => {\n                const kind = e.target.value as RelationshipDateKind;\n                setDateForm((f) => ({ ...f, kind, recursAnnually: RECURRING_KINDS.includes(kind) }));\n              }}>"
+  },
+  {
+   "id": "CONTROL-D14190EE4116",
+   "desc": "Input at line 511",
+   "then": "          </Field>\n          <Field label={t('relationship.title')} required>\n            {(id) => <Input id={id} value={dateForm.title} onChange={(e) => setDateForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('relationship.eGOurAnniversary')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.date')} required>"
+  },
+  {
+   "id": "CONTROL-EC32E69105A9",
+   "desc": "Input at line 515",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.date')} required>\n              {(id) => <Input id={id} type=\"date\" value={dateForm.eventDate} onChange={(e) => setDateForm((f) => ({ ...f, eventDate: e.target.value }))} />}\n            </Field>\n            <Field label={t('relationship.remindMeDaysBefore')}>\n              {(id) => <Input id={id} type=\"number\" min={0} max={365} value={dateForm.reminderDaysBefore} onChange={(e) => setDateForm((f) => ({ ...f, reminderDaysBefore: e.target.value }))} />}"
+  },
+  {
+   "id": "CONTROL-EC5F848A2855",
+   "desc": "Input at line 518",
+   "then": "            </Field>\n            <Field label={t('relationship.remindMeDaysBefore')}>\n              {(id) => <Input id={id} type=\"number\" min={0} max={365} value={dateForm.reminderDaysBefore} onChange={(e) => setDateForm((f) => ({ ...f, reminderDaysBefore: e.target.value }))} />}\n            </Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\">"
+  },
+  {
+   "id": "CONTROL-57141E1394E8",
+   "desc": "label at line 521",
+   "then": "            </Field>\n          </div>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={dateForm.recursAnnually} onChange={(e) => setDateForm((f) => ({ ...f, recursAnnually: e.target.checked }))} className=\"h-4 w-4 rounded border-border\" />\n            {t('relationship.repeatsEveryYear')}\n          </label>"
+  },
+  {
+   "id": "CONTROL-0C7719F6FF25",
+   "desc": "input at line 522",
+   "then": "          </div>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={dateForm.recursAnnually} onChange={(e) => setDateForm((f) => ({ ...f, recursAnnually: e.target.checked }))} className=\"h-4 w-4 rounded border-border\" />\n            {t('relationship.repeatsEveryYear')}\n          </label>\n          {dateForm.kind === 'date_night' && ("
+  },
+  {
+   "id": "CONTROL-E9BD7DDD690F",
+   "desc": "Input at line 527",
+   "then": "          {dateForm.kind === 'date_night' && (\n            <Field label={t('relationship.where')}>\n              {(id) => <Input id={id} value={dateForm.location} onChange={(e) => setDateForm((f) => ({ ...f, location: e.target.value }))} placeholder={t('relationship.restaurantMovie')} />}\n            </Field>\n          )}\n          <Field label={t('relationship.whoItsAboutOptional')}>"
+  },
+  {
+   "id": "CONTROL-36A5734039E3",
+   "desc": "Select at line 532",
+   "then": "          <Field label={t('relationship.whoItsAboutOptional')}>\n            {(id) => (\n              <Select id={id} value={dateForm.memberId} onChange={(e) => setDateForm((f) => ({ ...f, memberId: e.target.value }))}>\n                <option value=\"\">\u2014</option>\n                {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n              </Select>"
+  },
+  {
+   "id": "CONTROL-891E9F464511",
+   "desc": "Textarea at line 539",
+   "then": "          </Field>\n          <Field label={t('relationship.notes')}>\n            {(id) => <Textarea id={id} value={dateForm.notes} onChange={(e) => setDateForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('relationship.ideasReservationsAnythingToRemember')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setDateModal(false)}>{t('relationship.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-358677E0D370",
+   "desc": "Button at line 542",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setDateModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : dateForm.id ? 'Save changes' : 'Add date'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-B685DEE28665",
+   "desc": "Button at line 543",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setDateModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : dateForm.id ? 'Save changes' : 'Add date'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-DF8FCA4B690E",
+   "desc": "Modal at line 549",
+   "then": "\n      {/* Gift modal */}\n      <Modal open={giftModal} onClose={() => setGiftModal(false)} title={giftForm.id ? 'Edit gift idea' : 'Add a gift idea'}>\n        <form onSubmit={saveGift} className=\"space-y-4\">\n          <Field label={t('relationship.gift')} required>\n            {(id) => <Input id={id} value={giftForm.title} onChange={(e) => setGiftForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('relationship.eGWeekendCabinGetaway')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-33F631C8A240",
+   "desc": "form at line 550",
+   "then": "      {/* Gift modal */}\n      <Modal open={giftModal} onClose={() => setGiftModal(false)} title={giftForm.id ? 'Edit gift idea' : 'Add a gift idea'}>\n        <form onSubmit={saveGift} className=\"space-y-4\">\n          <Field label={t('relationship.gift')} required>\n            {(id) => <Input id={id} value={giftForm.title} onChange={(e) => setGiftForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('relationship.eGWeekendCabinGetaway')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-7FBD3142B1AD",
+   "desc": "Input at line 552",
+   "then": "        <form onSubmit={saveGift} className=\"space-y-4\">\n          <Field label={t('relationship.gift')} required>\n            {(id) => <Input id={id} value={giftForm.title} onChange={(e) => setGiftForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('relationship.eGWeekendCabinGetaway')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.link')}>"
+  },
+  {
+   "id": "CONTROL-79FC25783765",
+   "desc": "Input at line 556",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.link')}>\n              {(id) => <Input id={id} type=\"url\" value={giftForm.url} onChange={(e) => setGiftForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"https://\u2026\" />}\n            </Field>\n            <Field label={t('relationship.approxPrice')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={giftForm.price} onChange={(e) => setGiftForm((f) => ({ ...f, price: e.target.value }))} placeholder=\"0.00\" />}"
+  },
+  {
+   "id": "CONTROL-4C62F1C902EB",
+   "desc": "Input at line 559",
+   "then": "            </Field>\n            <Field label={t('relationship.approxPrice')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={giftForm.price} onChange={(e) => setGiftForm((f) => ({ ...f, price: e.target.value }))} placeholder=\"0.00\" />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-18D494CE61C0",
+   "desc": "Input at line 564",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label=\"For\">\n              {(id) => <Input id={id} value={giftForm.forName} onChange={(e) => setGiftForm((f) => ({ ...f, forName: e.target.value }))} placeholder={t('relationship.partnersName')} />}\n            </Field>\n            <Field label={t('relationship.occasion')}>\n              {(id) => <Input id={id} value={giftForm.occasion} onChange={(e) => setGiftForm((f) => ({ ...f, occasion: e.target.value }))} placeholder={t('relationship.anniversaryBirthday')} />}"
+  },
+  {
+   "id": "CONTROL-0C938DEC75F3",
+   "desc": "Input at line 567",
+   "then": "            </Field>\n            <Field label={t('relationship.occasion')}>\n              {(id) => <Input id={id} value={giftForm.occasion} onChange={(e) => setGiftForm((f) => ({ ...f, occasion: e.target.value }))} placeholder={t('relationship.anniversaryBirthday')} />}\n            </Field>\n          </div>\n          <Field label={t('relationship.notes')}>"
+  },
+  {
+   "id": "CONTROL-16A321351D6E",
+   "desc": "Textarea at line 571",
+   "then": "          </div>\n          <Field label={t('relationship.notes')}>\n            {(id) => <Textarea id={id} value={giftForm.reason} onChange={(e) => setGiftForm((f) => ({ ...f, reason: e.target.value }))} placeholder={t('relationship.whyItsAGreatFit')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setGiftModal(false)}>{t('relationship.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-5A58A16322EE",
+   "desc": "Button at line 574",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setGiftModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : giftForm.id ? 'Save changes' : 'Save idea'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-AC003A8C0B5B",
+   "desc": "Button at line 575",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setGiftModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : giftForm.id ? 'Save changes' : 'Save idea'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-D90652B65F32",
+   "desc": "Modal at line 581",
+   "then": "\n      {/* Preferences modal */}\n      <Modal open={profileModal} onClose={() => setProfileModal(false)} title={t('relationship.partnerPreferences')}>\n        <form onSubmit={saveProfile} className=\"space-y-4\">\n          <p className=\"text-sm text-muted\">{t('relationship.theseHelpTheAiSuggestThoughtful')}</p>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D29D80AF27E1",
+   "desc": "form at line 582",
+   "then": "      {/* Preferences modal */}\n      <Modal open={profileModal} onClose={() => setProfileModal(false)} title={t('relationship.partnerPreferences')}>\n        <form onSubmit={saveProfile} className=\"space-y-4\">\n          <p className=\"text-sm text-muted\">{t('relationship.theseHelpTheAiSuggestThoughtful')}</p>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.partnersName')}>"
+  },
+  {
+   "id": "CONTROL-3B352524ACC2",
+   "desc": "Input at line 586",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('relationship.partnersName')}>\n              {(id) => <Input id={id} value={pForm.partnerName} onChange={(e) => setPForm((f) => ({ ...f, partnerName: e.target.value }))} placeholder={t('relationship.eGSam')} />}\n            </Field>\n            <Field label={t('relationship.linkToMember')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-66974F779A5F",
+   "desc": "Select at line 590",
+   "then": "            <Field label={t('relationship.linkToMember')}>\n              {(id) => (\n                <Select id={id} value={pForm.partnerMemberId} onChange={(e) => setPForm((f) => ({ ...f, partnerMemberId: e.target.value }))}>\n                  <option value=\"\">\u2014</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-A168AED83376",
+   "desc": "Input at line 598",
+   "then": "          </div>\n          <Field label={t('relationship.interestsCommaSeparated')}>\n            {(id) => <Input id={id} value={pForm.interests} onChange={(e) => setPForm((f) => ({ ...f, interests: e.target.value }))} placeholder={t('relationship.hikingCoffeeVinylRecords')} />}\n          </Field>\n          <Field label={t('relationship.loveLanguagesCommaSeparated')}>\n            {(id) => <Input id={id} value={pForm.loveLanguages} onChange={(e) => setPForm((f) => ({ ...f, loveLanguages: e.target.value }))} placeholder={t('relationship.qualityTimeGiftsActsOfService')} />}"
+  },
+  {
+   "id": "CONTROL-AC1D156B0A7B",
+   "desc": "Input at line 601",
+   "then": "          </Field>\n          <Field label={t('relationship.loveLanguagesCommaSeparated')}>\n            {(id) => <Input id={id} value={pForm.loveLanguages} onChange={(e) => setPForm((f) => ({ ...f, loveLanguages: e.target.value }))} placeholder={t('relationship.qualityTimeGiftsActsOfService')} />}\n          </Field>\n          <Field label={t('relationship.typicalGiftBudget')}>\n            {(id) => <Input id={id} type=\"number\" min={0} step=\"1\" value={pForm.budget} onChange={(e) => setPForm((f) => ({ ...f, budget: e.target.value }))} placeholder=\"100\" />}"
+  },
+  {
+   "id": "CONTROL-DEA6A8CE3B58",
+   "desc": "Input at line 604",
+   "then": "          </Field>\n          <Field label={t('relationship.typicalGiftBudget')}>\n            {(id) => <Input id={id} type=\"number\" min={0} step=\"1\" value={pForm.budget} onChange={(e) => setPForm((f) => ({ ...f, budget: e.target.value }))} placeholder=\"100\" />}\n          </Field>\n          <Field label={t('relationship.notes')}>\n            {(id) => <Textarea id={id} value={pForm.notes} onChange={(e) => setPForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('relationship.sizesAllergiesWhatToAvoid')} />}"
+  },
+  {
+   "id": "CONTROL-C8F78F6A4877",
+   "desc": "Textarea at line 607",
+   "then": "          </Field>\n          <Field label={t('relationship.notes')}>\n            {(id) => <Textarea id={id} value={pForm.notes} onChange={(e) => setPForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('relationship.sizesAllergiesWhatToAvoid')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setProfileModal(false)}>{t('relationship.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-98A926F4729D",
+   "desc": "Button at line 610",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setProfileModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : 'Save preferences'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-97AD0A2DE8F4",
+   "desc": "Button at line 611",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setProfileModal(false)}>{t('relationship.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : 'Save preferences'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-87B6EF294288",
+   "desc": "Modal at line 617",
+   "then": "\n      {/* From-wishlist modal */}\n      <Modal open={wishModal} onClose={() => setWishModal(false)} title={`Add from ${partnerName}\u2019s wishlist`}>\n        <div className=\"space-y-2\">\n          {wishSuggestions.length === 0\n            ? <p className=\"text-sm text-muted\">{t('relationship.noAvailableWishlistItemsToAdd')}</p>"
+  },
+  {
+   "id": "CONTROL-26C0EF50D3EF",
+   "desc": "Button at line 630",
+   "then": "                      <p className=\"text-xs text-muted\">{c.priceCents != null ? dollars(c.priceCents) : 'No price'} \u00b7 {c.priority} priority</p>\n                    </div>\n                    <Button size=\"sm\" variant={already ? 'outline' : 'primary'} disabled={already} onClick={() => addWishGift(w)} className=\"shrink-0 gap-1\">\n                      {already ? <><Check className=\"h-3.5 w-3.5\" /> {t('relationship.added')}</> : <><Plus className=\"h-3.5 w-3.5\" /> Add</>}\n                    </Button>\n                  </div>"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "component": "app/(app)/dashboard/recipes/discover/discover-client.tsx",
+  "test": "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-197B29594C26",
+    "it": "CONTROL-197B29594C26 the back arrow is a named link to the Recipes page",
+    "note": "Now line 64; aria-label t('dashboardFood.recipes') = Recipes, href /dashboard/recipes. The ArrowLeft icon inside is decorative."
+   },
+   {
+    "id": "CONTROL-678BCE2F302D",
+    "it": "CONTROL-678BCE2F302D submitting the search form lays out a card per recipe, says when nothing matched, ignores a blank query and reports a failed search",
+    "note": "Now line 71. Results, empty, partial, 502 and network-failure outcomes asserted on screen and toasts. Defect: a non-JSON answer toasts the raw JSON parser error (see defects)."
+   },
+   {
+    "id": "CONTROL-9C35AD363EEA",
+    "it": "CONTROL-9C35AD363EEA the search box takes what the member types and that text, trimmed and encoded, is what is searched",
+    "note": "Now line 74. Controlled input with no name attribute (state-driven, not FormData); located by its placeholder. Its only accessible name is the placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-BCB140F1826E",
+    "it": "CONTROL-BCB140F1826E the Search button submits the form and is disabled, reading Searching\u2026, while a search runs",
+    "note": "Now line 80; type=submit inside the form, disabled with Searching\u2026 during an in-flight fetch. Label text is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-8C827580F0BE",
+    "it": "CONTROL-8C827580F0BE Save to vault saves that recipe by provider and id, shows it Saved, and reports a refusal",
+    "note": "Now line 113. Action called with {provider, sourceRecipeId}; pending disables only that card; success/already toasts and Saved state; refusal toasted and button re-enabled. Defect: a thrown action leaves the button spinning with no message (see defects)."
+   }
+  ]
+ },
+ {
+  "component": "components/ui/input.tsx",
+  "test": "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8F2443973057",
+    "it": "CONTROL-8F2443973057 the text box shows what a user types under its label, forwards its ref and submits the typed name",
+    "note": "Input (line 9-14): real forwardRef render reached through its label's htmlFor; name, ref forwarding, merged classes, typed value shown and submitted."
+   },
+   {
+    "id": "CONTROL-57CD06D405FC",
+    "it": "CONTROL-57CD06D405FC the note box takes a several-line note and submits it",
+    "note": "Textarea (line 16-22): multi-line value shown and submitted."
+   },
+   {
+    "id": "CONTROL-4458A110602C",
+    "it": "CONTROL-4458A110602C the label names its control, marks it required for a screen reader and points it at the hint",
+    "note": "Field label (line 126) htmlFor matches the wired control id; asterisk aria-hidden, aria-required on control, hint described. Error path covered by 'CONTROL-4458A110602C a refused save shows its error under the label, in the reader language, and marks the control invalid'."
+   }
+  ]
+ },
+ {
+  "component": "components/app/app-not-found.tsx",
+  "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E691C671657B",
+    "it": "CONTROL-E691C671657B CONTROL-18BC3A8BCCE5 the Home control is one named outline link to the home page",
+    "note": "Outline ButtonLink named 'Home' to /home; app/(app)/home/page.tsx exists."
+   },
+   {
+    "id": "CONTROL-18BC3A8BCCE5",
+    "it": "CONTROL-E691C671657B CONTROL-18BC3A8BCCE5 the Home control is one named outline link to the home page",
+    "note": "The nested Button is merged into the Home ButtonLink; asserted no button inside and outline styling."
+   }
+  ]
+ }
+]

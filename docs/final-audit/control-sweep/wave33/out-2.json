@@ -1,0 +1,45 @@
+{
+ "file": "components/marketing/faq-accordion.tsx",
+ "test": "tests/the-faq-accordion-shows-one-answer-at-a-time-under-the-question-a-reader-pressed.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8A8543AB18D9",
+   "status": "defect",
+   "it": "CONTROL-8A8543AB18D9 pressing a question shows its answer under it and puts away the one that was open, and pressing the open question puts its answer away",
+   "note": "Maps to the question <button> at components/marketing/faq-accordion.tsx:17 (unchanged since 2026-09-12). The press itself works and is driven by the named it: from the first answer open, a press on the third question, then the second, then the second again (closes, nothing open), then again (reopens), then the first; after each press the test reads every button's aria-expanded and the answer text shown in each question's own card. Other its cover the accessible name (the question text, one native button per question, no other pressable element), the opening state, the chevron turning over on the open question only, and two lists on one page keeping separate state. Marked defect, not covered, because of what the button does to the answer when it closes it and what it fails to say about it: see defects."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A closed answer is not in the page at all, so the FAQPage structured data on 12 marketing routes names answers the page's HTML does not contain.",
+   "evidence": "components/marketing/faq-accordion.tsx:27-31 renders the answer only inside `{isOpen && (...)}`, and `open` starts at 0, so the server sends the first answer and no other. A real react-dom/server render of two lists (3 + 2 questions) contains 2 of the 5 answers. components/marketing/marketing-aeo-section.tsx:22-26 hands the same `items` to MarketingPageStructuredData, which emits FAQPage JSON-LD for every one of them; components/marketing/structured-data.tsx:106 states the rule as 'pass the same Q&A rendered on the page' and its header says the data is kept factual 'so we never risk a structured-data spam penalty'. MarketingAeoSection is rendered by 12 routes under app/(marketing) (/, /features, /pricing, /ai, /security, /contact, /mobile, /how-it-works, /family-display, /resources/benchmarks, /lp/[slug], /f/[id]); /security mounts a second list directly. The site's own /faq explorer was rebuilt for this reason ('Every answer is in the server-rendered HTML', components/marketing/faq-explorer.tsx:102, guarded by tests/marketing-faq-nav-and-tabs.test.ts 'server-renders every question as a native disclosure, answer included')."
+  },
+  {
+   "summary": "The question button says it expands something but not what: aria-expanded with no aria-controls, the answer has no id, role or name, and the questions are not headings (audit C2-B12, still open).",
+   "evidence": "components/marketing/faq-accordion.tsx:17-31: the <button> carries aria-expanded only; the answer <div> has no id, no role and no aria-labelledby, so it is loose text with no tie to its question; the question is a <span> inside the button with no heading around it, so a list of questions adds nothing to the page's heading outline. audit/claude-2.md C2-B12 recorded this as OPEN, verified in a browser. Minor accessibility on its own; recorded because it is the same answer element the first defect is about."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Every answer is now in the page markup; a closed one is `hidden` instead of left out, so the FAQPage structured data names nothing the page lacks. What a reader sees and presses is unchanged (one answer open at a time, the first on arrival). Limits kept as they were: a closed answer is still not reached by find-in-page and still needs script to open.",
+   "commit": "a6593abe59654bf3096cde41edf9faf2d9825c87"
+  },
+  {
+   "summary": "Each question button now names the answer it opens (aria-controls), the answer is a region named by its question, the ids are per list so the two lists on /security do not collide, and each question sits in an h3 under the section's h2 (audit C2-B12).",
+   "commit": "a6593abe59654bf3096cde41edf9faf2d9825c87"
+  }
+ ],
+ "notes": {
+  "commits": {
+   "test": "0e0b3cf64",
+   "fix": "a6593abe5"
+  },
+  "tests_at_test_commit": 6,
+  "fail_before_fix": "With the component at 0e0b3cf64 the four its added by the fix commit fail (4 failed, 6 passed); with the fix, 10 pass in UTC, America/Los_Angeles and Asia/Tokyo.",
+  "checks": "eslint clean on the test and the component; scoped tsc (scratch tsconfig outside the repo) exit 0; 331 guard test files that scan component sources or touch components/marketing pass (4557 tests), including a-control-revealed-on-hover-shows-on-focus-and-touch, mobile-numeric-inputmode, medications-fixture-module-graph and a-destructive-click-asks-first.",
+  "pre_existing_failure": "tests/mobile-assistant-i18n.test.ts > 'is reproducibly generated and mirrors all seven source catalogues including placeholders' fails on this branch in all three zones (scripts/generate-mobile-assistant-messages.mjs --check: 'Regenerate mobile assistant messages'). It reads only the i18n catalogues and the generated mobile file, neither of which either commit touches; the other 11 tests/*i18n* files pass.",
+  "not_changed": "No i18n text added (the component holds none). The button still has no explicit type; it is not inside a form on either mount. The chevron has no aria-hidden; inside a named button it adds nothing to the name, so it was left."
+ }
+}

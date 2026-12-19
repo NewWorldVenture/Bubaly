@@ -1,0 +1,100 @@
+{
+ "file": "components/meals/favorites-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F0F0B870B656",
+   "desc": "ErrorState at line 51",
+   "then": "  // A genuine read failure must surface + be retryable, not silently render as an\n  // empty favorites list. (Missing-table/offline are already degraded by the hook.)\n  if (error) return <ErrorState message={t('favoritesView.couldNotLoadFavoritesRefresh')} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-B309BF7F6244",
+   "desc": "Button at line 56",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('favorites.familyFavorites')} description={t('favoritesView.theMealsRecipesAndSpots')}\n        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('favorites.addFavorite')}</Button>} />\n\n      {/* Filter chips */}\n      <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-9BDFD9D90F4C",
+   "desc": "Chip at line 60",
+   "then": "      {/* Filter chips */}\n      <div className=\"flex flex-wrap gap-2\">\n        <Chip active={filter === 'all'} onClick={() => setFilter('all')}>{t('favorites.all')}{favorites.length})</Chip>\n        {KINDS.filter((k) => counts[k]).map((k) => (\n          <Chip key={k} active={filter === k} onClick={() => setFilter(k)}>{FAVORITE_KIND_META[k].emoji} {FAVORITE_KIND_META[k].label} ({counts[k]})</Chip>\n        ))}"
+  },
+  {
+   "id": "CONTROL-80927D316688",
+   "desc": "Chip at line 62",
+   "then": "        <Chip active={filter === 'all'} onClick={() => setFilter('all')}>{t('favorites.all')}{favorites.length})</Chip>\n        {KINDS.filter((k) => counts[k]).map((k) => (\n          <Chip key={k} active={filter === k} onClick={() => setFilter(k)}>{FAVORITE_KIND_META[k].emoji} {FAVORITE_KIND_META[k].label} ({counts[k]})</Chip>\n        ))}\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-CE966423DE47",
+   "desc": "Button at line 68",
+   "then": "      {loading ? <SkeletonList /> : favorites.length === 0 ? (\n        <EmptyState icon={Heart} title={t('favorites.noFavoritesYet')} description={t('favoritesView.saveTheRecipesRestaurantsAnd')}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('favorites.addFavorite')}</Button>} />\n      ) : (\n        <div className=\"grid gap-3 sm:grid-cols-2 lg:grid-cols-3\">\n          {filtered.map((f) => {"
+  },
+  {
+   "id": "CONTROL-5544EDB82105",
+   "desc": "button at line 83",
+   "then": "                    </div>\n                  </div>\n                  <button onClick={() => remove(f.id)} className=\"rounded-lg p-1 text-muted/40 opacity-0 transition hover:text-danger group-hover:opacity-100\" aria-label={t('favoritesView.remove')}><Trash2 className=\"h-4 w-4\" /></button>\n                </div>\n                {f.rating != null && (\n                  <div className=\"mt-2 flex gap-0.5\">"
+  },
+  {
+   "id": "CONTROL-DD25F9CC0041",
+   "desc": "a at line 91",
+   "then": "                )}\n                {f.notes && <p className=\"mt-2 text-sm text-muted\">{f.notes}</p>}\n                {f.ref_url && <a href={f.ref_url} target=\"_blank\" rel=\"noreferrer\" className=\"mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-text\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{t('favoritesView.open')}</a>}\n              </div>\n            );\n          })}"
+  },
+  {
+   "id": "CONTROL-2B23876C214E",
+   "desc": "ExternalLink at line 91",
+   "then": "                )}\n                {f.notes && <p className=\"mt-2 text-sm text-muted\">{f.notes}</p>}\n                {f.ref_url && <a href={f.ref_url} target=\"_blank\" rel=\"noreferrer\" className=\"mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-text\"><ExternalLink className=\"h-3.5 w-3.5\" />{' '}{t('favoritesView.open')}</a>}\n              </div>\n            );\n          })}"
+  },
+  {
+   "id": "CONTROL-748C7B9C2999",
+   "desc": "FavoriteModal at line 98",
+   "then": "      )}\n\n      {form && <FavoriteModal familyId={familyId} userId={userId} memberId={selfMember?.id ?? null} onClose={() => setForm(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-9CE6607F6C2E",
+   "desc": "button at line 105",
+   "then": "function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {\n  return (\n    <button onClick={onClick} className={cn('rounded-full px-3 py-1.5 text-xs font-semibold transition', active ? 'bg-brand/15 text-brand-text' : 'bg-surface/60 text-muted hover:bg-elevated hover:text-fg')}>{children}</button>\n  );\n}\n"
+  },
+  {
+   "id": "CONTROL-C49F1E85CCE2",
+   "desc": "Modal at line 131",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('favorites.addFavorite')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('favorites.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('favoritesView.grandmaSLasagna')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-E12155D54FEC",
+   "desc": "form at line 132",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('favorites.addFavorite')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('favorites.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('favoritesView.grandmaSLasagna')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('favorites.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{KINDS.map((k) => <option key={k} value={k}>{FAVORITE_KIND_META[k].label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-9675AA4F02D2",
+   "desc": "Input at line 133",
+   "then": "    <Modal open onClose={onClose} title={t('favorites.addFavorite')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('favorites.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('favoritesView.grandmaSLasagna')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('favorites.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{KINDS.map((k) => <option key={k} value={k}>{FAVORITE_KIND_META[k].label}</option>)}</Select>}</Field>\n          <Field label={t('favorites.rating')} hint={t('favoritesView.optional')}>{(id) => <Select id={id} value={v.rating} onChange={(e) => setV({ ...v, rating: e.target.value })}><option value=\"\">\u2014</option>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'\u2605'.repeat(n)}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-A17605EBE270",
+   "desc": "Select at line 135",
+   "then": "        <Field label={t('favorites.name')}>{(id) => <Input id={id} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder={t('favoritesView.grandmaSLasagna')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('favorites.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{KINDS.map((k) => <option key={k} value={k}>{FAVORITE_KIND_META[k].label}</option>)}</Select>}</Field>\n          <Field label={t('favorites.rating')} hint={t('favoritesView.optional')}>{(id) => <Select id={id} value={v.rating} onChange={(e) => setV({ ...v, rating: e.target.value })}><option value=\"\">\u2014</option>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'\u2605'.repeat(n)}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('favorites.link')} hint={t('favoritesView.optional')}>{(id) => <Input id={id} value={v.ref_url} onChange={(e) => setV({ ...v, ref_url: e.target.value })} placeholder=\"https://\u2026\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-32BA23AC0709",
+   "desc": "Select at line 136",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('favorites.kind')}>{(id) => <Select id={id} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{KINDS.map((k) => <option key={k} value={k}>{FAVORITE_KIND_META[k].label}</option>)}</Select>}</Field>\n          <Field label={t('favorites.rating')} hint={t('favoritesView.optional')}>{(id) => <Select id={id} value={v.rating} onChange={(e) => setV({ ...v, rating: e.target.value })}><option value=\"\">\u2014</option>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'\u2605'.repeat(n)}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('favorites.link')} hint={t('favoritesView.optional')}>{(id) => <Input id={id} value={v.ref_url} onChange={(e) => setV({ ...v, ref_url: e.target.value })} placeholder=\"https://\u2026\" />}</Field>\n        <Field label={t('favorites.notes')} hint={t('favoritesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('favoritesView.whyTheFamilyLovesIt')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5951D9643661",
+   "desc": "Input at line 138",
+   "then": "          <Field label={t('favorites.rating')} hint={t('favoritesView.optional')}>{(id) => <Select id={id} value={v.rating} onChange={(e) => setV({ ...v, rating: e.target.value })}><option value=\"\">\u2014</option>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'\u2605'.repeat(n)}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('favorites.link')} hint={t('favoritesView.optional')}>{(id) => <Input id={id} value={v.ref_url} onChange={(e) => setV({ ...v, ref_url: e.target.value })} placeholder=\"https://\u2026\" />}</Field>\n        <Field label={t('favorites.notes')} hint={t('favoritesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('favoritesView.whyTheFamilyLovesIt')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('favorites.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-0B9B5E927391",
+   "desc": "Textarea at line 139",
+   "then": "        </div>\n        <Field label={t('favorites.link')} hint={t('favoritesView.optional')}>{(id) => <Input id={id} value={v.ref_url} onChange={(e) => setV({ ...v, ref_url: e.target.value })} placeholder=\"https://\u2026\" />}</Field>\n        <Field label={t('favorites.notes')} hint={t('favoritesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('favoritesView.whyTheFamilyLovesIt')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('favorites.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim()}>Add</Button>"
+  },
+  {
+   "id": "CONTROL-5BB4BB6C3503",
+   "desc": "Button at line 141",
+   "then": "        <Field label={t('favorites.notes')} hint={t('favoritesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('favoritesView.whyTheFamilyLovesIt')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('favorites.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim()}>Add</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-6B7C78E27BB1",
+   "desc": "Button at line 142",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('favorites.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.name.trim()}>Add</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

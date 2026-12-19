@@ -1,0 +1,162 @@
+{
+ "CONTROL-991992B5352D": {
+  "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+  "status": "defect",
+  "note": "Speak/Stop themselves work (real speech hook over a fake SpeechRecognition). Dictated words were lost on save-while-listening and when the browser ended recognition by itself; fixed in the second commit with three failing-before tests."
+ },
+ "CONTROL-4D1762E4B356": {
+  "test": "tests/the-journal-keeps-a-members-private-dated-entries-with-a-mood-a-prompt-and-voice-capture.test.ts",
+  "status": "defect",
+  "note": "Behaviour is covered (type=submit, single, pending state). Its label is the hard-coded English 'Save' / 'Add Entry', so the test does not assert the label. Not fixed (pure hard-coded English)."
+ },
+ "CONTROL-5E60B618DC16": {
+  "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+  "status": "defect",
+  "note": "Driven: asks (native window.confirm, translated), decline leaves the row, yes deletes only that row, refused/no-row deletes show the error. DEFECT: after a successful delete the visit stays on screen (no refresh; health_visits is not a realtime table)."
+ },
+ "CONTROL-7570C3E085B5": {
+  "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+  "status": "defect",
+  "note": "Driven through the form onSubmit: preventDefault called, row inserted with family_id/created_by, toast, dialog closed; failure and blank-title paths in neighbouring its. DEFECT: the saved/edited visit does not appear on screen after the write."
+ },
+ "CONTROL-0E3B13079452": {
+  "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+  "status": "defect",
+  "note": "Form drives logInteractionAction with the real FormData and closes; refusal shown inline. Defect: an earlier failure's error stayed on screen after a later successful log. Fixed in second commit; regression it: 'CONTROL-0E3B13079452 a log that succeeds on the second try takes the first try\u2019s error off the screen'. The new timeline row arrives by the action's revalidatePath (server props), not client state."
+ },
+ "CONTROL-34366635601F": {
+  "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+  "status": "defect",
+  "note": "Defect: a title of only spaces passes `required`, the action returns without saving, and the composer closed as if saved. Fixed in second commit; regression it: 'CONTROL-34366635601F a title of only spaces is refused on the screen instead of closing the composer with nothing saved'. Minor a11y, not fixed: named by placeholder only."
+ },
+ "CONTROL-4E3492FFF496": {
+  "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+  "status": "defect",
+  "note": "Defect: a rejected draft request (offline/dropped) was uncaught in the transition, which sends the user to the route error page. Fixed in second commit; regression it: 'CONTROL-4E3492FFF496 a draft request that never reaches the server shows an error with Try again, not the route\u2019s error page'."
+ },
+ "CONTROL-D2A4A3539B47": {
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "status": "defect",
+  "note": "The picked member is saved, but the select also offers a blank option and inactive members: such an entry is saved and toasted 'Logged' yet no tab ever shows it, and after logging for another member the screen stays on the old tab. The it drives the select and asserts the save; it does not assert the blank option. Fixed in 227a6cb22; the it was renamed and strengthened there."
+ },
+ "CONTROL-1F48B5D4CD7A": {
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "status": "defect",
+  "note": "The day is saved, but the screen only ever lists the family's today: an entry logged for another day is announced as Logged and can never be seen, corrected or removed here. The it asserts the saved row only. Fixed in 227a6cb22; the it was renamed and strengthened there."
+ },
+ "CONTROL-735A5EBA2C16": {
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "status": "defect",
+  "note": "The value is saved and totalled correctly, but the label is the hard-coded English \"Fat\" (line 187) in every locale. The it finds the field by position, not by that label. Fixed in 227a6cb22; the it was renamed and strengthened there."
+ },
+ "CONTROL-7FA808F9DB49": {
+  "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+  "status": "defect",
+  "note": "type=submit, disabled and pending states are asserted and pass, but the button's name is the hard-coded English \"Log\" (line 192) in every locale. The it finds it as the form's only submit, not by that name. Fixed in 227a6cb22."
+ },
+ "CONTROL-80927D316688": {
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "status": "defect",
+  "note": "now line 70. Filtering works, but when the last favorite of the filtered kind is removed the chip disappears while the filter stays on that kind: the grid goes blank with no chip active although other favorites exist. Kind labels are hard-coded English (FAVORITE_KIND_META)"
+ },
+ "CONTROL-5544EDB82105": {
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "status": "defect",
+  "note": "now line 91. It asks and removes correctly, but asks in the browser's native confirm() with a question that does not name the favorite (\"Remove this favorite?\"), unlike the sibling nutrition view which uses the app dialog with confirm.removeNamed; every card's button has the same accessible name \"Remove\""
+ },
+ "CONTROL-DD25F9CC0041": {
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "status": "defect",
+  "note": "now line 99. A web link opens correctly in a new tab; but a stored link that is not a safe web URL still renders the \"Open\" anchor with no href: a link that does nothing"
+ },
+ "CONTROL-2B23876C214E": {
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "status": "not_exercisable",
+  "note": "decorative icon inside the Open link"
+ },
+ "CONTROL-5951D9643661": {
+  "test": "tests/family-favorites-lists-filters-adds-opens-and-removes-what-the-family-loves.test.ts",
+  "status": "defect",
+  "note": "now line 154. A web link is saved and shown; but the field accepts anything (plain input, no validation): \"www.luigis.example\" or free text is saved as-is and then shows as a dead Open link on the card"
+ },
+ "CONTROL-3434A12E5075": {
+  "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+  "status": "defect",
+  "note": "The seven day links go to /dashboard/meals and the planned day shows its meal, but each link had no accessible name (an icon or an emoji only). Fixed in the second commit: aria-label \"Meals on <weekday, date>\"."
+ },
+ "CONTROL-D615E45D4C8B": {
+  "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "Deletes on one tap with no confirmation (siblings vehicles/rentals/insurance/registration ask first). The it asserts the action argument and the refusal line only."
+ },
+ "CONTROL-75E55CCC40EE": {
+  "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+  "status": "defect",
+  "note": "Save is posted correctly and a refusal keeps the dialog open, but the refusal line is rendered on the page BEHIND the dialog, not inside it; a refused delete also stays on screen when a dialog is then opened."
+ },
+ "CONTROL-73B26F32CD59": {
+  "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+  "status": "defect",
+  "note": "typed time is resolved on the device clock, not the family clock; the test asserts only that a valid instant is sent"
+ },
+ "CONTROL-7BAEE9F2A7DC": {
+  "test": "tests/the-activity-projection-shows-an-activitys-ripple-and-keeps-saved-scenarios.test.ts",
+  "status": "defect",
+  "note": "Save sends the form as it is NOW, not the input the shown result was projected from"
+ },
+ "CONTROL-ED036D878DC4": {
+  "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative ExternalLink icon inside the View link."
+ },
+ "CONTROL-F3D71039DF25": {
+  "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+  "status": "defect",
+  "note": "Mark bought (line 222). The write and its two error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+ },
+ "CONTROL-A00CD019BC49": {
+  "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+  "status": "defect",
+  "note": "Claim / Claimed button (line 227). The claim, the release and both error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+ },
+ "CONTROL-D6C2CB8C985E": {
+  "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+  "status": "defect",
+  "note": "The row is deleted and \"Deleted\" is toasted, but the record stays on screen: immunizations is not in the realtime publication and the handler never re-reads. Asks through the browser confirm() with a question that does not name the record."
+ },
+ "CONTROL-E1887E20BE75": {
+  "test": "tests/the-immunization-list-records-each-family-members-vaccines-and-doses-due.test.ts",
+  "status": "defect",
+  "note": "The insert/update lands and is toasted, but the list does not show the new or changed record until a reload (no re-read, table not published). A whitespace-only vaccine name is dropped with no message."
+ },
+ "CONTROL-8F2B24D00838": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Opens the blank Add form (first student preselected) - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+ },
+ "CONTROL-B4E6A760E1D3": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Opens the Add form from the empty board - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+ },
+ "CONTROL-1A0867FE1828": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Each step of the cycle is written correctly (also: in progress to done with a stamp, done/submitted back to assigned, database error, zero-row write). Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); a second tap therefore re-sent the same step. Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+ },
+ "CONTROL-1BE83D010DAE": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Opens the form with that row's values, due time on the family clock; two different rows checked. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+ },
+ "CONTROL-AF8B59C674A7": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Asks with confirm.deleteNamed + confirm.cannotBeUndone, deletes on yes, nothing on no, error and zero-row paths toasted. Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit). Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+ },
+ "CONTROL-520E367D10A7": {
+  "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+  "status": "defect",
+  "note": "Insert and update paths, blank title, database error and zero-row edit are driven. Defects: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); and saving an edit to finished homework overwrote completed_at with now (fixed in the second commit)."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "CONTROL-3CC91E175C42": {
+  "test": "tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts",
+  "status": "defect",
+  "note": "Tab button (SegmentedControl, current line 62) is driven: type=button, role=tab, aria-selected/aria-controls, click calls onChange with its own pane for all three tabs, '{count} new' badge only on non-zero counts. Defect: its visible label/accessible name comes from WORKSPACE_PANES label 'Chat'/'Plan'/'Context', hard-coded English, never passed through t(); the test asserts the name is present but not that English is correct. Not fixed (pure hard-coded-English)."
+ },
+ "CONTROL-C7E800EC43A0": {
+  "test": "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts",
+  "status": "defect",
+  "note": "Named, calls deleteSavedSearchAction(id), refreshes, toasts errors, disabled while pending; but deletes on one tap with no confirmation."
+ },
+ "CONTROL-16C146860E01": {
+  "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+  "status": "defect",
+  "note": "Accept (line 69) drives marketplace_accept_offer with the row's id, removes the row, toasts and refreshes; pending/busy and refused paths also covered. Defects: it hands the item off on one tap with no confirmation, and the other offers the RPC just declined stay on screen as live Accept/Decline rows."
+ },
+ "CONTROL-65175BA20541": {
+  "test": "tests/the-offer-inbox-lets-a-listing-owner-accept-or-decline-each-offer.test.ts",
+  "status": "defect",
+  "note": "Decline X (line 71) is named \"Decline {name}'s offer\", drives marketplace_decline_offer for that row only and removes it; refused path covered. Defect: an irreversible decline of someone's offer on one tap of a bare icon with no confirmation."
+ },
+ "CONTROL-5829CBD787D5": {
+  "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+  "status": "defect",
+  "note": "Got it (aria-label Mark as connected) located per row, type=button, calls setMatchStatusAction(id,'actioned'), row hidden, count drops, all row buttons disabled while pending, success toast; refusal restores the row with the server error (separate it). Defect: a rejected action (never reaches the server) is not caught, so the row stays hidden and no error is toasted (the rejection goes to the error boundary). Also hard-coded English success toast and the accessible name does not contain the visible text."
+ },
+ "CONTROL-B16D4CB9E454": {
+  "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+  "status": "defect",
+  "note": "Icon-only Dismiss (aria-label Dismiss match) located per row, type=button, calls setMatchStatusAction(id,'dismissed'), row hidden, success toast; dismissing the last match removes the strip; refusal restores the row with the server error. Same uncaught-rejection defect and hard-coded English toast."
+ },
+ "CONTROL-C24F3F77AC31": {
+  "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+  "status": "defect",
+  "note": "The section Link (one per ITEMS entry). Names, hrefs and route existence covered by 'CONTROL-C24F3F77AC31 each section link is named in the reader language and goes to its own route'; highlighting covered for home, browse, kind filters, nested pages and shared dashboard surfaces. Defect: on /marketplace/store both My Store and My Listings are highlighted, and the highlighted link carries no aria-current."
+ },
+ "CONTROL-162B92E83533": {
+  "test": "tests/the-payments-page-lists-a-familys-transactions-by-month-with-type-filters-and-a-search.test.ts",
+  "status": "defect",
+  "note": "Now at line 163. Name/category search, case-insensitivity, combination with a filter and the no-match empty state are covered. Defect: the search ignores the merchant, which is the name the row actually shows (t.merchant || t.name)."
+ },
+ "CONTROL-9E53F93490F0": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere (FrontDoorHero is not imported by any file in app/ or components/; git grep finds it only in docs and finalaudit.md)"
+ },
+ "CONTROL-9B8D038474A6": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere (FrontDoorHero is not imported by any file in app/ or components/; git grep finds it only in docs and finalaudit.md)"
+ },
+ "CONTROL-CAECC33D78E9": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere: PendingApprovals is rendered only by FrontDoorHero (components/home/front-door-hero.tsx), and git grep finds no renderer of FrontDoorHero in app/ or components/ (buildFrontDoor in lib/home/front-door.ts is also unused)"
+ },
+ "CONTROL-A05C39AAB69F": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere: PendingApprovals is rendered only by FrontDoorHero (components/home/front-door-hero.tsx), and git grep finds no renderer of FrontDoorHero in app/ or components/"
+ },
+ "CONTROL-CC3EFA1EA6E6": {
+  "test": "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts",
+  "status": "defect",
+  "note": "Now line 131, gated by canSchedule. Happy path covered by 'schedules that asset's tasks and says how many it added'. A refused schedule is shown in the success (green) style, so a failure reads as a success. Pending state not observable (harness useTransition is always idle)."
+ }
+}

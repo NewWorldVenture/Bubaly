@@ -1,0 +1,112 @@
+{
+ "CONTROL-DE77AC9191DE": {
+  "test": "tests/the-store-form-opens-or-updates-a-members-marketplace-storefront.test.ts",
+  "status": "defect",
+  "note": "Create, edit and refused-save paths covered (also 'submitting the form for a member with a store saves the edit...' and 'a refused save shows the server reason...'). Defect: an upsertStoreAction that throws escapes the transition, so no toast is shown and the error goes to the route boundary, losing the typed store."
+ },
+ "CONTROL-E8F9BD455655": {
+  "test": "tests/the-store-form-opens-or-updates-a-members-marketplace-storefront.test.ts",
+  "status": "defect",
+  "note": "type=submit, inside the form, disabled for blank/whitespace name, accessible name per mode. Defect: its label ('Create store'/'Save changes'), the heading and both success toasts are hard-coded English."
+ },
+ "CONTROL-9605561B2287": {
+  "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+  "status": "defect",
+  "note": "Now line 50; label text and highlight switch asserted. Titles and hints come from REPORT_REASONS in lib/marketplace/reports.ts as hard-coded English, so non-English members read them in English."
+ },
+ "CONTROL-A55C2F1441C5": {
+  "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+  "status": "defect",
+  "note": "Now line 58; typed text reaches reportListingAction. The textarea has no label or aria-label (placeholder only), so it has no accessible name, and no name attribute."
+ },
+ "CONTROL-165E8225C517": {
+  "test": "tests/the-report-button-lets-a-member-flag-a-marketplace-listing-to-the-safety-team-with-a-reason-and-details.test.ts",
+  "status": "defect",
+  "note": "Now line 62; success, pending (disabled + spinner) and refusal paths covered by three its. Not in a form (plain onClick button). Defect: an action that throws escapes the transition with no toast."
+ },
+ "CONTROL-B83B01ED5AFF": {
+  "test": "tests/the-orders-page-moves-an-exchange-to-its-next-step-and-takes-a-review-once-it-is-done.test.ts",
+  "status": "defect",
+  "note": "Now lines 46-59. Confirm and Start driven: setOrderStatusAction(orderId, step) called, success toast and refusal error toast asserted; per-role filtering asserted in a sibling it. Defect: the Cancel step cancels the order (and its pickup and calendar event) on one tap with no confirmation. Pending/disabled state not observable (harness useTransition is never pending). Step labels and the success toast are hard-coded English."
+ },
+ "CONTROL-1E82A3A39F34": {
+  "test": "tests/the-marketing-call-to-action-links-send-a-visitor-to-signup-or-the-sample-day.test.ts",
+  "status": "not_exercisable",
+  "note": "OutlineLink (now line 80) still exists but is not mounted anywhere: its only caller is SmallCtaBand, which nothing in app/ or components/ renders."
+ },
+ "CONTROL-3C173648368B": {
+  "test": "tests/the-marketing-call-to-action-links-send-a-visitor-to-signup-or-the-sample-day.test.ts",
+  "status": "not_exercisable",
+  "note": "The /ai link (now line 414) sits in FamilyAiPanel, which is not mounted anywhere in app/ or components/."
+ },
+ "CONTROL-2ABA4995F38F": {
+  "test": "tests/the-marketing-call-to-action-links-send-a-visitor-to-signup-or-the-sample-day.test.ts",
+  "status": "not_exercisable",
+  "note": "The PrimaryLink to /signup (now line 820) sits in SmallCtaBand, which is not mounted anywhere in app/ or components/."
+ },
+ "CONTROL-3C94FC73BE62": {
+  "test": "tests/the-marketing-call-to-action-links-send-a-visitor-to-signup-or-the-sample-day.test.ts",
+  "status": "not_exercisable",
+  "note": "The OutlineLink to /how-it-works (now line 821) sits in SmallCtaBand, which is not mounted anywhere in app/ or components/."
+ },
+ "CONTROL-E23644B1ABA5": {
+  "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+  "status": "defect",
+  "note": "Input at current line 104: name media, capture environment, accept/multiple by proof kind, previews image picks only, picked files are uploaded in order and their paths sent. Defect: className 'hidden' (display:none) takes the only proof control out of the tab order, so a keyboard user cannot attach the proof a photo/video chore requires."
+ },
+ "CONTROL-95EDDB568DF9": {
+  "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+  "status": "defect",
+  "note": "Button at current line 125 (implicit type submit inside the form). Disabled + 'Sending\u2026' while pending; refusal text, upload failure and lost answer each shown; release called on refusal. Defect: its two labels 'Submit my work' / 'Sending\u2026' are hard-coded English, not translated (not fixed: hard-coded English)."
+ },
+ "CONTROL-D5B399C9B177": {
+  "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+  "status": "defect",
+  "note": "Now line 550. Click switches Basic to $12.04 and Plus to $30.11, 'billed monthly', removes the Save badge, highlights the segment and sets billing=monthly on the CTAs. Defect: the selected period is shown only by colour; the button exposes no pressed/selected state."
+ },
+ "CONTROL-7CF42EEE4DDB": {
+  "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+  "status": "defect",
+  "note": "Now line 556. From monthly, click returns $9.99 / $24.99, 'billed $119.88/yr \u00b7 save 17%', the Save up to 17% badge and billing=yearly. Same missing pressed-state defect as Monthly."
+ },
+ "CONTROL-247BB4EFEAD8": {
+  "test": "tests/the-pricing-page-shows-each-plans-price-for-the-chosen-billing-period-and-links-to-its-signup.test.ts",
+  "status": "not_exercisable",
+  "note": "WhySwitch (now line 654) is a presentational section with no interactive element; the it asserts its 7 translated tiles, badges and position below the plan cards."
+ },
+ "CONTROL-EB92C4862C0A": {
+  "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+  "status": "defect",
+  "note": "Covered: translated window.confirm, releasePayHandleAction({id}) per row, success toast, router.refresh; cancel and refused paths and the canManage gate in sibling its. Defect: a release action that throws is not caught (no toast, unhandled rejection)."
+ },
+ "CONTROL-2A5671499A27": {
+  "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+  "status": "defect",
+  "note": "Behaviour covered: '@Ruby-Rose_7' previews and sends 'rubyrose_7'; short/reserved handles show the reason and disable Claim. Defect: the input has no accessible name (only placeholder 'mia' and a decorative '@'), so it is located as the only text input rather than by label."
+ },
+ "CONTROL-6D891420DF16": {
+  "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+  "status": "defect",
+  "note": "Covered: type=button (no form), disabled until valid, loading+disabled while pending, claim args, success toast, fields cleared, router.refresh; refused path keeps input. Defect: a claim action that throws leaves saving=true forever (button stuck loading) with no error shown."
+ },
+ "CONTROL-988183B295EE": {
+  "test": "tests/the-wallet-activity-page-filters-the-family-ledger-and-downloads-what-is-in-view-as-a-statement.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative Download icon inside the Statement button; the button itself is covered."
+ },
+ "CONTROL-F38E3FA2CD01": {
+  "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+  "status": "defect",
+  "note": "Drives the 2nd of 4 prompts; asserts the request body, both bubbles on screen, prompts gone, and the follow-up continuing the returned conversationId. Defect: a prompt (or typed question) sent while the history read is still in flight goes out with conversationId null, starting a second conversation, and the landing history then overwrites the screen. The 4 prompts are also hard-coded English (minor, not fixed)."
+ },
+ "CONTROL-544A09EB5DEF": {
+  "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+  "status": "defect",
+  "note": "Also 'a refused or failed question is reported and taken off the screen' and 'a failed history read shows an alert and the form refuses to start a second conversation'. Defect: on a refused (non-2xx) or failed (network) send the typed question is removed from the screen AND the box was already cleared, so the user's text is lost and must be retyped. 'Thinking\u2026' and the 'Failed' toast fallback are hard-coded English (minor, not fixed)."
+ },
+ "CONTROL-32E5E399ECFF": {
+  "test": "tests/the-trip-concierge-chats-about-a-trip-and-auto-builds-its-plan.test.ts",
+  "status": "defect",
+  "note": "Located by its placeholder (it has no name, no <label> and no aria-label); typed a non-default question and asserted it is the exact message sent and shown. Minor a11y defect: its only accessible name is the placeholder 'Ask your concierge\u2026', which disappears once typing starts (not fixed: minor a11y)."
+ }
+}

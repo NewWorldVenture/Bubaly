@@ -1,0 +1,10 @@
+{
+ "file": "components/app/display-comfort.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-FF52E27D6224",
+   "desc": "button at line 60",
+   "then": "          const active = choice === o.key;\n          return (\n            <button\n              key={o.key}\n              onClick={() => select(o.key)}\n              aria-pressed={active}"
+  }
+ ]
+}

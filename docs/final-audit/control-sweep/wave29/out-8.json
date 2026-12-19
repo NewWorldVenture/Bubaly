@@ -1,0 +1,14 @@
+{
+ "file": "components/social/admin-subnav.tsx",
+ "test": "tests/the-admin-social-subnav-links-the-four-social-console-pages-and-highlights-the-one-you-are-on.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {"id": "CONTROL-30969B32C425", "status": "covered", "it": "CONTROL-30969B32C425 each tab link is named, goes to its console page, and is the one highlighted once followed", "note": "All four links (Overview, Providers, Audit, Usage) located by accessible name; href, real target page, the page mounting the strip with that route as active, and the single brand-colour highlight after following are asserted. aria-current is not asserted because the component does not set it (see defects)."}
+ ],
+ "defects": [
+  {"summary": "Minor a11y: the active tab is marked by colour only; the Link has no aria-current=\"page\" (the sibling wallet subnav sets it). Not fixed: minor a11y item per the wave rules.", "evidence": "components/social/admin-subnav.tsx lines 16-20: the Link gets only key, href and className; active state changes className to 'bg-brand text-brand-fg' and nothing else."},
+  {"summary": "Hard-coded English tab labels (Overview, Providers, Audit, Usage) while the nav aria-label is translated. Not fixed: pure hard-coded English, already in the docs/i18n.md backlog for the super-admin console.", "evidence": "components/social/admin-subnav.tsx lines 4-9: ITEMS labels are string literals rendered as {i.label}."}
+ ],
+ "fixed": []
+}

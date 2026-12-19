@@ -1,0 +1,35 @@
+{
+ "file": "components/app/nav-shared.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-91BB8620D6CA",
+   "desc": "Link at line 32",
+   "then": "  const active = isActive(pathname, '/dashboard/assistant');\n  return (\n    <Link\n      href=\"/dashboard/assistant\"\n      onClick={onNavigate}\n      aria-current={active ? 'page' : undefined}"
+  },
+  {
+   "id": "CONTROL-985A017AA8EF",
+   "desc": "button at line 96",
+   "then": "  if (locked) {\n    return (\n      <button\n        type=\"button\"\n        onClick={() => onLocked(item)}\n        title={`${item.label} \u2014 upgrade to unlock`}"
+  },
+  {
+   "id": "CONTROL-0CBB50BE147D",
+   "desc": "Link at line 110",
+   "then": "\n  return (\n    <Link\n      href={item.href}\n      className={cn(base, active ? 'bg-brand/15 text-brand-text shadow-sm' : 'text-muted hover:bg-elevated hover:text-fg')}\n    >"
+  },
+  {
+   "id": "CONTROL-972C8766D8DE",
+   "desc": "Link at line 139",
+   "then": "    <div>\n      <div className={cn(row, 'pr-1', parentActive ? 'bg-brand/15 text-brand-text shadow-sm' : 'text-muted hover:bg-elevated hover:text-fg')}>\n        <Link href={item.href} className=\"flex min-w-0 flex-1 items-center gap-3\">\n          <item.icon className=\"h-5 w-5 shrink-0\" />\n          <span className=\"min-w-0 flex-1 truncate\">{item.label}</span>\n        </Link>"
+  },
+  {
+   "id": "CONTROL-C4685F252CFE",
+   "desc": "button at line 143",
+   "then": "          <span className=\"min-w-0 flex-1 truncate\">{item.label}</span>\n        </Link>\n        <button\n          type=\"button\"\n          onClick={() => setOpen((v) => !v)}\n          aria-label={open ? `Collapse ${item.label}` : `Expand ${item.label}`}"
+  },
+  {
+   "id": "CONTROL-11650BCAD480",
+   "desc": "Link at line 159",
+   "then": "            const active = isActive(pathname, child.href);\n            return (\n              <Link\n                key={child.href}\n                href={child.href}\n                aria-current={active ? 'page' : undefined}"
+  }
+ ]
+}

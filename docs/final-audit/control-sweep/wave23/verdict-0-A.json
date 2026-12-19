@@ -1,0 +1,8 @@
+{
+ "CONTROL-8D02D3EA91C9": {"verdict": "sound", "reason": "Drives the real onSubmit through the form and asserts the POST url, method, header and trimmed body with blank optionals dropped, then the thank-you card, success message and one beacon; sibling its cover the server-refusal and transport-failure paths."},
+ "CONTROL-0254A1A95911": {"verdict": "sound", "reason": "Finds the textarea by its real Field label (htmlFor equals id), asserts name and the required marker, shows that a blank value gives a 'Message is required' alert with no fetch, and checks that multi-line text keyed by the control's own name reaches the endpoint."},
+ "CONTROL-1EEE738A793C": {"verdict": "sound", "reason": "Asserts each input's element, name, type and autoComplete against the field types, checks that a bad email and a missing name are flagged with no request, and checks that every value is sent, so removing or mistyping an input would fail it."},
+ "CONTROL-AC8FB13DE092": {"verdict": "sound", "reason": "Asserts a single type=submit button named by submitLabel (with Submit as the default in a second it), disabled and loading while fetch is pending, then re-enabled with the 503 message toasted; the stub's loading-to-disabled mapping matches the real Button (disabled={disabled || loading})."},
+ "CONTROL-C95EE8094CC4": {"verdict": "sound", "reason": "Picks the one 'Get your link' anchor with hidden plus sm:inline-flex and asserts href /referrals, the arrow icon, and that the referrals page route exists, which is the full behaviour of a static Link."},
+ "CONTROL-CDC6FAA1E9DE": {"verdict": "sound", "reason": "Picks the one sm:hidden 'Get your link' anchor, asserts it is not hidden on phones, has href /referrals and the exact text, and that the target route exists."}
+}

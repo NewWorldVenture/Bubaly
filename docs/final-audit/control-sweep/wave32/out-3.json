@@ -1,0 +1,26 @@
+{
+ "file": "components/family/view-all-link.tsx",
+ "test": "tests/the-view-all-link-on-a-section-card-opens-the-full-page-behind-that-card.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "test_commit": "5f07f569aee1464b4cf9d92bca414341e58ce034",
+ "controls": [
+  {
+   "id": "CONTROL-BBAB5BCF7B11",
+   "status": "covered",
+   "it": "CONTROL-BBAB5BCF7B11 View all is one plain link to the page it was handed, named by its own words, with nothing that could cancel the visit",
+   "note": "Mapped to the <Link href={href}> at line 17 of the current source, which is unchanged since 2026-09-12. The component is mounted: components/family/shell.tsx SectionCard renders it for a card given viewAllHref, and 19 cards on 8 signed-in dashboard pages pass one. The named it renders the real ViewAllLink (next/link and the locale provider are the only mocks; the provider is production's translate over the real catalogue): one <a>, located by its name, whose href is the page it was handed for two different pages (one with a query and a fragment, so nothing is rebuilt or defaulted), resolved as the browser would from the card's page and checked against a page.tsx that exists; no onClick/onKeyDown/target/download/tabIndex/role/aria-hidden/aria-disabled; the arrow is the last thing in the link with no text or handler of its own. A link has no handler, so 'click' is modelled as the browser following its href. Four more its (same id prefix): inside the real SectionCard it comes after the title and the card's own action in the header row and is absent when the card names no page; every one of the 19 real mounts is read from source (each a quoted path, none computed), rendered through the real card and followed to a page of the signed-in app that exists and is not the card's own page (12 distinct destinations); its words in all 11 locales through the scope the signed-in app ships ('all'), the raw key when a scope omits `shell`, the 7 own translations, and a French card; and its look from the repo's Tailwind build (small semi-bold brand-text, arrow in currentColor at letter height, no class that removes the focus outline, words at >=4.5:1 on a 40% surface card over every ground in both themes). No defect in what the link does. Mutations checked by hand, each restored with git checkout (hard-coded href, wrong key, onClick preventDefault, outline-none, tabIndex=-1, arrow removed, text-muted, target=_blank): each fails at least one it. Passes in UTC, America/Los_Angeles and Asia/Tokyo; eslint and the scoped tsc are clean."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Minor a11y, not fixed: every card's link has the same accessible name, 'View all', with nothing that says which card it belongs to or where it goes.",
+   "evidence": "components/family/view-all-link.tsx:17-19 renders only t('shell.viewAll') and an arrow; it is handed the href alone (shell.tsx:49), so it cannot name its card. app/(app)/dashboard/family-cfo/page.tsx shows four of them (one to /dashboard/money-timeline, three to /dashboard/billing), family-coo three to three different pages: a screen-reader user listing links hears 'View all' once per card. Each link does follow its card's <h2> inside the same <section>, so the purpose is recoverable from context (WCAG 2.4.4 level A holds by the heading technique; 2.4.9 does not). Naming the card needs SectionCard to pass its title across, which is outside this component. The test locates the link by /^View all\\b/ and asserts only its visible words, so it does not pin the bare name."
+  },
+  {
+   "summary": "Minor a11y, not fixed: on a touch screen the link is a 16px-high target, and its arrow icon is not marked decorative, where the repo's other links of the same style are 44px on touch and hide their icon.",
+   "evidence": "The link's classes are 'inline-flex items-center gap-1 text-xs font-semibold text-brand-text': 12px text on a 16px line, no padding, no minimum height. The same style elsewhere carries the touch minimum and aria-hidden on the icon: components/ai/cards/approval.tsx:31 ('focus-ring coarse:min-h-11 mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-text', <ShieldCheck aria-hidden />) and components/home/pending-approvals.tsx:82 ('min-h-11 ... coarse:min-h-11', <ChevronRight aria-hidden />). lucide-react 0.453 does not add aria-hidden itself (node_modules/lucide-react/dist/esm/defaultAttributes.js). Not fixed: the neighbours are 12px away (gap-3), so WCAG 2.5.8's spacing exception holds, and growing the link inside this component alone would make every title-only card header 44px tall on touch and drop the words below the title's line, because the header row in shell.tsx aligns to the top; that is a layout decision for the card, not this link. The test asserts neither the height nor the missing aria-hidden."
+  }
+ ],
+ "fixed": []
+}

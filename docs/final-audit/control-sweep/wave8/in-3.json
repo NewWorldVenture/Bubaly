@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/contact-timeline-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9F2A668E57AE",
+   "desc": "ErrorState at line 45",
+   "then": "  const t = useTranslations();\n  const router = useRouter();\n  return <ErrorState message={t('contactTimeline.historyUnavailable')} onRetry={() => router.refresh()} />;\n}\n\n/** Stored calendar dates have no time zone; format them without shifting days. */"
+  },
+  {
+   "id": "CONTROL-5B72021927B6",
+   "desc": "Link at line 82",
+   "then": "  return (\n    <div className=\"mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8\">\n      <Link href=\"/dashboard/contacts\" className=\"inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-fg\">\n        <ArrowLeft className=\"h-3.5 w-3.5\" /> {tr('contactTimeline.allContacts')}\n      </Link>\n"
+  },
+  {
+   "id": "CONTROL-4DD946B1A9FF",
+   "desc": "button at line 95",
+   "then": "          </p>\n        </div>\n        <button\n          onClick={() => setComposerOpen((v) => !v)}\n          className=\"inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:opacity-90\"\n        >"
+  },
+  {
+   "id": "CONTROL-0E3B13079452",
+   "desc": "form at line 124",
+   "then": "      {/* Composer */}\n      {composerOpen && (\n        <form\n          action={(fd) => startTransition(async () => { await logInteractionAction(fd); setComposerOpen(false); })}\n          className=\"mt-4 rounded-2xl border border-brand/30 bg-brand/[0.05] p-4\"\n        >"
+  },
+  {
+   "id": "CONTROL-45C7C605250F",
+   "desc": "input at line 128",
+   "then": "          className=\"mt-4 rounded-2xl border border-brand/30 bg-brand/[0.05] p-4\"\n        >\n          <input type=\"hidden\" name=\"contact_id\" value={contact.id} />\n          <div className=\"flex flex-wrap gap-1.5\">\n            {KIND_OPTIONS.map((k) => (\n              <label key={k} className=\"cursor-pointer\">"
+  },
+  {
+   "id": "CONTROL-B5FF4D356959",
+   "desc": "label at line 131",
+   "then": "          <div className=\"flex flex-wrap gap-1.5\">\n            {KIND_OPTIONS.map((k) => (\n              <label key={k} className=\"cursor-pointer\">\n                <input type=\"radio\" name=\"kind\" value={k} defaultChecked={k === 'visit'} className=\"peer sr-only\" />\n                <span className=\"inline-flex h-8 items-center rounded-full border border-border px-3 text-xs font-semibold text-muted transition peer-checked:border-brand peer-checked:bg-brand/15 peer-checked:text-brand-text\">\n                  {tr(INTERACTION_LABEL_KEY[k])}"
+  },
+  {
+   "id": "CONTROL-552B2D363A99",
+   "desc": "input at line 132",
+   "then": "            {KIND_OPTIONS.map((k) => (\n              <label key={k} className=\"cursor-pointer\">\n                <input type=\"radio\" name=\"kind\" value={k} defaultChecked={k === 'visit'} className=\"peer sr-only\" />\n                <span className=\"inline-flex h-8 items-center rounded-full border border-border px-3 text-xs font-semibold text-muted transition peer-checked:border-brand peer-checked:bg-brand/15 peer-checked:text-brand-text\">\n                  {tr(INTERACTION_LABEL_KEY[k])}\n                </span>"
+  },
+  {
+   "id": "CONTROL-34366635601F",
+   "desc": "input at line 139",
+   "then": "            ))}\n          </div>\n          <input\n            name=\"title\" required placeholder={tr('contactTimeline.whatHappenedEGSundayDinner')}\n            className=\"mt-3 h-10 w-full rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\"\n          />"
+  },
+  {
+   "id": "CONTROL-AABC3DAA6ACD",
+   "desc": "input at line 144",
+   "then": "          />\n          <div className=\"mt-2 flex flex-col gap-2 sm:flex-row\">\n            <input name=\"occurred_on\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)}\n              className=\"h-10 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 focus:ring-2\" />\n            <input name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder={tr('contactTimeline.giftsOptional')}\n              className=\"h-10 w-36 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />"
+  },
+  {
+   "id": "CONTROL-92251B3E0A74",
+   "desc": "input at line 146",
+   "then": "            <input name=\"occurred_on\" type=\"date\" defaultValue={new Date().toISOString().slice(0, 10)}\n              className=\"h-10 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 focus:ring-2\" />\n            <input name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder={tr('contactTimeline.giftsOptional')}\n              className=\"h-10 w-36 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />\n            <input name=\"note\" placeholder={tr('contactTimeline.noteOptional')}\n              className=\"h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />"
+  },
+  {
+   "id": "CONTROL-93A1A9B4E81D",
+   "desc": "input at line 148",
+   "then": "            <input name=\"amount\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" placeholder={tr('contactTimeline.giftsOptional')}\n              className=\"h-10 w-36 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />\n            <input name=\"note\" placeholder={tr('contactTimeline.noteOptional')}\n              className=\"h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />\n            <button type=\"submit\" disabled={pending}\n              className=\"inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-60\">"
+  },
+  {
+   "id": "CONTROL-36C7C2A5E4E7",
+   "desc": "button at line 150",
+   "then": "            <input name=\"note\" placeholder={tr('contactTimeline.noteOptional')}\n              className=\"h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2\" />\n            <button type=\"submit\" disabled={pending}\n              className=\"inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-60\">\n              {pending ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Plus className=\"h-4 w-4\" />} {tr('contactTimeline.logIt')}\n            </button>"
+  },
+  {
+   "id": "CONTROL-1C57610C1DAB",
+   "desc": "button at line 187",
+   "then": "                      </div>\n                      {deletable && (\n                        <button\n                          onClick={() => remove(e.id)}\n                          disabled={pending && busyId === e.id}\n                          aria-label={tr('contactTimeline.deleteEntry')}"
+  },
+  {
+   "id": "CONTROL-4E3492FFF496",
+   "desc": "button at line 240",
+   "then": "    <div className=\"mt-3\">\n      {!open ? (\n        <button\n          onClick={() => draft(tone)}\n          disabled={pending}\n          className=\"inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand/12 px-3 text-xs font-bold text-brand-text ring-1 ring-brand/25 transition hover:bg-brand/20 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-6C5C31B9577C",
+   "desc": "button at line 256",
+   "then": "            <div className=\"flex items-center gap-1\">\n              {TONES.map((t) => (\n                <button key={t.key}\n                  onClick={() => { setTone(t.key); draft(t.key); }}\n                  disabled={pending}\n                  className={cn('h-7 rounded-full px-2.5 text-[11px] font-semibold transition disabled:opacity-60',"
+  },
+  {
+   "id": "CONTROL-9E88FC3D4E21",
+   "desc": "button at line 265",
+   "then": "                </button>\n              ))}\n              <button onClick={() => setOpen(false)} aria-label={tr('contactTimeline.closeDraft')} className=\"rounded-lg p-1 text-muted hover:bg-elevated\">\n                <X className=\"h-3.5 w-3.5\" />\n              </button>\n            </div>"
+  },
+  {
+   "id": "CONTROL-18EE655FCA4D",
+   "desc": "button at line 274",
+   "then": "            <div className=\"mt-2\">\n              <p className=\"text-xs text-rose-300\" role=\"alert\">{error}</p>\n              <button onClick={() => draft(tone)} disabled={pending}\n                className=\"mt-2 inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\">\n                {tr('states.tryAgain')}\n              </button>"
+  },
+  {
+   "id": "CONTROL-CD6623F73A08",
+   "desc": "button at line 285",
+   "then": "              <p className={cn('mt-2 whitespace-pre-wrap text-sm leading-relaxed text-fg', pending && 'opacity-50')}>{message}</p>\n              <div className=\"mt-2.5 flex items-center gap-2\">\n                <button onClick={copy}\n                  className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:opacity-90\">\n                  {copied ? <CheckIcon className=\"h-3.5 w-3.5\" /> : <Copy className=\"h-3.5 w-3.5\" />} {copied ? tr('adminMarketingAssistant.copied') : tr('family.copy')}\n                </button>"
+  },
+  {
+   "id": "CONTROL-245F42C331BE",
+   "desc": "button at line 289",
+   "then": "                  {copied ? <CheckIcon className=\"h-3.5 w-3.5\" /> : <Copy className=\"h-3.5 w-3.5\" />} {copied ? tr('adminMarketingAssistant.copied') : tr('family.copy')}\n                </button>\n                <button onClick={() => draft(tone)} disabled={pending}\n                  className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\">\n                  <RefreshCw className={cn('h-3.5 w-3.5', pending && 'animate-spin')} /> {tr('contactTimeline.regenerate')}\n                </button>"
+  }
+ ]
+}

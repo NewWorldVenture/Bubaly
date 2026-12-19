@@ -1,0 +1,42 @@
+{
+ "file": "app/(app)/missions/new/plan-generator.tsx",
+ "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3FE56D83165C",
+   "status": "defect",
+   "it": "CONTROL-3FE56D83165C CONTROL-9C02DE13EDE5 the request field takes what the parent types and that exact text is what Generate sends",
+   "note": "The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+  },
+  {
+   "id": "CONTROL-1B642D20AB76",
+   "status": "covered",
+   "it": "CONTROL-1B642D20AB76 Generate is named, stays off until there is a request, and shows the drafted plan or the refusal",
+   "note": "Located by name 'Generate'; disabled for blank and whitespace-only input, enabled after typing; click calls generatePlanAction(typed text, []); screen shows drafted items; a refusal is shown in role=alert and the old draft is cleared. The pending (spinner/disabled) state is not observable in the harness, whose useTransition is synchronous."
+  },
+  {
+   "id": "CONTROL-B1E04ADBCE6C",
+   "status": "defect",
+   "it": "CONTROL-B1E04ADBCE6C Add files that suggestion as a chore and marks only that row Added, and only once it exists",
+   "note": "Behaviour is correct and asserted: createChoreAction gets the suggestion's fields (cash and points variants, auto_approve_score only when eligible); a refusal is shown and the row stays 'Add'; only after ok the row shows 'Added ✓' and is disabled; other row untouched; a new draft resets. Defect: the button's name 'Add' / 'Added ✓' is hard-coded English (line 86), as are the row's 'pts', 'Parent', 'Caution', 'min', 'proof:', 'age ~' and the ' Kids: ' prefix (line 58)."
+  },
+  {
+   "id": "CONTROL-9C02DE13EDE5",
+   "status": "defect",
+   "it": "CONTROL-3FE56D83165C CONTROL-9C02DE13EDE5 the request field takes what the parent types and that exact text is what Generate sends",
+   "note": "Duplicate of CONTROL-3FE56D83165C (same input at old line 53). The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Plan builder request input has no label; only the placeholder names it",
+   "evidence": "app/(app)/missions/new/plan-generator.tsx:60-64: <input value={prompt} onChange=... placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')} /> with no aria-label, <label> or aria-labelledby. Minor a11y; not fixed this wave."
+  },
+  {
+   "summary": "Plan builder suggestion rows and the Add button use hard-coded English",
+   "evidence": "plan-generator.tsx:86 {added.has(idx) ? 'Added ✓' : <>... Add</>}; :79 `{item.suggested_points} pts`; :80 'Parent' / 'Caution'; :83 'min · proof:' and ' · age ~'; :58 ` Kids: ${...}.` - none go through t(). Pure hard-coded English; not fixed this wave."
+  }
+ ]
+}

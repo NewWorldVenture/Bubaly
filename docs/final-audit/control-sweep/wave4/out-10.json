@@ -1,0 +1,216 @@
+{
+ "file": "components/modules/trips-module.tsx",
+ "test": "tests/the-trip-planner-keeps-a-familys-trips-and-each-trips-checklist.test.ts",
+ "tests_passed": 32,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E0584E397DEF",
+   "status": "covered",
+   "it": "CONTROL-E0584E397DEF a failed read shows the error with a retry that re-reads the trips and their checklists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-16EC03487CEF",
+   "status": "covered",
+   "it": "CONTROL-16EC03487CEF the back button returns to the list of trips",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E575CF4E003",
+   "status": "covered",
+   "it": "CONTROL-2E575CF4E003 the edit button opens the trip in the dialog, saves the changes and shows them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D5E0E052DE6B",
+   "status": "covered",
+   "it": "CONTROL-D5E0E052DE6B the delete button removes the trip after a confirm, leaves it on a decline, and reports a failure",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-72B2864CD446",
+   "status": "covered",
+   "it": "CONTROL-72B2864CD446 each section's Add button opens the dialog for that kind of item, and only a manager has it",
+   "note": "All four buttons are named just \"Add\" (hard-coded English, same name four times; see defects)."
+  },
+  {
+   "id": "CONTROL-775140D39BD1",
+   "status": "covered",
+   "it": "CONTROL-775140D39BD1 the tick box marks an item done and not done, for any member, and reports a tick that did not save",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B8A863BE1F69",
+   "status": "covered",
+   "it": "CONTROL-B8A863BE1F69 the remove button deletes that item after a confirm, leaves it on a decline, and is a manager's only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-893EDE7E870F",
+   "status": "covered",
+   "it": "CONTROL-893EDE7E870F closing the item dialog dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E52B288717CA",
+   "status": "covered",
+   "it": "CONTROL-E52B288717CA submitting the item form adds the item to this trip at the end of its checklist, and reports a refused write",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DA8FB6E54D4",
+   "status": "covered",
+   "it": "CONTROL-4DA8FB6E54D4 the item label is required, and is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-14163C060570",
+   "status": "covered",
+   "it": "CONTROL-14163C060570 the item details are saved trimmed and shown under the item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A7561D0FC4E0",
+   "status": "covered",
+   "it": "CONTROL-A7561D0FC4E0 the Assign to select offers Anyone and each member, and the assignee is shown under the item",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2B1AE2912CEC",
+   "status": "covered",
+   "it": "CONTROL-2B1AE2912CEC the Cancel button closes the item dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-44E64DCCBB0D",
+   "status": "covered",
+   "it": "CONTROL-44E64DCCBB0D the Add item button is the form's submit and is disabled while the item saves",
+   "note": "Labels \"Add item\" / \"Saving…\" are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-8D3A0E69DBC8",
+   "status": "covered",
+   "it": "CONTROL-8D3A0E69DBC8 the header New trip button opens a blank New trip dialog, and only for a manager",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AF88A61A45C5",
+   "status": "covered",
+   "it": "CONTROL-AF88A61A45C5 the Upcoming tab hides trips that are finished or over",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-535F1AFC3AC7",
+   "status": "covered",
+   "it": "CONTROL-535F1AFC3AC7 the All trips tab brings the finished trips back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EB3E2A2C33EC",
+   "status": "covered",
+   "it": "CONTROL-EB3E2A2C33EC the empty list offers a manager a New trip button that opens the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-695733238A81",
+   "status": "covered",
+   "it": "CONTROL-695733238A81 a trip card shows the trip at a glance and opens that trip",
+   "note": "Card content and opening are covered; the countdown line it shows on a cancelled trip is recorded under defects."
+  },
+  {
+   "id": "CONTROL-14920A21EAB7",
+   "status": "covered",
+   "it": "CONTROL-14920A21EAB7 closing the trip dialog dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-63210403BA0B",
+   "status": "covered",
+   "it": "CONTROL-63210403BA0B submitting the trip form creates the trip for this family, and reports a write the database refuses",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2CED7323974A",
+   "status": "covered",
+   "it": "CONTROL-2CED7323974A the trip name is required, and is saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6B46054A19C1",
+   "status": "covered",
+   "it": "CONTROL-6B46054A19C1 the destination is saved and shown on the trip card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-17E5940BCCC4",
+   "status": "covered",
+   "it": "CONTROL-17E5940BCCC4 the start date is a date field, saved as written and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EA3DFD77D471",
+   "status": "defect",
+   "it": "CONTROL-EA3DFD77D471 the end date is a date field, saved as written and shown as the end of the range",
+   "note": "The field itself saves and shows the date, but an end date before the start date is accepted and saved (see defects)."
+  },
+  {
+   "id": "CONTROL-0BC8B8B463CF",
+   "status": "covered",
+   "it": "CONTROL-0BC8B8B463CF the status select offers the five statuses and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-634F4337E20A",
+   "status": "covered",
+   "it": "CONTROL-634F4337E20A a traveller chip adds that member to the trip, and a second tap takes them off",
+   "note": "Selected state is shown by colour only; no aria-pressed (see defects)."
+  },
+  {
+   "id": "CONTROL-B0126AA85BCF",
+   "status": "covered",
+   "it": "CONTROL-B0126AA85BCF the notes are saved trimmed and shown on the trip page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4C705F944EAE",
+   "status": "covered",
+   "it": "CONTROL-4C705F944EAE the Cancel button closes the trip dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4984EB852E93",
+   "status": "covered",
+   "it": "CONTROL-4984EB852E93 the submit button is the form's submit, names what it does, and is disabled while the trip saves",
+   "note": "Labels \"Create trip\" / \"Save changes\" / \"Saving…\" are hard-coded English (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A trip can be saved with an end date before its start date.",
+   "evidence": "components/modules/trips-module.tsx saveTrip() checks only the name; start_date/end_date go to trips as typed and migration 0029 has no check constraint. Such a trip shows a backwards range (\"Dec 9 – Dec 5, 2026\"), has no duration (tripDurationDays returns null) and drops out of Upcoming while still days away (isUpcoming compares end_date only)."
+  },
+  {
+   "summary": "A cancelled trip still counts down \"N days to go\" on its card and its trip page (and a completed one does on the trip page).",
+   "evidence": "List card: `until > 0 && t.status !== 'completed'` leaves cancelled in. Trip page: `until != null && until > 0` and the \"Starts today!\" line have no status check at all."
+  },
+  {
+   "summary": "Hard-coded English the catalogues cannot translate.",
+   "evidence": "trips-module.tsx: submit labels 'Saving…', 'Create trip', 'Save changes', 'Add item'; section button 'Add'; toasts 'Trip updated' / 'Trip created'; 'Dates TBD'; '{n}/{m} done'; 'day'/'days' built with an English plural; ErrorState fallback 'Failed to load trips'. Not fixed (text only)."
+  },
+  {
+   "summary": "Minor a11y: toggles signal state by colour only, and four buttons share one name.",
+   "evidence": "The Upcoming / All trips tabs and the traveller chips have no aria-pressed; each checklist section's add button is named \"Add\" with no section in its name. Not fixed."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A trip whose end date is before its start date is now refused with a translated message (new key tripsModule.endDateBeforeStart in all 7 catalogues) and nothing is saved.",
+   "commit": "766efd0f4"
+  },
+  {
+   "summary": "A cancelled or completed trip no longer shows \"N days to go\" / \"Starts today!\" on its card or its trip page.",
+   "commit": "766efd0f4"
+  }
+ ]
+}

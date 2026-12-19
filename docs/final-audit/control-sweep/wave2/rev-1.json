@@ -1,0 +1,479 @@
+[
+ {
+  "component": "components/wallet/child-detail-view.tsx",
+  "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2A126763B74A",
+    "it": "CONTROL-2A126763B74A the Open card setup link on the card preview goes to the cards page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D8A23714FAFF",
+    "it": "CONTROL-D8A23714FAFF the Ask AI Money Coach button asks the coach route for this child, waits disabled, then shows the coaching or reports the refusal",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7DA42C700806",
+    "it": "CONTROL-7DA42C700806 the Refresh button on the coaching card asks again, waits disabled, and replaces the advice",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ED1970A15B18",
+    "it": "CONTROL-ED1970A15B18 the Dismiss button takes the coaching card off the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4711A6E11643",
+    "it": "CONTROL-4711A6E11643 the request-to-spend dialog closes by its own close without asking for anything",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-D863D70001A9",
+    "it": "CONTROL-D863D70001A9 the spend request form refuses a missing amount or reason, and keeps the dialog open with the server's words when the request is refused",
+    "note": "Validation, the refused request, and the dialog staying open with typed values are asserted. The hint line inside this form is wrong (see defects) and is not asserted."
+   },
+   {
+    "id": "CONTROL-A8B1EC0C05F5",
+    "it": "CONTROL-A8B1EC0C05F5 the What for? field takes the reason, which is sent trimmed as the request's description",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-4932750D2DBA",
+    "it": "CONTROL-4932750D2DBA the Amount field of a spend request takes dollars and cents and sends whole cents",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-16C2B6F2145C",
+    "it": "CONTROL-16C2B6F2145C each quick-amount button of a spend request fills the Amount field with that many dollars",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A9F136BDD9EF",
+    "it": "CONTROL-A9F136BDD9EF the Cancel button of a spend request closes the dialog and asks for nothing",
+    "note": "type=button; closes, no action, no refresh, no toast."
+   },
+   {
+    "id": "CONTROL-FB2B12FE107C",
+    "it": "CONTROL-FB2B12FE107C the Request submit button sends the request, waits disabled, then says a parent will approve it, closes and re-reads the page",
+    "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+   },
+   {
+    "id": "CONTROL-9A133A49CD8E",
+    "it": "CONTROL-9A133A49CD8E the send dialog closes by its own close without moving money",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-DE56B0603CB9",
+    "it": "CONTROL-DE56B0603CB9 the send form refuses a missing amount, and keeps the dialog open with the server's words when the transfer is refused",
+    "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+   },
+   {
+    "id": "CONTROL-25E9856C0392",
+    "it": "CONTROL-25E9856C0392 the recipient select lists the other children and sends to the one picked",
+    "note": "Options, default, pick and the toChildWalletId sent are asserted. Located as the one <select> in the dialog because its label is the hard-coded English \"To\" (see defects); it has no name attribute (controlled state), so its Field id is asserted instead."
+   },
+   {
+    "id": "CONTROL-7278A583C7C9",
+    "it": "CONTROL-7278A583C7C9 the Amount field of a send takes dollars and cents and sends whole cents to the first sibling by default",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-F73DAF284684",
+    "it": "CONTROL-F73DAF284684 the Note field of a send goes along trimmed",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-8441E4D5A72C",
+    "it": "CONTROL-8441E4D5A72C the Cancel button of a send closes the dialog and moves nothing",
+    "note": "type=button; closes, no action, no refresh, no toast."
+   },
+   {
+    "id": "CONTROL-EEB731B82BE3",
+    "it": "CONTROL-EEB731B82BE3 the Send submit button moves the money, waits disabled, then says it was sent, closes and re-reads the page",
+    "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+   },
+   {
+    "id": "CONTROL-4D518CCA6E60",
+    "it": "CONTROL-4D518CCA6E60 the add-funds dialog closes by its own close without adding anything",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-310EB4309229",
+    "it": "CONTROL-310EB4309229 the add-funds form refuses a missing amount, and keeps the dialog open with the server's words when the top-up is refused",
+    "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+   },
+   {
+    "id": "CONTROL-600F7A44CF1F",
+    "it": "CONTROL-600F7A44CF1F the Amount field of add funds takes dollars and cents and adds whole cents",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-43B3A0EADD75",
+    "it": "CONTROL-43B3A0EADD75 each quick-amount button of add funds fills the Amount field with that many dollars",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CC5064DD2746",
+    "it": "CONTROL-CC5064DD2746 the Cancel button of add funds closes the dialog and adds nothing",
+    "note": "type=button; closes, no action, no refresh, no toast."
+   },
+   {
+    "id": "CONTROL-719171619AB9",
+    "it": "CONTROL-719171619AB9 the Add funds submit button adds the money, waits disabled, then says how much went to whom, closes and re-reads the page",
+    "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+   },
+   {
+    "id": "CONTROL-37007AF70961",
+    "it": "CONTROL-37007AF70961 the allowance request dialog closes by its own close without asking for anything",
+    "note": "The Modal's own onClose is invoked and the dialog is gone."
+   },
+   {
+    "id": "CONTROL-48C7C7226F84",
+    "it": "CONTROL-48C7C7226F84 the allowance request form refuses a missing amount, and keeps the dialog open with the server's words when the request is refused",
+    "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+   },
+   {
+    "id": "CONTROL-DF4D54437E85",
+    "it": "CONTROL-DF4D54437E85 the Amount field of an allowance request takes dollars and cents and asks for whole cents",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-B8B868A3C545",
+    "it": "CONTROL-B8B868A3C545 each quick-amount button of an allowance request fills the Amount field with that many dollars",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-19C3285E5C3D",
+    "it": "CONTROL-19C3285E5C3D the Reason field of an allowance request goes along trimmed",
+    "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+   },
+   {
+    "id": "CONTROL-B8A4D47AE656",
+    "it": "CONTROL-B8A4D47AE656 the Cancel button of an allowance request closes the dialog and asks for nothing",
+    "note": "type=button; closes, no action, no refresh, no toast."
+   },
+   {
+    "id": "CONTROL-792580D95134",
+    "it": "CONTROL-792580D95134 the Send request submit button raises the request, waits disabled, then says a parent has it, closes and re-reads the page",
+    "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+   },
+   {
+    "id": "CONTROL-89A08AE6A0F4",
+    "it": "CONTROL-89A08AE6A0F4 the All wallets link goes back to the wallet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5512E67CF4DD",
+    "it": "CONTROL-5512E67CF4DD CONTROL-12F658D6C812 the Request quick action opens the request-to-spend dialog for this child, and only that dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-281B4E2C7553",
+    "it": "CONTROL-281B4E2C7553 CONTROL-CDEA8C1A6B03 the Add funds quick action is a manager's, and opens the add-funds dialog for this child, and only that dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0D0492727D53",
+    "it": "CONTROL-0D0492727D53 CONTROL-843B42F138CD the Send quick action is a manager's, and opens the send dialog from this child, and only that dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EC653CDCC03F",
+    "it": "CONTROL-EC653CDCC03F the Cards quick link stands in for Send when there is no one to send to or the reader is not a manager",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C90A58CB67E8",
+    "it": "CONTROL-C90A58CB67E8 CONTROL-2D148D090D60 the Ask for more allowance button opens the allowance request dialog for this child, and only that dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BE4E1A6D7389",
+    "it": "CONTROL-BE4E1A6D7389 the Edit split link goes to the wallet settings",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-80B3062B9E5A",
+    "it": "CONTROL-80B3062B9E5A the Manage link on Goals goes to the goals page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BA5AAB941479",
+    "it": "CONTROL-BA5AAB941479 with no goals the empty line offers Create one, which goes to the goals page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C95A00B633D1",
+    "it": "CONTROL-C95A00B633D1 the All activity link goes to the full ledger",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CDEA8C1A6B03",
+    "it": "CONTROL-281B4E2C7553 CONTROL-CDEA8C1A6B03 the Add funds quick action is a manager's, and opens the add-funds dialog for this child, and only that dialog",
+    "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+   },
+   {
+    "id": "CONTROL-12F658D6C812",
+    "it": "CONTROL-5512E67CF4DD CONTROL-12F658D6C812 the Request quick action opens the request-to-spend dialog for this child, and only that dialog",
+    "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+   },
+   {
+    "id": "CONTROL-843B42F138CD",
+    "it": "CONTROL-0D0492727D53 CONTROL-843B42F138CD the Send quick action is a manager's, and opens the send dialog from this child, and only that dialog",
+    "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+   },
+   {
+    "id": "CONTROL-2D148D090D60",
+    "it": "CONTROL-C90A58CB67E8 CONTROL-2D148D090D60 the Ask for more allowance button opens the allowance request dialog for this child, and only that dialog",
+    "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/school-module.tsx",
+  "test": "tests/the-school-page-tracks-assignments-classes-grades-and-the-school-desk.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9E45FCCE39F1",
+    "it": "CONTROL-9E45FCCE39F1 Add Item opens a menu of the three things a family can add, and closes it again",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-74498E183183",
+    "it": "CONTROL-74498E183183 the menu's School Event opens the Add School Event dialog and closes the menu",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-B6306BE1F66C",
+    "it": "CONTROL-B6306BE1F66C the menu's Class opens the Add Class dialog and closes the menu",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-11A88E565959",
+    "it": "CONTROL-11A88E565959 the menu's Grade opens the Add Grade dialog and closes the menu",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-0F2507D17E46",
+    "it": "CONTROL-0F2507D17E46 each tab shows its own part of the page and is marked as the open one",
+    "note": "All four tabs driven; each shows only its own sections and carries the active class. The open tab is exposed by class only (defects[4])."
+   },
+   {
+    "id": "CONTROL-AC5127A2E276",
+    "it": "CONTROL-AC5127A2E276 Open inbox is a link to the household inbox",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-34345B47DCF1",
+    "it": "CONTROL-34345B47DCF1 a failed desk read says so, and Try again re-reads the desk",
+    "note": "Fault on family_inbox_messages shows the desk's error (never the empty state); Try again re-reads and the message appears."
+   },
+   {
+    "id": "CONTROL-989831B58E43",
+    "it": "CONTROL-989831B58E43 Propose sends that message to the desk action, holds every Propose while it runs, and shows Handled once the row says so",
+    "note": "Server action mocked. First it: called with the message id, pending state holds both buttons and reads 'Proposing\u2026', Handled appears after the re-read. Second it ('CONTROL-989831B58E43 Propose reports approval, refusal and a dropped call in the words the family reads, and frees the buttons'): pending_approval with and without an approval id, ok:false, rejected call."
+   },
+   {
+    "id": "CONTROL-3135CE3E0E9B",
+    "it": "CONTROL-3135CE3E0E9B View all assignments opens the Assignments tab with every assignment, not the first five",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-DD7E2FC72A92",
+    "it": "CONTROL-DD7E2FC72A92 the row's button deletes that assignment once confirmed, and the row leaves the list",
+    "note": "The handler-less 'More options' button is now the row's delete button (aria-label 'Delete \u201c<title>\u201d?'). Confirm declined, confirmed delete + row leaves the list, refused delete and zero-rows delete are covered (second it: 'CONTROL-DD7E2FC72A92 a delete the database refuses, or that removes nothing, is reported and the row stays'). After a zero-row delete the stale row stays on screen because no re-read is asked for."
+   },
+   {
+    "id": "CONTROL-CD0FBC2F268B",
+    "it": "CONTROL-CD0FBC2F268B the \"View all 6 assignments\" footer opens the Assignments tab with every assignment",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-29B166DA6731",
+    "it": "CONTROL-29B166DA6731 the tab's Add Class button opens the Add Class dialog",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-19AC1EBF58B6",
+    "it": "CONTROL-19AC1EBF58B6 with no classes, the empty list's own Add Class button opens the Add Class dialog",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-B37B3EFAAC6D",
+    "it": "CONTROL-B37B3EFAAC6D the tab's Add Grade button opens the Add Grade dialog",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-805EB3D0A350",
+    "it": "CONTROL-805EB3D0A350 with no grades, the empty list's own Add Grade button opens the Add Grade dialog",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-958DCAF6FB34",
+    "it": "CONTROL-958DCAF6FB34 View full schedule opens the Classes tab",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-265AF525D1F6",
+    "it": "CONTROL-265AF525D1F6 a member's pill shows that member's classes for the family's today",
+    "note": "Three members, two with different classes today; each pill lands on a different list, and a Wednesday class is excluded on the family's Tuesday. Only the first four members get a pill (defects[3])."
+   },
+   {
+    "id": "CONTROL-1EC32566B851",
+    "it": "CONTROL-1EC32566B851 Add Class under \"No classes today\" opens the Add Class dialog",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-7ADF6991EF79",
+    "it": "CONTROL-7ADF6991EF79 Add Announcement opens the event dialog set to an announcement, and the saved one is listed",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-528A42E231E0",
+    "it": "CONTROL-528A42E231E0 View grade details opens the Grades tab",
+    "note": "Clicked; the resulting screen state is asserted."
+   },
+   {
+    "id": "CONTROL-B6CA5438271C",
+    "it": "CONTROL-B6CA5438271C Ask AI opens the school coach, which asks the insights route about school and shows the answer",
+    "note": "The dead Button is now the real AiInsight (not mocked): opens the AI School Coach dialog, Generate POSTs /api/ai/insights {kind:'school'} (fetch mocked) and the answer is shown; the dialog's onClose closes it. Its accessible name is 'AI school coach', not the visible 'Ask AI' (defects[2])."
+   },
+   {
+    "id": "CONTROL-B1C6B024C439",
+    "it": "CONTROL-B1C6B024C439 the dialog closes from its own close control without saving, and is titled Add School Event",
+    "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+   },
+   {
+    "id": "CONTROL-0C847E30D3F0",
+    "it": "CONTROL-0C847E30D3F0 Title is a text field whose words become the event's title on the list",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-00A9D70B64D9",
+    "it": "CONTROL-00A9D70B64D9 Type offers every kind of school event, and the chosen kind is saved and shown",
+    "note": "All ten option values asserted; 'exam' saved and shown. Option labels are the raw ids with '_' replaced, untranslated (defects[1])."
+   },
+   {
+    "id": "CONTROL-CE922733647B",
+    "it": "CONTROL-CE922733647B Student offers All and each member, and the chosen child is saved and shown on the row",
+    "note": "Options and a non-default member asserted on the row and the list. The 'All' option is hardcoded English (defects[1])."
+   },
+   {
+    "id": "CONTROL-21574AFBA7AF",
+    "it": "CONTROL-21574AFBA7AF Date & Time is a date-time field read on the family's clock, and a date that does not exist is refused",
+    "note": "23:30 New York saved as 03:30Z next day and listed as Oct 20; 30 February refused with an error toast and no write."
+   },
+   {
+    "id": "CONTROL-119542F8850E",
+    "it": "CONTROL-119542F8850E School is an optional text field saved as the event's school",
+    "note": "Located by label, typed, saved; asserted on the school_events row. No screen in this module shows an event's school_name, so there is nothing on screen to assert."
+   },
+   {
+    "id": "CONTROL-594FA78BFFF4",
+    "it": "CONTROL-594FA78BFFF4 Notes is a text field whose words are saved and shown under the assignment",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-33AD8D11B2C6",
+    "it": "CONTROL-33AD8D11B2C6 Add Event waits for a title and a date, saves the event for the family, lists it and clears the form",
+    "note": "Not a form submit: the dialog has no <form>, the button is type=button with onClick (asserted). Disabled until title+date, 'Saving...' while in flight, row written, toast, dialog closes, list shows it, form cleared; refused insert covered by 'CONTROL-33AD8D11B2C6 a save the database refuses is reported, and the dialog keeps what was typed'. Label text is hardcoded English (defects[1])."
+   },
+   {
+    "id": "CONTROL-34E62778AD47",
+    "it": "CONTROL-34E62778AD47 the dialog closes from its own close control without saving, and is titled Add Class",
+    "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+   },
+   {
+    "id": "CONTROL-E5E9B9F6506F",
+    "it": "CONTROL-E5E9B9F6506F Student offers each member after a \"Select student\" prompt, and the class is saved for the chosen child",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-1C155AEA7087",
+    "it": "CONTROL-1C155AEA7087 Subject is a text field whose words become the class's name on the list",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-379D6D69CDFE",
+    "it": "CONTROL-379D6D69CDFE Teacher is an optional text field saved and shown on the class",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-F2F88634D290",
+    "it": "CONTROL-F2F88634D290 Room is a text field saved and shown on the class",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-EC807F2246E1",
+    "it": "CONTROL-EC807F2246E1 Time is a text field saved as the class's time slot and shown on the class",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-E8E2BBCD0CC8",
+    "it": "CONTROL-E8E2BBCD0CC8 Day of Week offers Sunday to Saturday, and the chosen day is saved and shown",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-2DA935F382AB",
+    "it": "CONTROL-2DA935F382AB School is an optional text field saved as the class's school",
+    "note": "Located by label, typed, saved; asserted on the school_classes row. No screen in this module shows a class's school_name, so there is nothing on screen to assert."
+   },
+   {
+    "id": "CONTROL-E70C02B62E48",
+    "it": "CONTROL-E70C02B62E48 Add Class waits for a student and a subject, saves the class for the family, lists it and clears the form",
+    "note": "Not a form submit (no <form>; type=button with onClick, asserted). Disabled until student+subject, pending state, row, toast, close, list, form cleared; refused insert covered by 'CONTROL-E70C02B62E48 a save the database refuses is reported, and the dialog keeps what was typed'. Label hardcoded English (defects[1])."
+   },
+   {
+    "id": "CONTROL-373BD0A36BE5",
+    "it": "CONTROL-373BD0A36BE5 the dialog closes from its own close control without saving, and is titled Add Grade",
+    "note": "The Modal's own onClose is invoked and the dialog is gone with nothing written; the title is asserted as the dialog's accessible name."
+   },
+   {
+    "id": "CONTROL-DDFEF6820B85",
+    "it": "CONTROL-DDFEF6820B85 Student offers each member after a \"Select student\" prompt, and the grade is saved for the chosen child",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-B56B97C9C227",
+    "it": "CONTROL-B56B97C9C227 Subject is a text field saved and shown as the grade's subject",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-F579705620A5",
+    "it": "CONTROL-F579705620A5 Title is a text field saved and shown as the name of the graded work",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-E314C16FE695",
+    "it": "CONTROL-E314C16FE695 Type offers every kind of graded work, and the chosen kind is saved and shown",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-4834EA2CAC08",
+    "it": "CONTROL-4834EA2CAC08 Score is a number field saved as the points earned and shown against the maximum",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-F67CA8C6FA19",
+    "it": "CONTROL-F67CA8C6FA19 Max Score is a number field starting at 100, saved as the points possible and used for the percentage",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-A1491B2190B8",
+    "it": "CONTROL-A1491B2190B8 Letter Grade is an optional text field saved and shown when there is no score",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-5E6FCE6AE567",
+    "it": "CONTROL-5E6FCE6AE567 Date is a date field saved as the day of the grade and shown on its row",
+    "note": "Driven as a user would; outcome asserted on the screen (and the database row for fields). Fields have no name attribute (controlled inputs), so each is located by its label."
+   },
+   {
+    "id": "CONTROL-5D6D1CAEA107",
+    "it": "CONTROL-5D6D1CAEA107 Add Grade waits for a student and a subject, saves the grade dated the family's today, lists it and clears the form",
+    "note": "Not a form submit (no <form>; type=button with onClick, asserted). Disabled until student+subject, pending state, row dated the family's today (13th in New York while UTC is the 14th), toast, close, list, form cleared; refused insert covered by 'CONTROL-5D6D1CAEA107 a save the database refuses is reported, and the dialog keeps what was typed'. Label hardcoded English (defects[1])."
+   }
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "file": "components/vacations/trip-overview.tsx",
+ "test": "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0A962D025F24",
+   "status": "covered",
+   "it": "CONTROL-0A962D025F24 a failed read shows the error with a Try again that re-reads every trip table and then shows the overview",
+   "note": "Now line 189. Real ErrorState rendered; its Try again button clicked; all 16 trip tables re-read and the overview replaces the error."
+  },
+  {
+   "id": "CONTROL-A10B70A9CF95",
+   "status": "covered",
+   "it": "CONTROL-A10B70A9CF95 the Lodging card links to the trip’s Lodging tab and shows its lodging count",
+   "note": "Now line 235. href /dashboard/vacations/trip-1/lodging, name 'Lodging 2', route exists."
+  },
+  {
+   "id": "CONTROL-9A369C444B42",
+   "status": "covered",
+   "it": "CONTROL-9A369C444B42 the Travel card links to the trip’s Travel tab and counts flights plus ground transport",
+   "note": "Now line 236. href .../travel, 'Travel 3' (1 flight + 2 transport)."
+  },
+  {
+   "id": "CONTROL-4C9E5F67BF7D",
+   "status": "covered",
+   "it": "CONTROL-4C9E5F67BF7D the Activities card links to the trip’s Activities tab and shows its activity count",
+   "note": "Now line 237. href .../activities, 'Activities 1'."
+  },
+  {
+   "id": "CONTROL-13C4CF6F6FC1",
+   "status": "covered",
+   "it": "CONTROL-13C4CF6F6FC1 the Documents card links to the trip’s Documents tab and shows its document count",
+   "note": "Now line 238. href .../documents, 'Documents 5'."
+  },
+  {
+   "id": "CONTROL-5CA021348C8F",
+   "status": "defect",
+   "it": "CONTROL-5CA021348C8F Refresh asks the trip AI for recommendations, is pending meanwhile, and shows the new ones",
+   "note": "Now line 245. Request body, pending/disabled state, success toast, new rows on screen, refusal and network-failure toasts all asserted. Defect: one new recommendation toasts '1 recommendations' (no singular form)."
+  },
+  {
+   "id": "CONTROL-8CCD966C777F",
+   "status": "covered",
+   "it": "CONTROL-8CCD966C777F Dismiss on a recommendation marks that one dismissed and takes it off the screen",
+   "note": "Now line 257. Row status -> dismissed, other row untouched, screen updates; DB error and RLS zero-row refusal toasts covered in sibling its. Dismissing a recommendation is a reversible status change, not a delete, so no confirm required."
+  },
+  {
+   "id": "CONTROL-DB368405069E",
+   "status": "covered",
+   "it": "CONTROL-DB368405069E the Budget card links to the trip’s Budget tab with spent over planned and the over-budget note",
+   "note": "Now line 267. href .../budget, '$1,450 / $1,300', 'Over budget in 1 category', rose progress tone."
+  },
+  {
+   "id": "CONTROL-DFFAF79F16A5",
+   "status": "covered",
+   "it": "CONTROL-DFFAF79F16A5 the Weather card links to the trip’s Weather tab and gives advice from the trip’s own days only",
+   "note": "Now line 273. href .../weather; in-trip rain advice shown, out-of-trip heat not shown."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Refresh recommendations toasts '1 recommendations' when one is found: tripOverview.recommendationsCount has no singular form in any catalogue.",
+   "evidence": "components/vacations/trip-overview.tsx:173 success(tr('tripOverview.recommendationsCount', { count: data.count })); en-US.json 'tripOverview.recommendationsCount': '{count} recommendations'. The API returns { count: recos.length }, which can be 1."
+  },
+  {
+   "summary": "Readiness level label and the over-budget 'category/categories' suffix are hard-coded English (minor i18n, not fixed).",
+   "evidence": "trip-overview.tsx:191 lvlLabel = { not_started: 'Not started', ... }; :271 categor{... === 1 ? 'y' : 'ies'}; also refreshRecos fallback toastError(data.error || 'Failed')."
+  },
+  {
+   "summary": "Every recommendation's Dismiss button has the same accessible name 'Dismiss' with no reference to which recommendation (minor a11y, not fixed).",
+   "evidence": "trip-overview.tsx:257 <button onClick={() => dismissReco(r.id)}>{tr('tripOverview.dismiss')}</button>"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Refresh recommendations toasted '1 recommendations'; it now uses plural forms (tripOverview.recommendationsCount.one/.other in all 7 catalogues) and says '1 recommendation'.",
+   "commit": "c22e71722cc9a3af87e77ad2c54248c2b86fdc06"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "CONTROL-4F1510627C9B": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-4BE7C7E4FBA1": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-81A766D74980": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-3DEA050879CB": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-13F206CC8B14": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-6596E197CAC0": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere"
+ },
+ "CONTROL-AEFC98047593": {
+  "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+  "status": "defect",
+  "note": "Drives the button: startReviewAction(id) called, 'Done.' shown, refusal shown (second it). Defect: a rejected action (network failure) is not caught, so it escapes the transition and nothing is shown on the control; 'Done.'/'Failed.' are hard-coded English."
+ },
+ "CONTROL-3AE0B02D1DCE": {
+  "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+  "status": "defect",
+  "note": "Typed note reaches resolveReportAction. Defect: no maxLength while the server silently cuts the note to 1000 characters, so a longer note is saved truncated without warning; the field is named only by its placeholder."
+ },
+ "CONTROL-86E4FEE1D9F1": {
+  "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+  "status": "defect",
+  "note": "Arguments, Done, pending/disabled/spinner and server error asserted. Defect: with the withdraw tick on (the default) one tap withdraws the seller's listing and closes the report with no confirmation; a rejected action is lost."
+ },
+ "CONTROL-8890E61C11C0": {
+  "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+  "status": "defect",
+  "note": "Arguments (no withdrawListing), Done and server error asserted. Defect: a rejected action is lost (no message)."
+ },
+ "CONTROL-A3109C5D3CCE": {
+  "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+  "status": "defect",
+  "note": "line 130: called with no ids, refresh on success, refusal shown in role=alert; covered, but an action that throws is not caught (see defects)"
+ },
+ "CONTROL-AF1CD7464757": {
+  "test": "tests/the-admin-notification-center-filters-the-feed-and-marks-notifications-read.test.ts",
+  "status": "defect",
+  "note": "line 185: called with [id], only on unread rows, refusal shown; covered, but an action that throws is not caught (see defects)"
+ },
+ "CONTROL-977FCA64C84F": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-A8D5A75F7FB7": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-7B88BC6FF3C4": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-85F902EFBB85": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-D5FC998AD9FB": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-FE52D87F984D": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-9178B65A9A14": {
+  "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+  "status": "defect",
+  "note": "the Sign in Button is nested inside the Link: a button inside an <a> (A11Y-001), listed as the last offender in tests/a-link-is-not-wrapped-around-a-button.test.ts"
+ },
+ "CONTROL-8FD0D9B86A95": {
+  "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+  "status": "defect",
+  "note": "Create account Button nested inside the Link (A11Y-001)"
+ },
+ "CONTROL-DD4A1C5AFFF1": {
+  "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+  "status": "defect",
+  "note": "Go to dashboard Button nested inside the Link (A11Y-001)"
+ },
+ "CONTROL-CA54E568C05E": {
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "status": "defect",
+  "note": "Place input located by its placeholder, typed and posted; the field works. Defect: it has no label or aria-label (placeholder only), so it has no lasting accessible name."
+ },
+ "CONTROL-62B3147D2AEC": {
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "status": "defect",
+  "note": "Note input located by placeholder, typed and posted; works. Defect: placeholder-only, no label/aria-label."
+ },
+ "CONTROL-B2DF36E1C40F": {
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "status": "defect",
+  "note": "All four status buttons covered (insert args, coordinates, toast, pending/disabled, error path in sibling its). Defect: safety_check_ins is not realtime-published and the component never refreshes, so the new check-in does not appear on screen until reload."
+ },
+ "CONTROL-8522F5E9116A": {
+  "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+  "status": "defect",
+  "note": "Asks first (useConfirm with translated text), deletes the row, only on own check-ins, error and RLS-filtered paths toast. Defect: the deleted check-in stays on screen because the component never refreshes a non-published table."
+ },
+ "CONTROL-7CC019B173A5": {
+  "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+  "status": "defect",
+  "note": "Form submit covered for success (action args, cleared fields on screen, toast, router.refresh) and for a refused save (reason toasted, criteria kept). Defect: an action that throws escapes the transition with no toast."
+ }
+}

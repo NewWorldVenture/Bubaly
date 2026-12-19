@@ -1,0 +1,232 @@
+{
+ "file": "components/auto/insurance-client.tsx",
+ "test": "tests/the-auto-insurance-screen-keeps-a-familys-policies-and-their-emergency-numbers.test.ts",
+ "tests_passed": 38,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9852E9482EA5",
+   "status": "covered",
+   "it": "CONTROL-9852E9482EA5 the header Add policy button opens a blank Add policy dialog, even after an edit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-30D87B1BF777",
+   "status": "covered",
+   "it": "CONTROL-30D87B1BF777 with no policies the empty state offers its own Add policy button, which opens a blank dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D4FA46DCEDDE",
+   "status": "covered",
+   "it": "CONTROL-D4FA46DCEDDE the File a claim link calls the policy's claims number, and a policy without one has no such link",
+   "note": "tel: link; href and accessible name asserted"
+  },
+  {
+   "id": "CONTROL-3720F897EB75",
+   "status": "covered",
+   "it": "CONTROL-3720F897EB75 the Roadside link calls the policy's roadside number, and a policy without one has no such link",
+   "note": "tel: link; href and accessible name asserted"
+  },
+  {
+   "id": "CONTROL-5226504384CC",
+   "status": "covered",
+   "it": "CONTROL-5226504384CC the agent link is named for the agent and calls the agent's number, and a policy without one has no such link",
+   "note": "Named for the agent. With no agent name the link reads the hard-coded English 'Agent' (see defects); that fallback is not asserted."
+  },
+  {
+   "id": "CONTROL-FF2B12118DE7",
+   "status": "covered",
+   "it": "CONTROL-FF2B12118DE7 the details toggle opens that policy's full details, closes them again, and moves to another policy",
+   "note": "Two policies, each toggle shows its own details. Its label ('Full policy details' / 'Hide') is hard-coded English and it carries no aria-expanded (see defects); the test finds it by position, not by that label."
+  },
+  {
+   "id": "CONTROL-35BCE8A5FA9E",
+   "status": "covered",
+   "it": "CONTROL-35BCE8A5FA9E CONTROL-7985A88D60F6 the Edit button opens that policy in the Edit policy dialog, and saving changes that policy only",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E869D525E972",
+   "status": "defect",
+   "it": "CONTROL-E869D525E972 the Delete button removes that policy from the family's records and from the screen, and leaves the other",
+   "note": "As first tested the delete worked but asked nothing: one tap blanked the policy for good. Fixed in the second commit; 'the Delete button asks first...' fails before it."
+  },
+  {
+   "id": "CONTROL-BBE0C2857EF2",
+   "status": "covered",
+   "it": "CONTROL-BBE0C2857EF2 the dialog's own close puts it away without saving",
+   "note": "Modal onClose invoked, dialog gone, nothing saved."
+  },
+  {
+   "id": "CONTROL-4199B254A034",
+   "status": "defect",
+   "it": "CONTROL-4199B254A034 a save the database refuses keeps the dialog open, says why, and saves nothing",
+   "note": "The save itself is driven through the form's own action. A refused save's reason was rendered on the page behind the open dialog, not on the form. Fixed in the second commit; this it now asserts the alert is inside the form and fails before the fix."
+  },
+  {
+   "id": "CONTROL-7985A88D60F6",
+   "status": "covered",
+   "it": "CONTROL-35BCE8A5FA9E CONTROL-7985A88D60F6 the Edit button opens that policy in the Edit policy dialog, and saving changes that policy only",
+   "note": "The hidden id input: present only when editing, holds the edited policy id, and the save updates that row only."
+  },
+  {
+   "id": "CONTROL-AEEE63CEAC10",
+   "status": "covered",
+   "it": "CONTROL-AEEE63CEAC10 the Provider field names the insurer on the saved policy and its card",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-5BF55AB40CA1",
+   "status": "covered",
+   "it": "CONTROL-5BF55AB40CA1 the Policy number field is saved and shown on the card",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-18419ADD1994",
+   "status": "covered",
+   "it": "CONTROL-18419ADD1994 the Vehicle select offers the family's vehicles and ties the policy to the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-640E38E16D6F",
+   "status": "covered",
+   "it": "CONTROL-640E38E16D6F the Coverage summary textarea is saved and shown on the card",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-29414E8D2E8B",
+   "status": "covered",
+   "it": "CONTROL-29414E8D2E8B the Liability limits field is saved and shown on the card",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-D98D7BE1A023",
+   "status": "covered",
+   "it": "CONTROL-D98D7BE1A023 the NAIC field is saved and shown in the full policy details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-6CC75B6CEF0E",
+   "status": "covered",
+   "it": "CONTROL-6CC75B6CEF0E the Collision deductible field saves a number shown as money in the details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-99651D443387",
+   "status": "covered",
+   "it": "CONTROL-99651D443387 the Comprehensive deductible field saves a number shown as money in the details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-6A972DD406F3",
+   "status": "covered",
+   "it": "CONTROL-6A972DD406F3 the Claims phone field becomes the card's File a claim number",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-F68F9692C41F",
+   "status": "covered",
+   "it": "CONTROL-F68F9692C41F the Roadside phone field becomes the card's Roadside number",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-61202455AFB0",
+   "status": "covered",
+   "it": "CONTROL-61202455AFB0 the Agent phone field becomes the number the card's agent link calls",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-F1BA082206A6",
+   "status": "covered",
+   "it": "CONTROL-F1BA082206A6 the Agent name field names the card's agent link",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-64B9ACC50682",
+   "status": "covered",
+   "it": "CONTROL-64B9ACC50682 the Effective date field is saved and shown in the full policy details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-822F5487329F",
+   "status": "covered",
+   "it": "CONTROL-822F5487329F the Expires date field is saved and shown in the full policy details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-2E650924BF3D",
+   "status": "covered",
+   "it": "CONTROL-2E650924BF3D the Premium field saves a number shown as money for the billing period",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-51E9321ACE60",
+   "status": "covered",
+   "it": "CONTROL-51E9321ACE60 the Billing select starts on six months and saves the period picked",
+   "note": "The '6-month' option label is hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-C8E9C8D9CA4E",
+   "status": "covered",
+   "it": "CONTROL-C8E9C8D9CA4E CONTROL-FA5D22E0210E the Active policy checkbox is ticked for a new policy, and unticking it saves the policy as inactive",
+   "note": "The label wrapping the checkbox; the checkbox is found by it."
+  },
+  {
+   "id": "CONTROL-FA5D22E0210E",
+   "status": "covered",
+   "it": "CONTROL-C8E9C8D9CA4E CONTROL-FA5D22E0210E the Active policy checkbox is ticked for a new policy, and unticking it saves the policy as inactive",
+   "note": "The inactive state is asserted on the saved row; the card marks it with a hard-coded English badge (see defects), which is not asserted; the screen is read back through each policy's Edit dialog instead."
+  },
+  {
+   "id": "CONTROL-F968C351E494",
+   "status": "covered",
+   "it": "CONTROL-F968C351E494 the Notes textarea is saved and shown in the full policy details",
+   "note": "Located by its label, name asserted, a non-default value saved and read back from the row and the screen."
+  },
+  {
+   "id": "CONTROL-A6EB91A14291",
+   "status": "covered",
+   "it": "CONTROL-A6EB91A14291 the Cancel button is not a submit and closes the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9C71741BBC4",
+   "status": "covered",
+   "it": "CONTROL-C9C71741BBC4 the Add policy button is the form's submit, and submitting saves the policy, re-reads the page and closes the dialog",
+   "note": "type === 'submit' asserted. Its label ('Save' / 'Add policy') is hard-coded English (see defects). The pending state cannot be observed: the harness's useTransition never reports pending."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting an auto insurance policy asked for no confirmation.",
+   "evidence": "components/auto/insurance-client.tsx: the card's Delete button called start(async () => { await run(() => deletePolicyAction(p.id)); }) directly. softDelete stamps deleted_at and blanks the identifying columns, nothing restores it, and components/ui/confirm.tsx even uses 'Delete this insurance policy?' as its example."
+  },
+  {
+   "summary": "A refused save was explained behind the open dialog, and a stale complaint outlived the action it was about.",
+   "evidence": "<ActionError> was rendered only at the top of the page; the Modal is a full-screen portal with a blurred scrim, so the form stayed open with no visible reason. The message was also never cleared on opening or closing the dialog, so a failed delete's error sat behind the Add policy dialog and a failed save's error stayed on the page after Cancel."
+  },
+  {
+   "summary": "Hard-coded English on the screen (not fixed).",
+   "evidence": "'Insurer' (no provider), 'inactive' badge, 'Policy #\u2026', 'Liability \u2026', 'Agent' (no agent name), 'Full policy details' / 'Hide', the '6-month' billing option, the submit label 'Save' / 'Add policy', and the renewal badge text from lib/auto/renewals.ts renewalStatus ('No date', 'Renew in 15d', 'Expired 3d ago')."
+  },
+  {
+   "summary": "The details toggle has no aria-expanded (minor a11y, not fixed).",
+   "evidence": "<button onClick={() => setExpanded(isOpen ? null : p.id)}> carries no aria-expanded or aria-controls."
+  },
+  {
+   "summary": "Editing a policy resets its status to active (server action, not fixed).",
+   "evidence": "savePolicyAction writes status: str(fd, 'status') ?? 'active', and the form has no status field, so every edit overwrites whatever status the row held. Nothing on this screen reads status, so it is not visible here."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delete now asks first, naming the policy, and a decline deletes nothing.",
+   "commit": "58825e6c0"
+  },
+  {
+   "summary": "A refused save is explained inside the dialog on the form; opening or leaving the dialog clears the previous complaint.",
+   "commit": "58825e6c0"
+  }
+ ]
+}

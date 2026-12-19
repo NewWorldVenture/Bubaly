@@ -1,0 +1,205 @@
+{
+ "CONTROL-AE192AA6E15F": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC4992053D55": {
+  "verdict": "sound"
+ },
+ "CONTROL-6172E53D34CC": {
+  "verdict": "sound"
+ },
+ "CONTROL-4A977AB3A294": {
+  "verdict": "sound"
+ },
+ "CONTROL-A65D3214EFAD": {
+  "verdict": "sound"
+ },
+ "CONTROL-59A133FEA9C0": {
+  "verdict": "sound"
+ },
+ "CONTROL-04AC761B7F54": {
+  "verdict": "sound"
+ },
+ "CONTROL-266493CE891C": {
+  "verdict": "sound"
+ },
+ "CONTROL-B0775F008A5E": {
+  "verdict": "sound"
+ },
+ "CONTROL-66F7C2AFF6C3": {
+  "verdict": "sound"
+ },
+ "CONTROL-1CE0F7B4B5AD": {
+  "verdict": "sound"
+ },
+ "CONTROL-C6058D2CED4D": {
+  "verdict": "sound"
+ },
+ "CONTROL-DD3D77390D64": {
+  "verdict": "sound"
+ },
+ "CONTROL-F3AE01C5BD73": {
+  "verdict": "sound"
+ },
+ "CONTROL-FE0A04DC5118": {
+  "verdict": "sound"
+ },
+ "CONTROL-B651850A8269": {
+  "verdict": "sound"
+ },
+ "CONTROL-6566FE830F24": {
+  "verdict": "sound"
+ },
+ "CONTROL-F53E948C256C": {
+  "verdict": "sound"
+ },
+ "CONTROL-E547EBAD5727": {
+  "verdict": "sound"
+ },
+ "CONTROL-5482122F0614": {
+  "verdict": "sound"
+ },
+ "CONTROL-6ADF9C072411": {
+  "verdict": "sound"
+ },
+ "CONTROL-494DE3A39023": {
+  "verdict": "sound"
+ },
+ "CONTROL-AFC5B452EC64": {
+  "verdict": "sound"
+ },
+ "CONTROL-C1ED63C90B78": {
+  "verdict": "sound"
+ },
+ "CONTROL-24B41C73E97D": {
+  "verdict": "sound"
+ },
+ "CONTROL-8F8B449234DF": {
+  "verdict": "sound"
+ },
+ "CONTROL-7F97976D787A": {
+  "verdict": "sound"
+ },
+ "CONTROL-5DF13F9E41C2": {
+  "verdict": "sound"
+ },
+ "CONTROL-7045D3EEA1A1": {
+  "verdict": "sound"
+ },
+ "CONTROL-728FDC792A10": {
+  "verdict": "sound"
+ },
+ "CONTROL-487A67536286": {
+  "verdict": "sound"
+ },
+ "CONTROL-0413AE9D9D90": {
+  "verdict": "sound"
+ },
+ "CONTROL-EF6572FC2E3A": {
+  "verdict": "sound"
+ },
+ "CONTROL-DA719FCFE9F0": {
+  "verdict": "sound"
+ },
+ "CONTROL-4F931316911B": {
+  "verdict": "sound"
+ },
+ "CONTROL-3AD8C1DC074C": {
+  "verdict": "sound"
+ },
+ "CONTROL-EC615CDA61FD": {
+  "verdict": "sound"
+ },
+ "CONTROL-AF574A6CE4B8": {
+  "verdict": "concern",
+  "reason": "The title claims 'left empty it is zero' but neither this it nor any other in the file submits an empty balance and asserts 0, so that half of the claim is checked by nothing (only the 815.4 path is asserted)."
+ },
+ "CONTROL-C072591042F7": {
+  "verdict": "sound",
+  "reason": "The named it asserts only the filled value; the 'left empty is stored as none' half is asserted in the sibling 4F931316911B submit test (institution: null), not here."
+ },
+ "CONTROL-9F34EE0682EB": {
+  "verdict": "sound"
+ },
+ "CONTROL-436B25118654": {
+  "verdict": "sound"
+ },
+ "CONTROL-EBACC49C6BAF": {
+  "verdict": "sound"
+ },
+ "CONTROL-54A9EA7777E1": {
+  "verdict": "sound"
+ },
+ "CONTROL-645547ADF56E": {
+  "verdict": "sound"
+ },
+ "CONTROL-6287C8C7552F": {
+  "verdict": "sound"
+ },
+ "CONTROL-AC9E85DE3440": {
+  "verdict": "sound"
+ },
+ "CONTROL-E42E7676DD8B": {
+  "verdict": "sound"
+ },
+ "CONTROL-D775E9B33824": {
+  "verdict": "sound"
+ },
+ "CONTROL-8AAA60F73887": {
+  "verdict": "sound"
+ },
+ "CONTROL-5A49E56A2373": {
+  "verdict": "sound"
+ },
+ "CONTROL-75A5CB9FDBC9": {
+  "verdict": "sound"
+ },
+ "CONTROL-6FE1A0D4C00B": {
+  "verdict": "sound"
+ },
+ "CONTROL-B4A3E966AA72": {
+  "verdict": "sound"
+ },
+ "CONTROL-D2D636EBFDD7": {
+  "verdict": "sound"
+ },
+ "CONTROL-870E41BEFA26": {
+  "verdict": "sound"
+ },
+ "CONTROL-0F0DD90DBAFC": {
+  "verdict": "sound"
+ },
+ "CONTROL-B39EC9E0A807": {
+  "verdict": "sound"
+ },
+ "CONTROL-E83531ED50E5": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB22C2ED7A9A": {
+  "verdict": "sound"
+ },
+ "CONTROL-54C4D6CAD755": {
+  "verdict": "sound"
+ },
+ "CONTROL-F2B767678347": {
+  "verdict": "sound"
+ },
+ "CONTROL-FC7F7D5B05E9": {
+  "verdict": "sound"
+ },
+ "CONTROL-464B4BEE0022": {
+  "verdict": "sound"
+ },
+ "CONTROL-327211C13F30": {
+  "verdict": "sound"
+ },
+ "CONTROL-49129E564734": {
+  "verdict": "sound"
+ },
+ "CONTROL-649E3A600AB6": {
+  "verdict": "sound"
+ },
+ "CONTROL-02D3651E2C22": {
+  "verdict": "sound"
+ }
+}

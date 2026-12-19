@@ -1,0 +1,202 @@
+{
+ "CONTROL-C06EE9440D21": {
+  "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+  "status": "defect",
+  "note": "Request body, pending state, insight and tips covered. Defect: a non-OK reply (403/429/400 with {error}) is shown as an empty insight, the server's message is lost; the network-failure text is hard-coded English."
+ },
+ "CONTROL-D932E3FFCAB1": {
+  "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+  "status": "defect",
+  "note": "Asks via confirm, deletes, reports failed and filtered deletes. Defect: behavior_logs is not realtime-published and the handler never re-reads, so the deleted entry stays on screen."
+ },
+ "CONTROL-B07DDCD6E9C5": {
+  "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+  "status": "defect",
+  "note": "Insert row, toast and closing covered. Defect: the new entry does not appear on screen after logging (no re-read, table not realtime-published). Fields are controlled and carry no name attribute; save reads React state, not FormData, so each field is driven through its own onChange."
+ },
+ "CONTROL-E25A4F6540D6": {
+  "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+  "status": "defect",
+  "note": "Cancel works (action, toast, refresh, error) but cancels on one tap with no confirmation."
+ },
+ "CONTROL-1BB239EFC340": {
+  "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+  "status": "defect",
+  "note": "Works, but cancels a confirmed pickup (voids the hand-off code, removes the calendar event) on one tap with no confirmation."
+ },
+ "CONTROL-DF7B41C81510": {
+  "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+  "status": "defect",
+  "note": "Confirm (translated, window.confirm) and delete work, but the deleted bill stays on screen: utility_bills is not in the realtime publication and remove() never refreshes."
+ },
+ "CONTROL-EB2C539C012A": {
+  "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+  "status": "defect",
+  "note": "Row saved correctly and failure keeps the dialog open with the error, but the new bill never appears on screen (no refresh, table not realtime-published)."
+ },
+ "CONTROL-C268A6F78BDA": {
+  "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+  "status": "defect",
+  "note": "Dollars to cents works, but a blank amount silently saves a $0.00 bill (parseFloat(form.amount || '0'))."
+ },
+ "CONTROL-36D56F194171": {
+  "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+  "status": "defect",
+  "note": "type=submit, disabled while saving, Enter re-submit guarded (one insert). Its label 'Add' is hard-coded English, not a t() lookup."
+ },
+ "CONTROL-364086DC4BB5": {
+  "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+  "status": "defect",
+  "note": "Links, hrefs, routes and active highlighting (incl. sub-page and /admin/usersx prefix boundary) all asserted. Defect: labels render ADMIN_NAV English raw instead of navLabel(t, label); test asserts navLabel text (equal in en-US) so it does not encode the bug."
+ },
+ "CONTROL-AD958FDE6B79": {
+  "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+  "status": "defect",
+  "note": "Opens/closes the menu as asserted. Defect (a11y): no aria-label and no aria-expanded/aria-haspopup; its name is initials + a first-name span that is display:none below sm, so on a phone a screen reader hears only 'GH'. The family app's equivalent is named 'Account menu' (nav.accountMenu)."
+ },
+ "CONTROL-53124FF2FEF7": {
+  "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+  "status": "defect",
+  "note": "hrefs and single active tab on a sub-page asserted. Same defect as the sidebar: English ADMIN_NAV labels rendered raw instead of navLabel(t, label)."
+ },
+ "CONTROL-CEF72F9B2681": {
+  "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+  "status": "defect",
+  "note": "Edit opens the entry pre-filled and the update lands on that row only, but the card keeps showing the old value: household_info is not in the realtime publication and save() never re-reads."
+ },
+ "CONTROL-5E1C4503E1BE": {
+  "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+  "status": "defect",
+  "note": "Asks via confirm(), declined/failed/zero-row paths handled; but the deleted entry stays on screen (no realtime on household_info, no re-read)."
+ },
+ "CONTROL-00031900EA73": {
+  "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+  "status": "defect",
+  "note": "Submit inserts the trimmed entry for this family and closes; but the new entry never appears on screen (no re-read), and a blank label is dropped silently with no message."
+ },
+ "CONTROL-EC0BDFCB5CD0": {
+  "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+  "status": "defect",
+  "note": "Ticking files is_sensitive true, unticking files false; but it is offered to children/teens, whose sensitive write RLS (0408) always refuses."
+ },
+ "CONTROL-50BAF0FD2DD4": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Driven and asserted (opens the dialog named New meal vote). Defect: it is offered to a guest, whose create the meal_votes insert policy refuses (0481)."
+ },
+ "CONTROL-F62472407C5F": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Now calls addToGrocery (describeGroceryAdd toast) instead of the old act(..., 'Added to grocery list'). Success, already-listed and refusal paths covered. Defect: offered to a guest, whose grocery write the 0464 trigger refuses."
+ },
+ "CONTROL-EFEED10FD68C": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Calls reopenMealVote(voteId); refusal shown. Defect: offered to a guest, whose update the meal_votes update policy refuses."
+ },
+ "CONTROL-B8A6255E1F97": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Calls closeMealVote(voteId), toasts 'Vote closed' (hard-coded English). Defect: offered to a guest, whose update the policy refuses."
+ },
+ "CONTROL-E2D8EE88E3BF": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "castBallot({voteId, optionId, choice}) asserted for two different options/choices; held choice is marked. Defects: offered to a guest (ballot insert policy refuses a guest); labels 'yes'/'maybe'/'no' are untranslated, every option's buttons share the same names, and the held choice is colour only (no aria-pressed)."
+ },
+ "CONTROL-6BF344902109": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Typed title reaches createMealVote; blank refused with 'Add a title.'. Defect (a11y): the field has no label or name, only a placeholder; located by placeholder."
+ },
+ "CONTROL-57288B1D832E": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Case-insensitive filter and empty message asserted. Defect (a11y): no label, placeholder only."
+ },
+ "CONTROL-085301B2D7BF": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Trimmed non-blank lines become options; <2 refused. Defect (a11y/i18n): no label (the heading <p> is not associated) and the placeholder 'Pizza night\\nTacos' is hard-coded English."
+ },
+ "CONTROL-22EF72DD8334": {
+  "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+  "status": "defect",
+  "note": "Not a form: a type=button with onClick. Loading/disabled while pending, refusal toast, dialog kept with input. Defects: more than 12 options are silently cut to 12 by createMealVote while the dialog says 'Vote created'; a rejected createMealVote leaves the button loading forever with no message."
+ },
+ "CONTROL-F5B3DA543E4F": {
+  "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+  "status": "defect",
+  "note": "Option select (optional 'Type' saved as 'flight', options listed with the blank '\u2014'). Defect: a REQUIRED select gets no blank option, so a new form shows its first option while holding '' (see defects)."
+ },
+ "CONTROL-C4CC0F9E201B": {
+  "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+  "status": "defect",
+  "note": "Header Reset button (line 254). Drives save with DEFAULT keys and {} children, success toast, default-layout note and disabled state. Defect: one tap discards the whole custom layout (order, removals and every sub-page change) with no confirmation."
+ },
+ "CONTROL-9EC38849F3A1": {
+  "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+  "status": "defect",
+  "note": "Group toggle (line 295) opens and closes the sub-page editor. Defects: label \"{n} sub-page(s)\" is hard-coded English, and the disclosure has no aria-expanded."
+ },
+ "CONTROL-0BEE2A5BD4CF": {
+  "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+  "status": "defect",
+  "note": "Line 352. Works; defect: label \"Reset {label} sub-pages\" is hard-coded English."
+ },
+ "CONTROL-F93B3AD16935": {
+  "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+  "status": "defect",
+  "note": "Line 367. Works; defect: \"Add a destination\"/\"Close\" and the \"{n} of {max} destinations \u00b7 loading\u2026\" counter beside it are hard-coded English."
+ },
+ "CONTROL-D9DA10C89D94": {
+  "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Now line 163, manager-only, asks via translated window.confirm. Defect: the deleted memory stays on screen (trip_memories is not in the realtime publication and remove() never re-reads)."
+ },
+ "CONTROL-C5ACE7C0F3BB": {
+  "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+  "status": "defect",
+  "note": "Defects: the saved memory does not appear on screen until reload (no re-read, table not realtime); a photo uploaded before a refused insert is left in the bucket with nothing pointing at it; a blank title makes Save do nothing, silently."
+ },
+ "CONTROL-33CF7A6B982D": {
+  "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+  "status": "defect",
+  "note": "Line 181. The write is correct and a refusal is reported, but the screen does not change after a successful resolve/reopen (no re-read; table is not in the realtime publication)."
+ },
+ "CONTROL-359B0000228B": {
+  "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+  "status": "defect",
+  "note": "Line 182. Asks via native confirm and deletes, but the deleted event stays on screen (no re-read)."
+ },
+ "CONTROL-CA35412BB6C4": {
+  "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+  "status": "defect",
+  "note": "Line 192. Insert is correct, but the new event does not appear on screen; a blank title is dropped silently; an emptied When box throws instead of saying so."
+ },
+ "CONTROL-942F1766944F": {
+  "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+  "status": "defect",
+  "note": "Filtering by caller, number and summary (case-insensitive) works and is asserted, but the input has no accessible name: no label, no aria-label, only a placeholder."
+ },
+ "CONTROL-2C7CEB567A30": {
+  "test": "tests/the-front-desk-shows-the-family-number-and-its-calls-and-turns-a-call-action-into-a-reminder.test.ts",
+  "status": "defect",
+  "note": "Save (args, toast, Added state), medium priority for a non-urgent call, pending state (all disabled, spinner) and refused save (error toast, same submission id on retry) all covered. Defect: the Added/busy state is keyed by item index only, so after adding a call's first item, opening another call shows ITS first item as Added and disabled. Also the reminder notes fall back to the English word 'caller' for a call with no name or number."
+ },
+ "CONTROL-22050C3B1B85": {
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "status": "defect",
+  "note": "asks via window.confirm, deletes, toasts; a refused delete toasts the error. DEFECT: the deleted split stays on screen (expense_splits is not in the realtime publication and the handler never re-reads)"
+ },
+ "CONTROL-53E9A158407B": {
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "status": "defect",
+  "note": "settle and unsettle land in the database with settled_at; a refused update toasts. DEFECT: the chip, Outstanding and Settle up do not change on screen (expense_split_shares is unpublished; no re-read)"
+ },
+ "CONTROL-8BC3B91F0F7D": {
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "status": "defect",
+  "note": "insert of split plus even shares, payer share settled, success toast, dialog closes; refused share insert rolls the split back and toasts. DEFECT: the new split never appears on screen (no re-read, tables unpublished)"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "file": "components/marketplace/listing-image.tsx",
+ "test": "tests/a-marketplace-listing-photo-falls-back-to-its-placeholder-when-the-picture-cannot-load.test.ts",
+ "tests_passed": 21,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-74703EA2EBB6",
+   "status": "defect",
+   "it": "CONTROL-74703EA2EBB6 the photo is named after its listing, and a picture the browser cannot load is replaced by the placeholder",
+   "note": "Mapped to the <img> at current line 27 (unchanged since 2026-09-12). The named it renders the real ListingImage, checks the img's src, alt, className, loading=lazy and referrerPolicy=no-referrer, fires the img's own onError and asserts the caller's placeholder replaces it and stays on re-render. Marked defect, not covered, because the same handler misses an error that fires before hydration (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A listing photo whose address is already dead when the page loads keeps the browser's broken-image glyph instead of the placeholder on server-rendered marketplace pages: the <img> is in the server HTML, its error event can fire before React hydrates and attaches onError, and nothing checks for it afterwards.",
+   "evidence": "components/marketplace/listing-image.tsx:27-34 relies only on onError={() => setFailed(true)} and has no ref or mount check. Six server pages render it (app/(app)/marketplace/{auctions,collections,deals,selling}/page.tsx, creators/[id]/page.tsx, item/[id]/page.tsx), so the <img> is in the first HTML. React 19.3 does not replay image error events for hydrated elements: node_modules/react-dom/cjs/react-dom-client.development.js commitMount re-assigns src only for client-created imgs, commitHydratedInstance() is empty, and 'error' is not in discreteReplayableEvents. Next's own Image works around exactly this (node_modules/next/dist/client/image-component.js:158-167, 'If the image has an error before react hydrates, then the error is lost')."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "ListingImage now checks the <img> when React hands it over (a stable ref): one that is already finished with no pixels has its load started again (img.src = img.src, as next/image does), so a dead address that failed before hydration reports to the existing onError and the placeholder replaces it. A loaded or still-loading picture is not fetched twice, and nothing is written off without the browser's own error. Five new its in the test file's last describe fail before the fix and pass after. Confirmed in headless Chromium with real hydration: before, the dead <img> stayed; after, placeholder shown with one retry request.",
+   "commit": "0c2fe4907d1afc5e8b00353b3fcce7b7e88700b5"
+  }
+ ],
+ "notes": [
+  "tests_passed is the final count (16 in the test commit 69a8402ca, 21 after the fix commit).",
+  "Unrelated and pre-existing on the branch base: tests/mobile-assistant-i18n.test.ts 'is reproducibly generated and mirrors all seven source catalogues including placeholders' fails in all three zones (scripts/generate-mobile-assistant-messages.mjs --check: mobile/src/lib/assistant-messages.json is stale against lib/i18n/messages). Neither file is touched here; the other 11 tests/*i18n* files pass."
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "file": "components/modules/family-signals-module.tsx",
+  "test": "tests/family-intelligence-lists-learned-patterns-and-lets-the-family-refresh-keep-dismiss-or-restore-them.test.ts",
+  "tests_passed": 12,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-87BD889BA707", "status": "defect", "it": "CONTROL-87BD889BA707 Refresh recomputes the signals, says so, disables while it runs, and re-reads the page", "note": "Now line 96. Driven: refreshSignalsAction called, every write control disabled while pending, success toast, router.refresh and the new pattern on screen; failure path covered by 'CONTROL-87BD889BA707 Refresh shows the server error and leaves the page as it was when the scan fails'. Defect: the success toast is hard-coded English (line 74), not translated; test asserts only that it carries the count."},
+    {"id": "CONTROL-ACC9705A9AAD", "status": "covered", "it": "CONTROL-ACC9705A9AAD Got it acknowledges that one pattern, and it moves from the active list to the handled list", "note": "Now line 163. setSignalStatusAction(id,'acknowledged') for that card only, router.refresh, pattern leaves active list and appears in handled list; error path in 'CONTROL-ACC9705A9AAD Got it shows the error and keeps the pattern active when the write is refused'."},
+    {"id": "CONTROL-256A2E71EDDA", "status": "covered", "it": "CONTROL-256A2E71EDDA Not useful dismisses that one pattern, and it moves to the handled list marked dismissed", "note": "Now line 167. setSignalStatusAction(id,'dismissed'); reversible via Restore, so no confirm is needed. Error path in 'CONTROL-256A2E71EDDA Not useful shows the error and keeps the pattern when the write fails'."},
+    {"id": "CONTROL-3C45171AE018", "status": "defect", "it": "CONTROL-3C45171AE018 the handled toggle counts the acknowledged and dismissed patterns and shows, then hides, them", "note": "Now line 180. Opens and closes the handled list and shows the count. Defect: the disclosure button has no aria-expanded/aria-controls, so assistive tech cannot tell whether the list is open (minor a11y)."},
+    {"id": "CONTROL-13BBE1B97A2C", "status": "covered", "it": "CONTROL-13BBE1B97A2C Restore puts that one handled pattern back among the active ones", "note": "Now line 191. setSignalStatusAction(id,'active') for that row only, pattern back in the active list, handled count drops; error path in 'CONTROL-13BBE1B97A2C Restore shows the error and leaves the pattern handled when the write fails'."}
+  ],
+  "defects": [
+    {"summary": "Refresh success toast is hard-coded English and hand-pluralised", "evidence": "components/modules/family-signals-module.tsx:74 success(res.data && res.data.signals > 0 ? `Found ${n} pattern${...}.` : 'No new patterns — you’re running smoothly.') bypasses t()/usePlural, so every non-English family sees English."},
+    {"summary": "Handled list shows the raw status enum, untranslated", "evidence": "components/modules/family-signals-module.tsx:190 renders {s.status} ('acknowledged'/'dismissed') directly instead of a translated label."},
+    {"summary": "Evidence chips for four signal kinds are hard-coded English", "evidence": "components/modules/family-signals-module.tsx:45-48 build 'missed N×', 'N events', 'N clashes', 'N overdue', 'N rejected', 'N disputed', 'N people', 'N% adherence', 'a/b done' as English literals; only budget_drift chips use t()."},
+    {"summary": "Handled-list disclosure toggle has no aria-expanded", "evidence": "components/modules/family-signals-module.tsx:180 <button onClick={() => setShowHidden(v => !v)}> carries no aria-expanded/aria-controls; open state is shown only by a rotated chevron."}
+  ],
+  "fixed": []
+}

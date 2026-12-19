@@ -1,0 +1,78 @@
+{
+ "file": "app/reviews/new/review-form.tsx",
+ "test": "tests/the-public-review-form-takes-a-star-rating-and-words-and-thanks-the-reviewer.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-04F6C5653A61",
+   "status": "covered",
+   "it": "CONTROL-04F6C5653A61 after a high rating each public review site is a named link that opens in a new tab, and an unsafe link is not followed",
+   "note": "Link text is now the page's whole translated sentence (no 'Review us on' splice); href passes through safeWebLink, target _blank rel noreferrer; javascript: URL renders with no href."
+  },
+  {
+   "id": "CONTROL-B1CD5D749EFA",
+   "status": "not_exercisable",
+   "it": "CONTROL-04F6C5653A61 after a high rating each public review site is a named link that opens in a new tab, and an unsafe link is not followed",
+   "note": "Decorative ExternalLink icon inside the link; its presence is asserted but it is not a control."
+  },
+  {
+   "id": "CONTROL-A5B6AC63B28E",
+   "status": "covered",
+   "it": "CONTROL-A5B6AC63B28E hovering a star previews that rating and leaving the star row restores the chosen one",
+   "note": "Rating 1 chosen, hover on 4 previews 4 filled stars, the row's onMouseLeave restores 1."
+  },
+  {
+   "id": "CONTROL-2D4C5E3C5811",
+   "status": "covered",
+   "it": "CONTROL-2D4C5E3C5811 each star button is named for its rating and clicking one sets that rating",
+   "note": "Names now translated (1 star / N stars). Clicking 3 then 2 changes the fill and the action receives rating 2."
+  },
+  {
+   "id": "CONTROL-FB429FF6B6D5",
+   "status": "covered",
+   "it": "CONTROL-FB429FF6B6D5 CONTROL-33C5FF106D14 CONTROL-5F18B3473555 CONTROL-E49FEF63BA47 the title, experience, name and email fields carry what was typed to the action",
+   "note": "Located by placeholder (the field has no name attribute and no visible label; placeholder is its only accessible name). Typed value reaches submitReviewAction."
+  },
+  {
+   "id": "CONTROL-33C5FF106D14",
+   "status": "covered",
+   "it": "CONTROL-FB429FF6B6D5 CONTROL-33C5FF106D14 CONTROL-5F18B3473555 CONTROL-E49FEF63BA47 the title, experience, name and email fields carry what was typed to the action",
+   "note": "Textarea located by placeholder; typed body reaches the action."
+  },
+  {
+   "id": "CONTROL-5F18B3473555",
+   "status": "covered",
+   "it": "CONTROL-FB429FF6B6D5 CONTROL-33C5FF106D14 CONTROL-5F18B3473555 CONTROL-E49FEF63BA47 the title, experience, name and email fields carry what was typed to the action",
+   "note": "Name input located by placeholder; typed name reaches the action."
+  },
+  {
+   "id": "CONTROL-E49FEF63BA47",
+   "status": "covered",
+   "it": "CONTROL-FB429FF6B6D5 CONTROL-33C5FF106D14 CONTROL-5F18B3473555 CONTROL-E49FEF63BA47 the title, experience, name and email fields carry what was typed to the action",
+   "note": "Email input (type=email) located by placeholder; typed email reaches the action."
+  },
+  {
+   "id": "CONTROL-D667F2FD7B12",
+   "status": "defect",
+   "it": "CONTROL-D667F2FD7B12 Submit review refuses a missing rating, shows a refusal, is disabled while sending, and thanks the reviewer",
+   "note": "Standalone button (no form; acts by onClick, so not type=submit by design). Covered: no-rating refusal, server refusal text, generic fallback, disabled+spinner while pending, low-rating thank-you. Defect: an action call that throws (offline, new deploy) escapes the transition to the error boundary instead of showing an error on the form."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Submit review loses a thrown server-action call: submitReviewAction rejecting (network failure, redeploy) is not caught inside startTransition, so React 19 sends it to the route error boundary, replacing the form and discarding the typed review, with no message on the form.",
+   "evidence": "app/reviews/new/review-form.tsx submit(): start(async () => { const r = await submitReviewAction(...); ... }) has no try/catch. Test 'Submit review that cannot reach the server says so on the form and lets the reviewer try again' fails before the fix: boundary.errors = [TypeError: Failed to fetch]."
+  },
+  {
+   "summary": "Minor a11y: the star buttons do not expose which rating is selected (no aria-pressed), and the four text fields are labelled only by placeholder.",
+   "evidence": "review-form.tsx star <button> has aria-label only; inputs/textarea have placeholder and no <label> or aria-label. Not fixed (minor a11y)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Submit review catches a thrown submitReviewAction call (offline, redeploy) and shows 'Something went wrong.' on the form, keeping the typed review and a usable button, instead of sending the error to the route error boundary.",
+   "commit": "5c9d8e961"
+  }
+ ]
+}

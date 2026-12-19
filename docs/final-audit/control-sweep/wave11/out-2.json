@@ -1,0 +1,113 @@
+{
+ "file": "components/home/service-client.tsx",
+ "test": "tests/the-home-service-log-records-a-repair-and-removes-a-visit.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-668EAB5D1784",
+   "status": "covered",
+   "it": "CONTROL-668EAB5D1784 the header Log service button opens the Log a service dialog",
+   "note": "now line 46"
+  },
+  {
+   "id": "CONTROL-C324B58B0A81",
+   "status": "covered",
+   "it": "CONTROL-C324B58B0A81 with no history the empty state says so and its own Log service button opens the dialog",
+   "note": "now line 57"
+  },
+  {
+   "id": "CONTROL-746A6A2FD33F",
+   "status": "defect",
+   "it": "CONTROL-746A6A2FD33F a row’s Delete button removes that visit, and a refused delete is reported on the page",
+   "note": "now line 72; named Delete, sends the row id, failure reported; but deletes on one tap with no confirmation"
+  },
+  {
+   "id": "CONTROL-E89BCCAFBD53",
+   "status": "defect",
+   "it": "CONTROL-E89BCCAFBD53 the dialog’s own close removes it without saving",
+   "note": "now line 80; onClose closes it. Defect: a failed save's error renders on the page behind the dialog (ActionError is outside the Modal), and a stale error is not cleared on open/close"
+  },
+  {
+   "id": "CONTROL-3A5D31A1E276",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "now line 81; action called with FormData of every field, dialog closes"
+  },
+  {
+   "id": "CONTROL-B7D679B39445",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "title input (line 82), located by label What was done, name=title, required"
+  },
+  {
+   "id": "CONTROL-0BE2AD9AFA65",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "asset_id select (line 85), options asserted, non-default asset sent"
+  },
+  {
+   "id": "CONTROL-4715F034E342",
+   "status": "covered",
+   "it": "CONTROL-4715F034E342 the Date field starts on the family’s today, not the device’s or UTC’s",
+   "note": "service_date (line 87); default is family-zone today (LA vs Tokyo differ); typed date also sent in the form test"
+  },
+  {
+   "id": "CONTROL-0F83A18546AF",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "provider input (line 90)"
+  },
+  {
+   "id": "CONTROL-7128B8B4D687",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "cost input (line 91), number/decimal"
+  },
+  {
+   "id": "CONTROL-CCF9FFD748A7",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "next_due_on date input (line 93)"
+  },
+  {
+   "id": "CONTROL-FDD86CADA315",
+   "status": "covered",
+   "it": "CONTROL-3A5D31A1E276 CONTROL-B7D679B39445 CONTROL-0BE2AD9AFA65 CONTROL-0F83A18546AF CONTROL-7128B8B4D687 CONTROL-CCF9FFD748A7 CONTROL-FDD86CADA315 the form sends every field the member filled and closes on success",
+   "note": "description textarea (line 94)"
+  },
+  {
+   "id": "CONTROL-47C265DE3C89",
+   "status": "covered",
+   "it": "CONTROL-47C265DE3C89 the Cancel button closes the dialog without saving and is not a submit",
+   "note": "Cancel (line 95)"
+  },
+  {
+   "id": "CONTROL-C9A49990710B",
+   "status": "covered",
+   "it": "CONTROL-C9A49990710B the Save button is the form’s submit and spins while the save runs",
+   "note": "Save (line 95) type=submit, loading while pending; failure case in 'a refused save keeps the dialog open and says why'"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a service visit happens on one tap with no confirmation",
+   "evidence": "components/home/service-client.tsx:72 onClick={() => start(async () => { await run(() => deleteServiceRecordAction(r.id)); })} — no useConfirm; the soft delete also nulls provider/description (actions.ts:216) and nothing on the page restores it. Sibling components/auto/service-client.tsx asks first."
+  },
+  {
+   "summary": "A failed save's error is shown on the page behind the open dialog, not in it; and a stale error persists across open/close",
+   "evidence": "components/home/service-client.tsx:40 renders <ActionError> at the top of the page unconditionally; the Modal (line 80) has none. When saveServiceRecordAction throws, the dialog stays open over its scrim and the reason is hidden behind it. The sibling auto service client renders {!open && <ActionError>} on the page and <ActionError> inside the form, and clears on open/close."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a service visit now asks first (confirm.deleteNamed with the visit's title, confirm.cannotBeUndone), and a declined ask deletes nothing",
+   "commit": "715a5bf6e"
+  },
+  {
+   "summary": "A failed save's reason is shown inside the open dialog (page-level error hidden while the dialog is open), and opening/closing the dialog clears a stale error",
+   "commit": "715a5bf6e"
+  }
+ ],
+ "tests_after_fix": 13
+}

@@ -1,0 +1,58 @@
+{
+ "file": "components/services/services-hub.tsx",
+ "test": "tests/the-services-hub-links-each-open-category-an-upgrade-and-quick-actions.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FABEACFFD242",
+   "status": "defect",
+   "it": "CONTROL-FABEACFFD242 a category card links to its category page, named by its title and its live tool count, and a category the plan turns wholly Off has no card",
+   "note": "Card href, title, description, live count and Off-hiding are covered. Defect: the count ignores the viewer's role (resolveItems called without isManager/isGuest), so a guest's Finances and Home Safety cards count pages the guest is sent away from; the 'Tools'/'Integrations' count word is hard-coded English."
+  },
+  {
+   "id": "CONTROL-7D0FE7190964",
+   "status": "defect",
+   "it": "CONTROL-7D0FE7190964 the Upgrade to Plus banner links to billing with the upgrade prompt below Plus, and is gone on Plus and for a super-admin",
+   "note": "Href and plan/super-admin hiding covered. Defect: a guest is shown the banner, but /dashboard/billing is withheld from guests (refuseGuest redirects them), so it is a dead end."
+  },
+  {
+   "id": "CONTROL-149FAEF868EF",
+   "status": "defect",
+   "it": "CONTROL-149FAEF868EF each Quick Action is a named link to the page where that thing is added",
+   "note": "All four named links and hrefs covered. Defect: Quick Actions skip plan and role gating, so a feature an admin turned Off (e.g. Messages) and Add Expense for a guest (withheld /dashboard/expenses) are still offered."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Category counts ignore the viewer's role: a guest's cards count pages withheld from guests",
+   "evidence": "services-hub.tsx line 35 calls resolveItems(..., featureTiers, planLevel, isSuperAdmin) without isManager(role) / role==='guest', unlike app-shell.tsx and free-tier-sidebar.tsx; a guest sees 'Home Safety 4 Tools' though /dashboard/locator is withheld (lib/auth/guest-scope.ts)."
+  },
+  {
+   "summary": "Quick Actions are not plan- or role-gated: an Off feature or a guest-withheld page is still offered",
+   "evidence": "QUICK_ACTIONS (lines 14-19) render unconditionally; featureTiers {'/dashboard/messages':'off'} still shows 'Send Message', and a guest gets 'Add Expense' to /dashboard/expenses, which refuseGuest redirects."
+  },
+  {
+   "summary": "The Upgrade banner is shown to a guest, whose billing page is withheld",
+   "evidence": "line 67 checks only planLevel and isSuperAdmin; /dashboard/billing is in GUEST_WITHHELD_PREFIXES."
+  },
+  {
+   "summary": "The card count word is hard-coded English",
+   "evidence": "line 55: {count} {cat.countLabel === 'integrations' ? 'Integrations' : `Tool${count === 1 ? '' : 's'}`} bypasses t()/plural."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Category counts ignore the viewer's role: a guest's cards count pages withheld from guests",
+   "commit": "e081fd5b1"
+  },
+  {
+   "summary": "Quick Actions are not plan- or role-gated: an Off feature or a guest-withheld page is still offered",
+   "commit": "e081fd5b1"
+  },
+  {
+   "summary": "The Upgrade banner is shown to a guest, whose billing page is withheld",
+   "commit": "e081fd5b1"
+  }
+ ]
+}

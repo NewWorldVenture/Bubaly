@@ -1,0 +1,135 @@
+[
+ {
+  "component": "app/(app)/admin/marketing/referrals/settings-form.tsx",
+  "test": "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E6737F2C69C2",
+    "it": "CONTROL-E6737F2C69C2 submitting the form posts every field to the save action and then says Saved for two seconds",
+    "note": "Form action called with real FormData of all four fields; button reads 'Saved \u2713' then reverts after 2000ms. A refused save (separate it) rejects to the error boundary and never shows Saved."
+   },
+   {
+    "id": "CONTROL-8E9461BBCCA9",
+    "it": "CONTROL-8E9461BBCCA9 CONTROL-FF08B3F2C9CD the Program enabled checkbox is labelled and unticking it turns the program off",
+    "note": "Label located by caption 'Program enabled' wrapping the checkbox."
+   },
+   {
+    "id": "CONTROL-FF08B3F2C9CD",
+    "it": "CONTROL-8E9461BBCCA9 CONTROL-FF08B3F2C9CD the Program enabled checkbox is labelled and unticking it turns the program off",
+    "note": "name=enabled; unticking omits it from the post (off); a second it ticks it on for a paused program."
+   },
+   {
+    "id": "CONTROL-E89E9376E075",
+    "it": "CONTROL-E89E9376E075 CONTROL-32D007BCEA4F the Referrer reward field shows the current dollars and posts a new amount",
+    "note": "Label 'Referrer reward ($)' wraps the input."
+   },
+   {
+    "id": "CONTROL-32D007BCEA4F",
+    "it": "CONTROL-E89E9376E075 CONTROL-32D007BCEA4F the Referrer reward field shows the current dollars and posts a new amount",
+    "note": "name=referrerRewardDollars, default 12.5 from 1250 cents, max 100; typed 37.5 posts and parses to 3750 cents. No inputMode=decimal (see defects)."
+   },
+   {
+    "id": "CONTROL-C824D4BF5246",
+    "it": "CONTROL-C824D4BF5246 CONTROL-0B64FC6CC263 the Referred reward field shows the current dollars and posts a new amount",
+    "note": "Label 'Referred reward ($)' wraps the input."
+   },
+   {
+    "id": "CONTROL-0B64FC6CC263",
+    "it": "CONTROL-C824D4BF5246 CONTROL-0B64FC6CC263 the Referred reward field shows the current dollars and posts a new amount",
+    "note": "name=referredRewardDollars, default 5, typed 42 posts and parses to 4200 cents."
+   },
+   {
+    "id": "CONTROL-E3747417BA2F",
+    "it": "CONTROL-E3747417BA2F CONTROL-CE87104B0CF8 the Reward label field shows the current label and posts the edited one",
+    "note": "Label 'Reward label' wraps the input."
+   },
+   {
+    "id": "CONTROL-CE87104B0CF8",
+    "it": "CONTROL-E3747417BA2F CONTROL-CE87104B0CF8 the Reward label field shows the current label and posts the edited one",
+    "note": "name=rewardLabel, edited value posted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/celebrations-module.tsx",
+  "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-024CE5BB686A",
+    "it": "CONTROL-024CE5BB686A a failed read shows the error with a retry that re-reads the dates",
+    "note": "Error message shown; retry re-reads family_dates and the list returns."
+   },
+   {
+    "id": "CONTROL-EB92A403C4A3",
+    "it": "CONTROL-EB92A403C4A3 the add dialog closes through its own onClose",
+    "note": "Modal onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-1FF84A0E1B2C",
+    "it": "CONTROL-1FF84A0E1B2C the title field is required: a blank title saves nothing",
+    "note": "Located by label; required; blank saves nothing; typed title saved. Controlled input with no name attribute (handler reads state, not FormData)."
+   },
+   {
+    "id": "CONTROL-CC47AB8FEC5A",
+    "it": "CONTROL-CC47AB8FEC5A the type select offers the four kinds and saves the one picked",
+    "note": "Non-default 'other' picked and saved."
+   },
+   {
+    "id": "CONTROL-14CADD39AB69",
+    "it": "CONTROL-14CADD39AB69 the date field is a required date input: no date saves nothing, a picked date is saved",
+    "note": "type=date, required; missing date blocks save; picked date saved."
+   },
+   {
+    "id": "CONTROL-8B23BF121CCD",
+    "it": "CONTROL-8B23BF121CCD the Cancel button closes the dialog without saving",
+    "note": "type=button; closes; no write."
+   },
+   {
+    "id": "CONTROL-6FCD16A326C3",
+    "it": "CONTROL-6FCD16A326C3 the dialog Add button is the form\u2019s submit and is busy while the save runs",
+    "note": "type=submit; loading/disabled while saving; save lands and dialog closes. Label 'Add' hard-coded English (recorded under F5CA)."
+   }
+  ]
+ },
+ {
+  "component": "components/referrals/referral-panel.tsx",
+  "test": "tests/the-referral-panel-shares-the-familys-code-emails-an-invite-and-applies-a-friends-code.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-819CDC78D3B8",
+    "it": "CONTROL-819CDC78D3B8 the Copy code button copies the family code and shows a check for a moment",
+    "note": "Now line 88. Named by title 'Copy code'; asserts clipboard gets the code, Check icon on that button only, reverts after 1500ms; the refused-clipboard toast is a second it."
+   },
+   {
+    "id": "CONTROL-CAD049CCAE36",
+    "it": "CONTROL-CAD049CCAE36 the Copy link button copies the referral link and shows a check on that button",
+    "note": "Now line 94. Clipboard gets the link; Check on the link button, code button unchanged."
+   },
+   {
+    "id": "CONTROL-F7C763D0680B",
+    "it": "CONTROL-F7C763D0680B the Share button opens the share sheet with the code, reward and link",
+    "note": "Now line 98. navigator.share called with translated title/text and link; fallback to copying the link is a second it."
+   },
+   {
+    "id": "CONTROL-70161B65B8D4",
+    "it": "CONTROL-70161B65B8D4 CONTROL-59606C627649 CONTROL-0B9EE5CFD147 the email form sends the typed address through its labelled field and clears it",
+    "note": "Now line 103 (also gated on canManage). Submitting sends the trimmed typed address, success toast, field cleared. Hidden when paused or for a non-manager (separate it)."
+   },
+   {
+    "id": "CONTROL-59606C627649",
+    "it": "CONTROL-70161B65B8D4 CONTROL-59606C627649 CONTROL-0B9EE5CFD147 the email form sends the typed address through its labelled field and clears it",
+    "note": "Now line 110. sr-only label bound by htmlFor to the email input, text 'A friend\u2019s email'. The input is controlled and has no name attribute; it is located by the label's id."
+   },
+   {
+    "id": "CONTROL-0B9EE5CFD147",
+    "it": "CONTROL-70161B65B8D4 CONTROL-59606C627649 CONTROL-0B9EE5CFD147 the email form sends the typed address through its labelled field and clears it",
+    "note": "Now line 111. type=email; a non-default typed value with spaces reaches the action trimmed."
+   },
+   {
+    "id": "CONTROL-803F37727ADB",
+    "it": "CONTROL-803F37727ADB the Send invite submit button is off while the field is blank and shows Sending\u2026 while it sends",
+    "note": "Now line 120. type=submit inside the form; disabled for blank/whitespace; Sending\u2026 and disabled while pending. Refused invite keeps the address (second it). An action that rejects is a defect (see defects)."
+   }
+  ]
+ }
+]

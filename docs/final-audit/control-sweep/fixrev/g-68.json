@@ -1,0 +1,61 @@
+[
+ {
+  "file": "components/wallet/invest-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AB9F4556E830",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "button at line 71",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "Approve (now aria-label a11y.approve) drives decideInvestOrderAction({orderId, approve:true}), busy-disables only that order, success toast + router.refresh; refusal toasted in 'an Approve the server refuses shows its reason...'. Defect: run() has no try/catch, so a thrown action (network drop) leaves the order's buttons disabled forever and shows no error. Also hard-coded English toasts ('Approved', 'Something went wrong') and row sentence ('wants to', raw side)."
+   },
+   {
+    "id": "CONTROL-BDC580B81A4F",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "button at line 73",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "Reject drives decideInvestOrderAction({orderId, approve:false}); refusal toasted in 'a Reject the server refuses shows its reason'. Same run() defect as Approve (thrown action leaves buttons stuck disabled, error lost). Reject of a pending request is not treated as destructive (child can re-request)."
+   },
+   {
+    "id": "CONTROL-479811C3AF3B",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "ChildInvest at line 87",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "onTrade -> placeInvestOrderAction({childWalletId, assetId, side, shares}) asserted with non-default asset/side/shares; sibling card (canTrade false) offers no trade. Defect: trade() clears the typed shares before the order answers, so a refused order (e.g. not enough money) loses the input; a thrown action leaves Request stuck loading with no error. 'Sent for parent approval' toast is hard-coded English."
+   },
+   {
+    "id": "CONTROL-7140AE267191",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "button at line 179",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "Both directions exercised and the request carries side sell then buy. Defect: the selected side is conveyed only by colour (no aria-pressed), so a screen-reader user cannot tell whether they are about to request a buy or a sell. Labels 'Buy'/'Sell' are hard-coded English."
+   },
+   {
+    "id": "CONTROL-C080E00093BE",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "select at line 185",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "Select located by aria-label 'Investment'; picking Rocket changes value, description, estimate and the request's assetId. Defect: an explanation fetched for the previous investment stays on screen under the newly picked investment's description."
+   },
+   {
+    "id": "CONTROL-C6B03CEC13E7",
+    "file": "components/wallet/invest-view.tsx",
+    "control": "input at line 188",
+    "test": "tests/the-invest-page-approves-orders-requests-trades-explains-investments-and-projects-growth.test.ts",
+    "defect": "Typing 2.5 shows the estimate ($31.25) and enables Request; 0 disables it. Defect: the shares input has no accessible name (placeholder only, no label/aria-label)."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/money-cards-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-343FEBD0DE20",
+    "file": "components/wallet/money-cards-view.tsx",
+    "control": "input at line 495",
+    "test": "tests/the-wallet-cards-page-sets-up-issues-freezes-and-limits-kids-spending-cards.test.ts",
+    "defect": "Typed values, blank and <=0 driven. A limit above the $10,000 server cap was sent and silently lowered by the server while the editor said \"Controls saved\" (defect, fixed in the second commit)."
+   }
+  ]
+ }
+]

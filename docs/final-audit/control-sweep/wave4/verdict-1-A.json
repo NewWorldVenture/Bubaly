@@ -1,0 +1,338 @@
+{
+ "CONTROL-44AF099D388A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-40BB2045370C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A06830F68B36": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-113281D3AF98": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B0F2831E7B75": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A667954B36AC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EFAA31C3738": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-636100623FBC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-273C59C7FC94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F3563A2F3A7B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7746C3B7CD89": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E09045B383DD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-278D60850E17": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-827027504C16": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EE2277B952C2": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-590DC9B3D843": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C2F8E12B178F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2FD2219A31EF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BAD8D0DECEB9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D31449F01E18": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F9294502FB93": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-704EE828F901": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-831507FB8A10": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1F160E96C44C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9B7A3361C6E7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-57A6ECEEECD0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B9D538FE93C9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4AB3F5BD83E8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B19DB0AEFE52": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AC655503C761": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-95CD33121A9B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B33387593DAE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-13334E482EDD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CF64F0269092": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E72B9DED03E4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-92778D85233A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-25C9AE075EB3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-10BB23FB2EAC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E1871EC78906": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1C7927E75F04": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E87B6CC8C433": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-267C9ED42826": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E8F8F474D217": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-246DDF4FB0B9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-14ADCD00AE63": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E4CE165D62E9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-05FC450C08E3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-732DB81C5889": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6FF3169C07E4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EDB815212F08": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B2F98FE997BB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A5D3885FEB3F": {
+  "verdict": "concern",
+  "reason": "The test asserts only the option values of the Type select, never the text the user reads (the sibling Vehicle and Result tests assert it), so blank or wrong option labels (today the raw untranslated enum) would stay green."
+ },
+ "CONTROL-7598637064F0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-66CE6EB5E73F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F674F7C1AA53": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F9F1A00D4765": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-42D7DB95036D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8F3C0E4F497A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7ADBE8BB5AA7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4CE7518734D4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B01A6B13A90F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-ABDB4C5B59E8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2D2FDB917C29": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-31744E6C7138": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1D658EE2D93B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4693CB74DE0C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D96BE17A25BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5F6C2101F288": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F93DC0DD2687": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-04B110FE1CEC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-117EE47C230F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CB572D425CBE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0016A3255C87": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4BAE4B75639B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B8B18F45D2EF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9C6F2AB7C2DF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A0A82EE21C0D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-701F2D461206": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8B2628D3337B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-151B75BA5172": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D9A9761D418A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8008DFF74B9D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DA499676E35A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3D58F291FBB7": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

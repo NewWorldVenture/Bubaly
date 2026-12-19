@@ -1,0 +1,83 @@
+{
+ "file": "components/settings/ai-settings.tsx",
+ "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-674097E5D7F0",
+   "status": "covered",
+   "it": "CONTROL-674097E5D7F0 each autonomy picker offers Recommend, Prepare and Execute as named radios with only the current level checked",
+   "note": "LevelPicker radio buttons (now line 56). Asserts type=button, role=radio, aria-checked only on current, titles; click Recommend saves {behavior:'recommend'} and screen shows it. Level labels/hints are hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-B9C8EE00219A",
+   "status": "covered",
+   "it": "CONTROL-B9C8EE00219A the Switch Bubaly off button saves enabled:false, holds while saving, then offers Switch Bubaly on with the off notice",
+   "note": "Now line 150. Pending-disabled, save args, toast, screen flip and off notice, and back on. Button text hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-0EF2E385FA1F",
+   "status": "covered",
+   "it": "CONTROL-0EF2E385FA1F the Default autonomy picker saves the family default and shows it as chosen",
+   "note": "Now line 171. Optimistic + disabled while saving, save({behavior:'execute'}), inheriting category follows on screen."
+  },
+  {
+   "id": "CONTROL-3753323A060A",
+   "status": "covered",
+   "it": "CONTROL-3753323A060A a category picker saves that category over the rest of the family map and shows it",
+   "note": "Now line 188. Saves the full merged map {finances:'recommend',calendar:'recommend'}; screen updates. Panel lists all AI_CATEGORIES regardless of plan features (recorded defect, not fixed)."
+  },
+  {
+   "id": "CONTROL-B983110C8045",
+   "status": "defect",
+   "it": "CONTROL-B983110C8045 the Memory button turns memory off and on and shows which it is",
+   "note": "Now line 211. Behaviour covered (save memoryEnabled false/true, text On/Off). Defect: accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed), so it neither names what it toggles nor whether it is state or action. Minor a11y/i18n, not fixed."
+  },
+  {
+   "id": "CONTROL-FC0694EE3634",
+   "status": "covered",
+   "it": "CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB the From select, named by its label, moves the start of quiet hours and keeps the end",
+   "note": "Now line 229. Label located by text 'From', htmlFor='quiet-start' resolves to the select."
+  },
+  {
+   "id": "CONTROL-8DACAA286CDB",
+   "status": "covered",
+   "it": "CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB the From select, named by its label, moves the start of quiet hours and keeps the end",
+   "note": "Now line 230. change to 22 saves {start:22,end:6}; screen shows 22 (10pm) and keeps end 6. Also with no quiet hours: picking 20 saves {start:20,end:7} in 'CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB with no quiet hours yet, picking a start fills a 7am end'."
+  },
+  {
+   "id": "CONTROL-7E7CE4F83D2D",
+   "status": "defect",
+   "it": "CONTROL-7E7CE4F83D2D CONTROL-4C8C9E9664F7 the until select, named by its label, moves the end of quiet hours and keeps the start",
+   "note": "Now line 245. Label htmlFor='quiet-end' resolves to the select (covered). Defect: the label text 'until' is hard-coded English while its sibling 'From' is translated. i18n only, not fixed."
+  },
+  {
+   "id": "CONTROL-4C8C9E9664F7",
+   "status": "covered",
+   "it": "CONTROL-7E7CE4F83D2D CONTROL-4C8C9E9664F7 the until select, named by its label, moves the end of quiet hours and keeps the start",
+   "note": "Now line 246. change to 5 saves {start:21,end:5}; screen shows 5 and keeps 21. Refused save path also exercised in 'a refused save is reported and the screen goes back to what the server holds'."
+  },
+  {
+   "id": "CONTROL-1ABCF12B4005",
+   "status": "covered",
+   "it": "CONTROL-1ABCF12B4005 the Clear button removes quiet hours and the panel says none are set",
+   "note": "Now line 262. save({quietHours:null}); Clear button gone, 'No quiet hours set' shown, both selects back to ''. Not destructive (a single setting, re-settable), so no confirm needed."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Hard-coded English across the panel's controls",
+   "evidence": "components/settings/ai-settings.tsx: LEVELS labels/hints (lines 35-37), hourLabel am/pm (42), 'Switch Bubaly off'/'Switch Bubaly on' (155), aria-label 'Default autonomy' (172) and `${category.label} autonomy` (189), memory button 'On'/'Off' (217), label 'until' (245, while 'From' at 229 uses t('aiSettings.from')); category labels/descriptions come from English constants in lib/ai/categories.ts."
+  },
+  {
+   "summary": "Memory toggle's accessible name is only 'On'/'Off' with no aria-pressed",
+   "evidence": "components/settings/ai-settings.tsx:211-218 \u2014 a Button whose content is 'On' or 'Off'; aria-describedby='memory-hint' gives a description but not a name, so a screen reader hears 'On, button' without knowing whether that is the state or the action."
+  },
+  {
+   "summary": "The panel offers an autonomy dial for every category, including features the family's plan does not include",
+   "evidence": "components/settings/ai-settings.tsx:182 maps AI_CATEGORIES directly; lib/ai/categories.ts documents 'a family that cannot see a feature is not offered a dial for it' and exports visibleCategories(), which nothing outside tests calls. Not fixed: needs the family's resolved feature tiers (and a decision on 'locked' vs 'hidden' features) plumbed into the panel, beyond a component-only fix."
+  }
+ ],
+ "fixed": []
+}

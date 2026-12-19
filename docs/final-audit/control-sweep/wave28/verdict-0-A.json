@@ -1,0 +1,6 @@
+{
+  "CONTROL-F02984FDBAD7": {"verdict": "sound", "reason": "Renders the real server component with the real ButtonLink and next/link and asserts exactly one anchor, href /signup to an existing page, accessible name equal to the translated words, and no nested button, so removing or misrouting the link fails it."},
+  "CONTROL-2530E41400C6": {"verdict": "sound", "reason": "The merged anchor is asserted to carry ButtonLink's large primary classes (h-[3.25rem], bg-brand, focus-ring) and the exact translated label, with a sibling test proving the label follows the de-DE catalogue, which is the correct behaviour for the former Button."},
+  "CONTROL-B71EBBD54320": {"verdict": "sound", "reason": "Renders the real ListRow and AppText, finds the single Pressable, asserts button role and title label, invokes the component's own onPress prop and checks the callback fires once, and checks the pressed/released opacity function, so breaking any part of the Pressable fails the test."},
+  "CONTROL-16E157E2BC45": {"verdict": "sound", "reason": "Native tab presses cannot be driven, but the test renders the real layout with only Tabs/Ionicons mocked and asserts exactly five Tabs.Screen entries in order with names, titles and keys, and that the set equals the route files on disk, so removing, renaming or reordering a tab fails it."}
+}

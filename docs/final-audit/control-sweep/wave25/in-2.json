@@ -1,0 +1,20 @@
+{
+ "file": "components/marketing/hero-outcomes.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-67FC6FFD47E6",
+   "desc": "Link at line 44",
+   "then": "      <nav aria-label={t('root.exploreFamilyTools')} className=\"grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5\">\n        {HERO_OUTCOMES.map((outcome) => (\n          <Link\n            key={outcome.href}\n            href={outcome.href}\n            className=\"focus-visible:focus-ring group flex flex-col items-center rounded-xl px-2 py-3 text-center transition hover:bg-white/[0.045]\""
+  },
+  {
+   "id": "CONTROL-4ABF4020D3B8",
+   "desc": "Link at line 77",
+   "then": "        <span className=\"text-sm font-semibold text-white/70\">{t('heroOutcomes.moreTitle')}</span>\n        {MORE_OUTCOMES.map((more) => (\n          <Link key={more.outcomeId} href={more.href} className=\"focus-visible:focus-ring inline-flex min-h-11 items-center text-sm text-white/65 underline-offset-4 transition hover:text-white hover:underline\">\n            {t(more.labelKey)}\n          </Link>\n        ))}"
+  },
+  {
+   "id": "CONTROL-629232FF9EAD",
+   "desc": "Link at line 81",
+   "then": "          </Link>\n        ))}\n        <Link href=\"/features\" className=\"focus-visible:focus-ring inline-flex min-h-11 items-center text-sm font-semibold text-violet-300 underline-offset-4 transition hover:underline\">\n          {t('heroOutcomes.moreLink')} \u2192\n        </Link>\n      </div>"
+  }
+ ]
+}

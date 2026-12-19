@@ -1,0 +1,539 @@
+[
+ {
+  "component": "components/modules/meals-module.tsx",
+  "test": "tests/the-meal-planner-plans-the-week-keeps-recipes-and-groceries-and-runs-the-family-vote.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2CA903FE8939",
+    "it": "CONTROL-2CA903FE8939 a dish photo that fails to load is replaced by the meal emoji",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0E03BA79C539",
+    "it": "CONTROL-0E03BA79C539 a week that could not be read shows why, and Try again re-reads it",
+    "note": "Plans ErrorState now at line 449 with onRetry=refresh; real ErrorState used so Try again is driven."
+   },
+   {
+    "id": "CONTROL-5AA63295BBC1",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": "Header button is now \"Add meal to library\"; opens NewMealModal."
+   },
+   {
+    "id": "CONTROL-D916D231A931",
+    "it": "CONTROL-D916D231A931 Recipe Search opens the recipes tab with its search box",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-77247B7954A4",
+    "it": "CONTROL-77247B7954A4 CONTROL-A0EE19D10EED More opens the menu and a click outside it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A0EE19D10EED",
+    "it": "CONTROL-77247B7954A4 CONTROL-A0EE19D10EED More opens the menu and a click outside it closes it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6ABC2AD78047",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D1DB7A8C0489",
+    "it": "CONTROL-D1DB7A8C0489 each tab shows its own panel and is marked pressed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9B1EB3052403",
+    "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3660A3C18BA6",
+    "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CFBA44EB6B79",
+    "it": "CONTROL-9B1EB3052403 CONTROL-3660A3C18BA6 CONTROL-CFBA44EB6B79 the week arrows move a week back and forward, and This Week returns to today",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-88F211793DD2",
+    "it": "CONTROL-88F211793DD2 Add this week to the list sends the week (and the pantry choice) and opens the grocery tab with what changed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5EAC26510425",
+    "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+    "note": "Old clickable day cell is now a per-slot picker button (dinners-only view)."
+   },
+   {
+    "id": "CONTROL-50AF24ED5C6A",
+    "it": "CONTROL-50AF24ED5C6A the remove button on a planned dinner removes that plan and the slot goes back to Choose a meal",
+    "note": "Remove button on a planned dinner; success and refused paths."
+   },
+   {
+    "id": "CONTROL-73DAC3817052",
+    "it": "CONTROL-73DAC3817052 CONTROL-77DC0B401EAD Show all meals lists every meal of the day: a breakfast slot opens its picker and its remove button removes it",
+    "note": "Old list row is now the per-slot picker button in Show all meals mode."
+   },
+   {
+    "id": "CONTROL-77DC0B401EAD",
+    "it": "CONTROL-73DAC3817052 CONTROL-77DC0B401EAD Show all meals lists every meal of the day: a breakfast slot opens its picker and its remove button removes it",
+    "note": "Remove button in Show all meals mode, labelled \"Remove meal: <meal>, <day>\"."
+   },
+   {
+    "id": "CONTROL-55D39A8410D4",
+    "it": "CONTROL-55D39A8410D4 View all beside Recently Cooked opens the recipes tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-35EDBDAA0926",
+    "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CBE6174E2327",
+    "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-89857CD42C9C",
+    "it": "CONTROL-35EDBDAA0926 CONTROL-CBE6174E2327 CONTROL-89857CD42C9C the recipe search filters the grid by name and Clear empties it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BADEE02A3C4C",
+    "it": "CONTROL-BADEE02A3C4C CONTROL-165385E6AB62 the grocery tab has its own Add this week button and a link to the full list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-165385E6AB62",
+    "it": "CONTROL-BADEE02A3C4C CONTROL-165385E6AB62 the grocery tab has its own Add this week button and a link to the full list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-603A80B5183E",
+    "it": "CONTROL-603A80B5183E ticking a grocery item on the grocery tab checks it through the shopping action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A40BDD43B594",
+    "it": "CONTROL-A40BDD43B594 the favourites tab lists only favourites and unfavouriting empties it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-12CE3EB2656A",
+    "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+    "note": "Link href now goes through safeWebLink(selectedDinner.meal.recipe_url)."
+   },
+   {
+    "id": "CONTROL-F6CC8087FC8B",
+    "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5942F1D8FAD8",
+    "it": "CONTROL-12CE3EB2656A CONTROL-F6CC8087FC8B CONTROL-5942F1D8FAD8 the dinner card links to the recipe and its arrows step through the week\u2019s dinners",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1AB3AF7D0783",
+    "it": "CONTROL-1AB3AF7D0783 CONTROL-4A9D524844BE the family vote card shows the options and a pick records the member\u2019s ballot",
+    "note": "FamilyVoteCard now also takes canVote."
+   },
+   {
+    "id": "CONTROL-31C3F69E74D8",
+    "it": "CONTROL-751E14B4D0A5 CONTROL-31C3F69E74D8 the sidebar grocery list ticks an item by its name and View List opens the grocery tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-751E14B4D0A5",
+    "it": "CONTROL-751E14B4D0A5 CONTROL-31C3F69E74D8 the sidebar grocery list ticks an item by its name and View List opens the grocery tab",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B93534365D2E",
+    "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+    "note": "The add-cell Modal is now MealPicker; its onClose and Cancel both close it."
+   },
+   {
+    "id": "CONTROL-CABA46042EFB",
+    "it": "CONTROL-5EAC26510425 CONTROL-B93534365D2E CONTROL-CABA46042EFB an empty dinner slot opens the picker, and a saved meal picked there is planned into that slot",
+    "note": "Library pick is now select-then-Save; asserts planMealAction({date, mealType, mealId}) and readback."
+   },
+   {
+    "id": "CONTROL-B7731E4986C6",
+    "it": "CONTROL-B7731E4986C6 Create a meal in the picker plans a new named meal, and a refused plan is shown in the dialog",
+    "note": "Old \"new meal\" link in picker now toggles custom \"Create a meal\" mode in the picker; planMealAction with mealName/ingredients."
+   },
+   {
+    "id": "CONTROL-AA3572D12580",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-22814D075756",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C634A3F98E21",
+    "it": "CONTROL-C634A3F98E21 CONTROL-89857CD42C9C the heart on a recipe favourites it, and a write the database refuses is reported",
+    "note": "aria-label now translated (uiText.favorite / uiText.unfavorite); refused write toasts."
+   },
+   {
+    "id": "CONTROL-4A9D524844BE",
+    "it": "CONTROL-1AB3AF7D0783 CONTROL-4A9D524844BE the family vote card shows the options and a pick records the member\u2019s ballot",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7FEDC9F4D5FD",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-07EC2FDC4794",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F13307B75465",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-50F4A2F3DD62",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-38D77A6B1C92",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8F677069BF90",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-059581A8DC6A",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-92FAB6A6F409",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5534CD000D2C",
+    "it": "CONTROL-5534CD000D2C Cancel closes the auto-planner without planning",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-21811049193F",
+    "it": "CONTROL-6ABC2AD78047 CONTROL-22814D075756 CONTROL-7FEDC9F4D5FD CONTROL-07EC2FDC4794 CONTROL-F13307B75465 CONTROL-50F4A2F3DD62 CONTROL-38D77A6B1C92 CONTROL-8F677069BF90 CONTROL-059581A8DC6A CONTROL-92FAB6A6F409 CONTROL-21811049193F Auto-plan the week sends the chosen meals, diet, notes and options to the planner and saves what it wrote",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7D3C24AFA88E",
+    "it": "CONTROL-7D3C24AFA88E CONTROL-AA230502887C Analyze week asks for the week\u2019s nutrition and Re-analyze asks for a fresh one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AA230502887C",
+    "it": "CONTROL-7D3C24AFA88E CONTROL-AA230502887C Analyze week asks for the week\u2019s nutrition and Re-analyze asks for a fresh one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-7A8D38D2432E",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ECE021F06051",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9BC6A521D3FB",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": "Name input now controlled, in CustomMealFields."
+   },
+   {
+    "id": "CONTROL-FAF0E6C7E860",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5C0C1F24A35A",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F8C3FD810E10",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5DD81743BF54",
+    "it": "CONTROL-5DD81743BF54 Cancel closes the Add Meal dialog without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5B98B92EDF1F",
+    "it": "CONTROL-5AA63295BBC1 CONTROL-AA3572D12580 CONTROL-7A8D38D2432E CONTROL-ECE021F06051 CONTROL-9BC6A521D3FB CONTROL-FAF0E6C7E860 CONTROL-5C0C1F24A35A CONTROL-F8C3FD810E10 CONTROL-5B98B92EDF1F Add meal to library saves the named meal with its type, photo and recipe link",
+    "note": "Submit now labelled \"Save meal\"; pending state (loading/disabled) asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/health-module.tsx",
+  "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-D48394F2C07F",
+    "it": "CONTROL-D48394F2C07F a failed read shows the load error, and Try again re-reads every list and shows the page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3AD5A45EB0A4",
+    "it": "CONTROL-3AD5A45EB0A4 the header Log metric button opens the Log health metric dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-711DC8A602EE",
+    "it": "CONTROL-711DC8A602EE the header Log workout button opens the Log workout dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-91DECA9AE2E2",
+    "it": "CONTROL-91DECA9AE2E2 the Set goals link in Activity summary opens the Set health goal dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A182F2634D88",
+    "it": "CONTROL-A182F2634D88 the empty Activity summary offers Log metric, which opens the metric dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D7FEFCA74BF0",
+    "it": "CONTROL-D7FEFCA74BF0 the empty Family health at a glance offers Log metric, which opens the metric dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A2869237A980",
+    "it": "CONTROL-A2869237A980 the Log workout link beside Recent workouts opens the workout dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-35A11668C1AF",
+    "it": "CONTROL-35A11668C1AF the empty Recent workouts offers Log workout, which opens the workout dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6522C4BF516F",
+    "it": "CONTROL-6522C4BF516F the Log symptom button on the Symptom journal opens the Log symptom dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C8CF10FDDD56",
+    "it": "CONTROL-C8CF10FDDD56 the empty Symptom journal offers Log symptom, which opens the symptom dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DAF740DE09C4",
+    "it": "CONTROL-DAF740DE09C4 the Add checkup button under Upcoming checkups opens the Add appointment dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-67AE1FE16BFD",
+    "it": "CONTROL-67AE1FE16BFD the Ask AI button opens the AI health coach dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E5DBE4BB98A3",
+    "it": "CONTROL-E5DBE4BB98A3 the Add appointment dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-85D033CD5A51",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DB22A8E520D4",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-37B09BCA7582",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E10914998E4F",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F109473CA2B1",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5EAE968B25A9",
+    "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1E3F77CC4BAC",
+    "it": "CONTROL-1E3F77CC4BAC the Log health metric dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A3A001D59E8D",
+    "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E422392CC18F",
+    "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3E3F223F950C",
+    "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-646615AA9900",
+    "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4EC06DD857DD",
+    "it": "CONTROL-4EC06DD857DD the Log workout dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D19357155CBE",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-233BF321961F",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ADCA727B6AE9",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B4C0EC68A2A1",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-474D0BFE27B2",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-115F2F4A404C",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-030F8898AF41",
+    "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A2867D367288",
+    "it": "CONTROL-A2867D367288 the Log symptom dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5114ED760698",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E0786A449436",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-33A4371F9A65",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-702BEF1E5928",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-769D6BEF7C3F",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D71A82A1B93D",
+    "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CC73BEBACEED",
+    "it": "CONTROL-CC73BEBACEED the Set health goal dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-35557398B64D",
+    "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-B68499029AC2",
+    "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F34A3B995CAC",
+    "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2E9EBB9804E0",
+    "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3DAEF6BCC421",
+    "it": "CONTROL-3DAEF6BCC421 the AI health coach dialog closes from its close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3EA14E8A0DE2",
+    "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2458D82460F9",
+    "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-66AE26DA7C02",
+    "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+    "note": ""
+   }
+  ]
+ }
+]

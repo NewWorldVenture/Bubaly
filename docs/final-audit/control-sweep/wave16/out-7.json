@@ -1,0 +1,68 @@
+{
+  "file": "components/moments/moments-view.tsx",
+  "test": "tests/the-moments-page-lines-up-each-upcoming-event-with-one-tap-prep-steps.test.ts",
+  "tests_passed": 13,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-4D0DA94DACDD",
+      "status": "covered",
+      "it": "\"Try again\" on the departure-plans warning re-runs the page so the saved plans are read again",
+      "note": "Now line 215. Locates the button inside the role=alert departure warning, asserts its name and type=button, clicks it and asserts router.refresh() ran once and nothing was saved."
+    },
+    {
+      "id": "CONTROL-11C9939A9E9E",
+      "status": "covered",
+      "it": "\"Open Calendar\" on the empty page links to the family calendar",
+      "note": "Now line 253. With no events, the empty state shows 'Nothing on the horizon' and a link named 'Open Calendar' to /dashboard/calendar."
+    },
+    {
+      "id": "CONTROL-56DB48A8B679",
+      "status": "defect",
+      "it": "the tick box marks a step done, saves only that step, and unticks it on a second tap",
+      "note": "Now line 311. Covered: name 'Mark \"...\" done', aria-pressed, setMomentPrepDoneAction({eventId, stepId, done}) both ways, the 1/5 count, and the rollback plus server error toast on failure. Defect: toggle() writes over the session's ticks with the `taps` snapshot from the render it was started in, so a tick made while an earlier Add/Remind/tick is still running vanishes from the screen."
+    },
+    {
+      "id": "CONTROL-BEB759F625AE",
+      "status": "defect",
+      "it": "\"Add 3\" puts the snacks on the grocery list, waits while it runs, ticks the step and offers Undo",
+      "note": "Now line 335. Covered: addMomentGroceryAction({familyId, items}), disabled while in flight, 'Added 3 to your grocery list' with Undo, the tick, Undo calling removeMomentGroceryAction({ids}); plus 'Already on your list' and the failure toast in two more its. Defect: Undo removes the groceries but leaves the step ticked on screen and in the saved prep, because its check reads `done` from the render before the tick."
+    },
+    {
+      "id": "CONTROL-282E01221E33",
+      "status": "covered",
+      "it": "\"Remind\" on the leave-by step sets a reminder at the leave time, waits while it runs and ticks the step",
+      "note": "Now line 344. createMomentReminderAction with title 'Leave for Soccer game' and remindAtISO 35 min before kick-off, disabled while in flight, 'Reminder set', the tick. A second it covers the packing step's night-before time and the refused-reminder toast."
+    },
+    {
+      "id": "CONTROL-19A8DB65B652",
+      "status": "covered",
+      "it": "the chevron on the forecast step links to Weather, named for the step",
+      "note": "Now line 352; aria-label now comes from t('itemAction.openTitled'). Asserts href /dashboard/weather and accessible name 'Open: Check the forecast'."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Undo on the 'Added N to your grocery list' toast removes the groceries but leaves the prep step ticked (on screen and saved).",
+      "evidence": "components/moments/moments-view.tsx:172 - the Undo onClick checks `(done[event.id] ?? []).includes(item.id)` and calls `toggle` from the closure of the render in which 'Add' was tapped, before line 185 ticked the step, so the check is false and no untick is sent."
+    },
+    {
+      "summary": "A tick made while another tick, Add or Remind is still running disappears from the screen when the earlier one finishes or fails.",
+      "evidence": "components/moments/moments-view.tsx:149-155 - toggle() computes from the render-time `done`/`taps` and calls `setTaps({ ...taps, [eventId]: next })` and, on failure, `setTaps(prev)`; the void toggle() after an awaited Add/Remind (lines 185, 201) runs with the stale snapshot and overwrites the newer tick (the server still has it, so the screen disagrees with what is saved)."
+    },
+    {
+      "summary": "Minor: hard-coded English on the card ('Add N', 'Mark \"...\" done' / 'not done' names, 'Ready', 'N upcoming', 'Overlaps', category chips, fallback toasts 'Could not save' etc.); and every Remind button is named just 'Remind', with no step in its name.",
+      "evidence": "components/moments/moments-view.tsx:52-53, 155, 229, 286, 293, 320, 341, 350."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Undo on 'Added N to your grocery list' now unticks the prep step it ticked (screen and save).",
+      "commit": "a6bdd75d5"
+    },
+    {
+      "summary": "A tick made while another tick, Add or Remind is in flight is no longer wiped from the screen; a failed tick puts back only its own step.",
+      "commit": "a6bdd75d5"
+    }
+  ]
+}

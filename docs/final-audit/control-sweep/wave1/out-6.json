@@ -1,0 +1,382 @@
+{
+ "file": "components/modules/medical-records-module.tsx",
+ "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5F182E9C70AB",
+   "status": "covered",
+   "it": "CONTROL-5F182E9C70AB the At the Doctor button opens the check-in picker listing yourself and each member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-55C7D946F9D2",
+   "status": "covered",
+   "it": "CONTROL-55C7D946F9D2 the header Add Doctor button opens a blank Add Doctor form",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-BB1F169F00D5",
+   "status": "covered",
+   "it": "CONTROL-BB1F169F00D5 the section's + Add insurance link opens a blank Add insurance form",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-4E5750AD95B8",
+   "status": "covered",
+   "it": "CONTROL-4E5750AD95B8 the empty state's Add insurance button opens the same blank form",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-D5B4CAC57DEA",
+   "status": "covered",
+   "it": "CONTROL-D5B4CAC57DEA a card's Edit pencil opens Edit insurance filled from that policy",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-3A39B99760CB",
+   "status": "covered",
+   "it": "CONTROL-3A39B99760CB a card's Delete asks first, deletes on yes, keeps on no, and reports a failed delete",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-8B36C61BBEB0",
+   "status": "covered",
+   "it": "CONTROL-8B36C61BBEB0 the section's Add Doctor link opens a blank Add Doctor form",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-E71E037A381C",
+   "status": "covered",
+   "it": "CONTROL-E71E037A381C the empty state's Add Doctor button opens the form",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-393DBF32FB48",
+   "status": "covered",
+   "it": "CONTROL-393DBF32FB48 CONTROL-9D8C788706B5 a group's Info File opens that group's provider sheet, and its Close shuts it",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-56B44B5422B1",
+   "status": "covered",
+   "it": "CONTROL-56B44B5422B1 a doctor's phone number is a tel: link that dials it",
+   "note": "Anchor; asserted href tel:<phone> and its accessible name is the number."
+  },
+  {
+   "id": "CONTROL-626A19ECCE39",
+   "status": "covered",
+   "it": "CONTROL-626A19ECCE39 a doctor's Edit pencil opens Edit Doctor filled from that doctor, and Save Changes updates it",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-2A3A6CE85432",
+   "status": "covered",
+   "it": "CONTROL-2A3A6CE85432 a doctor's Delete asks first, deletes on yes, keeps on no, and reports a failed delete",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-CF87F7843175",
+   "status": "covered",
+   "it": "CONTROL-CF87F7843175 a member's Edit pencil opens the health profile form for that member, filled from their profile",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-BD6857A7E44E",
+   "status": "covered",
+   "it": "CONTROL-BD6857A7E44E the doctor dialog is titled Add Doctor and closes from its own close without saving",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-305499454DC4",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F1D6D1E1F034",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-923CBB319F56",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-425FBEAA3ABC",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-2CDC9BBFFF57",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-135561781119",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-5ADE96A62E99",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-CCBDF54C2151",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-1D31DCAFDC3A",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-81EE8D63BD5E",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Wrapping label of the primary-provider checkbox; label text names the checkbox."
+  },
+  {
+   "id": "CONTROL-F067E7D98ED0",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F92D54D6405E",
+   "status": "covered",
+   "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-8DA7DF35B5C7",
+   "status": "covered",
+   "it": "CONTROL-8DA7DF35B5C7 the insurance dialog is titled for add or edit and closes from its own close without saving",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-FE0635D9C270",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-09DE0B84EB94",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-CB7028B7A365",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F22B4D3BFBEF",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-D1D1365EAE74",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-0793428E46ED",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-5AE6D3AE3240",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F6BD84A3D658",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-5F5047B6B677",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F61EFF03912E",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-712AD949D668",
+   "status": "covered",
+   "it": "CONTROL-712AD949D668 CONTROL-8012781C5831 the Take photo / Upload control uploads the picked card photo, shows Uploading while it goes, and reports a refused file",
+   "note": "Card photo picker label; shows Uploading... while pending."
+  },
+  {
+   "id": "CONTROL-8012781C5831",
+   "status": "covered",
+   "it": "CONTROL-712AD949D668 CONTROL-8012781C5831 the Take photo / Upload control uploads the picked card photo, shows Uploading while it goes, and reports a refused file",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-5B73DE71B524",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Wrapping label of the primary-plan checkbox."
+  },
+  {
+   "id": "CONTROL-7DDF3A6CF503",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F62433AEA1E4",
+   "status": "covered",
+   "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F2DFF0BEAF67",
+   "status": "covered",
+   "it": "CONTROL-F2DFF0BEAF67 the health profile dialog closes from its own close without saving",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-02F605DD90FA",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-1F4905B7D9DB",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-7E2B02BACC9A",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-15192B170454",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-5F20BB7AA8FF",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-3E076D2FE74F",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-BE573F83A6CB",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Dental notes textarea, exercised with kind=dental."
+  },
+  {
+   "id": "CONTROL-293D7B49E566",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-DFA2C96922E5",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-F2EE818130BE",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-09CC791D2CA4",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-DD150F902435",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-0DA96258852A",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-B72E1EC9A0E2",
+   "status": "covered",
+   "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-692D6C648744",
+   "status": "covered",
+   "it": "CONTROL-692D6C648744 the check-in picker dialog closes from its own close without opening a sheet",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-C5593D4DB6DB",
+   "status": "covered",
+   "it": "CONTROL-C5593D4DB6DB CONTROL-42854FDAA630 picking yourself opens your check-in sheet, with the family policy, and its Close shuts it",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-9D084022CB3D",
+   "status": "covered",
+   "it": "CONTROL-9D084022CB3D picking another member opens their check-in sheet with their own policy, providers and medications",
+   "note": "Mapped to current source by its `then` line."
+  },
+  {
+   "id": "CONTROL-9D8C788706B5",
+   "status": "covered",
+   "it": "CONTROL-393DBF32FB48 CONTROL-9D8C788706B5 a group's Info File opens that group's provider sheet, and its Close shuts it",
+   "note": "Real ProviderInfoSheet rendered; its Close button (onClose) asserted to remove the sheet."
+  },
+  {
+   "id": "CONTROL-42854FDAA630",
+   "status": "covered",
+   "it": "CONTROL-C5593D4DB6DB CONTROL-42854FDAA630 picking yourself opens your check-in sheet, with the family policy, and its Close shuts it",
+   "note": "Real CheckInSheet rendered; content (member, policy fallback, profile) and Close asserted."
+  }
+ ],
+ "defects": [],
+ "notes": "Written as .test.ts with tests/helpers/module-harness.tsx (vitest include is tests/**/*.test.ts; @testing-library/react is not installed). Full-project tsc was OOM-killed (many parallel tsc runs on the host); a scoped tsc over the test file and its whole import graph (extends repo tsconfig) is clean. Not filed as defects (copy only): hardcoded English strings \"Fax\", \"PRIMARY\", \"Plan\", \"None reported\", \"(Me)\", \"No profile yet ...\" bypass i18n."
+}

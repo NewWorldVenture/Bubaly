@@ -1,0 +1,234 @@
+{
+ "file": "components/modules/passwords-module.tsx",
+ "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+ "tests_passed": 33,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0664E0DC97A4",
+   "status": "covered",
+   "it": "CONTROL-0664E0DC97A4 a failed read shows the error with a retry that re-reads the vault",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-79B3219763E7",
+   "status": "covered",
+   "it": "CONTROL-79B3219763E7 the header Add entry button opens a blank Add entry dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FE17ED7D78D1",
+   "status": "covered",
+   "it": "CONTROL-FE17ED7D78D1 the search box narrows the cards by name, username, link or note, and says so when nothing matches",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-34321C5D1385",
+   "status": "covered",
+   "it": "CONTROL-34321C5D1385 the All chip counts every entry and clears the category filter",
+   "note": "Covered. Its text is the fragment 'All (' + count + ')' (see defects)."
+  },
+  {
+   "id": "CONTROL-0BFF4EB3CD80",
+   "status": "defect",
+   "it": "CONTROL-0BFF4EB3CD80 when the last entry of the filtered category is deleted or moved to another category, the vault shows everything again instead of \"No matches\"",
+   "note": "The chip itself works and is driven by 'CONTROL-0BFF4EB3CD80 a category chip appears for each category in use, shows only that category, and a second click shows everything again'. Defect: a filter on a category whose last entry was deleted or re-filed stayed in force with no chip to clear it. Fixed in the second commit; the named it failed before the fix."
+  },
+  {
+   "id": "CONTROL-143028A2EA2F",
+   "status": "covered",
+   "it": "CONTROL-143028A2EA2F an empty vault offers Add your first entry, which opens the Add entry dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-57BFE35B703A",
+   "status": "covered",
+   "it": "CONTROL-57BFE35B703A the actions button is named for its entry, opens that entry’s menu, and closes it on a second click or on Escape",
+   "note": "Covered, including Escape. The button has no aria-expanded/aria-haspopup (minor a11y, see defects)."
+  },
+  {
+   "id": "CONTROL-F237ABD1DA18",
+   "status": "covered",
+   "it": "CONTROL-F237ABD1DA18 a click outside the open menu, on its scrim, closes it without changing the entry",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-43754830AAA2",
+   "status": "covered",
+   "it": "CONTROL-43754830AAA2 Star pins an entry to the top, Unstar puts it back, and a refused or failed change is reported",
+   "note": "Covered. The item's words 'Star'/'Unstar' are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-20716AC33043",
+   "status": "covered",
+   "it": "CONTROL-20716AC33043 Edit opens that entry in the Edit entry dialog with everything it holds, the secret hidden",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC63BC300F2C",
+   "status": "covered",
+   "it": "CONTROL-EC63BC300F2C Delete in the menu asks first, naming the entry, and deletes nothing yet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0D755FC7233D",
+   "status": "covered",
+   "it": "CONTROL-0D755FC7233D the username row is labelled for the kind of entry, shows the value, and is left out when there is none",
+   "note": "Covered. Row labels 'Network'/'Number'/'Username' and 'Password'/'Code'/'Secret' are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-75C4F1BADC5A",
+   "status": "covered",
+   "it": "CONTROL-75C4F1BADC5A Reveal shows that entry’s secret and Hide masks it again; an empty secret reveals as a dash",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-668236EACF06",
+   "status": "covered",
+   "it": "CONTROL-668236EACF06 Copy secret copies the secret without revealing it, reports a failure, and is disabled when there is no secret",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DD20218C205E",
+   "status": "covered",
+   "it": "CONTROL-DD20218C205E the link opens the saved address in a new tab, adding https:// to a bare domain, and is left out when there is none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3F3F80CB2A78",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the link; the link itself is CONTROL-DD20218C205E."
+  },
+  {
+   "id": "CONTROL-57065EA2AE19",
+   "status": "covered",
+   "it": "CONTROL-57065EA2AE19 the dialog is titled for adding or editing, and closing it puts it away without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A40C4D1EAA9F",
+   "status": "covered",
+   "it": "CONTROL-A40C4D1EAA9F submitting the form adds the entry for this family and shows it, saves edits to the same entry, and keeps the dialog open with the reason when it fails",
+   "note": "Covered. Success toasts 'Entry saved'/'Entry updated' are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-1E56FE7FCD24",
+   "status": "covered",
+   "it": "CONTROL-1E56FE7FCD24 the Category select offers the nine kinds, renames the fields to suit, and saves the kind picked",
+   "note": "Covered. The fields it renames ('Network name', 'Card number', 'Code', ...) are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-FB63DE81098D",
+   "status": "covered",
+   "it": "CONTROL-FB63DE81098D the Name field is required, and what is typed there is the entry’s name, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0249BDB3E040",
+   "status": "covered",
+   "it": "CONTROL-0249BDB3E040 the username field saves what is typed, trimmed, and shows it on the card; left blank it saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2F8044AEE890",
+   "status": "covered",
+   "it": "CONTROL-2F8044AEE890 the secret field is typed hidden and saved exactly as typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-812FB9BA9C7D",
+   "status": "covered",
+   "it": "CONTROL-812FB9BA9C7D the eye button beside the secret shows what is typed and hides it again, and never submits the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EF46C67289EB",
+   "status": "covered",
+   "it": "CONTROL-EF46C67289EB the Link field saves the address typed, trimmed, and the card links to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0796467A5130",
+   "status": "covered",
+   "it": "CONTROL-0796467A5130 the Belongs to select offers the whole family or one member, and the card names the member it was saved for",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-59E09D3D5D04",
+   "status": "covered",
+   "it": "CONTROL-59E09D3D5D04 the Notes box saves the note typed, trimmed, and the card shows it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0D08F274B31F",
+   "status": "covered",
+   "it": "CONTROL-0D08F274B31F the \"Pin to top (favorite)\" label wraps its checkbox, so the words name it and toggle it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6BD043F08BE2",
+   "status": "covered",
+   "it": "CONTROL-6BD043F08BE2 ticking the favorite checkbox saves the entry starred at the top, and unticking it in an edit unstars it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A4095A67B0C9",
+   "status": "covered",
+   "it": "CONTROL-A4095A67B0C9 the Save button is the form’s submit, is disabled until the entry has a name and while it is saving, and reads Save entry or Save changes",
+   "note": "Covered, including the in-flight disabled/loading state. 'Save entry'/'Save changes' are hard-coded English (see defects)."
+  },
+  {
+   "id": "CONTROL-E1AE1ECF8BB6",
+   "status": "covered",
+   "it": "CONTROL-E1AE1ECF8BB6 the Delete entry dialog names the entry, and closing it keeps the entry",
+   "note": "Covered via the Modal's own onClose. The sentence is built from three fragments (see defects)."
+  },
+  {
+   "id": "CONTROL-1D9E32C9EC5D",
+   "status": "covered",
+   "it": "CONTROL-1D9E32C9EC5D Cancel closes the confirmation and deletes nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F9BE5376A912",
+   "status": "covered",
+   "it": "CONTROL-F9BE5376A912 Delete removes that entry and its secret for good and takes it off the screen; a refused or failed delete is reported and the entry stays",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-653AFD35FB2E",
+   "status": "covered",
+   "it": "CONTROL-653AFD35FB2E the row’s copy button puts the username on the clipboard and says so, or says it could not",
+   "note": "Covered. The toast says 'Username copied' even when the row is a network name or a card number (see defects)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A category filter outlives its category: filtered to a category, deleting or re-filing its only entry leaves the vault saying 'No matches' while hiding every other entry, with no chip selected or available to clear it (only 'All', which is not highlighted).",
+   "evidence": "passwords-module.tsx: chips render only for CATEGORIES.filter(c => counts[c.value]) but `filtered` kept using the stale catFilter. Reproduced in the it 'CONTROL-0BFF4EB3CD80 when the last entry of the filtered category is deleted or moved...', which failed before the fix. FIXED."
+  },
+  {
+   "summary": "The vault has no role check on screen: a child (whom RLS 0296 refuses) is shown 'No entries yet' and working Add entry / Save controls whose every save ends in 'That change wasn't saved'.",
+   "evidence": "PasswordsModule reads only familyId/userId/members from useApp; family_credentials policies are can_manage_family (parent/adult). Already a tracked gap: 'components/modules/passwords-module.tsx -> family_credentials' is in KNOWN_UNGATED in tests/a-manager-gated-table-is-manager-gated-on-screen.test.ts. NOT fixed here: it needs a product decision on the child view, new copy, and the ratchet entry removed."
+  },
+  {
+   "summary": "Hard-coded English in an otherwise translated screen.",
+   "evidence": "'Star'/'Unstar' menu item; row labels 'Network'/'Number'/'Username'/'Password'/'Code'/'Secret' (also fed into the translated aria-label 'Copy {name}'); field labels 'Network name'/'Card number'/'Username / email'/'Password'/'Code'/'Secret / password'; 'Save changes'/'Save entry'; toasts 'Entry updated'/'Entry saved'. Not fixed (pure i18n)."
+  },
+  {
+   "summary": "Sentences assembled from translated fragments, which fixes English word order.",
+   "evidence": "`{t('passwords.all')}{data.length})` with 'passwords.all' = 'All ('; delete prompt = t('passwords.delete') + label + t('passwords.thisRemovesItForTheWhole') ('? This removes it for the whole family.'). Not fixed (pure i18n)."
+  },
+  {
+   "summary": "Minor: copying a Wi-Fi network name or a card number toasts 'Username copied'; the actions-menu button has no aria-expanded/aria-haspopup.",
+   "evidence": "copy(c.username!, t('passwords.usernameCopied')) regardless of category; the MoreHorizontal button carries only aria-label. Not fixed (minor copy/a11y)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The vault now ignores a category filter whose category has no entries left, so deleting or re-filing the last entry of the filtered category shows the remaining entries with 'All' selected instead of 'No matches'.",
+   "commit": "970a55717"
+  }
+ ]
+}

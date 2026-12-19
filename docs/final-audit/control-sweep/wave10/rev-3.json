@@ -1,0 +1,195 @@
+[
+ {
+  "component": "components/admin/admin-shell.tsx",
+  "test": "tests/the-admin-console-frames-every-admin-page-with-navigation-search-theme-and-an-account-menu.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-30F7ABFDDD99",
+    "it": "CONTROL-30F7ABFDDD99 the profile card names the admin and its View Profile link goes to the settings page",
+    "note": "Located inside the sidebar-card by its text; href /dashboard/settings, route exists."
+   },
+   {
+    "id": "CONTROL-18FF49DE1894",
+    "it": "CONTROL-18FF49DE1894 the sidebar link Go to Parent Dashboard goes to the parent briefing",
+    "note": "href /dashboard/briefing, route exists, 24px target class."
+   },
+   {
+    "id": "CONTROL-877F2203188A",
+    "it": "CONTROL-877F2203188A the sidebar link Go to Family Dashboard goes to the family dashboard",
+    "note": "href /dashboard, route exists, 24px target class."
+   },
+   {
+    "id": "CONTROL-5DBF68AF271B",
+    "it": "CONTROL-5DBF68AF271B the logo is a link named Home that goes to the home page",
+    "note": "aria-label 'Home' (nav.home), href /home, decorative mark."
+   },
+   {
+    "id": "CONTROL-42A0108C7AC4",
+    "it": "CONTROL-42A0108C7AC4 CONTROL-4EB834DCED80 CONTROL-A9574F0957D2 the search box sends what is typed to the Users & Families search as ?q=",
+    "note": "Native GET form (no JS handler): action /admin/users, method GET, single named field so Enter submits implicitly; the GET URL is built from the form's own fields with a typed value and the destination page's q filter is checked in source."
+   },
+   {
+    "id": "CONTROL-4EB834DCED80",
+    "it": "CONTROL-42A0108C7AC4 CONTROL-4EB834DCED80 CONTROL-A9574F0957D2 the search box sends what is typed to the Users & Families search as ?q=",
+    "note": "The input is located through the label that wraps it; the label carries the focus-within ring. The label has no text of its own: the field is named only by its placeholder (minor a11y, not recorded as a defect)."
+   },
+   {
+    "id": "CONTROL-A9574F0957D2",
+    "it": "CONTROL-42A0108C7AC4 CONTROL-4EB834DCED80 CONTROL-A9574F0957D2 the search box sends what is typed to the Users & Families search as ?q=",
+    "note": "name q, translated placeholder, is the form's only named field; non-default value 'grace@example.test' composes /admin/users?q=grace%40example.test."
+   },
+   {
+    "id": "CONTROL-C8B2C0C6FFFD",
+    "it": "CONTROL-C8B2C0C6FFFD the theme toggle is named for what it does and switches the console to light, then back to dark, remembering each",
+    "note": "Real ThemeToggle/useTheme: localStorage and <html> class change, aria-label flips."
+   },
+   {
+    "id": "CONTROL-3A66852545A7",
+    "it": "CONTROL-3A66852545A7 a click outside the open menu closes it, and so does Escape",
+    "note": "Backdrop aria-hidden, click closes; Escape via the real useDismissOnEscape listener closes, another key does not."
+   },
+   {
+    "id": "CONTROL-55CE2D43994F",
+    "it": "CONTROL-55CE2D43994F the menu entry Go to Parent Dashboard goes to the parent briefing and closes the menu",
+    "note": "href /dashboard/briefing; click closes the menu."
+   },
+   {
+    "id": "CONTROL-77DF5AE1AA6D",
+    "it": "CONTROL-77DF5AE1AA6D the menu entry Go to Family Dashboard goes to the family dashboard and closes the menu",
+    "note": "href /dashboard; click closes the menu."
+   },
+   {
+    "id": "CONTROL-8888745C4CF6",
+    "it": "CONTROL-8888745C4CF6 Sign out asks first: the dialog can be dismissed or cancelled, and confirming signs this browser out and goes to the login page",
+    "note": "Real SignOutButton/SignOutForm: Modal onClose dismisses, Cancel dismisses, the submit button (type=submit) signs out and router.replace('/login'); busy state asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/trip-memories-module.tsx",
+  "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1DAD0DD7B78D",
+    "it": "CONTROL-1DAD0DD7B78D a failed read shows the error with a retry that re-reads the memories and the trips",
+    "note": "Now line 128. Retry re-reads trip_memories and vacations; list shows after."
+   },
+   {
+    "id": "CONTROL-E3F55C62E0D6",
+    "it": "CONTROL-E3F55C62E0D6 the Add memory button opens a blank dialog dated today on the family's calendar",
+    "note": "Now line 136; blank() takes the family zone. Defect: also offered to a guest, whom trip_memories_insert (0481) refuses."
+   },
+   {
+    "id": "CONTROL-5066FB2564D4",
+    "it": "CONTROL-5066FB2564D4 closing the dialog dismisses it and saves nothing",
+    "note": "Modal onClose invoked; dialog gone, no write."
+   },
+   {
+    "id": "CONTROL-99EE07424591",
+    "it": "CONTROL-99EE07424591 the title field takes what is typed and is saved trimmed",
+    "note": "Located by label (controlled input, no name attribute; component reads state, not FormData)."
+   },
+   {
+    "id": "CONTROL-97AE812D01A7",
+    "it": "CONTROL-97AE812D01A7 the date field is a date picker and saves the day picked",
+    "note": "Located by label; non-default day 2024-07-04 saved. Defect elsewhere: the card shows the day without its year."
+   },
+   {
+    "id": "CONTROL-42D84E8BC5E7",
+    "it": "CONTROL-42D84E8BC5E7 the location field takes a place and saves it trimmed",
+    "note": "Located by label."
+   },
+   {
+    "id": "CONTROL-024189F6AD06",
+    "it": "CONTROL-024189F6AD06 the trip select offers none and each of the family's trips and saves the one picked",
+    "note": "Located by label; hidden when the family has no trips (separate it)."
+   },
+   {
+    "id": "CONTROL-64596AB25EAC",
+    "it": "CONTROL-64596AB25EAC the member select offers none and each family member and saves the one picked",
+    "note": "Located by label."
+   },
+   {
+    "id": "CONTROL-BF8B83C539BA",
+    "it": "CONTROL-BF8B83C539BA the note field takes what is typed and is saved trimmed",
+    "note": "Located by label."
+   },
+   {
+    "id": "CONTROL-837E7BA71025",
+    "it": "CONTROL-837E7BA71025 the photo field takes an image, uploads it with the memory, and refuses one too large out loud",
+    "note": "Too-large toast is now translated (modules.fileTooLargeNamed); picker cleared."
+   },
+   {
+    "id": "CONTROL-B6BD4DC47227",
+    "it": "CONTROL-B6BD4DC47227 Cancel closes the dialog and saves nothing",
+    "note": "type=button asserted."
+   },
+   {
+    "id": "CONTROL-451B23AFFB02",
+    "it": "CONTROL-451B23AFFB02 Save memory is the form's submit button and shows it is busy while the memory is saved",
+    "note": "type=submit asserted; loading/disabled while the insert is held."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/expenses-module.tsx",
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E1D4629586B4",
+    "it": "CONTROL-E1D4629586B4 a failed read shows the error with a retry that re-reads both the splits and the shares",
+    "note": "ErrorState with onRetry=refresh; retry re-reads expense_splits and expense_split_shares and the list heals"
+   },
+   {
+    "id": "CONTROL-F31AA67B61C0",
+    "it": "CONTROL-F31AA67B61C0 \"Split an expense\" opens a blank dialog dated today in the family's zone",
+    "note": "now hidden from a caregiver (writesShares); date defaults to todayInZone(family tz), checked with Auckland ahead of UTC"
+   },
+   {
+    "id": "CONTROL-E482F69646C7",
+    "it": "CONTROL-E482F69646C7 the dialog's own close dismisses it and writes nothing",
+    "note": "Modal onClose invoked directly; dialog gone"
+   },
+   {
+    "id": "CONTROL-F580FB9056B5",
+    "it": "CONTROL-F580FB9056B5 the description field names the split, and a blank or too long one is refused",
+    "note": "located by label; the controlled input has no name attribute (form is state-driven, not FormData); typed value saved trimmed; blank and >120 refused"
+   },
+   {
+    "id": "CONTROL-EDBA2F8876FC",
+    "it": "CONTROL-EDBA2F8876FC the amount field takes a decimal amount in cents and refuses zero",
+    "note": "type=number, inputMode=decimal, step 0.01; 12.34 -> 1234 cents, shares sum to total; 0 refused"
+   },
+   {
+    "id": "CONTROL-3F0F173C8076",
+    "it": "CONTROL-3F0F173C8076 the date field sets the day the money was spent",
+    "note": "type=date; 2026-09-30 saved as spent_on"
+   },
+   {
+    "id": "CONTROL-148C44856225",
+    "it": "CONTROL-148C44856225 the category picker offers every category and files the split under the one picked",
+    "note": "8 options; Travel saved (default Groceries)"
+   },
+   {
+    "id": "CONTROL-16FBBB3095C6",
+    "it": "CONTROL-16FBBB3095C6 the paid-by picker offers every member and records who paid",
+    "note": "options blank+members; m-cy saved as paid_by and only Cy's share starts settled"
+   },
+   {
+    "id": "CONTROL-57A5F1EBA740",
+    "it": "CONTROL-57A5F1EBA740 a member chip adds them to the split, and a second tap takes them out again",
+    "note": "chips are type=button; Ben+Cy selected, Ada toggled on and off; shares only for Ben and Cy. Minor a11y: no aria-pressed (recorded, not fixed)"
+   },
+   {
+    "id": "CONTROL-D5C50C22A48A",
+    "it": "CONTROL-D5C50C22A48A Cancel closes the dialog without saving what was typed",
+    "note": "type=button; dialog gone, no writes"
+   },
+   {
+    "id": "CONTROL-6622B7F55071",
+    "it": "CONTROL-6622B7F55071 \"Split it\" is the form's submit button and is not busy before a save",
+    "note": "type=submit, not disabled/loading at rest; submitting saves"
+   }
+  ]
+ }
+]

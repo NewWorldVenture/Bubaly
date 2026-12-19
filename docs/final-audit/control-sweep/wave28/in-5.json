@@ -1,0 +1,10 @@
+{
+ "file": "mobile/src/components/ReconnectingScreen.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-972904023FC3",
+   "desc": "Button at line 21",
+   "then": "      <AppText variant=\"muted\">{t('mobileAssistant.reconnecting')}</AppText>\n      {failed ? <AppText accessibilityRole=\"alert\" color={colors.danger}>{t('mobileAssistant.signOutFailed')}</AppText> : null}\n      <Button title={t('mobileAssistant.signOutDevice')} variant=\"ghost\" loading={signingOut} onPress={async () => {\n        setSigningOut(true); setFailed(false);\n        try { await signOut(); } catch { setFailed(true); } finally { setSigningOut(false); }\n      }} />"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "CONTROL-EE23D0871AEC": {
+  "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+  "status": "defect",
+  "note": "Reset button (line 57). Confirm, decline, success+reload and failure are covered. Defect: a failed reset discards the action's error and always shows 'Could not reset'. The pending-disabled state cannot be driven (the harness useTransition never reports pending)."
+ },
+ "CONTROL-209B9B8433CD": {
+  "test": "tests/the-admin-tier-features-page-moves-each-feature-between-plans-and-resets-them-to-defaults.test.ts",
+  "status": "defect",
+  "note": "Per-row tier buttons (line 80). Save, highlight, no-op on the current tier and rollback on refusal are covered. Defect: a refused change discards the action's error (step-up needed, conflict, save failure) and always says 'Could not update \u2014 admin only'. Minor a11y: the selected tier has no aria-pressed, so it shows only by colour."
+ },
+ "CONTROL-59306FD9C607": {
+  "test": "tests/the-phone-text-field-names-itself-by-its-label-passes-typing-through-and-shows-its-error.test.ts",
+  "status": "defect",
+  "note": "TextInput still at the same place. Covered: accessible name from label (and caller override in 'keeps a caller-given accessible name'), typing via onChangeText, return-key onSubmitEditing, error caption and danger border ('shows its error under it'). Defect: the error caption has no alert role / live region, so a sign-in failure shown under the Password field is never announced to VoiceOver/TalkBack."
+ }
+}

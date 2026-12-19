@@ -1,0 +1,230 @@
+{
+ "file": "components/modules/home-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B724B756E80F",
+   "desc": "ErrorState at line 192",
+   "then": "\n  if (assetsLoading || tasksLoading || docsLoading) return <SkeletonList />;\n  if (assetsError) return <ErrorState message={assetsError} onRetry={refreshAssets} />;\n  if (tasksError) return <ErrorState message={tasksError} onRetry={refreshTasks} />;\n  if (docsError) return <ErrorState message={docsError} onRetry={refreshDocs} />;\n"
+  },
+  {
+   "id": "CONTROL-60C96325CA76",
+   "desc": "ErrorState at line 193",
+   "then": "  if (assetsLoading || tasksLoading || docsLoading) return <SkeletonList />;\n  if (assetsError) return <ErrorState message={assetsError} onRetry={refreshAssets} />;\n  if (tasksError) return <ErrorState message={tasksError} onRetry={refreshTasks} />;\n  if (docsError) return <ErrorState message={docsError} onRetry={refreshDocs} />;\n\n  return ("
+  },
+  {
+   "id": "CONTROL-512B4A065840",
+   "desc": "ErrorState at line 194",
+   "then": "  if (assetsError) return <ErrorState message={assetsError} onRetry={refreshAssets} />;\n  if (tasksError) return <ErrorState message={tasksError} onRetry={refreshTasks} />;\n  if (docsError) return <ErrorState message={docsError} onRetry={refreshDocs} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-65025B1EF2D1",
+   "desc": "Button at line 206",
+   "then": "            {manager && (\n              <>\n                <Button variant=\"ghost\" onClick={() => setOpenAsset(true)}><Package className=\"h-4 w-4\" /> {tr('home.addAsset')}</Button>\n                <Button onClick={() => setOpenTask(true)}><Plus className=\"h-4 w-4\" /> {tr('home.addTask')}</Button>\n              </>\n            )}"
+  },
+  {
+   "id": "CONTROL-A8F093B485E4",
+   "desc": "Button at line 207",
+   "then": "              <>\n                <Button variant=\"ghost\" onClick={() => setOpenAsset(true)}><Package className=\"h-4 w-4\" /> {tr('home.addAsset')}</Button>\n                <Button onClick={() => setOpenTask(true)}><Plus className=\"h-4 w-4\" /> {tr('home.addTask')}</Button>\n              </>\n            )}\n          </div>"
+  },
+  {
+   "id": "CONTROL-CEDE5C31491C",
+   "desc": "button at line 240",
+   "then": "                  <div className=\"flex items-center gap-1.5\">\n                    {files.map((f) => (\n                      <button\n                        key={f.id}\n                        onClick={() => viewFile(f)}\n                        className=\"flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-A1A382776C4D",
+   "desc": "button at line 249",
+   "then": "                      </button>\n                    ))}\n                    <button\n                      onClick={() => setWarrantyAsset(asset)}\n                      className=\"flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-elevated\"\n                    >"
+  },
+  {
+   "id": "CONTROL-0160A6A7D98E",
+   "desc": "button at line 284",
+   "then": "                  </div>\n                </div>\n                <button onClick={() => completeTask(t.id)} className=\"flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-elevated\">\n                  <Check className=\"h-3.5 w-3.5\" /> {tr('home.done')}\n                </button>\n              </li>"
+  },
+  {
+   "id": "CONTROL-882F4E199F67",
+   "desc": "button at line 327",
+   "then": "                    </div>\n                    <div className=\"mt-2 flex flex-wrap items-center gap-1.5\">\n                      <button\n                        onClick={() => setWarrantyAsset(a)}\n                        className=\"flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-medium hover:bg-elevated\"\n                      >"
+  },
+  {
+   "id": "CONTROL-D987E5C07A76",
+   "desc": "Link at line 333",
+   "then": "                        <FileText className=\"h-3.5 w-3.5\" /> {tr('homeAsset.manualsAndWarranty')}\n                      </button>\n                      <Link\n                        href={`/dashboard/home/assets/${a.id}`}\n                        className=\"flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-medium hover:bg-elevated\"\n                      >"
+  },
+  {
+   "id": "CONTROL-1616A5479AA5",
+   "desc": "button at line 342",
+   "then": "                  </div>\n                  {manager && (\n                    <button onClick={() => removeAsset(a.id)} className=\"rounded-lg p-1.5 text-muted hover:text-danger\" aria-label={tr('home.remove')}>\n                      <Trash2 className=\"h-4 w-4\" />\n                    </button>\n                  )}"
+  },
+  {
+   "id": "CONTROL-6743956B0821",
+   "desc": "NewAssetModal at line 354",
+   "then": "\n      {openAsset && (\n        <NewAssetModal familyId={familyId} userId={userId}\n          onClose={() => setOpenAsset(false)} onCreated={() => { setOpenAsset(false); void refreshAssets(); }} />\n      )}\n      {openTask && ("
+  },
+  {
+   "id": "CONTROL-B302167FB481",
+   "desc": "NewTaskModal at line 358",
+   "then": "      )}\n      {openTask && (\n        <NewTaskModal familyId={familyId} userId={userId} assets={assets}\n          onClose={() => setOpenTask(false)} onCreated={() => { setOpenTask(false); void refreshTasks(); }} />\n      )}\n      {warrantyAsset && ("
+  },
+  {
+   "id": "CONTROL-CD969660B2F3",
+   "desc": "WarrantyModal at line 362",
+   "then": "      )}\n      {warrantyAsset && (\n        <WarrantyModal\n          asset={warrantyAsset}\n          files={docsByAsset.get(warrantyAsset.id) ?? []}\n          familyId={familyId}"
+  },
+  {
+   "id": "CONTROL-1A92E93E4B91",
+   "desc": "Modal at line 452",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('homeAsset.filesAndManualsFor', { name: asset.name })} description={tr('homeModule.keepTheManualTheWarrantyCard')}>\n      <div className=\"space-y-5\">\n        <Field label={tr('home.warrantyExpires')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-343D02558BDB",
+   "desc": "Input at line 457",
+   "then": "          {(id) => (\n            <div className=\"flex gap-2\">\n              <Input id={id} type=\"date\" value={warrantyUntil} onChange={(e) => setWarrantyUntil(e.target.value)} disabled={!manager} />\n              {manager && <Button variant=\"secondary\" loading={savingDate} onClick={saveDate}>{tr('home.save')}</Button>}\n            </div>\n          )}"
+  },
+  {
+   "id": "CONTROL-42AA8181951A",
+   "desc": "Button at line 458",
+   "then": "            <div className=\"flex gap-2\">\n              <Input id={id} type=\"date\" value={warrantyUntil} onChange={(e) => setWarrantyUntil(e.target.value)} disabled={!manager} />\n              {manager && <Button variant=\"secondary\" loading={savingDate} onClick={saveDate}>{tr('home.save')}</Button>}\n            </div>\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-6782C3C4435D",
+   "desc": "button at line 479",
+   "then": "                    {isManualDoc(f) ? tr('homeAsset.manual') : isWarrantyDoc(f) ? tr('homeAsset.warranty') : tr('homeAsset.file')}\n                  </Badge>\n                  <button onClick={() => viewFile(f)} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={tr('home.viewFile')}>\n                    <ExternalLink className=\"h-4 w-4\" />\n                  </button>\n                  {manager && ("
+  },
+  {
+   "id": "CONTROL-74E966C7FF32",
+   "desc": "ExternalLink at line 480",
+   "then": "                  </Badge>\n                  <button onClick={() => viewFile(f)} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={tr('home.viewFile')}>\n                    <ExternalLink className=\"h-4 w-4\" />\n                  </button>\n                  {manager && (\n                    <button onClick={() => removeFile(f)} disabled={removingId === f.id} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={tr('home.removeFile')}>"
+  },
+  {
+   "id": "CONTROL-07410A1160A3",
+   "desc": "button at line 483",
+   "then": "                  </button>\n                  {manager && (\n                    <button onClick={() => removeFile(f)} disabled={removingId === f.id} className=\"rounded-lg p-1.5 text-muted hover:text-danger disabled:opacity-50\" aria-label={tr('home.removeFile')}>\n                      <X className=\"h-4 w-4\" />\n                    </button>\n                  )}"
+  },
+  {
+   "id": "CONTROL-2F08EE9B7D23",
+   "desc": "Select at line 496",
+   "then": "              <Field label={tr('homeAsset.fileType')}>\n                {(id) => (\n                  <Select id={id} value={docKind} onChange={(e) => setDocKind(e.target.value)}>\n                    {DOC_KINDS.map((kind) => (\n                      <option key={kind.value} value={kind.value}>{tr(kind.labelKey)}</option>\n                    ))}"
+  },
+  {
+   "id": "CONTROL-0A07606A5713",
+   "desc": "input at line 503",
+   "then": "                )}\n              </Field>\n              <input ref={fileInputRef} type=\"file\" className=\"hidden\" accept=\".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx\" onChange={handleFile} />\n              <Button type=\"button\" variant=\"secondary\" className=\"mt-3 w-full\" loading={uploading} onClick={() => fileInputRef.current?.click()}>\n                <Upload className=\"h-4 w-4\" />{' '}\n                {docKind === MANUAL_CATEGORY ? tr('homeAsset.uploadAManual') : tr('home.uploadWarrantyCardOrReceipt')}"
+  },
+  {
+   "id": "CONTROL-221E4EFE7FA4",
+   "desc": "Button at line 504",
+   "then": "              </Field>\n              <input ref={fileInputRef} type=\"file\" className=\"hidden\" accept=\".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx\" onChange={handleFile} />\n              <Button type=\"button\" variant=\"secondary\" className=\"mt-3 w-full\" loading={uploading} onClick={() => fileInputRef.current?.click()}>\n                <Upload className=\"h-4 w-4\" />{' '}\n                {docKind === MANUAL_CATEGORY ? tr('homeAsset.uploadAManual') : tr('home.uploadWarrantyCardOrReceipt')}\n              </Button>"
+  },
+  {
+   "id": "CONTROL-7D0A4952A785",
+   "desc": "Upload at line 505",
+   "then": "              <input ref={fileInputRef} type=\"file\" className=\"hidden\" accept=\".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx\" onChange={handleFile} />\n              <Button type=\"button\" variant=\"secondary\" className=\"mt-3 w-full\" loading={uploading} onClick={() => fileInputRef.current?.click()}>\n                <Upload className=\"h-4 w-4\" />{' '}\n                {docKind === MANUAL_CATEGORY ? tr('homeAsset.uploadAManual') : tr('home.uploadWarrantyCardOrReceipt')}\n              </Button>\n            </>"
+  },
+  {
+   "id": "CONTROL-B84D2FF140C3",
+   "desc": "Link at line 513",
+   "then": "\n        <div className=\"flex items-center justify-between pt-1\">\n          <Link href={`/dashboard/home/assets/${asset.id}`} className=\"text-sm font-medium text-brand-text underline\">\n            {tr('homeAsset.viewDetails')}\n          </Link>\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.close')}</Button>"
+  },
+  {
+   "id": "CONTROL-CF26C2850546",
+   "desc": "Button at line 516",
+   "then": "            {tr('homeAsset.viewDetails')}\n          </Link>\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.close')}</Button>\n        </div>\n      </div>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-1BB88F09087A",
+   "desc": "Modal at line 552",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('home.addHomeAsset')}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" placeholder={tr('home.dishwasher')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-AFE960762B1A",
+   "desc": "form at line 553",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('home.addHomeAsset')}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" placeholder={tr('home.dishwasher')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-F5B6AA8B7AB8",
+   "desc": "Input at line 555",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" placeholder={tr('home.dishwasher')} autoFocus />}\n        </Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.category')}>{(id) => <Input id={id} name=\"category\" placeholder={tr('home.appliance')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-4754DFF44D44",
+   "desc": "Input at line 558",
+   "then": "        </Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.category')}>{(id) => <Input id={id} name=\"category\" placeholder={tr('home.appliance')} />}</Field>\n          <Field label={tr('home.location')}>{(id) => <Input id={id} name=\"location\" placeholder={tr('home.kitchen')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-BB341E006BA5",
+   "desc": "Input at line 559",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.category')}>{(id) => <Input id={id} name=\"category\" placeholder={tr('home.appliance')} />}</Field>\n          <Field label={tr('home.location')}>{(id) => <Input id={id} name=\"location\" placeholder={tr('home.kitchen')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.brand')}>{(id) => <Input id={id} name=\"brand\" placeholder={tr('home.bosch')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BB2C1C8A7AFE",
+   "desc": "Input at line 562",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.brand')}>{(id) => <Input id={id} name=\"brand\" placeholder={tr('home.bosch')} />}</Field>\n          <Field label={tr('home.model')}>{(id) => <Input id={id} name=\"model\" placeholder=\"SHPM88Z75N\" />}</Field>\n        </div>\n        <Field label={tr('home.warrantyUntil')} hint={tr('homeModule.youCanAlsoUploadThe')}>"
+  },
+  {
+   "id": "CONTROL-00C2AC4ADD15",
+   "desc": "Input at line 563",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.brand')}>{(id) => <Input id={id} name=\"brand\" placeholder={tr('home.bosch')} />}</Field>\n          <Field label={tr('home.model')}>{(id) => <Input id={id} name=\"model\" placeholder=\"SHPM88Z75N\" />}</Field>\n        </div>\n        <Field label={tr('home.warrantyUntil')} hint={tr('homeModule.youCanAlsoUploadThe')}>\n          {(id) => <Input id={id} name=\"warranty_until\" type=\"date\" />}"
+  },
+  {
+   "id": "CONTROL-1F54EA7520EA",
+   "desc": "Input at line 566",
+   "then": "        </div>\n        <Field label={tr('home.warrantyUntil')} hint={tr('homeModule.youCanAlsoUploadThe')}>\n          {(id) => <Input id={id} name=\"warranty_until\" type=\"date\" />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-566C8AD98107",
+   "desc": "Button at line 569",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('home.addAsset')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-6E41ACC1E34A",
+   "desc": "Button at line 570",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('home.addAsset')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-4ACCFE0D62DE",
+   "desc": "Modal at line 608",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('home.addMaintenanceTask')}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.task')} required>\n          {(id) => <Input id={id} name=\"title\" placeholder={tr('home.replaceHvacFilter')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-C20782F7CDB0",
+   "desc": "form at line 609",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('home.addMaintenanceTask')}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.task')} required>\n          {(id) => <Input id={id} name=\"title\" placeholder={tr('home.replaceHvacFilter')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-23E8430DCC7B",
+   "desc": "Input at line 611",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('home.task')} required>\n          {(id) => <Input id={id} name=\"title\" placeholder={tr('home.replaceHvacFilter')} autoFocus />}\n        </Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('home.priority')}>"
+  },
+  {
+   "id": "CONTROL-17E8A2D8DC46",
+   "desc": "Select at line 616",
+   "then": "          <Field label={tr('home.priority')}>\n            {(id) => (\n              <Select id={id} name=\"priority\" defaultValue=\"medium\">\n                <option value=\"low\">Low</option>\n                <option value=\"medium\">{tr('home.medium')}</option>\n                <option value=\"high\">{tr('home.high')}</option>"
+  },
+  {
+   "id": "CONTROL-54A6F5405B00",
+   "desc": "Input at line 623",
+   "then": "            )}\n          </Field>\n          <Field label={tr('home.dueDate')}>{(id) => <Input id={id} name=\"due_at\" type=\"datetime-local\" />}</Field>\n        </div>\n        {assets.length > 0 && (\n          <Field label={tr('home.relatedAsset')}>"
+  },
+  {
+   "id": "CONTROL-81F01628DCF4",
+   "desc": "Select at line 628",
+   "then": "          <Field label={tr('home.relatedAsset')}>\n            {(id) => (\n              <Select id={id} name=\"asset_id\" defaultValue=\"\">\n                <option value=\"\">{tr('home.none')}</option>\n                {assets.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}\n              </Select>"
+  },
+  {
+   "id": "CONTROL-DF3EE9C680E2",
+   "desc": "Textarea at line 635",
+   "then": "          </Field>\n        )}\n        <Field label={tr('home.description')}>{(id) => <Textarea id={id} name=\"description\" placeholder={tr('home.anyDetails')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('home.createTask')}</Button>"
+  },
+  {
+   "id": "CONTROL-CB25DA862A21",
+   "desc": "Button at line 637",
+   "then": "        <Field label={tr('home.description')}>{(id) => <Textarea id={id} name=\"description\" placeholder={tr('home.anyDetails')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('home.createTask')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-F4DEFF26E352",
+   "desc": "Button at line 638",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('home.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('home.createTask')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

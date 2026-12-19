@@ -1,0 +1,15 @@
+{
+ "file": "components/marketplace/offer-inbox.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-16C146860E01",
+   "desc": "Button at line 69",
+   "then": "              {o.message && <p className=\"line-clamp-1 text-xs text-muted\">{o.message}</p>}\n            </div>\n            <Button size=\"sm\" onClick={() => act(o.id, 'accept')} disabled={busy === o.id} aria-busy={busy === o.id} className=\"h-7 gap-1 text-xs\">\n              <Check className=\"h-3.5 w-3.5\" />{' '}{t('offerInbox.accept')}</Button>\n            <button\n              type=\"button\""
+  },
+  {
+   "id": "CONTROL-65175BA20541",
+   "desc": "button at line 71",
+   "then": "            <Button size=\"sm\" onClick={() => act(o.id, 'accept')} disabled={busy === o.id} aria-busy={busy === o.id} className=\"h-7 gap-1 text-xs\">\n              <Check className=\"h-3.5 w-3.5\" />{' '}{t('offerInbox.accept')}</Button>\n            <button\n              type=\"button\"\n              onClick={() => act(o.id, 'decline')}\n              disabled={busy === o.id}"
+  }
+ ]
+}

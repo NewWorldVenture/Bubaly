@@ -1,0 +1,100 @@
+{
+ "file": "components/wallet/send-money-view.tsx",
+ "test": "tests/send-money-walks-a-parent-from-one-childs-spend-to-another-childs-wallet-and-sends-it.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AA4D2897AF3D",
+   "status": "covered",
+   "it": "CONTROL-AA4D2897AF3D the header link is a named link back to the wallet, its arrow hidden",
+   "note": "Link now carries aria-label 'Back to Wallet' and href /wallet; arrow icon aria-hidden."
+  },
+  {
+   "id": "CONTROL-6AF2031D90B0",
+   "status": "covered",
+   "it": "CONTROL-6AF2031D90B0 tapping a sender wallet picks it and moves on to choosing who receives",
+   "note": "Sender buttons list every wallet with its Spend available; click moves to the recipient step with the sender card. Ignores canManage (see defects)."
+  },
+  {
+   "id": "CONTROL-87265832EBEA",
+   "status": "covered",
+   "it": "CONTROL-87265832EBEA Back on the recipient step returns to choosing the sender, and a different sender can be picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BF777A058287",
+   "status": "covered",
+   "it": "CONTROL-BF777A058287 the recipient list leaves out the sender, and tapping one moves on to the amount",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B387F82E6F33",
+   "status": "covered",
+   "it": "CONTROL-B387F82E6F33 Back on the amount step returns to choosing the recipient",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2020D6774266",
+   "status": "covered",
+   "it": "CONTROL-2020D6774266 a quick amount button sets the amount to that figure",
+   "note": "Labels now formatCents(d*100) in the reader's locale."
+  },
+  {
+   "id": "CONTROL-774EF764C2DA",
+   "status": "covered",
+   "it": "CONTROL-774EF764C2DA the keypad types digits and one decimal point, keeps two decimals, and ⌫ deletes",
+   "note": "The ⌫ key has no accessible name beyond the glyph (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-81FDF65F47C3",
+   "status": "covered",
+   "it": "CONTROL-81FDF65F47C3 the note field takes up to 80 characters and its text rides to the review and the transfer",
+   "note": "Field has no name/label, only a placeholder; located as the step's only input. Trimmed note reaches sendMoneyAction. Missing label recorded as minor a11y."
+  },
+  {
+   "id": "CONTROL-2F7D84F5B9E0",
+   "status": "covered",
+   "it": "CONTROL-2F7D84F5B9E0 Continue stays disabled for zero or more than the sender can send, and opens the review otherwise",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-59718E16D462",
+   "status": "covered",
+   "it": "CONTROL-59718E16D462 Back on the review returns to the amount step with the amount and note kept",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9CB75041D0EC",
+   "status": "covered",
+   "it": "CONTROL-9CB75041D0EC Send transfers the amount, shows it pending, then confirms and returns to the wallet",
+   "note": "Failure path covered by 'a refused send shows the reason, stays on the review and can be sent again'. 'Sending…' / 'Send $X' label is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-22D8D0D4ED06",
+   "status": "covered",
+   "it": "CONTROL-22D8D0D4ED06 Cancel on the review leaves for the wallet without sending",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "SendMoneyView ignores its canManage prop: a member who may not move money (anyone but a parent or adult; sendMoneyAction refuses them with 'Only a parent/guardian can move money between wallets.') is shown the send flow, or, since their page only reads their own wallet, the misleading 'Need at least 2 child wallets to send money between them.'",
+   "evidence": "components/wallet/send-money-view.tsx:32 destructures canManage and never reads it; app/(app)/wallet/send/page.tsx:97 passes canManage={isManager(role)}; app/(app)/wallet/actions.ts:1172 refuses non-managers."
+  },
+  {
+   "summary": "Hard-coded English on the screen: the Send button ('Sending…', 'Send {amount}'), the wallet rows ('{amount} available', '{amount} balance') and the failure fallback toast ('Transfer failed').",
+   "evidence": "components/wallet/send-money-view.tsx:81, 113, 145, 255"
+  },
+  {
+   "summary": "Minor a11y: the note input has only a placeholder, no label or name; the keypad delete key's accessible name is the glyph '⌫'.",
+   "evidence": "components/wallet/send-money-view.tsx:200, 207-210"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "SendMoneyView now honours canManage: a member who is not a parent or adult sees 'Only a parent/guardian can move money between wallets.' (the action's own translated refusal) and no wallet to send from, instead of the flow or 'Need at least 2 child wallets'.",
+   "commit": "c648fdf82423fc44fe7ff6c3cc81c906786e9019"
+  }
+ ]
+}

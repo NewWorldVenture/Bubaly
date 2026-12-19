@@ -1,0 +1,90 @@
+{
+ "file": "components/concierge/run-controls.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CDAB36DC8242",
+   "desc": "Button at line 111",
+   "then": "      <div className=\"flex flex-wrap items-center gap-2\">\n        {showPause && (\n          <Button type=\"button\" variant=\"outline\" size=\"sm\" className={ACTION} loading={busy === 'pause'} disabled={busy !== null} onClick={() => control('pause')}>\n            {busy !== 'pause' && <Pause className=\"h-3.5 w-3.5\" aria-hidden />} {t('runControls.pause')}\n          </Button>\n        )}"
+  },
+  {
+   "id": "CONTROL-B1DAD80A5DB4",
+   "desc": "Button at line 116",
+   "then": "        )}\n        {showResume && (\n          <Button type=\"button\" variant=\"primary\" size=\"sm\" className={ACTION} loading={busy === 'resume'} disabled={busy !== null} onClick={() => control('resume')}>\n            {busy !== 'resume' && <Play className=\"h-3.5 w-3.5\" aria-hidden />} {t('runControls.resume')}\n          </Button>\n        )}"
+  },
+  {
+   "id": "CONTROL-31E9D046744C",
+   "desc": "Button at line 121",
+   "then": "        )}\n        {showCancel && (\n          <Button type=\"button\" variant=\"ghost\" size=\"sm\" className={cn(ACTION, 'text-danger hover:bg-danger/10')} disabled={busy !== null} onClick={() => setConfirmCancel(true)}>\n            <Ban className=\"h-3.5 w-3.5\" aria-hidden /> {t('runControls.cancel')}\n          </Button>\n        )}"
+  },
+  {
+   "id": "CONTROL-CBBC6DDDD0B7",
+   "desc": "Button at line 134",
+   "then": "              <li key={step.id} className=\"flex items-center justify-between gap-3\">\n                <span className=\"min-w-0 flex-1 truncate text-sm text-fg/90\">{step.description}</span>\n                <Button\n                  type=\"button\" variant=\"outline\" size=\"sm\" className={cn(ACTION, 'shrink-0')}\n                  loading={busy === 'rerun'} disabled={busy !== null}\n                  onClick={() => control('rerun', step.id)}"
+  },
+  {
+   "id": "CONTROL-2F55BD184982",
+   "desc": "summary at line 150",
+   "then": "      {showEdit && (\n        <details className=\"rounded-2xl border border-border bg-surface/40\">\n          <summary className=\"flex min-h-11 cursor-pointer select-none items-center gap-2 px-3 text-sm font-medium text-fg focus-ring\">\n            <Pencil className=\"h-4 w-4 text-muted\" aria-hidden /> {t('runControls.changeAStep')}\n          </summary>\n          <ul className=\"space-y-1.5 border-t border-border px-3 py-2\">"
+  },
+  {
+   "id": "CONTROL-30F2935BAC46",
+   "desc": "Button at line 157",
+   "then": "              <li key={step.id} className=\"flex items-center justify-between gap-3\">\n                <span className=\"min-w-0 flex-1 truncate text-sm text-fg/90\">{step.description}</span>\n                <Button type=\"button\" variant=\"ghost\" size=\"sm\" className={cn(ACTION, 'shrink-0')} disabled={busy !== null} onClick={() => setEditing(step)} aria-label={`Edit: ${step.description}`}>{t('runControls.edit')}</Button>\n              </li>\n            ))}\n          </ul>"
+  },
+  {
+   "id": "CONTROL-5E35118F3FA4",
+   "desc": "Modal at line 164",
+   "then": "      )}\n\n      <Modal open={confirmCancel} onClose={() => { if (busy !== 'cancel') setConfirmCancel(false); }} title={t('runControls.cancelThis')} description=\"Bubaly will stop here. What is already done stays done; the steps that have not run will not run.\" className=\"max-w-sm\">\n        <div className=\"flex items-center justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={() => setConfirmCancel(false)} disabled={busy === 'cancel'}>{t('runControls.keepGoing')}</Button>\n          <Button type=\"button\" variant=\"danger\" className={ACTION} loading={busy === 'cancel'} disabled={busy !== null} onClick={() => control('cancel')}>{t('runControls.cancelTheRun')}</Button>"
+  },
+  {
+   "id": "CONTROL-1172C03522D7",
+   "desc": "Button at line 166",
+   "then": "      <Modal open={confirmCancel} onClose={() => { if (busy !== 'cancel') setConfirmCancel(false); }} title={t('runControls.cancelThis')} description=\"Bubaly will stop here. What is already done stays done; the steps that have not run will not run.\" className=\"max-w-sm\">\n        <div className=\"flex items-center justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={() => setConfirmCancel(false)} disabled={busy === 'cancel'}>{t('runControls.keepGoing')}</Button>\n          <Button type=\"button\" variant=\"danger\" className={ACTION} loading={busy === 'cancel'} disabled={busy !== null} onClick={() => control('cancel')}>{t('runControls.cancelTheRun')}</Button>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-4719CB32924A",
+   "desc": "Button at line 167",
+   "then": "        <div className=\"flex items-center justify-end gap-2\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={() => setConfirmCancel(false)} disabled={busy === 'cancel'}>{t('runControls.keepGoing')}</Button>\n          <Button type=\"button\" variant=\"danger\" className={ACTION} loading={busy === 'cancel'} disabled={busy !== null} onClick={() => control('cancel')}>{t('runControls.cancelTheRun')}</Button>\n        </div>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-80DE4282BEEC",
+   "desc": "EditStepModal at line 172",
+   "then": "\n      {editing && (\n        <EditStepModal\n          step={editing}\n          busy={busy === 'edit'}\n          onClose={() => { if (busy !== 'edit') setEditing(null); }}"
+  },
+  {
+   "id": "CONTROL-D8E5296E2388",
+   "desc": "Modal at line 219",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('runControls.changeThisStep')} description={step.description} className=\"max-w-md\">\n      <form onSubmit={submit} className=\"space-y-3\">\n        {step.fields.map((field) => (\n          field.type === 'boolean' ? ("
+  },
+  {
+   "id": "CONTROL-F5B8B80B6FBE",
+   "desc": "form at line 220",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('runControls.changeThisStep')} description={step.description} className=\"max-w-md\">\n      <form onSubmit={submit} className=\"space-y-3\">\n        {step.fields.map((field) => (\n          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">"
+  },
+  {
+   "id": "CONTROL-DADDEAB82F5F",
+   "desc": "label at line 223",
+   "then": "        {step.fields.map((field) => (\n          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">\n              <input type=\"checkbox\" className=\"h-4 w-4 accent-brand\" checked={Boolean(valueOf(field))} onChange={(e) => setDraft((d) => ({ ...d, [field.key]: e.target.checked }))} />\n              {field.label}\n            </label>"
+  },
+  {
+   "id": "CONTROL-94BE41886F94",
+   "desc": "input at line 224",
+   "then": "          field.type === 'boolean' ? (\n            <label key={field.key} className=\"flex min-h-11 items-center gap-3 rounded-xl border border-border bg-surface px-3 text-sm text-fg\">\n              <input type=\"checkbox\" className=\"h-4 w-4 accent-brand\" checked={Boolean(valueOf(field))} onChange={(e) => setDraft((d) => ({ ...d, [field.key]: e.target.checked }))} />\n              {field.label}\n            </label>\n          ) : ("
+  },
+  {
+   "id": "CONTROL-AADFE7449658",
+   "desc": "Input at line 230",
+   "then": "            <Field key={field.key} label={field.label}>\n              {(id) => (\n                <Input\n                  id={id}\n                  type={field.type === 'number' ? 'number' : 'text'}\n                  inputMode={field.type === 'number' ? 'decimal' : undefined}"
+  },
+  {
+   "id": "CONTROL-5DC5E195C849",
+   "desc": "Button at line 244",
+   "then": "        <p className=\"text-xs text-muted\">{t('runControls.bubalyWillRedoThisStepWith')}</p>\n        <div className=\"flex items-center justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={onClose} disabled={busy}>{t('runControls.cancel')}</Button>\n          <Button type=\"submit\" variant=\"primary\" className={ACTION} loading={busy} disabled={busy}>{busy ? 'Saving\u2026' : 'Save & continue'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-CA7E52C8A713",
+   "desc": "Button at line 245",
+   "then": "        <div className=\"flex items-center justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" className={ACTION} onClick={onClose} disabled={busy}>{t('runControls.cancel')}</Button>\n          <Button type=\"submit\" variant=\"primary\" className={ACTION} loading={busy} disabled={busy}>{busy ? 'Saving\u2026' : 'Save & continue'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

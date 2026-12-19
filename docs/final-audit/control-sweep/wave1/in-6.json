@@ -1,0 +1,315 @@
+{
+ "file": "components/modules/medical-records-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5F182E9C70AB",
+   "desc": "Button at line 255",
+   "then": "            {canEdit ? (\n              <>\n                <Button onClick={() => setCheckInPicker(true)} className=\"btn-cta\"><ClipboardList className=\"h-4 w-4\" /> {t('medicalRecords.atTheDoctor')}</Button>\n                <Button onClick={() => setProviderForm({ ...blankProvider })} className=\"btn-secondary\"><Plus className=\"h-4 w-4\" /> Add {providerWord}</Button>\n              </>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-55C7D946F9D2",
+   "desc": "Button at line 256",
+   "then": "              <>\n                <Button onClick={() => setCheckInPicker(true)} className=\"btn-cta\"><ClipboardList className=\"h-4 w-4\" /> {t('medicalRecords.atTheDoctor')}</Button>\n                <Button onClick={() => setProviderForm({ ...blankProvider })} className=\"btn-secondary\"><Plus className=\"h-4 w-4\" /> Add {providerWord}</Button>\n              </>\n            ) : (\n              <span className=\"inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted\"><Lock className=\"h-3.5 w-3.5\" /> {t('medicalRecords.viewOnly')}</span>"
+  },
+  {
+   "id": "CONTROL-BB1F169F00D5",
+   "desc": "button at line 269",
+   "then": "        <div className=\"mb-4 flex items-center justify-between\">\n          <h2 className=\"flex items-center gap-2 font-semibold\"><ShieldCheck className=\"h-4 w-4 text-brand-text\" /> {t('medicalRecords.insuranceCards')}</h2>\n          {canEdit && <button onClick={() => setPolicyForm({ ...blankPolicy })} className=\"text-xs font-semibold text-brand-text\">{t('medicalRecords.addInsurance')}</button>}\n        </div>\n        {policies.length === 0 ? (\n          <EmptyState icon={ShieldCheck} title={t('medicalRecords.noInsuranceOnFile')} description={canEdit ? `Add a ${title.toLowerCase()} insurance plan and snap a photo of the card.` : 'No insurance has been added yet.'} action={canEdit ? <Button onClick={() => setPolicyForm({ ...blankPolicy })} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {t('medicalRecords.addInsurance')}</Button> : undefined} />"
+  },
+  {
+   "id": "CONTROL-4E5750AD95B8",
+   "desc": "Button at line 272",
+   "then": "        </div>\n        {policies.length === 0 ? (\n          <EmptyState icon={ShieldCheck} title={t('medicalRecords.noInsuranceOnFile')} description={canEdit ? `Add a ${title.toLowerCase()} insurance plan and snap a photo of the card.` : 'No insurance has been added yet.'} action={canEdit ? <Button onClick={() => setPolicyForm({ ...blankPolicy })} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> {t('medicalRecords.addInsurance')}</Button> : undefined} />\n        ) : (\n          <div className=\"grid gap-4 sm:grid-cols-2\">\n            {policies.map((p) => {"
+  },
+  {
+   "id": "CONTROL-D5B4CAC57DEA",
+   "desc": "button at line 288",
+   "then": "                      {canEdit && (\n                        <>\n                          <button onClick={() => setPolicyForm({ id: p.id, member_id: p.member_id ?? '', insurer: p.insurer, plan_name: p.plan_name ?? '', plan_type: p.plan_type ?? '', policy_number: p.policy_number ?? '', group_number: p.group_number ?? '', rx_bin: p.rx_bin ?? '', rx_pcn: p.rx_pcn ?? '', rx_group: p.rx_group ?? '', customer_service_phone: p.customer_service_phone ?? '', effective_date: p.effective_date ?? '', is_primary: p.is_primary, notes: p.notes ?? '', front_image_path: p.front_image_path ?? '', back_image_path: p.back_image_path ?? '' })} className=\"text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                          <button onClick={() => deletePolicy(p.id)} className=\"text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                        </>\n                      )}"
+  },
+  {
+   "id": "CONTROL-3A39B99760CB",
+   "desc": "button at line 289",
+   "then": "                        <>\n                          <button onClick={() => setPolicyForm({ id: p.id, member_id: p.member_id ?? '', insurer: p.insurer, plan_name: p.plan_name ?? '', plan_type: p.plan_type ?? '', policy_number: p.policy_number ?? '', group_number: p.group_number ?? '', rx_bin: p.rx_bin ?? '', rx_pcn: p.rx_pcn ?? '', rx_group: p.rx_group ?? '', customer_service_phone: p.customer_service_phone ?? '', effective_date: p.effective_date ?? '', is_primary: p.is_primary, notes: p.notes ?? '', front_image_path: p.front_image_path ?? '', back_image_path: p.back_image_path ?? '' })} className=\"text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                          <button onClick={() => deletePolicy(p.id)} className=\"text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                        </>\n                      )}\n                    </div>"
+  },
+  {
+   "id": "CONTROL-8B36C61BBEB0",
+   "desc": "button at line 317",
+   "then": "        <div className=\"mb-4 flex items-center justify-between\">\n          <h2 className=\"flex items-center gap-2 font-semibold\"><Icon className=\"h-4 w-4 text-brand-text\" /> {providerWord}s</h2>\n          {canEdit && <button onClick={() => setProviderForm({ ...blankProvider })} className=\"text-xs font-semibold text-brand-text\">{t('medicalRecords.add')} {providerWord.toLowerCase()}</button>}\n        </div>\n        {providerGroups.length === 0 ? (\n          <EmptyState icon={Icon} title={`No ${providerWord.toLowerCase()}s yet`} description={canEdit ? `Add your family's ${providerWord.toLowerCase()}s and generate a printable info file.` : 'No providers have been added yet.'} action={canEdit ? <Button onClick={() => setProviderForm({ ...blankProvider })} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> Add {providerWord}</Button> : undefined} />"
+  },
+  {
+   "id": "CONTROL-E71E037A381C",
+   "desc": "Button at line 320",
+   "then": "        </div>\n        {providerGroups.length === 0 ? (\n          <EmptyState icon={Icon} title={`No ${providerWord.toLowerCase()}s yet`} description={canEdit ? `Add your family's ${providerWord.toLowerCase()}s and generate a printable info file.` : 'No providers have been added yet.'} action={canEdit ? <Button onClick={() => setProviderForm({ ...blankProvider })} className=\"btn-cta\"><Plus className=\"h-4 w-4\" /> Add {providerWord}</Button> : undefined} />\n        ) : (\n          <div className=\"space-y-4\">\n            {providerGroups.map((g) => ("
+  },
+  {
+   "id": "CONTROL-393DBF32FB48",
+   "desc": "button at line 330",
+   "then": "                    <span className=\"text-sm font-semibold\">{g.label}</span>\n                  </div>\n                  <button onClick={() => setInfoSheet({ member: g.member, items: g.items })} className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-muted hover:text-fg\">\n                    <FileText className=\"h-3.5 w-3.5\" /> {t('medicalRecords.infoFile')}\n                  </button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-56B44B5422B1",
+   "desc": "a at line 341",
+   "then": "                        <p className=\"truncate text-xs text-muted\">{[p.specialty, p.practice_name].filter(Boolean).join(' \u00b7 ') || providerWord}</p>\n                      </div>\n                      {p.phone && <a href={`tel:${p.phone}`} className=\"inline-flex items-center gap-1 text-xs text-brand-text\"><Phone className=\"h-3 w-3\" />{p.phone}</a>}\n                      {canEdit && (\n                        <div className=\"flex items-center gap-1.5\">\n                          <button onClick={() => setProviderForm({ id: p.id, member_id: p.member_id ?? '', name: p.name, specialty: p.specialty ?? '', practice_name: p.practice_name ?? '', phone: p.phone ?? '', fax: p.fax ?? '', email: p.email ?? '', address: p.address ?? '', is_primary: p.is_primary, notes: p.notes ?? '' })} className=\"text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-626A19ECCE39",
+   "desc": "button at line 344",
+   "then": "                      {canEdit && (\n                        <div className=\"flex items-center gap-1.5\">\n                          <button onClick={() => setProviderForm({ id: p.id, member_id: p.member_id ?? '', name: p.name, specialty: p.specialty ?? '', practice_name: p.practice_name ?? '', phone: p.phone ?? '', fax: p.fax ?? '', email: p.email ?? '', address: p.address ?? '', is_primary: p.is_primary, notes: p.notes ?? '' })} className=\"text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                          <button onClick={() => deleteProvider(p.id)} className=\"text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                        </div>\n                      )}"
+  },
+  {
+   "id": "CONTROL-2A3A6CE85432",
+   "desc": "button at line 345",
+   "then": "                        <div className=\"flex items-center gap-1.5\">\n                          <button onClick={() => setProviderForm({ id: p.id, member_id: p.member_id ?? '', name: p.name, specialty: p.specialty ?? '', practice_name: p.practice_name ?? '', phone: p.phone ?? '', fax: p.fax ?? '', email: p.email ?? '', address: p.address ?? '', is_primary: p.is_primary, notes: p.notes ?? '' })} className=\"text-muted hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                          <button onClick={() => deleteProvider(p.id)} className=\"text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                        </div>\n                      )}\n                    </div>"
+  },
+  {
+   "id": "CONTROL-CF87F7843175",
+   "desc": "button at line 375",
+   "then": "                    </div>\n                  </div>\n                  {canEdit && <button onClick={() => openProfile(m.id)} className=\"text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>}\n                </div>\n                {prof ? (\n                  <dl className=\"space-y-1 text-xs\">"
+  },
+  {
+   "id": "CONTROL-BD6857A7E44E",
+   "desc": "Modal at line 394",
+   "then": "\n      {/* \u2500\u2500 Provider modal \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      <Modal open={!!providerForm} title={providerForm?.id ? `Edit ${providerWord}` : `Add ${providerWord}`} onClose={() => setProviderForm(null)}>\n        {providerForm && (\n          <div className=\"space-y-3\">\n            <Field label={t('medicalRecords.belongsTo')}>{(id) => <Select id={id} value={providerForm.member_id} onChange={(e) => setProviderForm({ ...providerForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-305499454DC4",
+   "desc": "Select at line 397",
+   "then": "        {providerForm && (\n          <div className=\"space-y-3\">\n            <Field label={t('medicalRecords.belongsTo')}>{(id) => <Select id={id} value={providerForm.member_id} onChange={(e) => setProviderForm({ ...providerForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            <Field label={t('medicalRecords.name')}>{(id) => <Input id={id} value={providerForm.name} onChange={(e) => setProviderForm({ ...providerForm, name: e.target.value })} placeholder={kind === 'dental' ? 'e.g. Dr. Mark Williams' : 'e.g. Dr. Sarah Patel'} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.specialty')}>{(id) => <Input id={id} value={providerForm.specialty} onChange={(e) => setProviderForm({ ...providerForm, specialty: e.target.value })} placeholder={kind === 'dental' ? 'Orthodontist' : 'Pediatrician'} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F1D6D1E1F034",
+   "desc": "Input at line 398",
+   "then": "          <div className=\"space-y-3\">\n            <Field label={t('medicalRecords.belongsTo')}>{(id) => <Select id={id} value={providerForm.member_id} onChange={(e) => setProviderForm({ ...providerForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            <Field label={t('medicalRecords.name')}>{(id) => <Input id={id} value={providerForm.name} onChange={(e) => setProviderForm({ ...providerForm, name: e.target.value })} placeholder={kind === 'dental' ? 'e.g. Dr. Mark Williams' : 'e.g. Dr. Sarah Patel'} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.specialty')}>{(id) => <Input id={id} value={providerForm.specialty} onChange={(e) => setProviderForm({ ...providerForm, specialty: e.target.value })} placeholder={kind === 'dental' ? 'Orthodontist' : 'Pediatrician'} />}</Field>\n              <Field label={t('medicalRecords.practice')}>{(id) => <Input id={id} value={providerForm.practice_name} onChange={(e) => setProviderForm({ ...providerForm, practice_name: e.target.value })} placeholder={t('medicalRecords.clinicName')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-923CBB319F56",
+   "desc": "Input at line 400",
+   "then": "            <Field label={t('medicalRecords.name')}>{(id) => <Input id={id} value={providerForm.name} onChange={(e) => setProviderForm({ ...providerForm, name: e.target.value })} placeholder={kind === 'dental' ? 'e.g. Dr. Mark Williams' : 'e.g. Dr. Sarah Patel'} />}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.specialty')}>{(id) => <Input id={id} value={providerForm.specialty} onChange={(e) => setProviderForm({ ...providerForm, specialty: e.target.value })} placeholder={kind === 'dental' ? 'Orthodontist' : 'Pediatrician'} />}</Field>\n              <Field label={t('medicalRecords.practice')}>{(id) => <Input id={id} value={providerForm.practice_name} onChange={(e) => setProviderForm({ ...providerForm, practice_name: e.target.value })} placeholder={t('medicalRecords.clinicName')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-425FBEAA3ABC",
+   "desc": "Input at line 401",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.specialty')}>{(id) => <Input id={id} value={providerForm.specialty} onChange={(e) => setProviderForm({ ...providerForm, specialty: e.target.value })} placeholder={kind === 'dental' ? 'Orthodontist' : 'Pediatrician'} />}</Field>\n              <Field label={t('medicalRecords.practice')}>{(id) => <Input id={id} value={providerForm.practice_name} onChange={(e) => setProviderForm({ ...providerForm, practice_name: e.target.value })} placeholder={t('medicalRecords.clinicName')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.phone')}>{(id) => <Input id={id} value={providerForm.phone} onChange={(e) => setProviderForm({ ...providerForm, phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-2CDC9BBFFF57",
+   "desc": "Input at line 404",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.phone')}>{(id) => <Input id={id} value={providerForm.phone} onChange={(e) => setProviderForm({ ...providerForm, phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>\n              <Field label=\"Fax\">{(id) => <Input id={id} value={providerForm.fax} onChange={(e) => setProviderForm({ ...providerForm, fax: e.target.value })} placeholder=\"(555) 123-4568\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.email')}>{(id) => <Input id={id} value={providerForm.email} onChange={(e) => setProviderForm({ ...providerForm, email: e.target.value })} placeholder=\"office@clinic.com\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-135561781119",
+   "desc": "Input at line 405",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.phone')}>{(id) => <Input id={id} value={providerForm.phone} onChange={(e) => setProviderForm({ ...providerForm, phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>\n              <Field label=\"Fax\">{(id) => <Input id={id} value={providerForm.fax} onChange={(e) => setProviderForm({ ...providerForm, fax: e.target.value })} placeholder=\"(555) 123-4568\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.email')}>{(id) => <Input id={id} value={providerForm.email} onChange={(e) => setProviderForm({ ...providerForm, email: e.target.value })} placeholder=\"office@clinic.com\" />}</Field>\n            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5ADE96A62E99",
+   "desc": "Input at line 407",
+   "then": "              <Field label=\"Fax\">{(id) => <Input id={id} value={providerForm.fax} onChange={(e) => setProviderForm({ ...providerForm, fax: e.target.value })} placeholder=\"(555) 123-4568\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.email')}>{(id) => <Input id={id} value={providerForm.email} onChange={(e) => setProviderForm({ ...providerForm, email: e.target.value })} placeholder=\"office@clinic.com\" />}</Field>\n            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>\n            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>"
+  },
+  {
+   "id": "CONTROL-CCBDF54C2151",
+   "desc": "Input at line 408",
+   "then": "            </div>\n            <Field label={t('medicalRecords.email')}>{(id) => <Input id={id} value={providerForm.email} onChange={(e) => setProviderForm({ ...providerForm, email: e.target.value })} placeholder=\"office@clinic.com\" />}</Field>\n            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>\n            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>\n            <Button onClick={saveProvider} disabled={saving || !providerForm.name} loading={saving} className=\"w-full\">{providerForm.id ? 'Save Changes' : `Add ${providerWord}`}</Button>"
+  },
+  {
+   "id": "CONTROL-1D31DCAFDC3A",
+   "desc": "Textarea at line 409",
+   "then": "            <Field label={t('medicalRecords.email')}>{(id) => <Input id={id} value={providerForm.email} onChange={(e) => setProviderForm({ ...providerForm, email: e.target.value })} placeholder=\"office@clinic.com\" />}</Field>\n            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>\n            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>\n            <Button onClick={saveProvider} disabled={saving || !providerForm.name} loading={saving} className=\"w-full\">{providerForm.id ? 'Save Changes' : `Add ${providerWord}`}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-81EE8D63BD5E",
+   "desc": "label at line 410",
+   "then": "            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>\n            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>\n            <Button onClick={saveProvider} disabled={saving || !providerForm.name} loading={saving} className=\"w-full\">{providerForm.id ? 'Save Changes' : `Add ${providerWord}`}</Button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-F067E7D98ED0",
+   "desc": "input at line 410",
+   "then": "            <Field label={t('medicalRecords.address')}>{(id) => <Input id={id} value={providerForm.address} onChange={(e) => setProviderForm({ ...providerForm, address: e.target.value })} placeholder={t('medicalRecords.123MainStSuite200')} />}</Field>\n            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>\n            <Button onClick={saveProvider} disabled={saving || !providerForm.name} loading={saving} className=\"w-full\">{providerForm.id ? 'Save Changes' : `Add ${providerWord}`}</Button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-F92D54D6405E",
+   "desc": "Button at line 411",
+   "then": "            <Field label={t('medicalRecords.notes')}>{(id) => <Textarea id={id} value={providerForm.notes} onChange={(e) => setProviderForm({ ...providerForm, notes: e.target.value })} rows={2} placeholder={t('medicalRecords.hoursParkingPortalLoginEtc')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={providerForm.is_primary} onChange={(e) => setProviderForm({ ...providerForm, is_primary: e.target.checked })} /> {t('medicalRecords.primary')} {providerWord.toLowerCase()}</label>\n            <Button onClick={saveProvider} disabled={saving || !providerForm.name} loading={saving} className=\"w-full\">{providerForm.id ? 'Save Changes' : `Add ${providerWord}`}</Button>\n          </div>\n        )}\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-8DA7DF35B5C7",
+   "desc": "Modal at line 417",
+   "then": "\n      {/* \u2500\u2500 Insurance modal \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      <Modal open={!!policyForm} title={policyForm?.id ? 'Edit Insurance' : 'Add Insurance'} onClose={() => setPolicyForm(null)} className=\"sm:max-w-lg\">\n        {policyForm && (\n          <div className=\"space-y-3\">\n            <Field label={t('medicalRecords.covers')}>{(id) => <Select id={id} value={policyForm.member_id} onChange={(e) => setPolicyForm({ ...policyForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-FE0635D9C270",
+   "desc": "Select at line 420",
+   "then": "        {policyForm && (\n          <div className=\"space-y-3\">\n            <Field label={t('medicalRecords.covers')}>{(id) => <Select id={id} value={policyForm.member_id} onChange={(e) => setPolicyForm({ ...policyForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.insurer')}>{(id) => <Input id={id} value={policyForm.insurer} onChange={(e) => setPolicyForm({ ...policyForm, insurer: e.target.value })} placeholder={kind === 'dental' ? 'Delta Dental' : 'Blue Cross Blue Shield'} />}</Field>\n              <Field label={t('medicalRecords.planName')}>{(id) => <Input id={id} value={policyForm.plan_name} onChange={(e) => setPolicyForm({ ...policyForm, plan_name: e.target.value })} placeholder={t('medicalRecords.ppoFamily')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-09DE0B84EB94",
+   "desc": "Input at line 422",
+   "then": "            <Field label={t('medicalRecords.covers')}>{(id) => <Select id={id} value={policyForm.member_id} onChange={(e) => setPolicyForm({ ...policyForm, member_id: e.target.value })}><option value=\"\">{t('medicalRecords.wholeFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.insurer')}>{(id) => <Input id={id} value={policyForm.insurer} onChange={(e) => setPolicyForm({ ...policyForm, insurer: e.target.value })} placeholder={kind === 'dental' ? 'Delta Dental' : 'Blue Cross Blue Shield'} />}</Field>\n              <Field label={t('medicalRecords.planName')}>{(id) => <Input id={id} value={policyForm.plan_name} onChange={(e) => setPolicyForm({ ...policyForm, plan_name: e.target.value })} placeholder={t('medicalRecords.ppoFamily')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-CB7028B7A365",
+   "desc": "Input at line 423",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.insurer')}>{(id) => <Input id={id} value={policyForm.insurer} onChange={(e) => setPolicyForm({ ...policyForm, insurer: e.target.value })} placeholder={kind === 'dental' ? 'Delta Dental' : 'Blue Cross Blue Shield'} />}</Field>\n              <Field label={t('medicalRecords.planName')}>{(id) => <Input id={id} value={policyForm.plan_name} onChange={(e) => setPolicyForm({ ...policyForm, plan_name: e.target.value })} placeholder={t('medicalRecords.ppoFamily')} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberPolicy')}>{(id) => <Input id={id} value={policyForm.policy_number} onChange={(e) => setPolicyForm({ ...policyForm, policy_number: e.target.value })} placeholder=\"XYZ123456789\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-F22B4D3BFBEF",
+   "desc": "Input at line 426",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberPolicy')}>{(id) => <Input id={id} value={policyForm.policy_number} onChange={(e) => setPolicyForm({ ...policyForm, policy_number: e.target.value })} placeholder=\"XYZ123456789\" />}</Field>\n              <Field label={t('medicalRecords.group')}>{(id) => <Input id={id} value={policyForm.group_number} onChange={(e) => setPolicyForm({ ...policyForm, group_number: e.target.value })} placeholder=\"GRP-0042\" />}</Field>\n            </div>\n            <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D1D1365EAE74",
+   "desc": "Input at line 427",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberPolicy')}>{(id) => <Input id={id} value={policyForm.policy_number} onChange={(e) => setPolicyForm({ ...policyForm, policy_number: e.target.value })} placeholder=\"XYZ123456789\" />}</Field>\n              <Field label={t('medicalRecords.group')}>{(id) => <Input id={id} value={policyForm.group_number} onChange={(e) => setPolicyForm({ ...policyForm, group_number: e.target.value })} placeholder=\"GRP-0042\" />}</Field>\n            </div>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.rxBin')}>{(id) => <Input id={id} value={policyForm.rx_bin} onChange={(e) => setPolicyForm({ ...policyForm, rx_bin: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-0793428E46ED",
+   "desc": "Input at line 430",
+   "then": "            </div>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.rxBin')}>{(id) => <Input id={id} value={policyForm.rx_bin} onChange={(e) => setPolicyForm({ ...policyForm, rx_bin: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxPcn')}>{(id) => <Input id={id} value={policyForm.rx_pcn} onChange={(e) => setPolicyForm({ ...policyForm, rx_pcn: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxGroup')}>{(id) => <Input id={id} value={policyForm.rx_group} onChange={(e) => setPolicyForm({ ...policyForm, rx_group: e.target.value })} />}</Field>\n            </div>"
+  },
+  {
+   "id": "CONTROL-5AE6D3AE3240",
+   "desc": "Input at line 431",
+   "then": "            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.rxBin')}>{(id) => <Input id={id} value={policyForm.rx_bin} onChange={(e) => setPolicyForm({ ...policyForm, rx_bin: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxPcn')}>{(id) => <Input id={id} value={policyForm.rx_pcn} onChange={(e) => setPolicyForm({ ...policyForm, rx_pcn: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxGroup')}>{(id) => <Input id={id} value={policyForm.rx_group} onChange={(e) => setPolicyForm({ ...policyForm, rx_group: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-F6BD84A3D658",
+   "desc": "Input at line 432",
+   "then": "              <Field label={t('medicalRecords.rxBin')}>{(id) => <Input id={id} value={policyForm.rx_bin} onChange={(e) => setPolicyForm({ ...policyForm, rx_bin: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxPcn')}>{(id) => <Input id={id} value={policyForm.rx_pcn} onChange={(e) => setPolicyForm({ ...policyForm, rx_pcn: e.target.value })} />}</Field>\n              <Field label={t('medicalRecords.rxGroup')}>{(id) => <Input id={id} value={policyForm.rx_group} onChange={(e) => setPolicyForm({ ...policyForm, rx_group: e.target.value })} />}</Field>\n            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberServicesPhone')}>{(id) => <Input id={id} value={policyForm.customer_service_phone} onChange={(e) => setPolicyForm({ ...policyForm, customer_service_phone: e.target.value })} placeholder=\"(800) 555-1000\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-5F5047B6B677",
+   "desc": "Input at line 435",
+   "then": "            </div>\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberServicesPhone')}>{(id) => <Input id={id} value={policyForm.customer_service_phone} onChange={(e) => setPolicyForm({ ...policyForm, customer_service_phone: e.target.value })} placeholder=\"(800) 555-1000\" />}</Field>\n              <Field label={t('medicalRecords.effectiveDate')}>{(id) => <Input id={id} type=\"date\" value={policyForm.effective_date} onChange={(e) => setPolicyForm({ ...policyForm, effective_date: e.target.value })} />}</Field>\n            </div>\n            {/* Card photos */}"
+  },
+  {
+   "id": "CONTROL-F61EFF03912E",
+   "desc": "Input at line 436",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.memberServicesPhone')}>{(id) => <Input id={id} value={policyForm.customer_service_phone} onChange={(e) => setPolicyForm({ ...policyForm, customer_service_phone: e.target.value })} placeholder=\"(800) 555-1000\" />}</Field>\n              <Field label={t('medicalRecords.effectiveDate')}>{(id) => <Input id={id} type=\"date\" value={policyForm.effective_date} onChange={(e) => setPolicyForm({ ...policyForm, effective_date: e.target.value })} />}</Field>\n            </div>\n            {/* Card photos */}\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-712AD949D668",
+   "desc": "label at line 444",
+   "then": "                  <p className=\"mb-1.5 text-xs font-medium text-muted capitalize\">{side} {t('medicalRecords.ofCard')}</p>\n                  <CardImage path={side === 'front' ? policyForm.front_image_path : policyForm.back_image_path} label={`${side} of card`} />\n                  <label className=\"mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border py-2 text-xs font-semibold text-muted hover:text-fg\">\n                    <Camera className=\"h-4 w-4\" /> {uploading === side ? 'Uploading\u2026' : 'Take photo / Upload'}\n                    <input type=\"file\" accept=\"image/*\" capture=\"environment\" className=\"hidden\" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadCard(side, f); e.target.value = ''; }} />\n                  </label>"
+  },
+  {
+   "id": "CONTROL-8012781C5831",
+   "desc": "input at line 446",
+   "then": "                  <label className=\"mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border py-2 text-xs font-semibold text-muted hover:text-fg\">\n                    <Camera className=\"h-4 w-4\" /> {uploading === side ? 'Uploading\u2026' : 'Take photo / Upload'}\n                    <input type=\"file\" accept=\"image/*\" capture=\"environment\" className=\"hidden\" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadCard(side, f); e.target.value = ''; }} />\n                  </label>\n                </div>\n              ))}"
+  },
+  {
+   "id": "CONTROL-5B73DE71B524",
+   "desc": "label at line 451",
+   "then": "              ))}\n            </div>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={policyForm.is_primary} onChange={(e) => setPolicyForm({ ...policyForm, is_primary: e.target.checked })} /> {t('medicalRecords.primaryPlan')}</label>\n            <Button onClick={savePolicy} disabled={saving || !policyForm.insurer} loading={saving} className=\"w-full\">{policyForm.id ? 'Save Changes' : 'Add Insurance'}</Button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-7DDF3A6CF503",
+   "desc": "input at line 451",
+   "then": "              ))}\n            </div>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={policyForm.is_primary} onChange={(e) => setPolicyForm({ ...policyForm, is_primary: e.target.checked })} /> {t('medicalRecords.primaryPlan')}</label>\n            <Button onClick={savePolicy} disabled={saving || !policyForm.insurer} loading={saving} className=\"w-full\">{policyForm.id ? 'Save Changes' : 'Add Insurance'}</Button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-F62433AEA1E4",
+   "desc": "Button at line 452",
+   "then": "            </div>\n            <label className=\"flex items-center gap-2 text-sm\"><input type=\"checkbox\" checked={policyForm.is_primary} onChange={(e) => setPolicyForm({ ...policyForm, is_primary: e.target.checked })} /> {t('medicalRecords.primaryPlan')}</label>\n            <Button onClick={savePolicy} disabled={saving || !policyForm.insurer} loading={saving} className=\"w-full\">{policyForm.id ? 'Save Changes' : 'Add Insurance'}</Button>\n          </div>\n        )}\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-F2DFF0BEAF67",
+   "desc": "Modal at line 458",
+   "then": "\n      {/* \u2500\u2500 Profile modal \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      <Modal open={!!profileForm} title={t('medicalRecords.healthProfile')} description={profileForm ? memberById.get(profileForm.member_id)?.display_name : undefined} onClose={() => setProfileForm(null)} className=\"sm:max-w-lg\">\n        {profileForm && (\n          <div className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-02F605DD90FA",
+   "desc": "Input at line 462",
+   "then": "          <div className=\"space-y-3\">\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.bloodType')}>{(id) => <Input id={id} value={profileForm.blood_type} onChange={(e) => setProfileForm({ ...profileForm, blood_type: e.target.value })} placeholder=\"O+\" />}</Field>\n              <Field label={t('medicalRecords.primaryPhysician')}>{(id) => <Input id={id} value={profileForm.primary_physician} onChange={(e) => setProfileForm({ ...profileForm, primary_physician: e.target.value })} placeholder={t('medicalRecords.drPatel')} />}</Field>\n            </div>\n            <Field label={t('medicalRecords.allergies')}>{(id) => <Textarea id={id} value={profileForm.allergies} onChange={(e) => setProfileForm({ ...profileForm, allergies: e.target.value })} rows={2} placeholder={t('medicalRecords.penicillinPeanuts')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-1F4905B7D9DB",
+   "desc": "Input at line 463",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.bloodType')}>{(id) => <Input id={id} value={profileForm.blood_type} onChange={(e) => setProfileForm({ ...profileForm, blood_type: e.target.value })} placeholder=\"O+\" />}</Field>\n              <Field label={t('medicalRecords.primaryPhysician')}>{(id) => <Input id={id} value={profileForm.primary_physician} onChange={(e) => setProfileForm({ ...profileForm, primary_physician: e.target.value })} placeholder={t('medicalRecords.drPatel')} />}</Field>\n            </div>\n            <Field label={t('medicalRecords.allergies')}>{(id) => <Textarea id={id} value={profileForm.allergies} onChange={(e) => setProfileForm({ ...profileForm, allergies: e.target.value })} rows={2} placeholder={t('medicalRecords.penicillinPeanuts')} />}</Field>\n            <Field label={t('medicalRecords.conditions')}>{(id) => <Textarea id={id} value={profileForm.conditions} onChange={(e) => setProfileForm({ ...profileForm, conditions: e.target.value })} rows={2} placeholder={t('medicalRecords.asthmaAdhd')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-7E2B02BACC9A",
+   "desc": "Textarea at line 465",
+   "then": "              <Field label={t('medicalRecords.primaryPhysician')}>{(id) => <Input id={id} value={profileForm.primary_physician} onChange={(e) => setProfileForm({ ...profileForm, primary_physician: e.target.value })} placeholder={t('medicalRecords.drPatel')} />}</Field>\n            </div>\n            <Field label={t('medicalRecords.allergies')}>{(id) => <Textarea id={id} value={profileForm.allergies} onChange={(e) => setProfileForm({ ...profileForm, allergies: e.target.value })} rows={2} placeholder={t('medicalRecords.penicillinPeanuts')} />}</Field>\n            <Field label={t('medicalRecords.conditions')}>{(id) => <Textarea id={id} value={profileForm.conditions} onChange={(e) => setProfileForm({ ...profileForm, conditions: e.target.value })} rows={2} placeholder={t('medicalRecords.asthmaAdhd')} />}</Field>\n            <Field label={t('medicalRecords.currentMedications')}>{(id) => <Textarea id={id} value={profileForm.current_medications} onChange={(e) => setProfileForm({ ...profileForm, current_medications: e.target.value })} rows={2} placeholder={t('medicalRecords.albuterolInhalerAsNeeded')} />}</Field>\n            <Field label={t('medicalRecords.immunizations')}>{(id) => <Input id={id} value={profileForm.immunizations} onChange={(e) => setProfileForm({ ...profileForm, immunizations: e.target.value })} placeholder={t('medicalRecords.upToDateFlu2025')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-15192B170454",
+   "desc": "Textarea at line 466",
+   "then": "            </div>\n            <Field label={t('medicalRecords.allergies')}>{(id) => <Textarea id={id} value={profileForm.allergies} onChange={(e) => setProfileForm({ ...profileForm, allergies: e.target.value })} rows={2} placeholder={t('medicalRecords.penicillinPeanuts')} />}</Field>\n            <Field label={t('medicalRecords.conditions')}>{(id) => <Textarea id={id} value={profileForm.conditions} onChange={(e) => setProfileForm({ ...profileForm, conditions: e.target.value })} rows={2} placeholder={t('medicalRecords.asthmaAdhd')} />}</Field>\n            <Field label={t('medicalRecords.currentMedications')}>{(id) => <Textarea id={id} value={profileForm.current_medications} onChange={(e) => setProfileForm({ ...profileForm, current_medications: e.target.value })} rows={2} placeholder={t('medicalRecords.albuterolInhalerAsNeeded')} />}</Field>\n            <Field label={t('medicalRecords.immunizations')}>{(id) => <Input id={id} value={profileForm.immunizations} onChange={(e) => setProfileForm({ ...profileForm, immunizations: e.target.value })} placeholder={t('medicalRecords.upToDateFlu2025')} />}</Field>\n            {kind === 'dental' && <Field label={t('medicalRecords.dentalNotes')}>{(id) => <Textarea id={id} value={profileForm.dental_notes} onChange={(e) => setProfileForm({ ...profileForm, dental_notes: e.target.value })} rows={2} placeholder={t('medicalRecords.bracesSensitivityLastCleaning')} />}</Field>}"
+  },
+  {
+   "id": "CONTROL-5F20BB7AA8FF",
+   "desc": "Textarea at line 467",
+   "then": "            <Field label={t('medicalRecords.allergies')}>{(id) => <Textarea id={id} value={profileForm.allergies} onChange={(e) => setProfileForm({ ...profileForm, allergies: e.target.value })} rows={2} placeholder={t('medicalRecords.penicillinPeanuts')} />}</Field>\n            <Field label={t('medicalRecords.conditions')}>{(id) => <Textarea id={id} value={profileForm.conditions} onChange={(e) => setProfileForm({ ...profileForm, conditions: e.target.value })} rows={2} placeholder={t('medicalRecords.asthmaAdhd')} />}</Field>\n            <Field label={t('medicalRecords.currentMedications')}>{(id) => <Textarea id={id} value={profileForm.current_medications} onChange={(e) => setProfileForm({ ...profileForm, current_medications: e.target.value })} rows={2} placeholder={t('medicalRecords.albuterolInhalerAsNeeded')} />}</Field>\n            <Field label={t('medicalRecords.immunizations')}>{(id) => <Input id={id} value={profileForm.immunizations} onChange={(e) => setProfileForm({ ...profileForm, immunizations: e.target.value })} placeholder={t('medicalRecords.upToDateFlu2025')} />}</Field>\n            {kind === 'dental' && <Field label={t('medicalRecords.dentalNotes')}>{(id) => <Textarea id={id} value={profileForm.dental_notes} onChange={(e) => setProfileForm({ ...profileForm, dental_notes: e.target.value })} rows={2} placeholder={t('medicalRecords.bracesSensitivityLastCleaning')} />}</Field>}\n            <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-3E076D2FE74F",
+   "desc": "Input at line 468",
+   "then": "            <Field label={t('medicalRecords.conditions')}>{(id) => <Textarea id={id} value={profileForm.conditions} onChange={(e) => setProfileForm({ ...profileForm, conditions: e.target.value })} rows={2} placeholder={t('medicalRecords.asthmaAdhd')} />}</Field>\n            <Field label={t('medicalRecords.currentMedications')}>{(id) => <Textarea id={id} value={profileForm.current_medications} onChange={(e) => setProfileForm({ ...profileForm, current_medications: e.target.value })} rows={2} placeholder={t('medicalRecords.albuterolInhalerAsNeeded')} />}</Field>\n            <Field label={t('medicalRecords.immunizations')}>{(id) => <Input id={id} value={profileForm.immunizations} onChange={(e) => setProfileForm({ ...profileForm, immunizations: e.target.value })} placeholder={t('medicalRecords.upToDateFlu2025')} />}</Field>\n            {kind === 'dental' && <Field label={t('medicalRecords.dentalNotes')}>{(id) => <Textarea id={id} value={profileForm.dental_notes} onChange={(e) => setProfileForm({ ...profileForm, dental_notes: e.target.value })} rows={2} placeholder={t('medicalRecords.bracesSensitivityLastCleaning')} />}</Field>}\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.preferredPharmacy')}>{(id) => <Input id={id} value={profileForm.preferred_pharmacy} onChange={(e) => setProfileForm({ ...profileForm, preferred_pharmacy: e.target.value })} placeholder={t('medicalRecords.walgreensOakSt')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BE573F83A6CB",
+   "desc": "Textarea at line 469",
+   "then": "            <Field label={t('medicalRecords.currentMedications')}>{(id) => <Textarea id={id} value={profileForm.current_medications} onChange={(e) => setProfileForm({ ...profileForm, current_medications: e.target.value })} rows={2} placeholder={t('medicalRecords.albuterolInhalerAsNeeded')} />}</Field>\n            <Field label={t('medicalRecords.immunizations')}>{(id) => <Input id={id} value={profileForm.immunizations} onChange={(e) => setProfileForm({ ...profileForm, immunizations: e.target.value })} placeholder={t('medicalRecords.upToDateFlu2025')} />}</Field>\n            {kind === 'dental' && <Field label={t('medicalRecords.dentalNotes')}>{(id) => <Textarea id={id} value={profileForm.dental_notes} onChange={(e) => setProfileForm({ ...profileForm, dental_notes: e.target.value })} rows={2} placeholder={t('medicalRecords.bracesSensitivityLastCleaning')} />}</Field>}\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.preferredPharmacy')}>{(id) => <Input id={id} value={profileForm.preferred_pharmacy} onChange={(e) => setProfileForm({ ...profileForm, preferred_pharmacy: e.target.value })} placeholder={t('medicalRecords.walgreensOakSt')} />}</Field>\n              <Field label={t('medicalRecords.pharmacyPhone')}>{(id) => <Input id={id} value={profileForm.pharmacy_phone} onChange={(e) => setProfileForm({ ...profileForm, pharmacy_phone: e.target.value })} placeholder=\"(555) 222-3333\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-293D7B49E566",
+   "desc": "Input at line 471",
+   "then": "            {kind === 'dental' && <Field label={t('medicalRecords.dentalNotes')}>{(id) => <Textarea id={id} value={profileForm.dental_notes} onChange={(e) => setProfileForm({ ...profileForm, dental_notes: e.target.value })} rows={2} placeholder={t('medicalRecords.bracesSensitivityLastCleaning')} />}</Field>}\n            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.preferredPharmacy')}>{(id) => <Input id={id} value={profileForm.preferred_pharmacy} onChange={(e) => setProfileForm({ ...profileForm, preferred_pharmacy: e.target.value })} placeholder={t('medicalRecords.walgreensOakSt')} />}</Field>\n              <Field label={t('medicalRecords.pharmacyPhone')}>{(id) => <Input id={id} value={profileForm.pharmacy_phone} onChange={(e) => setProfileForm({ ...profileForm, pharmacy_phone: e.target.value })} placeholder=\"(555) 222-3333\" />}</Field>\n            </div>\n            <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-DFA2C96922E5",
+   "desc": "Input at line 472",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={t('medicalRecords.preferredPharmacy')}>{(id) => <Input id={id} value={profileForm.preferred_pharmacy} onChange={(e) => setProfileForm({ ...profileForm, preferred_pharmacy: e.target.value })} placeholder={t('medicalRecords.walgreensOakSt')} />}</Field>\n              <Field label={t('medicalRecords.pharmacyPhone')}>{(id) => <Input id={id} value={profileForm.pharmacy_phone} onChange={(e) => setProfileForm({ ...profileForm, pharmacy_phone: e.target.value })} placeholder=\"(555) 222-3333\" />}</Field>\n            </div>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.emergencyContact')}>{(id) => <Input id={id} value={profileForm.emergency_contact_name} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_name: e.target.value })} placeholder={t('medicalRecords.name')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-F2EE818130BE",
+   "desc": "Input at line 475",
+   "then": "            </div>\n            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.emergencyContact')}>{(id) => <Input id={id} value={profileForm.emergency_contact_name} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_name: e.target.value })} placeholder={t('medicalRecords.name')} />}</Field>\n              <Field label={t('medicalRecords.relationship')}>{(id) => <Input id={id} value={profileForm.emergency_contact_relation} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_relation: e.target.value })} placeholder={t('medicalRecords.grandmother')} />}</Field>\n              <Field label={t('medicalRecords.theirPhone')}>{(id) => <Input id={id} value={profileForm.emergency_contact_phone} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_phone: e.target.value })} placeholder=\"(555) 876-5432\" />}</Field>\n            </div>"
+  },
+  {
+   "id": "CONTROL-09CC791D2CA4",
+   "desc": "Input at line 476",
+   "then": "            <div className=\"grid grid-cols-3 gap-3\">\n              <Field label={t('medicalRecords.emergencyContact')}>{(id) => <Input id={id} value={profileForm.emergency_contact_name} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_name: e.target.value })} placeholder={t('medicalRecords.name')} />}</Field>\n              <Field label={t('medicalRecords.relationship')}>{(id) => <Input id={id} value={profileForm.emergency_contact_relation} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_relation: e.target.value })} placeholder={t('medicalRecords.grandmother')} />}</Field>\n              <Field label={t('medicalRecords.theirPhone')}>{(id) => <Input id={id} value={profileForm.emergency_contact_phone} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_phone: e.target.value })} placeholder=\"(555) 876-5432\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.otherNotes')}>{(id) => <Textarea id={id} value={profileForm.notes} onChange={(e) => setProfileForm({ ...profileForm, notes: e.target.value })} rows={2} />}</Field>"
+  },
+  {
+   "id": "CONTROL-DD150F902435",
+   "desc": "Input at line 477",
+   "then": "              <Field label={t('medicalRecords.emergencyContact')}>{(id) => <Input id={id} value={profileForm.emergency_contact_name} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_name: e.target.value })} placeholder={t('medicalRecords.name')} />}</Field>\n              <Field label={t('medicalRecords.relationship')}>{(id) => <Input id={id} value={profileForm.emergency_contact_relation} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_relation: e.target.value })} placeholder={t('medicalRecords.grandmother')} />}</Field>\n              <Field label={t('medicalRecords.theirPhone')}>{(id) => <Input id={id} value={profileForm.emergency_contact_phone} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_phone: e.target.value })} placeholder=\"(555) 876-5432\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.otherNotes')}>{(id) => <Textarea id={id} value={profileForm.notes} onChange={(e) => setProfileForm({ ...profileForm, notes: e.target.value })} rows={2} />}</Field>\n            <Button onClick={saveProfile} disabled={saving} loading={saving} className=\"w-full\">{t('medicalRecords.saveProfile')}</Button>"
+  },
+  {
+   "id": "CONTROL-0DA96258852A",
+   "desc": "Textarea at line 479",
+   "then": "              <Field label={t('medicalRecords.theirPhone')}>{(id) => <Input id={id} value={profileForm.emergency_contact_phone} onChange={(e) => setProfileForm({ ...profileForm, emergency_contact_phone: e.target.value })} placeholder=\"(555) 876-5432\" />}</Field>\n            </div>\n            <Field label={t('medicalRecords.otherNotes')}>{(id) => <Textarea id={id} value={profileForm.notes} onChange={(e) => setProfileForm({ ...profileForm, notes: e.target.value })} rows={2} />}</Field>\n            <Button onClick={saveProfile} disabled={saving} loading={saving} className=\"w-full\">{t('medicalRecords.saveProfile')}</Button>\n          </div>\n        )}"
+  },
+  {
+   "id": "CONTROL-B72E1EC9A0E2",
+   "desc": "Button at line 480",
+   "then": "            </div>\n            <Field label={t('medicalRecords.otherNotes')}>{(id) => <Textarea id={id} value={profileForm.notes} onChange={(e) => setProfileForm({ ...profileForm, notes: e.target.value })} rows={2} />}</Field>\n            <Button onClick={saveProfile} disabled={saving} loading={saving} className=\"w-full\">{t('medicalRecords.saveProfile')}</Button>\n          </div>\n        )}\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-692D6C648744",
+   "desc": "Modal at line 486",
+   "then": "\n      {/* \u2500\u2500 Check-in member picker \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      <Modal open={checkInPicker} title={t('medicalRecords.atTheDoctorCheckIn')} description={t('medicalRecordsModule.whoIsThisVisitFor')} onClose={() => setCheckInPicker(false)}>\n        <div className=\"space-y-2\">\n          {selfMember && (\n            <button onClick={() => { setCheckInMemberId(selfMember.id); setCheckInPicker(false); }} className=\"flex w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-elevated\">"
+  },
+  {
+   "id": "CONTROL-C5593D4DB6DB",
+   "desc": "button at line 489",
+   "then": "        <div className=\"space-y-2\">\n          {selfMember && (\n            <button onClick={() => { setCheckInMemberId(selfMember.id); setCheckInPicker(false); }} className=\"flex w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-elevated\">\n              <Avatar name={selfMember.display_name} color={selfMember.color} size={36} />\n              <div className=\"flex-1\"><p className=\"text-sm font-semibold\">{selfMember.display_name} (Me)</p><p className=\"text-xs text-muted\">{t('medicalRecords.myself')}</p></div>\n              <ChevronRight className=\"h-4 w-4 text-muted\" />"
+  },
+  {
+   "id": "CONTROL-9D084022CB3D",
+   "desc": "button at line 496",
+   "then": "          )}\n          {members.filter((m) => m.id !== selfMember?.id).map((m) => (\n            <button key={m.id} onClick={() => { setCheckInMemberId(m.id); setCheckInPicker(false); }} className=\"flex w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-elevated\">\n              <Avatar name={m.display_name} color={m.color} size={36} />\n              <div className=\"flex-1\"><p className=\"text-sm font-semibold\">{m.display_name}</p><p className=\"text-xs text-muted capitalize\">{m.role}</p></div>\n              <ChevronRight className=\"h-4 w-4 text-muted\" />"
+  },
+  {
+   "id": "CONTROL-9D8C788706B5",
+   "desc": "ProviderInfoSheet at line 507",
+   "then": "      {/* \u2500\u2500 Print sheets \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}\n      {infoSheet && (\n        <ProviderInfoSheet kind={kind} member={infoSheet.member} providers={infoSheet.items} onClose={() => setInfoSheet(null)} />\n      )}\n      {checkInMember && (\n        <CheckInSheet"
+  },
+  {
+   "id": "CONTROL-42854FDAA630",
+   "desc": "CheckInSheet at line 510",
+   "then": "      )}\n      {checkInMember && (\n        <CheckInSheet\n          kind={kind}\n          member={checkInMember}\n          profile={profileByMember.get(checkInMember.id) ?? null}"
+  }
+ ]
+}

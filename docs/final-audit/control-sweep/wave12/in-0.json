@@ -1,0 +1,65 @@
+{
+ "file": "components/settings/ai-memory.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-740892817CE9",
+   "desc": "Button at line 80",
+   "then": "      <Card className=\"p-4\">\n        <p className=\"text-sm text-fg\">{loadError}</p>\n        <Button variant=\"secondary\" className=\"mt-3\" onClick={() => { setLoadError(null); void reload(); }}>\n          {t('aiMemory.tryAgain')}\n        </Button>\n      </Card>"
+  },
+  {
+   "id": "CONTROL-209C3882B028",
+   "desc": "Button at line 112",
+   "then": "          confirmingClear ? (\n            <div className=\"flex items-center gap-2\">\n              <Button\n                variant=\"danger\"\n                disabled={busy !== null}\n                onClick={() => {"
+  },
+  {
+   "id": "CONTROL-E8F9EEAAFF5A",
+   "desc": "Button at line 126",
+   "then": "                {t('aiMemory.yesForgetItAll')}\n              </Button>\n              <Button variant=\"ghost\" onClick={() => setConfirmingClear(false)}>{t('aiMemory.cancel')}</Button>\n            </div>\n          ) : (\n            <Button variant=\"secondary\" disabled={busy !== null} onClick={() => setConfirmingClear(true)} aria-describedby=\"ai-memory-hint\">"
+  },
+  {
+   "id": "CONTROL-419E61F36F1A",
+   "desc": "Button at line 129",
+   "then": "            </div>\n          ) : (\n            <Button variant=\"secondary\" disabled={busy !== null} onClick={() => setConfirmingClear(true)} aria-describedby=\"ai-memory-hint\">\n              <Trash2 className=\"mr-1.5 h-4 w-4\" aria-hidden /> {t('aiMemory.clear')}\n            </Button>\n          )"
+  },
+  {
+   "id": "CONTROL-EFB9D6145EEB",
+   "desc": "Button at line 155",
+   "then": "                {canManage && (\n                  <div className=\"flex items-center gap-1.5\">\n                    <Button\n                      variant=\"secondary\"\n                      disabled={busy !== null}\n                      onClick={() => void act(item.id, () => confirmAiMemoryAction({ id: item.id }), t('aiMemory.savedAsAFact'))}"
+  },
+  {
+   "id": "CONTROL-879A8FD7FCF0",
+   "desc": "Button at line 163",
+   "then": "                      <Check className=\"mr-1.5 h-4 w-4\" aria-hidden /> {t('aiMemory.thatsRight')}\n                    </Button>\n                    <Button\n                      variant=\"ghost\"\n                      disabled={busy !== null}\n                      onClick={() => void act(item.id, () => forgetAiMemoryAction({ id: item.id, kind: 'suggestion' }), t('aiMemory.dismissed'))}"
+  },
+  {
+   "id": "CONTROL-1559DFCC4371",
+   "desc": "Button at line 190",
+   "then": "                </div>\n                {canManage && (\n                  <Button\n                    variant=\"ghost\"\n                    disabled={busy !== null}\n                    onClick={() => void act(item.id, () => forgetAiMemoryAction({ id: item.id, kind: 'fact' }), t('aiMemory.forgotten'))}"
+  },
+  {
+   "id": "CONTROL-E10E655377FF",
+   "desc": "Button at line 237",
+   "then": "                </div>\n                {canManage && (\n                  <Button\n                    variant=\"ghost\"\n                    disabled={busy !== null}\n                    onClick={() => void act(`routine:${r.id}`, () => forgetRoutineAction({ id: r.id }), t('aiMemory.routineForgotten'))}"
+  },
+  {
+   "id": "CONTROL-F86A4CF22BF3",
+   "desc": "Button at line 273",
+   "then": "                </div>\n                {canManage && (\n                  <Button\n                    variant=\"ghost\"\n                    disabled={busy !== null}\n                    onClick={() => void act(`trait:${tr.memberId}`, () => resetMemberTraitsAction({ memberId: tr.memberId }), t('aiMemory.traitsReset'))}"
+  },
+  {
+   "id": "CONTROL-A93295CBF35F",
+   "desc": "Link at line 291",
+   "then": "      {/* The other three surfaces this view unifies, one click away. */}\n      <div className=\"mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs\">\n        <Link href=\"/dashboard/knowledge\" className=\"text-brand-text hover:underline\">{t('aiMemory.openFamilyMemory')}</Link>\n        <Link href=\"/dashboard/playbook\" className=\"text-brand-text hover:underline\">{t('aiMemory.openThePlaybook')}</Link>\n        <Link href=\"/dashboard/calendar\" className=\"text-brand-text hover:underline\">{t('aiMemory.openTheCalendarRoutines')}</Link>\n      </div>"
+  },
+  {
+   "id": "CONTROL-6E2CBDEA63B5",
+   "desc": "Link at line 292",
+   "then": "      <div className=\"mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs\">\n        <Link href=\"/dashboard/knowledge\" className=\"text-brand-text hover:underline\">{t('aiMemory.openFamilyMemory')}</Link>\n        <Link href=\"/dashboard/playbook\" className=\"text-brand-text hover:underline\">{t('aiMemory.openThePlaybook')}</Link>\n        <Link href=\"/dashboard/calendar\" className=\"text-brand-text hover:underline\">{t('aiMemory.openTheCalendarRoutines')}</Link>\n      </div>\n    </Card>"
+  },
+  {
+   "id": "CONTROL-7F651A33B78B",
+   "desc": "Link at line 293",
+   "then": "        <Link href=\"/dashboard/knowledge\" className=\"text-brand-text hover:underline\">{t('aiMemory.openFamilyMemory')}</Link>\n        <Link href=\"/dashboard/playbook\" className=\"text-brand-text hover:underline\">{t('aiMemory.openThePlaybook')}</Link>\n        <Link href=\"/dashboard/calendar\" className=\"text-brand-text hover:underline\">{t('aiMemory.openTheCalendarRoutines')}</Link>\n      </div>\n    </Card>\n    </div>"
+  }
+ ]
+}

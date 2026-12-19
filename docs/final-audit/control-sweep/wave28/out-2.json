@@ -1,0 +1,7 @@
+{"file":"app/(app)/error.tsx","test":"tests/the-in-app-error-card-keeps-the-app-shell-and-offers-a-retry-and-a-way-home.test.ts","tests_passed":4,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-23B8E5FA8D76","status":"covered","it":"CONTROL-23B8E5FA8D76 the Try again button is named and calls the boundary reset once","note":"Sole button, accessible name 'Try again', type=button, enabled; click calls reset exactly once."},
+{"id":"CONTROL-81B87A7069F7","status":"covered","it":"CONTROL-81B87A7069F7 the Go home link is one named link to the dashboard route","note":"Sole link, accessible name 'Go home', href /dashboard (route exists), no nested button."}
+],
+"defects":[{"summary":"The digest line's 'Reference:' label is hard-coded English, not translated","evidence":"app/(app)/error.tsx: <p className=\"mt-4 text-[11px] text-muted\">Reference: {error.digest}</p> (minor hard-coded English; not fixed per wave rules)"}],
+"fixed":[]}

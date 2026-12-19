@@ -1,0 +1,5 @@
+{
+  "CONTROL-44F4EFDCF57C": {"verdict": "sound", "reason": "Renders the real ErrorState (states is not mocked), asserts the error replaces every card section, clicks the only 'Try again' button and expects onRetry exactly once, and checks no button appears without onRetry, so removing the error branch or the retry wiring would fail it."},
+  "CONTROL-878B640375A5": {"verdict": "sound", "reason": "Asserts newest-first sections labelled by their request, clicks the real meal-plan Swap buttons for Tuesday and Wednesday and expects day-specific onAsk text, and sibling tests cover compact, canDecide (decideApproval called with appr-9/approved and the outcome shown) and the highlight ring plus scrollIntoView, each of which would fail if the pane's wiring broke."},
+  "CONTROL-00E65114B76D": {"verdict": "sound", "reason": "Finds the real 'Post an Item' link by name, asserts href '/marketplace/browse?post=1' and that it sits outside the section nav; the modal opening itself is only backed by an existsSync check, but app/(app)/marketplace/browse/page.tsx does read params.post to set autoOpenPost, so the asserted href is the correct behaviour."}
+}

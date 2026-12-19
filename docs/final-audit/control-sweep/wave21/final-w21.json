@@ -1,0 +1,266 @@
+{
+ "close": [
+  [
+   "CONTROL-197B29594C26",
+   "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts"
+  ],
+  [
+   "CONTROL-678BCE2F302D",
+   "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts"
+  ],
+  [
+   "CONTROL-9C35AD363EEA",
+   "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts"
+  ],
+  [
+   "CONTROL-BCB140F1826E",
+   "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts"
+  ],
+  [
+   "CONTROL-8C827580F0BE",
+   "tests/the-recipe-finder-searches-free-recipe-libraries-and-saves-a-find-to-the-family-vault.test.ts"
+  ],
+  [
+   "CONTROL-8F2443973057",
+   "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts"
+  ],
+  [
+   "CONTROL-57CD06D405FC",
+   "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts"
+  ],
+  [
+   "CONTROL-4458A110602C",
+   "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts"
+  ],
+  [
+   "CONTROL-E691C671657B",
+   "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts"
+  ],
+  [
+   "CONTROL-18BC3A8BCCE5",
+   "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts"
+  ],
+  [
+   "CONTROL-65C8C8AE6D99",
+   "tests/the-not-found-page-says-the-page-is-missing-and-links-back-to-the-dashboard-or-home.test.ts"
+  ],
+  [
+   "CONTROL-465464A408D6",
+   "tests/the-not-found-page-says-the-page-is-missing-and-links-back-to-the-dashboard-or-home.test.ts"
+  ],
+  [
+   "CONTROL-5FEE13575870",
+   "tests/the-not-found-page-says-the-page-is-missing-and-links-back-to-the-dashboard-or-home.test.ts"
+  ],
+  [
+   "CONTROL-83A956B60DC3",
+   "tests/the-not-found-page-says-the-page-is-missing-and-links-back-to-the-dashboard-or-home.test.ts"
+  ],
+  [
+   "CONTROL-7D5EE005F111",
+   "tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts"
+  ],
+  [
+   "CONTROL-C1A5F8C84424",
+   "tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts"
+  ],
+  [
+   "CONTROL-F07BDA351EC7",
+   "tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts"
+  ],
+  [
+   "CONTROL-B5170BE29613",
+   "tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts"
+  ],
+  [
+   "CONTROL-954335CE479F",
+   "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts"
+  ],
+  [
+   "CONTROL-CD24D19B8A2C",
+   "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts"
+  ],
+  [
+   "CONTROL-32569F087401",
+   "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts"
+  ],
+  [
+   "CONTROL-DBF68F93A1CE",
+   "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts"
+  ],
+  [
+   "CONTROL-510358EAA10D",
+   "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts"
+  ],
+  [
+   "CONTROL-486EFB2C29F4",
+   "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts"
+  ],
+  [
+   "CONTROL-71F658B1DDF4",
+   "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts"
+  ],
+  [
+   "CONTROL-661B524714EC",
+   "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts"
+  ],
+  [
+   "CONTROL-11241C3F90B8",
+   "tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts"
+  ],
+  [
+   "CONTROL-B54BC2B6C31B",
+   "tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts"
+  ],
+  [
+   "CONTROL-02474F45D76F",
+   "tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts"
+  ],
+  [
+   "CONTROL-E3C7882B4C38",
+   "tests/a-needs-you-card-confirms-or-dismisses-a-memory-and-replies-to-or-archives-a-message.test.ts"
+  ],
+  [
+   "CONTROL-DE08C237B0F4",
+   "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts"
+  ],
+  [
+   "CONTROL-625CDDDFB71E",
+   "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts"
+  ],
+  [
+   "CONTROL-2FF3D898B9C1",
+   "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts"
+  ],
+  [
+   "CONTROL-369800E6C847",
+   "tests/the-display-setup-card-explains-how-to-mount-the-tablet-and-can-be-dismissed.test.ts"
+  ],
+  [
+   "CONTROL-FB935CF713D9",
+   "tests/the-display-setup-card-explains-how-to-mount-the-tablet-and-can-be-dismissed.test.ts"
+  ],
+  [
+   "CONTROL-794141EA9A88",
+   "tests/the-display-setup-card-explains-how-to-mount-the-tablet-and-can-be-dismissed.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-670D6BAFB4B2",
+   {
+    "test": "tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test types into the bucket inputs, checks the upper clamp (150 becomes 100), checks that a blank field becomes 0 and checks the saved split, but nothing types a negative value, so removing Math.max(0, ...) in setBucket would still pass even though the title claims the 0 to 100 clamp."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The it exists and runs green with no skip, early return or empty loop; it drives the real input's own onChange (the input is not stubbed) through 150, blank and 40/40 and asserts the rendered values, the 150% warning, the disabled Save and the exact saveWalletRuleAction payload (lens-A note: the lower clamp of a negative value is never typed, so Math.max(0) alone is unchecked)."
+    }
+   }
+  ],
+  [
+   "CONTROL-DB2DB10557D8",
+   {
+    "test": "tests/the-subscription-charge-review-reads-recorded-charges-and-offers-a-matched-amount-to-the-edit-form.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The fetch, pending, no-double-request and refresh behaviour are asserted well, but the test pins the hard-coded English labels 'Review recorded charges', 'Reading charges...' and 'Refresh recorded charges' as correct while the aria-label stays 'Review recorded charges for X', so the button's accessible name never matches its visible text and the test enshrines that wrong behaviour instead of catching it."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The button is the harness stub, but click invokes the component's own load(); the it asserts the fetch URL, init and AbortSignal, the pending label, status and disabled state, that a second press while loading makes no second request (the component's guard, since the stub does not block clicks), the history, and that Refresh re-reads, with three more its sharing the id for gating and error paths."
+    }
+   }
+  ],
+  [
+   "CONTROL-1B642D20AB76",
+   {
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The enabled and disabled states for blank and whitespace input, the generatePlanAction call, the drafted plan and the refusal alert are asserted, but the harness useTransition always returns pending=false, so the pending half of the disabled condition (the guard against a second Generate while drafting) and the spinner are never exercised, and removing them would still pass."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "Generate is the component's raw button (unstubbed), found by name; the it asserts disabled for empty and whitespace input, enabled after typing, the exact generatePlanAction arguments, drafted item text, and that a refusal shows in role=alert and clears the old draft, so only the spinner state goes unchecked, and the input list notes that already."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-59BFC1C5C0C7",
+   {
+    "test": "tests/before-you-buy-checks-a-wish-against-what-the-family-already-owns-and-budgeted.test.ts",
+    "status": "defect",
+    "note": "Modal's own onClose removes the dialog and reopening shows the kept answer. Defect: the kept answer was never dropped when the wish's title/price changed, so reopening showed a verdict for the old wish (fixed; see 'reopening after the wish changed asks about the wish as it is now, not the old answer')."
+   }
+  ],
+  [
+   "CONTROL-30F07B996D59",
+   {
+    "test": "tests/a-labelled-field-and-its-text-box-note-box-and-dropdown-pass-on-what-a-user-enters.test.ts",
+    "status": "defect",
+    "note": "Select (line 24-30) works (options, pick, submit) but its classes set appearance-none and pr-10 with no replacement arrow: the native dropdown arrow is removed and nothing is drawn in the reserved space, so every Select in the app (95 files) looks like a plain text box."
+   }
+  ],
+  [
+   "CONTROL-3FE56D83165C",
+   {
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "status": "defect",
+    "note": "The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+   }
+  ],
+  [
+   "CONTROL-B1E04ADBCE6C",
+   {
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "status": "defect",
+    "note": "Behaviour is correct and asserted: createChoreAction gets the suggestion's fields (cash and points variants, auto_approve_score only when eligible); a refusal is shown and the row stays 'Add'; only after ok the row shows 'Added \u2713' and is disabled; other row untouched; a new draft resets. Defect: the button's name 'Add' / 'Added \u2713' is hard-coded English (line 86), as are the row's 'pts', 'Parent', 'Caution', 'min', 'proof:', 'age ~' and the ' Kids: ' prefix (line 58)."
+   }
+  ],
+  [
+   "CONTROL-9C02DE13EDE5",
+   {
+    "test": "tests/the-ai-chore-plan-builder-drafts-a-plan-and-adds-each-suggestion-as-a-chore.test.ts",
+    "status": "defect",
+    "note": "Duplicate of CONTROL-3FE56D83165C (same input at old line 53). The request input (plan-generator.tsx line 60) has no <label>, aria-label or name; its only accessible name is the placeholder example sentence. Typing and Generate work (driven and asserted in the it)."
+   }
+  ],
+  [
+   "CONTROL-D50F095C0D30",
+   {
+    "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+    "status": "defect",
+    "note": "The Link+Button pair is now one ButtonLink to backHref. Works with backHref=/dashboard or an explicit backLabel, but the default label is always 'Go to dashboard' whatever backHref is, so ~20 callers (/kids, /admin/marketing/campaigns, /dashboard/contacts, /marketplace ...) show 'Go to dashboard' on a link that goes elsewhere."
+   }
+  ],
+  [
+   "CONTROL-EBF33496C87F",
+   {
+    "test": "tests/a-missing-record-page-offers-a-way-back-to-its-section-and-home.test.ts",
+    "status": "defect",
+    "note": "The Button inside the back Link is gone; the ButtonLink carries its look (one tab stop, no nested button). Same mislabel defect as the back link."
+   }
+  ],
+  [
+   "CONTROL-91A15D0AB6BF",
+   {
+    "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+    "status": "defect",
+    "note": "Now line 138. Covered: accept/capture, POST body {data, mediaType}, preview img and recipe cards; also refusals of non-image / >5 MB files and server/no-food/network error toasts. Defect: the input's value is never cleared, so after a failed scan picking the same photo again fires no change event and nothing happens."
+   }
+  ],
+  [
+   "CONTROL-A839F9B9DB0B",
+   {
+    "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+    "status": "defect",
+    "note": "Now line 210. Covered: addToGrocery body, success toast, 'Added to grocery' disabled on that card only, no button on a card with nothing to buy, refusal toast. Defect: when the family's allergies keep every item off the list (added 0, skipped 0) the card still says 'Added to grocery' with a check and locks."
+   }
+  ]
+ ]
+}

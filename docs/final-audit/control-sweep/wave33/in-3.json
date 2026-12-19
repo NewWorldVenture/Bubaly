@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/handled-ledger.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-60CDB8742698",
+   "desc": "Link at line 79",
+   "then": "\n            <div className=\"mt-7 flex flex-col gap-3 xs:flex-row xs:flex-wrap\">\n              <Link href=\"/security#ai-trust\" className=\"focus-visible:focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-violet-600 px-5 text-sm font-semibold text-brand-fg shadow-glow transition hover:brightness-110\">\n                <ShieldCheck className=\"h-4 w-4\" aria-hidden />\n                {t('handledProof.readTrustCenter')}\n              </Link>"
+  }
+ ]
+}

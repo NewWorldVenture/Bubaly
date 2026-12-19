@@ -1,0 +1,324 @@
+{
+ "file": "components/modules/closet-module.tsx",
+ "test": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+ "tests_passed": 52,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AA276B618426",
+   "status": "covered",
+   "it": "CONTROL-AA276B618426 a failed read shows the error with a retry that re-reads the closet, outfits, history and weather location",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-25F249C66E17",
+   "status": "covered",
+   "it": "CONTROL-25F249C66E17 Build outfit opens the outfit builder",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-BB8B6255C834",
+   "status": "covered",
+   "it": "CONTROL-BB8B6255C834 Add item opens an empty item form",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-53853AA77E01",
+   "status": "covered",
+   "it": "CONTROL-53853AA77E01 a member tab switches the closet, the suggestion and the counts to that member",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-C065736B54C7",
+   "status": "covered",
+   "it": "CONTROL-C065736B54C7 the temperature label wraps the field and says whether the number is the forecast or typed in",
+   "note": "A wrapping <label> (not itself interactive): asserted that it wraps the temperature input and shows the forecast location vs manual source, flipping to manual when typed."
+  },
+  {
+   "id": "CONTROL-CFE66F5DDBCF",
+   "status": "covered",
+   "it": "CONTROL-CFE66F5DDBCF typing a temperature re-picks the outfit for it and is what a logged wear records",
+   "note": "Typed value re-picks the suggestion and is recorded as temp_c on the log; see defects[4] for the cleared-field case (not encoded)."
+  },
+  {
+   "id": "CONTROL-FF8EC5131ED5",
+   "status": "covered",
+   "it": "CONTROL-FF8EC5131ED5 the occasion select re-picks the outfit and is what a logged wear and a saved suggestion record",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-72D153AF17EB",
+   "status": "covered",
+   "it": "CONTROL-72D153AF17EB Wearing this logs today’s suggestion once, counts a wear on each item, and is busy while it saves",
+   "note": "Also covered by a second it for the refused write (counts taken back)."
+  },
+  {
+   "id": "CONTROL-948705EC4092",
+   "status": "covered",
+   "it": "CONTROL-948705EC4092 Save as outfit keeps the suggestion as a saved outfit named for the occasion and weather",
+   "note": "Insert, toast, saved list after realtime INSERT, failed write. No pending state on this button (see defects[3])."
+  },
+  {
+   "id": "CONTROL-C225D11932DE",
+   "status": "covered",
+   "it": "CONTROL-C225D11932DE the category filter narrows the cards to one category",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-2CC6460FE386",
+   "status": "covered",
+   "it": "CONTROL-2CC6460FE386 the status filter starts on what is in the closet and shows any other status on request",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-F953C5D50DFA",
+   "status": "covered",
+   "it": "CONTROL-F953C5D50DFA an empty closet offers Add the first item, which opens the item form",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-D8590EC182B7",
+   "status": "covered",
+   "it": "CONTROL-D8590EC182B7 the laundry button sends an item to the laundry and takes it off the ready-to-wear list",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-CD33210EE933",
+   "status": "covered",
+   "it": "CONTROL-CD33210EE933 the back-in-closet button returns a laundry item to the ready-to-wear list",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-A5F160F98A31",
+   "status": "covered",
+   "it": "CONTROL-A5F160F98A31 the edit button opens that item’s form filled in, and saving updates the card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-47974E9F3C30",
+   "status": "covered",
+   "it": "CONTROL-47974E9F3C30 the remove button asks first, then deletes the item, its photo and its card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-F99FFEBED7BB",
+   "status": "covered",
+   "it": "CONTROL-F99FFEBED7BB the star marks an outfit a favourite and un-marks it again",
+   "note": "Both directions on two different outfits, screen re-read after the realtime UPDATE, failed write reported. Label carries no outfit name (see defects[1])."
+  },
+  {
+   "id": "CONTROL-84589A2DB680",
+   "status": "covered",
+   "it": "CONTROL-84589A2DB680 Wear logs that saved outfit for today, counts a wear on its items only, and is busy while it saves",
+   "note": "Two outfits with different items so the wear lands on the right one; busy state asserted mid-write. Label carries no outfit name (see defects[1])."
+  },
+  {
+   "id": "CONTROL-D7192ACB7B20",
+   "status": "covered",
+   "it": "CONTROL-D7192ACB7B20 the delete button asks first, then deletes that outfit and takes it off the list",
+   "note": "Confirm declined, confirmed, and failed delete. Label carries no outfit name (see defects[1])."
+  },
+  {
+   "id": "CONTROL-7BFC5A97CAAC",
+   "status": "covered",
+   "it": "CONTROL-7BFC5A97CAAC the item form opens for the member whose closet is showing and closes itself once the item is saved",
+   "note": "ItemForm mount: opens for the showing member (Ben), onSaved closes it and toasts."
+  },
+  {
+   "id": "CONTROL-1480E128B644",
+   "status": "covered",
+   "it": "CONTROL-1480E128B644 the builder offers only the showing member’s ready-to-wear items and closes itself once the outfit is saved",
+   "note": "OutfitBuilder mount: only the showing member’s active items offered; onSaved closes and toasts; second it covers the no-active-items message."
+  },
+  {
+   "id": "CONTROL-D936A605BE5B",
+   "status": "covered",
+   "it": "CONTROL-D936A605BE5B the item dialog is titled for adding or for the item being edited, and its close leaves without saving",
+   "note": "Modal onClose invoked for both add and edit titles; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-C73A757F18CA",
+   "status": "covered",
+   "it": "CONTROL-C73A757F18CA submitting the item form adds the item to the family’s closet, and a blank name or a failed save keeps the form open",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-917F840CFFC4",
+   "status": "covered",
+   "it": "CONTROL-917F840CFFC4 the Name field names the item, trimmed, on its card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-450202B3D614",
+   "status": "covered",
+   "it": "CONTROL-450202B3D614 the Whose select offers every member and files the item in the one chosen",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-A10E74F63EF1",
+   "status": "covered",
+   "it": "CONTROL-A10E74F63EF1 the Category select files the item under the chosen category",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-B9C46839DB47",
+   "status": "covered",
+   "it": "CONTROL-B9C46839DB47 the Status select saves where the item is, and the closet lists it under that status",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-8EC8C13C4F66",
+   "status": "covered",
+   "it": "CONTROL-8EC8C13C4F66 the Color field is saved trimmed and shown on the card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-33AA0198FA78",
+   "status": "covered",
+   "it": "CONTROL-33AA0198FA78 the Size field is saved trimmed and shown on the card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-9F25A8E5BCCC",
+   "status": "covered",
+   "it": "CONTROL-9F25A8E5BCCC the Brand field is saved trimmed and comes back when the item is edited",
+   "note": "Brand is not on the card; the screen check is the reopened edit form showing the saved value."
+  },
+  {
+   "id": "CONTROL-EA3068D0BC0A",
+   "status": "covered",
+   "it": "CONTROL-EA3068D0BC0A the Warmth field takes 1 to 5 and is saved as a number shown on the card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-EA3D9F6F1EB6",
+   "status": "covered",
+   "it": "CONTROL-EA3D9F6F1EB6 the Formality field takes 1 to 5 and is saved as a number shown on the card",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-B3DDD68B0933",
+   "status": "covered",
+   "it": "CONTROL-B3DDD68B0933 a season chip toggles on and off, and the seasons left on are saved with the item",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-66AAF2549BDB",
+   "status": "covered",
+   "it": "CONTROL-66AAF2549BDB the Purchased on field saves the date as picked and brings it back when the item is edited",
+   "note": "Not on the card; the screen check is the reopened edit form."
+  },
+  {
+   "id": "CONTROL-71D9323C4F28",
+   "status": "covered",
+   "it": "CONTROL-71D9323C4F28 the Price field saves dollars as cents and the card shows the cost per wear",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-8D31057C8E97",
+   "status": "covered",
+   "it": "CONTROL-8D31057C8E97 the photo label names the file picker, turns into Replace photo once there is one, and refuses a photo over 25 MB",
+   "note": "Label wrapping the file input: text Add a photo -> Replace photo; over-25MB photo refused with a toast and no upload."
+  },
+  {
+   "id": "CONTROL-B4350A0158AC",
+   "status": "covered",
+   "it": "CONTROL-B4350A0158AC picking a photo uploads it to the family’s closet folder, shows it, and saves it on the item",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-2CA5BEDAEAB3",
+   "status": "covered",
+   "it": "CONTROL-2CA5BEDAEAB3 Remove takes the photo off the item, and saving deletes it from storage",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-1E5E4792AB3A",
+   "status": "covered",
+   "it": "CONTROL-1E5E4792AB3A the Notes field is saved trimmed and comes back when the item is edited",
+   "note": "Not on the card; the screen check is the reopened edit form."
+  },
+  {
+   "id": "CONTROL-731CB9089394",
+   "status": "covered",
+   "it": "CONTROL-731CB9089394 Cancel closes the item form without saving and removes a photo it had uploaded",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-73FE5DE56581",
+   "status": "covered",
+   "it": "CONTROL-73FE5DE56581 the submit button is the form’s submit, reads Add item or Save changes, and is busy while the save is in flight",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-46FC3D16F596",
+   "status": "covered",
+   "it": "CONTROL-46FC3D16F596 the builder dialog is titled Build an outfit, and its close leaves without saving",
+   "note": "Modal onClose invoked; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-7EB72E02EE2E",
+   "status": "covered",
+   "it": "CONTROL-7EB72E02EE2E submitting the builder saves the outfit to the saved list, and a missing name, no items or a failed save keeps it open",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-203FEFBB9AB5",
+   "status": "covered",
+   "it": "CONTROL-203FEFBB9AB5 the builder’s Name field names the saved outfit, trimmed",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-867BF72A1BBD",
+   "status": "covered",
+   "it": "CONTROL-867BF72A1BBD the builder’s Occasion select saves the occasion the saved list then shows",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-4EC6C6F7D3E3",
+   "status": "covered",
+   "it": "CONTROL-4EC6C6F7D3E3 an item chip toggles in and out of the outfit, in the order picked, and the count on Save follows",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-FC003AF9EB59",
+   "status": "defect",
+   "it": "CONTROL-FC003AF9EB59 the builder’s Notes field is saved, trimmed, on the outfit",
+   "note": "The it proves the note is saved trimmed on the outfits row; but nothing in the module ever shows or edits outfits.notes, so the screen cannot confirm it. See defects[0]."
+  },
+  {
+   "id": "CONTROL-A3968F6E9A91",
+   "status": "covered",
+   "it": "CONTROL-A3968F6E9A91 the builder’s Cancel closes it and saves nothing",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  },
+  {
+   "id": "CONTROL-5A17D5D73D5D",
+   "status": "covered",
+   "it": "CONTROL-5A17D5D73D5D the builder’s Save outfit button is the form’s submit and is busy while the save is in flight",
+   "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Outfit builder Notes is written to outfits.notes but is never displayed and can never be edited (low)",
+   "evidence": "components/modules/closet-module.tsx OutfitBuilder.onSubmit inserts notes; the Saved outfits list (memberOutfits.map) renders name, occasion, temp band and item names only, and there is no outfit edit form. grep shows no other reader of outfits.notes outside lib/ai/insights."
+  },
+  {
+   "summary": "Saved-outfit row buttons have the same accessible name on every row: Favourite/Unfavourite, Wear and Delete outfit do not name the outfit (low, a11y)",
+   "evidence": "aria-label={o.is_favorite ? t('uiText.unfavourite') : t('uiText.favourite')}, {t('closet.wear')} and aria-label={t('closet.deleteOutfit')} in the memberOutfits list, whereas the item cards use itemAction.edit/remove with {name}. The tests had to scope by list row to tell them apart."
+  },
+  {
+   "summary": "Several user-facing strings in the module are hardcoded English and bypass t() (low, i18n)",
+   "evidence": "Modal title `Edit · ${item.name}` / 'Add a closet item'; submit label 'Save changes' / 'Add item'; toasts 'Item updated' / 'Item added'; 'Uploading…' / 'Replace photo' / 'Add a photo'; '· manual'; 'Today'; 'no items'; 'Outfit'; `outfit{s}`; `X of Y items`; `warmth n/5 · formality n/5`; 'never worn'."
+  },
+  {
+   "summary": "Save as outfit has no pending/disabled state, so a double tap inserts two identical saved outfits (low)",
+   "evidence": "saveSuggestionAsOutfit never sets busy and its Button has no loading prop, unlike Wearing this (loading={busy}). Not encoded in a test."
+  },
+  {
+   "summary": "Clearing the temperature field sets the temperature to 0°F (low)",
+   "evidence": "onChange={(e) => { setTempF(Number(e.target.value)); ... }}: Number('') is 0, so an emptied field re-picks the outfit for -18°C and a wear logged then records temp_c -18. Not encoded in a test."
+  }
+ ]
+}

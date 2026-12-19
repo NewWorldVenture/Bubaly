@@ -1,0 +1,38 @@
+[
+ {
+  "component": "components/metrics/signal-precision-card.tsx",
+  "test": "tests/the-signal-precision-card-shows-how-often-suggestions-were-accepted-and-offers-a-retry-when-the-count-fails.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7546ACB46DF9",
+    "it": "CONTROL-7546ACB46DF9 the Try again link appears only when the counts could not be read, sits in the alert, and leads back to the page that rendered the card",
+    "note": "Server component, so the link is a plain navigation: the test asserts its accessible name, that it is the only link and sits inside the role=alert block, its href for both mounts (and that both routes exist), and that it is absent when the counts were read. A second it checks the German name."
+   }
+  ]
+ },
+ {
+  "component": "components/concierge/run-timeline.tsx",
+  "test": "tests/the-run-timeline-lists-each-step-with-its-outcome-and-folds-the-activity-log-under-a-counted-disclosure.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/concierge/plan-write-backs.tsx",
+  "test": "tests/the-plan-write-backs-turn-a-saved-concierge-plan-into-a-calendar-event-a-reminder-and-a-prep-task.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/app/notification-bell.tsx",
+  "test": "tests/the-notification-bell-links-to-the-notification-list-and-badges-the-unread-notices-that-are-due.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/app/close-account-card.tsx",
+  "test": "tests/the-close-account-card-lets-a-parent-close-the-family-account-after-asking-first.test.ts",
+  "controls": []
+ },
+ {
+  "component": "components/modules/workload-module.tsx",
+  "test": "tests/the-workload-page-shows-who-carries-the-household-and-moves-a-chore-to-someone-lighter-in-one-tap.test.ts",
+  "controls": []
+ }
+]

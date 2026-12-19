@@ -1,0 +1,16 @@
+{"file":"components/modules/move-date-recalculation.tsx",
+ "test":"tests/the-move-date-panel-reviews-every-shifted-deadline-before-it-changes-a-move-date.test.ts",
+ "tests_passed":12, "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-A5473377CBD5","status":"covered","it":"CONTROL-A5473377CBD5 the dialog is named for the review and its own close (Escape, backdrop) dismisses it without a request","note":"Modal onClose invoked; parent closes it and the dialog is gone; no fetch."},
+  {"id":"CONTROL-2BDE05130B22","status":"covered","it":"CONTROL-2BDE05130B22 the visible \"New move date\" label wraps the date field it names","note":"Label contains the input and its text equals the input's accessible name."},
+  {"id":"CONTROL-1198411A2867","status":"covered","it":"CONTROL-1198411A2867 typing a new date into the date field enables the review and a cleared date disables it again","note":"Field has no name (not a form); located by aria-label, type/min/max asserted; second it shows a date change discards a prior review; role-gating it shows it disabled for a child."},
+  {"id":"CONTROL-DBFC46387157","status":"covered","it":"CONTROL-DBFC46387157 Review date change posts the chosen date, shows pending, then lists every deadline that shifts or stays","note":"Also 409 and network-loss error its, and the non-parent/adult gate."},
+  {"id":"CONTROL-3F67FA959C18","status":"covered","it":"CONTROL-3F67FA959C18 Cancel closes the dialog without sending anything","note":"Cancel button (line 159 now)."},
+  {"id":"CONTROL-25915CACE154","status":"covered","it":"CONTROL-25915CACE154 Apply reviewed date change sends exactly the reviewed preview with a request id, then hands the saved result back and the dialog closes","note":"Also failed-apply retry with the same request id, and mismatched-response refusal."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English in the move-date dialog","evidence":"components/modules/move-date-recalculation.tsx lines 93, 95, 97, 98, 118 (403/404/500/network error messages), 130 ('Recorded move date: ... Review every deadline before changing it.'), 143-144 ('to', 'deadlines shift; ... stay unchanged.'), 150 ('No date', ' to ', ' (unchanged)') bypass t(). Pure i18n item; not fixed in this wave per step 7."}
+ ],
+ "fixed":[]
+}

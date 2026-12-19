@@ -1,0 +1,10 @@
+{
+ "file": "mobile/app/(tabs)/_layout.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-16E157E2BC45",
+   "desc": "Tabs at line 18",
+   "then": "  const { colors } = useTheme();\n  return (\n    <Tabs\n      screenOptions={{\n        headerShown: false,\n        tabBarActiveTintColor: colors.brandText,"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+[
+ {
+  "component": "components/vacations/shared.tsx",
+  "test": "tests/a-trip-section-lists-its-rows-and-adds-edits-and-deletes-them-through-one-form.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-608BAFD00F13",
+    "it": "opens an empty Add form from its add button",
+    "note": "Header add button (now line 211, label via tripLabel) opens the Add dialog with blank fields and an Add submit."
+   },
+   {
+    "id": "CONTROL-99DC2B0FAB86",
+    "it": "says the section could not be loaded and re-reads it from Try again",
+    "note": "ErrorState (line 214) now shows shared.sectionLoadFailed; its retry re-reads and the rows appear."
+   },
+   {
+    "id": "CONTROL-83C1E0FB407F",
+    "it": "opens a row in an Edit form filled with its values and saves the change to the list",
+    "note": "Edit icon button (line 223, aria-label a11y.edit) hydrates every field (money as dollars, datetime on the family clock); the saved change is on screen. Its name is a bare 'Edit' on every row (minor a11y, not fixed)."
+   },
+   {
+    "id": "CONTROL-232D606E769C",
+    "it": "deletes a row after asking, and takes it off the list",
+    "note": "Delete icon button (line 224) asks via window.confirm(t('shared.deleteThisItem')); cancel keeps the row, confirm deletes it and drops it from the screen. Failure path in 'keeps a row on the list and says why when its delete fails'."
+   },
+   {
+    "id": "CONTROL-5A8B210B8978",
+    "it": "closes the form without saving when the dialog itself is dismissed",
+    "note": "Modal onClose invoked directly; dialog gone, nothing written."
+   },
+   {
+    "id": "CONTROL-9864A45E095D",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Form submit inserts with family/vacation/created_by and the converted values, toasts, closes and lists the row. Required-blank, failure and re-entrance paths have their own its."
+   },
+   {
+    "id": "CONTROL-5852760A54E6",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Checkbox label wraps the input and reads 'Booked'; ticking it saves booked=true."
+   },
+   {
+    "id": "CONTROL-52CFADE7A3F9",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Checkbox input toggled from false to true; saved row and screen show booked."
+   },
+   {
+    "id": "CONTROL-DB8A2138E58D",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Textarea located by its 'Notes' label; typed 'Window seats' is saved."
+   },
+   {
+    "id": "CONTROL-4245D060494D",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Member select lists '\u2014 Select \u2014', Ada, Ben; picking Ben saves member_id member-2 and the list shows Ben."
+   },
+   {
+    "id": "CONTROL-5D160787D9CD",
+    "it": "adds a row from every kind of field and lists it at once",
+    "note": "Input covers text (name), money (type=number step 0.01, 412.35 -> 41235 cents) and datetime (datetime-local, 14:30 New York -> 19:30Z in every TZ)."
+   },
+   {
+    "id": "CONTROL-3712397E03E4",
+    "it": "closes the form without saving from its Cancel button",
+    "note": "Cancel is type=button; closes the dialog, nothing written."
+   },
+   {
+    "id": "CONTROL-F201E9E2DE99",
+    "it": "shows the Add button as pending and ignores a second submit while the first is saving",
+    "note": "Submit button is type=submit, disabled/loading while saving; a second submit is ignored (one row). Its text 'Add'/'Save' and the 'Added'/'Saved' toasts are hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/utilities-module.tsx",
+  "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-301FCED12B8C",
+    "it": "CONTROL-301FCED12B8C a failed read shows the error with a retry that re-reads the bills",
+    "note": "ErrorState rendered with its retry button; retry re-reads utility_bills and the bills replace the error."
+   },
+   {
+    "id": "CONTROL-C0B933E1505E",
+    "it": "CONTROL-C0B933E1505E the AI Savings button asks for an analysis, shows itself busy, and lists what it found",
+    "note": "POST /api/ai/home/utility-savings, disabled while pending, findings/recommendations/annual total shown. Failure paths and hidden-without-bills in a second it. Minor: '\u00b7 AI' / '\u00b7 data-based' / '/yr' suffixes are hard-coded English."
+   },
+   {
+    "id": "CONTROL-2DA5EE47C565",
+    "it": "CONTROL-2DA5EE47C565 Add bill opens an empty add-bill dialog dated to the family's current month",
+    "note": "Default month follows the family zone (LA), not UTC."
+   },
+   {
+    "id": "CONTROL-2DEEFBAC89EB",
+    "it": "CONTROL-2DEEFBAC89EB the add-bill dialog closes through its own close control without saving",
+    "note": "Modal onClose invoked; dialog gone, nothing inserted."
+   },
+   {
+    "id": "CONTROL-C3097D535E18",
+    "it": "CONTROL-C3097D535E18 the Utility select offers every utility and saves the one picked",
+    "note": "Controlled field with no name attribute; located by label, value read from state. Option labels come from utilityLabel(), English capitalisation of the kind (not translated)."
+   },
+   {
+    "id": "CONTROL-8D257866F673",
+    "it": "CONTROL-8D257866F673 the Month field saves the month the user picked, not the default",
+    "note": "Located by label; controlled, no name attribute."
+   },
+   {
+    "id": "CONTROL-72BB45B6A8F1",
+    "it": "CONTROL-72BB45B6A8F1 the Provider field saves the provider trimmed, and nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0DD321D00E25",
+    "it": "CONTROL-0DD321D00E25 the Usage field saves the reading as a number, and nothing when left blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-29D48D8436AE",
+    "it": "CONTROL-29D48D8436AE the Unit field saves the unit trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-059A39118102",
+    "it": "CONTROL-059A39118102 the Note field saves the note trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-35E504EF26B7",
+    "it": "CONTROL-35E504EF26B7 Cancel closes the add-bill dialog and saves nothing",
+    "note": "type=button; reopening starts blank."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/security-module.tsx",
+  "test": "tests/the-security-alerts-page-logs-resolves-and-deletes-a-familys-security-events.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-163FECDE1039",
+    "it": "a read that fails says so, and Try again re-reads the log and shows it",
+    "note": "ErrorState now at line 113; retry re-reads with the component's own fetcher and the log is shown."
+   },
+   {
+    "id": "CONTROL-2454F96047A9",
+    "it": "Log event opens the form with an info alert at the family's current time",
+    "note": "Line 119; defaults asserted, When prefilled on the family's New York clock."
+   },
+   {
+    "id": "CONTROL-ECC2823BF771",
+    "it": "All, Open and Resolved each show only their events, and Open carries the open count",
+    "note": "Line 159. Tab labels are hard-coded English ('all', 'open', 'resolved') - recorded as a minor i18n defect."
+   },
+   {
+    "id": "CONTROL-D7020210E2B6",
+    "it": "closing the dialog closes it and logs nothing",
+    "note": "Line 191; Modal's own onClose invoked, dialog gone, nothing inserted."
+   },
+   {
+    "id": "CONTROL-5BEFD29EB94A",
+    "it": "the Type select saves the kind chosen",
+    "note": "Line 194; located by label, water_leak saved."
+   },
+   {
+    "id": "CONTROL-2AB77D125FD9",
+    "it": "the Severity select saves the severity chosen, offered by its label",
+    "note": "Line 195; located by label, critical saved."
+   },
+   {
+    "id": "CONTROL-DF6FFE96CEAB",
+    "it": "the Title box saves what was typed, trimmed",
+    "note": "Line 197; located by label, trimmed title saved."
+   },
+   {
+    "id": "CONTROL-7DCB7A679A75",
+    "it": "the When box saves the moment typed, read on the family's clock",
+    "note": "Line 198; 22:15 New York saved as 02:15Z next day in all three device zones."
+   },
+   {
+    "id": "CONTROL-207F4869D191",
+    "it": "the Detail box saves what was typed, trimmed",
+    "note": "Line 199; located by label, trimmed detail saved."
+   },
+   {
+    "id": "CONTROL-CFA84C530948",
+    "it": "Cancel closes the form and logs nothing",
+    "note": "Line 201; type=button asserted."
+   },
+   {
+    "id": "CONTROL-0A78C0ADCAFE",
+    "it": "Log it is pending while the save is on its way, and a second submit does not log twice",
+    "note": "Line 202; type=submit asserted in the save test, loading/disabled while held, one row only."
+   }
+  ]
+ }
+]

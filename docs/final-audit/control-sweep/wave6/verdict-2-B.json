@@ -1,0 +1,206 @@
+{
+ "CONTROL-CE82BE8181DB": {
+  "verdict": "sound",
+  "reason": "Retry button comes from a test-local ErrorState stub, but it only exists if the component passes onRetry, and the re-read and healed list are asserted."
+ },
+ "CONTROL-D8E72D658861": {
+  "verdict": "sound"
+ },
+ "CONTROL-5A29D6AF7390": {
+  "verdict": "sound"
+ },
+ "CONTROL-16DD74D1FF85": {
+  "verdict": "sound"
+ },
+ "CONTROL-69EEDE839F38": {
+  "verdict": "sound"
+ },
+ "CONTROL-7EB711A9AA43": {
+  "verdict": "sound"
+ },
+ "CONTROL-1A951D1AE372": {
+  "verdict": "sound"
+ },
+ "CONTROL-21ED889DA810": {
+  "verdict": "sound"
+ },
+ "CONTROL-408AA8E2451D": {
+  "verdict": "sound"
+ },
+ "CONTROL-FFBABD9891EB": {
+  "verdict": "sound"
+ },
+ "CONTROL-46FE26551372": {
+  "verdict": "sound"
+ },
+ "CONTROL-3161D62E6CAA": {
+  "verdict": "sound"
+ },
+ "CONTROL-2BDCF518F739": {
+  "verdict": "sound",
+  "reason": "Modal is a harness stub, but the test calls the onClose the component passed and sees the dialog go with no write."
+ },
+ "CONTROL-57B7D618A974": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-9AF9044FE861": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-E479555498BD": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-C986036C1CE1": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-EF0C5143C2D1": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-FDAB85711B77": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-C9F6674848DE": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-EBA524A19733": {
+  "verdict": "sound",
+  "reason": "Uncontrolled field: the value enters through the harness FormData fake, keyed by the name read off (or asserted on) the rendered field, so removing or renaming the field fails the test."
+ },
+ "CONTROL-1086EE25C92D": {
+  "verdict": "sound"
+ },
+ "CONTROL-BD5D0A6B17D5": {
+  "verdict": "sound",
+  "reason": "Button is never clicked (form onSubmit is driven), but it is pinned as the only type=submit inside the form and the loading guard is exercised."
+ },
+ "CONTROL-3D89BD18E8C4": {
+  "verdict": "sound",
+  "reason": "Retry button comes from a test-local ErrorState stub, but it only exists if the component passes onRetry, and all five re-reads are asserted."
+ },
+ "CONTROL-E1747B732CB6": {
+  "verdict": "sound"
+ },
+ "CONTROL-DBB709D69E04": {
+  "verdict": "sound"
+ },
+ "CONTROL-2691F4C6DA25": {
+  "verdict": "sound"
+ },
+ "CONTROL-04601765C864": {
+  "verdict": "sound"
+ },
+ "CONTROL-B5E1CC51C907": {
+  "verdict": "sound",
+  "reason": "Modal is a harness stub, but the test calls the onClose the component passed and sees the draft discarded."
+ },
+ "CONTROL-CA769B8EC1B7": {
+  "verdict": "sound"
+ },
+ "CONTROL-650B3DB2F277": {
+  "verdict": "sound"
+ },
+ "CONTROL-786947F95EC8": {
+  "verdict": "sound"
+ },
+ "CONTROL-3C0C1EF36778": {
+  "verdict": "sound"
+ },
+ "CONTROL-1FF24174CB80": {
+  "verdict": "sound"
+ },
+ "CONTROL-46FBB2069C97": {
+  "verdict": "sound"
+ },
+ "CONTROL-C33BF60D687E": {
+  "verdict": "sound"
+ },
+ "CONTROL-79BE16CAA1AD": {
+  "verdict": "sound"
+ },
+ "CONTROL-ABD0C9799075": {
+  "verdict": "sound"
+ },
+ "CONTROL-C7FEC424A74D": {
+  "verdict": "sound"
+ },
+ "CONTROL-784F62068293": {
+  "verdict": "sound"
+ },
+ "CONTROL-1C8A1F68032E": {
+  "verdict": "sound"
+ },
+ "CONTROL-053E71F77957": {
+  "verdict": "sound"
+ },
+ "CONTROL-B6DAF82D973F": {
+  "verdict": "sound"
+ },
+ "CONTROL-E4DF89EB0AEA": {
+  "verdict": "sound"
+ },
+ "CONTROL-4640F47775FB": {
+  "verdict": "sound",
+  "reason": "Second submit runs on the tree captured mid-save, after the save finished; it would still insert a second poll without the guard, and the capture is asserted non-empty."
+ },
+ "CONTROL-7C663AE6AC5E": {
+  "verdict": "sound"
+ },
+ "CONTROL-B05CB647F8D2": {
+  "verdict": "sound"
+ },
+ "CONTROL-A75E7CC1E2CF": {
+  "verdict": "sound"
+ },
+ "CONTROL-433BF01C5631": {
+  "verdict": "sound"
+ },
+ "CONTROL-07C73ECC52E3": {
+  "verdict": "sound"
+ },
+ "CONTROL-68551557D7AD": {
+  "verdict": "sound"
+ },
+ "CONTROL-37BA64FC5966": {
+  "verdict": "sound"
+ },
+ "CONTROL-69DDFBB0B3BB": {
+  "verdict": "sound",
+  "reason": "Modal is a harness stub, but the component's own onClose and title are what is asserted, for add and edit."
+ },
+ "CONTROL-082D646FF562": {
+  "verdict": "sound"
+ },
+ "CONTROL-BF29755369B9": {
+  "verdict": "sound"
+ },
+ "CONTROL-F4CF9603E842": {
+  "verdict": "sound"
+ },
+ "CONTROL-931C1F6D34D6": {
+  "verdict": "sound"
+ },
+ "CONTROL-F5165F6E4349": {
+  "verdict": "sound"
+ },
+ "CONTROL-912E31DF4E30": {
+  "verdict": "sound"
+ },
+ "CONTROL-EB583B05DFAA": {
+  "verdict": "sound"
+ },
+ "CONTROL-9F7443F3717D": {
+  "verdict": "sound"
+ },
+ "CONTROL-FFD99B3CB02B": {
+  "verdict": "sound"
+ },
+ "CONTROL-2002A8AC10B7": {
+  "verdict": "sound"
+ }
+}

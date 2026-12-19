@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/ui/button.tsx",
+  "test": "tests/the-shared-button-presses-once-shows-a-spinner-while-loading-and-refuses-presses-when-disabled.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0BD8F245897C",
+    "it": "CONTROL-0BD8F245897C is a native button named by its label that calls onClick once per press",
+    "note": "Real Button rendered through its forwardRef render function and react-dom/server. Sibling its cover disabled, loading spinner, variants/sizes, className, type/name/value/aria-label pass-through and the forwarded ref."
+   }
+  ]
+ },
+ {
+  "component": "components/services/service-tooltip.tsx",
+  "test": "tests/the-service-tooltip-describes-a-catalog-entry-on-hover-or-keyboard-focus-and-hides-when-you-leave.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-69CB32793DC1",
+    "it": "CONTROL-69CB32793DC1 pointing at the wrapped entry shows its name and description in a tooltip above it, and moving away hides it",
+    "note": "Wrapper div (now line 90). onMouseEnter/onMouseLeave driven with the ref attached; asserts the role=tooltip card's label and description, portal to document.body, fixed position, and removal on leave. Sibling its cover focus/blur, flip-below, edge clamping, empty description, and no extra tab stop. The defect recorded is in the useServiceDescriptions hook exported from the same file, not in this control."
+   }
+  ]
+ }
+]

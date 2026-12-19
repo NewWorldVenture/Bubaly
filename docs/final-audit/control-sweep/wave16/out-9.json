@@ -1,0 +1,60 @@
+{
+  "file": "components/modules/scan-module.tsx",
+  "test": "tests/scan-flyer-reads-the-events-off-a-flyer-and-adds-the-chosen-ones-to-the-calendar.test.ts",
+  "tests_passed": 9,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-6D545D09DF15",
+      "status": "covered",
+      "it": "CONTROL-6D545D09DF15 the hidden file input takes a photo or PDF and posts it to the flyer route, then lists what it found",
+      "note": "Also driven by the 5 MB refusal and route-error its. Asserts accept/capture, the POST body {data, mediaType}, the listed events and the preview."
+    },
+    {
+      "id": "CONTROL-D8AD2E635A54",
+      "status": "covered",
+      "it": "CONTROL-D8AD2E635A54 the drop zone opens the picker on click or Enter, scans a dropped flyer, and is shut while it reads",
+      "note": "Click and Enter open the picker (via the input ref), drop posts the PDF, and while reading it is aria-disabled, tabIndex -1 and ignores click/key/drop."
+    },
+    {
+      "id": "CONTROL-7FF55E50EF0F",
+      "status": "covered",
+      "it": "CONTROL-7FF55E50EF0F each found event is a pressed toggle that the person can switch off and back on",
+      "note": "aria-pressed and the selected count follow each toggle."
+    },
+    {
+      "id": "CONTROL-199C34291B11",
+      "status": "defect",
+      "it": "CONTROL-199C34291B11 Discard throws the found events away without saving anything",
+      "note": "Discard clears the list but leaves the discarded flyer's name and preview in the drop zone, and the file input keeps its value, so picking the same flyer again fires no change and nothing is rescanned."
+    },
+    {
+      "id": "CONTROL-ECB93A7591BC",
+      "status": "covered",
+      "it": "CONTROL-ECB93A7591BC Add to calendar posts only the chosen events, says how many were added, and clears the list",
+      "note": "Also: disabled with none chosen; refused save and network error keep the list and toast the reason."
+    },
+    {
+      "id": "CONTROL-46DDE429CAE6",
+      "status": "covered",
+      "it": "CONTROL-46DDE429CAE6 the Magic Import Inbox link goes to the inbox, and steps aside while events are listed",
+      "note": "href /dashboard/inbox exists as a route."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Discard leaves the discarded flyer in the drop zone and the file input keeps its value, so re-picking the same flyer does nothing",
+      "evidence": "components/modules/scan-module.tsx: Discard runs only setEvents(null); setSelected(new Set()) (fileName and preview stay, unlike after a successful add which clears both), and the <input type=file> onChange never resets e.target.value, so the browser fires no change event for the same file chosen again."
+    },
+    {
+      "summary": "Hard-coded English on the scan screen",
+      "evidence": "components/modules/scan-module.tsx: 'Take a photo or upload a flyer', 'Add {n}' prefix, 'event'/'events' plural, '{n} selected', img alt fallback 'flyer', and toast fallbacks 'Could not read that flyer.' / 'Could not add events.' are not translated."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Discard leaves the discarded flyer in the drop zone and the file input keeps its value, so re-picking the same flyer does nothing",
+      "commit": "1deb60f05"
+    }
+  ]
+}

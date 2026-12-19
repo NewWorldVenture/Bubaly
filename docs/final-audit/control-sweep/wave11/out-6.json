@@ -1,0 +1,114 @@
+{
+  "file": "components/marketplace/quick-post.tsx",
+  "test": "tests/the-quick-post-box-drafts-a-marketplace-listing-from-one-sentence-and-posts-it.test.ts",
+  "tests_passed": 12,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-5FA3FE7EB277",
+      "status": "covered",
+      "it": "CONTROL-5FA3FE7EB277 CONTROL-56F78D9A9362 CONTROL-C2D0CB60C3EA typing one sentence and pressing Draft it fills the whole listing",
+      "note": "Form now at line 172. Submitted empty and whitespace-only (refused with the describe-it-first toast, no draft) and with a sentence (draft opens with title, kind, category, condition, price, description, chips, stopwatch)."
+    },
+    {
+      "id": "CONTROL-56F78D9A9362",
+      "status": "defect",
+      "it": "CONTROL-5FA3FE7EB277 CONTROL-56F78D9A9362 CONTROL-C2D0CB60C3EA typing one sentence and pressing Draft it fills the whole listing",
+      "note": "Input now at line 176; typed into and its value drives the draft. Defect (minor, not fixed): it has no label or aria-label, only a hard-coded English placeholder, so its accessible name is untranslated placeholder text."
+    },
+    {
+      "id": "CONTROL-C2D0CB60C3EA",
+      "status": "covered",
+      "it": "CONTROL-5FA3FE7EB277 CONTROL-56F78D9A9362 CONTROL-C2D0CB60C3EA typing one sentence and pressing Draft it fills the whole listing",
+      "note": "Draft it button now at line 183; asserted type=submit, inside the form, named 'Draft it'."
+    },
+    {
+      "id": "CONTROL-BC3235E79002",
+      "status": "covered",
+      "it": "CONTROL-BC3235E79002 the Title box renames the listing, and a blank title is refused",
+      "note": "Located by aria-label Title; blank refused with toast, typed title saved trimmed."
+    },
+    {
+      "id": "CONTROL-62089641522A",
+      "status": "covered",
+      "it": "CONTROL-62089641522A the photo picker uploads a picture, shows it, and the listing is posted with it",
+      "note": "Real PhotoUpload: file picked, object stored under the user's folder, preview shown, photo_url saved with the listing."
+    },
+    {
+      "id": "CONTROL-ABE9D22FB2D6",
+      "status": "covered",
+      "it": "CONTROL-ABE9D22FB2D6 the Listing type picker turns a sale into a free listing with no price",
+      "note": "sell -> free hides the Price box, shows No price, hides the suggestion, saves kind free with price_cents 0."
+    },
+    {
+      "id": "CONTROL-9FC67104E332",
+      "status": "covered",
+      "it": "CONTROL-9FC67104E332 the Category picker files the listing under another category",
+      "note": "toys -> sports saved; suggestion follows the category."
+    },
+    {
+      "id": "CONTROL-2A8A914C8C6F",
+      "status": "defect",
+      "it": "CONTROL-2A8A914C8C6F the Condition picker changes the condition, and its empty choice posts none",
+      "note": "good -> fair saved; empty choice saves null. Defect (minor, not fixed): the empty option's text 'Condition\u2026' is hard-coded English."
+    },
+    {
+      "id": "CONTROL-FF7806662FF6",
+      "status": "covered",
+      "it": "CONTROL-FF7806662FF6 the Price box takes a typed price and the listing is posted at it",
+      "note": "inputMode decimal; 55.25 saved as 5525 cents."
+    },
+    {
+      "id": "CONTROL-000F85EB3379",
+      "status": "covered",
+      "it": "CONTROL-000F85EB3379 the price suggestion puts the family's comparable price in the Price box",
+      "note": "Comparables from this family only ($40 median; another family's $5 rows ignored); click puts 40 in the box, hides the suggestion, saves 4000."
+    },
+    {
+      "id": "CONTROL-BDAB1136A39F",
+      "status": "covered",
+      "it": "CONTROL-BDAB1136A39F the Description box rewrites the description, and an empty one posts none",
+      "note": "Typed description saved; whitespace saves null."
+    },
+    {
+      "id": "CONTROL-B2ACAFF06B06",
+      "status": "defect",
+      "it": "CONTROL-B2ACAFF06B06 Post now inserts the listing, waits while it saves, says how fast it was and clears the box",
+      "note": "Insert with every field, pending disables both buttons, 'Posted in 12s' toast, box resets; failure toast keeps the draft (second it: 'CONTROL-B2ACAFF06B06 Post now says what went wrong when the save fails, and keeps the draft to try again'). Defects: the page is not refreshed after a post, and a failed post deletes the uploaded photo but keeps it on screen and saves its dead URL on retry."
+    },
+    {
+      "id": "CONTROL-84068094B85F",
+      "status": "covered",
+      "it": "CONTROL-84068094B85F Start over throws the draft away, deletes the uploaded photo and posts nothing",
+      "note": "Draft cleared, composer empty, stopwatch gone, uploaded object deleted, nothing inserted. Discards only an unsaved draft, so no confirm is required."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "After Post now succeeds the marketplace page is not refreshed, so the new listing does not appear on the page until a reload.",
+      "evidence": "components/marketplace/quick-post.tsx post(): on success it only toasts and calls reset(); there is no router.refresh(). The host app/(app)/marketplace/page.tsx is a force-dynamic server page that renders the listings (AI picks, 'Nothing on the board yet'), so its listings stay stale. Every other marketplace writer (alert-composer, auction-panel, handoff-panel) calls router.refresh()."
+    },
+    {
+      "summary": "A failed post deletes the uploaded photo from storage but leaves it on screen, and a retry saves the listing with a photo_url that points to the deleted object.",
+      "evidence": "post(): on an insert error it runs `await cleanupPhoto()`, which removes the owned object and clears ownedPhotoPath, but `photo` keeps the public URL. The draft (and PhotoUpload preview) stay up for a retry, and the retry inserts `photo_url: photo.trim()`, a broken image."
+    },
+    {
+      "summary": "The one-sentence composer input has no accessible name except a hard-coded English placeholder.",
+      "evidence": "quick-post.tsx line 176-182: no aria-label/label; placeholder 'e.g. \"Selling Emma's barely-used balance bike...\"' is not translated. Minor a11y/i18n, not fixed this wave."
+    },
+    {
+      "summary": "The Condition picker's empty option reads a hard-coded English 'Condition\u2026'.",
+      "evidence": "quick-post.tsx line 240: <option value=\"\">Condition\u2026</option>. Minor i18n, not fixed this wave."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "After Post now succeeds the marketplace page is refreshed (router.refresh), so the new listing shows without a reload.",
+      "commit": "6e7bf8fd1"
+    },
+    {
+      "summary": "A failed post that deletes the uploaded photo also takes it off the draft, so the preview no longer shows a deleted picture and a retry cannot save a dead photo_url (a photo whose delete failed stays and is posted).",
+      "commit": "6e7bf8fd1"
+    }
+  ]
+}

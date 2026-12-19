@@ -1,0 +1,197 @@
+{
+ "CONTROL-1559DFCC4371": {
+  "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+  "status": "defect",
+  "note": "Works, but forgets a fact on one tap with no confirmation."
+ },
+ "CONTROL-E10E655377FF": {
+  "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+  "status": "defect",
+  "note": "Works, but deletes a routine on one tap with no confirmation."
+ },
+ "CONTROL-F86A4CF22BF3": {
+  "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+  "status": "defect",
+  "note": "Works, but resets a member's learned traits on one tap with no confirmation."
+ },
+ "CONTROL-78C9698274FD": {
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "status": "not_exercisable",
+  "note": "Native <details>/<summary> disclosure with no JS handler, so the DOM-less harness cannot toggle it; the it asserts the summary's translated label, that it is the details' summary, the slices it reveals (read and withheld, translated) and that it is absent on the compact card."
+ },
+ "CONTROL-915E3861FB23": {
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "status": "defect",
+  "note": "Modal's own onClose dismisses the dialog (asserted), but it keeps the typed draft: reopening Edit shows the abandoned values and Save & approve sends them."
+ },
+ "CONTROL-2D4C80D5E297": {
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "status": "defect",
+  "note": "Cancel closes without saving (asserted), but does not discard the draft: reopening Edit shows the cancelled values and Save & approve would send them."
+ },
+ "CONTROL-D5CA3A2B2806": {
+  "test": "tests/an-approval-card-lets-a-parent-approve-decline-or-edit-a-request-before-approving.test.ts",
+  "status": "defect",
+  "note": "Works (type=submit, locked and loading while saving, no double submit), but its accessible name 'Save & approve' / 'Approving\u2026' is hard-coded English with no aria-label, so it is unnamed in a translated UI."
+ },
+ "CONTROL-F99B239F654B": {
+  "test": "tests/create-memory-saves-a-family-moment-as-captioned-photos-and-can-undo-it.test.ts",
+  "status": "defect",
+  "note": "Now line 255. Works (rows+files removed, form restored; refused delete keeps the memory and screen), but it deletes the just-saved memory on one tap with no confirmation; its label is also hard-coded English."
+ },
+ "CONTROL-9C63831D8C88": {
+  "test": "tests/the-sidebar-lists-a-members-pinned-services-and-lets-them-pin-unpin-or-reset-them-from-all-services.test.ts",
+  "status": "defect",
+  "note": "Now line 265. Behaviour works and is asserted (save, toast, rail, disabled when nothing left), but its label 'Unpin all'/'Unpin these' and its toast 'Unpinned those services.' are hard-coded English."
+ },
+ "CONTROL-895927940788": {
+  "test": "tests/the-sidebar-lists-a-members-pinned-services-and-lets-them-pin-unpin-or-reset-them-from-all-services.test.ts",
+  "status": "defect",
+  "note": "Now line 272. Discards the whole layout (sub-pages included) on one tap with no confirmation, and a failed reset leaves the rail showing defaults so the next pin writes over the saved layout."
+ },
+ "CONTROL-2F0686C27E15": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-420223F16D23": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-3FA11477D96D": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-C97D3B9E15AB": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-33581E322460": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-3568B319FBC6": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-2D5E4ACC4245": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-F8F9EB2F75A5": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-8437EC70B460": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-9E0613FCA10D": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-7A400769CA9F": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-0D583D2129CB": {
+  "test": null,
+  "status": "unmapped",
+  "note": "codex area"
+ },
+ "CONTROL-35755D1779E0": {
+  "test": "tests/the-contact-center-assigns-the-familys-address-and-number-tunes-the-concierge-and-files-inbox-messages.test.ts",
+  "status": "defect",
+  "note": "Field is named and normalises case/junk, but every keystroke runs the full normaliser, which trims a trailing '.', '-' or '_', so a separator can never be typed key by key: 'smith-family' (the field's own placeholder) becomes 'smithfamily'."
+ },
+ "CONTROL-54EE0FB83BBA": {
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "status": "defect",
+  "note": "Opens the dialog for a parent, absent for a child (driven and asserted). Its label 'New' is hard-coded English, not translated (minor, not fixed)."
+ },
+ "CONTROL-D0EFA36AB737": {
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "status": "defect",
+  "note": "Writes is_pinned and reports error/zero-row; but the screen never re-reads, so the pin icon and pinned-first order stay stale (family_announcements is not in the realtime publication)."
+ },
+ "CONTROL-F1747A905880": {
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "status": "defect",
+  "note": "Confirms first and deletes the row, but the deleted announcement stays on screen until a reload."
+ },
+ "CONTROL-8CAA72E13206": {
+  "test": "tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts",
+  "status": "defect",
+  "note": "Insert, toast, close, clear and failure path all asserted; but the posted announcement does not appear in the list until a reload."
+ },
+ "CONTROL-FC9FD8C79417": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Submits createCircleAction(name), success toast, blank ignored, error toast on refusal. Defect: the handler empties the name box before the action answers, so a refused create loses what was typed."
+ },
+ "CONTROL-7ABDD501A496": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Located by placeholder inside the form, typed a non-default name, asserted it reached createCircleAction. Defect (minor a11y, not fixed): the input has no label or aria-label, only a placeholder."
+ },
+ "CONTROL-D227A23C6562": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Submits joinCircleAction(code), success toast, error toast for an unknown code. Defect: the code box is emptied before the action answers, so a mistyped or unknown code is lost and must be retyped."
+ },
+ "CONTROL-38943D64F67D": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Located by placeholder, typed a code, asserted it reached joinCircleAction. Defect (minor a11y, not fixed): no label or aria-label."
+ },
+ "CONTROL-A67A0B5AFDD0": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Cancel does nothing; confirm calls leaveCircleAction(circle id), toasts; Dissolve offered only to the founding family's manager (second it). Defects: asks through window.confirm with hard-coded English and the Leave/Dissolve labels and toasts are English (not fixed); the selection is cleared before the action answers, so a failed leave hides the circle the family is still in (fixed)."
+ },
+ "CONTROL-BB792F502756": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Disabled until a listing is picked; calls shareListingAction(listing, circle) for the selected circle (second it uses the other circle). Defect: the pick is cleared before the action answers, so a refused share loses it."
+ },
+ "CONTROL-B6502DD0D6F2": {
+  "test": "tests/community-circles-let-a-family-create-or-join-a-circle-and-share-listings-into-it.test.ts",
+  "status": "defect",
+  "note": "Only on my own shares; calls unshareListingAction(listing, circle) with toast; error toast on failure. Defect: pulls the listing out of the circle on one tap with no confirmation."
+ },
+ "CONTROL-FA9DDE9A12C6": {
+  "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+  "status": "defect",
+  "note": "Success and refusal paths covered. Defect: the form posts through React's <form action={fn}>, and React resets every uncontrolled field once that action returns, so a refused create (e.g. fewer than two variants) wipes the name, hypothesis, metric and variants the admin typed."
+ },
+ "CONTROL-850AF813A022": {
+  "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+  "status": "defect",
+  "note": "Running case covered. Defect: the select is also offered on draft, paused and completed experiments, but setExperimentWinner only updates a running one and otherwise throws ('Experiment is not running or was not found'), so picking a winner there sends the admin to the section error page."
+ },
+ "CONTROL-8B9DEAFDB42C": {
+  "test": "tests/a-relative-picks-an-amount-adds-a-note-and-sends-a-gift-from-the-public-gift-link.test.ts",
+  "status": "defect",
+  "note": "Works for whole dollars; step=\"1\" makes the browser refuse an amount with cents (e.g. 12.50) despite inputMode=decimal and the handler's Math.round(x*100)."
+ },
+ "CONTROL-69439B635AE4": {
+  "test": "tests/a-relative-picks-an-amount-adds-a-note-and-sends-a-gift-from-the-public-gift-link.test.ts",
+  "status": "defect",
+  "note": "Refusals are shown and Send re-enables; but a thrown/rejected server action call (network loss) escapes submit, leaving the button disabled on Sending\u2026 with no error."
+ },
+ "CONTROL-6B83368C978A": {
+  "test": "tests/the-privacy-center-exports-family-data-shows-the-trust-ledger-and-signs-this-device-out.test.ts",
+  "status": "not_exercisable",
+  "note": "Decorative lucide Download icon inside the export button (now line 197)."
+ }
+}

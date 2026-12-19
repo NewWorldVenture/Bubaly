@@ -1,0 +1,20 @@
+{
+ "file": "components/wallet/wallet-activation.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-79D4A615B323",
+   "desc": "label at line 77",
+   "then": "      {canActivate ? (\n        <div className=\"space-y-3\">\n          <label className=\"flex cursor-pointer items-start gap-2 text-sm\">\n            <button type=\"button\" onClick={() => setAgreed((v) => !v)}\n              className={`mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-md border-2 transition ${agreed ? 'border-brand bg-brand text-white' : 'border-border'}`}>\n              {agreed && <Check className=\"h-3 w-3\" />}"
+  },
+  {
+   "id": "CONTROL-70EB60980C4A",
+   "desc": "button at line 78",
+   "then": "        <div className=\"space-y-3\">\n          <label className=\"flex cursor-pointer items-start gap-2 text-sm\">\n            <button type=\"button\" onClick={() => setAgreed((v) => !v)}\n              className={`mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-md border-2 transition ${agreed ? 'border-brand bg-brand text-white' : 'border-border'}`}>\n              {agreed && <Check className=\"h-3 w-3\" />}\n            </button>"
+  },
+  {
+   "id": "CONTROL-402B633A8E4C",
+   "desc": "Button at line 84",
+   "then": "            <span className=\"text-muted\">{t('walletActivation.iAmAParentGuardianAnd')}</span>\n          </label>\n          <Button onClick={activate} loading={loading} disabled={!agreed} className=\"w-full\">\n            <Wallet className=\"h-4 w-4\" /> {t('walletActivation.activateFamilyWallet')}\n          </Button>\n        </div>"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "file": "components/concierge/run-controls.tsx",
+ "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+ "tests_passed": 23,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CDAB36DC8242",
+   "status": "covered",
+   "it": "CONTROL-CDAB36DC8242 the Pause button pauses the run, holds every control while it waits, then toasts the answer and refreshes the page",
+   "note": "Also the refused-pause it. A REJECTED action is a recorded defect (see defects)."
+  },
+  {
+   "id": "CONTROL-B1DAD80A5DB4",
+   "status": "covered",
+   "it": "CONTROL-B1DAD80A5DB4 the Resume button appears only on a paused run, resumes it, and reports a refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31E9D046744C",
+   "status": "covered",
+   "it": "CONTROL-31E9D046744C the Cancel button asks first: it opens the confirmation and cancels nothing by itself",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CBBC6DDDD0B7",
+   "status": "defect",
+   "it": "CONTROL-CBBC6DDDD0B7 each Try again button is named for its step and re-runs that step only",
+   "note": "Name, arguments, toast, refresh and refusal are covered by this it. Defects: every failed step row spins while one is retried; the visible \"Try again\" is hard-coded English; a rejected action leaves the buttons held."
+  },
+  {
+   "id": "CONTROL-2F55BD184982",
+   "status": "not_exercisable",
+   "it": "CONTROL-2F55BD184982 the \"Change a step\" disclosure is a native summary that holds one Edit row per editable step",
+   "note": "Native <details>/<summary> toggle with no handler; the DOM-less harness cannot toggle it. The it asserts the summary is the first child of the details, its name, its focus ring and the rows inside."
+  },
+  {
+   "id": "CONTROL-30F2935BAC46",
+   "status": "covered",
+   "it": "CONTROL-30F2935BAC46 each Edit button is named for its step and opens that step in the edit dialog",
+   "note": "A second it opens the other step, so the two buttons land on different steps."
+  },
+  {
+   "id": "CONTROL-5E35118F3FA4",
+   "status": "defect",
+   "it": "CONTROL-5E35118F3FA4 the confirmation closes through its own close (Escape, the X, the backdrop) without cancelling, but not while the cancel is being sent",
+   "note": "onClose is driven and the dialog is asserted gone. Defect: the dialog description is a hard-coded English sentence (not translated)."
+  },
+  {
+   "id": "CONTROL-1172C03522D7",
+   "status": "covered",
+   "it": "CONTROL-1172C03522D7 Keep going closes the confirmation and leaves the run alone",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4719CB32924A",
+   "status": "covered",
+   "it": "CONTROL-4719CB32924A Cancel the run cancels it, closes the confirmation, toasts the answer and refreshes; a refusal is shown instead",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80DE4282BEEC",
+   "status": "covered",
+   "it": "CONTROL-80DE4282BEEC a saved edit closes the dialog, says how many steps Bubaly will redo, and refreshes the page",
+   "note": "Also the refused-edit it. A REJECTED edit action is a recorded defect."
+  },
+  {
+   "id": "CONTROL-D8E5296E2388",
+   "status": "covered",
+   "it": "CONTROL-D8E5296E2388 the edit dialog closes through its own close without saving, but not while the save is being sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F5B8B80B6FBE",
+   "status": "covered",
+   "it": "CONTROL-F5B8B80B6FBE the form sends only the fields that were changed, each in its own type",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DADDEAB82F5F",
+   "status": "covered",
+   "it": "CONTROL-DADDEAB82F5F CONTROL-94BE41886F94 a yes/no field is a checkbox inside the label that names it, and ticking it is saved as true",
+   "note": "The label is located by its text and must contain exactly one input."
+  },
+  {
+   "id": "CONTROL-94BE41886F94",
+   "status": "covered",
+   "it": "CONTROL-DADDEAB82F5F CONTROL-94BE41886F94 a yes/no field is a checkbox inside the label that names it, and ticking it is saved as true",
+   "note": "The checkbox has no name attribute; the form is state-driven (no FormData), so it is located by its label and driven through onChange."
+  },
+  {
+   "id": "CONTROL-AADFE7449658",
+   "status": "covered",
+   "it": "CONTROL-AADFE7449658 a text field shows the step value, takes what is typed, and is saved as text",
+   "note": "Number variant in the following it (decimal keypad, saved as a number, blank keeps the stored value). Inputs carry no name: the form is state-driven, located by label."
+  },
+  {
+   "id": "CONTROL-5DC5E195C849",
+   "status": "covered",
+   "it": "CONTROL-5DC5E195C849 the dialog Cancel button closes the edit without saving anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CA7E52C8A713",
+   "status": "defect",
+   "it": "CONTROL-CA7E52C8A713 the Save & continue button is the form submit, and is held and relabelled while the save is out",
+   "note": "type=submit, pending state and the double-submit guard are covered. Defect: both labels (\"Save & continue\", \"Saving…\") are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A control or edit whose server action rejects (dropped connection) is never caught: the busy state is never cleared, so every button stays disabled and spinning, no toast is shown, and an open cancel or edit dialog can no longer be closed.",
+   "evidence": "components/concierge/run-controls.tsx control() and submitEdit(): `const res = await controlRunAction(...)` / `await onEditStep(...)` inside startTransition with no try/catch; setBusy(null) only runs after a resolved answer, and both Modal onClose handlers refuse to close while busy."
+  },
+  {
+   "summary": "Retrying one failed step shows the loading spinner on every failed step row, so the user cannot tell which step is being retried.",
+   "evidence": "The Try again button uses loading={busy === 'rerun'} with no step id; busy is one value for the whole component."
+  },
+  {
+   "summary": "Hard-coded English in a translated component: the visible \"Try again\" label, the cancel confirmation description (\"Bubaly will stop here. What is already done stays done; ...\"), and the edit dialog submit labels \"Save & continue\" / \"Saving…\".",
+   "evidence": "run-controls.tsx lines 140, 164 and 245 are string literals, not t() keys; every other string in the file is translated."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A pause/resume/cancel/re-run/edit whose server action rejects now shows \"Something went wrong\" and releases the buttons (edit keeps its dialog and typed values) instead of leaving everything disabled forever.",
+   "commit": "95bbb33df"
+  },
+  {
+   "summary": "Only the failed step being retried shows the loading spinner, not every failed step row.",
+   "commit": "95bbb33df"
+  }
+ ],
+ "tests_passed_after_fix": 27
+}

@@ -1,0 +1,40 @@
+{
+ "file": "components/marketplace/marketplace-nav.tsx",
+ "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+ "tests_passed": 3,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C24F3F77AC31",
+   "status": "defect",
+   "it": "CONTROL-C24F3F77AC31 the section link for the page in view is the one highlighted",
+   "note": "The section Link (one per ITEMS entry). Names, hrefs and route existence covered by 'CONTROL-C24F3F77AC31 each section link is named in the reader language and goes to its own route'; highlighting covered for home, browse, kind filters, nested pages and shared dashboard surfaces. Defect: on /marketplace/store both My Store and My Listings are highlighted, and the highlighted link carries no aria-current."
+  },
+  {
+   "id": "CONTROL-00E65114B76D",
+   "status": "covered",
+   "it": "CONTROL-00E65114B76D the Post an Item link opens the post modal on the browse page",
+   "note": "Named link to /marketplace/browse?post=1, outside the section nav; browse page reads ?post to auto-open the post modal."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Two rail sections are marked as the page in view on /marketplace/store",
+   "evidence": "isActive falls through to pathname.startsWith(path) for 'My Listings' (href /marketplace/store#listings, path /marketplace/store), so My Store and My Listings both get the active style; the hash is invisible to usePathname so the rail cannot tell them apart."
+  },
+  {
+   "summary": "The highlighted section link does not say it is the current page to assistive tech",
+   "evidence": "The active Link only changes className; no aria-current='page' is set, so screen readers cannot tell which section is in view."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Two rail sections are marked as the page in view on /marketplace/store",
+   "commit": "5ea008265"
+  },
+  {
+   "summary": "The highlighted section link does not say it is the current page to assistive tech",
+   "commit": "5ea008265"
+  }
+ ]
+}

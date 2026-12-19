@@ -1,0 +1,30 @@
+{
+ "file": "components/vacations/trip-concierge.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A6673EB56BDB",
+   "desc": "Button at line 75",
+   "then": "      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <h2 className=\"flex items-center gap-2 text-lg font-semibold\"><Sparkles className=\"h-5 w-5 text-brand-text\" /> {t('tripConcierge.aiVacationConcierge')}</h2>\n        <Button size=\"sm\" variant=\"secondary\" onClick={autoBuild} loading={building}><Wand2 className=\"h-4 w-4\" /> {t('tripConcierge.autoBuildTrip')}</Button>\n      </div>\n\n      <TripConfirmationImport vacationId={vacationId} />"
+  },
+  {
+   "id": "CONTROL-F38E3FA2CD01",
+   "desc": "button at line 86",
+   "then": "            <p className=\"mt-2 text-sm text-muted\">{t('tripConcierge.yourPersonalTravelAgentAskAnything')}</p>\n            <div className=\"mt-4 grid gap-2 sm:grid-cols-2\">\n              {QUICK.map((q) => <button key={q} onClick={() => send(q)} className=\"rounded-xl border border-border bg-elevated/40 p-3 text-left text-sm hover:border-brand/40\">{q}</button>)}\n            </div>\n          </div>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-544A09EB5DEF",
+   "desc": "form at line 102",
+   "then": "      </div>\n\n      <form onSubmit={(e) => { e.preventDefault(); send(input); }} className=\"flex items-center gap-2\">\n        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('tripConcierge.askYourConcierge')} disabled={busy}\n          className=\"h-11 flex-1 rounded-xl border border-border bg-surface/60 px-4 text-sm focus-ring\" />\n        <Button type=\"submit\" size=\"icon\" loading={busy} disabled={!input.trim()}><Send className=\"h-4 w-4\" /></Button>"
+  },
+  {
+   "id": "CONTROL-32E5E399ECFF",
+   "desc": "input at line 103",
+   "then": "\n      <form onSubmit={(e) => { e.preventDefault(); send(input); }} className=\"flex items-center gap-2\">\n        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('tripConcierge.askYourConcierge')} disabled={busy}\n          className=\"h-11 flex-1 rounded-xl border border-border bg-surface/60 px-4 text-sm focus-ring\" />\n        <Button type=\"submit\" size=\"icon\" loading={busy} disabled={!input.trim()}><Send className=\"h-4 w-4\" /></Button>\n      </form>"
+  },
+  {
+   "id": "CONTROL-B2A17A7292F3",
+   "desc": "Button at line 105",
+   "then": "        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('tripConcierge.askYourConcierge')} disabled={busy}\n          className=\"h-11 flex-1 rounded-xl border border-border bg-surface/60 px-4 text-sm focus-ring\" />\n        <Button type=\"submit\" size=\"icon\" loading={busy} disabled={!input.trim()}><Send className=\"h-4 w-4\" /></Button>\n      </form>\n    </div>\n  );"
+  }
+ ]
+}

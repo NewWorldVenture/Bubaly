@@ -1,0 +1,120 @@
+{
+ "file": "components/wallet/goals-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5A0FF0A91853",
+   "desc": "Button at line 58",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('goals.familyWallet')} description={t('goalsView.saveTowardWhatMattersTogether')}\n        action={canManage ? <Button onClick={() => setCreating(true)}><Plus className=\"h-4 w-4\" /> {t('goals.newGoal')}</Button> : undefined} />\n      <WalletSubnav />\n\n      {goals.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-4542E22B56A4",
+   "desc": "Button at line 64",
+   "then": "        <EmptyState icon={Target} title={t('goals.noGoalsYet')}\n          description={t('goalsView.setASavingsGoalA')}\n          action={canManage ? <Button onClick={() => setCreating(true)}><Plus className=\"h-4 w-4\" /> {t('goals.newGoal')}</Button> : undefined} />\n      ) : (\n        <div className=\"space-y-5\">\n          {/* Active goals */}"
+  },
+  {
+   "id": "CONTROL-324D6AE57AEB",
+   "desc": "GoalCard at line 75",
+   "then": "              <div className=\"grid gap-3 md:grid-cols-2\">\n                {active.map((g) => (\n                  <GoalCard key={g.id} goal={g} canManage={canManage} onFund={() => setFundFor(g)} />\n                ))}\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-54A913272619",
+   "desc": "GoalCard at line 89",
+   "then": "              <div className=\"grid gap-3 md:grid-cols-2\">\n                {reached.map((g) => (\n                  <GoalCard key={g.id} goal={g} canManage={false} onFund={() => {}} />\n                ))}\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-21D5F5429D37",
+   "desc": "CreateGoalModal at line 97",
+   "then": "      )}\n\n      {creating && <CreateGoalModal childOptions={childOptions} onClose={() => setCreating(false)} />}\n      {fundFor && <FundGoalModal goal={fundFor} onClose={() => setFundFor(null)} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-94D7CFB15930",
+   "desc": "FundGoalModal at line 98",
+   "then": "\n      {creating && <CreateGoalModal childOptions={childOptions} onClose={() => setCreating(false)} />}\n      {fundFor && <FundGoalModal goal={fundFor} onClose={() => setFundFor(null)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-E1610043F7C3",
+   "desc": "button at line 150",
+   "then": "        </div>\n        {canManage && goal.isChildGoal && !reached && (\n          <button onClick={onFund}\n            className=\"flex-shrink-0 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 transition\">\n            {t('goals.fund')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-23343BC72F0E",
+   "desc": "Modal at line 211",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('goals.newSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('goals.whatAreYouSavingFor')}>\n          {(id) => <Input id={id} name=\"title\" placeholder={t('goalsView.newBikeVacationFund')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-EDEAA2AF5D84",
+   "desc": "form at line 212",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('goals.newSavingsGoal')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('goals.whatAreYouSavingFor')}>\n          {(id) => <Input id={id} name=\"title\" placeholder={t('goalsView.newBikeVacationFund')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-B82491D3164D",
+   "desc": "Input at line 214",
+   "then": "      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('goals.whatAreYouSavingFor')}>\n          {(id) => <Input id={id} name=\"title\" placeholder={t('goalsView.newBikeVacationFund')} autoFocus />}\n        </Field>\n        <Field label={t('goals.targetAmountUsd')}>\n          {(id) => <Input id={id} name=\"target\" type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" placeholder=\"100.00\" />}"
+  },
+  {
+   "id": "CONTROL-236CBF4C2508",
+   "desc": "Input at line 217",
+   "then": "        </Field>\n        <Field label={t('goals.targetAmountUsd')}>\n          {(id) => <Input id={id} name=\"target\" type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" placeholder=\"100.00\" />}\n        </Field>\n        <Field label={t('goals.category')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-34AAEE98923E",
+   "desc": "button at line 223",
+   "then": "            <div className=\"grid grid-cols-4 gap-1.5\">\n              {GOAL_KINDS.map((k) => (\n                <button key={k.value} type=\"button\" onClick={() => setKind(k.value)}\n                  className={cn('flex flex-col items-center gap-0.5 rounded-xl border p-2 text-xs transition',\n                    kind === k.value ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40')}>\n                  <span className=\"text-base\">{k.emoji}</span>"
+  },
+  {
+   "id": "CONTROL-C9F18BB4DE68",
+   "desc": "Input at line 234",
+   "then": "        </Field>\n        <Field label={t('goals.targetDateOptional')}>\n          {(id) => <Input id={id} name=\"targetDate\" type=\"date\" />}\n        </Field>\n        <Field label={t('goals.whoseGoal')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-9CC696FF5BDB",
+   "desc": "select at line 238",
+   "then": "        <Field label={t('goals.whoseGoal')}>\n          {(id) => (\n            <select id={id} value={childId} onChange={(e) => setChildId(e.target.value)}\n              className=\"h-9 w-full rounded-lg border border-border bg-bg px-3 text-sm focus:border-brand/40 focus:outline-none\">\n              <option value=\"\">{t('goalsView.familyGoal')}</option>\n              {childOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}"
+  },
+  {
+   "id": "CONTROL-85B26ACF023E",
+   "desc": "Button at line 246",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('goals.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Target className=\"h-4 w-4\" /> {t('goals.createGoal')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-1EFE718B2832",
+   "desc": "Button at line 247",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('goals.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Target className=\"h-4 w-4\" /> {t('goals.createGoal')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-7DE77F8DEF3D",
+   "desc": "Modal at line 279",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Fund \u2014 ${goal.title}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        {/* Goal progress mini-card */}\n        <div className=\"rounded-xl border border-border bg-surface/40 p-3\">"
+  },
+  {
+   "id": "CONTROL-46A3E6AFFA62",
+   "desc": "form at line 280",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Fund \u2014 ${goal.title}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        {/* Goal progress mini-card */}\n        <div className=\"rounded-xl border border-border bg-surface/40 p-3\">\n          <div className=\"flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-F9AB61E80B94",
+   "desc": "Input at line 301",
+   "then": "\n        <Field label={t('goals.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"10.00\" autoFocus />}\n        </Field>\n\n        {/* Quick amounts */}"
+  },
+  {
+   "id": "CONTROL-AD0870D088BB",
+   "desc": "button at line 307",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 25, Math.ceil(remaining / 100)].filter((v, i, a) => v > 0 && a.indexOf(v) === i).slice(0, 4).map((q) => (\n            <button key={q} type=\"button\" onClick={() => setAmount(String(q))}\n              className=\"rounded-lg border border-border px-3 py-1.5 text-sm hover:border-brand/40 hover:text-brand-text transition\">\n              ${q}\n            </button>"
+  },
+  {
+   "id": "CONTROL-9A1A6334B25D",
+   "desc": "button at line 313",
+   "then": "          ))}\n          {remaining > 0 && (\n            <button type=\"button\" onClick={() => setAmount((remaining / 100).toFixed(2))}\n              className=\"rounded-lg border border-brand/40 px-3 py-1.5 text-sm text-brand-text hover:bg-brand/5 transition\">\n              {t('goals.fullRemaining')}\n            </button>"
+  },
+  {
+   "id": "CONTROL-FEFA5CBC296F",
+   "desc": "Button at line 321",
+   "then": "\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('goals.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><PiggyBank className=\"h-4 w-4\" /> {t('goals.moveToGoal')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-377E7F10E4DB",
+   "desc": "Button at line 322",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {t('goals.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><PiggyBank className=\"h-4 w-4\" /> {t('goals.moveToGoal')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

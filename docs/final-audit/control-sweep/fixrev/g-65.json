@@ -1,0 +1,88 @@
+[
+ {
+  "file": "components/vacations/trip-itinerary.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-B319385D409C",
+    "file": "components/vacations/trip-itinerary.tsx",
+    "control": "button at line 159",
+    "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+    "defect": "The click path is driven by the named it and passes, but the button is unreachable without a mouse: Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted."
+   },
+   {
+    "id": "CONTROL-EA7B0418D304",
+    "file": "components/vacations/trip-itinerary.tsx",
+    "control": "button at line 160",
+    "test": "tests/the-trip-itinerary-lays-out-each-day-of-a-trip-and-lets-the-family-add-edit-and-delete-its-plans.test.ts",
+    "defect": "No it drives it in the test commit. Edit and Delete sit in a span that is display:none until the row is hovered (className 'hidden ... group-hover:flex'), so on a phone or tablet, and from the keyboard, a saved plan can be neither edited nor deleted. It also asks through the raw browser confirm() with 'Delete this item?', which does not name the plan and bypasses the app's shared confirm dialog. The delete test is added with the fix commit. Fix-commit it: 'CONTROL-EA7B0418D304 the delete button, once confirmed, deletes that plan only and takes it off the screen'."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-overview.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5CA021348C8F",
+    "file": "components/vacations/trip-overview.tsx",
+    "control": "Button at line 176",
+    "test": "tests/the-trip-overview-scores-a-trips-readiness-links-its-sections-and-refreshes-or-dismisses-its-recommendations.test.ts",
+    "defect": "Now line 245. Request body, pending/disabled state, success toast, new rows on screen, refusal and network-failure toasts all asserted. Defect: one new recommendation toasts '1 recommendations' (no singular form)."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-packing.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-A2E321186407",
+    "file": "components/vacations/trip-packing.tsx",
+    "control": "button at line 141",
+    "test": "tests/the-packing-tab-builds-a-trips-packing-list-ticks-items-off-and-adds-or-removes-them.test.ts",
+    "defect": "delete button (line 230): deletes on one tap with no confirmation, and is display:none until hovered (unreachable on touch and by keyboard)"
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/trip-weather.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9866275D1929",
+    "file": "components/vacations/trip-weather.tsx",
+    "control": "Input at line 62",
+    "test": "tests/the-trip-weather-page-fetches-a-forecast-for-the-trips-destination-and-shows-it-day-by-day.test.ts",
+    "defect": "now line 68; typed non-default place is sent trimmed, blank box with no destination toasts and sends nothing (second it: 'CONTROL-9866275D1929 a blank location box on a trip with no destination asks for one and sends nothing'). Defect: fetching a second place leaves the first place's days on screen mixed with the new ones."
+   }
+  ]
+ },
+ {
+  "file": "components/vacations/vacations-list.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-A2C6E3543BC8",
+    "file": "components/vacations/vacations-list.tsx",
+    "control": "Select at line 162",
+    "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+    "defect": "The pick is saved (covered by the named it), but Type \"International\" saved is_international=false. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-2E720E1F0250",
+    "file": "components/vacations/vacations-list.tsx",
+    "control": "Input at line 167",
+    "test": "tests/the-vacation-planner-lists-the-familys-trips-and-starts-a-new-one.test.ts",
+    "defect": "The day is saved (covered by the named it), but an end date before the start was accepted and stored. Fixed in the second commit."
+   }
+  ]
+ },
+ {
+  "file": "components/voice/mic-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0ABB8686A9BC",
+    "file": "components/voice/mic-button.tsx",
+    "control": "button at line 158",
+    "test": "tests/the-microphone-button-records-a-spoken-request-and-hands-its-words-to-the-ask-box.test.ts",
+    "defect": "The mic button (current line 158) is covered by 9 its driving the real useVoice/useSpeechRecognition with faked getUserMedia/MediaRecorder/SpeechRecognition/fetch: record->stop->upload->onTranscript with tidied text, accessible name/aria-pressed/live region per state, disabled while transcribing and while the surface is busy, permission-denied and transcribe-failure errors, empty transcript, Esc cancel, 503 fallback to on-device listening, speech-only auto end. Defect: on the on-device path, when the recogniser ends on its own having heard nothing, the button stays 'listening' (pulsing, 'Stop listening', aria-pressed) though nothing is listening."
+   }
+  ]
+ }
+]

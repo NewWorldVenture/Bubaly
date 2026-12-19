@@ -1,0 +1,30 @@
+{
+ "file": "components/marketing/profile-nudge.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5F7FAE2F4DD8",
+   "desc": "button at line 74",
+   "then": "          </div>\n        </div>\n        <button onClick={() => setHidden(true)} aria-label={t('profileNudge.dismissForNow')} className=\"rounded-lg p-1.5 text-muted transition hover:bg-elevated hover:text-fg\">\n          <X className=\"h-4 w-4\" />\n        </button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-2D6C4CA5D871",
+   "desc": "Question at line 79",
+   "then": "      </div>\n\n      <Question q={q} pending={pending} multi={multi} setMulti={setMulti} onChoose={save} onSkip={skip} />\n\n      {pct > 0 && (\n        <div className=\"mt-3 flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-CA3A7386735B",
+   "desc": "button at line 116",
+   "then": "          const active = q.kind === 'multi' && multi.includes(o.value);\n          return (\n            <button\n              key={o.value}\n              disabled={pending}\n              onClick={() => (q.kind === 'multi' ? toggleMulti(o.value) : onChoose(o.value))}"
+  },
+  {
+   "id": "CONTROL-97BCECFA04C8",
+   "desc": "button at line 134",
+   "then": "      <div className=\"mt-3 flex items-center gap-2\">\n        {q.kind === 'multi' && (\n          <button\n            disabled={pending || multi.length === 0}\n            onClick={() => onChoose(multi)}\n            className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-77E7322296D2",
+   "desc": "button at line 142",
+   "then": "          </button>\n        )}\n        <button\n          disabled={pending}\n          onClick={onSkip}\n          className=\"inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:text-fg disabled:opacity-60\""
+  }
+ ]
+}

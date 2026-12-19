@@ -1,0 +1,15 @@
+{
+ "file": "components/ui/modal.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B490DF5B47B7",
+   "desc": "div at line 77",
+   "then": "  return createPortal(\n    <div className=\"fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4\">\n      <div\n        className=\"overlay-scrim absolute inset-0 backdrop-blur-sm animate-fade-in\"\n        onClick={onClose}\n        aria-hidden"
+  },
+  {
+   "id": "CONTROL-B30EAF9E077A",
+   "desc": "button at line 104",
+   "then": "          <div className=\"flex shrink-0 items-center gap-2\">\n            {headerAction}\n            <button\n              onClick={onClose}\n              className=\"grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-elevated hover:text-fg focus-ring\"\n              aria-label={t('modal.closeDialog')}"
+  }
+ ]
+}

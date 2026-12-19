@@ -1,0 +1,10 @@
+{
+ "file": "components/vacations/trip-tabs.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CCE94DAF113A",
+   "desc": "Link at line 34",
+   "then": "        const Icon = t.icon;\n        return (\n          <Link key={t.seg} href={href}\n            className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${active ? 'bg-brand text-brand-fg' : 'text-muted hover:bg-elevated hover:text-fg'}`}>\n            <Icon className=\"h-4 w-4\" /> {t.label}\n          </Link>"
+  }
+ ]
+}

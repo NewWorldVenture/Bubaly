@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/intelligence-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-BE9F9FA56E82",
+   "desc": "ErrorState at line 81",
+   "then": "\n  if (loading) return <div className=\"rounded-xl border border-border bg-card p-4 text-sm text-muted\">{t('intelligence.loadingIntelligencePreferences')}</div>;\n  if (error) return <ErrorState message={t('intelligenceModule.couldNotLoadIntelligencePreferences')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-FDD7A1DC28B3",
+   "desc": "Toggle at line 128",
+   "then": "          <p className=\"text-sm text-muted\">{contributing ? t('intelligence.contributingStatus') : t('intelligence.privateStatus')}</p>\n        </div>\n        <Toggle on={consent.enabled} disabled={saving} onClick={toggleMaster} label={t('intelligence.joinTheNetwork')} />\n      </div>\n\n      {/* Scopes */}"
+  },
+  {
+   "id": "CONTROL-C8A9930B993B",
+   "desc": "Toggle at line 140",
+   "then": "                <p className=\"text-xs text-muted\">{t(s.descriptionKey)}</p>\n              </div>\n              <Toggle on={consent.scopes[s.key] === true} disabled={saving} onClick={() => toggleScope(s.key)} label={t(s.labelKey)} />\n            </div>\n          ))}\n        </div>"
+  },
+  {
+   "id": "CONTROL-F71C5CAA69DD",
+   "desc": "Link at line 177",
+   "then": "          <Globe className=\"mt-0.5 size-5 shrink-0 text-brand-text\" />\n          <div>\n            <Link href=\"/resources/benchmarks\" className=\"text-sm font-semibold underline\">{t('intelligence.seePublicBenchmarks')}</Link>\n            <p className=\"text-xs text-muted\">{t('intelligence.publicBenchmarksHint')}</p>\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-F2399BA6B633",
+   "desc": "button at line 188",
+   "then": "function Toggle({ on, onClick, disabled, label }: { on: boolean; onClick: () => void; disabled?: boolean; label: string }) {\n  return (\n    <button\n      type=\"button\" role=\"switch\" aria-checked={on} aria-label={label} disabled={disabled} onClick={onClick}\n      className={cn('relative h-6 w-11 shrink-0 rounded-full transition', on ? 'bg-emerald-500' : 'bg-muted/30', disabled && 'opacity-60')}\n    >"
+  }
+ ]
+}

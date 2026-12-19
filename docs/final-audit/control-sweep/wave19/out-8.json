@@ -1,0 +1,9 @@
+{"file":"components/modules/intelligence-module.tsx","test":"tests/the-intelligence-network-page-lets-a-manager-join-leave-and-pick-what-the-household-shares.test.ts","tests_passed":11,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-BE9F9FA56E82","status":"covered","it":"CONTROL-BE9F9FA56E82 a failed read shows the error with a Try again button that re-reads and brings the screen back","note":"Real ErrorState rendered (states not mocked); its Try again button calls the module's refresh, which re-reads network_consent and the switches return."},
+{"id":"CONTROL-FDD7A1DC28B3","status":"covered","it":"CONTROL-FDD7A1DC28B3 the Join the network switch, when on, leaves the network: consent off, contribution deleted, scopes hidden","note":"Also covered by the join-with-no-row, rejoin-from-stored-row and read-only-for-a-teen its; leave runs the real withdrawFromNetworkAction and the screen goes private."},
+{"id":"CONTROL-C8A9930B993B","status":"covered","it":"CONTROL-C8A9930B993B a scope switch turns a scope on, and the screen shows it on","note":"Also: non-contributing scope off keeps the contribution; benchmarks off goes through the withdrawal and deletes it; a refused write is toasted and the switch stays as stored."},
+{"id":"CONTROL-F71C5CAA69DD","status":"covered","it":"CONTROL-F71C5CAA69DD the public benchmarks link goes to /resources/benchmarks, and only while they are published","note":"Link href asserted; absent when benchmarksPublished is false."},
+{"id":"CONTROL-F2399BA6B633","status":"covered","it":"CONTROL-F2399BA6B633 each switch is a named type=button role=switch that reports its state and holds while a write is in flight","note":"Toggle's button: type=button, role=switch, aria-label, aria-checked, and disabled for every switch while a write is pending."}
+],
+"defects":[]}

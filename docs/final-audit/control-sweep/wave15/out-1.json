@@ -1,0 +1,70 @@
+{
+ "file": "components/capture/capture-shortcuts.tsx",
+ "test": "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B9E14D5DD34D",
+   "status": "covered",
+   "it": "CONTROL-B9E14D5DD34D Customize switches the grid into editing, shows the count, and Done switches it back",
+   "note": "Also covered in controlled mode by 'CONTROL-B9E14D5DD34D Customize, when the host controls editing, asks the host instead of flipping on its own'; Done closes an open picker."
+  },
+  {
+   "id": "CONTROL-45034C39EFB0",
+   "status": "covered",
+   "it": "CONTROL-45034C39EFB0 the empty-grid prompt, after a member removed everything, opens editing",
+   "note": "Saved layout [] -> prompt 'No shortcuts yet \u2014 tap to add up to 10.' -> editing with 0/10 and Add tile."
+  },
+  {
+   "id": "CONTROL-853F14DEA435",
+   "status": "covered",
+   "it": "CONTROL-853F14DEA435 tapping a tile while customizing opens \"Change shortcut\" with that tile marked and the other picks left out",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BED192A743CF",
+   "status": "defect",
+   "it": "CONTROL-BED192A743CF the \u00d7 on a tile removes that shortcut, saves the rest and drops it from the grid",
+   "note": "Remove works and is refused (with toast) when the layout could not be read; but a save the server refuses leaves the removal on screen and in the device cache while the toast says 'Could not save shortcuts. Please try again.' (same for pick). Single-tap removal of a navigation shortcut judged not destructive (no record lost, re-addable in two taps; repo's destructive-click guard targets records)."
+  },
+  {
+   "id": "CONTROL-162C166D8BBD",
+   "status": "covered",
+   "it": "CONTROL-162C166D8BBD a shortcut tile is a link to its page and tells the host a jump happened",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FCCAD2C11005",
+   "status": "covered",
+   "it": "CONTROL-FCCAD2C11005 the Add shortcut tile opens \"Add a shortcut\" listing only what is not pinned yet",
+   "note": "Hidden at 10/10: 'CONTROL-FCCAD2C11005 the Add shortcut tile is gone once ten shortcuts are pinned'."
+  },
+  {
+   "id": "CONTROL-085320869DB6",
+   "status": "covered",
+   "it": "CONTROL-085320869DB6 closing the picker dialog dismisses it and changes nothing",
+   "note": "Modal stubbed at the module boundary (portal); its onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-9171FEBF7999",
+   "status": "covered",
+   "it": "CONTROL-9171FEBF7999 picking a shortcut in \"Change shortcut\" swaps that one tile, saves the layout and shows it",
+   "note": "Add mode: 'CONTROL-9171FEBF7999 picking a shortcut in \"Add a shortcut\" appends it to the end and saves'."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A shortcut change the server fails to save stays on screen and in the device cache, contradicting the 'Could not save shortcuts. Please try again.' toast",
+   "evidence": "components/capture/capture-shortcuts.tsx persist(): setKeys(clean) and writeCache(clean) run before saveCaptureShortcutsAction; the .then(!res.ok)/.catch branches only call toastError and never restore the previous keys, so the removed/swapped tile cannot be 'tried again' and the next load silently reverts it."
+  }
+ ],
+ "fixed": [],
+ "fix_not_committed": [
+  {
+   "summary": "A shortcut change the server fails to save stays on screen and in the device cache, contradicting the 'Could not save shortcuts. Please try again.' toast",
+   "reason": "tests/capture-shortcuts-render.test.ts explicitly pins the opposite contract ('reports a failed save in the active language while retaining the optimistic edit' x7 locales, and 'reports a rejected save in German ...' asserting the cache keeps ['tasks']). A rollback fix makes those 8 tests fail; reversing another test's stated contract needs a product decision, so the fix was reverted, not committed.",
+   "prepared_fix": "/tmp/claude-0/s/151868435629/scratchpad/wave15/p-1-rollback-fix.diff (component rollback to last known-saved layout guarded by a latest-save counter, plus 3 tests; 2 failed before the fix, all 16 passed after)"
+  }
+ ]
+}

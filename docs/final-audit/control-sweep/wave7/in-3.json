@@ -1,0 +1,110 @@
+{
+ "file": "components/economy/economy-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-5E8C63DE2516",
+   "desc": "button at line 78",
+   "then": "      <div className=\"mb-5 mt-3 flex gap-1 overflow-x-auto rounded-xl border border-border bg-surface/40 p-1 no-scrollbar\">\n        {TABS.filter((t) => t.show).map((t) => (\n          <button key={t.key} onClick={() => setTab(t.key)}\n            className={cn('flex flex-shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition',\n              tab === t.key ? 'bg-brand text-white' : 'text-muted hover:bg-elevated hover:text-fg')}>\n            <t.icon className=\"h-3.5 w-3.5\" /> {t.label}"
+  },
+  {
+   "id": "CONTROL-CC723825C084",
+   "desc": "RewardCard at line 125",
+   "then": "          <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2\">\n            {rewards.map((r) => (\n              <RewardCard key={r.id} reward={r} emoji={emojiByCurrency.get(r.currencyId) ?? '\u2b50'}\n                kids={kids} balanceOf={balanceOf} busy={busy}\n                onRequest={(memberId) => run(`redeem-${r.id}-${memberId}`, () => requestRedemptionAction({ rewardId: r.id, memberId }), 'Request sent for approval')} />\n            ))}"
+  },
+  {
+   "id": "CONTROL-2FA02176ED19",
+   "desc": "button at line 146",
+   "then": "                </div>\n                <div className=\"flex items-center gap-1.5\">\n                  <button type=\"button\" disabled={busy === `decide-${r.id}`}\n                    onClick={() => run(`decide-${r.id}`, () => decideRedemptionAction({ redemptionId: r.id, approve: true }), 'Approved')}\n                    className=\"inline-flex items-center gap-1 rounded-lg bg-success/15 px-2.5 py-1.5 text-xs font-medium text-success hover:bg-success/25\">\n                    <Check className=\"h-3.5 w-3.5\" />{' '}{t('economyView.approve')}</button>"
+  },
+  {
+   "id": "CONTROL-3F0483D7E2F5",
+   "desc": "button at line 150",
+   "then": "                    className=\"inline-flex items-center gap-1 rounded-lg bg-success/15 px-2.5 py-1.5 text-xs font-medium text-success hover:bg-success/25\">\n                    <Check className=\"h-3.5 w-3.5\" />{' '}{t('economyView.approve')}</button>\n                  <button type=\"button\" disabled={busy === `decide-${r.id}`}\n                    onClick={() => run(`decide-${r.id}`, () => decideRedemptionAction({ redemptionId: r.id, approve: false }), 'Rejected')}\n                    className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-muted hover:text-danger\">\n                    <X className=\"h-3.5 w-3.5\" />{' '}{t('economyView.reject')}</button>"
+  },
+  {
+   "id": "CONTROL-673DBC6DD2A5",
+   "desc": "ManagePanel at line 163",
+   "then": "      {/* \u2500\u2500 Manage (manager) \u2500\u2500 */}\n      {tab === 'manage' && canManage && (\n        <ManagePanel currencies={currencies} kids={kids} busy={busy}\n          onCreateCurrency={(name, emoji, unit) => run('new-currency', () => createCurrencyAction({ name, emoji, unitLabel: unit }), 'Currency created')}\n          onAward={(currencyId, memberId, amount, reason) => run('award', () => awardTokensAction({ currencyId, memberId, amount, reason }), 'Tokens awarded')}\n          onCreateReward={(currencyId, title, emoji, cost) => run('new-reward', () => createRewardAction({ currencyId, title, emoji, cost }), 'Reward created')}"
+  },
+  {
+   "id": "CONTROL-5ACDD3E8519F",
+   "desc": "select at line 190",
+   "then": "      {kids.length > 0 && (\n        <div className=\"mt-3 flex items-center gap-2\">\n          <select value={who} onChange={(e) => setWho(e.target.value)}\n            className=\"h-9 flex-1 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n            {kids.map((k) => <option key={k.id} value={k.id}>{k.name} ({balanceOf(reward.currencyId, k.id)} {emoji})</option>)}\n          </select>"
+  },
+  {
+   "id": "CONTROL-73D5D2429EBB",
+   "desc": "Button at line 194",
+   "then": "            {kids.map((k) => <option key={k.id} value={k.id}>{k.name} ({balanceOf(reward.currencyId, k.id)} {emoji})</option>)}\n          </select>\n          <Button onClick={() => onRequest(who)} loading={busy === `redeem-${reward.id}-${who}`} disabled={!affordable}>\n            <Gift className=\"mr-1 h-4 w-4\" /> {affordable ? 'Redeem' : 'Not enough'}\n          </Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-2467CF1824EC",
+   "desc": "input at line 221",
+   "then": "        <h3 className=\"mb-3 font-semibold\">{tr('economy.newCurrency')}</h3>\n        <div className=\"flex flex-wrap gap-2\">\n          <input value={cEmoji} onChange={(e) => setCEmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={tr('economy.nameEGStars')} className=\"h-10 min-w-[140px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <input value={cUnit} onChange={(e) => setCUnit(e.target.value)} placeholder={tr('economy.unitOptional')} className=\"h-10 w-32 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <Button onClick={() => onCreateCurrency(cName, cEmoji, cUnit)} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>"
+  },
+  {
+   "id": "CONTROL-0A29A2AE57BD",
+   "desc": "input at line 222",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          <input value={cEmoji} onChange={(e) => setCEmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={tr('economy.nameEGStars')} className=\"h-10 min-w-[140px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <input value={cUnit} onChange={(e) => setCUnit(e.target.value)} placeholder={tr('economy.unitOptional')} className=\"h-10 w-32 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <Button onClick={() => onCreateCurrency(cName, cEmoji, cUnit)} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-318B29851546",
+   "desc": "input at line 223",
+   "then": "          <input value={cEmoji} onChange={(e) => setCEmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={tr('economy.nameEGStars')} className=\"h-10 min-w-[140px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <input value={cUnit} onChange={(e) => setCUnit(e.target.value)} placeholder={tr('economy.unitOptional')} className=\"h-10 w-32 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <Button onClick={() => onCreateCurrency(cName, cEmoji, cUnit)} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>\n        </div>\n      </section>"
+  },
+  {
+   "id": "CONTROL-AE74CBFC6276",
+   "desc": "Button at line 224",
+   "then": "          <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={tr('economy.nameEGStars')} className=\"h-10 min-w-[140px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <input value={cUnit} onChange={(e) => setCUnit(e.target.value)} placeholder={tr('economy.unitOptional')} className=\"h-10 w-32 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n          <Button onClick={() => onCreateCurrency(cName, cEmoji, cUnit)} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>\n        </div>\n      </section>\n"
+  },
+  {
+   "id": "CONTROL-9DE03851F864",
+   "desc": "select at line 232",
+   "then": "          <h3 className=\"mb-3 font-semibold\">{tr('economy.awardTokens')}</h3>\n          <div className=\"flex flex-wrap gap-2\">\n            <select value={aMem} onChange={(e) => setAMem(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {kids.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}\n            </select>\n            <input type=\"number\" min=\"1\" value={aAmt} onChange={(e) => setAAmt(e.target.value)} placeholder={tr('economy.amount')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-C15A5746B9CA",
+   "desc": "input at line 235",
+   "then": "              {kids.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}\n            </select>\n            <input type=\"number\" min=\"1\" value={aAmt} onChange={(e) => setAAmt(e.target.value)} placeholder={tr('economy.amount')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={aCur} onChange={(e) => setACur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>"
+  },
+  {
+   "id": "CONTROL-7A1344FC6B09",
+   "desc": "select at line 236",
+   "then": "            </select>\n            <input type=\"number\" min=\"1\" value={aAmt} onChange={(e) => setAAmt(e.target.value)} placeholder={tr('economy.amount')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={aCur} onChange={(e) => setACur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>\n            <input value={aReason} onChange={(e) => setAReason(e.target.value)} placeholder={tr('economy.reasonOptional')} className=\"h-10 min-w-[120px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />"
+  },
+  {
+   "id": "CONTROL-141EE8076F9C",
+   "desc": "input at line 239",
+   "then": "              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>\n            <input value={aReason} onChange={(e) => setAReason(e.target.value)} placeholder={tr('economy.reasonOptional')} className=\"h-10 min-w-[120px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <Button onClick={() => onAward(aCur, aMem, Number(aAmt), aReason)} loading={busy === 'award'} disabled={!aCur || !aMem || !aAmt}>{tr('economy.award')}</Button>\n          </div>\n        </section>"
+  },
+  {
+   "id": "CONTROL-F50D730427F6",
+   "desc": "Button at line 240",
+   "then": "            </select>\n            <input value={aReason} onChange={(e) => setAReason(e.target.value)} placeholder={tr('economy.reasonOptional')} className=\"h-10 min-w-[120px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <Button onClick={() => onAward(aCur, aMem, Number(aAmt), aReason)} loading={busy === 'award'} disabled={!aCur || !aMem || !aAmt}>{tr('economy.award')}</Button>\n          </div>\n        </section>\n      )}"
+  },
+  {
+   "id": "CONTROL-F4204E2D4513",
+   "desc": "input at line 249",
+   "then": "          <h3 className=\"mb-3 font-semibold\">{tr('economy.newReward')}</h3>\n          <div className=\"flex flex-wrap gap-2\">\n            <input value={rEmoji} onChange={(e) => setREmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder={tr('economy.rewardEGMovieNightPick')} className=\"h-10 min-w-[160px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <input type=\"number\" min=\"1\" value={rCost} onChange={(e) => setRCost(e.target.value)} placeholder={tr('economy.cost')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={rCur} onChange={(e) => setRCur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">"
+  },
+  {
+   "id": "CONTROL-401B81533DE2",
+   "desc": "input at line 250",
+   "then": "          <div className=\"flex flex-wrap gap-2\">\n            <input value={rEmoji} onChange={(e) => setREmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder={tr('economy.rewardEGMovieNightPick')} className=\"h-10 min-w-[160px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <input type=\"number\" min=\"1\" value={rCost} onChange={(e) => setRCost(e.target.value)} placeholder={tr('economy.cost')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={rCur} onChange={(e) => setRCur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}"
+  },
+  {
+   "id": "CONTROL-370244CE0CDA",
+   "desc": "input at line 251",
+   "then": "            <input value={rEmoji} onChange={(e) => setREmoji(e.target.value)} className=\"h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring\" />\n            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder={tr('economy.rewardEGMovieNightPick')} className=\"h-10 min-w-[160px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <input type=\"number\" min=\"1\" value={rCost} onChange={(e) => setRCost(e.target.value)} placeholder={tr('economy.cost')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={rCur} onChange={(e) => setRCur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>"
+  },
+  {
+   "id": "CONTROL-FB0AE2A684EA",
+   "desc": "select at line 252",
+   "then": "            <input value={rTitle} onChange={(e) => setRTitle(e.target.value)} placeholder={tr('economy.rewardEGMovieNightPick')} className=\"h-10 min-w-[160px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <input type=\"number\" min=\"1\" value={rCost} onChange={(e) => setRCost(e.target.value)} placeholder={tr('economy.cost')} className=\"h-10 w-24 rounded-lg border border-border bg-bg px-3 text-sm focus-ring\" />\n            <select value={rCur} onChange={(e) => setRCur(e.target.value)} className=\"h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring\">\n              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>\n            <Button onClick={() => onCreateReward(rCur, rTitle, rEmoji, Number(rCost))} loading={busy === 'new-reward'} disabled={!rCur || !rTitle.trim() || !rCost}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>"
+  },
+  {
+   "id": "CONTROL-1354EE23D1C0",
+   "desc": "Button at line 255",
+   "then": "              {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}\n            </select>\n            <Button onClick={() => onCreateReward(rCur, rTitle, rEmoji, Number(rCost))} loading={busy === 'new-reward'} disabled={!rCur || !rTitle.trim() || !rCost}><Plus className=\"mr-1 h-4 w-4\" /> Add</Button>\n          </div>\n        </section>\n      )}"
+  }
+ ]
+}

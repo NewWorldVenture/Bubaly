@@ -1,0 +1,32 @@
+{
+ "CONTROL-D1230093440D": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:162-164 `<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('notes.searchNotes')} className=\"w-28 …\" />` (still no aria-label, no <label>); the other half is fixed at :191-195 `{filtered.length === 0 && data.length > 0 ? ( <EmptyState icon={Search} title={t('notes.noMatchingNotes')} description={t('notes.noMatchingNotesHint')} />`",
+  "test_case": "CONTROL-D1230093440D a search that matches nothing says no notes match, not that the family has no notes yet (tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts:232)",
+  "reason": "The empty-state half is fixed for both the search and the Pinned tab, and the named case drives the real input and would fail on the old code (it asserts 'No matching notes' is shown and 'No notes yet' is not). The second recorded defect remains: the search input still has only a placeholder and no accessible label (commit a6630a86f did not touch the input), and the test still finds the box by its placeholder, so nothing would catch a label either way."
+ },
+ "CONTROL-62FBA64947CE": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:464 `const res = await saveNoteAction(note?.id ?? null, { title, body: body ?? '', ...(base ? { base } : {}) });` (selectedColor never sent); :410-412 `// Local only, and it stays local: there is no `notes.color` column`; :326 `const color = noteColor((note as Record<string, unknown>).color as string);` reads undefined on every note; supabase/migrations/0002_tables.sql:357-367 `create table if not exists public.notes (` has no color column and no later migration adds one",
+  "test_case": "CONTROL-62FBA64947CE the colour swatches are named, and the one picked is the one marked as pressed (tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts:712)",
+  "reason": "Nothing changed for this control: the picked colour is still local state only, never sent to saveNoteAction and never shown on a card, exactly as the source comment says (a family picks yellow, saves, and gets grey). The test asserts only the swatch names, aria-pressed and the picker strip's own tint, so it passes with the defect in place; the source documents it as an open gap awaiting a migration, not as an intended design."
+ },
+ "CONTROL-035C6C54934B": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notes-module.tsx:520 `{aiLoading ? 'Thinking…' : 'AI Assist'}` and :428 `if (!content) return toastError('Write something first, then let AI help.');` are still English literals; the other half is fixed at :439-440 `const json = (await res.json().catch(() => ({}))) as { insights?: NotesInsights; error?: string }; if (!res.ok || !json.insights) throw new Error(json.error || t('notesModule.aiAssistFailed'));`",
+  "test_case": "CONTROL-035C6C54934B AI Assist says it failed, in plain words, when the route answers with something that is not JSON (tests/the-notes-board-lets-a-family-write-find-pin-copy-and-delete-shared-notes.test.ts:825)",
+  "reason": "The non-JSON half is fixed and the named case would fail on the old code (a json() that throws SyntaxError now toasts exactly 'AI assist failed'; before, describeDbError returned the parser's message). The hard-coded-English half remains: both button labels and the 'Write something first…' toast are still literals (only the failure toast moved to t('notesModule.aiAssistFailed')), and the tests pin the English label via /AI Assist/ and check the empty-text toast only by count."
+ },
+ "CONTROL-C5A7319107A0": {
+  "verdict": "not_fixed",
+  "code": "components/modules/notifications-module.tsx:51 `if (!res.ok) { toastError(json.error ?? 'Could not scan.'); return; }` and :55-57 `else success(json.created > 0 ? `Added ${json.created} new notification${json.created === 1 ? '' : 's'}.` : \"You're all caught up — nothing new.\");`",
+  "test_case": "\"Scan for updates\" posts to the generator, shows its pending state, reports what it added and re-reads the list (tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts:97)",
+  "reason": "Nothing changed: the two success toasts and the 'Could not scan.' fallback are still English literals built in the component (with an English-only plural), while the neighbouring toasts already go through t(). The test asserts the literal 'Added 2 new notifications.', so it pins the untranslated text rather than catching it."
+ },
+ "CONTROL-421B30E9C497": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/outcomes-launcher.tsx:57-59 `const [launches, setLaunches] = useState<Partial<Record<OutcomeId, LaunchState>>>({}); const launchForSelected = launches[selectedId] ?? null; const setLaunch = (next: LaunchState) => setLaunches((all) => ({ ...all, [next.outcomeId]: next }));` and :147-148 `loading={launchForSelected?.status === 'filing'} disabled={launchForSelected?.status === 'filing'}`",
+  "test_case": "a launch still filing for one outcome keeps its pending button when another outcome's launch answers first (tests/the-outcomes-launcher-picks-a-goal-shows-its-steps-and-hands-it-to-bubaly.test.ts:254)",
+  "reason": "Launch state is now one entry per outcome, written with a functional update, so all three setLaunch calls (filing, failed, filed) leave the other outcomes' entries alone; submitAIRequest catches its own errors, so no path leaves the shared state behind. The named case renders the real launcher and the real request client with only fetch replaced, files two outcomes, answers the first and asserts the second's button is still disabled and loading and that the first's run link survives: on the old single `launch` state that assertion fails (the button came back enabled). The single-launch case 'CONTROL-421B30E9C497 Have Bubaly do it files…' (:152) still covers the control itself; note the case that proves the fix does not carry the row id in its title."
+ }
+}

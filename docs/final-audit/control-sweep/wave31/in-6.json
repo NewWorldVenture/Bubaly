@@ -1,0 +1,10 @@
+{
+ "file": "components/admin/send-campaign-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-BA0CF6BDB68D",
+   "desc": "button at line 47",
+   "then": "\n  return (\n    <button\n      onClick={onSend}\n      disabled={busy || disabled}\n      className=\"inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 disabled:opacity-60\""
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "component": "components/admin/strategy-metric-tiles.tsx",
+  "test": "tests/the-strategy-tiles-offer-a-retry-that-reloads-the-admin-report-when-a-read-fails.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-18452224D121",
+    "it": "CONTROL-18452224D121 the rework tile whose read failed offers a Try again link, and following it reloads the report and shows the number",
+    "note": "One of four it.each cases (rework, compression, conversion, referrals; source title uses %s). The control is the plain <a href=\"/admin/reports\"> at line 106, unchanged since 2026-09-12. The test renders the REAL /admin/reports page with the real tiles and the real loadStrategyMetrics over an in-memory service client; fails one ledger; asserts the tile says Unavailable with its reason, exactly one link named 'Try again' inside that tile with href /admin/reports, no onClick/target/download; then follows the link (the route file exists, is force-dynamic, and is rendered again), asserts the failed table was read again and the tile now shows its number with no link. Further its cover: retry while still failing, a failed membership read, four failures giving four links, no link on sparse or healthy tiles, and the link's name in all 7 catalogues. Mutation-checked: a wrong href fails 14 cases, showing the link on a sparse tile fails 1, dropping force-dynamic fails all 16. No defect found: the service worker is network-first for navigations and the page takes no search params, so the link loses nothing."
+   }
+  ]
+ }
+]

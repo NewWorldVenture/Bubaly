@@ -1,0 +1,10 @@
+{
+ "file": "components/family/capped-list.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0A180267A4EA",
+   "desc": "button at line 32",
+   "then": "  if (overflow <= 0) return null;\n  return (\n    <button\n      type=\"button\"\n      onClick={onToggle}\n      className={cn("
+  }
+ ]
+}

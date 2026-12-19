@@ -1,0 +1,110 @@
+{
+ "file": "components/dashboard/ai-home-dashboard.tsx",
+ "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+ "tests_passed": 14,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2C356F2B2F90",
+   "status": "covered",
+   "it": "the Try again link in each calendar notice reloads the Home page",
+   "note": "calendar_events reads faulted: three role=status notices (today, upcoming, conflicts), each carrying its own Try again link to /dashboard; control case shows none when the calendar is read."
+  },
+  {
+   "id": "CONTROL-CCDE57DEA7F0",
+   "status": "covered",
+   "it": "the Ask AI pill in the greeting header opens the assistant",
+   "note": "Located by its name 'Ask AI'; href /dashboard/assistant; route exists; greeting uses the first name only."
+  },
+  {
+   "id": "CONTROL-C38AEA8AC9F1",
+   "status": "covered",
+   "it": "the relationship reminder opens the relationship page when a date is inside its reminder window, and is absent otherwise",
+   "note": "Absent with no date; with an anniversary 3 days out it is named 'Wedding anniversary in 3 days ... 10th anniversary \u00b7 tap for gift ideas' and opens /dashboard/relationship. Fallback copy 'Plan something special' and formatCountdown/milestoneLabel are hard-coded English."
+  },
+  {
+   "id": "CONTROL-A6569DD83125",
+   "status": "covered",
+   "it": "the Family Autopilot summary opens the autopilot page and counts what Bubaly handled",
+   "note": "Absent with no cards; with two handled cards opens /dashboard/autopilot and shows 2 handled. The word 'handled' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-E0E852ECD799",
+   "status": "covered",
+   "it": "the Front Desk tile opens the front desk with the unread call count, and a guest is not offered it",
+   "note": "Opens /dashboard/front-desk with '2 new calls'; withheld from a guest. Subtitles ('N new calls', 'All calls handled') are hard-coded English."
+  },
+  {
+   "id": "CONTROL-176B99C68FD0",
+   "status": "covered",
+   "it": "the Inbox tile opens the inbox with the unread message count, and a guest is not offered it",
+   "note": "Opens /dashboard/inbox with '1 unread'; withheld from a guest. Subtitles ('N unread', 'No new messages') are hard-coded English."
+  },
+  {
+   "id": "CONTROL-5ABA3961DB3E",
+   "status": "covered",
+   "it": "the Concierge tile opens the concierge and names the newest active plan",
+   "note": "Opens /dashboard/concierge and names the newest plan; still offered to a guest. Fallback 'Plan something fun' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-C1B3AB19266E",
+   "status": "covered",
+   "it": "the Today section View all link opens the calendar",
+   "note": "Located by name 'View all'; href /dashboard/calendar; route exists."
+  },
+  {
+   "id": "CONTROL-14A8B30FDC3A",
+   "status": "defect",
+   "it": "each item on today's schedule opens the page that owns it: an event the calendar, a reminder the reminders",
+   "note": "Links are right (event -> /dashboard/calendar, reminder -> /dashboard/reminders) and the event time is in the family zone, but a reminder's time is printed with the en-US fmtTime in the SERVER's zone: a 6:30 PM New York reminder reads 10:30 PM on a UTC host."
+  },
+  {
+   "id": "CONTROL-3C76776D1A83",
+   "status": "covered",
+   "it": "each task owed by today opens the page it lives on and says why it is listed",
+   "note": "Overdue todo -> /dashboard/todos listed first, chore due today -> /dashboard/chores with its chore title."
+  },
+  {
+   "id": "CONTROL-8B4CDEEF30FC",
+   "status": "covered",
+   "it": "the Coming Up Calendar link opens the calendar, and the section is absent with nothing coming up",
+   "note": "Absent with nothing upcoming; with an event Friday the 'Calendar' link opens /dashboard/calendar."
+  },
+  {
+   "id": "CONTROL-0394C1888999",
+   "status": "defect",
+   "it": "each coming-up item opens its own page: an event the calendar, a reminder the reminders",
+   "note": "Event -> /dashboard/calendar, reminder -> /dashboard/reminders, in time order; but a reminder's date/time uses toLocaleDateString with no timeZone, so a Thu Sep 10 9:15 PM New York reminder reads 'Sep 11, 1:15 AM' on a UTC host."
+  },
+  {
+   "id": "CONTROL-6F905089AE8D",
+   "status": "covered",
+   "it": "the Ask your AI Chief of Staff card at the foot of the page opens the assistant",
+   "note": "Last link on the page, named 'Ask your AI Chief of Staff ...', href /dashboard/assistant, distinct from the header pill."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A reminder on Today's schedule shows its time in the server's timezone (and always en-US), not the family's",
+   "evidence": "ai-home-dashboard.tsx Today schedule renders `fmtTime(item.at)` for a reminder; fmtTime is the en-US binding with no zone. Family America/New_York, reminder 2026-09-09T22:30Z rendered 'Call grandma10:30 PM' under TZ=UTC (should be 6:30 PM). Events beside it use calendarTime with timeZone: tz."
+  },
+  {
+   "summary": "A reminder in Coming Up shows its date and time in the server's timezone, not the family's",
+   "evidence": "Coming Up renders `new Date(item.at).toLocaleDateString(locale.code, {...})` with no timeZone. Reminder 2026-09-11T01:15Z for a New York family rendered 'Sep 11, 1:15 AM' under TZ=UTC (should be Sep 10, 9:15 PM). Events use calendarDateTime with timeZone: tz."
+  },
+  {
+   "summary": "Hard-coded English on Home cards (minor, not fixed)",
+   "evidence": "'handled', 'N new call(s)', 'All calls handled', 'N unread', 'No new messages', 'Plan something fun', 'Plan something special', and formatCountdown/milestoneLabel phrases are not translated."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A reminder on Today's schedule shows its time in the server's timezone (and always en-US), not the family's",
+   "commit": "bfab7750ce7efa32addf573ce6fd2782b8223d72"
+  },
+  {
+   "summary": "A reminder in Coming Up shows its date and time in the server's timezone, not the family's",
+   "commit": "bfab7750ce7efa32addf573ce6fd2782b8223d72"
+  }
+ ]
+}

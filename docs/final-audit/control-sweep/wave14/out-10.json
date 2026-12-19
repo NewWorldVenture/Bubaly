@@ -1,0 +1,86 @@
+{
+ "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+ "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DEDE7C083B45",
+   "status": "defect",
+   "it": "CONTROL-DEDE7C083B45 the form posts its fields to the save action and says the engine was updated",
+   "note": "Form action posts provider/model/openaiKey and toasts success (covered). Defect: onSubmit has no try/catch, so a save that cannot reach the server rejects out of the form action (React rethrows it to the route error boundary) and leaves Saving stuck with no message."
+  },
+  {
+   "id": "CONTROL-44881791372C",
+   "status": "unmapped",
+   "it": "",
+   "note": "The orphan <label> with no control is now a <p> heading (line 42); no label control remains. Its text is asserted in the form test."
+  },
+  {
+   "id": "CONTROL-9505362F4861",
+   "status": "covered",
+   "it": "CONTROL-9505362F4861 the hidden provider field always sends openai",
+   "note": "Located as the only hidden input, name=provider value=openai, and the posted FormData carries provider=openai."
+  },
+  {
+   "id": "CONTROL-638E2B2ABA85",
+   "status": "covered",
+   "it": "CONTROL-638E2B2ABA85 CONTROL-3B535A442522 the Model select is labelled, offers every OpenAI model and saves the one picked",
+   "note": "Label text 'Model' wraps exactly one select named model; fallback to first model also covered."
+  },
+  {
+   "id": "CONTROL-3B535A442522",
+   "status": "covered",
+   "it": "CONTROL-638E2B2ABA85 CONTROL-3B535A442522 the Model select is labelled, offers every OpenAI model and saves the one picked",
+   "note": "Changed from stored gpt-4o-mini to gpt-4.1; screen shows gpt-4.1 and the save action receives model=gpt-4.1."
+  },
+  {
+   "id": "CONTROL-05CBE94E0CB9",
+   "status": "covered",
+   "it": "CONTROL-05CBE94E0CB9 CONTROL-9F7E7B297626 the API key field is a labelled password input whose typed key is saved",
+   "note": "Label 'OpenAI API key (sk-\u2026)' wraps exactly one input named openaiKey."
+  },
+  {
+   "id": "CONTROL-9F7E7B297626",
+   "status": "covered",
+   "it": "CONTROL-05CBE94E0CB9 CONTROL-9F7E7B297626 the API key field is a labelled password input whose typed key is saved",
+   "note": "type=password, autoComplete=off, placeholder by key state; typed sk-live-new-key-123 reaches the save action. No-key placeholder covered in a second it."
+  },
+  {
+   "id": "CONTROL-8CBE65AB9D27",
+   "status": "covered",
+   "it": "CONTROL-8CBE65AB9D27 the Save AI engine button submits the form, shows Saving while it runs and shows a refused save",
+   "note": "type=submit inside the form; Saving\u2026 and disabled while in flight; refused save shows the action's error toast and re-enables. Thrown save is recorded under the form defect."
+  },
+  {
+   "id": "CONTROL-CC8DBFDA845B",
+   "status": "defect",
+   "it": "CONTROL-CC8DBFDA845B the Test connection button runs the test, shows Testing while it runs and then the reply",
+   "note": "Covered: Testing\u2026 disabled while running, success reply, failure message/code/detail, thrown-action fallback. Defect: a Connection OK result stays on screen after a new key or model is saved, though it described the previous config."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A save that cannot reach the server (network failure, new deploy) is not caught: the Save button stays on 'Saving\u2026' disabled, no error is shown, and the rejection escapes the form action.",
+   "evidence": "ai-engine-form.tsx onSubmit: setSaving(true); const res = await saveAIConfigAction(formData); setSaving(false); with no try/catch/finally."
+  },
+  {
+   "summary": "After saving a new model or API key, the previous Test connection result ('Connection OK ... Your AI features are live.') stays on screen, vouching for a config that is no longer the saved one.",
+   "evidence": "onSubmit never clears testResult; testResult is only reset inside onTest."
+  },
+  {
+   "summary": "Hard-coded English in the form: 'Save AI engine', 'Saving\u2026', 'Test connection', 'Testing\u2026', ' (from environment)', 'Status:', 'replied', 'in', '(set)' placeholder, 'Could not save' fallback and the thrown-test message.",
+   "evidence": "ai-engine-form.tsx lines 24, 33, 66, 71, 78, 83, 94-95, 103."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A save that cannot reach the server now shows 'Could not save AI settings.' and re-enables Save instead of staying on 'Saving\u2026' and throwing out of the form action.",
+   "commit": "85c8cb603e0477eb544120c4e055a19da2af6f5d"
+  },
+  {
+   "summary": "A successful save clears the earlier Test connection result, which described the previous model/key.",
+   "commit": "85c8cb603e0477eb544120c4e055a19da2af6f5d"
+  }
+ ]
+}

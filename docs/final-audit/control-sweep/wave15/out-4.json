@@ -1,0 +1,20 @@
+{
+  "file": "components/auth/login-form.tsx",
+  "test": "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts",
+  "tests_passed": 10,
+  "zones_ok": true,
+  "controls": [
+    {"id": "CONTROL-B6E76255EF1A", "status": "covered", "it": "CONTROL-B6E76255EF1A the phone sign-in form texts a code, signs in to the redirect it was given, and its Back returns to the email form with focus on the phone button", "note": "Real PhoneAuth driven: number typed, code sent (+14155550134), OTP entered, router pushed to the ?redirect= passed as next; Back restores the email form and refocuses the phone button."},
+    {"id": "CONTROL-B97CA9E526C4", "status": "covered", "it": "CONTROL-B97CA9E526C4 the Continue with phone button swaps the email form for the phone sign-in form", "note": "type=button, enabled after mount; click replaces the email form with the phone form."},
+    {"id": "CONTROL-3E520715382D", "status": "covered", "it": "CONTROL-3E520715382D the email form signs in, then goes to the landing path the server resolves", "note": "Also covered by the blank-submit validation it and the failure-toast it."},
+    {"id": "CONTROL-851D916CBB9F", "status": "covered", "it": "CONTROL-851D916CBB9F the Email field is labelled, named email, and its typed address is trimmed and lower-cased before sign-in", "note": "Located by its label; name=email, type=email; non-default mixed-case padded address arrives trimmed and lower-cased."},
+    {"id": "CONTROL-6A7EE432009B", "status": "covered", "it": "CONTROL-6A7EE432009B the Password field is labelled, a masked current-password field, and its value is sent as typed", "note": "Located by its label; name=password, type=password; value passed through untrimmed."},
+    {"id": "CONTROL-B64B856F5CCA", "status": "covered", "it": "CONTROL-B64B856F5CCA the Sign in button submits the form and shows a pending, locked form until the attempt ends", "note": "type=submit; loading + fieldset disabled while pending; duplicate submit ignored; re-enabled with error toast on failure."},
+    {"id": "CONTROL-4D7C78AB02FD", "status": "covered", "it": "CONTROL-4D7C78AB02FD the Create an account link goes to sign-up carrying the redirect, and following it drops a pending sign-in", "note": "Now a plain <a> (was next/link); href /signup?redirect=...; click retires the pending password attempt (no navigation afterwards)."},
+    {"id": "CONTROL-6D6651CE3FBC", "status": "covered", "it": "CONTROL-6D6651CE3FBC the Use your username & PIN link goes to the kid login, and following it drops a pending sign-in", "note": "Now a plain <a>; href /kid-login; click retires the pending password attempt."}
+  ],
+  "defects": [
+    {"summary": "Email/password field validation errors are English in every locale (minor i18n, not fixed this wave).", "evidence": "login-form.tsx onSubmit sets errors from fieldErrors(signInSchema) whose messages are hard-coded in lib/validation.ts ('Enter a valid email address', 'Enter your password'); Field only localizes the five dbError sentences via localizeDbErrorText, so a de-DE reader sees English under the fields."}
+  ],
+  "fixed": []
+}

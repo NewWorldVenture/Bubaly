@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/health-visits-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5E60B618DC16",
+    "file": "components/modules/health-visits-module.tsx",
+    "control": "button at line 147",
+    "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+    "defect": "Driven: asks (native window.confirm, translated), decline leaves the row, yes deletes only that row, refused/no-row deletes show the error. DEFECT: after a successful delete the visit stays on screen (no refresh; health_visits is not a realtime table)."
+   },
+   {
+    "id": "CONTROL-7570C3E085B5",
+    "file": "components/modules/health-visits-module.tsx",
+    "control": "form at line 158",
+    "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+    "defect": "Driven through the form onSubmit: preventDefault called, row inserted with family_id/created_by, toast, dialog closed; failure and blank-title paths in neighbouring its. DEFECT: the saved/edited visit does not appear on screen after the write."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/home-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-54A6F5405B00",
+    "file": "components/modules/home-module.tsx",
+    "control": "Input at line 623",
+    "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+    "defect": "The it locates the field by its label, asserts name=due_at/type=datetime-local and that a blank one saves null. A typed value is NOT asserted: the handler converts it with new Date(...) on the browser clock instead of the family zone (see defects[0])."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/homework-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8F2B24D00838",
+    "file": "components/modules/homework-module.tsx",
+    "control": "Button at line 142",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Opens the blank Add form (first student preselected) - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+   },
+   {
+    "id": "CONTROL-B4E6A760E1D3",
+    "file": "components/modules/homework-module.tsx",
+    "control": "Button at line 178",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Opens the Add form from the empty board - driven and asserted. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+   },
+   {
+    "id": "CONTROL-1A0867FE1828",
+    "file": "components/modules/homework-module.tsx",
+    "control": "button at line 198",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Each step of the cycle is written correctly (also: in progress to done with a stamp, done/submitted back to assigned, database error, zero-row write). Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); a second tap therefore re-sent the same step. Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+   },
+   {
+    "id": "CONTROL-1BE83D010DAE",
+    "file": "components/modules/homework-module.tsx",
+    "control": "button at line 218",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Opens the form with that row's values, due time on the family clock; two different rows checked. Defect: offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+   },
+   {
+    "id": "CONTROL-AF8B59C674A7",
+    "file": "components/modules/homework-module.tsx",
+    "control": "button at line 219",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Asks with confirm.deleteNamed + confirm.cannotBeUndone, deletes on yes, nothing on no, error and zero-row paths toasted. Defect: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit). Also offered to a guest, whose insert/update/delete the database refuses with 42501 (trigger trg_homework_assignments_not_a_guests, migration 0481); fixed in the second commit"
+   },
+   {
+    "id": "CONTROL-520E367D10A7",
+    "file": "components/modules/homework-module.tsx",
+    "control": "form at line 233",
+    "test": "tests/the-homework-board-tracks-each-students-assignments-by-due-date-and-status.test.ts",
+    "defect": "Insert and update paths, blank title, database error and zero-row edit are driven. Defects: the screen does not show the write until a reload: homework_assignments is not in the realtime publication and the handler never re-reads (fixed in the second commit); and saving an edit to finished homework overwrote completed_at with now (fixed in the second commit)."
+   }
+  ]
+ }
+]

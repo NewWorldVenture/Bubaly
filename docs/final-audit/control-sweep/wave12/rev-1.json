@@ -1,0 +1,124 @@
+[
+ {
+  "component": "components/memories/create-memory.tsx",
+  "test": "tests/create-memory-saves-a-family-moment-as-captioned-photos-and-can-undo-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C9721FB9BB76",
+    "it": "CONTROL-C9721FB9BB76 View memories goes to the Memories timeline and refreshes it",
+    "note": "Now line 244; asserts router.push('/dashboard/memories') and one router.refresh()."
+   },
+   {
+    "id": "CONTROL-1CC03DF8735E",
+    "it": "CONTROL-1CC03DF8735E Create another clears the photos, title and note and returns to an empty form, keeping the saved memory",
+    "note": "Now line 247; also resets failed picks."
+   },
+   {
+    "id": "CONTROL-77B5C1EC14E4",
+    "it": "CONTROL-77B5C1EC14E4 the back arrow is a named link back to the Memories timeline",
+    "note": "Now line 273; aria-label 'Back to memories', href /dashboard/memories."
+   },
+   {
+    "id": "CONTROL-D36D48428B9E",
+    "it": "CONTROL-D36D48428B9E the Remove photo button drops exactly that photo",
+    "note": "Now line 288; removes the first of two and revokes its preview URL."
+   },
+   {
+    "id": "CONTROL-B8446FC74F81",
+    "it": "CONTROL-B8446FC74F81 the Take photo tile opens the camera",
+    "note": "Now line 298."
+   },
+   {
+    "id": "CONTROL-D9495AA5FE51",
+    "it": "CONTROL-D9495AA5FE51 the Upload tile opens the hidden image file picker",
+    "note": "Now line 306; asserts the hidden input's click() is called via its ref."
+   },
+   {
+    "id": "CONTROL-B7C368AE4148",
+    "it": "CONTROL-B7C368AE4148 the file picker adds the chosen images as thumbnails, refuses non-images, and clears itself",
+    "note": "Now line 314."
+   },
+   {
+    "id": "CONTROL-4765A511020A",
+    "it": "CONTROL-4765A511020A the camera adds each captured shot as a photo and its close button dismisses it",
+    "note": "Now line 319; CameraCapture is a browser-device boundary, stubbed with its onCapture/onClose props driven."
+   },
+   {
+    "id": "CONTROL-29CBBD9AA8D9",
+    "it": "CONTROL-29CBBD9AA8D9 the Title field is labelled, capped at 120, and becomes the saved caption",
+    "note": "Now line 325; no form and no name attribute (saved via onClick), located by its Field label; trimmed value saved as caption and shown on the done screen."
+   },
+   {
+    "id": "CONTROL-73C7CCCCB8F6",
+    "it": "CONTROL-73C7CCCCB8F6 the Note field is labelled, capped at 1000, and is folded into the caption after the title",
+    "note": "Now line 328; no name attribute, located by its Field label."
+   },
+   {
+    "id": "CONTROL-552FAEB0F96B",
+    "it": "CONTROL-552FAEB0F96B Save memory waits for a title and a photo, shows its progress while saving, then saves each photo as a favorite and shows the confirmation",
+    "note": "Now line 332; not in a form (type=button, onClick). Disabled/pending/success asserted; refused insert covered by 'CONTROL-552FAEB0F96B a refused save stays on the form with the error and the picks kept'."
+   }
+  ]
+ },
+ {
+  "component": "components/settings/privacy-center.tsx",
+  "test": "tests/the-privacy-center-exports-family-data-shows-the-trust-ledger-and-signs-this-device-out.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-59E0E8D31B40",
+    "it": "CONTROL-5CCF0C0ABA0B CONTROL-59E0E8D31B40 the export error Try again button re-runs the export and clears the error",
+    "note": "RetryNotice's own button (now line 50): type=button, named 'Try again' inside the role=alert; clicking re-runs onRetry. Also driven for each of the three read retries."
+   },
+   {
+    "id": "CONTROL-5CCF0C0ABA0B",
+    "it": "CONTROL-5CCF0C0ABA0B CONTROL-59E0E8D31B40 the export error Try again button re-runs the export and clears the error",
+    "note": "Now line 193. A 429 shows the rate-limit notice; its retry fetches again, saves the file, toasts, and the notice is gone."
+   },
+   {
+    "id": "CONTROL-1B15E4F8EE3F",
+    "it": "CONTROL-1B15E4F8EE3F the Download export button fetches the export, saves the file under the server name, and shows the new ledger row",
+    "note": "Now line 196. Asserts fetch URL/init, pending text + disabled while building, anchor download name from Content-Disposition, revoke, success toast, and the re-read ledger list on screen. Failure paths (named sections, step-up redirect) in the sibling it."
+   },
+   {
+    "id": "CONTROL-869EF89327F8",
+    "it": "CONTROL-869EF89327F8 the recent exports Try again button re-reads the ledger and shows the exports",
+    "note": "Now line 208. Ledger read fault shows the alert; retry re-reads and the list shows only this family's export by Ada."
+   },
+   {
+    "id": "CONTROL-FB599FE3D566",
+    "it": "CONTROL-FB599FE3D566 the access log Try again button re-reads the last 50 ledger rows for this family only",
+    "note": "Now line 240. Asserts the query (family_id eq, order desc, limit 50) and the rendered row (decision, domain/capability, Bubaly actor, reason); other family's row absent."
+   },
+   {
+    "id": "CONTROL-104116995759",
+    "it": "CONTROL-104116995759 the session Try again button re-reads this device and shows its sign-in and assurance",
+    "note": "Now line 275. getUser error shows the alert; retry shows This device, email, last sign-in in the family zone, and the aal2 label."
+   },
+   {
+    "id": "CONTROL-9C03DD87349B",
+    "it": "CONTROL-9C03DD87349B CONTROL-A310BF3000AF the Sign out of this device button submits the sign-out form and sends the device to the login page",
+    "note": "The form moved into components/auth/sign-out-form.tsx (rendered at line 286 via SignOutForm). Asserts action=/auth/signout, method=post, the route exists, and submit signs the browser session out and replaces to /login."
+   },
+   {
+    "id": "CONTROL-A310BF3000AF",
+    "it": "CONTROL-9C03DD87349B CONTROL-A310BF3000AF the Sign out of this device button submits the sign-out form and sends the device to the login page",
+    "note": "Now line 287. type=submit, inside the sign-out form; after submit it is disabled/loading."
+   },
+   {
+    "id": "CONTROL-71E52CF34E0D",
+    "it": "CONTROL-71E52CF34E0D the Request deletion link goes to the feedback board",
+    "note": "Now line 301. href=/feedback; app/(app)/feedback/page.tsx exists."
+   },
+   {
+    "id": "CONTROL-57F6A97BF644",
+    "it": "CONTROL-57F6A97BF644 the Close the account instead link goes to Billing",
+    "note": "Now line 304. href=/dashboard/billing; app/(app)/dashboard/billing/page.tsx exists."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/find-time-modal.tsx",
+  "test": null,
+  "controls": []
+ }
+]

@@ -1,0 +1,81 @@
+{
+ "file": "components/display/kitchen-timers.tsx",
+ "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-8B0D5F4BF0FC",
+   "status": "covered",
+   "it": "CONTROL-8B0D5F4BF0FC a preset button starts that named countdown at its own length and saves it on this device",
+   "note": "Rice preset clicked; screen shows Rice 18:00 then 16:59 after 61s; localStorage row has the preset's label, emoji, endsAt and totalSeconds. Preset labels come from lib/display/ambient.ts in hard-coded English (minor i18n, recorded)."
+  },
+  {
+   "id": "CONTROL-0C4287C37889",
+   "status": "defect",
+   "it": "CONTROL-0C4287C37889 the minutes form starts a custom timer without navigating, and refuses zero or more than a day",
+   "note": "onSubmit prevents default, starts 1440 min (24:00:00) and ignores 0 / 1441. Defect: for 0 or >1440 the Start button stays enabled and the submit silently does nothing, no feedback."
+  },
+  {
+   "id": "CONTROL-1D5D83C299FF",
+   "status": "covered",
+   "it": "CONTROL-1D5D83C299FF the minutes field keeps only digits and its value names the custom timer",
+   "note": "Located by aria-label 'Custom timer minutes' (controlled, no name attribute; handler reads state). Typing '4a2 ' keeps '42'; submit starts a '42 min' timer at 42:00. Placeholder 'Minutes\u2026' is hard-coded English (minor, recorded)."
+  },
+  {
+   "id": "CONTROL-D6B92FFECCCC",
+   "status": "covered",
+   "it": "CONTROL-D6B92FFECCCC Start is the form submit, disabled until minutes are typed, and starts the timer",
+   "note": "type=submit inside the form, disabled while empty, enabled after typing 7, starts '7 min' 7:00; field cleared afterwards."
+  },
+  {
+   "id": "CONTROL-3D87DBC72E41",
+   "status": "covered",
+   "it": "CONTROL-3D87DBC72E41 the close button leaves the picker without starting a timer",
+   "note": "Named 'Close' (a11y.close), type=button; click returns to the empty widget with nothing saved."
+  },
+  {
+   "id": "CONTROL-0FFB431F45AF",
+   "status": "covered",
+   "it": "CONTROL-0FFB431F45AF Start a timer, on an empty widget, opens the preset picker and the minutes form",
+   "note": "Only button on an empty widget; click shows the preset grid and minutes form, saves nothing."
+  },
+  {
+   "id": "CONTROL-84F4087BA812",
+   "status": "defect",
+   "it": "CONTROL-84F4087BA812 a finished timer chimes once, shows Done!, and its Dismiss button removes it from the screen and the device",
+   "note": "Named 'Dismiss Tea timer'; finished timer chimes once, shows Done!, dismiss removes it from screen and localStorage. Defect: on a RUNNING timer the same button cancels the countdown in one tap with no confirmation."
+  },
+  {
+   "id": "CONTROL-2A6102D89676",
+   "status": "covered",
+   "it": "CONTROL-2A6102D89676 Add timer, beside running timers, opens the picker and the new timer joins the list",
+   "note": "With Pasta running, Add timer opens the picker; Cookies joins: both on screen with 10:00/11:00 and both saved."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Dismissing a running kitchen timer cancels it in one tap with no confirmation",
+   "evidence": "components/display/kitchen-timers.tsx: <button onClick={() => dismiss(t.id)} ...> calls dismiss() directly for running and finished timers alike; the remaining countdown is lost with no way back on a touch kiosk."
+  },
+  {
+   "summary": "A custom timer of 0 or more than 1440 minutes: Start stays enabled and the submit silently does nothing",
+   "evidence": "components/display/kitchen-timers.tsx: Start is disabled={!customMin} only, while onSubmit starts only when m > 0 && m <= 24*60; typing 0 or 1441 then Start leaves the picker open with no timer and no message."
+  },
+  {
+   "summary": "Hard-coded English in the picker (minor, not fixed)",
+   "evidence": "placeholder=\"Minutes\u2026\" in components/display/kitchen-timers.tsx and the TIMER_PRESETS labels in lib/display/ambient.ts (which become the timer's name) are not translated."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Dismiss on a running kitchen timer now asks first (confirm.removeNamed + confirm.cannotBeUndone); a finished timer still dismisses in one tap",
+   "commit": "194ec906ac8def7b44df188d6aabf872de321eee"
+  },
+  {
+   "summary": "Start on the custom-minutes form is disabled for 0 or more than 1440 minutes, matching what the submit will actually start",
+   "commit": "194ec906ac8def7b44df188d6aabf872de321eee"
+  }
+ ],
+ "notes": "Fix commit also adds '@/components/ui/confirm' to the isolated set and mocks of tests/e2e/the-kitchen-display-text-is-readable-on-its-ambient-wash.spec.ts (that spec loads the real kitchen-timers); the Playwright spec itself was not run (no browsers installed). Test file now has 11 passing tests after the fix."
+}

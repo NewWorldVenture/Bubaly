@@ -1,0 +1,159 @@
+{
+ "file": "components/auto/licenses-client.tsx",
+ "test": "tests/the-licenses-page-keeps-each-drivers-license-with-its-renewal-date-and-lets-them-be-added-edited-and-deleted.test.ts",
+ "tests_passed": 20,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0DDE2C70CBF1",
+   "status": "covered",
+   "it": "CONTROL-0DDE2C70CBF1 the Add license button opens a blank Add license dialog, even after an edit was open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B9F21BEDE828",
+   "status": "covered",
+   "it": "CONTROL-B9F21BEDE828 with no licences yet the empty state says so and its own Add license button opens the Add license dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D8187D70068",
+   "status": "covered",
+   "it": "CONTROL-8D8187D70068 the Edit button on a licence opens the Edit license dialog filled with that licence",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D615E45D4C8B",
+   "status": "defect",
+   "it": "CONTROL-D615E45D4C8B the Delete button on a licence deletes that licence, and shows the reason when the delete is refused",
+   "note": "Deletes on one tap with no confirmation (siblings vehicles/rentals/insurance/registration ask first). The it asserts the action argument and the refusal line only."
+  },
+  {
+   "id": "CONTROL-297487CE2EB3",
+   "status": "covered",
+   "it": "CONTROL-297487CE2EB3 the dialog is titled for what it does, and closing it takes it off the screen without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-75E55CCC40EE",
+   "status": "defect",
+   "it": "CONTROL-75E55CCC40EE submitting the form saves a new licence once with everything typed and closes the dialog, and a refused save keeps it open and says why",
+   "note": "Save is posted correctly and a refusal keeps the dialog open, but the refusal line is rendered on the page BEHIND the dialog, not inside it; a refused delete also stays on screen when a dialog is then opened."
+  },
+  {
+   "id": "CONTROL-4DF5B9FDABC7",
+   "status": "covered",
+   "it": "CONTROL-4DF5B9FDABC7 an edit carries the id of the licence being edited so the save updates it, and a new licence carries none",
+   "note": "hidden id input, present only on an edit"
+  },
+  {
+   "id": "CONTROL-8BC2A7AAA16A",
+   "status": "covered",
+   "it": "CONTROL-8BC2A7AAA16A the Holder name box is required and sends the name typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CC0672346CF4",
+   "status": "covered",
+   "it": "CONTROL-CC0672346CF4 the Family member list offers no one or any family member and sends the member picked",
+   "note": "A member with no display name is offered as hard-coded English \"Member\" (recorded)."
+  },
+  {
+   "id": "CONTROL-A08547C85842",
+   "status": "covered",
+   "it": "CONTROL-A08547C85842 the License # box sends the number typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-519EEB14B54B",
+   "status": "covered",
+   "it": "CONTROL-519EEB14B54B the State box takes two letters and sends the state typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-77F662B8CC02",
+   "status": "covered",
+   "it": "CONTROL-77F662B8CC02 the Class box sends the class typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-96D74AAC0CC9",
+   "status": "covered",
+   "it": "CONTROL-96D74AAC0CC9 the Issued box is a date box and sends the date picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B873CE115697",
+   "status": "covered",
+   "it": "CONTROL-B873CE115697 the Expires box is a date box and sends the date picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-856CE0279577",
+   "status": "covered",
+   "it": "CONTROL-856CE0279577 the Endorsements box sends the endorsements typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0AC454B6C36F",
+   "status": "covered",
+   "it": "CONTROL-0AC454B6C36F the Restrictions box suggests corrective lenses and sends the restriction typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-89B10668537F",
+   "status": "covered",
+   "it": "CONTROL-89B10668537F the Notes box sends the note typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7B063518B5B5",
+   "status": "covered",
+   "it": "CONTROL-7B063518B5B5 the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-71DD0BD86B8D",
+   "status": "covered",
+   "it": "CONTROL-71DD0BD86B8D the Add or Save button is the form submit and is busy and disabled while the save is in flight",
+   "note": "type=submit, disabled+loading while in flight. Label is hard-coded English Save/Add (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Delete license acts on one tap with no confirmation",
+   "evidence": "components/auto/licenses-client.tsx:62 onClick={() => start(async () => { await run(() => deleteLicenseAction(l.id)); })} — no useConfirm; the action soft-deletes and scrubs license_number and notes (SCRUBBED_ON_DELETE in app/(app)/dashboard/auto/actions.ts)."
+  },
+  {
+   "summary": "A refused save is reported behind the open dialog, and a refused delete is carried into a dialog opened afterwards",
+   "evidence": "licenses-client.tsx:35 <ActionError> sits at page level only; the Modal (z-90, scrim) covers it. Sibling vehicles-client shows it inside the form and clears on open/close."
+  },
+  {
+   "summary": "The expiry badge shows no year",
+   "evidence": "licenses-client.tsx:58 Exp {fmtDate(l.expires_on)} uses the default pattern \"EEE, MMM d\": a licence expiring 2026-10-30 reads \"Exp Fri, Oct 30\", and one expiring in 2031 reads the same way."
+  },
+  {
+   "summary": "Hard-coded English on the screen (not fixed)",
+   "evidence": "Submit label 'Save'/'Add' (line 91), `Class ${l.license_class}` (52), \"Exp\" (58), option fallback 'Member' (75), and the renewal badge labels from lib/auto/renewals.ts renewalStatus (\"Renew in 18d\", \"Expired …\", \"No date\")."
+  },
+  {
+   "summary": "Edit and Delete on a card are bare <button>s with no type and no pending/disabled state (minor, not fixed)",
+   "evidence": "licenses-client.tsx:61-62; a second tap on Delete while the first is in flight sends a second delete."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Delete license now asks first through useConfirm, naming the holder (confirm.deleteNamed / confirm.cannotBeUndone)",
+   "commit": "8ed212991"
+  },
+  {
+   "summary": "A refused save is shown inside the dialog (once); opening or closing the dialog clears the message so a refused delete is not carried into it",
+   "commit": "8ed212991"
+  },
+  {
+   "summary": "The expiry badge shows the year (Exp Oct 30, 2026)",
+   "commit": "8ed212991"
+  }
+ ],
+ "tests_passed_after_fix": 23
+}

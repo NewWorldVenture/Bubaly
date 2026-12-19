@@ -1,0 +1,8 @@
+{"file":"components/app/sidebar-account.tsx","test":"tests/the-sidebar-account-card-shows-who-is-signed-in-links-to-their-profile-and-switches-dark-and-light-theme.test.ts","tests_passed":5,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-A4B5DE1098C8","status":"covered","it":"CONTROL-A4B5DE1098C8 the View Profile link is one named link to the profile page under the signed-in member","note":"Sole <a>, accessible name 'View Profile', href /dashboard/profile (route exists), no nested button; also checked for super admin."},
+{"id":"CONTROL-A94ACC20854E","status":"covered","it":"CONTROL-A94ACC20854E the theme switch Light button stores and applies light, and the pressed state moves to Light","note":"Real ThemeSwitch+useTheme: Light click stores 'light', sets <html> class/colorScheme, aria-pressed moves; Dark direction covered by 'CONTROL-A94ACC20854E the theme switch Dark button stores and applies dark over a stored light choice'."}
+],
+"defects":[
+{"summary":"Hard-coded English in the account card (minor, i18n only): 'Super Administrator', 'Full Access', the 'You' name fallback, and tier labels from TIER_LABEL_BY_LEVEL ('Free Tier'/'Basic Tier'/'Plus Tier') bypass useTranslations.","evidence":"components/app/sidebar-account.tsx lines 18-21 and 44; lib/constants/plans.ts:66-68. Not fixed: pure hard-coded-English item, excluded from step 7."}
+]}

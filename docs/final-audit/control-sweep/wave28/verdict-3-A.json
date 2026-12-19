@@ -1,0 +1,5 @@
+{
+  "CONTROL-51B15E123BDF": {"verdict": "sound", "reason": "The real Screen's RefreshControl, the one attached to the ScrollView, has its onRefresh called; the test asserts the page's callback runs exactly once, refreshing/tint/colors are correct, and the body sits inside the pullable view, so removing or miswiring the control would fail it."},
+  "CONTROL-972904023FC3": {"verdict": "sound", "reason": "The real Button's Pressable is found by role and pressed through the component's own onPress; the test asserts the translated name, a single signOut call, disabled+busy with a spinner while pending, and re-enabled with no alert after, so a broken handler or missing loading wiring would fail it."},
+  "CONTROL-77CF45C5D937": {"verdict": "concern", "reason": "Close is tested only by calling onClose on the harness Modal stub, so the real close button, Escape and scrim are never pressed; the harness never runs effect cleanups and leaves refs null, so the test never checks that closing destroys the mounted Stripe card Elements, and its 'mounted' check accepts mount(null) instead of mounting into the dialog's own boxes."}
+}

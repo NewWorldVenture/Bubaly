@@ -1,0 +1,183 @@
+{
+ "file": "components/twin/decision-simulator.tsx",
+ "test": "tests/the-decision-simulator-tries-a-commitment-or-a-spend-against-the-household-before-anyone-commits.test.ts",
+ "tests_passed": 17,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-462385C3EF03",
+   "status": "covered",
+   "it": "CONTROL-462385C3EF03 the \"Add a commitment\" tab brings the commitment fields back and clears the last verdict",
+   "note": "Selected tab is shown by colour only (no aria-pressed); minor a11y, noted in defects."
+  },
+  {
+   "id": "CONTROL-56646AA116E5",
+   "status": "covered",
+   "it": "CONTROL-56646AA116E5 the \"A big spend\" tab swaps in the budget, amount and what-for fields and clears the last verdict",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0DFC23149914",
+   "status": "defect",
+   "it": "CONTROL-0DFC23149914 CONTROL-48F56C99EFD6 the Who select lists every member and sends the one picked, by id and by name",
+   "note": "Label works as the select's name, but \"Who\" is hard-coded English (not in the catalogues)."
+  },
+  {
+   "id": "CONTROL-48F56C99EFD6",
+   "status": "covered",
+   "it": "CONTROL-0DFC23149914 CONTROL-48F56C99EFD6 the Who select lists every member and sends the one picked, by id and by name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A08976A42CAC",
+   "status": "covered",
+   "it": "CONTROL-A08976A42CAC CONTROL-763F4FD03376 the What input takes the commitment title and sends it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-763F4FD03376",
+   "status": "covered",
+   "it": "CONTROL-A08976A42CAC CONTROL-763F4FD03376 the What input takes the commitment title and sends it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-710A30BBE747",
+   "status": "defect",
+   "it": "CONTROL-710A30BBE747 CONTROL-543FD6C1B692 the Day input is a date picker whose day moves the start that is sent",
+   "note": "Label works as the input's name, but \"Day\" is hard-coded English."
+  },
+  {
+   "id": "CONTROL-543FD6C1B692",
+   "status": "defect",
+   "it": "CONTROL-710A30BBE747 CONTROL-543FD6C1B692 the Day input is a date picker whose day moves the start that is sent",
+   "note": "Day and time are resolved in the DEVICE zone (new Date(`${day}T${time}:00`)), not the family zone the server simulates in. The it asserts only the zone-free part (a 3-day move)."
+  },
+  {
+   "id": "CONTROL-DFAF64A3AA0C",
+   "status": "covered",
+   "it": "CONTROL-DFAF64A3AA0C CONTROL-078624866AA7 the Start input is a time picker, 16:00 at first, whose time moves the start that is sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-078624866AA7",
+   "status": "defect",
+   "it": "CONTROL-DFAF64A3AA0C CONTROL-078624866AA7 the Start input is a time picker, 16:00 at first, whose time moves the start that is sent",
+   "note": "Same device-zone reading as Day; and clearing the time then pressing Simulate throws RangeError (Invalid Date.toISOString) in the click handler, so nothing happens and nothing is said."
+  },
+  {
+   "id": "CONTROL-8320489E80DB",
+   "status": "covered",
+   "it": "CONTROL-8320489E80DB CONTROL-FBC977B317B6 the Minutes input steps in quarter hours from 60 and sends the length as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FBC977B317B6",
+   "status": "covered",
+   "it": "CONTROL-8320489E80DB CONTROL-FBC977B317B6 the Minutes input steps in quarter hours from 60 and sends the length as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0A4003FAE05",
+   "status": "covered",
+   "it": "CONTROL-E0A4003FAE05 CONTROL-E872CBDAD26F the \"Repeat for (weeks)\" input runs from 1 to 52 and sends the number of weeks",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E872CBDAD26F",
+   "status": "covered",
+   "it": "CONTROL-E0A4003FAE05 CONTROL-E872CBDAD26F the \"Repeat for (weeks)\" input runs from 1 to 52 and sends the number of weeks",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D05430E5B5B",
+   "status": "covered",
+   "it": "CONTROL-8D05430E5B5B CONTROL-5FEC51E4EA53 the Budget select lists the family budgets and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5FEC51E4EA53",
+   "status": "covered",
+   "it": "CONTROL-8D05430E5B5B CONTROL-5FEC51E4EA53 the Budget select lists the family budgets and sends the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EA638819583A",
+   "status": "covered",
+   "it": "CONTROL-EA638819583A with no budgets yet, the Budget field is a text input and sends the category typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-596F8ABB3A39",
+   "status": "covered",
+   "it": "CONTROL-596F8ABB3A39 CONTROL-41FD7C2E3B41 the Amount input takes dollars and cents and sends them as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41FD7C2E3B41",
+   "status": "covered",
+   "it": "CONTROL-596F8ABB3A39 CONTROL-41FD7C2E3B41 the Amount input takes dollars and cents and sends them as a number",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1CDCF7C77751",
+   "status": "covered",
+   "it": "CONTROL-1CDCF7C77751 CONTROL-47FAFA20EA60 the \"What for (optional)\" input sends the purchase label",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-47FAFA20EA60",
+   "status": "covered",
+   "it": "CONTROL-1CDCF7C77751 CONTROL-47FAFA20EA60 the \"What for (optional)\" input sends the purchase label",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F0420618EDBB",
+   "status": "covered",
+   "it": "CONTROL-F0420618EDBB the Simulate button sends the whole commitment once, is busy while it runs, then shows the verdict and each impact",
+   "note": "Pending/disabled state, arguments, verdict and failure message are asserted (two further its carry the same id)."
+  },
+  {
+   "id": "CONTROL-485FE6B41299",
+   "status": "defect",
+   "it": "CONTROL-485FE6B41299 a commitment that clashes offers one link to the calendar, and a clear one offers none",
+   "note": "The link works for a clashing commitment, but it is also shown for an over-budget SPEND and for a run that failed to reach the server, where the calendar is no help."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The commitment start is read on the device clock, not the family clock",
+   "evidence": "decision-simulator.tsx run(): `new Date(`${day}T${time}:00`).toISOString()`. The server (simulateDecisionAction) reads the schedule and the week in ctx.active.family.timezone, so a parent whose device is in another zone simulates a different hour (16:00 typed in Tokyo for a New York family is 02:00 New York). The repo rule is lib/time/datetime-local.ts datetimeLocalToInstant(value, familyZone)."
+  },
+  {
+   "summary": "Clearing the Start time and pressing Simulate throws; nothing is shown",
+   "evidence": "With a day set and time \"\", `new Date(\"2026-12-21T:00\").toISOString()` throws RangeError outside the try/catch in run(), so the action is never called and no message appears."
+  },
+  {
+   "summary": "\"Open the calendar to rearrange\" is offered for spend conflicts and failed runs",
+   "evidence": "The link renders on `result.verdict === \"conflict\"` alone. An over-budget spend, a child told the budget is kept by parents, and the catch branch (\"Could not run the simulation\") all carry verdict conflict and so show a calendar link."
+  },
+  {
+   "summary": "Hard-coded English on the card (not fixed: text only)",
+   "evidence": "Labels \"Who\" and \"Day\", the verdict chips \"Clear\"/\"Tight\"/\"Conflict\", the fallback member name \"They\", and \"Could not run the simulation. Try again.\" are literals, not catalogue keys."
+  },
+  {
+   "summary": "The selected tab is conveyed by colour only (minor a11y, not fixed)",
+   "evidence": "The two tab buttons carry no aria-pressed / role=tab + aria-selected; only the bg-brand class changes."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The commitment day and time are now read on the family clock (datetimeLocalToInstant with useFamilyClock), not the device clock",
+   "commit": "970824929"
+  },
+  {
+   "summary": "A cleared Start time no longer throws in the click handler; it is sent as no start and the server asks for one",
+   "commit": "970824929"
+  },
+  {
+   "summary": "\"Open the calendar to rearrange\" now shows only for a commitment conflict the server answered, not for spend conflicts or failed runs",
+   "commit": "970824929"
+  }
+ ],
+ "tests_passed_after_fix": 21
+}

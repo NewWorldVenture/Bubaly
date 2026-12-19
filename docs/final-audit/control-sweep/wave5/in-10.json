@@ -1,0 +1,125 @@
+{
+ "file": "components/modules/pantry-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2607011E8E5E",
+   "desc": "ErrorState at line 98",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-9147F4CB5D7C",
+   "desc": "Button at line 105",
+   "then": "        title={t('pantry.pantryInventory')}\n        description=\"Track what's in your pantry, fridge, and freezer \u2014 never buy doubles or let food expire.\"\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"pantry\" iconOnly /><Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className=\"h-4 w-4\" /> {t('pantry.addItem')}</Button></div>}\n      />\n\n      {/* Stats */}"
+  },
+  {
+   "id": "CONTROL-CB0DCDDE19CD",
+   "desc": "Button at line 133",
+   "then": "              <Clock className=\"h-4 w-4 text-warning\" /> {t('pantry.useItSoon')}\n            </h2>\n            <Button size=\"sm\" variant=\"outline\" onClick={() => addToGrocery(expiring)}>\n              <ShoppingCart className=\"h-4 w-4\" /> {t('pantry.restockAll')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-CF5FC204A43B",
+   "desc": "button at line 147",
+   "then": "                    <Badge tone={TONE_CLASS[st.tone] as 'warning'}>{st.label}</Badge>\n                  </div>\n                  <button onClick={() => removeItem(item.id)} className=\"rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted hover:bg-elevated hover:text-success\" title={t('pantry.usedItUp')}>\n                    <PackageCheck className=\"h-4 w-4\" />\n                  </button>\n                </li>"
+  },
+  {
+   "id": "CONTROL-EA90FABB7A6E",
+   "desc": "Button at line 164",
+   "then": "              <AlertTriangle className=\"h-4 w-4 text-amber-400\" /> {t('pantry.runningLow')}\n            </h2>\n            <Button size=\"sm\" variant=\"outline\" onClick={() => addToGrocery(low)}>\n              <ShoppingCart className=\"h-4 w-4\" /> {t('pantry.addAllToGroceryList')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-D4EE3630E105",
+   "desc": "Button at line 182",
+   "then": "        <EmptyState icon={Boxes} title={t('pantry.yourPantryIsEmpty')}\n          description={t('pantryModule.addTheFoodAndHousehold')}\n          action={<Button onClick={() => setOpen(true)}><Plus className=\"h-4 w-4\" /> {t('pantry.addYourFirstItem')}</Button>} />\n      ) : (\n        groups.map(({ location, items: rows }) => (\n          <Card key={location}>"
+  },
+  {
+   "id": "CONTROL-4FA60B97BC72",
+   "desc": "button at line 211",
+   "then": "                    </div>\n                    <div className=\"flex items-center gap-1\">\n                      <button onClick={() => adjustQty(item, -1)} className=\"rounded-md p-1 text-muted hover:bg-elevated hover:text-fg\" aria-label={t('pantry.decrease')}><Minus className=\"h-3.5 w-3.5\" /></button>\n                      <span className=\"w-10 text-center text-sm font-semibold tabular-nums\">{Number(item.quantity)}{item.unit ? <span className=\"text-[10px] text-muted\"> {item.unit}</span> : ''}</span>\n                      <button onClick={() => adjustQty(item, 1)} className=\"rounded-md p-1 text-muted hover:bg-elevated hover:text-fg\" aria-label={t('pantry.increase')}><Plus className=\"h-3.5 w-3.5\" /></button>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-091613672840",
+   "desc": "button at line 213",
+   "then": "                      <button onClick={() => adjustQty(item, -1)} className=\"rounded-md p-1 text-muted hover:bg-elevated hover:text-fg\" aria-label={t('pantry.decrease')}><Minus className=\"h-3.5 w-3.5\" /></button>\n                      <span className=\"w-10 text-center text-sm font-semibold tabular-nums\">{Number(item.quantity)}{item.unit ? <span className=\"text-[10px] text-muted\"> {item.unit}</span> : ''}</span>\n                      <button onClick={() => adjustQty(item, 1)} className=\"rounded-md p-1 text-muted hover:bg-elevated hover:text-fg\" aria-label={t('pantry.increase')}><Plus className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                    <button onClick={() => { setEditing(item); setOpen(true); }} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('pantry.edit')}><Edit2 className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeItem(item.id)} className=\"rounded-lg p-1.5 text-muted hover:text-danger\" aria-label={t('pantry.remove')}><Trash2 className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-8E6CD9D1E775",
+   "desc": "button at line 215",
+   "then": "                      <button onClick={() => adjustQty(item, 1)} className=\"rounded-md p-1 text-muted hover:bg-elevated hover:text-fg\" aria-label={t('pantry.increase')}><Plus className=\"h-3.5 w-3.5\" /></button>\n                    </div>\n                    <button onClick={() => { setEditing(item); setOpen(true); }} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('pantry.edit')}><Edit2 className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeItem(item.id)} className=\"rounded-lg p-1.5 text-muted hover:text-danger\" aria-label={t('pantry.remove')}><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                );"
+  },
+  {
+   "id": "CONTROL-EFA655EA382D",
+   "desc": "button at line 216",
+   "then": "                    </div>\n                    <button onClick={() => { setEditing(item); setOpen(true); }} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('pantry.edit')}><Edit2 className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => removeItem(item.id)} className=\"rounded-lg p-1.5 text-muted hover:text-danger\" aria-label={t('pantry.remove')}><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                );\n              })}"
+  },
+  {
+   "id": "CONTROL-E94AD5D6AED5",
+   "desc": "Modal at line 282",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={item ? 'Edit item' : 'Add pantry item'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('pantry.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={item?.name ?? ''} placeholder={t('pantry.oliveOilEggsPaperTowels')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-1E67AE5F720B",
+   "desc": "form at line 283",
+   "then": "  return (\n    <Modal open onClose={onClose} title={item ? 'Edit item' : 'Add pantry item'}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('pantry.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={item?.name ?? ''} placeholder={t('pantry.oliveOilEggsPaperTowels')} autoFocus />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-2E6D31A91510",
+   "desc": "Input at line 285",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('pantry.itemName')} required>\n          {(id) => <Input id={id} name=\"name\" defaultValue={item?.name ?? ''} placeholder={t('pantry.oliveOilEggsPaperTowels')} autoFocus />}\n        </Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('pantry.location')}>"
+  },
+  {
+   "id": "CONTROL-A62B2D5041FB",
+   "desc": "Select at line 290",
+   "then": "          <Field label={t('pantry.location')}>\n            {(id) => (\n              <Select id={id} name=\"location\" defaultValue={item?.location ?? 'pantry'}>\n                {PANTRY_LOCATIONS.map((l) => <option key={l.id} value={l.id}>{l.emoji} {l.label}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-5E7FDAA6FAE9",
+   "desc": "Select at line 297",
+   "then": "          <Field label={t('pantry.category')}>\n            {(id) => (\n              <Select id={id} name=\"category\" defaultValue={item?.category ?? 'Pantry'}>\n                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-80629AA474C2",
+   "desc": "Input at line 304",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('pantry.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={t('pantry.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={item?.unit ?? ''} placeholder={t('pantry.cansLbs')} />}</Field>\n          <Field label={t('pantry.lowAt')} hint={t('pantryModule.restockThreshold')}>{(id) => <Input id={id} name=\"low_threshold\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.low_threshold ?? ''} placeholder=\"1\" />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-E7B13EBDF361",
+   "desc": "Input at line 305",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('pantry.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={t('pantry.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={item?.unit ?? ''} placeholder={t('pantry.cansLbs')} />}</Field>\n          <Field label={t('pantry.lowAt')} hint={t('pantryModule.restockThreshold')}>{(id) => <Input id={id} name=\"low_threshold\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.low_threshold ?? ''} placeholder=\"1\" />}</Field>\n        </div>\n        <Field label={t('pantry.expirationDate')} hint={t('pantryModule.leaveBlankForNonPerishables')}>"
+  },
+  {
+   "id": "CONTROL-EBAE0B23793E",
+   "desc": "Input at line 306",
+   "then": "          <Field label={t('pantry.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={t('pantry.unit')}>{(id) => <Input id={id} name=\"unit\" defaultValue={item?.unit ?? ''} placeholder={t('pantry.cansLbs')} />}</Field>\n          <Field label={t('pantry.lowAt')} hint={t('pantryModule.restockThreshold')}>{(id) => <Input id={id} name=\"low_threshold\" type=\"number\" inputMode=\"decimal\" min={0} step=\"any\" defaultValue={item?.low_threshold ?? ''} placeholder=\"1\" />}</Field>\n        </div>\n        <Field label={t('pantry.expirationDate')} hint={t('pantryModule.leaveBlankForNonPerishables')}>\n          {(id) => <Input id={id} name=\"expires_at\" type=\"date\" defaultValue={item?.expires_at ?? ''} />}"
+  },
+  {
+   "id": "CONTROL-4844D7F7E526",
+   "desc": "Input at line 309",
+   "then": "        </div>\n        <Field label={t('pantry.expirationDate')} hint={t('pantryModule.leaveBlankForNonPerishables')}>\n          {(id) => <Input id={id} name=\"expires_at\" type=\"date\" defaultValue={item?.expires_at ?? ''} />}\n        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={isStaple} onChange={(e) => setIsStaple(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />"
+  },
+  {
+   "id": "CONTROL-F555BCA7C25F",
+   "desc": "label at line 311",
+   "then": "          {(id) => <Input id={id} name=\"expires_at\" type=\"date\" defaultValue={item?.expires_at ?? ''} />}\n        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={isStaple} onChange={(e) => setIsStaple(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('pantry.stapleAlwaysKeepThisStocked')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-F2F54ACF43A3",
+   "desc": "input at line 312",
+   "then": "        </Field>\n        <label className=\"flex items-center gap-2 text-sm\">\n          <input type=\"checkbox\" checked={isStaple} onChange={(e) => setIsStaple(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('pantry.stapleAlwaysKeepThisStocked')}\n        </label>\n        <Field label={t('pantry.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={t('pantry.brandWhereToBuy')} className=\"min-h-[50px]\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-5280456B7544",
+   "desc": "Textarea at line 315",
+   "then": "          {t('pantry.stapleAlwaysKeepThisStocked')}\n        </label>\n        <Field label={t('pantry.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={t('pantry.brandWhereToBuy')} className=\"min-h-[50px]\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pantry.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{item ? 'Save' : 'Add item'}</Button>"
+  },
+  {
+   "id": "CONTROL-D0F4F3FBF880",
+   "desc": "Button at line 317",
+   "then": "        <Field label={t('pantry.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={t('pantry.brandWhereToBuy')} className=\"min-h-[50px]\" />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pantry.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{item ? 'Save' : 'Add item'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-86E5435C2F6D",
+   "desc": "Button at line 318",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('pantry.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{item ? 'Save' : 'Add item'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

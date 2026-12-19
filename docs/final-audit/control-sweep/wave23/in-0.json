@@ -1,0 +1,25 @@
+{
+ "file": "app/(app)/admin/settings/social-links/social-links-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2EE7D91111F5",
+   "desc": "form at line 69",
+   "then": "\n  return (\n    <form action={onSubmit} className=\"space-y-4\">\n      {SOCIAL_PLATFORMS.map(({ key, label, placeholder }) => {\n        const typed = (draft[key] ?? '').trim();\n        // Only complain about something actually typed \u2014 an empty field is a"
+  },
+  {
+   "id": "CONTROL-EBA530C47BC0",
+   "desc": "label at line 76",
+   "then": "        const invalid = typed.length > 0 && !normalizeSocialUrl(typed);\n        return (\n          <label key={key} className=\"block\">\n            <span className=\"text-sm font-semibold\">{label}</span>\n            <input\n              name={key}"
+  },
+  {
+   "id": "CONTROL-A21B70959F9F",
+   "desc": "input at line 78",
+   "then": "          <label key={key} className=\"block\">\n            <span className=\"text-sm font-semibold\">{label}</span>\n            <input\n              name={key}\n              type=\"url\"\n              inputMode=\"url\""
+  },
+  {
+   "id": "CONTROL-B0CC5401C933",
+   "desc": "button at line 127",
+   "then": "      </div>\n\n      <button\n        type=\"submit\"\n        disabled={saving}\n        className=\"btn-primary inline-flex items-center gap-2 disabled:opacity-60\""
+  }
+ ]
+}

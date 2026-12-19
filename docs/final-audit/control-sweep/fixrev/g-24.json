@@ -1,0 +1,85 @@
+[
+ {
+  "file": "components/marketplace/listing-questions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AB086F0AB7FB",
+    "file": "components/marketplace/listing-questions.tsx",
+    "control": "form at line 62",
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "defect": "Now line 68 (also gated on canAsk). Insert args, toast, cleared box and failure path asserted; but the sent question never appears on screen: marketplace_questions is not in the realtime publication and ask() never calls refresh()."
+   },
+   {
+    "id": "CONTROL-F505139534DA",
+    "file": "components/marketplace/listing-questions.tsx",
+    "control": "AnswerForm at line 93",
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "defect": "Now line 103. Owner-only rendering asserted; onAnswered only toasts and does not refresh the list, so the posted answer never shows and the form stays."
+   },
+   {
+    "id": "CONTROL-8D99060B8DAD",
+    "file": "components/marketplace/listing-questions.tsx",
+    "control": "form at line 123",
+    "test": "tests/a-listing-lets-a-buyer-ask-the-seller-a-question-and-the-seller-reply-in-place.test.ts",
+    "defect": "Now line 137. Update args, toast, DB error and zero-row refusal (errors.thatChangeWasNotSaved) asserted; screen does not update after a successful answer (see defect)."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/marketplace-nav.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C24F3F77AC31",
+    "file": "components/marketplace/marketplace-nav.tsx",
+    "control": "Link at line 81",
+    "test": "tests/the-marketplace-rail-links-every-marketplace-section-marks-the-one-in-view-and-offers-to-post-an-item.test.ts",
+    "defect": "The section Link (one per ITEMS entry). Names, hrefs and route existence covered by 'CONTROL-C24F3F77AC31 each section link is named in the reader language and goes to its own route'; highlighting covered for home, browse, kind filters, nested pages and shared dashboard surfaces. Defect: on /marketplace/store both My Store and My Listings are highlighted, and the highlighted link carries no aria-current."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/matches-strip.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5829CBD787D5",
+    "file": "components/marketplace/matches-strip.tsx",
+    "control": "button at line 62",
+    "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+    "defect": "Got it (aria-label Mark as connected) located per row, type=button, calls setMatchStatusAction(id,'actioned'), row hidden, count drops, all row buttons disabled while pending, success toast; refusal restores the row with the server error (separate it). Defect: a rejected action (never reaches the server) is not caught, so the row stays hidden and no error is toasted (the rejection goes to the error boundary). Also hard-coded English success toast and the accessible name does not contain the visible text."
+   },
+   {
+    "id": "CONTROL-B16D4CB9E454",
+    "file": "components/marketplace/matches-strip.tsx",
+    "control": "button at line 70",
+    "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+    "defect": "Icon-only Dismiss (aria-label Dismiss match) located per row, type=button, calls setMatchStatusAction(id,'dismissed'), row hidden, success toast; dismissing the last match removes the strip; refusal restores the row with the server error. Same uncaught-rejection defect and hard-coded English toast."
+   }
+  ]
+ },
+ {
+  "file": "components/marketplace/negotiation-panel.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D284CFA39A40",
+    "file": "components/marketplace/negotiation-panel.tsx",
+    "control": "input at line 143",
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "defect": "Now line 161; works (typed note is sent) but has no accessible name, only a placeholder. Minor a11y defect, not fixed."
+   },
+   {
+    "id": "CONTROL-38D428D0CA6D",
+    "file": "components/marketplace/negotiation-panel.tsx",
+    "control": "button at line 225",
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "defect": "Now line 246; ends the buyer's thread on one tap with no confirmation."
+   },
+   {
+    "id": "CONTROL-23C9AF29D2D4",
+    "file": "components/marketplace/negotiation-panel.tsx",
+    "control": "button at line 231",
+    "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+    "defect": "Now line 252; withdraws the offer on one tap with no confirmation."
+   }
+  ]
+ }
+]

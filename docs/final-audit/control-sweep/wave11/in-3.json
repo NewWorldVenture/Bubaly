@@ -1,0 +1,70 @@
+{
+ "file": "components/settings/security-panel.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EC34EE357A76",
+   "desc": "MfaErrorNotice at line 179",
+   "then": "          {loadError ? (\n            <div className=\"mt-3\">\n              <MfaErrorNotice error={loadError} onRetry={reload} />\n              <p className=\"mt-2 text-xs text-muted\">{t('securityPanel.couldNotLoad')}</p>\n            </div>\n          ) : !snapshot ? ("
+  },
+  {
+   "id": "CONTROL-A323FCED80A7",
+   "desc": "Button at line 214",
+   "then": "                        <p className=\"text-xs text-muted\">{t('securityPanel.factorAdded', { date: fmtDate(f.created_at, 'MMM d, yyyy') })}</p>\n                      </div>\n                      <Button size=\"sm\" variant=\"outline\" onClick={() => setRemoving(f)} disabled={busy}>{t('securityPanel.remove')}</Button>\n                    </li>\n                  ))}\n                </ul>"
+  },
+  {
+   "id": "CONTROL-C3C4F31C02C9",
+   "desc": "MfaErrorNotice at line 221",
+   "then": "\n              {enrolError && !enrolment && (\n                <div className=\"mt-3\"><MfaErrorNotice error={enrolError} onRetry={startEnrolment} /></div>\n              )}\n\n              {!enrolment && state !== 'enrolled' && ("
+  },
+  {
+   "id": "CONTROL-AE4C9282FA83",
+   "desc": "Button at line 226",
+   "then": "              {!enrolment && state !== 'enrolled' && (\n                <div className=\"mt-3\">\n                  <Button size=\"sm\" onClick={startEnrolment} loading={busy} disabled={busy}>\n                    <KeyRound className=\"h-4 w-4\" /> {state === 'pending_verification' ? t('securityPanel.startOver') : t('securityPanel.setUp')}\n                  </Button>\n                </div>"
+  },
+  {
+   "id": "CONTROL-45AAC68988F9",
+   "desc": "button at line 252",
+   "then": "                        <div className=\"mt-1 flex items-center gap-2\">\n                          <code className=\"min-w-0 flex-1 break-all rounded-lg bg-elevated px-2 py-1 text-xs\">{enrolment.secret}</code>\n                          <button type=\"button\" onClick={copySecret} className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs hover:bg-elevated\" aria-label={t('securityPanel.copySecret')}>\n                            <Copy className=\"h-3.5 w-3.5\" /> {t('securityPanel.copySecret')}\n                          </button>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-ABBB5619BEC5",
+   "desc": "OtpInput at line 259",
+   "then": "                      <div>\n                        <p className=\"mb-2 text-xs font-medium\">{t('securityPanel.codeLabel')}</p>\n                        <OtpInput value={code} onChange={setCode} autoFocus disabled={busy} onComplete={verifyEnrolment} ariaLabel={t('securityPanel.codeLabel')} />\n                      </div>\n                      {enrolError && <MfaErrorNotice error={enrolError} />}\n                      <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-C93169AB440B",
+   "desc": "Button at line 263",
+   "then": "                      {enrolError && <MfaErrorNotice error={enrolError} />}\n                      <div className=\"flex flex-wrap gap-2\">\n                        <Button size=\"sm\" onClick={() => verifyEnrolment(code)} loading={busy} disabled={busy || !isValidTotpCode(code)}>{t('securityPanel.verify')}</Button>\n                        <Button size=\"sm\" variant=\"ghost\" onClick={cancelEnrolment} disabled={busy}>{t('securityPanel.cancelSetup')}</Button>\n                      </div>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-ED5D9D734540",
+   "desc": "Button at line 264",
+   "then": "                      <div className=\"flex flex-wrap gap-2\">\n                        <Button size=\"sm\" onClick={() => verifyEnrolment(code)} loading={busy} disabled={busy || !isValidTotpCode(code)}>{t('securityPanel.verify')}</Button>\n                        <Button size=\"sm\" variant=\"ghost\" onClick={cancelEnrolment} disabled={busy}>{t('securityPanel.cancelSetup')}</Button>\n                      </div>\n                    </div>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-A1030E8F809C",
+   "desc": "RemoveFactorModal at line 276",
+   "then": "\n      {removing && snapshot && (\n        <RemoveFactorModal\n          factor={removing}\n          needsCode={snapshot.assurance.currentLevel !== 'aal2' && hasVerifiedTotp(snapshot.factors)}\n          onClose={() => setRemoving(null)}"
+  },
+  {
+   "id": "CONTROL-D3FAD7F7EEE2",
+   "desc": "Modal at line 322",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('securityPanel.removeTitle')} description={t('securityPanel.removeHelp')}>\n      <div className=\"space-y-4\">\n        {needsCode && (\n          <div>"
+  },
+  {
+   "id": "CONTROL-213B61563231",
+   "desc": "OtpInput at line 327",
+   "then": "          <div>\n            <p className=\"mb-2 text-xs font-medium\">{t('securityPanel.codeLabel')}</p>\n            <OtpInput value={code} onChange={setCode} autoFocus disabled={busy} onComplete={(c) => remove(c)} ariaLabel={t('securityPanel.codeLabel')} />\n          </div>\n        )}\n        {error && <MfaErrorNotice error={error} />}"
+  },
+  {
+   "id": "CONTROL-D4B0C553C4F4",
+   "desc": "Button at line 332",
+   "then": "        {error && <MfaErrorNotice error={error} />}\n        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={onClose} disabled={busy}>{t('securityPanel.cancelSetup')}</Button>\n          <Button type=\"button\" variant=\"danger\" size=\"sm\" onClick={() => remove()} loading={busy} disabled={busy || (needsCode && !isValidTotpCode(code))}>\n            {t('securityPanel.removeConfirm')}\n          </Button>"
+  },
+  {
+   "id": "CONTROL-6C5BB4902BD3",
+   "desc": "Button at line 333",
+   "then": "        <div className=\"flex justify-end gap-2\">\n          <Button type=\"button\" variant=\"outline\" size=\"sm\" onClick={onClose} disabled={busy}>{t('securityPanel.cancelSetup')}</Button>\n          <Button type=\"button\" variant=\"danger\" size=\"sm\" onClick={() => remove()} loading={busy} disabled={busy || (needsCode && !isValidTotpCode(code))}>\n            {t('securityPanel.removeConfirm')}\n          </Button>\n        </div>"
+  }
+ ]
+}

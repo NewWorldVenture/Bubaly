@@ -1,0 +1,42 @@
+{
+  "file": "components/moments/home-moment-card.tsx",
+  "test": "tests/the-home-moment-card-shows-the-next-moment-to-get-ready-for-and-sets-its-reminder-in-one-tap.test.ts",
+  "tests_passed": 6,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-5E9329F535A5",
+      "status": "covered",
+      "it": "CONTROL-5E9329F535A5 the banner is one link to Moments named for the moment, showing its title, when and leave-by time",
+      "note": "Now line 123; aria-label moved to t('moments.getReadyFor'). Asserts href /dashboard/moments (route exists), accessible name, title, 'Get ready' and the leave-by time."
+    },
+    {
+      "id": "CONTROL-29F69975976F",
+      "status": "defect",
+      "it": "CONTROL-29F69975976F the Remind me button sets the leave-by reminder for this moment, shows it is saving, then shows it is set",
+      "note": "Now line 164. Covered for success (args, saving/disabled, 'Reminder set' label, toast), the packing-step fallback and a refused write. Defect: a rejected server action (network failure) leaves the button stuck disabled in 'saving' with no error shown."
+    },
+    {
+      "id": "CONTROL-B0C8CDB3DB53",
+      "status": "covered",
+      "it": "CONTROL-B0C8CDB3DB53 the chevron is a named link to Moments when the moment has no step that can become a reminder",
+      "note": "Now line 177. Asserts the 'Open Moments' accessible name and href, and that no button is offered."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Remind me button stays stuck on the spinner, disabled, with no error, when createMomentReminderAction rejects (transport failure / server action throw)",
+      "evidence": "components/moments/home-moment-card.tsx setReminder(): setRemindState('saving') then `await createMomentReminderAction(...)` with no try/catch; a rejection skips both setRemindState('idle') and toastError, so the tap is lost silently and cannot be retried until Home is reloaded."
+    },
+    {
+      "summary": "Hard-coded English on the button and in the failure fallback",
+      "evidence": "components/moments/home-moment-card.tsx line 174 renders the literal 'Remind me' as visible text, and line 116 falls back to 'Could not set reminder' instead of a catalogue key."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Remind me button no longer sticks on a disabled spinner when createMomentReminderAction rejects: it logs, shows the translated 'Could not set that reminder.' toast and returns to idle so it can be retried; the untranslated 'Could not set reminder' fallback now uses actions.couldNotSetThatReminder",
+      "commit": "ca2cbf25c13586c2d612ba63900e608bc8270411"
+    }
+  ]
+}

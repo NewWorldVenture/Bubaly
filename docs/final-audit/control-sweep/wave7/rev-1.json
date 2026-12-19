@@ -1,0 +1,265 @@
+[
+ {
+  "component": "components/modules/renewals-module.tsx",
+  "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EC168645E267",
+    "it": "CONTROL-EC168645E267 the header Add renewal button opens a blank Add renewal dialog for a parent or adult, and is not offered to a child",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A5880E9CF00C",
+    "it": "CONTROL-A5880E9CF00C CONTROL-EBE9F885309E the Show renewed / closed checkbox, named by its label, reveals the renewed and cancelled ones and hides them again",
+    "note": "The label is the checkbox's accessible name; driven through the checkbox it wraps."
+   },
+   {
+    "id": "CONTROL-EBE9F885309E",
+    "it": "CONTROL-A5880E9CF00C CONTROL-EBE9F885309E the Show renewed / closed checkbox, named by its label, reveals the renewed and cancelled ones and hides them again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-89269F27BB9A",
+    "it": "CONTROL-89269F27BB9A with nothing tracked the empty state offers Add renewal, which opens the blank dialog; a child is told there is nothing yet",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-624212AFB84B",
+    "it": "CONTROL-624212AFB84B the Renew link opens a safe address in a new tab and does not link an unsafe one",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A14B4F3C2CAC",
+    "it": "CONTROL-A14B4F3C2CAC the Edit button opens that renewal in the Edit renewal dialog with its saved values",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CF5D448E9607",
+    "it": "CONTROL-CF5D448E9607 the dialog is titled Add renewal or Edit renewal, and closing it puts it away without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FA89879F62C2",
+    "it": "CONTROL-FA89879F62C2 the What expires? field is the title: it is required, and what is typed is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1CD92FE0BD45",
+    "it": "CONTROL-1CD92FE0BD45 the Category select offers the eight categories by their labels and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0302850372E0",
+    "it": "CONTROL-0302850372E0 the For select offers the whole family and each member, and saves the member picked",
+    "note": "The field label \"For\" is hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-EBE5753A7844",
+    "it": "CONTROL-EBE5753A7844 the Expires on date is required, and the day picked is the day saved",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9A8894498FF5",
+    "it": "CONTROL-9A8894498FF5 the Remind me (days before) field starts at 30, takes a whole number of days from 0 up, and saves it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-CF102988DDE7",
+    "it": "CONTROL-CF102988DDE7 the Renewal cost field takes a non-negative amount to the cent and saves it as a number",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8D11916523E2",
+    "it": "CONTROL-8D11916523E2 the Status select offers the four statuses and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3A4B2725045B",
+    "it": "CONTROL-3A4B2725045B the Renewal link field is a URL field whose address is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AAF6682B1F8A",
+    "it": "CONTROL-AAF6682B1F8A the Notes box is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-14680E4D1959",
+    "it": "CONTROL-14680E4D1959 the Cancel button closes the dialog without saving, and the next Add starts blank",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C2AE1D14A015",
+    "it": "CONTROL-C2AE1D14A015 the submit button reads Add renewal or Save changes, is disabled and reads Saving\u2026 while the save runs, and comes back after a failure",
+    "note": "Button text \"Saving\u2026\", \"Save changes\", \"Add renewal\" is hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "components/guardian/contact-list.tsx",
+  "test": "tests/the-guardian-contact-list-keeps-the-familys-trusted-callers-and-lets-a-parent-add-edit-rank-and-remove-them.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2F06DCBBEA0E",
+    "it": "the trust level filter is named, lists every level, and shows only contacts at the chosen level",
+    "note": "Trust filter select; aria-label, options, and two different levels landing on different contacts."
+   },
+   {
+    "id": "CONTROL-6DAB4E7B3642",
+    "it": "\"Add Contact\" opens a modal editor titled Add Contact with every field empty",
+    "note": "Toolbar Add Contact button."
+   },
+   {
+    "id": "CONTROL-0602CA305664",
+    "it": "a contact row shows the name, initial, phone, email and how often they called and texted",
+    "note": "ContactRow rendering; its edit/delete/trust wiring is driven by the row-control tests. '{n} calls' / '{n} texts' are hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-704CF741129E",
+    "it": "when nothing matches, the list says so and \"Add one\" opens the editor for a new contact",
+    "note": "Empty-state Add one button."
+   },
+   {
+    "id": "CONTROL-5E748220390C",
+    "it": "Escape closes the editor: the dialog\u2019s own close handler takes it off the screen",
+    "note": "ContactModal: its own onClose (handed to useDialogBehavior) is invoked and the dialog is asserted gone; opening for new and for edit is asserted in the add/edit tests. Title 'Add Contact'/'Edit Contact' is hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-344D7EEF420F",
+    "it": "the trust badge on a row shows the contact\u2019s level, opens a menu of every level, and closes it on a second tap",
+    "note": "Row trust badge. No aria-expanded/aria-haspopup (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-3D3E32CC8F4E",
+    "it": "a tap anywhere outside the open trust menu closes it and changes nothing, and so does Escape",
+    "note": "Click-away layer of the trust menu."
+   },
+   {
+    "id": "CONTROL-8C451C8A922C",
+    "it": "the pencil on a row is named for its contact and opens the editor filled in with that contact",
+    "note": "Row edit button; a second test opens a different row's contact."
+   },
+   {
+    "id": "CONTROL-0D8E921B3024",
+    "it": "a tap on the dimmed backdrop behind the editor closes it without saving",
+    "note": "Editor backdrop."
+   },
+   {
+    "id": "CONTROL-D364497E33B9",
+    "it": "the name field takes the contact\u2019s name, and that name is what is saved",
+    "note": "Name input, located by placeholder inside the dialog. Unlabelled: its only name is the placeholder (minor a11y, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-7E052C169C46",
+    "it": "the phone field asks for a telephone number, and what is typed is saved as the phone",
+    "note": "Phone input. Unlabelled: its only name is the placeholder (minor a11y, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-0F523CBFF083",
+    "it": "the email field asks for an email address, and what is typed is saved as the email",
+    "note": "Email input. Unlabelled: its only name is the placeholder (minor a11y, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-3395119DE89C",
+    "it": "the editor\u2019s trust buttons sit in a group captioned \"Trust Level\", one button per level",
+    "note": "Was a <label>; now a caption span that names the role=group through aria-labelledby. Not interactive; the wiring is asserted."
+   },
+   {
+    "id": "CONTROL-C6701D56FC3C",
+    "it": "tapping a trust level in the editor saves the contact at that level; untouched, it is a known contact",
+    "note": "Editor trust buttons. The chosen level is shown by colour only, no aria-pressed (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-37DD4B085246",
+    "it": "the notes box takes free text, and it is saved as the contact\u2019s notes",
+    "note": "Notes textarea. Unlabelled: its only name is the placeholder (minor a11y, recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-54399ECFE208",
+    "it": "Cancel closes the editor without saving",
+    "note": "Editor Cancel button."
+   }
+  ]
+ },
+ {
+  "component": "components/migrate/migrate-wizard.tsx",
+  "test": "tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-0C43281CF2AB",
+    "it": "CONTROL-0C43281CF2AB CONTROL-66EC6FF8DA1D the Belongs to select on an event shows the proposed member and sends the reviewer\u2019s choice",
+    "note": "MemberSelect's <select>: aria-label 'Belongs to', options Whole family + members, value follows the proposal and then the reviewer's choice; the choice is asserted on screen and in the commitImport payload. Contact and task rows are driven in 'the Belongs to select on a contact and on a task sends the reviewer\u2019s choice for that row only'."
+   },
+   {
+    "id": "CONTROL-66EC6FF8DA1D",
+    "it": "CONTROL-0C43281CF2AB CONTROL-66EC6FF8DA1D the Belongs to select on an event shows the proposed member and sends the reviewer\u2019s choice",
+    "note": "Two event rows are given different choices (proposal cleared on one, a member set on the other) and each lands on its own row."
+   },
+   {
+    "id": "CONTROL-0CDF17CE9A76",
+    "it": "CONTROL-0CDF17CE9A76 each app card is a button that opens that app\u2019s own export steps",
+    "note": "Five cards, type=button; Google Calendar and Apple Calendar land on different export steps."
+   },
+   {
+    "id": "CONTROL-A00CDB8C7B3A",
+    "it": "CONTROL-A00CDB8C7B3A each tally is a link to the page that now holds those items",
+    "note": "Five links, each href, count and label asserted with five different-looking tallies; every target route has a page.tsx."
+   },
+   {
+    "id": "CONTROL-0E8EF6E19A76",
+    "it": "CONTROL-0E8EF6E19A76 Import more starts the wizard over with nothing carried across",
+    "note": "Back to the app list; a second import starts with no file, the proposal restored, a new submission id and the newly picked source."
+   },
+   {
+    "id": "CONTROL-31E47D23FB07",
+    "it": "CONTROL-31E47D23FB07 Go to dashboard is one link to the dashboard",
+    "note": "One <a href=/dashboard>, no nested button."
+   },
+   {
+    "id": "CONTROL-E94A422D8107",
+    "it": "CONTROL-E94A422D8107 Back to your files returns to the upload step with the files kept and the error cleared",
+    "note": "Upload step again with the file still listed and the commit error gone."
+   },
+   {
+    "id": "CONTROL-94C154529CCC",
+    "it": "CONTROL-94C154529CCC CONTROL-7FE816F505E1 the Skip box on an event is labelled, starts ticked only on what is already here, and decides what is sent",
+    "note": "The <label> wraps the checkbox and reads 'Skip'."
+   },
+   {
+    "id": "CONTROL-7FE816F505E1",
+    "it": "CONTROL-94C154529CCC CONTROL-7FE816F505E1 the Skip box on an event is labelled, starts ticked only on what is already here, and decides what is sent",
+    "note": "Starts ticked only on the duplicate; both rows are reversed and the Import count, the screen and the payload's skip flags follow."
+   },
+   {
+    "id": "CONTROL-9C2AAD9F5A4C",
+    "it": "CONTROL-9C2AAD9F5A4C CONTROL-A0E4ABF04E20 the Skip box on a contact is labelled, starts ticked only on who is already here, and decides who is sent",
+    "note": "The <label> wraps the checkbox and reads 'Skip'."
+   },
+   {
+    "id": "CONTROL-A0E4ABF04E20",
+    "it": "CONTROL-9C2AAD9F5A4C CONTROL-A0E4ABF04E20 the Skip box on a contact is labelled, starts ticked only on who is already here, and decides who is sent",
+    "note": "Starts ticked only on the duplicate contact; both rows reversed, payload follows. Task, grocery and note boxes are driven in 'the Skip boxes on tasks, grocery items and notes each decide their own row'."
+   },
+   {
+    "id": "CONTROL-A1D272E97D1E",
+    "it": "CONTROL-A1D272E97D1E Choose a different app returns to the app list and forgets the files and the error",
+    "note": "App list again; files and error forgotten; another app then opens clean."
+   },
+   {
+    "id": "CONTROL-C1F16256E149",
+    "it": "CONTROL-C1F16256E149 the drop zone is a keyboard-reachable button that opens the file dialog, and takes dropped files",
+    "note": "role=button, tabIndex 0; click, Enter and Space open the hidden input's dialog (Tab does not); dragover is allowed; a dropped file is read and listed."
+   },
+   {
+    "id": "CONTROL-013A54E2CADC",
+    "it": "CONTROL-013A54E2CADC the \u201cWhat is in this file\u201d select on a CSV decides which list its rows join, file by file",
+    "note": "aria-label 'What is in this file', four options, only on CSV rows; two files given two different non-default targets, the third left alone; tallies and the prepareImport payload follow. Contacts target in 'a CSV marked as contacts is read as people, with their email'."
+   },
+   {
+    "id": "CONTROL-E29B38087FE8",
+    "it": "CONTROL-E29B38087FE8 Remove takes that one file off the list and out of the tallies",
+    "note": "Removes only that row (the second of two), tallies follow; removing the last hides Ready to import. Not a write, so no confirmation is needed. Minor a11y: every row's button is named just 'Remove', without the file name."
+   }
+  ]
+ }
+]

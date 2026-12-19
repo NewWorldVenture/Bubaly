@@ -1,0 +1,5 @@
+{
+  "CONTROL-239DE0AEEB9C": {"verdict": "sound", "reason": "Renders the real StatTile with an href and asserts exactly one link to that href whose text holds value, label and sublabel with no nested interactive element, plus the no-href case renders no link, so removing or breaking the Link fails the test."},
+  "CONTROL-CC09276C32F5": {"verdict": "sound", "reason": "Renders the real SectionCard through the real ViewAllLink with the real en-US catalogue (shell.viewAll = 'View all'), asserts one 'View all' anchor to viewAllHref in the same shrink-0 row as the action, and asserts absence without viewAllHref, so a missing link, wrong href or untranslated key would fail."},
+  "CONTROL-2201592084D7": {"verdict": "concern", "reason": "The narrowing itself is driven by clicking each of the four real buttons and asserted strongly (list contents, month grouping, tiles unchanged), but the test locks in the defects that the labels are raw untranslated keys ('all', 'income' ...) and that the selected filter shows only as a CSS class with no aria-pressed, so assistive tech gets no selected state and the test would stay green if those were never fixed."}
+}

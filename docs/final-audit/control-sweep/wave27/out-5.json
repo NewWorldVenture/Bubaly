@@ -1,0 +1,40 @@
+{
+  "file": "components/marketplace/matches-strip.tsx",
+  "test": "tests/the-marketplace-matches-strip-lets-a-member-mark-a-match-connected-or-dismiss-it.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-5829CBD787D5",
+      "status": "defect",
+      "it": "CONTROL-5829CBD787D5 the Got it button marks that match as connected, hides it and says so",
+      "note": "Got it (aria-label Mark as connected) located per row, type=button, calls setMatchStatusAction(id,'actioned'), row hidden, count drops, all row buttons disabled while pending, success toast; refusal restores the row with the server error (separate it). Defect: a rejected action (never reaches the server) is not caught, so the row stays hidden and no error is toasted (the rejection goes to the error boundary). Also hard-coded English success toast and the accessible name does not contain the visible text."
+    },
+    {
+      "id": "CONTROL-B16D4CB9E454",
+      "status": "defect",
+      "it": "CONTROL-B16D4CB9E454 the Dismiss button dismisses that match, hides it and says so",
+      "note": "Icon-only Dismiss (aria-label Dismiss match) located per row, type=button, calls setMatchStatusAction(id,'dismissed'), row hidden, success toast; dismissing the last match removes the strip; refusal restores the row with the server error. Same uncaught-rejection defect and hard-coded English toast."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A Got it or Dismiss whose server action rejects (offline, new deploy) is never caught: the match disappears with no error toast and the write never happened; React rethrows the rejection from the async transition to the error boundary.",
+      "evidence": "components/marketplace/matches-strip.tsx act(): startTransition(async () => { const res = await setMatchStatusAction(id, status); ... }) has no try/catch, so the setHidden rollback and toastError only run for a resolved {ok:false}."
+    },
+    {
+      "summary": "Success toasts are hard-coded English ('Nice \u2014 marked as connected.', 'Match dismissed.') instead of translated.",
+      "evidence": "components/marketplace/matches-strip.tsx line 33: success(status === 'actioned' ? 'Nice \u2014 marked as connected.' : 'Match dismissed.')"
+    },
+    {
+      "summary": "The Got it button's accessible name ('Mark as connected') does not contain its visible text ('Got it'), and every row's two buttons share the same names, so screen-reader and voice users cannot tell which match a button acts on.",
+      "evidence": "components/marketplace/matches-strip.tsx lines 67 and 75: aria-label={t('matchesStrip.markAsConnected')} / {t('matchesStrip.dismissMatch')} with no match reference."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A Got it or Dismiss whose server action rejects now puts the match back and shows the translated 'Could not update the match.' error instead of vanishing the row and throwing to the error boundary.",
+      "commit": "70c9c312c"
+    }
+  ]
+}

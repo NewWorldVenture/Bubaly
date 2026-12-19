@@ -1,0 +1,464 @@
+[
+ {
+  "component": "components/modules/closet-module.tsx",
+  "test": "tests/the-closet-keeps-each-members-clothes-suggests-todays-outfit-and-logs-what-was-worn.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AA276B618426",
+    "it": "CONTROL-AA276B618426 a failed read shows the error with a retry that re-reads the closet, outfits, history and weather location",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-25F249C66E17",
+    "it": "CONTROL-25F249C66E17 Build outfit opens the outfit builder",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-BB8B6255C834",
+    "it": "CONTROL-BB8B6255C834 Add item opens an empty item form",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-53853AA77E01",
+    "it": "CONTROL-53853AA77E01 a member tab switches the closet, the suggestion and the counts to that member",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-C065736B54C7",
+    "it": "CONTROL-C065736B54C7 the temperature label wraps the field and says whether the number is the forecast or typed in",
+    "note": "A wrapping <label> (not itself interactive): asserted that it wraps the temperature input and shows the forecast location vs manual source, flipping to manual when typed."
+   },
+   {
+    "id": "CONTROL-CFE66F5DDBCF",
+    "it": "CONTROL-CFE66F5DDBCF typing a temperature re-picks the outfit for it and is what a logged wear records",
+    "note": "Typed value re-picks the suggestion and is recorded as temp_c on the log; see defects[4] for the cleared-field case (not encoded)."
+   },
+   {
+    "id": "CONTROL-FF8EC5131ED5",
+    "it": "CONTROL-FF8EC5131ED5 the occasion select re-picks the outfit and is what a logged wear and a saved suggestion record",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-72D153AF17EB",
+    "it": "CONTROL-72D153AF17EB Wearing this logs today\u2019s suggestion once, counts a wear on each item, and is busy while it saves",
+    "note": "Also covered by a second it for the refused write (counts taken back)."
+   },
+   {
+    "id": "CONTROL-948705EC4092",
+    "it": "CONTROL-948705EC4092 Save as outfit keeps the suggestion as a saved outfit named for the occasion and weather",
+    "note": "Insert, toast, saved list after realtime INSERT, failed write. No pending state on this button (see defects[3])."
+   },
+   {
+    "id": "CONTROL-C225D11932DE",
+    "it": "CONTROL-C225D11932DE the category filter narrows the cards to one category",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-2CC6460FE386",
+    "it": "CONTROL-2CC6460FE386 the status filter starts on what is in the closet and shows any other status on request",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-F953C5D50DFA",
+    "it": "CONTROL-F953C5D50DFA an empty closet offers Add the first item, which opens the item form",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-D8590EC182B7",
+    "it": "CONTROL-D8590EC182B7 the laundry button sends an item to the laundry and takes it off the ready-to-wear list",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-CD33210EE933",
+    "it": "CONTROL-CD33210EE933 the back-in-closet button returns a laundry item to the ready-to-wear list",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-A5F160F98A31",
+    "it": "CONTROL-A5F160F98A31 the edit button opens that item\u2019s form filled in, and saving updates the card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-47974E9F3C30",
+    "it": "CONTROL-47974E9F3C30 the remove button asks first, then deletes the item, its photo and its card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-F99FFEBED7BB",
+    "it": "CONTROL-F99FFEBED7BB the star marks an outfit a favourite and un-marks it again",
+    "note": "Both directions on two different outfits, screen re-read after the realtime UPDATE, failed write reported. Label carries no outfit name (see defects[1])."
+   },
+   {
+    "id": "CONTROL-84589A2DB680",
+    "it": "CONTROL-84589A2DB680 Wear logs that saved outfit for today, counts a wear on its items only, and is busy while it saves",
+    "note": "Two outfits with different items so the wear lands on the right one; busy state asserted mid-write. Label carries no outfit name (see defects[1])."
+   },
+   {
+    "id": "CONTROL-D7192ACB7B20",
+    "it": "CONTROL-D7192ACB7B20 the delete button asks first, then deletes that outfit and takes it off the list",
+    "note": "Confirm declined, confirmed, and failed delete. Label carries no outfit name (see defects[1])."
+   },
+   {
+    "id": "CONTROL-7BFC5A97CAAC",
+    "it": "CONTROL-7BFC5A97CAAC the item form opens for the member whose closet is showing and closes itself once the item is saved",
+    "note": "ItemForm mount: opens for the showing member (Ben), onSaved closes it and toasts."
+   },
+   {
+    "id": "CONTROL-1480E128B644",
+    "it": "CONTROL-1480E128B644 the builder offers only the showing member\u2019s ready-to-wear items and closes itself once the outfit is saved",
+    "note": "OutfitBuilder mount: only the showing member\u2019s active items offered; onSaved closes and toasts; second it covers the no-active-items message."
+   },
+   {
+    "id": "CONTROL-D936A605BE5B",
+    "it": "CONTROL-D936A605BE5B the item dialog is titled for adding or for the item being edited, and its close leaves without saving",
+    "note": "Modal onClose invoked for both add and edit titles; dialog gone, nothing written."
+   },
+   {
+    "id": "CONTROL-C73A757F18CA",
+    "it": "CONTROL-C73A757F18CA submitting the item form adds the item to the family\u2019s closet, and a blank name or a failed save keeps the form open",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-917F840CFFC4",
+    "it": "CONTROL-917F840CFFC4 the Name field names the item, trimmed, on its card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-450202B3D614",
+    "it": "CONTROL-450202B3D614 the Whose select offers every member and files the item in the one chosen",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-A10E74F63EF1",
+    "it": "CONTROL-A10E74F63EF1 the Category select files the item under the chosen category",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-B9C46839DB47",
+    "it": "CONTROL-B9C46839DB47 the Status select saves where the item is, and the closet lists it under that status",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-8EC8C13C4F66",
+    "it": "CONTROL-8EC8C13C4F66 the Color field is saved trimmed and shown on the card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-33AA0198FA78",
+    "it": "CONTROL-33AA0198FA78 the Size field is saved trimmed and shown on the card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-9F25A8E5BCCC",
+    "it": "CONTROL-9F25A8E5BCCC the Brand field is saved trimmed and comes back when the item is edited",
+    "note": "Brand is not on the card; the screen check is the reopened edit form showing the saved value."
+   },
+   {
+    "id": "CONTROL-EA3068D0BC0A",
+    "it": "CONTROL-EA3068D0BC0A the Warmth field takes 1 to 5 and is saved as a number shown on the card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-EA3D9F6F1EB6",
+    "it": "CONTROL-EA3D9F6F1EB6 the Formality field takes 1 to 5 and is saved as a number shown on the card",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-B3DDD68B0933",
+    "it": "CONTROL-B3DDD68B0933 a season chip toggles on and off, and the seasons left on are saved with the item",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-66AAF2549BDB",
+    "it": "CONTROL-66AAF2549BDB the Purchased on field saves the date as picked and brings it back when the item is edited",
+    "note": "Not on the card; the screen check is the reopened edit form."
+   },
+   {
+    "id": "CONTROL-71D9323C4F28",
+    "it": "CONTROL-71D9323C4F28 the Price field saves dollars as cents and the card shows the cost per wear",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-8D31057C8E97",
+    "it": "CONTROL-8D31057C8E97 the photo label names the file picker, turns into Replace photo once there is one, and refuses a photo over 25 MB",
+    "note": "Label wrapping the file input: text Add a photo -> Replace photo; over-25MB photo refused with a toast and no upload."
+   },
+   {
+    "id": "CONTROL-B4350A0158AC",
+    "it": "CONTROL-B4350A0158AC picking a photo uploads it to the family\u2019s closet folder, shows it, and saves it on the item",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-2CA5BEDAEAB3",
+    "it": "CONTROL-2CA5BEDAEAB3 Remove takes the photo off the item, and saving deletes it from storage",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-1E5E4792AB3A",
+    "it": "CONTROL-1E5E4792AB3A the Notes field is saved trimmed and comes back when the item is edited",
+    "note": "Not on the card; the screen check is the reopened edit form."
+   },
+   {
+    "id": "CONTROL-731CB9089394",
+    "it": "CONTROL-731CB9089394 Cancel closes the item form without saving and removes a photo it had uploaded",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-73FE5DE56581",
+    "it": "CONTROL-73FE5DE56581 the submit button is the form\u2019s submit, reads Add item or Save changes, and is busy while the save is in flight",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-46FC3D16F596",
+    "it": "CONTROL-46FC3D16F596 the builder dialog is titled Build an outfit, and its close leaves without saving",
+    "note": "Modal onClose invoked; dialog gone, nothing written."
+   },
+   {
+    "id": "CONTROL-7EB72E02EE2E",
+    "it": "CONTROL-7EB72E02EE2E submitting the builder saves the outfit to the saved list, and a missing name, no items or a failed save keeps it open",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-203FEFBB9AB5",
+    "it": "CONTROL-203FEFBB9AB5 the builder\u2019s Name field names the saved outfit, trimmed",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-867BF72A1BBD",
+    "it": "CONTROL-867BF72A1BBD the builder\u2019s Occasion select saves the occasion the saved list then shows",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-4EC6C6F7D3E3",
+    "it": "CONTROL-4EC6C6F7D3E3 an item chip toggles in and out of the outfit, in the order picked, and the count on Save follows",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-A3968F6E9A91",
+    "it": "CONTROL-A3968F6E9A91 the builder\u2019s Cancel closes it and saves nothing",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   },
+   {
+    "id": "CONTROL-5A17D5D73D5D",
+    "it": "CONTROL-5A17D5D73D5D the builder\u2019s Save outfit button is the form\u2019s submit and is busy while the save is in flight",
+    "note": "Located by label/accessible name, driven with a non-default value, row and screen asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/photos-module.tsx",
+  "test": "tests/the-photo-library-shows-albums-and-photos-opens-a-viewer-and-takes-uploads.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-07EBA84DA361",
+    "it": "Try again re-reads the library after a load that failed",
+    "note": "Driven through the real ErrorState (states-client), not the harness stub."
+   },
+   {
+    "id": "CONTROL-B82FB0148768",
+    "it": "the search box narrows the photos to a caption or a tag",
+    "note": "Controlled input with no name attribute; located by placeholder, value round-trip asserted. See defect: search does nothing on the Albums tab."
+   },
+   {
+    "id": "CONTROL-C031415A4CD0",
+    "it": "the view button switches between the grid and the list and renames itself",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-72F1158F5E70",
+    "it": "the header Upload button opens the upload dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8AEE49307992",
+    "it": "the header Album button opens the new album dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-81AE8B475E2C",
+    "it": "each tab becomes the active one and shows its own contents",
+    "note": "All four tabs clicked; also \"a tab leaves the album that was open\". Recents is only asserted to become active and start with the newest photo - see defect: it shows exactly what All Photos shows."
+   },
+   {
+    "id": "CONTROL-38E8FDA5AB43",
+    "it": "with no albums, Create Album in the empty state opens the new album dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-728CD9E325AF",
+    "it": "an album card names the album and opens its photos only",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-ECA753E2EE09",
+    "it": "the dashed New Album card opens the new album dialog",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D89B027D08DD",
+    "it": "the Albums breadcrumb leaves the album for the album list",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-512C363C4463",
+    "it": "Upload Photos in an empty album opens the upload dialog, and the upload lands in that album",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-EF5ED3935314",
+    "it": "clicking a grid tile opens the viewer on that photo",
+    "note": "The tile div onClick is what is clicked (index 1 of 3). The nested keyboard button added since is not separately driven."
+   },
+   {
+    "id": "CONTROL-4493E7B119A2",
+    "it": "the heart on a grid tile marks the photo a favourite, and says so when that fails",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E481EEEF6FBD",
+    "it": "the pencil on a grid tile opens the caption editor for that photo",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-FE04BE40A47F",
+    "it": "clicking a list row opens the viewer on that photo",
+    "note": "Row div onClick clicked (index 2 of 3)."
+   },
+   {
+    "id": "CONTROL-64E59F6B7FF3",
+    "it": "the heart on a list row removes a favourite, and says so when that fails",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-AC74B3B14E54",
+    "it": "clicking the viewer backdrop closes the viewer",
+    "note": "The close-on-click handler now lives on a separate aria-hidden backdrop div; that is what is clicked."
+   },
+   {
+    "id": "CONTROL-DF3EE849BFEE",
+    "it": "Previous photo steps back one photo and is not offered on the first",
+    "note": "Starts on the middle of three so previous and next land on different photos."
+   },
+   {
+    "id": "CONTROL-CCA39FEE0225",
+    "it": "Next photo steps forward one photo and is not offered on the last",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-46E9F216076D",
+    "it": "the viewer download link points at the signed file, and is inert while there is none",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5A0F8ACB571B",
+    "it": "the viewer heart marks the open photo a favourite and keeps the viewer on it",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-6F675CC021E1",
+    "it": "the viewer delete button asks first, then deletes the photo and its file and closes the viewer",
+    "note": "Declined and accepted confirm both driven; failure path in \"a delete the database refuses is reported and the photo stays\". Uses native confirm() (stubbed global), as most modules do."
+   },
+   {
+    "id": "CONTROL-BB1E0FA75ECB",
+    "it": "the viewer Close button closes the viewer",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-40CBFBE0ECE1",
+    "it": "submitting the new album form creates the album, closes the dialog and shows its card",
+    "note": "onCreated path here; onClose path in \"the new album dialog closes from its own close control\"."
+   },
+   {
+    "id": "CONTROL-30DEA6A822EB",
+    "it": "the dialog Upload button is disabled until a file is chosen, then sends it, shows progress and adds it to the grid",
+    "note": "onUpload and progress here; onClose in \"the upload dialog closes from its own close control, but not while a file is being sent\"."
+   },
+   {
+    "id": "CONTROL-5B718E51FFA4",
+    "it": "Save writes the caption to that photo only, closes the editor and the grid shows it",
+    "note": "onSave here; onClose in \"the caption editor closes from its own close control\"."
+   },
+   {
+    "id": "CONTROL-D93F0BE90CA7",
+    "it": "the new album dialog closes from its own close control",
+    "note": "Modal's own onClose invoked; dialog asserted gone."
+   },
+   {
+    "id": "CONTROL-62179EEDDA00",
+    "it": "submitting the new album form creates the album, closes the dialog and shows its card",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D6408102DF0D",
+    "it": "the album name box takes the name, saves it trimmed, and a blank one creates nothing",
+    "note": "Controlled input with no name attribute (the form does not use FormData); located by its label, typed through onChange, value round-trip and saved row asserted."
+   },
+   {
+    "id": "CONTROL-27B1D2B797E8",
+    "it": "a category button picks the kind the album is saved with",
+    "note": "Non-default kind (birthday) chosen and asserted on the row and the new card. See defect: selection is not exposed to assistive tech."
+   },
+   {
+    "id": "CONTROL-5D77FC05BB2C",
+    "it": "the description box is saved with the album, trimmed",
+    "note": "Controlled textarea with no name attribute; located by its label."
+   },
+   {
+    "id": "CONTROL-887AA3DA1789",
+    "it": "Cancel in the new album dialog closes it without creating anything",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-82AB9A1EF5D5",
+    "it": "Create Album is the form's submit button, is busy while saving, and keeps the dialog when the save fails",
+    "note": "Located inside the form, type === submit, disabled/loading asserted mid-save, error toast and kept input asserted on failure."
+   },
+   {
+    "id": "CONTROL-C7DD30825169",
+    "it": "the upload dialog closes from its own close control, but not while a file is being sent",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-4D1A5E35D230",
+    "it": "the drop zone opens the file picker on click, lights up under a drag and takes dropped files",
+    "note": "Click, dragover, dragleave and drop driven; its onKeyDown (Enter/Space) is not."
+   },
+   {
+    "id": "CONTROL-7D8C9CEA04AC",
+    "it": "choosing files in the picker lists them for upload",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-832447FDF05E",
+    "it": "Cancel in the upload dialog closes it without uploading, and is disabled while a file is being sent",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3EBB90C55EF5",
+    "it": "the dialog Upload button is disabled until a file is chosen, then sends it, shows progress and adds it to the grid",
+    "note": "Failure paths in \"a file whose library record cannot be saved is reported and removed from storage\" and \"a file that is neither a photo nor a video is refused with a message\". DataTransfer is a stubbed global (no DOM)."
+   },
+   {
+    "id": "CONTROL-BCF017543B1E",
+    "it": "the caption editor closes from its own close control",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-3D9C482C09B7",
+    "it": "the caption box starts with the photo's caption and takes a new one",
+    "note": "Controlled input with no name attribute; located by its label."
+   },
+   {
+    "id": "CONTROL-949CBF2F5EA2",
+    "it": "Cancel in the caption editor closes it without saving",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-5BBC621D6C87",
+    "it": "Save writes the caption to that photo only, closes the editor and the grid shows it",
+    "note": "Failure in \"a caption the database refuses is reported and the grid keeps the old one\". See defects: cleared caption saved as empty string; failed save still closes the editor."
+   }
+  ]
+ }
+]

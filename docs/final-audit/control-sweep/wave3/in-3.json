@@ -1,0 +1,225 @@
+{
+ "file": "components/modules/sleep-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8ED5E1207444",
+   "desc": "ErrorState at line 94",
+   "then": "  const refresh = () => { void logs.refresh(); void routines.refresh(); void checkins.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('sleepModule.couldNotLoadSleepData')} onRetry={refresh} />;\n\n  const TrendIcon = summary.trend === 'improving' ? TrendingUp : summary.trend === 'slipping' ? TrendingDown : Minus;\n"
+  },
+  {
+   "id": "CONTROL-D17FB8D3D014",
+   "desc": "Button at line 106",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"sleep\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setCheckinOpen(true)}><ClipboardCheck className=\"h-4 w-4\" /> {todaysCheckin ? 'Edit check-in' : '2-min check-in'}</Button>\n            <Button onClick={() => setLogOpen(true)}><Plus className=\"h-4 w-4\" /> {t('sleep.logLastNight')}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-83B28B14A428",
+   "desc": "Button at line 107",
+   "then": "            <AiInsight kind=\"sleep\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setCheckinOpen(true)}><ClipboardCheck className=\"h-4 w-4\" /> {todaysCheckin ? 'Edit check-in' : '2-min check-in'}</Button>\n            <Button onClick={() => setLogOpen(true)}><Plus className=\"h-4 w-4\" /> {t('sleep.logLastNight')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-B7B276BE78EF",
+   "desc": "button at line 116",
+   "then": "          const a = ageOn(m.birthday, today);\n          return (\n            <button key={m.id} role=\"tab\" aria-selected={m.id === memberId} onClick={() => setMemberId(m.id)}\n              className={cn('rounded-full border px-3 py-1.5 text-sm transition coarse:min-h-11', m.id === memberId ? 'border-brand bg-brand/15 text-brand-text' : 'border-border bg-surface/40 text-muted hover:text-fg')}>\n              {m.display_name}{a !== null ? <span className=\"ml-1 text-xs opacity-70\">\u00b7 {recommendedSleepHours(a).min}\u2013{recommendedSleepHours(a).max}h</span> : null}\n            </button>"
+  },
+  {
+   "id": "CONTROL-8FAB5CBF27A6",
+   "desc": "Button at line 159",
+   "then": "        </div>\n        {fortnight.length === 0 ? (\n          <EmptyState icon={MoonStar} title={t('sleep.noNightsLogged')} description={t('sleepModule.logLastNightAndThe')} action={<Button onClick={() => setLogOpen(true)}><Plus className=\"h-4 w-4\" /> {t('sleep.logLastNight')}</Button>} />\n        ) : (\n          <div className=\"relative h-40\">\n            <div className=\"absolute inset-x-0 border-t border-dashed border-emerald-400/40\" style={{ bottom: `${(summary.target.min * 60 / maxMinutes) * 100}%` }} />"
+  },
+  {
+   "id": "CONTROL-C91DB5C6AA50",
+   "desc": "button at line 171",
+   "then": "                    <div className={cn('rounded-t-md transition', short ? 'bg-amber-400/70' : 'bg-brand/70')} style={{ height: `${(l.duration_min / maxMinutes) * 100}%` }} />\n                    <span className=\"mt-1 text-center text-[10px] text-muted\">{fmtDay(l.sleep_date)}</span>\n                    <button onClick={() => deleteLog(l)} aria-label={`Delete night ${l.sleep_date}`} className=\"absolute -top-1 right-0 hidden rounded p-0.5 text-muted hover:text-rose-400 group-hover:block\"><Trash2 className=\"h-3 w-3\" /></button>\n                  </li>\n                );\n              })}"
+  },
+  {
+   "id": "CONTROL-A4E08CD101E2",
+   "desc": "button at line 186",
+   "then": "            <span className=\"flex items-center gap-2 text-sm font-semibold\"><ListChecks className=\"h-4 w-4 text-brand-text\" /> {t('sleep.bedtimeRoutine')}</span>\n            <div className=\"flex items-center gap-1\">\n              <button onClick={() => setRoutineOpen(true)} aria-label={routine ? 'Edit routine' : 'Create routine'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              {routine && <button onClick={() => archiveRoutine(routine)} aria-label={t('sleep.retireRoutine')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>}\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-86697C2A474D",
+   "desc": "button at line 187",
+   "then": "            <div className=\"flex items-center gap-1\">\n              <button onClick={() => setRoutineOpen(true)} aria-label={routine ? 'Edit routine' : 'Create routine'} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n              {routine && <button onClick={() => archiveRoutine(routine)} aria-label={t('sleep.retireRoutine')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>}\n            </div>\n          </div>\n          {routine ? ("
+  },
+  {
+   "id": "CONTROL-5E019A4B18E6",
+   "desc": "Button at line 202",
+   "then": "              <p>{t('sleep.noRoutineYetFor')} {member?.display_name ?? 'this member'}.</p>\n              <p className=\"mt-2 text-xs\">{t('sleep.ideasForA')} {recommendedSleepHours(age).label}: {routineStepIdeas(age).join(' \u2192 ')}</p>\n              <Button size=\"sm\" variant=\"secondary\" className=\"mt-3\" onClick={() => setRoutineOpen(true)}><Plus className=\"h-3.5 w-3.5\" /> {t('sleep.setOneUp')}</Button>\n            </div>\n          )}\n        </div>"
+  },
+  {
+   "id": "CONTROL-193D8FF597EE",
+   "desc": "LogForm at line 234",
+   "then": "\n      {logOpen && memberId && (\n        <LogForm familyId={familyId} userId={userId} memberId={memberId} existing={memberLogs.find((l) => l.sleep_date === todayIso()) ?? null} onClose={() => setLogOpen(false)} onSaved={() => { setLogOpen(false); success(t('sleepModule.nightLogged')); }} />\n      )}\n      {routineOpen && memberId && (\n        <RoutineForm familyId={familyId} userId={userId} memberId={memberId} age={age} routine={routine} onClose={() => setRoutineOpen(false)} onSaved={() => { setRoutineOpen(false); success(t('sleepModule.routineSaved')); }} />"
+  },
+  {
+   "id": "CONTROL-BFF3D43AE042",
+   "desc": "RoutineForm at line 237",
+   "then": "      )}\n      {routineOpen && memberId && (\n        <RoutineForm familyId={familyId} userId={userId} memberId={memberId} age={age} routine={routine} onClose={() => setRoutineOpen(false)} onSaved={() => { setRoutineOpen(false); success(t('sleepModule.routineSaved')); }} />\n      )}\n      {checkinOpen && memberId && (\n        <CheckinForm familyId={familyId} userId={userId} memberId={memberId} existing={todaysCheckin} onClose={() => setCheckinOpen(false)} onSaved={() => { setCheckinOpen(false); success(t('sleepModule.checkInSaved')); }} />"
+  },
+  {
+   "id": "CONTROL-55814A88F8BE",
+   "desc": "CheckinForm at line 240",
+   "then": "      )}\n      {checkinOpen && memberId && (\n        <CheckinForm familyId={familyId} userId={userId} memberId={memberId} existing={todaysCheckin} onClose={() => setCheckinOpen(false)} onSaved={() => { setCheckinOpen(false); success(t('sleepModule.checkInSaved')); }} />\n      )}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-A67FC7C36FA3",
+   "desc": "Modal at line 274",
+   "then": "\n  return (\n    <Modal open title={t('sleep.logANight')} description={t('sleepModule.theNightIsFiledUnder')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('sleep.lightsOut')} required>{(id) => <Input id={id} name=\"bedtime\" type=\"datetime-local\" defaultValue={localInput(defaultBed)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-AB4F66FAFA9F",
+   "desc": "form at line 275",
+   "then": "  return (\n    <Modal open title={t('sleep.logANight')} description={t('sleepModule.theNightIsFiledUnder')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('sleep.lightsOut')} required>{(id) => <Input id={id} name=\"bedtime\" type=\"datetime-local\" defaultValue={localInput(defaultBed)} />}</Field>\n          <Field label={t('sleep.wokeUp')} required>{(id) => <Input id={id} name=\"wake_time\" type=\"datetime-local\" defaultValue={localInput(defaultWake)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-318FF66AC1FA",
+   "desc": "Input at line 277",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('sleep.lightsOut')} required>{(id) => <Input id={id} name=\"bedtime\" type=\"datetime-local\" defaultValue={localInput(defaultBed)} />}</Field>\n          <Field label={t('sleep.wokeUp')} required>{(id) => <Input id={id} name=\"wake_time\" type=\"datetime-local\" defaultValue={localInput(defaultWake)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2EC6B6462028",
+   "desc": "Input at line 278",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('sleep.lightsOut')} required>{(id) => <Input id={id} name=\"bedtime\" type=\"datetime-local\" defaultValue={localInput(defaultBed)} />}</Field>\n          <Field label={t('sleep.wokeUp')} required>{(id) => <Input id={id} name=\"wake_time\" type=\"datetime-local\" defaultValue={localInput(defaultWake)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.quality')}>{(id) => <Select id={id} name=\"quality\" defaultValue={existing?.quality ?? ''}><option value=\"\">{t('sleep.skip')}</option>{[5, 4, 3, 2, 1].map((q) => <option key={q} value={q}>{q}/5</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E952E778326C",
+   "desc": "Select at line 281",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.quality')}>{(id) => <Select id={id} name=\"quality\" defaultValue={existing?.quality ?? ''}><option value=\"\">{t('sleep.skip')}</option>{[5, 4, 3, 2, 1].map((q) => <option key={q} value={q}>{q}/5</option>)}</Select>}</Field>\n          <Field label={t('sleep.wokeUpTimes')}>{(id) => <Input id={id} name=\"awakenings\" type=\"number\" min={0} max={50} defaultValue={existing?.awakenings ?? 0} />}</Field>\n          <Field label={t('sleep.source')}>{(id) => <Select id={id} name=\"source\" defaultValue={existing?.source ?? 'manual'}>{SLEEP_SOURCES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-8FC75F8492EE",
+   "desc": "Input at line 282",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.quality')}>{(id) => <Select id={id} name=\"quality\" defaultValue={existing?.quality ?? ''}><option value=\"\">{t('sleep.skip')}</option>{[5, 4, 3, 2, 1].map((q) => <option key={q} value={q}>{q}/5</option>)}</Select>}</Field>\n          <Field label={t('sleep.wokeUpTimes')}>{(id) => <Input id={id} name=\"awakenings\" type=\"number\" min={0} max={50} defaultValue={existing?.awakenings ?? 0} />}</Field>\n          <Field label={t('sleep.source')}>{(id) => <Select id={id} name=\"source\" defaultValue={existing?.source ?? 'manual'}>{SLEEP_SOURCES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.badDreamAt2amSleptIn')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-E7C1E100D4C8",
+   "desc": "Select at line 283",
+   "then": "          <Field label={t('sleep.quality')}>{(id) => <Select id={id} name=\"quality\" defaultValue={existing?.quality ?? ''}><option value=\"\">{t('sleep.skip')}</option>{[5, 4, 3, 2, 1].map((q) => <option key={q} value={q}>{q}/5</option>)}</Select>}</Field>\n          <Field label={t('sleep.wokeUpTimes')}>{(id) => <Input id={id} name=\"awakenings\" type=\"number\" min={0} max={50} defaultValue={existing?.awakenings ?? 0} />}</Field>\n          <Field label={t('sleep.source')}>{(id) => <Select id={id} name=\"source\" defaultValue={existing?.source ?? 'manual'}>{SLEEP_SOURCES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.badDreamAt2amSleptIn')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-2BE101F55FAC",
+   "desc": "Textarea at line 285",
+   "then": "          <Field label={t('sleep.source')}>{(id) => <Select id={id} name=\"source\" defaultValue={existing?.source ?? 'manual'}>{SLEEP_SOURCES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.badDreamAt2amSleptIn')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Sunrise className=\"h-4 w-4\" /> {t('sleep.saveNight')}</Button>"
+  },
+  {
+   "id": "CONTROL-3069E9AD040F",
+   "desc": "Button at line 287",
+   "then": "        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.badDreamAt2amSleptIn')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Sunrise className=\"h-4 w-4\" /> {t('sleep.saveNight')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-F83B4BD245CB",
+   "desc": "Button at line 288",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Sunrise className=\"h-4 w-4\" /> {t('sleep.saveNight')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-3D7A7F9B7F02",
+   "desc": "Modal at line 324",
+   "then": "\n  return (\n    <Modal open title={routine ? 'Edit bedtime routine' : 'Set up a bedtime routine'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('sleep.name')}>{(id) => <Input id={id} name=\"name\" defaultValue={routine?.name ?? 'School-night routine'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-A9CAEC3B1A40",
+   "desc": "form at line 325",
+   "then": "  return (\n    <Modal open title={routine ? 'Edit bedtime routine' : 'Set up a bedtime routine'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('sleep.name')}>{(id) => <Input id={id} name=\"name\" defaultValue={routine?.name ?? 'School-night routine'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name=\"target_bedtime\" type=\"time\" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-4613D7BA1EEE",
+   "desc": "Input at line 326",
+   "then": "    <Modal open title={routine ? 'Edit bedtime routine' : 'Set up a bedtime routine'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={t('sleep.name')}>{(id) => <Input id={id} name=\"name\" defaultValue={routine?.name ?? 'School-night routine'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name=\"target_bedtime\" type=\"time\" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>\n          <Field label={t('sleep.wake')}>{(id) => <Input id={id} name=\"target_wake\" type=\"time\" defaultValue={routine?.target_wake.slice(0, 5) ?? '07:00'} />}</Field>"
+  },
+  {
+   "id": "CONTROL-A88EF7A32C47",
+   "desc": "Input at line 328",
+   "then": "        <Field label={t('sleep.name')}>{(id) => <Input id={id} name=\"name\" defaultValue={routine?.name ?? 'School-night routine'} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name=\"target_bedtime\" type=\"time\" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>\n          <Field label={t('sleep.wake')}>{(id) => <Input id={id} name=\"target_wake\" type=\"time\" defaultValue={routine?.target_wake.slice(0, 5) ?? '07:00'} />}</Field>\n          <Field label={t('sleep.windDownMin')}>{(id) => <Input id={id} name=\"wind_down_min\" type=\"number\" min={0} max={240} defaultValue={routine?.wind_down_min ?? 30} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-F40D56C7306C",
+   "desc": "Input at line 329",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name=\"target_bedtime\" type=\"time\" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>\n          <Field label={t('sleep.wake')}>{(id) => <Input id={id} name=\"target_wake\" type=\"time\" defaultValue={routine?.target_wake.slice(0, 5) ?? '07:00'} />}</Field>\n          <Field label={t('sleep.windDownMin')}>{(id) => <Input id={id} name=\"wind_down_min\" type=\"number\" min={0} max={240} defaultValue={routine?.wind_down_min ?? 30} />}</Field>\n        </div>\n        <div>"
+  },
+  {
+   "id": "CONTROL-498E14357881",
+   "desc": "Input at line 330",
+   "then": "          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name=\"target_bedtime\" type=\"time\" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>\n          <Field label={t('sleep.wake')}>{(id) => <Input id={id} name=\"target_wake\" type=\"time\" defaultValue={routine?.target_wake.slice(0, 5) ?? '07:00'} />}</Field>\n          <Field label={t('sleep.windDownMin')}>{(id) => <Input id={id} name=\"wind_down_min\" type=\"number\" min={0} max={240} defaultValue={routine?.wind_down_min ?? 30} />}</Field>\n        </div>\n        <div>\n          <p className=\"mb-1.5 text-xs font-medium text-muted\">{t('sleep.nights')}</p>"
+  },
+  {
+   "id": "CONTROL-A07C7614F5B7",
+   "desc": "button at line 335",
+   "then": "          <p className=\"mb-1.5 text-xs font-medium text-muted\">{t('sleep.nights')}</p>\n          <div className=\"flex flex-wrap gap-2\">\n            {DAYS.map((d, i) => { const on = days.includes(i); return <button type=\"button\" key={d} aria-pressed={on} onClick={() => setDays(on ? days.filter((x) => x !== i) : [...days, i].sort())} className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-11', on ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{d}</button>; })}\n          </div>\n        </div>\n        <Field label={t('sleep.stepsOnePerLine')} hint={`Ideas: ${routineStepIdeas(age).join(' \u2192 ')}`}>{(id) => <Textarea id={id} name=\"steps\" rows={4} defaultValue={routine?.steps.join('\\n') ?? routineStepIdeas(age).join('\\n')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-CB7D959D5198",
+   "desc": "Textarea at line 338",
+   "then": "          </div>\n        </div>\n        <Field label={t('sleep.stepsOnePerLine')} hint={`Ideas: ${routineStepIdeas(age).join(' \u2192 ')}`}>{(id) => <Textarea id={id} name=\"steps\" rows={4} defaultValue={routine?.steps.join('\\n') ?? routineStepIdeas(age).join('\\n')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveRoutine')}</Button>"
+  },
+  {
+   "id": "CONTROL-83C66FA3444D",
+   "desc": "Button at line 340",
+   "then": "        <Field label={t('sleep.stepsOnePerLine')} hint={`Ideas: ${routineStepIdeas(age).join(' \u2192 ')}`}>{(id) => <Textarea id={id} name=\"steps\" rows={4} defaultValue={routine?.steps.join('\\n') ?? routineStepIdeas(age).join('\\n')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveRoutine')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-BBE434DCE90A",
+   "desc": "Button at line 341",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveRoutine')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-BA87FF9CD7E5",
+   "desc": "button at line 375",
+   "then": "      <p className=\"mb-1.5 text-xs font-medium text-muted\">{label}</p>\n      <div className=\"flex gap-2\" role=\"radiogroup\" aria-label={label}>\n        {[1, 2, 3, 4, 5].map((v) => <button type=\"button\" key={v} role=\"radio\" aria-checked={value === v} onClick={() => onChange(v)} className={cn('h-10 w-10 rounded-xl border text-sm coarse:min-h-11', value === v ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{v}</button>)}\n      </div>\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-6A28AA4ED987",
+   "desc": "button at line 380",
+   "then": "  );\n  const Toggle = ({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) => (\n    <button type=\"button\" aria-pressed={value} onClick={() => onChange(!value)} className={cn('rounded-full border px-3 py-1.5 text-sm coarse:min-h-11', value ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted')}>{label}</button>\n  );\n\n  return ("
+  },
+  {
+   "id": "CONTROL-B37F15FA6D04",
+   "desc": "Modal at line 384",
+   "then": "\n  return (\n    <Modal open title={t('sleep.twoMinuteCheckIn')} description={t('sleepModule.todaySHabitsSoThe')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Scale label={t('sleep.energyToday')} value={energy} onChange={setEnergy} />\n        <Scale label={t('sleep.moodToday')} value={mood} onChange={setMood} />"
+  },
+  {
+   "id": "CONTROL-BC7AC5A91A48",
+   "desc": "form at line 385",
+   "then": "  return (\n    <Modal open title={t('sleep.twoMinuteCheckIn')} description={t('sleepModule.todaySHabitsSoThe')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Scale label={t('sleep.energyToday')} value={energy} onChange={setEnergy} />\n        <Scale label={t('sleep.moodToday')} value={mood} onChange={setMood} />\n        <div className=\"flex flex-wrap gap-2\">"
+  },
+  {
+   "id": "CONTROL-F90640FFC6FE",
+   "desc": "Scale at line 386",
+   "then": "    <Modal open title={t('sleep.twoMinuteCheckIn')} description={t('sleepModule.todaySHabitsSoThe')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Scale label={t('sleep.energyToday')} value={energy} onChange={setEnergy} />\n        <Scale label={t('sleep.moodToday')} value={mood} onChange={setMood} />\n        <div className=\"flex flex-wrap gap-2\">\n          <Toggle label={t('sleep.caffeineAfter2pm')} value={caffeine} onChange={setCaffeine} />"
+  },
+  {
+   "id": "CONTROL-C35CDFDA2F79",
+   "desc": "Scale at line 387",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Scale label={t('sleep.energyToday')} value={energy} onChange={setEnergy} />\n        <Scale label={t('sleep.moodToday')} value={mood} onChange={setMood} />\n        <div className=\"flex flex-wrap gap-2\">\n          <Toggle label={t('sleep.caffeineAfter2pm')} value={caffeine} onChange={setCaffeine} />\n          <Toggle label={t('sleep.screensInBed')} value={screens} onChange={setScreens} />"
+  },
+  {
+   "id": "CONTROL-C2943026304E",
+   "desc": "Toggle at line 389",
+   "then": "        <Scale label={t('sleep.moodToday')} value={mood} onChange={setMood} />\n        <div className=\"flex flex-wrap gap-2\">\n          <Toggle label={t('sleep.caffeineAfter2pm')} value={caffeine} onChange={setCaffeine} />\n          <Toggle label={t('sleep.screensInBed')} value={screens} onChange={setScreens} />\n          <Toggle label={t('sleep.exercised')} value={exercised} onChange={setExercised} />\n        </div>"
+  },
+  {
+   "id": "CONTROL-670B5D97252B",
+   "desc": "Toggle at line 390",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          <Toggle label={t('sleep.caffeineAfter2pm')} value={caffeine} onChange={setCaffeine} />\n          <Toggle label={t('sleep.screensInBed')} value={screens} onChange={setScreens} />\n          <Toggle label={t('sleep.exercised')} value={exercised} onChange={setExercised} />\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.napAfterSchoolLatePractice')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-44FFD23F62FA",
+   "desc": "Toggle at line 391",
+   "then": "          <Toggle label={t('sleep.caffeineAfter2pm')} value={caffeine} onChange={setCaffeine} />\n          <Toggle label={t('sleep.screensInBed')} value={screens} onChange={setScreens} />\n          <Toggle label={t('sleep.exercised')} value={exercised} onChange={setExercised} />\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.napAfterSchoolLatePractice')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-5A1E9E3C7F35",
+   "desc": "Textarea at line 393",
+   "then": "          <Toggle label={t('sleep.exercised')} value={exercised} onChange={setExercised} />\n        </div>\n        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.napAfterSchoolLatePractice')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveCheckIn')}</Button>"
+  },
+  {
+   "id": "CONTROL-09FAA234601E",
+   "desc": "Button at line 395",
+   "then": "        <Field label={t('sleep.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={existing?.notes ?? ''} placeholder={t('sleep.napAfterSchoolLatePractice')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveCheckIn')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-EE455F132F26",
+   "desc": "Button at line 396",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{t('sleep.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {t('sleep.saveCheckIn')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

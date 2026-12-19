@@ -1,0 +1,144 @@
+{
+ "file": "components/modules/wishlists-module.tsx",
+ "test": "tests/the-wish-lists-page-keeps-each-members-wishes-and-lets-the-family-claim-gifts-in-secret.test.ts",
+ "tests_passed": 46,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7B17330CC397",
+   "status": "covered",
+   "it": "opens a blank Add a wish dialog on my own list",
+   "note": "Header 'Add a wish' button (current line 146). Also asserted absent on another member's list."
+  },
+  {
+   "id": "CONTROL-51BD71C49719",
+   "status": "covered",
+   "it": "shows that member's list, marks mine \"(you)\" and counts each member's wishes",
+   "note": "Member tab (line 154). Three tabs land on three different lists (Ada 2 wishes, Bo 3, Cy empty state), active styling moves with the tab."
+  },
+  {
+   "id": "CONTROL-4B1EB900C1F4",
+   "status": "covered",
+   "it": "opens the Add a wish dialog from my empty list",
+   "note": "Empty-state 'Add a wish' button (line 173); the test clicks the second button of that name and asserts it is not the header's."
+  },
+  {
+   "id": "CONTROL-19F590468980",
+   "status": "covered",
+   "it": "is named Edit and opens the Edit wish dialog filled with that wish, not its neighbour",
+   "note": "Pencil (line 191). Two wishes, each opens with its own values; the following `it` saves the edit and checks the row and the card. Minor a11y: every card's pencil has the same accessible name 'Edit' with no wish title."
+  },
+  {
+   "id": "CONTROL-7A20BFE709B0",
+   "status": "covered",
+   "it": "removes that wish and no other once confirmed, and the card leaves the screen",
+   "note": "Bin (line 192). Asks first through useConfirm with 'Remove “Mug”?' / 'This can’t be undone.' (separate `it` for the no answer, the database refusal and the zero-row case). Minor a11y: accessible name is 'Remove' with no wish title."
+  },
+  {
+   "id": "CONTROL-D69231F17508",
+   "status": "covered",
+   "it": "opens the wish's shop page in a new tab, without handing the shop the opener",
+   "note": "View link (line 201): href, target=_blank, rel=noopener noreferrer; a javascript: link renders with no href; no link, no anchor."
+  },
+  {
+   "id": "CONTROL-ED036D878DC4",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the View link."
+  },
+  {
+   "id": "CONTROL-F3D71039DF25",
+   "status": "defect",
+   "it": "is offered only on the gift I claimed, and records it as bought on that wish alone",
+   "note": "Mark bought (line 222). The write and its two error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+  },
+  {
+   "id": "CONTROL-A00CD019BC49",
+   "status": "defect",
+   "it": "Claim gift claims an unclaimed wish for me, stamped now, and says so",
+   "note": "Claim / Claimed button (line 227). The claim, the release and both error paths are tested and pass, but the screen is wrong afterwards: see defects 1 and 2."
+  },
+  {
+   "id": "CONTROL-E035C16A5AB3",
+   "status": "covered",
+   "it": "closes through the dialog's own close, writing nothing",
+   "note": "Modal (line 242): its own onClose is invoked and the dialog is gone; both titles (Add a wish / Edit wish) asserted."
+  },
+  {
+   "id": "CONTROL-2C2611A0F739",
+   "status": "covered",
+   "it": "adds the wish to my own list with every field as typed, closes, and the new card is on screen",
+   "note": "Form (line 243): insert carries family_id, member_id (self), created_by and all five fields; toast, dialog closed, card and tab count on screen. Blank title and zero-row edit covered by the next two `it`s."
+  },
+  {
+   "id": "CONTROL-B84B21AE96F7",
+   "status": "covered",
+   "it": "is a text box under that label; what is typed shows in it and is saved trimmed as the wish's title",
+   "note": "Title input (line 245). The fields are controlled and carry no `name`, so each is located by its visible label and driven through its own onChange; nothing is injected by name."
+  },
+  {
+   "id": "CONTROL-46B8E008998E",
+   "status": "covered",
+   "it": "is a URL box under that label; the address typed is saved trimmed as the wish's link and opens from the card",
+   "note": "Link input (line 249), type=url; emptying it on an edit clears the column (next `it`)."
+  },
+  {
+   "id": "CONTROL-EBCCA3DF9358",
+   "status": "covered",
+   "it": "is a number box in cents steps from zero; the amount typed is saved as a number and shown on the card",
+   "note": "Price input (line 252); emptying it on an edit saves null (next `it`)."
+  },
+  {
+   "id": "CONTROL-A322A209071B",
+   "status": "covered",
+   "it": "offers the three priorities under that label; the one picked is saved and badges the card",
+   "note": "Priority select (line 257): options low/medium/high, non-default 'low' picked, saved, badge and sort position on screen. The option labels are hard-coded English."
+  },
+  {
+   "id": "CONTROL-DEEE9A6D53B6",
+   "status": "covered",
+   "it": "is a text area under that label; what is typed is saved trimmed as the wish's notes and shown on the card",
+   "note": "Notes textarea (line 263)."
+  },
+  {
+   "id": "CONTROL-FA2F305AC354",
+   "status": "covered",
+   "it": "is a plain button that closes the dialog without saving, and the next Add starts blank",
+   "note": "Cancel (line 266), type=button."
+  },
+  {
+   "id": "CONTROL-2A1547B7782F",
+   "status": "covered",
+   "it": "is the form's submit, reads Add wish, and reads Saving… and is disabled while the write is in flight",
+   "note": "Submit (line 267): located inside the form, type=submit; pending label and disabled state read while the insert is in flight; the refusal `it` shows the error, keeps the dialog and re-enables. Labels 'Add wish' / 'Save changes' / 'Saving…' are hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Claiming, releasing or marking a gift bought does not change the screen: the card keeps its old badge and buttons until the page is reloaded, so a second press repeats the first write instead of undoing it.",
+   "evidence": "components/modules/wishlists-module.tsx toggleClaim (L116-126) and togglePurchased (L128-133) never call refresh(), unlike save and remove, and wishlist_items is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so no event re-reads the list. After 'Claim gift' the toast says 'You claimed this gift' while the card still reads 'Unclaimed' with a 'Claim gift' button; pressing it again re-claims (stale claimed_by null) rather than releasing."
+  },
+  {
+   "summary": "A giver who has marked their claimed gift bought loses the 'Bought' toggle and is shown a 'Claim gift' button that actually releases their claim and un-marks the purchase.",
+   "evidence": "The toggle (L221) and the button label (L227-228) test cs === 'claimed_by_you', but claimState returns 'purchased' whenever is_purchased is true, even for the claimer. So the `w.is_purchased ? 'Bought'` branch is unreachable, 'Mark bought' cannot be undone, and canClaim stays true so the primary 'Claim gift' button renders and toggleClaim takes the `mine` branch ({claimed_by:null, claimed_at:null, is_purchased:false})."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed): toasts 'Wish updated', 'Added to your wish list', 'Released', 'You claimed this gift'; badges Unclaimed / You're getting this / Claimed / Purchased; 'Mark bought' / 'Bought'; 'Saving…' / 'Save changes' / 'Add wish'; the priority labels; '(you)'; 'Someone'; both empty-state descriptions; 'Failed to load wish lists'.",
+   "evidence": "components/modules/wishlists-module.tsx L38-44, L65, L101, L125, L136, L158, L172, L223, L267; lib/wishlists/gifts.ts WISH_PRIORITY_LABELS."
+  },
+  {
+   "summary": "Minor a11y (not fixed): every card's pencil and bin share the accessible names 'Edit' and 'Remove' with no wish title; the member tabs do not expose which is selected (no aria-pressed/aria-current).",
+   "evidence": "components/modules/wishlists-module.tsx L154-156, L191-192."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Claim, release and mark-bought now re-read the list after a confirmed write, so the card's badge and buttons change at once (5 new tests failed before the fix).",
+   "commit": "198e5bdd0caf28dfcee61cfbe1b2f873fe8d6a72"
+  },
+  {
+   "summary": "A gift the viewer claimed and bought keeps its Bought toggle and a Claimed (release) button instead of a misleading Claim gift button.",
+   "commit": "198e5bdd0caf28dfcee61cfbe1b2f873fe8d6a72"
+  }
+ ]
+}

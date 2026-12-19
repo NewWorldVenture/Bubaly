@@ -1,0 +1,78 @@
+{
+  "file": "app/(app)/admin/marketing/reviews/review-row.tsx",
+  "test": "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts",
+  "tests_passed": 10,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-52ED6C0E9AF1",
+      "status": "covered",
+      "it": "the Approve button approves the review, is disabled while the write is in flight, and the refreshed row shows it approved",
+      "note": "Approve button (now line 50): moderateReviewAction('review-7','approved'), all moderation buttons disabled while pending, refreshed row shows Approved and hides Approve."
+    },
+    {
+      "id": "CONTROL-8EDCE49499C5",
+      "status": "covered",
+      "it": "the Feature button features the review and the refreshed row shows it featured",
+      "note": "Feature button (now line 51), driven from an approved review."
+    },
+    {
+      "id": "CONTROL-DA3EDD4C8E52",
+      "status": "covered",
+      "it": "the Reject button rejects the review, and a refused write is not swallowed",
+      "note": "Reject button (now line 52); a rejected action reaches the transition (React rethrows to admin/error.tsx)."
+    },
+    {
+      "id": "CONTROL-48D9968A85AD",
+      "status": "covered",
+      "it": "the Reply button opens the reply form prefilled with the current reply, and closes it again",
+      "note": "Reply toggle (now line 53)."
+    },
+    {
+      "id": "CONTROL-1B8C1C05FBB3",
+      "status": "defect",
+      "it": "the Delete button is named and deletes this review",
+      "note": "Delete icon button (now line 55, aria-label a11y.delete): deletes a customer review on one tap with no confirmation, and stays enabled while a delete is in flight."
+    },
+    {
+      "id": "CONTROL-B5999F784999",
+      "status": "covered",
+      "it": "the reply form saves the typed reply for this review, closes, and the refreshed row shows the reply",
+      "note": "Form action called with a FormData built from the form's own fields; form closes; refreshed row shows 'Your reply'. A refused save keeps the form open (separate it)."
+    },
+    {
+      "id": "CONTROL-70FFFC044BB9",
+      "status": "covered",
+      "it": "the hidden id field sends the id of the review the form belongs to",
+      "note": "Hidden input name=id value=review.id, located and asserted, with a non-default review id."
+    },
+    {
+      "id": "CONTROL-EE1A2770DC6F",
+      "status": "covered",
+      "it": "the reply form saves the typed reply for this review, closes, and the refreshed row shows the reply",
+      "note": "Textarea located by placeholder, name=reply asserted, non-default typed value reaches replyToReviewAction."
+    },
+    {
+      "id": "CONTROL-18705B11DBCC",
+      "status": "covered",
+      "it": "the Save reply button is the form's submit, named, and disabled while the form is in flight",
+      "note": "Now a SubmitButton: type=submit, disabled and aria-busy while useFormStatus is pending."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "The review Delete button deletes a customer review on one tap with no confirmation, and is not disabled while a delete is in flight (a double click sends a second delete that fails with 'Review not found' and lands on the error page).",
+      "evidence": "review-row.tsx line 55: <button aria-label={t('a11y.delete')} onClick={() => start(async () => { await deleteReviewAction(review.id); })} ...> with no useConfirm and no disabled={pending}."
+    },
+    {
+      "summary": "Hard-coded English on the row: 'Anonymous' for a review without an author name, and the status/source labels from STATUS_LABELS/SOURCE_LABELS in lib/marketing/reviews.ts are English literals not run through t().",
+      "evidence": "review-row.tsx line 34 `review.author_name || 'Anonymous'`; lines 37-38 STATUS_LABELS/SOURCE_LABELS."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "The review Delete button now asks first (confirm.deleteNamed with the review's title, else its author, else its star rating; confirm.cannotBeUndone) and is disabled while a delete is in flight.",
+      "commit": "a6e2fc8ec"
+    }
+  ]
+}

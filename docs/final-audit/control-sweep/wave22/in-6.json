@@ -1,0 +1,25 @@
+{
+ "file": "components/family/conflict-resolver.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D64A096A1720",
+   "desc": "ConflictCard at line 67",
+   "then": "    <div className=\"space-y-4\">\n      {visible.map((c) => (\n        <ConflictCard\n          key={c.key}\n          conflict={c}\n          onResolved={() => setResolved((s) => new Set(s).add(c.key))}"
+  },
+  {
+   "id": "CONTROL-D3887FEBD84C",
+   "desc": "button at line 140",
+   "then": "          <p className=\"text-xs font-medium text-brand-text\">{t('conflictResolver.quickFix')}</p>\n          <p className=\"mt-0.5 text-sm\">{conflict.quickFix.label} {t('conflictResolver.newTime')} {conflict.quickFix.newWhenLabel}.</p>\n          <button\n            onClick={applyQuickFix}\n            disabled={pending}\n            className=\"mt-2 inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-87B7EC3BF5F9",
+   "desc": "button at line 163",
+   "then": "          </div>\n        ) : (\n          <button\n            onClick={askAi}\n            disabled={aiBusy}\n            className=\"inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-55FDEFF95C64",
+   "desc": "button at line 175",
+   "then": "\n      <div className=\"mt-3 flex justify-end\">\n        <button onClick={onDismiss} className=\"inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg\">\n          <X className=\"h-3.5 w-3.5\" /> {t('conflictResolver.dismiss')}\n        </button>\n      </div>"
+  }
+ ]
+}

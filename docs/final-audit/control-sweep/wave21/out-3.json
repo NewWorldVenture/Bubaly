@@ -1,0 +1,15 @@
+{"file":"components/wallet/wallet-settings-view.tsx",
+ "test":"tests/the-wallet-settings-page-sets-each-childs-bucket-split-gift-auto-accept-and-approval-threshold.test.ts",
+ "tests_passed":7,"zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-670D6BAFB4B2","status":"covered","it":"CONTROL-670D6BAFB4B2 typing in a bucket percentage changes that bucket, clamps to 0-100, and saves the new split","note":"Bucket inputs located by aria-labelledby label; 150 clamps to 100 with the must-total-100 warning and Save disabled; blank becomes 0; re-split 40/40/10/10 is sent to saveWalletRuleAction for Ava only."},
+  {"id":"CONTROL-32569F087401","status":"covered","it":"CONTROL-32569F087401 the Auto-accept gifts switch flips its checked state and saves the new choice","note":"role=switch aria-checked flips false->true, save sends autoAcceptGifts:true; flipping back makes Save disabled again."},
+  {"id":"CONTROL-DBF68F93A1CE","status":"covered","it":"CONTROL-DBF68F93A1CE the approval threshold input saves the amount in cents and refuses a negative one","note":"Located by aria-label; -5 toasts enterAValidApprovalThreshold with no action call; 12.34 saves requireApprovalOverCents:1234."},
+  {"id":"CONTROL-510358EAA10D","status":"covered","it":"CONTROL-510358EAA10D the Save button shows its pending state, toasts success, refreshes, and settles once the page re-reads","note":"Pending: data-loading and disabled; success toast and router.refresh; re-render with saved row shows new values and Save disabled. Failure path covered by 'CONTROL-510358EAA10D a refused save shows the server error and keeps the edits on screen'. Label 'Save'/'Saving…' is hard-coded English (recorded)."}
+ ],
+ "defects":[
+  {"summary":"Save button label 'Save' / 'Saving…' is hard-coded English, not translated","evidence":"components/wallet/wallet-settings-view.tsx line 166: {saving ? 'Saving…' : 'Save'}"},
+  {"summary":"Save failure fallback message 'Could not save settings' is hard-coded English","evidence":"components/wallet/wallet-settings-view.tsx line 88: toastError(res.error ?? 'Could not save settings')"}
+ ],
+ "fixed":[]
+}

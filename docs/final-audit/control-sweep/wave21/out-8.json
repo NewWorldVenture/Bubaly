@@ -1,0 +1,8 @@
+{"file":"components/medical/print-sheet.tsx","test":"tests/a-medical-print-sheet-shows-a-familys-providers-or-check-in-details-ready-to-print-or-close.test.ts","tests_passed":6,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-7D5EE005F111","status":"covered","it":"CONTROL-7D5EE005F111 the Close button is named Close and closes the sheet back to the records page","note":"SheetShell toolbar close button (now line 79): aria-label 'Close', first toolbar button; click calls onClose once and the host (mirroring medical-records-module's state) unmounts the sheet. X icon is decorative."},
+{"id":"CONTROL-C1A5F8C84424","status":"covered","it":"CONTROL-C1A5F8C84424 the Print / Save as PDF button opens the browser print dialog and leaves the sheet open","note":"Now line 84: named 'Print / Save as PDF'; click calls window.print once (stubbed global) and does not close the sheet."},
+{"id":"CONTROL-F07BDA351EC7","status":"covered","it":"CONTROL-F07BDA351EC7 the provider sheet is titled by kind, counts the providers, lists each one, and its Close returns to the page","note":"ProviderInfoSheet's SheetShell (now line 128): title/subtitle now translated ('Dental providers', 'Sam Rivera · 2 providers'), providers listed, close wired to onClose; whole-family variant covered by a second it."},
+{"id":"CONTROL-B5170BE29613","status":"covered","it":"CONTROL-B5170BE29613 the check-in sheet is titled by kind, names the member with their age, fills every section, and its Close returns to the page","note":"CheckInSheet's SheetShell (now line 190): 'Dental check-in', 'Sam Rivera · Age 11', every section filled, close wired to onClose; medical variant omits dental notes."}
+],
+"defects":[]}

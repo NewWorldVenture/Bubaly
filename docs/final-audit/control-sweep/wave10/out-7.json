@@ -1,0 +1,120 @@
+{
+ "file": "components/settings/navigation-choices.tsx",
+ "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+ "tests_passed": 16,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C4CC0F9E201B",
+   "status": "defect",
+   "it": "Reset puts the whole sidebar back to the default layout and says so",
+   "note": "Header Reset button (line 254). Drives save with DEFAULT keys and {} children, success toast, default-layout note and disabled state. Defect: one tap discards the whole custom layout (order, removals and every sub-page change) with no confirmation."
+  },
+  {
+   "id": "CONTROL-618CA13FA42C",
+   "status": "covered",
+   "it": "the outcome-first preset saves the preset and shows the layout the server returns",
+   "note": "Preset button (line 266): disabled until the read lands, saves {preset:\"outcomes\"}, screen shows the returned order, success toast; refusal path in \"the outcome-first preset keeps the layout and says why when the save is refused\"."
+  },
+  {
+   "id": "CONTROL-2FE821E9326A",
+   "status": "covered",
+   "it": "Refresh this page re-reads a layout that failed to load",
+   "note": "Refresh button inside the load-error alert (line 267): re-runs loadSidebarPrefs, alert gone, list shows the re-read layout."
+  },
+  {
+   "id": "CONTROL-9EC38849F3A1",
+   "status": "defect",
+   "it": "the sub-page toggle opens and closes a group’s sub-page editor",
+   "note": "Group toggle (line 295) opens and closes the sub-page editor. Defects: label \"{n} sub-page(s)\" is hard-coded English, and the disclosure has no aria-expanded."
+  },
+  {
+   "id": "CONTROL-8FD031D3A768",
+   "status": "covered",
+   "it": "Move up swaps a destination with the one above it, holds the list while it saves, and shows the result",
+   "note": "Line 303. First row disabled; save args, screen order, pending-disabled state; failure rollback in \"Move up puts the old order back and says so when the save fails\"."
+  },
+  {
+   "id": "CONTROL-EE6B765057A5",
+   "status": "covered",
+   "it": "Move down swaps a destination with the one below it",
+   "note": "Line 307. Last row disabled; lands on a different order from Move up."
+  },
+  {
+   "id": "CONTROL-AA401BD7E504",
+   "status": "covered",
+   "it": "Remove takes a destination off the sidebar, and the last one cannot be removed",
+   "note": "Line 311. One-tap removal is re-addable from the picker (or All Services), like removeCity in STILL_UNCONFIRMED, so not treated as destructive."
+  },
+  {
+   "id": "CONTROL-F49B30CC7854",
+   "status": "covered",
+   "it": "a sub-page’s Move up swaps it with the sub-page above",
+   "note": "Line 329."
+  },
+  {
+   "id": "CONTROL-4B71BD77B71D",
+   "status": "covered",
+   "it": "a sub-page’s Move down swaps it with the sub-page below",
+   "note": "Line 331."
+  },
+  {
+   "id": "CONTROL-00B98851BCB5",
+   "status": "covered",
+   "it": "a sub-page’s Remove drops it from the group and offers it back to add",
+   "note": "Line 333."
+  },
+  {
+   "id": "CONTROL-1A2F277A9D10",
+   "status": "covered",
+   "it": "a removed sub-page’s add chip puts it back at the end of the group",
+   "note": "Line 343."
+  },
+  {
+   "id": "CONTROL-0BEE2A5BD4CF",
+   "status": "defect",
+   "it": "Reset Meals sub-pages restores the group’s default sub-pages and leaves the destinations alone",
+   "note": "Line 352. Works; defect: label \"Reset {label} sub-pages\" is hard-coded English."
+  },
+  {
+   "id": "CONTROL-F93B3AD16935",
+   "status": "defect",
+   "it": "Add a destination opens the picker, and Close shuts it",
+   "note": "Line 367. Works; defect: \"Add a destination\"/\"Close\" and the \"{n} of {max} destinations · loading…\" counter beside it are hard-coded English."
+  },
+  {
+   "id": "CONTROL-D24644DCDEDB",
+   "status": "covered",
+   "it": "a destination in the picker is added to the end of the sidebar",
+   "note": "Line 379."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Reset discards the whole custom sidebar layout on one tap with no confirmation.",
+   "evidence": "reset() (navigation-choices.tsx:205) calls persist([...DEFAULT_SIDEBAR_NAV_KEYS], {}) directly from the header button; no useConfirm. Order, removals and every group sub-page layout are overwritten server-side."
+  },
+  {
+   "summary": "Before the saved layout loads, or after the load fails, every edit control (move, remove, add, sub-page controls, Reset) is enabled but a click silently does nothing.",
+   "evidence": "persist() returns false when !loaded (line 138) with no message; the buttons are disabled only on saving (lines 254, 303-312, 329-334, 343, 352, 379). The list shown is the localStorage cache, so a member can click Move/Remove and see no change and no error."
+  },
+  {
+   "summary": "Hard-coded English on the screen: \"{n} sub-page(s)\", \"Reset {label} sub-pages\", \"{n} of {max} destinations · loading…\", \"Add a destination\", \"Close\".",
+   "evidence": "navigation-choices.tsx lines 298, 354, 365, 368."
+  },
+  {
+   "summary": "The sub-page group toggle is a disclosure without aria-expanded.",
+   "evidence": "navigation-choices.tsx line 295: button toggles openGroups but exposes no expanded state."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Reset now asks (navigationChoices.resetQ / resetBody, in all 7 catalogues) before discarding the whole layout; declining saves nothing.",
+   "commit": "eeaaea9ed"
+  },
+  {
+   "summary": "Every edit control (move, remove, add, sub-page controls, Reset) is disabled until the saved layout is read and stays disabled after a failed read, instead of silently ignoring clicks.",
+   "commit": "eeaaea9ed"
+  }
+ ]
+}

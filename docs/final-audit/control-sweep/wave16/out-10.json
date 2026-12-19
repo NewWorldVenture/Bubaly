@@ -1,0 +1,60 @@
+{
+ "file": "components/modules/playbook-module.tsx",
+ "test": "tests/the-family-playbook-lets-a-family-save-or-dismiss-what-bubaly-learned-and-look-for-more.test.ts",
+ "tests_passed": 11,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9F4FB116EE2B",
+   "status": "covered",
+   "it": "the header \"Find new insights\" button asks Bubaly to learn again, spins while it learns, and shows what it found",
+   "note": "Header refresh button (now line 94). Click calls refreshPlaybookAction(), button disabled with spinning icon while pending, toast foundMany and new cards on screen; failure path in the sibling it. Its label text ('Find new insights' / 'Learning…') is hard-coded English, recorded as a defect."
+  },
+  {
+   "id": "CONTROL-489A51CC359E",
+   "status": "covered",
+   "it": "the Knowledge Base tile is a link that opens the Knowledge Base",
+   "note": "next/link to /dashboard/knowledge (now line 105); asserted href and its visible name."
+  },
+  {
+   "id": "CONTROL-2591D5EC851C",
+   "status": "covered",
+   "it": "the error state's retry re-reads the suggestions and shows them once the read succeeds",
+   "note": "ErrorState onRetry=refresh (now line 120); retry re-reads, alert gone, card shown."
+  },
+  {
+   "id": "CONTROL-686F4EA6DA9B",
+   "status": "covered",
+   "it": "the empty state's \"Find new insights\" button learns and puts the new cards on screen",
+   "note": "Empty-state refresh button (now line 127); also the added:0 honest-message path."
+  },
+  {
+   "id": "CONTROL-6F9F62DF7F35",
+   "status": "defect",
+   "it": "the Dismiss button on a card dismisses that suggestion and takes the card off screen",
+   "note": "Dismiss button (now line 177): calls dismissSuggestionAction({id}), holds the card's buttons while running, removes card; refusal toast covered. Defect: if the action throws (network/server error) busyId is never cleared and nothing is said. Dismissal is a triage of a machine suggestion, not deletion of composed content, so no confirm added."
+  },
+  {
+   "id": "CONTROL-1F6BD0A1E8B1",
+   "status": "defect",
+   "it": "the Save button saves that suggestion to the Knowledge Base, says so, and moves it to the saved count",
+   "note": "Save button (now line 186): calls acceptSuggestionAction({id}), toast, card leaves, saved tile 0->1; disabled on expired; refusal toast covered. Defect: a thrown action leaves the card's buttons disabled forever with no message."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A thrown accept/dismiss server action leaves the card's Save and Dismiss buttons disabled forever and tells the user nothing",
+   "evidence": "components/modules/playbook-module.tsx onAccept/onDismiss: setBusyId(s.id); const res = await acceptSuggestionAction(...) / dismissSuggestionAction(...); setBusyId(null) -- no try/finally, so a rejected promise (network failure, requireUserContext throwing) skips setBusyId(null) and the toast; the rejection is unhandled. The repo's pattern (tests/a-thrown-action-does-not-leave-a-button-spinning.test.ts) is catch + show message (fallback globalError.somethingWentWrong) + clear busy in finally."
+  },
+  {
+   "summary": "Hard-coded English on the Playbook screen",
+   "evidence": "Header button text 'Learning…' / 'Find new insights' (the empty-state button uses t('playbook.findNewInsights')), confidence labels 'Very likely'/'Likely'/'Worth a look', 'The family', 'Learned from your family’s activity', 'Invalid expiry…', 'Expired: ', 'Stops being true: ', and toast fallbacks 'Could not learn right now'/'Could not save'/'Could not dismiss'. Not fixed in this wave (pure i18n)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A thrown accept/dismiss server action leaves the card's Save and Dismiss buttons disabled forever and tells the user nothing",
+   "commit": "bb3b9b2bedcbbcaa93b8abc5b1d06909e168ad96"
+  }
+ ]
+}

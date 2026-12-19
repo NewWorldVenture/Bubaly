@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/display/display-self-check.tsx",
+  "test": "tests/the-display-self-check-runs-four-checks-on-this-tablet-and-reports-only-what-it-measured.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-444827C28F86",
+    "it": "CONTROL-444827C28F86 pressing Run the checks on a capable tablet asks for the screen lock, hands it back, and shows a pass on each of the four rows",
+    "note": "The Run the checks button (now aria-disabled while busy instead of natively disabled). Six further its cover the untested state, shortfall/missing-API/throwing-check outcomes, the in-progress state with the refused second press, and a re-run replacing earlier answers. No server action: the boundary mocked is navigator/document."
+   }
+  ]
+ },
+ {
+  "component": "components/app/display-comfort.tsx",
+  "test": "tests/display-comfort-lets-a-member-pick-the-apps-text-size-and-spacing-on-this-device.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-FF52E27D6224",
+    "it": "CONTROL-FF52E27D6224 choosing Cozy keeps it on this device, rescales the app at once and moves the tick",
+    "note": "The one mapped button is rendered four times (Auto, Standard, Cozy, Relaxed). Each is clicked on the real DisplayComfort mounted beside the real RoleDensity; the pressed state, the tick, localStorage and html data-density are asserted. Also driven by the it.each 'a child who picks ...' cases and 'choosing Auto forgets the device choice and returns to the role default'. Works in a normal browser; two edge defects are recorded below (storage blocked, another tab)."
+   }
+  ]
+ }
+]

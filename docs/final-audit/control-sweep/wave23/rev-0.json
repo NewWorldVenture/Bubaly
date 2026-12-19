@@ -1,0 +1,44 @@
+[
+ {
+  "component": "app/(marketing)/f/[id]/form-renderer.tsx",
+  "test": "tests/a-public-marketing-form-checks-its-fields-and-sends-the-submission.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8D02D3EA91C9",
+    "it": "CONTROL-8D02D3EA91C9 submitting the form posts the cleaned values to the form endpoint and replaces it with the thank-you card",
+    "note": "Also covered by the refused-submission (server field errors + toast) and non-JSON/network-failure its. Asserts POST url/method/body, trimmed values, blank optionals dropped, thank-you card + success message, conversion beacon only on success."
+   },
+   {
+    "id": "CONTROL-0254A1A95911",
+    "it": "CONTROL-0254A1A95911 the Message textarea is labelled, marked required, sends what was typed and says when it is left blank",
+    "note": "Located via its real Field label (htmlFor matches id), name asserted; blank shows 'Message is required' in role=alert with no request; multi-line value reaches the endpoint."
+   },
+   {
+    "id": "CONTROL-1EEE738A793C",
+    "it": "CONTROL-1EEE738A793C each input has the type and autofill hint of its field, sends its value and flags a bad email",
+    "note": "text/email/tel/number inputs located by label; name, type and autoComplete asserted; bad email and missing required name flagged before any request; non-default values sent."
+   },
+   {
+    "id": "CONTROL-AC8FB13DE092",
+    "it": "CONTROL-AC8FB13DE092 the submit button carries the form label, is the form submit, and is disabled while the submission is in flight",
+    "note": "type=submit, accessible name from submitLabel, disabled/loading while fetch pending, re-enabled after a 503 with the server message toasted. Default 'Submit' label covered by a second it. Default label and default success message are hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "components/referrals/referral-home-card.tsx",
+  "test": "tests/the-home-referral-card-links-to-referrals-and-can-be-dismissed-for-good.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C95EE8094CC4",
+    "it": "CONTROL-C95EE8094CC4 the wide-screen Get your link button opens the referrals page",
+    "note": "Link at current line 46: the sm+ filled button; asserts name, href /referrals, responsive classes, route exists."
+   },
+   {
+    "id": "CONTROL-CDC6FAA1E9DE",
+    "it": "CONTROL-CDC6FAA1E9DE the phone Get your link text link opens the referrals page",
+    "note": "Link at current line 52: the sm:hidden text link; asserts name, href /referrals, route exists."
+   }
+  ]
+ }
+]

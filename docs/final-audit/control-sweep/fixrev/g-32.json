@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/care-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-7CED5432EE73",
+    "file": "components/modules/care-module.tsx",
+    "control": "button at line 202",
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "defect": "Row inserted with the right member/type/author and a translated toast; refusal case covered too. Defect: the new entry never appears on the screen (no re-read; care_log is not in the realtime publication)."
+   },
+   {
+    "id": "CONTROL-3D22034ABA27",
+    "file": "components/modules/care-module.tsx",
+    "control": "button at line 248",
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "defect": "Edit opens 'Edit care entry' prefilled; changed note is saved and the dialog closes. Defect: the timeline keeps showing the old note (no re-read after the update)."
+   },
+   {
+    "id": "CONTROL-64940AFCCEA1",
+    "file": "components/modules/care-module.tsx",
+    "control": "button at line 249",
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "defect": "Asks the translated question via window.confirm; decline keeps the row, yes deletes it with a toast. Defect: the deleted entry stays on the screen."
+   },
+   {
+    "id": "CONTROL-548FEBCE19B6",
+    "file": "components/modules/care-module.tsx",
+    "control": "form at line 266",
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "defect": "Insert with member, type, author; toast; dialog closes. Failure case: error toast, dialog stays with the typed note. Defect: the saved entry does not appear on the screen."
+   },
+   {
+    "id": "CONTROL-EE77C37AD9AD",
+    "file": "components/modules/care-module.tsx",
+    "control": "Button at line 296",
+    "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+    "defect": "type=submit, disabled while saving, label switches for edit. Defect (minor i18n, not fixed): labels 'Saving\u2026', 'Save changes', 'Log care' are hard-coded English literals instead of tr() keys."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/career-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FD09E2C17A6F",
+    "file": "components/modules/career-module.tsx",
+    "control": "Select at line 358",
+    "test": "tests/the-career-hub-keeps-a-members-job-search-applications-and-resumes.test.ts",
+    "defect": "Create path covered (options, default, empty refusal, chosen member saved). On edit the select is disabled, so the browser leaves member_id out of FormData and onSubmit refuses with 'whose profile is this': an existing search cannot be saved. Not encoded in a test (the harness submit ignores disabled)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/celebrations-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F5CA22355A0D",
+    "file": "components/modules/celebrations-module.tsx",
+    "control": "Button at line 95",
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "defect": "Opens the dialog for a parent, hidden for adult/teen/child/guest. Its label 'Add' is hard-coded English (also the dialog submit)."
+   },
+   {
+    "id": "CONTROL-EE556B1FE718",
+    "file": "components/modules/celebrations-module.tsx",
+    "control": "button at line 122",
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "defect": "Confirm, decline, failure and zero-row paths work (line 131 now). After a successful delete the row stays on screen: family_dates is not in the realtime publication and remove() never re-reads."
+   },
+   {
+    "id": "CONTROL-757920F1AEA9",
+    "file": "components/modules/celebrations-module.tsx",
+    "control": "form at line 131",
+    "test": "tests/the-celebrations-page-lists-upcoming-dates-and-lets-a-parent-add-and-remove-them.test.ts",
+    "defect": "Insert carries family_id, trimmed title, kind, event_date, created_by; toast; dialog closes and resets. The new date does not appear on screen: add() never re-reads and family_dates has no realtime events."
+   }
+  ]
+ }
+]

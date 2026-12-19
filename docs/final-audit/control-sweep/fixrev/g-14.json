@@ -1,0 +1,76 @@
+[
+ {
+  "file": "components/dashboard/ai-home-dashboard.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-14A8B30FDC3A",
+    "file": "components/dashboard/ai-home-dashboard.tsx",
+    "control": "Link at line 616",
+    "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+    "defect": "Links are right (event -> /dashboard/calendar, reminder -> /dashboard/reminders) and the event time is in the family zone, but a reminder's time is printed with the en-US fmtTime in the SERVER's zone: a 6:30 PM New York reminder reads 10:30 PM on a UTC host."
+   },
+   {
+    "id": "CONTROL-0394C1888999",
+    "file": "components/dashboard/ai-home-dashboard.tsx",
+    "control": "Link at line 660",
+    "test": "tests/the-home-dashboard-links-each-card-to-the-page-it-summarises.test.ts",
+    "defect": "Event -> /dashboard/calendar, reminder -> /dashboard/reminders, in time order; but a reminder's date/time uses toLocaleDateString with no timeZone, so a Thu Sep 10 9:15 PM New York reminder reads 'Sep 11, 1:15 AM' on a UTC host."
+   }
+  ]
+ },
+ {
+  "file": "components/dashboard/dashboard-weather.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-116D7FCCDBAC",
+    "file": "components/dashboard/dashboard-weather.tsx",
+    "control": "Link at line 58",
+    "test": "tests/the-dashboard-weather-tile-shows-current-conditions-where-you-are-and-links-to-the-weather-page.test.ts",
+    "defect": "Fallback Weather link (line 58) is covered for no geolocation, refused location and a null forecast (three its). Defect: when the forecast or place request throws (offline, 15s fetch timeout, oversized body), the async geolocation callback rejects and the tile stays on the pulsing placeholder forever; this fallback link never appears."
+   }
+  ]
+ },
+ {
+  "file": "components/dashboard/family-dashboard.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3434A12E5075",
+    "file": "components/dashboard/family-dashboard.tsx",
+    "control": "Link at line 321",
+    "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+    "defect": "The seven day links go to /dashboard/meals and the planned day shows its meal, but each link had no accessible name (an icon or an emoji only). Fixed in the second commit: aria-label \"Meals on <weekday, date>\"."
+   }
+  ]
+ },
+ {
+  "file": "components/dashboard/quick-actions.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5D0D3239E81A",
+    "file": "components/dashboard/quick-actions.tsx",
+    "control": "button at line 112",
+    "test": "tests/the-dashboard-quick-actions-let-a-member-customize-their-shortcut-tiles-and-a-parent-set-the-family-rules.test.ts",
+    "defect": "Reset deletes the personal layout on one tap with no confirmation, and after it the screen keeps showing the unsaved draft / old tiles instead of the default. The it covers the action call, toasts, refresh and failure only."
+   }
+  ]
+ },
+ {
+  "file": "components/display/kitchen-timers.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0C4287C37889",
+    "file": "components/display/kitchen-timers.tsx",
+    "control": "form at line 118",
+    "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+    "defect": "onSubmit prevents default, starts 1440 min (24:00:00) and ignores 0 / 1441. Defect: for 0 or >1440 the Start button stays enabled and the submit silently does nothing, no feedback."
+   },
+   {
+    "id": "CONTROL-84F4087BA812",
+    "file": "components/display/kitchen-timers.tsx",
+    "control": "button at line 164",
+    "test": "tests/the-kitchen-timers-widget-runs-preset-and-custom-countdowns-and-chimes-when-one-finishes.test.ts",
+    "defect": "Named 'Dismiss Tea timer'; finished timer chimes once, shows Done!, dismiss removes it from screen and localStorage. Defect: on a RUNNING timer the same button cancels the countdown in one tap with no confirmation."
+   }
+  ]
+ }
+]

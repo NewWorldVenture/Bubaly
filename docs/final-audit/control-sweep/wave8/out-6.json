@@ -1,0 +1,182 @@
+{
+ "file": "components/dashboard/family-dashboard.tsx",
+ "test": "tests/the-family-dashboard-shows-the-households-day-and-links-every-card-to-the-page-behind-it.test.ts",
+ "tests_passed": 33,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-5525E6D2B456",
+   "status": "covered",
+   "it": "CONTROL-5525E6D2B456 each stat card is one link carrying its count, its label and where it goes",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-E8A30DD6BFC1",
+   "status": "covered",
+   "it": "CONTROL-E8A30DD6BFC1 the five tool tiles are named links to import, scan, briefing, assistant and the kitchen display",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-CBC6F6B2B25F",
+   "status": "covered",
+   "it": "CONTROL-CBC6F6B2B25F Today’s Schedule lists today’s events in the family’s clock, with a View Calendar link beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-ECA5E2927457",
+   "status": "covered",
+   "it": "CONTROL-ECA5E2927457 Today’s Schedule ends with a View full calendar link, also when nothing is scheduled",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-AA4B6D02D8DF",
+   "status": "covered",
+   "it": "CONTROL-AA4B6D02D8DF Upcoming Events lists what comes after today with its date, with a View all link beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-0A13F3F51599",
+   "status": "covered",
+   "it": "CONTROL-0A13F3F51599 Upcoming Events ends with a View full calendar link, also when nothing is coming up",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-EC8392BC55F6",
+   "status": "covered",
+   "it": "CONTROL-EC8392BC55F6 the assistant card says what needs attention and its Ask Anything link opens the assistant",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-FEBD35759A01",
+   "status": "covered",
+   "it": "CONTROL-FEBD35759A01 Meals This Week has a View meal plan link beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-3434A12E5075",
+   "status": "defect",
+   "it": "CONTROL-3434A12E5075 each day of the week strip links to the meal plan, and the planned day shows its meal",
+   "note": "The seven day links go to /dashboard/meals and the planned day shows its meal, but each link had no accessible name (an icon or an emoji only). Fixed in the second commit: aria-label \"Meals on <weekday, date>\"."
+  },
+  {
+   "id": "CONTROL-7A19F9E50DE1",
+   "status": "covered",
+   "it": "CONTROL-7A19F9E50DE1 Meals This Week ends with an Add to grocery list link",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-2862A0CA48CC",
+   "status": "covered",
+   "it": "CONTROL-2862A0CA48CC Chores Progress shows the share of chores done, with a View all link beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-D636F1FFDFF1",
+   "status": "covered",
+   "it": "CONTROL-D636F1FFDFF1 Chores Progress ends with a View chores link",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-632618BAE908",
+   "status": "covered",
+   "it": "CONTROL-632618BAE908 an empty grocery list offers an Add items link, and a list with items lists them instead",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-BA1035CCD962",
+   "status": "covered",
+   "it": "CONTROL-BA1035CCD962 the Grocery List card ends with a View full list link",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-EEFF04235D35",
+   "status": "covered",
+   "it": "CONTROL-EEFF04235D35 Tasks Due names each open chore and who has it, with a View all link beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-C6C7FFD80024",
+   "status": "covered",
+   "it": "CONTROL-C6C7FFD80024 Tasks Due ends with a View all tasks link, also when the family is caught up",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-30E2EC6060AF",
+   "status": "covered",
+   "it": "CONTROL-30E2EC6060AF the Recent Activity card has a View all link to the calendar beside the heading",
+   "note": "Link located in its card by position and name; href asserted and the route checked to have a page.tsx."
+  },
+  {
+   "id": "CONTROL-27BD105231FD",
+   "status": "covered",
+   "it": "CONTROL-27BD105231FD a %s sees a Manage link to the members settings beside the Family Members heading",
+   "note": "it.each over parent and adult (%s in the name); a second it.each proves teen, child, caregiver and guest do not get it."
+  },
+  {
+   "id": "CONTROL-8FFB97A8934A",
+   "status": "covered",
+   "it": "CONTROL-8FFB97A8934A a %s sees an Invite a family member link under the member list",
+   "note": "it.each over parent and adult (%s in the name); a second it.each proves teen, child, caregiver and guest do not get it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Chores Progress never counted an approved chore as completed, and filed finished chores under \"In Progress\"",
+   "evidence": "doneCount was .eq('status','done'); a chore that needs approval (the default) ends as 'approved' (lib/services/tasks FINISHED_STATUSES). In Progress was total - done - open, i.e. submitted + approved + rejected. With 1 todo, 1 in_progress, 1 submitted, 2 approved, 1 done the card read 17% instead of 50%."
+  },
+  {
+   "summary": "Tasks Due showed \"Due in -2 days\" for an overdue chore and \"Due in 1 day\" for one due later today",
+   "evidence": "isToday compared UTC date slices and daysUntil was Math.ceil of milliseconds from the family's midnight; a chore due 10 PM tonight in New York (02:00Z tomorrow) was not today, and a past due_at rendered familyDashboard.dueInDays with a negative n."
+  },
+  {
+   "summary": "Birthdays Soon missed every January birthday in the last week of December, and used the wrong day east of Greenwich",
+   "evidence": "bd >= todayMMDD && bd <= in7MMDD with '12-29'..'01-05' is never true; both bounds came from start.toISOString(), which is yesterday's date for a Tokyo family."
+  },
+  {
+   "summary": "Meals This Week showed Sunday-to-Saturday for families east of Greenwich",
+   "evidence": "plan_date bounds were weekStart.toISOString().slice(0,10): Monday 00:00 JST is Sunday in UTC, so last Sunday's meal filled the Sun slot and this Sunday's was not read."
+  },
+  {
+   "summary": "The seven day links in the week strip had no accessible name",
+   "evidence": "<Link href=\"/dashboard/meals\"> containing only a Plus icon or an emoji; no aria-label. CONTROL-3434A12E5075."
+  },
+  {
+   "summary": "Assistant-card suggestions ended in \"View tasks →\" style text that was not a link",
+   "evidence": "Each suggestion was a <div> with <p>{cta} →</p>; nothing was clickable."
+  },
+  {
+   "summary": "NOT FIXED (needs a product decision): Recent Activity is not activity",
+   "evidence": "The card lists today's events as \"<title> added to calendar · Today\" and the first members as \"<name> is a member · Recently\", regardless of when either was created; both sentences are also hard-coded English."
+  },
+  {
+   "summary": "NOT FIXED (hard-coded English): several labels bypass the catalogue",
+   "evidence": "'All Day', '{n} items' (also \"1 items\"), 'Admin' and the raw role, 'Task', the Mon..Sun day labels and the raw meal_type under a planned day."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Chores Progress never counted an approved chore as completed, and filed finished chores under \"In Progress\"",
+   "commit": "5e09d1663"
+  },
+  {
+   "summary": "Tasks Due showed \"Due in -2 days\" for an overdue chore and \"Due in 1 day\" for one due later today",
+   "commit": "5e09d1663"
+  },
+  {
+   "summary": "Birthdays Soon missed every January birthday in the last week of December, and used the wrong day east of Greenwich",
+   "commit": "5e09d1663"
+  },
+  {
+   "summary": "Meals This Week showed Sunday-to-Saturday for families east of Greenwich",
+   "commit": "5e09d1663"
+  },
+  {
+   "summary": "The seven day links in the week strip had no accessible name",
+   "commit": "5e09d1663"
+  },
+  {
+   "summary": "Assistant-card suggestions ended in \"View tasks →\" style text that was not a link",
+   "commit": "5e09d1663"
+  }
+ ]
+}

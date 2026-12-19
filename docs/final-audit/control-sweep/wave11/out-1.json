@@ -1,0 +1,120 @@
+{
+ "file": "components/marketplace/negotiation-panel.tsx",
+ "test": "tests/the-negotiation-panel-lets-a-buyer-offer-and-counter-and-a-seller-counter-accept-or-decline.test.ts",
+ "tests_passed": 21,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-9190BDF107F4",
+   "status": "covered",
+   "it": "CONTROL-9190BDF107F4 CONTROL-C6D755C15CF7 the Make an Offer button opens the offer box with a suggested amount, the note and the asking-price hint",
+   "note": "OfferOpener now at line 82; rendered for a buyer with canOffer and no thread, absent once a thread exists or canOffer is false."
+  },
+  {
+   "id": "CONTROL-8FFE8A1440D5",
+   "status": "covered",
+   "it": "CONTROL-8FFE8A1440D5 the buyer’s thread shows each round with its note and the buyer’s moves, and no opener",
+   "note": "Buyer ThreadView now at line 85."
+  },
+  {
+   "id": "CONTROL-E646272FF758",
+   "status": "covered",
+   "it": "CONTROL-E646272FF758 each buyer’s thread is its own card with the buyer’s name, status line and the seller’s moves",
+   "note": "Seller ThreadView now at line 103; two threads with different turn states."
+  },
+  {
+   "id": "CONTROL-C6D755C15CF7",
+   "status": "covered",
+   "it": "CONTROL-9190BDF107F4 CONTROL-C6D755C15CF7 the Make an Offer button opens the offer box with a suggested amount, the note and the asking-price hint",
+   "note": "Now line 129."
+  },
+  {
+   "id": "CONTROL-130E0DC68E49",
+   "status": "covered",
+   "it": "CONTROL-130E0DC68E49 CONTROL-D284CFA39A40 CONTROL-1A5B83A0F8D7 Send makes the typed offer with the typed note, toasts, refreshes, and the refreshed page shows the thread",
+   "note": "Now line 153, located by aria-label 'Offer amount'; typed 72.35 sent as 7235 cents (suggestion was 85)."
+  },
+  {
+   "id": "CONTROL-1A5B83A0F8D7",
+   "status": "covered",
+   "it": "CONTROL-130E0DC68E49 CONTROL-D284CFA39A40 CONTROL-1A5B83A0F8D7 Send makes the typed offer with the typed note, toasts, refreshes, and the refreshed page shows the thread",
+   "note": "Now line 156; also validation and server-error its. Pending/disabled state not observable: the harness useTransition never reports pending. The success toast is hard-coded English (see defects), so the test asserts one toast without pinning its text."
+  },
+  {
+   "id": "CONTROL-D284CFA39A40",
+   "status": "defect",
+   "it": "CONTROL-130E0DC68E49 CONTROL-D284CFA39A40 CONTROL-1A5B83A0F8D7 Send makes the typed offer with the typed note, toasts, refreshes, and the refreshed page shows the thread",
+   "note": "Now line 161; works (typed note is sent) but has no accessible name, only a placeholder. Minor a11y defect, not fixed."
+  },
+  {
+   "id": "CONTROL-AD20D1A30BD3",
+   "status": "covered",
+   "it": "CONTROL-AD20D1A30BD3 Accept agrees at the current amount, says so, refreshes, and the refreshed page shows the deal",
+   "note": "Now line 234; seller side and refusal covered by two more its."
+  },
+  {
+   "id": "CONTROL-B20686BCECCA",
+   "status": "covered",
+   "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer’s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+   "note": "Now line 240; seller path in a second it."
+  },
+  {
+   "id": "CONTROL-38D428D0CA6D",
+   "status": "defect",
+   "it": "CONTROL-38D428D0CA6D Decline declines that buyer’s thread, says so and refreshes",
+   "note": "Now line 246; ends the buyer's thread on one tap with no confirmation."
+  },
+  {
+   "id": "CONTROL-23C9AF29D2D4",
+   "status": "defect",
+   "it": "CONTROL-23C9AF29D2D4 Withdraw withdraws the buyer’s offer, says so and refreshes",
+   "note": "Now line 252; withdraws the offer on one tap with no confirmation."
+  },
+  {
+   "id": "CONTROL-5272E86F5E4F",
+   "status": "covered",
+   "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer’s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+   "note": "Now line 263, located by aria-label 'Counteroffer amount'; typed 86.40 sent as 8640 (suggestion 95)."
+  },
+  {
+   "id": "CONTROL-01A672CE372B",
+   "status": "covered",
+   "it": "CONTROL-B20686BCECCA CONTROL-5272E86F5E4F CONTROL-01A672CE372B the buyer’s Counter opens a suggested amount, and Send counters the typed amount through the offer action",
+   "note": "Now line 266; buyer goes through makeOfferAction, seller through respondToOfferAction (separate it); client validation and server error covered."
+  },
+  {
+   "id": "CONTROL-52CD1EE30E60",
+   "status": "covered",
+   "it": "CONTROL-52CD1EE30E60 the counter box’s Cancel closes it and brings the moves back without sending anything",
+   "note": "Now line 270."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Decline (seller) and Withdraw (buyer) end the negotiation on a single tap with no confirmation.",
+   "evidence": "components/marketplace/negotiation-panel.tsx lines 246 and 252: onClick={() => respond('decline')} / respond('withdraw') call respondToOfferAction immediately; a closed thread cannot be reopened (RPC answers not_open)."
+  },
+  {
+   "summary": "The offer-sent success toast is hard-coded English.",
+   "evidence": "components/marketplace/negotiation-panel.tsx line 144: onDone('Offer sent — you’ll hear back here.') bypasses tr(); every other message in the panel is a catalogue key."
+  },
+  {
+   "summary": "The offer note input has no accessible name (placeholder only).",
+   "evidence": "components/marketplace/negotiation-panel.tsx line 161: <input value={msg} ... placeholder={tr('negotiation.addANoteOptional')}> has no aria-label or <label>, unlike the amount inputs beside it."
+  },
+  {
+   "summary": "The Withdraw button is mistranslated in de-DE, it-IT, nl-NL and pt-PT as withdrawing money (Abheben, Preleva, Opnemen, Levantar).",
+   "evidence": "lib/i18n/messages/{de-DE,it-IT,nl-NL,pt-PT}.json negotiation.withdraw, used only at components/marketplace/negotiation-panel.tsx line 254."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Decline and Withdraw now ask through useConfirm (translated question, confirm.cannotBeUndone body, the action's own label) before ending the thread; a cancelled ask sends nothing.",
+   "commit": "df0210566"
+  },
+  {
+   "summary": "negotiation.withdraw now reads as taking an offer back in de-DE (Zurückziehen), it-IT (Ritira), nl-NL (Intrekken) and pt-PT (Retirar).",
+   "commit": "df0210566"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "file": "components/modules/weather-module.tsx",
+ "test": "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-F451262A5F17",
+   "status": "covered",
+   "it": "CONTROL-F451262A5F17 a location chip switches the forecast to that place and back",
+   "note": "Paris -> Tokyo -> Paris with distinct forecasts; asserts fetchForecast coords, active chip styling and the place label on screen. Chips carry no aria-pressed (minor a11y)."
+  },
+  {
+   "id": "CONTROL-FA3CD1D093C0",
+   "status": "covered",
+   "it": "CONTROL-FA3CD1D093C0 the Add city button opens the city search and closes it again",
+   "note": "toggle open/closed; no aria-expanded (minor a11y)."
+  },
+  {
+   "id": "CONTROL-93BD30D24EA9",
+   "status": "covered",
+   "it": "CONTROL-96F4D33BC987 CONTROL-93BD30D24EA9 typing a city and submitting the search form lists what the geocoder found",
+   "note": "blank submit does not call the geocoder; typed query submitted and results listed. A thrown geocode (network/timeout) is lost: see defects."
+  },
+  {
+   "id": "CONTROL-96F4D33BC987",
+   "status": "covered",
+   "it": "CONTROL-96F4D33BC987 CONTROL-93BD30D24EA9 typing a city and submitting the search form lists what the geocoder found",
+   "note": "Input has no name attribute and no label (placeholder only); located by placeholder, typed non-default value 'Springfield' reaches geocodeCity. Placeholder-only label recorded as minor a11y defect."
+  },
+  {
+   "id": "CONTROL-F26F7935EB9A",
+   "status": "covered",
+   "it": "CONTROL-F26F7935EB9A the Search button submits the form and shows it is busy while the geocoder answers",
+   "note": "type=submit inside the form; disabled+loading while the geocoder is pending, re-enabled after."
+  },
+  {
+   "id": "CONTROL-80DD328BE811",
+   "status": "covered",
+   "it": "CONTROL-80DD328BE811 the close button shuts the search and forgets the query and results",
+   "note": "aria-label Close, type=button; panel closes and reopens empty."
+  },
+  {
+   "id": "CONTROL-419EC35A4012",
+   "status": "covered",
+   "it": "CONTROL-419EC35A4012 a search result adds that city, shows it as the chosen place, and reports a failed save",
+   "note": "insert row fields asserted, success toast, new chip active and its forecast shown; failed insert toasts and keeps panel open."
+  },
+  {
+   "id": "CONTROL-0931F2DB062D",
+   "status": "covered",
+   "it": "CONTROL-0931F2DB062D the view tabs switch between today’s figures and a 5, 10 or 14-day list",
+   "note": "Today/5/10/14 row counts and tiles. Tab labels and 'Today'/'Tomorrow'/'High / Low' are hard-coded English (minor)."
+  },
+  {
+   "id": "CONTROL-FE0079C4702B",
+   "status": "covered",
+   "it": "CONTROL-FE0079C4702B Set default makes the chosen city the only default and moves the star",
+   "note": "single default in db, toast, screen updates; zero-row set reports not saved."
+  },
+  {
+   "id": "CONTROL-944F6627C742",
+   "status": "defect",
+   "it": "CONTROL-944F6627C742 Remove deletes the chosen city, drops its chip and moves to the next place",
+   "note": "Deletes and updates the screen correctly, but deletes a saved city on one tap with no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Remove deletes a saved city on a single tap with no confirmation",
+   "evidence": "components/modules/weather-module.tsx removeCity: onClick={() => removeCity(active.id!)} goes straight to supabase.from('weather_locations').delete(); listed in STILL_UNCONFIRMED in tests/a-destructive-click-asks-first.test.ts."
+  },
+  {
+   "summary": "A city search that fails (network error or timeout) is lost: no message, an unhandled rejection, and the screen keeps saying 'Search to find a city to add.'",
+   "evidence": "runSearch uses try { setResults(await geocodeCity(query)) } finally { setSearching(false) } with no catch; geocodeCity calls fetchWithTimeout, which throws on network failure/timeout."
+  },
+  {
+   "summary": "The city search input has only a placeholder, no label or aria-label (minor a11y)",
+   "evidence": "<input autoFocus value={query} ... placeholder={t('weather.searchForACity')} /> with no aria-label."
+  },
+  {
+   "summary": "View tab labels, 'Today'/'Tomorrow', 'High / Low', 'Precipitation', 'Max wind', 'mph' and 'My Location' are hard-coded English (minor i18n)",
+   "evidence": "VIEWS constant, dayNameWith and the Today tiles in weather-module.tsx"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Remove deletes a saved city on a single tap with no confirmation",
+   "commit": "473aec3d6f40398d9c054364573bfe511365f487"
+  },
+  {
+   "summary": "A city search that fails (network error or timeout) is lost: no message, an unhandled rejection",
+   "commit": "473aec3d6f40398d9c054364573bfe511365f487"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "close": [
+  [
+   "CONTROL-F015EB03B92C",
+   "tests/the-home-outcome-card-shows-how-ready-the-week-is-links-the-next-steps-and-suggests-dinners.test.ts"
+  ],
+  [
+   "CONTROL-2A143FFBBC88",
+   "tests/the-home-outcome-card-shows-how-ready-the-week-is-links-the-next-steps-and-suggests-dinners.test.ts"
+  ],
+  [
+   "CONTROL-A4B5DE1098C8",
+   "tests/the-sidebar-account-card-shows-who-is-signed-in-links-to-their-profile-and-switches-dark-and-light-theme.test.ts"
+  ],
+  [
+   "CONTROL-A94ACC20854E",
+   "tests/the-sidebar-account-card-shows-who-is-signed-in-links-to-their-profile-and-switches-dark-and-light-theme.test.ts"
+  ],
+  [
+   "CONTROL-D4095E380980",
+   "tests/the-working-on-card-lists-every-unfinished-run-as-a-link-to-its-run-page-and-keeps-it-live.test.ts"
+  ],
+  [
+   "CONTROL-4FD971DC53EC",
+   "tests/the-working-on-card-lists-every-unfinished-run-as-a-link-to-its-run-page-and-keeps-it-live.test.ts"
+  ],
+  [
+   "CONTROL-8CE8288BDB47",
+   "tests/a-failing-section-shows-an-inline-card-that-retries-or-goes-home-and-keeps-the-app-shell.test.ts"
+  ],
+  [
+   "CONTROL-19C73EC0DBBF",
+   "tests/the-dashboard-weather-tile-shows-current-conditions-where-you-are-and-links-to-the-weather-page.test.ts"
+  ],
+  [
+   "CONTROL-4869EA82901B",
+   "tests/the-delivered-value-panel-shows-the-familys-last-week-of-completed-plans-and-retries-a-failed-read.test.ts"
+  ],
+  [
+   "CONTROL-1803168BD003",
+   "tests/the-delivered-value-panel-shows-the-familys-last-week-of-completed-plans-and-retries-a-failed-read.test.ts"
+  ],
+  [
+   "CONTROL-B458FB6E4FB2",
+   "tests/the-readiness-horizons-show-each-gap-as-a-link-to-fix-it-and-let-bubaly-handle-the-rest.test.ts"
+  ],
+  [
+   "CONTROL-F2CB65146EAE",
+   "tests/the-readiness-horizons-show-each-gap-as-a-link-to-fix-it-and-let-bubaly-handle-the-rest.test.ts"
+  ],
+  [
+   "CONTROL-A95F42458C5F",
+   "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts"
+  ],
+  [
+   "CONTROL-3D8B432E2B9B",
+   "tests/the-theme-switch-applies-and-remembers-dark-or-light-and-marks-the-one-in-force.test.ts"
+  ],
+  [
+   "CONTROL-4D55F619213D",
+   "tests/the-theme-switch-applies-and-remembers-dark-or-light-and-marks-the-one-in-force.test.ts"
+  ],
+  [
+   "CONTROL-E1EC1409CD35",
+   "tests/an-approval-asked-for-in-chat-is-decided-on-the-shared-card-and-then-shows-its-outcome-in-place.test.ts"
+  ],
+  [
+   "CONTROL-0AE47F1EEC21",
+   "tests/an-approval-asked-for-in-chat-is-decided-on-the-shared-card-and-then-shows-its-outcome-in-place.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-FF7CDF8E0F1F",
+   {
+    "test": "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The link and its per-kind deep-link href are asserted strongly, but the asserted accessible names ('Review', 'Open list', 'View') come from hard-coded English in META that skips t(), so the test locks in a known i18n defect (every non-English locale gets English CTA names) and, running only in en-US, could never catch it."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The named it exists and ran; the real InsightHero renders with next/link as a plain <a>, and it asserts exactly one link named 'Review' with the exact deep-link href, then the grocery and unknown-kind labels and hrefs, with no skip or zero-iteration loop (hard-coded English CTA labels are an i18n defect, not an empty-green risk)."
+    }
+   }
+  ],
+  [
+   "CONTROL-AD3D49755654",
+   {
+    "test": "tests/a-failing-section-shows-an-inline-card-that-retries-or-goes-home-and-keeps-the-app-shell.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "The Button stub passes the component's own onClick={reset} through, so clicking the uniquely named 'Try again' button calls reset exactly once (asserted as not called before); the type=button check only tests the stub, but that is harmless outside a form and the main effect is real."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "Clicking does call the component's own reset, but the test stubs @/components/ui/button with a harness stub that injects type='button' and disabled=false, so the type=button and enabled assertions check only the stub; the real Button sets no type (so it defaults to submit), and those assertions would stay green whatever production renders."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-C0AB714C06A9",
+   {
+    "test": "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts",
+    "status": "defect",
+    "note": "Now at line 85. Success path covered; on a refused dismiss the card silently reappears with the server's error dropped, and a thrown action leaves the card hidden though nothing was saved."
+   }
+  ],
+  [
+   "CONTROL-116D7FCCDBAC",
+   {
+    "test": "tests/the-dashboard-weather-tile-shows-current-conditions-where-you-are-and-links-to-the-weather-page.test.ts",
+    "status": "defect",
+    "note": "Fallback Weather link (line 58) is covered for no geolocation, refused location and a null forecast (three its). Defect: when the forecast or place request throws (offline, 15s fetch timeout, oversized body), the async geolocation callback rejects and the tile stays on the pulsing placeholder forever; this fallback link never appears."
+   }
+  ],
+  [
+   "CONTROL-189FCB2E5F0E",
+   {
+    "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+    "status": "defect",
+    "note": "Covered for success, refusal and pending state (also 'CONTROL-189FCB2E5F0E the Resend invite button shows the server refusal and frees the row again'). Defect: a rejected call (offline, new deploy) leaves both buttons disabled forever and shows no error."
+   }
+  ],
+  [
+   "CONTROL-1425D26CE693",
+   {
+    "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+    "status": "defect",
+    "note": "Covered for translated confirm, cancel, success, refusal and pending state. Defect: a rejected call leaves both buttons disabled forever and shows no error."
+   }
+  ],
+  [
+   "CONTROL-D2E3A2DF3EEF",
+   {
+    "test": "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts",
+    "status": "defect",
+    "note": "Option buttons (current line 156) drive setLocale(code) + router.refresh and close the list; pending state, active-language no-op and refused-save retry are covered by sibling its. Defect: a save that fails (ok:false, or the server action throws) shows the visitor nothing, and a throw escapes as an unhandled rejection."
+   }
+  ]
+ ]
+}

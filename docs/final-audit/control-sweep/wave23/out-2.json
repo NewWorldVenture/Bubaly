@@ -1,0 +1,46 @@
+{
+ "file": "components/wallet/wallet-activation.tsx",
+ "test": "tests/the-wallet-activation-page-lets-a-parent-accept-the-terms-and-turn-on-the-family-wallet.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-79D4A615B323",
+   "status": "covered",
+   "it": "CONTROL-79D4A615B323 the terms label shows the terms sentence and labels the checkbox it wraps",
+   "note": "Now line 77. The <label> has no handler of its own; the test asserts its visible text is the catalogue terms sentence and that its only labelable descendant (where a label click is forwarded) is the checkbox button, which also carries the sentence as aria-label. The toggle itself is driven in the checkbox it."
+  },
+  {
+   "id": "CONTROL-70EB60980C4A",
+   "status": "covered",
+   "it": "CONTROL-70EB60980C4A the terms checkbox ticks and unticks and arms the activate button only while ticked",
+   "note": "Now line 78, role=checkbox with aria-checked. Clicked twice: aria-checked false->true->false and the activate button disabled->enabled->disabled; no action call."
+  },
+  {
+   "id": "CONTROL-402B633A8E4C",
+   "status": "defect",
+   "it": "CONTROL-402B633A8E4C the Activate Family Wallet button activates the wallet, says so and refreshes the page",
+   "note": "Now line 84. Success path (pending/disabled state, action called once with no args, success toast, router.refresh) and the {ok:false,error} path (error toast, no refresh, button re-armed) pass. Defect: a thrown/rejected action leaves the button busy forever and shows no error; the {ok:false} fallback text is hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Activate Family Wallet loses the error when the server action throws: the button stays in its loading state forever and nothing is shown.",
+   "evidence": "components/wallet/wallet-activation.tsx activate(): setLoading(true); const res = await activateFamilyWalletAction(); setLoading(false); -- no try/catch/finally, so a rejected action (network drop, server crash) skips setLoading(false) and every toast; the rejection is unhandled."
+  },
+  {
+   "summary": "The fallback failure message is hard-coded English.",
+   "evidence": "components/wallet/wallet-activation.tsx line 32: toastError(res.error ?? 'Could not activate the wallet') although actions.couldNotActivateTheFamily exists in every catalogue."
+  },
+  {
+   "summary": "The four feature cards (titles and bodies) are hard-coded English.",
+   "evidence": "components/wallet/wallet-activation.tsx lines 14-19 FEATURES array renders f.title / f.body without t(). Not fixed (pure hard-coded English)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Activate Family Wallet now catches a thrown/rejected action: the button is re-armed and the translated 'Could not activate the Family Wallet.' is shown; the no-message refusal fallback uses the same catalogue key instead of hard-coded English.",
+   "commit": "5ed47949b"
+  }
+ ]
+}

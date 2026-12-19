@@ -1,0 +1,10 @@
+{
+ "file": "components/ui/states-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-BC53B4862353",
+   "desc": "button at line 92",
+   "then": "      <p className=\"text-sm text-danger\">{message}</p>\n      {onRetry && (\n        <button onClick={onRetry} className=\"mt-3 text-sm font-medium underline\">{t('states.tryAgain')}</button>\n      )}\n    </div>\n  );"
+  }
+ ]
+}

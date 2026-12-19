@@ -1,0 +1,134 @@
+{
+ "file": "app/(app)/dashboard/recipes/vote/vote-client.tsx",
+ "test": "tests/the-meal-vote-page-lets-a-family-propose-dinners-vote-on-them-and-close-reopen-or-shop-the-winner.test.ts",
+ "tests_passed": 22,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-50BAF0FD2DD4",
+   "status": "defect",
+   "it": "CONTROL-50BAF0FD2DD4 the New vote button opens the New meal vote dialog",
+   "note": "Driven and asserted (opens the dialog named New meal vote). Defect: it is offered to a guest, whose create the meal_votes insert policy refuses (0481)."
+  },
+  {
+   "id": "CONTROL-F62472407C5F",
+   "status": "defect",
+   "it": "CONTROL-F62472407C5F the Grocery button on a closed vote sends the winner to the grocery list and says what it added",
+   "note": "Now calls addToGrocery (describeGroceryAdd toast) instead of the old act(..., 'Added to grocery list'). Success, already-listed and refusal paths covered. Defect: offered to a guest, whose grocery write the 0464 trigger refuses."
+  },
+  {
+   "id": "CONTROL-EFEED10FD68C",
+   "status": "defect",
+   "it": "CONTROL-EFEED10FD68C the Reopen button reopens that closed vote and the page then offers ballots on it again",
+   "note": "Calls reopenMealVote(voteId); refusal shown. Defect: offered to a guest, whose update the meal_votes update policy refuses."
+  },
+  {
+   "id": "CONTROL-B8A6255E1F97",
+   "status": "defect",
+   "it": "CONTROL-B8A6255E1F97 the Close & pick winner button closes that open vote and confirms it",
+   "note": "Calls closeMealVote(voteId), toasts 'Vote closed' (hard-coded English). Defect: offered to a guest, whose update the policy refuses."
+  },
+  {
+   "id": "CONTROL-E2D8EE88E3BF",
+   "status": "defect",
+   "it": "CONTROL-E2D8EE88E3BF the yes / maybe / no buttons cast this member's ballot on that option and mark the choice they hold",
+   "note": "castBallot({voteId, optionId, choice}) asserted for two different options/choices; held choice is marked. Defects: offered to a guest (ballot insert policy refuses a guest); labels 'yes'/'maybe'/'no' are untranslated, every option's buttons share the same names, and the held choice is colour only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-F3F254284163",
+   "status": "covered",
+   "it": "CONTROL-F3F254284163 the create dialog is mounted only once asked for, and a created vote closes it",
+   "note": "Not mounted until New vote; a successful create calls its onClose and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-61E25010AF8C",
+   "status": "covered",
+   "it": "CONTROL-61E25010AF8C the dialog's own close dismisses it without creating anything",
+   "note": "Modal's own onClose invoked; dialog gone, nothing created."
+  },
+  {
+   "id": "CONTROL-6BF344902109",
+   "status": "defect",
+   "it": "CONTROL-6BF344902109 the title field's text is the new vote's title, and a blank title is refused",
+   "note": "Typed title reaches createMealVote; blank refused with 'Add a title.'. Defect (a11y): the field has no label or name, only a placeholder; located by placeholder."
+  },
+  {
+   "id": "CONTROL-B06BBA8E4FDD",
+   "status": "covered",
+   "it": "CONTROL-B06BBA8E4FDD the Date field sets the meal date the vote is created with",
+   "note": "Located by aria-label Date, type=date; 2027-01-15 reaches createMealVote as mealDate."
+  },
+  {
+   "id": "CONTROL-57288B1D832E",
+   "status": "defect",
+   "it": "CONTROL-57288B1D832E the recipe search narrows the recipe list, and says so when nothing matches",
+   "note": "Case-insensitive filter and empty message asserted. Defect (a11y): no label, placeholder only."
+  },
+  {
+   "id": "CONTROL-6DD4690A40E8",
+   "status": "covered",
+   "it": "CONTROL-6DD4690A40E8 each recipe row is a label naming the recipe around its checkbox",
+   "note": "Label wraps the checkbox and the recipe name."
+  },
+  {
+   "id": "CONTROL-3BCA86A96787",
+   "status": "covered",
+   "it": "CONTROL-3BCA86A96787 ticking recipes makes them options of the vote, with their recipe and photo",
+   "note": "Tick/untick; ticked recipes reach createMealVote with recipeId and photoUrl."
+  },
+  {
+   "id": "CONTROL-085301B2D7BF",
+   "status": "defect",
+   "it": "CONTROL-085301B2D7BF each non-blank line of the free-text box is one more option, and fewer than two options is refused",
+   "note": "Trimmed non-blank lines become options; <2 refused. Defect (a11y/i18n): no label (the heading <p> is not associated) and the placeholder 'Pizza night\\nTacos' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-EE9CB7928C6F",
+   "status": "covered",
+   "it": "CONTROL-EE9CB7928C6F the Cancel button closes the dialog and creates nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22EF72DD8334",
+   "status": "defect",
+   "it": "CONTROL-22EF72DD8334 the Create vote button sends the vote, shows it is working, and keeps the dialog open with the refusal on failure",
+   "note": "Not a form: a type=button with onClick. Loading/disabled while pending, refusal toast, dialog kept with input. Defects: more than 12 options are silently cut to 12 by createMealVote while the dialog says 'Vote created'; a rejected createMealVote leaves the button loading forever with no message."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A guest is offered every write on the meal vote page (New vote, Close & pick winner, Reopen, Grocery, yes/maybe/no), all of which the database refuses for a guest.",
+   "evidence": "vote-client.tsx renders them with no role check; supabase/migrations/0481 meal_votes insert/update and meal_vote_ballots policies require role <> 'guest'; 0464 refuses guest writes to grocery_items."
+  },
+  {
+   "summary": "Picking more than 12 options silently creates a vote with only the first 12, and the dialog still says 'Vote created'.",
+   "evidence": "actions.ts createMealVote: input.options.filter(...).slice(0, 12); vote-client.tsx submit() sends every picked recipe (up to 40 shown) plus every free-text line with no cap."
+  },
+  {
+   "summary": "A createMealVote call that rejects (network failure, thrown error) leaves Create vote spinning forever and shows nothing.",
+   "evidence": "vote-client.tsx submit(): setSaving(true); await createMealVote(...); setSaving(false) with no try/finally or catch."
+  },
+  {
+   "summary": "Hard-coded English on the page: 'Vote closed', 'Something went wrong', 'No date set', 'Closed'/'Open', the yes/maybe/no ballot labels, and the 'Pizza night\\nTacos' placeholder.",
+   "evidence": "vote-client.tsx lines 39, 79, 88, 109, 176."
+  },
+  {
+   "summary": "Accessibility: the title, recipe-search and free-text fields have no label; every option's ballot buttons are named just 'yes'/'maybe'/'no', and the held choice is shown by colour only (no aria-pressed).",
+   "evidence": "vote-client.tsx lines 106-110, 159, 163, 176."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A guest is no longer offered New vote, Close & pick winner, Reopen, Grocery or the ballot buttons, all of which the database refuses for a guest.",
+   "commit": "3255a4a69"
+  },
+  {
+   "summary": "Creating a vote with more than 12 options is refused with 'Pick at most 12 options.' instead of silently keeping only the first 12.",
+   "commit": "3255a4a69"
+  },
+  {
+   "summary": "A createMealVote call that rejects now frees the Create vote button and says the vote could not be confirmed.",
+   "commit": "3255a4a69"
+  }
+ ]
+}

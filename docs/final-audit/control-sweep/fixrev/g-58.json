@@ -1,0 +1,78 @@
+[
+ {
+  "file": "components/modules/utilities-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-DF7B41C81510",
+    "file": "components/modules/utilities-module.tsx",
+    "control": "button at line 174",
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "defect": "Confirm (translated, window.confirm) and delete work, but the deleted bill stays on screen: utility_bills is not in the realtime publication and remove() never refreshes."
+   },
+   {
+    "id": "CONTROL-EB2C539C012A",
+    "file": "components/modules/utilities-module.tsx",
+    "control": "form at line 181",
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "defect": "Row saved correctly and failure keeps the dialog open with the error, but the new bill never appears on screen (no refresh, table not realtime-published)."
+   },
+   {
+    "id": "CONTROL-C268A6F78BDA",
+    "file": "components/modules/utilities-module.tsx",
+    "control": "Input at line 187",
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "defect": "Dollars to cents works, but a blank amount silently saves a $0.00 bill (parseFloat(form.amount // '0'))."
+   },
+   {
+    "id": "CONTROL-36D56F194171",
+    "file": "components/modules/utilities-module.tsx",
+    "control": "Button at line 197",
+    "test": "tests/the-utilities-page-logs-a-familys-utility-bills-and-tracks-what-they-cost.test.ts",
+    "defect": "type=submit, disabled while saving, Enter re-submit guarded (one insert). Its label 'Add' is hard-coded English, not a t() lookup."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/voting-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E1203A860F55",
+    "file": "components/modules/voting-module.tsx",
+    "control": "form at line 313",
+    "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+    "defect": "Saving, ordering, the success toast, the two-option rule, a failed save and the rollback are driven and pass. Two defects on this form: the poll it creates is not shown on the page until a reload, and a blank question is dropped without a word."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/watchlist-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-65527B477F38",
+    "file": "components/modules/watchlist-module.tsx",
+    "control": "button at line 136",
+    "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+    "defect": "The it drives the chip off and on with two members and asserts aria-pressed and the picks. Defect (not encoded): taking the LAST selected person off empties the audience, and the mount effect refills it with every member, so the chip springs back on along with everyone else."
+   },
+   {
+    "id": "CONTROL-F6EF2A337A37",
+    "file": "components/modules/watchlist-module.tsx",
+    "control": "WatchedForm at line 273",
+    "test": "tests/the-family-watchlist-picks-tonights-title-takes-votes-and-logs-movie-nights.test.ts",
+    "defect": "The it drives a successful log (session row, title marked watched, dialog closed, toast, screen after the realtime event). Defects (not encoded): the two writes are not atomic, so a failed status update leaves the session saved with the dialog open and a retry inserts a second session; and departed members in the couch audience are saved into member_ids without a chip to remove them."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/weather-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-944F6627C742",
+    "file": "components/modules/weather-module.tsx",
+    "control": "button at line 247",
+    "test": "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts",
+    "defect": "Deletes and updates the screen correctly, but deletes a saved city on one tap with no confirmation."
+   }
+  ]
+ }
+]

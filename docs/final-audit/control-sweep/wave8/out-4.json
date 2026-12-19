@@ -1,0 +1,157 @@
+{
+ "file": "components/meals/nutrition-view.tsx",
+ "test": "tests/the-nutrition-tracker-logs-what-a-member-ate-and-adds-up-the-day.test.ts",
+ "tests_passed": 34,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7493F1865E5E",
+   "status": "covered",
+   "it": "CONTROL-7493F1865E5E a failed read shows the error with a retry that reads the logs again",
+   "note": "Retry button clicked; refresh re-reads nutrition_logs and the list appears."
+  },
+  {
+   "id": "CONTROL-BADD497F00D8",
+   "status": "covered",
+   "it": "CONTROL-BADD497F00D8 the header's Log food button opens the Log food dialog",
+   "note": "Now at line 77."
+  },
+  {
+   "id": "CONTROL-FB2B11901AAD",
+   "status": "covered",
+   "it": "CONTROL-FB2B11901AAD a member tab shows that member's entries and totals, and only active members have one",
+   "note": "Two members with different entries; both directions clicked. A second it covers the non-manager 'authored' view. The selected tab is marked by colour only (no aria-pressed): recorded as a minor a11y defect, not fixed."
+  },
+  {
+   "id": "CONTROL-33C3C0C08B72",
+   "status": "covered",
+   "it": "CONTROL-33C3C0C08B72 with nothing logged today, the empty state says so and its Log food button opens the dialog",
+   "note": "The second of the two Log food buttons (the empty state's) is clicked."
+  },
+  {
+   "id": "CONTROL-A6048CEC2A40",
+   "status": "covered",
+   "it": "CONTROL-A6048CEC2A40 removes that entry from the database, the list and the totals once confirmed",
+   "note": "Handler is now remove(l) and asks first (confirm.removeNamed). Two more its cover the declined question and a failed / filtered delete."
+  },
+  {
+   "id": "CONTROL-C0144BC78BE7",
+   "status": "covered",
+   "it": "CONTROL-C0144BC78BE7 opens for the member whose tab is shown and the family's today, and a logged entry appears in the list and the totals",
+   "note": "Now also passes today and onLogged; checked in America/Los_Angeles family time."
+  },
+  {
+   "id": "CONTROL-E10ED02250FC",
+   "status": "covered",
+   "it": "CONTROL-E10ED02250FC is titled Log food and goes away when the dialog itself is closed",
+   "note": "The Modal's own onClose is invoked."
+  },
+  {
+   "id": "CONTROL-10BF7181A67A",
+   "status": "covered",
+   "it": "CONTROL-10BF7181A67A submitting writes one entry with every field; a failure is reported and the dialog stays open with what was typed",
+   "note": "A second it covers the blank-item refusal."
+  },
+  {
+   "id": "CONTROL-277E2FB4BD62",
+   "status": "covered",
+   "it": "CONTROL-277E2FB4BD62 Food item is required, and what is typed is saved trimmed as the entry's name",
+   "note": "Controlled field without a name; located by label, proven by the saved column."
+  },
+  {
+   "id": "CONTROL-D2A4A3539B47",
+   "status": "defect",
+   "it": "CONTROL-D2A4A3539B47 Member offers the members who have a tab, and the screen moves to the one the entry was logged for",
+   "note": "The picked member is saved, but the select also offers a blank option and inactive members: such an entry is saved and toasted 'Logged' yet no tab ever shows it, and after logging for another member the screen stays on the old tab. The it drives the select and asserts the save; it does not assert the blank option. Fixed in 227a6cb22; the it was renamed and strengthened there."
+  },
+  {
+   "id": "CONTROL-D4C1D9D9FFF5",
+   "status": "covered",
+   "it": "CONTROL-D4C1D9D9FFF5 Meal offers the four meals, and the entry is saved and listed under the one picked",
+   "note": "Meal names come from MEAL_META and are English in every locale (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-1F48B5D4CD7A",
+   "status": "defect",
+   "it": "CONTROL-1F48B5D4CD7A Date is a date field, the entry is saved on the day picked, and the screen moves to that day to show it",
+   "note": "The day is saved, but the screen only ever lists the family's today: an entry logged for another day is announced as Logged and can never be seen, corrected or removed here. The it asserts the saved row only. Fixed in 227a6cb22; the it was renamed and strengthened there."
+  },
+  {
+   "id": "CONTROL-8D409330F4EF",
+   "status": "covered",
+   "it": "CONTROL-8D409330F4EF Calories is a number field, saved as a whole number and added to the day's calories",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-520D1E02243E",
+   "status": "covered",
+   "it": "CONTROL-520D1E02243E Protein takes tenths of a gram, saved as typed and added to the day's protein",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B2C7C3262F82",
+   "status": "covered",
+   "it": "CONTROL-B2C7C3262F82 Carbs takes tenths of a gram, saved as typed and added to the day's carbs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-735A5EBA2C16",
+   "status": "defect",
+   "it": "CONTROL-735A5EBA2C16 Fat, after Carbs, takes tenths of a gram, saved as typed and added to the day's fat",
+   "note": "The value is saved and totalled correctly, but the label is the hard-coded English \"Fat\" (line 187) in every locale. The it finds the field by position, not by that label. Fixed in 227a6cb22; the it was renamed and strengthened there."
+  },
+  {
+   "id": "CONTROL-477DD4F5D2B3",
+   "status": "covered",
+   "it": "CONTROL-477DD4F5D2B3 Water (ml) is a number field, saved in whole millilitres and added to the day's water",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B96C35711AFC",
+   "status": "covered",
+   "it": "CONTROL-B96C35711AFC Cancel is not a submit, and closes the dialog without saving what was typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7FA808F9DB49",
+   "status": "defect",
+   "it": "CONTROL-7FA808F9DB49 the form's submit button is off until a food item is typed, and off again while the entry is being saved",
+   "note": "type=submit, disabled and pending states are asserted and pass, but the button's name is the hard-coded English \"Log\" (line 192) in every locale. The it finds it as the form's only submit, not by that name. Fixed in 227a6cb22."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "An entry logged for another day is saved and toasted 'Logged' but can never be seen or removed: the screen lists only the family's today and has no way to look at another day.",
+   "evidence": "components/meals/nutrition-view.tsx:54 todayLogs filters logged_on === today; LogModal's Date field (line 181) accepts any day; there is no day control on the page."
+  },
+  {
+   "summary": "An entry logged with member '—' or for an inactive member is saved and toasted 'Logged' but shown under no tab; and after logging for a different member the screen stays on the old tab, showing nothing new.",
+   "evidence": "nutrition-view.tsx:179 offers <option value=''> and every member; line 81 gives tabs to active members only; rowsInScope (lib/health/record-scope.ts) keeps only r.member_id === memberId; onLogged only refreshes."
+  },
+  {
+   "summary": "Hard-coded English in every locale: the Fat field label, the Log submit button, the entry line 'cal · P …g · C …g · F …g', and the meal names from MEAL_META.",
+   "evidence": "nutrition-view.tsx:187 label=\"Fat\"; :192 >Log<; :116; :110 and :180 MEAL_META[m].label (lib/meals/tracker.ts)."
+  },
+  {
+   "summary": "Minor a11y: the selected member tab is marked by colour only (no aria-pressed / aria-current).",
+   "evidence": "nutrition-view.tsx:82-85."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Any day can be shown (a date field beside the member tabs); the totals, list and empty state follow it, the dialog defaults to it, and after logging the screen moves to the entry's day. An entry logged for another day can now be seen and removed.",
+   "commit": "227a6cb22"
+  },
+  {
+   "summary": "The dialog's Member select offers only members who have a tab (no blank option, no inactive members), and after logging the screen moves to the member the entry was logged for.",
+   "commit": "227a6cb22"
+  },
+  {
+   "summary": "The Fat label and the Log submit button are translated (nutrition.fat, nutritionView.log; plus nutritionView.nothingLoggedOn) in all 7 catalogues; the selected member tab carries aria-pressed.",
+   "commit": "227a6cb22"
+  }
+ ],
+ "not_fixed": [
+  "Entry line 'cal · P …g · C …g · F …g' and the meal names from lib/meals/tracker.ts MEAL_META are still English in every locale (shared lib, hard-coded-English only)."
+ ]
+}

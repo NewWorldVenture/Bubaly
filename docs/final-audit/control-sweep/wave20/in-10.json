@@ -1,0 +1,30 @@
+{
+ "file": "components/marketing/legal.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CEB01E3ABEA7",
+   "desc": "summary at line 67",
+   "then": "          {sections.length > 1 && (\n            <details className=\"group rounded-2xl border border-border bg-surface/40 lg:hidden\">\n              <summary className=\"flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-bold coarse:min-h-11\">{t('legal.onThisPage')}<ChevronRight className=\"h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-90\" aria-hidden />\n              </summary>\n              <ul className=\"space-y-1 border-t border-border px-3 py-2\">\n                {sections.map((s) => ("
+  },
+  {
+   "id": "CONTROL-2AEB8B9EE5A0",
+   "desc": "a at line 72",
+   "then": "                {sections.map((s) => (\n                  <li key={s.id}>\n                    <a\n                      href={`#${s.id}`}\n                      className=\"flex items-center rounded-lg px-2 py-2 text-sm leading-snug text-muted transition coarse:min-h-11 hover:bg-elevated/60 hover:text-fg\"\n                    >"
+  },
+  {
+   "id": "CONTROL-7D74515F888B",
+   "desc": "a at line 91",
+   "then": "                {sections.map((s) => (\n                  <li key={s.id}>\n                    <a\n                      href={`#${s.id}`}\n                      className=\"-ml-px block border-l-2 border-transparent pl-4 text-sm text-muted transition hover:border-brand hover:text-fg\"\n                    >"
+  },
+  {
+   "id": "CONTROL-3668C5A799EC",
+   "desc": "a at line 128",
+   "then": "                {questions.map((part, i) => {\n                  if (part === '{email}') {\n                    return <a key={i} href=\"mailto:support@bubaly.com\" className=\"font-medium text-brand-text hover:underline\">support@bubaly.com</a>;\n                  }\n                  if (part === '{contact}') {\n                    return <Link key={i} href=\"/contact\" className=\"font-medium text-brand-text hover:underline\">{t('legal.contactPage')}</Link>;"
+  },
+  {
+   "id": "CONTROL-A96A6A5D4A6D",
+   "desc": "Link at line 131",
+   "then": "                  }\n                  if (part === '{contact}') {\n                    return <Link key={i} href=\"/contact\" className=\"font-medium text-brand-text hover:underline\">{t('legal.contactPage')}</Link>;\n                  }\n                  return part;\n                })}"
+  }
+ ]
+}

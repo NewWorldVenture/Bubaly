@@ -1,0 +1,70 @@
+[
+ {
+  "component": "components/guardian/call-history.tsx",
+  "test": "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4458DACB6925",
+    "it": "CONTROL-4458DACB6925 the search box narrows the log to rows whose name, number, summary or text match what is typed",
+    "note": "Located as the only input by its placeholder; typing matches body case-insensitively and raw number; no-match shows the filter message; clearing restores all rows."
+   },
+   {
+    "id": "CONTROL-2E296EB2ABEC",
+    "it": "CONTROL-2E296EB2ABEC the filter chips show only calls, only texts, only scams, only blocked, or everything again",
+    "note": "Each of the five chips clicked; rows on screen and the active chip style asserted; combined with search. Chip labels are raw English ids ('all','calls','sms') - see defects."
+   },
+   {
+    "id": "CONTROL-EE566C07099A",
+    "it": "CONTROL-EE566C07099A a row opens its details on a tap, closes on a second tap, and opening another row closes the first",
+    "note": "Expands scam row (reasoning, translated scam type + confidence), switches to another row, collapses on second tap, text body shows under Message."
+   },
+   {
+    "id": "CONTROL-A52A0BC3D13A",
+    "it": "CONTROL-A52A0BC3D13A the Play Recording link opens the call's recording in a new tab, safely",
+    "note": "href via safeWebLink, target _blank, rel noopener noreferrer; absent when no recording. Unsafe URL case: see defects."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/service-descriptions-editor.tsx",
+  "test": "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6F42D11DD670",
+    "it": "CONTROL-6F42D11DD670 the search box filters the services live by name, route or description",
+    "note": "Search input (now line 90). Types name (case-insensitive), route, description text, a no-match query and clear; asserts visible rows, empty groups hidden, placeholder 'Search services\u2026' (its only accessible name)."
+   },
+   {
+    "id": "CONTROL-5A389802F988",
+    "it": "CONTROL-5A389802F988 each description box is labelled by its service and typing into it makes the row dirty",
+    "note": "Textarea (now line 128), located via its <label htmlFor>; asserts unique id, maxLength 400, starts from override/default, typing updates value, counter and enables only that row's Save; whitespace-only edit stays clean."
+   },
+   {
+    "id": "CONTROL-C8D52FCB0882",
+    "it": "CONTROL-C8D52FCB0882 Save stores the typed description and the row shows it as the custom one",
+    "note": "Save button (now line 147), type=button. Also covered: pending-disabled state and refused-save error toast in sibling its. Label 'Save'/'Saved' is hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/auction-panel.tsx",
+  "test": "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EFD9C4F7275B",
+    "it": "CONTROL-EFD9C4F7275B a quick-bid amount places a max bid of exactly that amount and the screen shows this family leading",
+    "note": "Clicks the second rung ($28.00, not the minimum); asserts placeBidAction({listingId, maxCents: 2800}), success toast, router.refresh, and after the panel's re-read the screen shows the new price, 'You're winning', 3 bids, 'You $26.00' atop the history and no more bid controls. Refusal path in 'a quick-bid amount the server refuses...'. The pending-disabled state cannot be observed in the harness (useTransition is modelled as never pending)."
+   },
+   {
+    "id": "CONTROL-B17FD935A0A6",
+    "it": "CONTROL-B17FD935A0A6 the max bid box is a decimal number field that names the minimum and keeps what is typed",
+    "note": "Located by its placeholder 'Max bid (min $26.00)'; asserts type=number, inputMode=decimal, min=26, step=0.01, the $ unit on the left; typing 47.25 is kept and enables Bid, clearing disables it. The field has no name and no label: its only accessible name is the placeholder (minor a11y, recorded)."
+   },
+   {
+    "id": "CONTROL-1D726D0D216C",
+    "it": "CONTROL-1D726D0D216C Bid places the typed max in cents, clears the box and shows the new lead",
+    "note": "Disabled with nothing typed; types 47.25 and clicks Bid; asserts placeBidAction maxCents 4725, the 'clock extended' toast, router.refresh and the leading screen. Not a form (no form element; Enter in the box does nothing). Outbid and refusal paths in two further its."
+   }
+  ]
+ }
+]

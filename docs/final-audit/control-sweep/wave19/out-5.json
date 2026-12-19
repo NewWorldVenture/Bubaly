@@ -1,0 +1,62 @@
+{
+ "file": "components/modules/profile-module.tsx",
+ "test": "tests/the-profile-page-links-a-member-to-their-settings-switches-the-theme-and-signs-them-out.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-64C5B194FCCE",
+   "status": "defect",
+   "it": "CONTROL-64C5B194FCCE each account and family row is a named link to its existing settings page",
+   "note": "Row's Link branch (now line 61). Every row link is named and points at an existing route; the AI Engine row, however, links every member to /admin/ai, the site-admin console, which redirects non-super-admins to /dashboard."
+  },
+  {
+   "id": "CONTROL-4A1B7E7C0DFB",
+   "status": "covered",
+   "it": "CONTROL-4A1B7E7C0DFB a row without a link is a full-width plain button named by its label",
+   "note": "Row's button branch (now line 62), used by Rate the App."
+  },
+  {
+   "id": "CONTROL-66F2FC3B4F17",
+   "status": "defect",
+   "it": "CONTROL-66F2FC3B4F17 the Dark mode switch turns the app light and back, saving the choice",
+   "note": "Switch (now line 154) toggles and saves; but its state is seeded once from useTheme's pre-load default ('dark'), so a saved 'light' (or 'system' on a light OS) shows the switch on/'Dark Mode' while the app is light, and the first tap does nothing visible. Its 'Dark Mode'/'Light Mode' text is hard-coded English."
+  },
+  {
+   "id": "CONTROL-2B2D66112F2F",
+   "status": "covered",
+   "it": "CONTROL-2B2D66112F2F Rate the App opens the configured store listing in a new tab without an opener",
+   "note": "Now line 176; gated on a safe store listing (also covered by 'Rate the App is hidden with no listing or with a listing that is not a web link')."
+  },
+  {
+   "id": "CONTROL-C57D587F69F0",
+   "status": "covered",
+   "it": "CONTROL-C57D587F69F0 confirming Sign out ends this session and goes to the login page",
+   "note": "Now line 183. Also: 'Sign out asks first; closing or cancelling the sheet keeps the member signed in' (Modal onClose + Cancel) and the session-changed failure alert."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Dark mode switch ignores the saved theme: it shows 'on'/'Dark Mode' while the app is light, and the first tap changes nothing.",
+   "evidence": "profile-module.tsx:79 `useState(theme !== 'light')` runs on first render, when useTheme still returns DEFAULT_THEME ('dark'); use-theme.ts loads the stored theme only in an effect, and isDark is never re-derived. A saved 'light' therefore renders aria-checked=true, and toggleTheme sets 'light' again."
+  },
+  {
+   "summary": "The AI Engine row is offered to every family member but links to the site-admin console /admin/ai, which bounces non-super-admins to /dashboard.",
+   "evidence": "profile-module.tsx:148 renders <Row href=\"/admin/ai\"> unconditionally, while the Site Admin row above it is gated on isSuperAdmin; app/(app)/admin/layout.tsx redirects when !isSuperAdmin()."
+  },
+  {
+   "summary": "Hard-coded English on the page: the 'App' section heading and the 'Dark Mode'/'Light Mode' label.",
+   "evidence": "profile-module.tsx:146 and :153 render literal strings instead of t(...)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The Dark mode switch ignores the saved theme: it shows 'on'/'Dark Mode' while the app is light, and the first tap changes nothing.",
+   "commit": "2ed0f2b34a0b3fc4bbc3e83be954f163eaade990"
+  },
+  {
+   "summary": "The AI Engine row is offered to every family member but links to the site-admin console /admin/ai, which bounces non-super-admins to /dashboard.",
+   "commit": "2ed0f2b34a0b3fc4bbc3e83be954f163eaade990"
+  }
+ ]
+}

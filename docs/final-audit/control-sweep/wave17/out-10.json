@@ -1,0 +1,72 @@
+{
+ "file": "components/family/check-in-view.tsx",
+ "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CA54E568C05E",
+   "status": "defect",
+   "it": "CONTROL-CA54E568C05E the \"Where are you?\" field holds what the member types and sends it, trimmed, as the place of the check-in",
+   "note": "Place input located by its placeholder, typed and posted; the field works. Defect: it has no label or aria-label (placeholder only), so it has no lasting accessible name."
+  },
+  {
+   "id": "CONTROL-62B3147D2AEC",
+   "status": "defect",
+   "it": "CONTROL-62B3147D2AEC the note field holds what the member types and sends it, trimmed, as the note of the check-in",
+   "note": "Note input located by placeholder, typed and posted; works. Defect: placeholder-only, no label/aria-label."
+  },
+  {
+   "id": "CONTROL-B2DF36E1C40F",
+   "status": "defect",
+   "it": "CONTROL-B2DF36E1C40F each status button posts that status for the member with the device coordinates and toasts",
+   "note": "All four status buttons covered (insert args, coordinates, toast, pending/disabled, error path in sibling its). Defect: safety_check_ins is not realtime-published and the component never refreshes, so the new check-in does not appear on screen until reload."
+  },
+  {
+   "id": "CONTROL-BF39CECEED7B",
+   "status": "covered",
+   "it": "CONTROL-BF39CECEED7B a failed read shows the load error, and its retry re-reads the check-ins and shows them",
+   "note": "ErrorState message and its onRetry=refresh drive a re-read that shows the rows."
+  },
+  {
+   "id": "CONTROL-C863B444B3AB",
+   "status": "covered",
+   "it": "CONTROL-C863B444B3AB a check-in with coordinates has a map link that opens Google Maps at that point in a new tab; one without has none",
+   "note": "Link text 'map' is hard-coded English (minor)."
+  },
+  {
+   "id": "CONTROL-8522F5E9116A",
+   "status": "defect",
+   "it": "CONTROL-8522F5E9116A the delete button on the member's own check-in asks first and deletes it",
+   "note": "Asks first (useConfirm with translated text), deletes the row, only on own check-ins, error and RLS-filtered paths toast. Defect: the deleted check-in stays on screen because the component never refreshes a non-published table."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After posting a check-in the feed does not show it: the component never calls refresh, and safety_check_ins is not in the realtime publication, so the screen only updates on reload.",
+   "evidence": "components/family/check-in-view.tsx checkIn(): insert then success toast, no refresh; lib/realtime/published-tables.ts REALTIME_TABLES lacks safety_check_ins."
+  },
+  {
+   "summary": "After deleting one's own check-in it stays on screen (and its delete button with it), for the same reason.",
+   "evidence": "components/family/check-in-view.tsx remove(): delete().select('id') with no refresh/setData on success."
+  },
+  {
+   "summary": "The place and note inputs have no label or aria-label; their only name is the placeholder.",
+   "evidence": "check-in-view.tsx lines 101-102: <Input value placeholder=... /> with no aria-label."
+  },
+  {
+   "summary": "Hard-coded English on screen: the 'Member' fallback name, the 'map' link text, and the status labels from lib/family/safety.ts CHECK_IN_STATUS.",
+   "evidence": "check-in-view.tsx lines 133 and 139; lib/family/safety.ts lines 49-54."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A posted check-in now appears in the feed straight away (refresh after a successful insert).",
+   "commit": "5e81328ad"
+  },
+  {
+   "summary": "A deleted check-in now leaves the feed straight away (refresh after a confirmed delete).",
+   "commit": "5e81328ad"
+  }
+ ]
+}

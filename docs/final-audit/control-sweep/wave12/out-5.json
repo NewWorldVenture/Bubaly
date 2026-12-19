@@ -1,0 +1,100 @@
+{
+ "file": "components/modules/contact-center-module.tsx",
+ "test": "tests/the-contact-center-assigns-the-familys-address-and-number-tunes-the-concierge-and-files-inbox-messages.test.ts",
+ "tests_passed": 16,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-35755D1779E0",
+   "status": "defect",
+   "it": "CONTROL-35755D1779E0 the email address name field is named, starts at the current address and normalises what is typed",
+   "note": "Field is named and normalises case/junk, but every keystroke runs the full normaliser, which trims a trailing '.', '-' or '_', so a separator can never be typed key by key: 'smith-family' (the field's own placeholder) becomes 'smithfamily'."
+  },
+  {
+   "id": "CONTROL-8A433A5EB547",
+   "status": "covered",
+   "it": "CONTROL-8A433A5EB547 the Update button claims the typed address, refreshes, and is held back while the name is unchanged or invalid",
+   "note": "Also 'CONTROL-8A433A5EB547 with no address yet the button reads Assign, and a refusal is shown in the alert without a refresh'. Labels 'Update'/'Assign' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-9DDE4642F54C",
+   "status": "covered",
+   "it": "CONTROL-9DDE4642F54C the preferred area code field is named, numeric, and keeps at most three digits",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F21B24576A3B",
+   "status": "covered",
+   "it": "CONTROL-F21B24576A3B the Get a number button requests a number in the typed area code and refreshes",
+   "note": "Also 'CONTROL-F21B24576A3B a refused number request is shown in the alert'."
+  },
+  {
+   "id": "CONTROL-F8F8C24D54E9",
+   "status": "covered",
+   "it": "CONTROL-F8F8C24D54E9 the On/Off switch turns the concierge off when on, and on when off",
+   "note": "Works; its accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed, does not say what it switches) - recorded as a minor a11y/i18n defect, not fixed."
+  },
+  {
+   "id": "CONTROL-6FA749283ECE",
+   "status": "covered",
+   "it": "CONTROL-6FA749283ECE CONTROL-509413DAD018 the Greeting label names its textarea, which starts at the saved greeting and takes a new one",
+   "note": "Wrapping label."
+  },
+  {
+   "id": "CONTROL-509413DAD018",
+   "status": "covered",
+   "it": "CONTROL-6FA749283ECE CONTROL-509413DAD018 the Greeting label names its textarea, which starts at the saved greeting and takes a new one",
+   "note": "Value reaches the save in 'CONTROL-1C2298E2BF9B Save concierge settings sends the typed greeting and trimmed fallback, and a blank fallback as null'."
+  },
+  {
+   "id": "CONTROL-65722FE51488",
+   "status": "covered",
+   "it": "CONTROL-65722FE51488 CONTROL-E9ACBDDCA8D1 the Urgent fallback number label names its input, which starts at the saved number and takes a new one",
+   "note": "Wrapping label."
+  },
+  {
+   "id": "CONTROL-E9ACBDDCA8D1",
+   "status": "covered",
+   "it": "CONTROL-65722FE51488 CONTROL-E9ACBDDCA8D1 the Urgent fallback number label names its input, which starts at the saved number and takes a new one",
+   "note": "Value reaches the save in the CONTROL-1C2298E2BF9B tests."
+  },
+  {
+   "id": "CONTROL-1C2298E2BF9B",
+   "status": "covered",
+   "it": "CONTROL-1C2298E2BF9B Save concierge settings sends the typed greeting and trimmed fallback, and a blank fallback as null",
+   "note": "Also 'CONTROL-1C2298E2BF9B a refused fallback number is shown in the alert, and the next attempt clears it'."
+  },
+  {
+   "id": "CONTROL-41208E513D9A",
+   "status": "covered",
+   "it": "CONTROL-41208E513D9A Mark read files that one message as read, and is not offered on a message already read",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-387EE936D56F",
+   "status": "covered",
+   "it": "CONTROL-387EE936D56F Archive files that one message away, and a refusal is shown in the alert",
+   "note": "Archive is a status change, reversible from this screen (Mark read is offered on an archived message), so no confirm required."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The family email address field cannot take a dot, dash or underscore typed key by key",
+   "evidence": "components/modules/contact-center-module.tsx onChange={(e) => setLocal(normalizeEmailLocal(e.target.value))}; normalizeEmailLocal (lib/contact-center/address.ts) ends with .replace(/^[._-]+|[._-]+$/g, ''), so the keystroke 'smith-' is stored as 'smith' and the next key makes 'smithf'. The placeholder 'smith-family' can only be pasted; a typed address is saved without its separator."
+  },
+  {
+   "summary": "Concierge switch is named only 'On'/'Off' and has no pressed state",
+   "evidence": "contact-center-module.tsx: <button ...><ShieldCheck/> {conciergeOn ? 'On' : 'Off'}</button> with no aria-pressed and no aria-label naming the AI concierge; 'On'/'Off' are hard-coded English."
+  },
+  {
+   "summary": "Hard-coded English on the page",
+   "evidence": "'Update'/'Assign' on the address button, 'On'/'Off', the 'Something went wrong.' fallback, and the inbox 'to \u2026'/'from \u2026'/'unknown' line bypass t()."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The family email address field cannot take a dot, dash or underscore typed key by key",
+   "commit": "c7d2e5f21ef071a20a6bc37098e0f3657c17ae45"
+  }
+ ]
+}

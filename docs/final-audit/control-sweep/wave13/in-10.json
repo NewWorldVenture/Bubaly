@@ -1,0 +1,55 @@
+{
+ "file": "components/modules/notifications-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4BAECBEA4551",
+   "desc": "ErrorState at line 140",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-C5A7319107A0",
+   "desc": "Button at line 150",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"notifications\" />\n            <Button variant=\"ghost\" loading={scanning} onClick={scan}>\n              <Radar className=\"h-4 w-4\" /> {t('notifications.scanForUpdates')}\n            </Button>\n            {unread.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-87A94199CDD2",
+   "desc": "Button at line 154",
+   "then": "            </Button>\n            {unread.length > 0 && (\n              <Button variant=\"ghost\" loading={markingAll} onClick={markAllRead}>\n                <CheckCheck className=\"h-4 w-4\" /> {t('notifications.markAllRead')}\n              </Button>\n            )}"
+  },
+  {
+   "id": "CONTROL-98FA549C517A",
+   "desc": "NotificationSection at line 167",
+   "then": "        <div className=\"space-y-4\">\n          {urgentRows.length > 0 && (\n            <NotificationSection\n              heading={t('notificationActions.needsYouNow')}\n              rows={urgentRows}\n              busyId={busyId}"
+  },
+  {
+   "id": "CONTROL-2291893F2E5D",
+   "desc": "NotificationSection at line 178",
+   "then": "          )}\n          {digestRows.length > 0 && (\n            <NotificationSection\n              heading={t('notificationActions.alsoToday')}\n              // Said once here and once in the brief, and nowhere else: the bell\n              // does not count these, so nothing is shouting about them twice."
+  },
+  {
+   "id": "CONTROL-0AD83785464E",
+   "desc": "Link at line 247",
+   "then": "                <div className=\"flex min-h-11 flex-1 items-start gap-3 py-3\">{body}</div>\n              ) : (\n                <Link\n                  href={action.href}\n                  onClick={() => { if (!n.is_read) onOpen(n.id); }}\n                  aria-label={t('notificationActions.openNotification', { title: n.title })}"
+  },
+  {
+   "id": "CONTROL-FE89E71ADB9E",
+   "desc": "button at line 260",
+   "then": "                {!n.is_read && <span className=\"mr-1 h-2 w-2 rounded-full bg-brand\" aria-hidden=\"true\" />}\n                {action.inline?.kind === 'chore-signoff' && (\n                  <button\n                    type=\"button\"\n                    disabled={busy}\n                    onClick={() => onInline(n.id, action.inline as NotificationInlineAction)}"
+  },
+  {
+   "id": "CONTROL-13707991EDC3",
+   "desc": "button at line 273",
+   "then": "                {action.inline?.kind === 'approval-decide' && (\n                  <>\n                    <button\n                      type=\"button\"\n                      disabled={busy}\n                      onClick={() => onInline(n.id, action.inline as NotificationInlineAction, 'approved')}"
+  },
+  {
+   "id": "CONTROL-CB0D79016D7F",
+   "desc": "button at line 283",
+   "then": "                      <span className=\"hidden sm:inline\">{t('notificationActions.approve')}</span>\n                    </button>\n                    <button\n                      type=\"button\"\n                      disabled={busy}\n                      onClick={() => onInline(n.id, action.inline as NotificationInlineAction, 'rejected')}"
+  },
+  {
+   "id": "CONTROL-403FC90B0F74",
+   "desc": "button at line 295",
+   "then": "                  </>\n                )}\n                <button\n                  type=\"button\"\n                  onClick={() => onDelete(n.id)}\n                  className=\"inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-danger focus-ring\""
+  }
+ ]
+}

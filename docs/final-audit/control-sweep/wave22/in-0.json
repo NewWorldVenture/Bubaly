@@ -1,0 +1,25 @@
+{
+ "file": "components/admin/user-security-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E371EF15DAB4",
+   "desc": "button at line 40",
+   "then": "  return (\n    <div className=\"relative\">\n      <button onClick={() => setOpen((v) => !v)} className=\"rounded-lg p-1.5 text-muted hover:bg-elevated\" aria-label={t('userSecurityActions.accountActions')}>\n        <MoreHorizontal className=\"h-4 w-4\" />\n      </button>\n      {open && ("
+  },
+  {
+   "id": "CONTROL-C5AD7C8E20C1",
+   "desc": "div at line 45",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-52 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            <button onClick={sendReset} disabled={busy} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated disabled:opacity-50\">\n              <KeyRound className=\"h-4 w-4\" /> {t('userSecurityActions.sendPasswordReset')}"
+  },
+  {
+   "id": "CONTROL-53FEF886BC16",
+   "desc": "button at line 47",
+   "then": "          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-1 w-52 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            <button onClick={sendReset} disabled={busy} className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated disabled:opacity-50\">\n              <KeyRound className=\"h-4 w-4\" /> {t('userSecurityActions.sendPasswordReset')}\n            </button>\n            <button onClick={toggleBan} disabled={busy} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated disabled:opacity-50 ${banned ? 'text-success' : 'text-danger'}`}>"
+  },
+  {
+   "id": "CONTROL-78AD273474FC",
+   "desc": "button at line 50",
+   "then": "              <KeyRound className=\"h-4 w-4\" /> {t('userSecurityActions.sendPasswordReset')}\n            </button>\n            <button onClick={toggleBan} disabled={busy} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-elevated disabled:opacity-50 ${banned ? 'text-success' : 'text-danger'}`}>\n              {banned ? <><ShieldCheck className=\"h-4 w-4\" /> {t('userSecurityActions.liftBan')}</> : <><Ban className=\"h-4 w-4\" /> {t('userSecurityActions.banAccount')}</>}\n            </button>\n          </div>"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/profile-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-64C5B194FCCE",
+   "desc": "Link at line 56",
+   "then": "    </div>\n  );\n  if (href) return <Link href={href}>{inner}</Link>;\n  return <button type=\"button\" onClick={onClick} className=\"w-full text-left\">{inner}</button>;\n}\n"
+  },
+  {
+   "id": "CONTROL-4A1B7E7C0DFB",
+   "desc": "button at line 57",
+   "then": "  );\n  if (href) return <Link href={href}>{inner}</Link>;\n  return <button type=\"button\" onClick={onClick} className=\"w-full text-left\">{inner}</button>;\n}\n\nfunction Section({ children, className }: { children: React.ReactNode; className?: string }) {"
+  },
+  {
+   "id": "CONTROL-66F2FC3B4F17",
+   "desc": "button at line 147",
+   "then": "            {isDark ? <Moon className=\"h-5 w-5 shrink-0 text-muted\" /> : <SunMedium className=\"h-5 w-5 shrink-0 text-muted\" />}\n            <span className=\"flex-1 text-sm font-medium\">{isDark ? 'Dark Mode' : 'Light Mode'}</span>\n            <button\n              type=\"button\"\n              onClick={toggleTheme}\n              className={cn("
+  },
+  {
+   "id": "CONTROL-2B2D66112F2F",
+   "desc": "Row at line 162",
+   "then": "          </div>\n          <Row icon={HelpCircle} label={t('profile.helpSupport')} href=\"/dashboard/settings#support\" />\n          <Row icon={Star} label={t('profile.rateTheApp')} onClick={() => window.open('https://apps.apple.com/', '_blank')} />\n        </Section>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-C57D587F69F0",
+   "desc": "SignOutButton at line 168",
+   "then": "      {/* Sign out */}\n      <Section>\n        <SignOutButton className=\"flex w-full items-center gap-3 px-4 py-3.5 text-left text-sm font-medium text-danger transition hover:bg-elevated\">\n          <LogOut className=\"h-5 w-5 shrink-0 text-danger\" />\n          {t('profile.signOut')}\n        </SignOutButton>"
+  }
+ ]
+}

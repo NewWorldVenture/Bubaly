@@ -1,0 +1,175 @@
+{
+ "file": "components/modules/voting-module.tsx",
+ "test": "tests/the-group-voting-page-lets-a-family-ask-a-poll-vote-on-it-and-close-or-delete-it.test.ts",
+ "tests_passed": 30,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-3D89BD18E8C4",
+   "status": "covered",
+   "it": "CONTROL-3D89BD18E8C4 a failed read shows the error with a retry that re-reads all five lists",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E1747B732CB6",
+   "status": "covered",
+   "it": "CONTROL-E1747B732CB6 \"New poll\" opens a blank poll form with two empty options",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DBB709D69E04",
+   "status": "covered",
+   "it": "CONTROL-DBB709D69E04 the close button closes the poll through the checked action, the same button reopens it, and a refusal is shown",
+   "note": "Located structurally beside the bin; its label is hard-coded English (\"Close\"/\"Reopen\"), recorded as a defect, so the test asserts only that the label flips."
+  },
+  {
+   "id": "CONTROL-2691F4C6DA25",
+   "status": "covered",
+   "it": "CONTROL-2691F4C6DA25 the bin asks first, then deletes the poll through the checked action and takes it off the page",
+   "note": "Asks through window.confirm with translated text (not the shared useConfirm dialog); decline, accept, refusal and a thrown action are all driven."
+  },
+  {
+   "id": "CONTROL-04601765C864",
+   "status": "covered",
+   "it": "CONTROL-04601765C864 tapping an option votes for it, a single-choice poll moves the vote, and tapping it again takes it back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B5E1CC51C907",
+   "status": "covered",
+   "it": "CONTROL-B5E1CC51C907 closing the dialog discards the draft and writes nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E1203A860F55",
+   "status": "defect",
+   "it": "CONTROL-E1203A860F55 submitting the form saves the poll and its options in order, says so and closes the dialog",
+   "note": "Saving, ordering, the success toast, the two-option rule, a failed save and the rollback are driven and pass. Two defects on this form: the poll it creates is not shown on the page until a reload, and a blank question is dropped without a word."
+  },
+  {
+   "id": "CONTROL-CA769B8EC1B7",
+   "status": "covered",
+   "it": "CONTROL-CA769B8EC1B7 the Question field is the poll's question, trimmed",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-650B3DB2F277",
+   "status": "covered",
+   "it": "CONTROL-650B3DB2F277 the Description field is saved with the poll",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-786947F95EC8",
+   "status": "covered",
+   "it": "CONTROL-786947F95EC8 the Category select offers the five categories by name and saves the one picked",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-3C0C1EF36778",
+   "status": "covered",
+   "it": "CONTROL-3C0C1EF36778 the Type select makes the poll multiple choice",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-1FF24174CB80",
+   "status": "covered",
+   "it": "CONTROL-1FF24174CB80 the Budget cap field is saved in cents",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-46FBB2069C97",
+   "status": "covered",
+   "it": "CONTROL-46FBB2069C97 the Closes field is read on the family's clock, and a time that does not exist is refused",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-C33BF60D687E",
+   "status": "covered",
+   "it": "CONTROL-C33BF60D687E the Required tags field is saved as a list of trimmed tags",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-79BE16CAA1AD",
+   "status": "covered",
+   "it": "CONTROL-79BE16CAA1AD the trip select appears when the family has trips and links the poll to the one picked",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-ABD0C9799075",
+   "status": "covered",
+   "it": "CONTROL-ABD0C9799075 each option's name field names that option",
+   "note": "Located by its placeholder: the input has no accessible name of its own (recorded as a minor a11y defect)."
+  },
+  {
+   "id": "CONTROL-C7FEC424A74D",
+   "status": "covered",
+   "it": "CONTROL-C7FEC424A74D an option's bin removes that option, and is not offered when only two are left",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-784F62068293",
+   "status": "covered",
+   "it": "CONTROL-784F62068293 an option's cost field is saved in cents for that option",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-1C8A1F68032E",
+   "status": "covered",
+   "it": "CONTROL-1C8A1F68032E an option's travel field is saved as whole minutes for that option",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-053E71F77957",
+   "status": "covered",
+   "it": "CONTROL-053E71F77957 an option's tags field is saved as that option's list of tags",
+   "note": "Value typed or control pressed in the real form; database row asserted. Its effect on the page could not be asserted before the fix because a created poll is not shown (see defects)."
+  },
+  {
+   "id": "CONTROL-B6DAF82D973F",
+   "status": "covered",
+   "it": "CONTROL-B6DAF82D973F \"+ Add option\" adds another empty option to the form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E4DF89EB0AEA",
+   "status": "covered",
+   "it": "CONTROL-E4DF89EB0AEA Cancel closes the dialog without creating a poll",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4640F47775FB",
+   "status": "covered",
+   "it": "CONTROL-4640F47775FB \"Create poll\" is the form's submit button, shows it is working while the poll saves, and a second press then does nothing",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A poll just created does not appear on the Group Voting page until the page is reloaded.",
+   "evidence": "createPoll() ends with success(...) and setForm(null) and never calls refreshPolls()/refreshOptions(); family_polls, family_poll_options and family_poll_votes are not in REALTIME_TABLES (lib/realtime/published-tables.ts), so no event re-reads them. The toast says \"Poll created\" over a list that does not contain it."
+  },
+  {
+   "summary": "Pressing \"Create poll\" with a blank question does nothing and says nothing.",
+   "evidence": "createPoll(): `if (!form || !form.question.trim()) return;` with no toast, and the Question input is not `required`, so the browser does not stop it either. The neighbouring too-few-options case does toast."
+  },
+  {
+   "summary": "Hard-coded English on the poll card (not fixed: i18n only).",
+   "evidence": "'Reopen' / 'Close' button text, 'Multiple choice' / 'Single choice', 'voted', 'closes', 'closed', 'Strong agreement' / 'Leaning one way' / 'Split vote', 'vote(s) cast', the option tags placeholder \"tags\" and the 'm' minutes suffix are literals in components/modules/voting-module.tsx, though voting.singleChoice / voting.multipleChoice already exist."
+  },
+  {
+   "summary": "Each option-name input in the New poll form has no accessible name (not fixed: minor a11y).",
+   "evidence": "<Input value={opt.label} ... placeholder={tr('voting.optionN')}> has no aria-label and sits with several other inputs under one \"Options\" <label>; the cost, travel and tags inputs beside it do carry aria-labels."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A poll just created now appears on the Group Voting page at once (createPoll re-reads options and polls before reporting success); the field tests now also assert the page.",
+   "commit": "66d0e05a131e2c4b8a803160ad5e3cef1b7675fb"
+  },
+  {
+   "summary": "A blank question is refused with a message (new key votingModule.addAQuestion in 7 catalogues) and the Question input is required.",
+   "commit": "66d0e05a131e2c4b8a803160ad5e3cef1b7675fb"
+  }
+ ],
+ "note": "tests_passed is 30 at the test commit; 32 after the fix commit, in all three zones."
+}

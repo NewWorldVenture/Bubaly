@@ -1,0 +1,136 @@
+{
+ "CONTROL-2BF3165DD126": {
+  "verdict": "sound",
+  "reason": "Sound; note the ErrorState is a test-local stub with its own 'Try again' button, but it is wired to the component's own onRetry and the re-read uses the component's fetcher."
+ },
+ "CONTROL-4CE60929B76C": {
+  "verdict": "sound"
+ },
+ "CONTROL-57734C98BD7F": {
+  "verdict": "sound"
+ },
+ "CONTROL-CDE6CDDA3E71": {
+  "verdict": "sound"
+ },
+ "CONTROL-FB98A1E69B4D": {
+  "verdict": "sound"
+ },
+ "CONTROL-F736ABDAC79B": {
+  "verdict": "sound",
+  "reason": "Sound; Modal is stubbed, but the onClose invoked is the component's own handler and the dialog/DB effects are asserted."
+ },
+ "CONTROL-6DEB6D6571AC": {
+  "verdict": "sound"
+ },
+ "CONTROL-5B4A791FA390": {
+  "verdict": "sound"
+ },
+ "CONTROL-A199FCEB6583": {
+  "verdict": "sound"
+ },
+ "CONTROL-BC0C49B2E52C": {
+  "verdict": "sound"
+ },
+ "CONTROL-2FD6B28C99DD": {
+  "verdict": "sound"
+ },
+ "CONTROL-8FC44B67927B": {
+  "verdict": "sound"
+ },
+ "CONTROL-290EC8A666F2": {
+  "verdict": "sound"
+ },
+ "CONTROL-A2E399C57ED3": {
+  "verdict": "sound"
+ },
+ "CONTROL-060D60FE221D": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5F0FE031DFA": {
+  "verdict": "sound"
+ },
+ "CONTROL-CEE70B9AF7CA": {
+  "verdict": "sound"
+ },
+ "CONTROL-8C49CB5B7108": {
+  "verdict": "sound"
+ },
+ "CONTROL-93D4549D53FA": {
+  "verdict": "sound"
+ },
+ "CONTROL-5FDBA326D012": {
+  "verdict": "sound"
+ },
+ "CONTROL-19AA12358CF9": {
+  "verdict": "sound"
+ },
+ "CONTROL-1F42E5CD9655": {
+  "verdict": "sound"
+ },
+ "CONTROL-8A0377F468AE": {
+  "verdict": "sound"
+ },
+ "CONTROL-AD6900CC3321": {
+  "verdict": "sound"
+ },
+ "CONTROL-DEFAF64551BC": {
+  "verdict": "sound"
+ },
+ "CONTROL-BD7C8A661887": {
+  "verdict": "sound"
+ },
+ "CONTROL-BB7C137075C1": {
+  "verdict": "sound",
+  "reason": "Sound; value is injected through a fake form element keyed by the located field's name (no DOM), and name/required are asserted."
+ },
+ "CONTROL-649557B55535": {
+  "verdict": "sound",
+  "reason": "Sound; the typed value is injected by the test's fake form keyed by the field's own name prop, so a renamed/missing field fails the FormData assertion."
+ },
+ "CONTROL-C945166AEBB3": {
+  "verdict": "sound"
+ },
+ "CONTROL-30BC92731C14": {
+  "verdict": "sound",
+  "reason": "Sound; same test-local ErrorState stub as devices, wired to the component's own onRetry."
+ },
+ "CONTROL-9CE701C636CF": {
+  "verdict": "sound"
+ },
+ "CONTROL-0BB03AA31B5F": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5AD5953DE8D": {
+  "verdict": "sound",
+  "reason": "Sound; Modal is stubbed, but the onClose invoked is the component's own handler."
+ },
+ "CONTROL-5154689EE678": {
+  "verdict": "sound"
+ },
+ "CONTROL-E3B9B92A3C70": {
+  "verdict": "sound"
+ },
+ "CONTROL-010133B579E6": {
+  "verdict": "sound",
+  "reason": "Sound; option values are asserted (labels are not), and the picked value is read back from the database."
+ },
+ "CONTROL-6B032350D8CB": {
+  "verdict": "sound"
+ },
+ "CONTROL-C0F469F69DAD": {
+  "verdict": "sound"
+ },
+ "CONTROL-D238CFACFA6A": {
+  "verdict": "sound"
+ },
+ "CONTROL-03EE24129EED": {
+  "verdict": "sound"
+ },
+ "CONTROL-1646B781B184": {
+  "verdict": "sound"
+ },
+ "CONTROL-81972A770DD3": {
+  "verdict": "sound",
+  "reason": "Sound for what it claims (type=submit, busy/disabled mid-save, recovers after failure); not empty-green. Outside lens B: tax-vault save() has no re-entrance guard, so an Enter-key second submit while saving is neither blocked nor tested (devices has one)."
+ }
+}

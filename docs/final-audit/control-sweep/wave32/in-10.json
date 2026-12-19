@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/trust-ledger.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2A5A4EDEB927",
+   "desc": "a at line 88",
+   "then": "                        <li key={item} className=\"max-w-full\">\n                          {isEvidenceUrl(item) ? (\n                            <a href={item} rel=\"noopener noreferrer\" className=\"break-all font-mono text-xs text-violet-300 underline-offset-2 hover:underline\">{item}</a>\n                          ) : (\n                            <code className=\"break-all font-mono text-xs text-white/65\">{item}</code>\n                          )}"
+  }
+ ]
+}

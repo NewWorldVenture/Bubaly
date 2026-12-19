@@ -1,0 +1,147 @@
+{
+ "file": "components/wallet/gift-view.tsx",
+ "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+ "tests_passed": 24,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7C0036E7B918",
+   "status": "covered",
+   "it": "CONTROL-7C0036E7B918 the header New Gift Link button opens the New Gift Link dialog",
+   "note": "Now at line 56. Hidden when canManage is false (separate it)."
+  },
+  {
+   "id": "CONTROL-1D06F0321836",
+   "status": "defect",
+   "it": "CONTROL-1D06F0321836 Approve credits that gift, says how much went to whom, and refreshes the page",
+   "note": "Now at line 73. Driven and asserted (action args, toast, router.refresh, refusal path). Defect: no in-flight guard, so a double tap sends two approvals and the second shows an 'already applied' error after the success."
+  },
+  {
+   "id": "CONTROL-61F917529F2A",
+   "status": "defect",
+   "it": "CONTROL-61F917529F2A Decline is named for what it does, cancels that gift, says so, and refreshes the page",
+   "note": "Now at line 74. Driven and asserted. Defect: declining a relative's gift is irreversible and happens on one tap of a small X with no confirmation."
+  },
+  {
+   "id": "CONTROL-160E18D4AB99",
+   "status": "covered",
+   "it": "CONTROL-160E18D4AB99 with no links yet, the empty state explains and its own New Gift Link button opens the dialog",
+   "note": "Now at line 88."
+  },
+  {
+   "id": "CONTROL-5CF84CF3FBA0",
+   "status": "covered",
+   "it": "CONTROL-5CF84CF3FBA0 the New Gift Link dialog closes by its own close and leaves the page as it was",
+   "note": "Now at line 95. Modal onClose invoked, dialog gone, reopens."
+  },
+  {
+   "id": "CONTROL-3B9A5F62FEA3",
+   "status": "covered",
+   "it": "CONTROL-3B9A5F62FEA3 Show QR code opens that link’s QR, encoding its full address",
+   "note": "Now at line 123. Two links, each button opens its own link."
+  },
+  {
+   "id": "CONTROL-7ED40012EE5E",
+   "status": "defect",
+   "it": "CONTROL-7ED40012EE5E Copy puts that link’s full address on the clipboard and says it was copied, then offers Copy again",
+   "note": "Now at line 127. Driven and asserted (clipboard text, toast, Copied state, 1.5 s revert). Defect: a clipboard failure is swallowed, the user is told nothing. Labels 'Copy'/'Copied' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-5D8F97CA39B4",
+   "status": "covered",
+   "it": "CONTROL-5D8F97CA39B4 the QR dialog closes by its own close",
+   "note": "Now at line 132."
+  },
+  {
+   "id": "CONTROL-D37CCC1E7D35",
+   "status": "defect",
+   "it": "CONTROL-D37CCC1E7D35 Copy link inside the QR dialog copies the address the code encodes and says it was copied",
+   "note": "Now at line 141. Same handler as the card's Copy: a clipboard failure is swallowed. Labels 'Copy link'/'Copied!' are hard-coded English."
+  },
+  {
+   "id": "CONTROL-4C7AD3B5A8DD",
+   "status": "covered",
+   "it": "CONTROL-4C7AD3B5A8DD the New Gift Link dialog is titled, holds the four fields, and closes itself once the link is created",
+   "note": "Now at line 177. Modal onClose invoked, dialog gone."
+  },
+  {
+   "id": "CONTROL-BF00D40B99CD",
+   "status": "covered",
+   "it": "CONTROL-BF00D40B99CD submitting the form creates the link for the first child with the default amounts, says so, closes and refreshes",
+   "note": "Now at line 178. Refusal path in a second it."
+  },
+  {
+   "id": "CONTROL-2ED740D2E82B",
+   "status": "covered",
+   "it": "CONTROL-2ED740D2E82B For which child? offers every child wallet and the link is created for the one picked",
+   "note": "Now at line 184. Controlled select (no name); second child picked via onChange."
+  },
+  {
+   "id": "CONTROL-1E30F6EF6969",
+   "status": "covered",
+   "it": "CONTROL-1E30F6EF6969 Occasion offers None and the four occasions, and the one picked is saved with the link",
+   "note": "Now at line 189. Located by label, name asserted, non-default value."
+  },
+  {
+   "id": "CONTROL-81251A7FCBA1",
+   "status": "covered",
+   "it": "CONTROL-81251A7FCBA1 Suggested amounts starts at 25, 50, 100 and the dollars typed are saved as sorted cents",
+   "note": "Now at line 194."
+  },
+  {
+   "id": "CONTROL-B508EC695749",
+   "status": "covered",
+   "it": "CONTROL-B508EC695749 Message to share is optional, and what is typed is saved trimmed",
+   "note": "Now at line 195."
+  },
+  {
+   "id": "CONTROL-6A390D0A2438",
+   "status": "covered",
+   "it": "CONTROL-6A390D0A2438 Cancel closes the dialog without creating a link",
+   "note": "Now at line 199."
+  },
+  {
+   "id": "CONTROL-DC4E48FB7319",
+   "status": "covered",
+   "it": "CONTROL-DC4E48FB7319 Create Link is the form’s submit, and is busy while the link is being created",
+   "note": "Now at line 200. type=submit asserted; disabled with no child wallets in a second it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Declining a relative's gift acts on one tap with no confirmation",
+   "evidence": "components/wallet/gift-view.tsx dismiss(): calls dismissGiftAction straight from the X button's onClick; the action sets gift_payments.status='cancelled' and nothing on the page brings it back."
+  },
+  {
+   "summary": "A failed clipboard copy is silently swallowed",
+   "evidence": "components/wallet/gift-view.tsx GiftLinkCard.copy(): `catch { /* clipboard unavailable */ }` - no toast, the button just does nothing (both the card's Copy and the QR dialog's Copy link). The sibling PayHandleManager on the same page toasts payHandleManager.couldNotCopy."
+  },
+  {
+   "summary": "Approve and Decline have no in-flight guard, so a double tap sends the request twice",
+   "evidence": "components/wallet/gift-view.tsx approve()/dismiss(): no busy state, buttons never disabled. approveGiftAction answers the second call 'This gift was already applied', so the user sees an error toast after the success toast."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed: pure i18n)",
+   "evidence": "gift-view.tsx line 68 '{amount} from {giver ?? \"someone\"}', line 69 'for {child ?? \"your child\"}', line 121 ' · inactive', lines 128/142 'Copy'/'Copied'/'Copy link'/'Copied!', fallbacks 'Could not approve'/'Could not dismiss'/'Could not create link'; gift.pointAPhoneCameraAtThis is a sentence fragment glued after the occasion; the suggested-amounts label says USD whatever the wallet currency."
+  },
+  {
+   "summary": "Create Link stays busy forever if the server action throws (not fixed: minor)",
+   "evidence": "CreateLinkModal.submit(): setLoading(true) then await createGiftLinkAction with no try/finally; a rejected call leaves loading=true and no toast."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Decline now asks first (useConfirm, translated in 7 catalogues: giftView.declineGiftFrom / declineThisGift / aDeclinedGiftIsNotAdded)",
+   "commit": "78e861514"
+  },
+  {
+   "summary": "A failed clipboard copy now shows 'Could not copy' (payHandleManager.couldNotCopy) instead of doing nothing",
+   "commit": "78e861514"
+  },
+  {
+   "summary": "Approve and Decline are guarded and disabled while a decision is in flight, so a double tap sends one request",
+   "commit": "78e861514"
+  }
+ ],
+ "tests_passed_after_fix": 30
+}

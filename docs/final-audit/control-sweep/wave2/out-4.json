@@ -1,0 +1,324 @@
+{
+ "file": "components/wallet/child-detail-view.tsx",
+ "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+ "tests_passed": 44,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2A126763B74A",
+   "status": "covered",
+   "it": "CONTROL-2A126763B74A the Open card setup link on the card preview goes to the cards page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D8A23714FAFF",
+   "status": "covered",
+   "it": "CONTROL-D8A23714FAFF the Ask AI Money Coach button asks the coach route for this child, waits disabled, then shows the coaching or reports the refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7DA42C700806",
+   "status": "covered",
+   "it": "CONTROL-7DA42C700806 the Refresh button on the coaching card asks again, waits disabled, and replaces the advice",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ED1970A15B18",
+   "status": "covered",
+   "it": "CONTROL-ED1970A15B18 the Dismiss button takes the coaching card off the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4711A6E11643",
+   "status": "covered",
+   "it": "CONTROL-4711A6E11643 the request-to-spend dialog closes by its own close without asking for anything",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-D863D70001A9",
+   "status": "covered",
+   "it": "CONTROL-D863D70001A9 the spend request form refuses a missing amount or reason, and keeps the dialog open with the server's words when the request is refused",
+   "note": "Validation, the refused request, and the dialog staying open with typed values are asserted. The hint line inside this form is wrong (see defects) and is not asserted."
+  },
+  {
+   "id": "CONTROL-A8B1EC0C05F5",
+   "status": "covered",
+   "it": "CONTROL-A8B1EC0C05F5 the What for? field takes the reason, which is sent trimmed as the request's description",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-4932750D2DBA",
+   "status": "covered",
+   "it": "CONTROL-4932750D2DBA the Amount field of a spend request takes dollars and cents and sends whole cents",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-16C2B6F2145C",
+   "status": "covered",
+   "it": "CONTROL-16C2B6F2145C each quick-amount button of a spend request fills the Amount field with that many dollars",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A9F136BDD9EF",
+   "status": "covered",
+   "it": "CONTROL-A9F136BDD9EF the Cancel button of a spend request closes the dialog and asks for nothing",
+   "note": "type=button; closes, no action, no refresh, no toast."
+  },
+  {
+   "id": "CONTROL-FB2B12FE107C",
+   "status": "covered",
+   "it": "CONTROL-FB2B12FE107C the Request submit button sends the request, waits disabled, then says a parent will approve it, closes and re-reads the page",
+   "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+  },
+  {
+   "id": "CONTROL-9A133A49CD8E",
+   "status": "covered",
+   "it": "CONTROL-9A133A49CD8E the send dialog closes by its own close without moving money",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-DE56B0603CB9",
+   "status": "covered",
+   "it": "CONTROL-DE56B0603CB9 the send form refuses a missing amount, and keeps the dialog open with the server's words when the transfer is refused",
+   "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+  },
+  {
+   "id": "CONTROL-25E9856C0392",
+   "status": "covered",
+   "it": "CONTROL-25E9856C0392 the recipient select lists the other children and sends to the one picked",
+   "note": "Options, default, pick and the toChildWalletId sent are asserted. Located as the one <select> in the dialog because its label is the hard-coded English \"To\" (see defects); it has no name attribute (controlled state), so its Field id is asserted instead."
+  },
+  {
+   "id": "CONTROL-7278A583C7C9",
+   "status": "covered",
+   "it": "CONTROL-7278A583C7C9 the Amount field of a send takes dollars and cents and sends whole cents to the first sibling by default",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-F73DAF284684",
+   "status": "covered",
+   "it": "CONTROL-F73DAF284684 the Note field of a send goes along trimmed",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-8441E4D5A72C",
+   "status": "covered",
+   "it": "CONTROL-8441E4D5A72C the Cancel button of a send closes the dialog and moves nothing",
+   "note": "type=button; closes, no action, no refresh, no toast."
+  },
+  {
+   "id": "CONTROL-EEB731B82BE3",
+   "status": "covered",
+   "it": "CONTROL-EEB731B82BE3 the Send submit button moves the money, waits disabled, then says it was sent, closes and re-reads the page",
+   "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+  },
+  {
+   "id": "CONTROL-4D518CCA6E60",
+   "status": "covered",
+   "it": "CONTROL-4D518CCA6E60 the add-funds dialog closes by its own close without adding anything",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-310EB4309229",
+   "status": "covered",
+   "it": "CONTROL-310EB4309229 the add-funds form refuses a missing amount, and keeps the dialog open with the server's words when the top-up is refused",
+   "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+  },
+  {
+   "id": "CONTROL-600F7A44CF1F",
+   "status": "covered",
+   "it": "CONTROL-600F7A44CF1F the Amount field of add funds takes dollars and cents and adds whole cents",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-43B3A0EADD75",
+   "status": "covered",
+   "it": "CONTROL-43B3A0EADD75 each quick-amount button of add funds fills the Amount field with that many dollars",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CC5064DD2746",
+   "status": "covered",
+   "it": "CONTROL-CC5064DD2746 the Cancel button of add funds closes the dialog and adds nothing",
+   "note": "type=button; closes, no action, no refresh, no toast."
+  },
+  {
+   "id": "CONTROL-719171619AB9",
+   "status": "covered",
+   "it": "CONTROL-719171619AB9 the Add funds submit button adds the money, waits disabled, then says how much went to whom, closes and re-reads the page",
+   "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+  },
+  {
+   "id": "CONTROL-37007AF70961",
+   "status": "covered",
+   "it": "CONTROL-37007AF70961 the allowance request dialog closes by its own close without asking for anything",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-48C7C7226F84",
+   "status": "covered",
+   "it": "CONTROL-48C7C7226F84 the allowance request form refuses a missing amount, and keeps the dialog open with the server's words when the request is refused",
+   "note": "Client validation, a refused server answer (toast in the server words, dialog stays, no refresh)."
+  },
+  {
+   "id": "CONTROL-DF4D54437E85",
+   "status": "covered",
+   "it": "CONTROL-DF4D54437E85 the Amount field of an allowance request takes dollars and cents and asks for whole cents",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-B8B868A3C545",
+   "status": "covered",
+   "it": "CONTROL-B8B868A3C545 each quick-amount button of an allowance request fills the Amount field with that many dollars",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-19C3285E5C3D",
+   "status": "covered",
+   "it": "CONTROL-19C3285E5C3D the Reason field of an allowance request goes along trimmed",
+   "note": "Controlled input with no name attribute: located by its label, its Field id and input attributes asserted, a non-default value typed, shown back, and read from the action arguments."
+  },
+  {
+   "id": "CONTROL-B8A4D47AE656",
+   "status": "covered",
+   "it": "CONTROL-B8A4D47AE656 the Cancel button of an allowance request closes the dialog and asks for nothing",
+   "note": "type=button; closes, no action, no refresh, no toast."
+  },
+  {
+   "id": "CONTROL-792580D95134",
+   "status": "covered",
+   "it": "CONTROL-792580D95134 the Send request submit button raises the request, waits disabled, then says a parent has it, closes and re-reads the page",
+   "note": "Located as the one type=submit button in the form; pending state (disabled, loading), then action arguments, success toast, dialog closed, router.refresh once."
+  },
+  {
+   "id": "CONTROL-89A08AE6A0F4",
+   "status": "covered",
+   "it": "CONTROL-89A08AE6A0F4 the All wallets link goes back to the wallet",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5512E67CF4DD",
+   "status": "covered",
+   "it": "CONTROL-5512E67CF4DD CONTROL-12F658D6C812 the Request quick action opens the request-to-spend dialog for this child, and only that dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-281B4E2C7553",
+   "status": "covered",
+   "it": "CONTROL-281B4E2C7553 CONTROL-CDEA8C1A6B03 the Add funds quick action is a manager's, and opens the add-funds dialog for this child, and only that dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0D0492727D53",
+   "status": "covered",
+   "it": "CONTROL-0D0492727D53 CONTROL-843B42F138CD the Send quick action is a manager's, and opens the send dialog from this child, and only that dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC653CDCC03F",
+   "status": "covered",
+   "it": "CONTROL-EC653CDCC03F the Cards quick link stands in for Send when there is no one to send to or the reader is not a manager",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C90A58CB67E8",
+   "status": "covered",
+   "it": "CONTROL-C90A58CB67E8 CONTROL-2D148D090D60 the Ask for more allowance button opens the allowance request dialog for this child, and only that dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BE4E1A6D7389",
+   "status": "covered",
+   "it": "CONTROL-BE4E1A6D7389 the Edit split link goes to the wallet settings",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80B3062B9E5A",
+   "status": "covered",
+   "it": "CONTROL-80B3062B9E5A the Manage link on Goals goes to the goals page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BA5AAB941479",
+   "status": "covered",
+   "it": "CONTROL-BA5AAB941479 with no goals the empty line offers Create one, which goes to the goals page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B7E1AB3DBBD9",
+   "status": "not_exercisable",
+   "it": "CONTROL-B7E1AB3DBBD9 reached goals sit under a disclosure whose summary counts them, apart from the active ones",
+   "note": "Native <details>/<summary> disclosure with no handler of its own; the DOM-less harness cannot toggle it. The named it asserts the summary is the first child of the one <details>, its count text, and that reached goals sit inside it and active ones outside. Its text appends a literal \"s\" for the plural (see defects)."
+  },
+  {
+   "id": "CONTROL-AF0C9E134306",
+   "status": "defect",
+   "it": "CONTROL-AF0C9E134306 the Statement button downloads this child's listed activity as a CSV file",
+   "note": "Download is driven and passes (aria-label, blob type, filename, anchor click/append/remove, URL revoked, header and every row with the child name and running balance). Defect: the CSV Date/Time are the device zone while the screen lists the same rows in the family zone. The test asserts only the zone-independent columns."
+  },
+  {
+   "id": "CONTROL-B5CB5F313EE8",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Download icon inside the Statement button (CONTROL-AF0C9E134306), which is the control."
+  },
+  {
+   "id": "CONTROL-C95A00B633D1",
+   "status": "covered",
+   "it": "CONTROL-C95A00B633D1 the All activity link goes to the full ledger",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-483FD24B8040",
+   "status": "defect",
+   "it": "CONTROL-483FD24B8040 the show-more button under the feed reveals the older days and then folds them away again",
+   "note": "Expanding and folding are driven and pass (5 days: \"Show 2 more days\" / \"Show less\"; absent at 3 days). Defect: with exactly four days the label reads \"Show 1 more days\". The test does not encode that label."
+  },
+  {
+   "id": "CONTROL-CDEA8C1A6B03",
+   "status": "covered",
+   "it": "CONTROL-281B4E2C7553 CONTROL-CDEA8C1A6B03 the Add funds quick action is a manager's, and opens the add-funds dialog for this child, and only that dialog",
+   "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+  },
+  {
+   "id": "CONTROL-12F658D6C812",
+   "status": "covered",
+   "it": "CONTROL-5512E67CF4DD CONTROL-12F658D6C812 the Request quick action opens the request-to-spend dialog for this child, and only that dialog",
+   "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+  },
+  {
+   "id": "CONTROL-843B42F138CD",
+   "status": "covered",
+   "it": "CONTROL-0D0492727D53 CONTROL-843B42F138CD the Send quick action is a manager's, and opens the send dialog from this child, and only that dialog",
+   "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+  },
+  {
+   "id": "CONTROL-2D148D090D60",
+   "status": "covered",
+   "it": "CONTROL-C90A58CB67E8 CONTROL-2D148D090D60 the Ask for more allowance button opens the allowance request dialog for this child, and only that dialog",
+   "note": "Conditional mount: opened only by its trigger, alone, titled for this child."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The activity show-more button reads \"Show 1 more days\" when exactly one older day is folded.",
+   "evidence": "components/wallet/child-detail-view.tsx:848 builds the label as t(childDetail.show) + (groups.length - 3) + t(childDetail.moreDays) (\"more days\"), with no singular. Rendering the real component with 4 days of history gives a button named \"Show 1 more days\". The concatenation also fixes English word order for every locale. (CONTROL-483FD24B8040)"
+  },
+  {
+   "summary": "The statement CSV dates and times its rows on the device clock, while the page it is downloaded from lists the same rows on the family clock.",
+   "evidence": "downloadStatement (child-detail-view.tsx:658) calls toStatementCsv, whose Date/Time columns use localDayKeyOf/getHours (lib/wallet/activity.ts:151-156); the feed uses groupByDay(history, familyClock.timeZone) and useFormat. Probe with family zone UTC and TZ=America/Los_Angeles, one row at 2026-10-10T02:00:00Z: the screen shows it under \"Sat, Oct 10 / Today, 2:00 AM\"; the CSV row is \"2026-10-09,19:00:00,Top-up,Late,Mina,in,5.00,completed,5.00\". (CONTROL-AF0C9E134306)"
+  },
+  {
+   "summary": "The hint in the request-to-spend dialog says the opposite of what the server does.",
+   "evidence": "child-detail-view.tsx:425-427: spendable < approvalThreshold shows \"Requests over $50 need a parent's OK.\", otherwise \"A parent will review this request.\" requestSpendAction holds a request when !manager || amount > threshold (app/(app)/wallet/actions.ts:1071). Probe: a child with $35 spendable and a $50 threshold is told only requests over $50 need an OK, yet every child request is held; a parent with $90 spendable is told a parent will review, yet a parent request under $50 is approved at once. The dialog is not given the reader's role. (inside CONTROL-D863D70001A9)"
+  },
+  {
+   "summary": "A goal reads \"overdue\" on its target date.",
+   "evidence": "GoalCard (child-detail-view.tsx:280-282, 295): daysLeft = ceil((Date.parse(target_date) - Date.now()) / 86400000) and \"overdue\" when daysLeft is not > 0. Date.parse of a DATE is UTC midnight, so for the whole of the target day daysLeft is 0. Probe at 2026-10-10T15:00Z: target_date 2026-10-10 renders \"$1 of $10 · overdue\"; 2026-10-11 renders \"1d left\". The count is also on the UTC day, not the family day."
+  },
+  {
+   "summary": "Several strings on the page are hard-coded English or built by concatenation, so they are not translated.",
+   "evidence": "child-detail-view.tsx: the recipient Field label=\"To\" (:490); GoalCard \"of\", \"d left\", \"overdue\", and the progress bar name \"% of goal\" (:292-304); the reached-goals summary appends a literal \"s\" for the plural (:773); the fallbacks \"Could not get coaching\", \"Could not submit request\", \"Could not send money\", \"Could not add funds\", \"Could not send request\" (:200, :414, :476, :533, :590). Every other label on the page comes from the catalogue. (CONTROL-25E9856C0392, CONTROL-B7E1AB3DBBD9)"
+  }
+ ]
+}

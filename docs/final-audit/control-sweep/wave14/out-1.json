@@ -1,0 +1,93 @@
+{
+ "file": "components/family/quick-add.tsx",
+ "test": "tests/a-family-quick-add-opens-a-form-saves-a-new-record-and-shows-the-servers-answer.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-706012FBF45D",
+   "status": "covered",
+   "it": "CONTROL-706012FBF45D the closed quick add is one button named by its title that opens the form and starts the journey",
+   "note": "Opener button (now line 79): clicked, form appears with the title heading, journey_events gets 'started'."
+  },
+  {
+   "id": "CONTROL-1E19A9892C53",
+   "status": "defect",
+   "it": "CONTROL-1E19A9892C53 CONTROL-4C43B88FF598 a save the server refuses shows its reason, keeps the form open and lets Save be pressed again",
+   "note": "Form (line 93) submits through a function `action`; React 19 resets every uncontrolled field of such a form on submit (startHostTransition -> requestFormReset), so a refused save shows the error over an emptied form. Success/error paths are covered; also a server action that rejects (offline) escapes the transition to the route error page."
+  },
+  {
+   "id": "CONTROL-880B53C05559",
+   "status": "covered",
+   "it": "CONTROL-880B53C05559 the X button is named Cancel, closes the form without saving and records the journey as abandoned",
+   "note": "Line 99."
+  },
+  {
+   "id": "CONTROL-271FE57EA44A",
+   "status": "covered",
+   "it": "CONTROL-271FE57EA44A each label names its own field, marks a required one with an asterisk and makes the field required",
+   "note": "Line 108: htmlFor matches the nested field id, required asterisk, unique ids."
+  },
+  {
+   "id": "CONTROL-27B376B8CD9B",
+   "status": "covered",
+   "it": "CONTROL-27B376B8CD9B the notes textarea saves what was written in it",
+   "note": "Line 111."
+  },
+  {
+   "id": "CONTROL-9D7634683456",
+   "status": "covered",
+   "it": "CONTROL-9D7634683456 the option select offers its options after an empty choice and saves the one picked",
+   "note": "Line 113. Its empty option 'Select…' is hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-38206F3EBB3A",
+   "status": "covered",
+   "it": "CONTROL-38206F3EBB3A the member select offers the whole family or one member and saves the member picked",
+   "note": "Line 118."
+  },
+  {
+   "id": "CONTROL-478608C66CEE",
+   "status": "covered",
+   "it": "CONTROL-478608C66CEE the checkbox saves true when ticked and false when left clear",
+   "note": "Line 123."
+  },
+  {
+   "id": "CONTROL-E8BC2B687D98",
+   "status": "covered",
+   "it": "CONTROL-E8BC2B687D98 a typed text, date and number field are saved as typed",
+   "note": "Line 125; default and blank handling in 'CONTROL-E8BC2B687D98 an untouched number field sends its default and a blank optional field is left out'."
+  },
+  {
+   "id": "CONTROL-4C43B88FF598",
+   "status": "covered",
+   "it": "CONTROL-1E19A9892C53 CONTROL-4C43B88FF598 Save is the form submit: pending while the server works, then Saved, the page refreshes and the form closes",
+   "note": "Line 133: type=submit, disabled while pending and while Saved, router.refresh, form closes after 800ms. Labels 'Save'/'Saved' are hard-coded English (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A quick add the server refuses wipes everything the member typed",
+   "evidence": "components/family/quick-add.tsx:94 `<form action={submit}>`. react-dom 19 startHostTransition calls requestFormReset(formFiber) before running every function action, and submit() returns synchronously, so all uncontrolled fields reset as soon as Save is pressed; when createFamilyRecord answers {ok:false} the error shows over an empty form."
+  },
+  {
+   "summary": "A quick add that cannot reach the server replaces the page with the route error page instead of saying so inline",
+   "evidence": "components/family/quick-add.tsx:64-74: `await createFamilyRecord(...)` inside start(async ...) has no try/catch; a rejected server action call (offline, new deploy) is thrown out of the transition to the nearest error boundary, losing the form."
+  },
+  {
+   "summary": "Save, Saved and the select placeholder 'Select…' are hard-coded English",
+   "evidence": "components/family/quick-add.tsx:114 `<option value=\"\">Select…</option>` and :139 `{done ? 'Saved' : 'Save'}` bypass useTranslations."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A quick add the server refuses wipes everything the member typed (form now submits via onSubmit with preventDefault instead of a function action)",
+   "commit": "416a1717f"
+  },
+  {
+   "summary": "A quick add that cannot reach the server replaces the page with the route error page (now shows quickAdd.couldNotReachServer inline and leaves Save usable)",
+   "commit": "416a1717f"
+  }
+ ],
+ "notes": "tests/a-page-reflows-at-320-px.test.ts 'the count of grids with no base column only goes down' fails (314 > 312) both before and after the fix; pre-existing and unrelated."
+}

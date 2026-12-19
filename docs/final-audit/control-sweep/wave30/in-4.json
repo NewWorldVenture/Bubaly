@@ -1,0 +1,10 @@
+{
+ "file": "components/concierge/plan-write-backs.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F2405784000F",
+   "desc": "button at line 67",
+   "then": "          const disabled = !o.available || done || busy === o.kind;\n          return (\n            <button\n              key={o.kind}\n              type=\"button\"\n              onClick={() => apply(o.kind)}"
+  }
+ ]
+}

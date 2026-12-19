@@ -1,0 +1,45 @@
+{
+ "file": "components/dashboard/personal-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-34AAF42E9380",
+   "desc": "Link at line 34",
+   "then": "}) {\n  return (\n    <Link href={href} className=\"flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-5 transition hover:bg-elevated\">\n      <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-xl', bg)}>\n        <Icon className=\"h-5 w-5 text-fg\" />\n      </div>"
+  },
+  {
+   "id": "CONTROL-3E77F068D4F6",
+   "desc": "Link at line 164",
+   "then": "        <div className=\"flex items-center gap-3\">\n          <DashboardWeather />\n          <Link\n            href=\"/dashboard?view=family\"\n            className=\"inline-flex items-center gap-2 rounded-xl border border-border bg-surface/40 px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg\"\n          >"
+  },
+  {
+   "id": "CONTROL-C0E086F017F0",
+   "desc": "Link at line 201",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{tr('personalDashboard.myDay')}</h2>\n            <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text\">{tr('personalDashboard.calendar')}</Link>\n          </div>\n          {todayEvents && todayEvents.length > 0 ? (\n            <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-C91FB3371722",
+   "desc": "Link at line 233",
+   "then": "          <div className=\"mb-4 flex items-center justify-between\">\n            <h2 className=\"font-semibold\">{isKid ? 'My Chores' : 'My Tasks'}</h2>\n            <Link href=\"/dashboard/chores\" className=\"text-xs font-semibold text-brand-text\">{tr('personalDashboard.viewAll')}</Link>\n          </div>\n          {myChores && myChores.length > 0 ? (\n            <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-03195DDF3757",
+   "desc": "Link at line 273",
+   "then": "                <ClipboardCheck className=\"h-4 w-4 text-amber-400\" /> {tr('personalDashboard.needsYourApproval')}\n              </h2>\n              <Link href=\"/dashboard/chores\" className=\"text-xs font-semibold text-brand-text\">{tr('personalDashboard.review')}</Link>\n            </div>\n            {pendingApprovals && pendingApprovals.length > 0 ? (\n              <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-9C8BEC4C9D06",
+   "desc": "Link at line 305",
+   "then": "                <Gift className=\"h-4 w-4 text-brand-text\" /> {tr('personalDashboard.myRewards')}\n              </h2>\n              <Link href=\"/dashboard/chores\" className=\"text-xs font-semibold text-brand-text\">{tr('personalDashboard.chores')}</Link>\n            </div>\n            <div className=\"mb-4 flex items-center gap-2 rounded-xl bg-surface/40 p-3\">\n              <Award className=\"h-5 w-5 text-amber-400\" />"
+  },
+  {
+   "id": "CONTROL-4A7B1A123C00",
+   "desc": "Link at line 334",
+   "then": "            <div className=\"mb-4 flex items-center justify-between\">\n              <h2 className=\"font-semibold\">{tr('personalDashboard.comingUp')}</h2>\n              <Link href=\"/dashboard/calendar\" className=\"text-xs font-semibold text-brand-text\">{tr('personalDashboard.viewAll')}</Link>\n            </div>\n            {upcomingEvents && upcomingEvents.length > 0 ? (\n              <ul className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-932952F9E04B",
+   "desc": "Link at line 374",
+   "then": "          { href: '/dashboard?view=family', label: 'Family Dashboard', icon: LayoutDashboard, bg: 'bg-rose-500' },\n        ].map((t) => (\n          <Link key={t.label} href={t.href} className=\"group flex items-center gap-3 rounded-2xl border border-border bg-surface/40 p-4 transition hover:bg-elevated\">\n            <div className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', t.bg)}>\n              <t.icon className=\"h-5 w-5 text-fg\" />\n            </div>"
+  }
+ ]
+}

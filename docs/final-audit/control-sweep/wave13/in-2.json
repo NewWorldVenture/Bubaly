@@ -1,0 +1,60 @@
+{
+ "file": "components/modules/focus-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B7F9716AEE28",
+   "desc": "button at line 166",
+   "then": "            <p className=\"mt-1 text-sm text-muted\">{tr('focus.somethingWentWrongReachingYourEvents')}</p>\n          </div>\n          <button onClick={() => load()} className=\"flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted hover:bg-elevated hover:text-fg transition\">\n            <RotateCcw className=\"h-4 w-4\" /> {tr('focus.tryAgain')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-492E62180115",
+   "desc": "button at line 181",
+   "then": "            </p>\n          </div>\n          <button onClick={() => load()} className=\"flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted hover:bg-elevated hover:text-fg transition\">\n            <RotateCcw className=\"h-4 w-4\" /> {tr('focus.refresh')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-11A11795F808",
+   "desc": "button at line 214",
+   "then": "          <div className=\"flex items-center gap-3\">\n            {current.complete ? (\n              <button onClick={onDone} disabled={saving} className=\"flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand/90 transition disabled:opacity-50\">\n                <Check className=\"h-4 w-4\" /> {tr('focus.markDone')}\n              </button>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-43C85D2AC0E6",
+   "desc": "button at line 218",
+   "then": "              </button>\n            ) : (\n              <button onClick={onDone} disabled={saving} className=\"flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand/90 transition disabled:opacity-50\">\n                {current.kind === 'chore' ? 'Submit for approval' : 'Next event'} <ArrowRight className=\"h-4 w-4\" />\n              </button>\n            )}"
+  },
+  {
+   "id": "CONTROL-601E6F85FB5A",
+   "desc": "button at line 222",
+   "then": "              </button>\n            )}\n            <button onClick={onNext} disabled={saving} className=\"rounded-xl px-4 py-3 text-sm font-medium text-muted hover:text-fg transition disabled:opacity-50\">\n              {tr('focus.skip')}\n            </button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-26DB5FCE99F9",
+   "desc": "label at line 252",
+   "then": "    <section aria-label={tr('focus.focusTimer')} className=\"w-full rounded-2xl border border-border bg-surface/40 p-4\">\n      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <label htmlFor={durationId} className=\"text-sm font-semibold\">{tr('focus.focusTimer')}</label>\n        <select id={durationId} value={timer.durationMs / 60_000} disabled={inSession}\n          onChange={(event) => dispatch({ type: 'duration', minutes: Number(event.target.value) })}\n          className=\"rounded-lg border border-border bg-surface px-2 py-1 text-sm disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-0DF398E90E78",
+   "desc": "select at line 253",
+   "then": "      <div className=\"flex flex-wrap items-center justify-center gap-3\">\n        <label htmlFor={durationId} className=\"text-sm font-semibold\">{tr('focus.focusTimer')}</label>\n        <select id={durationId} value={timer.durationMs / 60_000} disabled={inSession}\n          onChange={(event) => dispatch({ type: 'duration', minutes: Number(event.target.value) })}\n          className=\"rounded-lg border border-border bg-surface px-2 py-1 text-sm disabled:opacity-50\">\n          {[5, 15, 25, 45].map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}"
+  },
+  {
+   "id": "CONTROL-C9E237070892",
+   "desc": "button at line 266",
+   "then": "      </p>\n      <div className=\"mt-4 flex flex-wrap justify-center gap-3\">\n        {!inSession && <button type=\"button\" onClick={() => dispatch({ type: 'start', now: Date.now() })}\n          className=\"rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white\">{timer.status === 'expired' ? 'Start again' : 'Start timer'}</button>}\n        {timer.status === 'running' && <button type=\"button\" onClick={() => dispatch({ type: 'pause', now: Date.now() })}\n          className=\"rounded-xl border border-border px-4 py-2 text-sm font-medium\">{tr('focus.pauseTimer')}</button>}"
+  },
+  {
+   "id": "CONTROL-F2638E8E2C16",
+   "desc": "button at line 268",
+   "then": "        {!inSession && <button type=\"button\" onClick={() => dispatch({ type: 'start', now: Date.now() })}\n          className=\"rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white\">{timer.status === 'expired' ? 'Start again' : 'Start timer'}</button>}\n        {timer.status === 'running' && <button type=\"button\" onClick={() => dispatch({ type: 'pause', now: Date.now() })}\n          className=\"rounded-xl border border-border px-4 py-2 text-sm font-medium\">{tr('focus.pauseTimer')}</button>}\n        {timer.status === 'paused' && <button type=\"button\" onClick={() => dispatch({ type: 'resume', now: Date.now() })}\n          className=\"rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white\">{tr('focus.resumeTimer')}</button>}"
+  },
+  {
+   "id": "CONTROL-82FD92DE72C9",
+   "desc": "button at line 270",
+   "then": "        {timer.status === 'running' && <button type=\"button\" onClick={() => dispatch({ type: 'pause', now: Date.now() })}\n          className=\"rounded-xl border border-border px-4 py-2 text-sm font-medium\">{tr('focus.pauseTimer')}</button>}\n        {timer.status === 'paused' && <button type=\"button\" onClick={() => dispatch({ type: 'resume', now: Date.now() })}\n          className=\"rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white\">{tr('focus.resumeTimer')}</button>}\n        {timer.status !== 'idle' && <button type=\"button\" onClick={() => dispatch({ type: 'cancel' })}\n          className=\"rounded-xl border border-border px-4 py-2 text-sm font-medium\">{tr('focus.cancelTimer')}</button>}"
+  },
+  {
+   "id": "CONTROL-E53E83675664",
+   "desc": "button at line 272",
+   "then": "        {timer.status === 'paused' && <button type=\"button\" onClick={() => dispatch({ type: 'resume', now: Date.now() })}\n          className=\"rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white\">{tr('focus.resumeTimer')}</button>}\n        {timer.status !== 'idle' && <button type=\"button\" onClick={() => dispatch({ type: 'cancel' })}\n          className=\"rounded-xl border border-border px-4 py-2 text-sm font-medium\">{tr('focus.cancelTimer')}</button>}\n      </div>\n    </section>"
+  }
+ ]
+}

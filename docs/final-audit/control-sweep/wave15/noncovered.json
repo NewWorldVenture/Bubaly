@@ -1,0 +1,47 @@
+{
+ "CONTROL-9E6CDDB07E19": {
+  "test": "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts",
+  "status": "defect",
+  "note": "typed link is sent and saved; but a typed link that is not a public HTTPS URL silently disables Import with no explanation"
+ },
+ "CONTROL-BED192A743CF": {
+  "test": "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts",
+  "status": "defect",
+  "note": "Remove works and is refused (with toast) when the layout could not be read; but a save the server refuses leaves the removal on screen and in the device cache while the toast says 'Could not save shortcuts. Please try again.' (same for pick). Single-tap removal of a navigation shortcut judged not destructive (no record lost, re-addable in two taps; repo's destructive-click guard targets records)."
+ },
+ "CONTROL-EB30535AC69F": {
+  "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+  "status": "defect",
+  "note": "Cancel & refund (now line 45) calls cancelRedemptionAction(r.id), disables while in flight, errors reach the error boundary; but it cancels the redemption and refunds the points on one tap with no confirmation."
+ },
+ "CONTROL-E49835E0A8D1": {
+  "test": "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts",
+  "status": "defect",
+  "note": "local number field covered (type tel, label, placeholder, E.164 reporting, clearing). Defect: a full international number typed/pasted (+44 7911 123456) with US selected became +1447911123456"
+ },
+ "CONTROL-66A23A76642F": {
+  "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+  "status": "defect",
+  "note": "Line 173. Confirm, refusal toast, success toast + reload covered. Defect: a rejected closeAccountAction leaves the paywall stuck busy with no error."
+ },
+ "CONTROL-E6F46978EE9E": {
+  "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+  "status": "defect",
+  "note": "PlanRow Button (line 198). disabled/aria-busy per row covered. Defect: 'Choose'/'Starting\u2026' are hard-coded English and both rows' buttons share the accessible name 'Choose' with no plan in it."
+ },
+ "CONTROL-34B76897C094": {
+  "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+  "status": "defect",
+  "note": "line 56; driven and asserted, but it has no maxLength while the route silently cuts the situation to 1500 characters (see defects)"
+ },
+ "CONTROL-DF28FE1EBF0E": {
+  "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+  "status": "defect",
+  "note": "line 57; disabled/pending/answer/server error/fallback/network error all asserted; a non-JSON error reply is reported as a network error (see defects)"
+ },
+ "CONTROL-BD000A60CC96": {
+  "test": "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts",
+  "status": "defect",
+  "note": "Behaviour covered (hidden during 30 s countdown with fake intervals, then resends to the same number, 'Code sent' toast, countdown restarts). Defects: the label 'Resend code' is hard-coded English, and while sending its only content is a spinner with no accessible name."
+ }
+}

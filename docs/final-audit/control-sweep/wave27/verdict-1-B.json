@@ -1,0 +1,5 @@
+{
+  "CONTROL-239DE0AEEB9C": {"verdict": "sound", "reason": "The named it exists and renders the real StatTile with next/link replaced only by a plain <a> passthrough; it asserts exactly one link with the given href and the tile's text, and the companion it asserts zero links without href, so neither has a skip, an empty loop or a vacuous check."},
+  "CONTROL-CC09276C32F5": {"verdict": "sound", "reason": "The named it exists and renders the real SectionCard and the real ViewAllLink with the real en-US catalogue (shell.viewAll is 'View all'); byName throws if the link is missing, href and count are asserted, and the absent case asserts zero links."},
+  "CONTROL-2201592084D7": {"verdict": "sound", "reason": "The filter buttons are raw <button> elements in PaymentsView, not harness stubs, so click() calls the component's own setFilter; each step asserts an exact non-empty list by toEqual and the selected style, so a broken filter would fail the test."}
+}

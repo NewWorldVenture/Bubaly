@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/independence-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B580CE079A61",
+   "desc": "button at line 79",
+   "then": "      <div className=\"mb-4 flex gap-2 overflow-x-auto no-scrollbar\">\n        {kids.map(k => (\n          <button key={k.id} onClick={() => setSelectedKid(k.id)}\n            className={cn('flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition',\n              selectedKid === k.id ? 'bg-brand text-brand-fg' : 'bg-surface text-muted hover:text-fg')}>\n            {k.display_name}"
+  },
+  {
+   "id": "CONTROL-12D1A6E664E8",
+   "desc": "button at line 128",
+   "then": "                    </div>\n                    <div className=\"flex flex-shrink-0 items-center gap-1.5\">\n                      <button\n                        onClick={() => run(() => achieveMilestoneAction(r.id), 'ach-' + r.id, `${kid.display_name} achieved \u201c${r.title}\u201d \ud83c\udf89`)}\n                        disabled={pending}\n                        className=\"rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/25 disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-0A1A60FC21C0",
+   "desc": "button at line 134",
+   "then": "                        {busy === 'ach-' + r.id ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : 'Achieved!'}\n                      </button>\n                      <button\n                        onClick={() => run(() => skipMilestoneAction(r.id), 'skip-' + r.id, 'Skipped \u2014 it won\u2019t be suggested again.')}\n                        disabled={pending}\n                        aria-label={`Skip ${r.title}`}"
+  },
+  {
+   "id": "CONTROL-C281AA79D7F8",
+   "desc": "button at line 167",
+   "then": "                    <p className=\"mt-0.5 text-xs text-muted\">{m.description}</p>\n                  </div>\n                  <button\n                    onClick={() => run(() => startMilestoneAction(kid.id, m.title), 'start-' + m.title, `Added \u201c${m.title}\u201d to ${kid.display_name}'s ladder.`)}\n                    disabled={pending}\n                    className=\"flex-shrink-0 rounded-lg bg-brand px-3 py-2 text-xs font-bold text-brand-fg transition hover:opacity-90 disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-DEA100F1E1DC",
+   "desc": "button at line 182",
+   "then": "            </div>\n            {suggestions.length > 6 && (\n              <button onClick={() => setShowAllSuggestions(v => !v)}\n                className=\"mt-3 flex w-full items-center justify-center gap-1 rounded-lg py-2 text-xs font-semibold text-muted transition hover:text-fg\">\n                {showAllSuggestions ? 'Show fewer' : `Show all ${suggestions.length}`}\n                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', showAllSuggestions && 'rotate-180')} />"
+  }
+ ]
+}

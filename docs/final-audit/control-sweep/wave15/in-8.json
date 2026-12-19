@@ -1,0 +1,40 @@
+{
+ "file": "components/app/trial-paywall-gate.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A49F8298AE93",
+   "desc": "PlanRow at line 67",
+   "then": "\n        <div className=\"mt-6 space-y-3\">\n          <PlanRow\n            icon={<Crown className=\"h-5 w-5 text-yellow-400\" />}\n            name=\"Family Basic\" price={`${fmt(BASIC_ANNUAL_CENTS)}/yr`} tagline=\"The best family organizer on earth.\"\n            busy={busy === 'basic_annual'} onClick={() => checkout('basic_annual')} featured"
+  },
+  {
+   "id": "CONTROL-5FB5C7F37995",
+   "desc": "PlanRow at line 72",
+   "then": "            busy={busy === 'basic_annual'} onClick={() => checkout('basic_annual')} featured\n          />\n          <PlanRow\n            icon={<Sparkles className=\"h-5 w-5 text-violet-400\" />}\n            name=\"Family+\" price={`${fmt(PLUS_ANNUAL_CENTS)}/yr`} tagline=\"Your family\u2019s AI Chief of Staff.\"\n            busy={busy === 'plus_annual'} onClick={() => checkout('plus_annual')}"
+  },
+  {
+   "id": "CONTROL-04B9A4E4899E",
+   "desc": "Link at line 80",
+   "then": "\n        <div className=\"mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm\">\n          <Link href=\"/pricing\" className=\"text-brand-text hover:underline\">{t('trialPaywallGate.seeAllPlansMonthlyPricing')}</Link>\n          <span className=\"text-muted/40\">\u00b7</span>\n          {/* A form, not a link: /auth/signout is POST-only, so an <a href> was\n              a GET the route answers 405 \u2014 leaving a paywalled user with no way"
+  },
+  {
+   "id": "CONTROL-792941B051B1",
+   "desc": "form at line 85",
+   "then": "              a GET the route answers 405 \u2014 leaving a paywalled user with no way\n              out of the gate at all. */}\n          <form action=\"/auth/signout\" method=\"post\" className=\"contents\">\n            <button type=\"submit\" className=\"text-muted hover:text-fg\">{t('trialPaywallGate.logOut')}</button>\n          </form>\n          <span className=\"text-muted/40\">\u00b7</span>"
+  },
+  {
+   "id": "CONTROL-414472FBC2DB",
+   "desc": "button at line 86",
+   "then": "              out of the gate at all. */}\n          <form action=\"/auth/signout\" method=\"post\" className=\"contents\">\n            <button type=\"submit\" className=\"text-muted hover:text-fg\">{t('trialPaywallGate.logOut')}</button>\n          </form>\n          <span className=\"text-muted/40\">\u00b7</span>\n          <button type=\"button\" onClick={close} disabled={!!busy} className=\"text-muted hover:text-fg disabled:opacity-50\">"
+  },
+  {
+   "id": "CONTROL-66A23A76642F",
+   "desc": "button at line 89",
+   "then": "          </form>\n          <span className=\"text-muted/40\">\u00b7</span>\n          <button type=\"button\" onClick={close} disabled={!!busy} className=\"text-muted hover:text-fg disabled:opacity-50\">\n            {t('trialPaywallGate.closeAccount')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-E6F46978EE9E",
+   "desc": "Button at line 112",
+   "then": "        <p className=\"truncate text-xs text-muted\">{tagline}</p>\n      </div>\n      <Button size=\"sm\" onClick={onClick} disabled={busy} aria-busy={busy} className=\"shrink-0 gap-1\">\n        <Check className=\"h-3.5 w-3.5\" /> {busy ? 'Starting\u2026' : 'Choose'}\n      </Button>\n    </div>"
+  }
+ ]
+}

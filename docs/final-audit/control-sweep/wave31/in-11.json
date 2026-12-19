@@ -1,0 +1,10 @@
+{
+ "file": "components/appstore/install-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-212E96896D37",
+   "desc": "button at line 34",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={toggle}\n      disabled={pending}"
+  }
+ ]
+}

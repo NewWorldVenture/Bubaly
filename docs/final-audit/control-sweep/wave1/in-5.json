@@ -1,0 +1,350 @@
+{
+ "file": "components/modules/inventory-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0A12BE13FB72",
+   "desc": "ErrorState at line 128",
+   "then": "  const refresh = () => { void locations.refresh(); void items.refresh(); void moves.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('inventoryModule.couldNotLoadTheHome')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-6\">"
+  },
+  {
+   "id": "CONTROL-E81704CB4087",
+   "desc": "Button at line 138",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"inventory\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setLocationForm({ open: true, parent: null, location: null })}><DoorOpen className=\"h-4 w-4\" /> {tr('inventory.addRoom')}</Button>\n            <Button onClick={() => setItemForm({ open: true, item: null })}><Plus className=\"h-4 w-4\" /> {tr('inventory.addItem')}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-A98C9EB844BF",
+   "desc": "Button at line 139",
+   "then": "            <AiInsight kind=\"inventory\" iconOnly />\n            <Button variant=\"secondary\" onClick={() => setLocationForm({ open: true, parent: null, location: null })}><DoorOpen className=\"h-4 w-4\" /> {tr('inventory.addRoom')}</Button>\n            <Button onClick={() => setItemForm({ open: true, item: null })}><Plus className=\"h-4 w-4\" /> {tr('inventory.addItem')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-CCA4E7145D78",
+   "desc": "label at line 146",
+   "then": "      {/* Where is it? */}\n      <div className=\"rounded-2xl border border-brand/20 bg-brand/5 p-5\">\n        <label className=\"flex items-center gap-3 rounded-xl border border-border bg-surface/70 px-3 py-2\">\n          <Search className=\"h-5 w-5 shrink-0 text-brand-text\" />\n          <input\n            value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr('inventory.whereIsThePassportSkiHelmet')}"
+  },
+  {
+   "id": "CONTROL-A1EE8459C5D6",
+   "desc": "input at line 148",
+   "then": "        <label className=\"flex items-center gap-3 rounded-xl border border-border bg-surface/70 px-3 py-2\">\n          <Search className=\"h-5 w-5 shrink-0 text-brand-text\" />\n          <input\n            value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr('inventory.whereIsThePassportSkiHelmet')}\n            aria-label={tr('inventory.searchTheInventory')} className=\"min-h-10 w-full bg-transparent text-base outline-none placeholder:text-muted\"\n          />"
+  },
+  {
+   "id": "CONTROL-4B412EB9F6F2",
+   "desc": "button at line 152",
+   "then": "            aria-label={tr('inventory.searchTheInventory')} className=\"min-h-10 w-full bg-transparent text-base outline-none placeholder:text-muted\"\n          />\n          {query && <button onClick={() => setQuery('')} className=\"text-xs text-muted hover:text-fg\">{tr('inventory.clear')}</button>}\n        </label>\n        {query.trim() && (\n          <ul className=\"mt-3 space-y-1.5\">"
+  },
+  {
+   "id": "CONTROL-85EE1AE6F165",
+   "desc": "Button at line 166",
+   "then": "                    <p className=\"truncate text-xs text-muted\"><MapPin className=\"mr-1 inline h-3 w-3\" />{h.where}{h.item.status !== 'in_place' ? ` \u00b7 ${statusMeta(h.item.status).label}${h.item.lent_to ? ` to ${h.item.lent_to}` : ''}` : ''}{confirmed ? ` \u00b7 ${tr('inventory.lastConfirmed')} ${fmtDate(confirmed.at)}` : ''}</p>\n                  </div>\n                  <Button size=\"sm\" variant=\"secondary\" onClick={() => confirmHere(h.item)} title={tr('inventory.confirmItsHere')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('inventory.confirmItsHere')}</Button>\n                  <Button size=\"sm\" variant=\"secondary\" onClick={() => setMoveFor(h.item)}><ArrowRightLeft className=\"h-3.5 w-3.5\" /> {tr('inventory.moved')}</Button>\n                </li>\n              );"
+  },
+  {
+   "id": "CONTROL-A92C76D5B0DA",
+   "desc": "Button at line 167",
+   "then": "                  </div>\n                  <Button size=\"sm\" variant=\"secondary\" onClick={() => confirmHere(h.item)} title={tr('inventory.confirmItsHere')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('inventory.confirmItsHere')}</Button>\n                  <Button size=\"sm\" variant=\"secondary\" onClick={() => setMoveFor(h.item)}><ArrowRightLeft className=\"h-3.5 w-3.5\" /> {tr('inventory.moved')}</Button>\n                </li>\n              );\n            })}"
+  },
+  {
+   "id": "CONTROL-2080C4EA1977",
+   "desc": "button at line 203",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <span className=\"text-sm font-semibold\">{tr('inventory.rooms')}</span>\n            <button onClick={() => setLocationFilter('all')} className={cn('text-xs', locationFilter === 'all' ? 'text-brand-text' : 'text-muted hover:text-fg')}>{tr('inventory.allItems')}</button>\n          </div>\n          {tree.length === 0 ? <p className=\"text-xs text-muted\">{tr('inventory.addRoomsThenShelvesBinsAnd')}</p> : (\n            <ul className=\"space-y-1\">"
+  },
+  {
+   "id": "CONTROL-0C19600EAE87",
+   "desc": "button at line 210",
+   "then": "                <li key={location.id}>\n                  <div className=\"group flex items-center gap-1\">\n                    <button onClick={() => setLocationFilter(location.id)} className={cn('flex min-h-9 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm', locationFilter === location.id ? 'bg-brand/15 text-brand-text' : 'hover:bg-elevated')}>\n                      <span>{locationKindMeta(location.kind).emoji}</span><span className=\"truncate\">{location.name}</span><span className=\"ml-auto text-xs text-muted\">{itemsIn(location.id)}</span>\n                    </button>\n                    <button onClick={() => setLocationForm({ open: true, parent: location, location: null })} aria-label={`Add a container in ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Plus className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-CC3EADD49A8D",
+   "desc": "button at line 213",
+   "then": "                      <span>{locationKindMeta(location.kind).emoji}</span><span className=\"truncate\">{location.name}</span><span className=\"ml-auto text-xs text-muted\">{itemsIn(location.id)}</span>\n                    </button>\n                    <button onClick={() => setLocationForm({ open: true, parent: location, location: null })} aria-label={`Add a container in ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Plus className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => setLocationForm({ open: true, parent: null, location })} aria-label={`Edit ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => deleteLocation(location)} aria-label={`Delete ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-rose-400 group-hover:opacity-100\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-1CC0EBEEB727",
+   "desc": "button at line 214",
+   "then": "                    </button>\n                    <button onClick={() => setLocationForm({ open: true, parent: location, location: null })} aria-label={`Add a container in ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Plus className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => setLocationForm({ open: true, parent: null, location })} aria-label={`Edit ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => deleteLocation(location)} aria-label={`Delete ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-rose-400 group-hover:opacity-100\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                  {children.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-1D36748675C7",
+   "desc": "button at line 215",
+   "then": "                    <button onClick={() => setLocationForm({ open: true, parent: location, location: null })} aria-label={`Add a container in ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Plus className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => setLocationForm({ open: true, parent: null, location })} aria-label={`Edit ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-fg group-hover:opacity-100\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                    <button onClick={() => deleteLocation(location)} aria-label={`Delete ${location.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-rose-400 group-hover:opacity-100\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                  </div>\n                  {children.length > 0 && (\n                    <ul className=\"ml-4 border-l border-border pl-2\">"
+  },
+  {
+   "id": "CONTROL-D967703ED2A7",
+   "desc": "button at line 221",
+   "then": "                      {children.map((c) => (\n                        <li key={c.id} className=\"group flex items-center gap-1\">\n                          <button onClick={() => setLocationFilter(c.id)} className={cn('flex min-h-8 flex-1 items-center gap-2 rounded-lg px-2 text-left text-xs', locationFilter === c.id ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>\n                            <ChevronRight className=\"h-3 w-3\" /><span className=\"truncate\">{c.name}</span><span className=\"ml-auto\">{itemsIn(c.id)}</span>\n                          </button>\n                          <button onClick={() => deleteLocation(c)} aria-label={`Delete ${c.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-rose-400 group-hover:opacity-100\"><Trash2 className=\"h-3 w-3\" /></button>"
+  },
+  {
+   "id": "CONTROL-B20DEF5BE9C4",
+   "desc": "button at line 224",
+   "then": "                            <ChevronRight className=\"h-3 w-3\" /><span className=\"truncate\">{c.name}</span><span className=\"ml-auto\">{itemsIn(c.id)}</span>\n                          </button>\n                          <button onClick={() => deleteLocation(c)} aria-label={`Delete ${c.name}`} className=\"rounded p-1 text-muted opacity-0 hover:text-rose-400 group-hover:opacity-100\"><Trash2 className=\"h-3 w-3\" /></button>\n                        </li>\n                      ))}\n                    </ul>"
+  },
+  {
+   "id": "CONTROL-03CE989DDCCC",
+   "desc": "button at line 231",
+   "then": "                </li>\n              ))}\n              <li><button onClick={() => setLocationFilter('none')} className={cn('flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-sm', locationFilter === 'none' ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>{tr('inventory.noLocation')} <span className=\"ml-auto text-xs\">{owned.filter((i) => !i.location_id).length}</span></button></li>\n            </ul>\n          )}\n        </div>"
+  },
+  {
+   "id": "CONTROL-AB5A04639892",
+   "desc": "Select at line 239",
+   "then": "        <div className=\"space-y-3\">\n          <div className=\"flex flex-wrap items-center gap-2\">\n            <Select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value as 'all' | InventoryCategory)} aria-label={tr('inventory.category')} className=\"w-auto\">\n              <option value=\"all\">{tr('inventory.allCategories')}</option>\n              {ITEM_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.emoji} {c.label}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-AECD1F83F06A",
+   "desc": "Select at line 243",
+   "then": "              {ITEM_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.emoji} {c.label}</option>)}\n            </Select>\n            <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as 'all' | InventoryStatus)} aria-label={tr('inventory.status')} className=\"w-auto\">\n              <option value=\"all\">{tr('inventory.owned')}</option>\n              {ITEM_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.emoji} {s.label}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-0F97DF2EDD0A",
+   "desc": "Button at line 250",
+   "then": "          </div>\n          {items.data.length === 0 ? (\n            <EmptyState icon={PackageSearch} title={tr('inventory.nothingCataloguedYet')} description={tr('inventoryModule.startWithTheThingsYou')} action={<Button onClick={() => setItemForm({ open: true, item: null })}><Plus className=\"h-4 w-4\" /> {tr('inventory.addTheFirstItem')}</Button>} />\n          ) : filtered.length === 0 ? (\n            <p className=\"rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted\">{tr('inventory.noItemsMatchTheseFilters')}</p>\n          ) : ("
+  },
+  {
+   "id": "CONTROL-73EBB8ADE16E",
+   "desc": "button at line 271",
+   "then": "                    </div>\n                    <div className=\"flex items-center gap-0.5 opacity-70 transition group-hover:opacity-100\">\n                      <button onClick={() => confirmHere(item)} aria-label={`${tr('inventory.confirmItsHere')}: ${item.name}`} title={tr('inventory.confirmItsHere')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                      <button onClick={() => setMoveFor(item)} aria-label={`Move ${item.name}`} title={tr('inventory.movedTo')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ArrowRightLeft className=\"h-4 w-4\" /></button>\n                      {item.status === 'lent'\n                        ? <button onClick={() => setStatus(item, 'in_place')} aria-label={`${item.name} returned`} title={tr('inventory.returned')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Check className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-2D955FF9597A",
+   "desc": "button at line 272",
+   "then": "                    <div className=\"flex items-center gap-0.5 opacity-70 transition group-hover:opacity-100\">\n                      <button onClick={() => confirmHere(item)} aria-label={`${tr('inventory.confirmItsHere')}: ${item.name}`} title={tr('inventory.confirmItsHere')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><CheckCircle2 className=\"h-4 w-4\" /></button>\n                      <button onClick={() => setMoveFor(item)} aria-label={`Move ${item.name}`} title={tr('inventory.movedTo')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ArrowRightLeft className=\"h-4 w-4\" /></button>\n                      {item.status === 'lent'\n                        ? <button onClick={() => setStatus(item, 'in_place')} aria-label={`${item.name} returned`} title={tr('inventory.returned')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Check className=\"h-4 w-4\" /></button>\n                        : <button onClick={() => setLendFor(item)} aria-label={`Lend ${item.name}`} title={tr('inventory.lendOut')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Handshake className=\"h-4 w-4\" /></button>}"
+  },
+  {
+   "id": "CONTROL-2AE935FF7B16",
+   "desc": "button at line 274",
+   "then": "                      <button onClick={() => setMoveFor(item)} aria-label={`Move ${item.name}`} title={tr('inventory.movedTo')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ArrowRightLeft className=\"h-4 w-4\" /></button>\n                      {item.status === 'lent'\n                        ? <button onClick={() => setStatus(item, 'in_place')} aria-label={`${item.name} returned`} title={tr('inventory.returned')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Check className=\"h-4 w-4\" /></button>\n                        : <button onClick={() => setLendFor(item)} aria-label={`Lend ${item.name}`} title={tr('inventory.lendOut')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Handshake className=\"h-4 w-4\" /></button>}\n                      <button onClick={() => setItemForm({ open: true, item })} aria-label={`Edit ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                      <button onClick={() => deleteItem(item)} aria-label={`Remove ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-F5B6CCF3016D",
+   "desc": "button at line 275",
+   "then": "                      {item.status === 'lent'\n                        ? <button onClick={() => setStatus(item, 'in_place')} aria-label={`${item.name} returned`} title={tr('inventory.returned')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Check className=\"h-4 w-4\" /></button>\n                        : <button onClick={() => setLendFor(item)} aria-label={`Lend ${item.name}`} title={tr('inventory.lendOut')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Handshake className=\"h-4 w-4\" /></button>}\n                      <button onClick={() => setItemForm({ open: true, item })} aria-label={`Edit ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                      <button onClick={() => deleteItem(item)} aria-label={`Remove ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>"
+  },
+  {
+   "id": "CONTROL-5366E042AF22",
+   "desc": "button at line 276",
+   "then": "                        ? <button onClick={() => setStatus(item, 'in_place')} aria-label={`${item.name} returned`} title={tr('inventory.returned')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Check className=\"h-4 w-4\" /></button>\n                        : <button onClick={() => setLendFor(item)} aria-label={`Lend ${item.name}`} title={tr('inventory.lendOut')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Handshake className=\"h-4 w-4\" /></button>}\n                      <button onClick={() => setItemForm({ open: true, item })} aria-label={`Edit ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                      <button onClick={() => deleteItem(item)} aria-label={`Remove ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>\n                  </li>"
+  },
+  {
+   "id": "CONTROL-3504A74A2C20",
+   "desc": "button at line 277",
+   "then": "                        : <button onClick={() => setLendFor(item)} aria-label={`Lend ${item.name}`} title={tr('inventory.lendOut')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Handshake className=\"h-4 w-4\" /></button>}\n                      <button onClick={() => setItemForm({ open: true, item })} aria-label={`Edit ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                      <button onClick={() => deleteItem(item)} aria-label={`Remove ${item.name}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                    </div>\n                  </li>\n                );"
+  },
+  {
+   "id": "CONTROL-53483890BEFC",
+   "desc": "ItemForm at line 308",
+   "then": "\n      {itemForm.open && (\n        <ItemForm familyId={familyId} userId={userId} members={members} locations={locations.data} item={itemForm.item} defaultLocationId={locationFilter !== 'all' && locationFilter !== 'none' ? locationFilter : null}\n          onClose={() => setItemForm({ open: false, item: null })} onSaved={(msg) => { setItemForm({ open: false, item: null }); success(msg); }} />\n      )}\n      {locationForm.open && ("
+  },
+  {
+   "id": "CONTROL-BC77CC610ECE",
+   "desc": "LocationForm at line 312",
+   "then": "      )}\n      {locationForm.open && (\n        <LocationForm familyId={familyId} userId={userId} locations={locations.data} parent={locationForm.parent} location={locationForm.location}\n          onClose={() => setLocationForm({ open: false, parent: null, location: null })} onSaved={(msg) => { setLocationForm({ open: false, parent: null, location: null }); success(msg); }} />\n      )}\n      {moveFor && ("
+  },
+  {
+   "id": "CONTROL-66ED19C7E7A6",
+   "desc": "MoveForm at line 316",
+   "then": "      )}\n      {moveFor && (\n        <MoveForm familyId={familyId} userId={userId} memberId={selfMember?.id ?? null} item={moveFor} locations={locations.data}\n          onClose={() => setMoveFor(null)} onSaved={() => { setMoveFor(null); success(tr('inventoryModule.moveLogged')); }} />\n      )}\n      {lendFor && ("
+  },
+  {
+   "id": "CONTROL-B943D57A4438",
+   "desc": "LendForm at line 320",
+   "then": "      )}\n      {lendFor && (\n        <LendForm item={lendFor} onClose={() => setLendFor(null)} onSaved={() => { setLendFor(null); success(`${lendFor.name} marked as lent out`); }} />\n      )}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-6CD4B9B35800",
+   "desc": "Modal at line 396",
+   "then": "  const url = photoUrl(photoPath);\n  return (\n    <Modal open title={item ? `Edit \u00b7 ${item.name}` : 'Add an item'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={item?.name ?? ''} placeholder={tr('inventory.skiHelmet')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-1DCB1A28AB74",
+   "desc": "form at line 397",
+   "then": "  return (\n    <Modal open title={item ? `Edit \u00b7 ${item.name}` : 'Add an item'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={item?.name ?? ''} placeholder={tr('inventory.skiHelmet')} />}</Field>\n          <Field label={tr('inventory.category')}>{(id) => <Select id={id} name=\"category\" defaultValue={item?.category ?? 'other'}>{ITEM_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.emoji} {c.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-08CFF266A493",
+   "desc": "Input at line 399",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={item?.name ?? ''} placeholder={tr('inventory.skiHelmet')} />}</Field>\n          <Field label={tr('inventory.category')}>{(id) => <Select id={id} name=\"category\" defaultValue={item?.category ?? 'other'}>{ITEM_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.emoji} {c.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-2FC265FBFD7B",
+   "desc": "Select at line 400",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={item?.name ?? ''} placeholder={tr('inventory.skiHelmet')} />}</Field>\n          <Field label={tr('inventory.category')}>{(id) => <Select id={id} name=\"category\" defaultValue={item?.category ?? 'other'}>{ITEM_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.emoji} {c.label}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.where')} hint={tr('inventoryModule.roomContainer')}>{(id) => <Select id={id} name=\"location_id\" defaultValue={item?.location_id ?? defaultLocationId ?? ''}><LocationOptions locations={locations} /></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-535321F2C387",
+   "desc": "Select at line 403",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.where')} hint={tr('inventoryModule.roomContainer')}>{(id) => <Select id={id} name=\"location_id\" defaultValue={item?.location_id ?? defaultLocationId ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n          <Field label={tr('inventory.whose')}>{(id) => <Select id={id} name=\"owner_member_id\" defaultValue={item?.owner_member_id ?? ''}><option value=\"\">{tr('inventory.theFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-20228AFFEA7C",
+   "desc": "Select at line 404",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.where')} hint={tr('inventoryModule.roomContainer')}>{(id) => <Select id={id} name=\"location_id\" defaultValue={item?.location_id ?? defaultLocationId ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n          <Field label={tr('inventory.whose')}>{(id) => <Select id={id} name=\"owner_member_id\" defaultValue={item?.owner_member_id ?? ''}><option value=\"\">{tr('inventory.theFamily')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0} defaultValue={item?.quantity ?? 1} />}</Field>"
+  },
+  {
+   "id": "CONTROL-33CFB92F8B10",
+   "desc": "Input at line 407",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0} defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={tr('inventory.value')} hint={tr('inventoryModule.forInsurance')}>{(id) => <Input id={id} name=\"value\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" defaultValue={item?.value_cents != null ? (item.value_cents / 100).toFixed(2) : ''} />}</Field>\n          <Field label={tr('inventory.purchased')}>{(id) => <Input id={id} name=\"purchased_on\" type=\"date\" defaultValue={item?.purchased_on ?? ''} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-7DA97630DEBE",
+   "desc": "Input at line 408",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0} defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={tr('inventory.value')} hint={tr('inventoryModule.forInsurance')}>{(id) => <Input id={id} name=\"value\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" defaultValue={item?.value_cents != null ? (item.value_cents / 100).toFixed(2) : ''} />}</Field>\n          <Field label={tr('inventory.purchased')}>{(id) => <Input id={id} name=\"purchased_on\" type=\"date\" defaultValue={item?.purchased_on ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-325272243C60",
+   "desc": "Input at line 409",
+   "then": "          <Field label={tr('inventory.quantity')}>{(id) => <Input id={id} name=\"quantity\" type=\"number\" min={0} defaultValue={item?.quantity ?? 1} />}</Field>\n          <Field label={tr('inventory.value')} hint={tr('inventoryModule.forInsurance')}>{(id) => <Input id={id} name=\"value\" type=\"number\" inputMode=\"decimal\" step=\"0.01\" min=\"0\" defaultValue={item?.value_cents != null ? (item.value_cents / 100).toFixed(2) : ''} />}</Field>\n          <Field label={tr('inventory.purchased')}>{(id) => <Input id={id} name=\"purchased_on\" type=\"date\" defaultValue={item?.purchased_on ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.brand')}>{(id) => <Input id={id} name=\"brand\" defaultValue={item?.brand ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-AEB065AC3DCE",
+   "desc": "Input at line 412",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.brand')}>{(id) => <Input id={id} name=\"brand\" defaultValue={item?.brand ?? ''} />}</Field>\n          <Field label={tr('inventory.model')}>{(id) => <Input id={id} name=\"model\" defaultValue={item?.model ?? ''} />}</Field>\n          <Field label={tr('inventory.serial')}>{(id) => <Input id={id} name=\"serial_number\" defaultValue={item?.serial_number ?? ''} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-58D11730ACF9",
+   "desc": "Input at line 413",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('inventory.brand')}>{(id) => <Input id={id} name=\"brand\" defaultValue={item?.brand ?? ''} />}</Field>\n          <Field label={tr('inventory.model')}>{(id) => <Input id={id} name=\"model\" defaultValue={item?.model ?? ''} />}</Field>\n          <Field label={tr('inventory.serial')}>{(id) => <Input id={id} name=\"serial_number\" defaultValue={item?.serial_number ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C954AD5689E4",
+   "desc": "Input at line 414",
+   "then": "          <Field label={tr('inventory.brand')}>{(id) => <Input id={id} name=\"brand\" defaultValue={item?.brand ?? ''} />}</Field>\n          <Field label={tr('inventory.model')}>{(id) => <Input id={id} name=\"model\" defaultValue={item?.model ?? ''} />}</Field>\n          <Field label={tr('inventory.serial')}>{(id) => <Input id={id} name=\"serial_number\" defaultValue={item?.serial_number ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.warrantyUntil')}>{(id) => <Input id={id} name=\"warranty_until\" type=\"date\" defaultValue={item?.warranty_until ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-B171035CEE4D",
+   "desc": "Input at line 417",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.warrantyUntil')}>{(id) => <Input id={id} name=\"warranty_until\" type=\"date\" defaultValue={item?.warranty_until ?? ''} />}</Field>\n          <Field label={tr('inventory.tags')} hint=\"Comma-separated\">{(id) => <Input id={id} name=\"tags\" defaultValue={item?.tags.join(', ') ?? ''} placeholder={tr('inventory.travelInsured')} />}</Field>\n        </div>\n        <div className=\"flex items-center gap-3\">"
+  },
+  {
+   "id": "CONTROL-B34A318C8A8A",
+   "desc": "Input at line 418",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.warrantyUntil')}>{(id) => <Input id={id} name=\"warranty_until\" type=\"date\" defaultValue={item?.warranty_until ?? ''} />}</Field>\n          <Field label={tr('inventory.tags')} hint=\"Comma-separated\">{(id) => <Input id={id} name=\"tags\" defaultValue={item?.tags.join(', ') ?? ''} placeholder={tr('inventory.travelInsured')} />}</Field>\n        </div>\n        <div className=\"flex items-center gap-3\">\n          {url ? ("
+  },
+  {
+   "id": "CONTROL-43CF0632D448",
+   "desc": "label at line 425",
+   "then": "            <img src={url} alt=\"\" className=\"h-12 w-12 rounded-xl object-cover\" />\n          ) : <span className=\"grid h-12 w-12 place-items-center rounded-xl bg-brand/10 text-muted\"><Camera className=\"h-5 w-5\" /></span>}\n          <label className=\"cursor-pointer text-sm text-brand-text\">\n            {uploading ? 'Uploading\u2026' : photoPath ? 'Replace photo' : 'Add a photo'}\n            <input type=\"file\" accept=\"image/*\" className=\"sr-only\" onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadPhoto(file); }} />\n          </label>"
+  },
+  {
+   "id": "CONTROL-64C413515F4E",
+   "desc": "input at line 427",
+   "then": "          <label className=\"cursor-pointer text-sm text-brand-text\">\n            {uploading ? 'Uploading\u2026' : photoPath ? 'Replace photo' : 'Add a photo'}\n            <input type=\"file\" accept=\"image/*\" className=\"sr-only\" onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadPhoto(file); }} />\n          </label>\n          {photoPath && <button type=\"button\" onClick={() => setPhotoPath(null)} className=\"text-xs text-muted hover:text-rose-400\">{tr('inventory.remove')}</button>}\n        </div>"
+  },
+  {
+   "id": "CONTROL-5DA9A6217967",
+   "desc": "button at line 429",
+   "then": "            <input type=\"file\" accept=\"image/*\" className=\"sr-only\" onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadPhoto(file); }} />\n          </label>\n          {photoPath && <button type=\"button\" onClick={() => setPhotoPath(null)} className=\"text-xs text-muted hover:text-rose-400\">{tr('inventory.remove')}</button>}\n        </div>\n        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={tr('inventory.receiptInTheWarrantyFolderCharger')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-E06F9FD57586",
+   "desc": "Textarea at line 431",
+   "then": "          {photoPath && <button type=\"button\" onClick={() => setPhotoPath(null)} className=\"text-xs text-muted hover:text-rose-400\">{tr('inventory.remove')}</button>}\n        </div>\n        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={tr('inventory.receiptInTheWarrantyFolderCharger')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading || uploading}>{item ? 'Save changes' : 'Add item'}</Button>"
+  },
+  {
+   "id": "CONTROL-14C92A3A1FCB",
+   "desc": "Button at line 433",
+   "then": "        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={item?.notes ?? ''} placeholder={tr('inventory.receiptInTheWarrantyFolderCharger')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading || uploading}>{item ? 'Save changes' : 'Add item'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-E008C58CA3BC",
+   "desc": "Button at line 434",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading || uploading}>{item ? 'Save changes' : 'Add item'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-3D393B466725",
+   "desc": "Modal at line 466",
+   "then": "\n  return (\n    <Modal open title={location ? `Edit \u00b7 ${location.name}` : parent ? `Add a container in ${parent.name}` : 'Add a room or area'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={location?.name ?? ''} placeholder={parent ? 'Shelf B / Blue tote' : 'Garage'} />}</Field>"
+  },
+  {
+   "id": "CONTROL-B1D77A5FFDB6",
+   "desc": "form at line 467",
+   "then": "  return (\n    <Modal open title={location ? `Edit \u00b7 ${location.name}` : parent ? `Add a container in ${parent.name}` : 'Add a room or area'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={location?.name ?? ''} placeholder={parent ? 'Shelf B / Blue tote' : 'Garage'} />}</Field>\n          <Field label={tr('inventory.kind')}>{(id) => <Select id={id} name=\"kind\" defaultValue={location?.kind ?? (parent ? 'box' : 'room')}>{LOCATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-51199FB1CE76",
+   "desc": "Input at line 469",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={location?.name ?? ''} placeholder={parent ? 'Shelf B / Blue tote' : 'Garage'} />}</Field>\n          <Field label={tr('inventory.kind')}>{(id) => <Select id={id} name=\"kind\" defaultValue={location?.kind ?? (parent ? 'box' : 'room')}>{LOCATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('inventory.inside')} hint={tr('inventoryModule.leaveEmptyForATop')}>{(id) => <Select id={id} name=\"parent_id\" defaultValue={location?.parent_id ?? parent?.id ?? ''}><option value=\"\">{tr('inventory.topLevel')}</option>{rooms.map((r) => <option key={r.id} value={r.id}>{locationKindMeta(r.kind).emoji} {r.name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-C1827D2979E2",
+   "desc": "Select at line 470",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('inventory.name')} required>{(id) => <Input id={id} name=\"name\" autoFocus defaultValue={location?.name ?? ''} placeholder={parent ? 'Shelf B / Blue tote' : 'Garage'} />}</Field>\n          <Field label={tr('inventory.kind')}>{(id) => <Select id={id} name=\"kind\" defaultValue={location?.kind ?? (parent ? 'box' : 'room')}>{LOCATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('inventory.inside')} hint={tr('inventoryModule.leaveEmptyForATop')}>{(id) => <Select id={id} name=\"parent_id\" defaultValue={location?.parent_id ?? parent?.id ?? ''}><option value=\"\">{tr('inventory.topLevel')}</option>{rooms.map((r) => <option key={r.id} value={r.id}>{locationKindMeta(r.kind).emoji} {r.name}</option>)}</Select>}</Field>\n        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={location?.notes ?? ''} placeholder={tr('inventory.keyIsOnTheHookBy')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-476A762B7B31",
+   "desc": "Select at line 472",
+   "then": "          <Field label={tr('inventory.kind')}>{(id) => <Select id={id} name=\"kind\" defaultValue={location?.kind ?? (parent ? 'box' : 'room')}>{LOCATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>\n        </div>\n        <Field label={tr('inventory.inside')} hint={tr('inventoryModule.leaveEmptyForATop')}>{(id) => <Select id={id} name=\"parent_id\" defaultValue={location?.parent_id ?? parent?.id ?? ''}><option value=\"\">{tr('inventory.topLevel')}</option>{rooms.map((r) => <option key={r.id} value={r.id}>{locationKindMeta(r.kind).emoji} {r.name}</option>)}</Select>}</Field>\n        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={location?.notes ?? ''} placeholder={tr('inventory.keyIsOnTheHookBy')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-5F2C01C237D5",
+   "desc": "Textarea at line 473",
+   "then": "        </div>\n        <Field label={tr('inventory.inside')} hint={tr('inventoryModule.leaveEmptyForATop')}>{(id) => <Select id={id} name=\"parent_id\" defaultValue={location?.parent_id ?? parent?.id ?? ''}><option value=\"\">{tr('inventory.topLevel')}</option>{rooms.map((r) => <option key={r.id} value={r.id}>{locationKindMeta(r.kind).emoji} {r.name}</option>)}</Select>}</Field>\n        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={location?.notes ?? ''} placeholder={tr('inventory.keyIsOnTheHookBy')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{location ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-49AA5680728D",
+   "desc": "Button at line 475",
+   "then": "        <Field label={tr('inventory.notes')}>{(id) => <Textarea id={id} name=\"notes\" defaultValue={location?.notes ?? ''} placeholder={tr('inventory.keyIsOnTheHookBy')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{location ? 'Save' : 'Add'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-E7CA99FF4BB1",
+   "desc": "Button at line 476",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{location ? 'Save' : 'Add'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-335DFF90DA69",
+   "desc": "Modal at line 508",
+   "then": "\n  return (\n    <Modal open title={`Moved \u00b7 ${item.name}`} description={`Currently: ${locationLabel(locations, item.location_id)}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('inventory.nowIn')}>{(id) => <Select id={id} name=\"to_location_id\" defaultValue={item.location_id ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" placeholder={tr('inventory.springCleanBackFromRepair')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-2FA96FE32BD1",
+   "desc": "form at line 509",
+   "then": "  return (\n    <Modal open title={`Moved \u00b7 ${item.name}`} description={`Currently: ${locationLabel(locations, item.location_id)}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('inventory.nowIn')}>{(id) => <Select id={id} name=\"to_location_id\" defaultValue={item.location_id ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" placeholder={tr('inventory.springCleanBackFromRepair')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-B3DB78BB09CE",
+   "desc": "Select at line 510",
+   "then": "    <Modal open title={`Moved \u00b7 ${item.name}`} description={`Currently: ${locationLabel(locations, item.location_id)}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('inventory.nowIn')}>{(id) => <Select id={id} name=\"to_location_id\" defaultValue={item.location_id ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" placeholder={tr('inventory.springCleanBackFromRepair')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-B3C1BB0F509E",
+   "desc": "Input at line 511",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <Field label={tr('inventory.nowIn')}>{(id) => <Select id={id} name=\"to_location_id\" defaultValue={item.location_id ?? ''}><LocationOptions locations={locations} /></Select>}</Field>\n        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" placeholder={tr('inventory.springCleanBackFromRepair')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ArrowRightLeft className=\"h-4 w-4\" /> {tr('inventory.logMove')}</Button>"
+  },
+  {
+   "id": "CONTROL-A0AB657FE194",
+   "desc": "Button at line 513",
+   "then": "        <Field label=\"Why\">{(id) => <Input id={id} name=\"reason\" placeholder={tr('inventory.springCleanBackFromRepair')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ArrowRightLeft className=\"h-4 w-4\" /> {tr('inventory.logMove')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-B41F7FECC997",
+   "desc": "Button at line 514",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><ArrowRightLeft className=\"h-4 w-4\" /> {tr('inventory.logMove')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-12D031312F2C",
+   "desc": "Modal at line 539",
+   "then": "\n  return (\n    <Modal open title={`Lend out \u00b7 ${item.name}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"To\" required>{(id) => <Input id={id} name=\"lent_to\" autoFocus placeholder={tr('inventory.theNguyensNextDoor')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-EAEE480968C3",
+   "desc": "form at line 540",
+   "then": "  return (\n    <Modal open title={`Lend out \u00b7 ${item.name}`} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"To\" required>{(id) => <Input id={id} name=\"lent_to\" autoFocus placeholder={tr('inventory.theNguyensNextDoor')} />}</Field>\n          <Field label={tr('inventory.since')}>{(id) => <Input id={id} name=\"lent_on\" type=\"date\" defaultValue={todayIso()} />}</Field>"
+  },
+  {
+   "id": "CONTROL-088C1BE5D6DF",
+   "desc": "Input at line 542",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"To\" required>{(id) => <Input id={id} name=\"lent_to\" autoFocus placeholder={tr('inventory.theNguyensNextDoor')} />}</Field>\n          <Field label={tr('inventory.since')}>{(id) => <Input id={id} name=\"lent_on\" type=\"date\" defaultValue={todayIso()} />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-0CAEAB2EA07F",
+   "desc": "Input at line 543",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"To\" required>{(id) => <Input id={id} name=\"lent_to\" autoFocus placeholder={tr('inventory.theNguyensNextDoor')} />}</Field>\n          <Field label={tr('inventory.since')}>{(id) => <Input id={id} name=\"lent_on\" type=\"date\" defaultValue={todayIso()} />}</Field>\n        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-36EC97CEA0EB",
+   "desc": "Button at line 546",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Handshake className=\"h-4 w-4\" /> {tr('inventory.markAsLent')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-340BA15734E0",
+   "desc": "Button at line 547",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('inventory.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Handshake className=\"h-4 w-4\" /> {tr('inventory.markAsLent')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

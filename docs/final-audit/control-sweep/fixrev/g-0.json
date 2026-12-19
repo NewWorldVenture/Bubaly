@@ -1,0 +1,95 @@
+[
+ {
+  "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-DEDE7C083B45",
+    "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+    "control": "form at line 40",
+    "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+    "defect": "Form action posts provider/model/openaiKey and toasts success (covered). Defect: onSubmit has no try/catch, so a save that cannot reach the server rejects out of the form action (React rethrows it to the route error boundary) and leaves Saving stuck with no message."
+   },
+   {
+    "id": "CONTROL-CC8DBFDA845B",
+    "file": "app/(app)/admin/ai/ai-engine-form.tsx",
+    "control": "button at line 80",
+    "test": "tests/the-admin-ai-engine-form-saves-the-openai-model-and-key-and-tests-the-connection.test.ts",
+    "defect": "Covered: Testing\u2026 disabled while running, success reply, failure message/code/detail, thrown-action fallback. Defect: a Connection OK result stays on screen after a new key or model is saved, though it described the previous config."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-FA9DDE9A12C6",
+    "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+    "control": "form at line 22",
+    "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+    "defect": "Success and refusal paths covered. Defect: the form posts through React's <form action={fn}>, and React resets every uncontrolled field once that action returns, so a refused create (e.g. fewer than two variants) wipes the name, hypothesis, metric and variants the admin typed."
+   },
+   {
+    "id": "CONTROL-850AF813A022",
+    "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+    "control": "select at line 64",
+    "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+    "defect": "Running case covered. Defect: the select is also offered on draft, paused and completed experiments, but setExperimentWinner only updates a running one and otherwise throws ('Experiment is not running or was not found'), so picking a winner there sends the admin to the section error page."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-EB30535AC69F",
+    "file": "app/(app)/admin/marketing/loyalty/redemption-row.tsx",
+    "control": "button at line 42",
+    "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+    "defect": "Cancel & refund (now line 45) calls cancelRedemptionAction(r.id), disables while in flight, errors reach the error boundary; but it cancels the redemption and refunds the points on one tap with no confirmation."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/loyalty/reward-editor.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C750A67BFD48",
+    "file": "app/(app)/admin/marketing/loyalty/reward-editor.tsx",
+    "control": "form at line 21",
+    "test": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+    "defect": "Save path covered (real saveRewardAction, row + screen asserted). Defect: a name of only spaces passed `required`, the action saved nothing, and the form closed as if saved. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-2B24F39AECB7",
+    "file": "app/(app)/admin/marketing/loyalty/reward-editor.tsx",
+    "control": "button at line 65",
+    "test": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+    "defect": "Delete, pending and refused-delete paths are driven, but the button deleted on one tap with no confirmation. Fixed in the second commit (useConfirm)."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/referrals/settings-form.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C974A9F31DF2",
+    "file": "app/(app)/admin/marketing/referrals/settings-form.tsx",
+    "control": "button at line 38",
+    "test": "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts",
+    "defect": "Now a SubmitButton (type=submit, disabled+aria-busy while pending; covered). Its labels 'Save settings' / 'Saved \u2713' are hard-coded English, not from the catalogue."
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/reviews/review-row.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-1B8C1C05FBB3",
+    "file": "app/(app)/admin/marketing/reviews/review-row.tsx",
+    "control": "button at line 52",
+    "test": "tests/the-review-row-lets-an-admin-moderate-reply-to-and-delete-a-customer-review.test.ts",
+    "defect": "Delete icon button (now line 55, aria-label a11y.delete): deletes a customer review on one tap with no confirmation, and stays enabled while a delete is in flight."
+   }
+  ]
+ }
+]

@@ -1,0 +1,170 @@
+{
+ "file": "components/modules/passwords-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0664E0DC97A4",
+   "desc": "ErrorState at line 148",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={error} onRetry={refresh} />;\n\n  return (\n    <div className=\"module-page\">"
+  },
+  {
+   "id": "CONTROL-79B3219763E7",
+   "desc": "Button at line 155",
+   "then": "        title={t('passwords.wiFiPasswords')}\n        description={t('passwordsModule.sharedFamilyLoginsWiFi')}\n        action={<Button onClick={openAdd}><Plus className=\"h-4 w-4\" /> {t('passwords.addEntry')}</Button>}\n      />\n\n      {/* Search + category filter */}"
+  },
+  {
+   "id": "CONTROL-FE17ED7D78D1",
+   "desc": "input at line 162",
+   "then": "        <div className=\"relative w-full lg:max-w-xs\">\n          <Search className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('passwords.searchEntries')} aria-label={t('passwords.searchEntries')}\n            className=\"h-10 w-full rounded-xl border border-border bg-surface/40 pl-9 pr-3 text-sm outline-none placeholder:text-muted focus:border-brand/50\" />\n        </div>\n        <div className=\"flex flex-wrap items-center gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-34321C5D1385",
+   "desc": "button at line 166",
+   "then": "        </div>\n        <div className=\"flex flex-wrap items-center gap-1.5\">\n          <button onClick={() => setCatFilter(null)}\n            className={cn('rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', catFilter === null ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>\n            {t('passwords.all')}{data.length})\n          </button>"
+  },
+  {
+   "id": "CONTROL-0BFF4EB3CD80",
+   "desc": "button at line 171",
+   "then": "          </button>\n          {CATEGORIES.filter((c) => counts[c.value]).map((c) => (\n            <button key={c.value} onClick={() => setCatFilter(catFilter === c.value ? null : c.value)}\n              className={cn('flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', catFilter === c.value ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>\n              <c.icon className=\"h-3.5 w-3.5\" /> {c.label} ({counts[c.value]})\n            </button>"
+  },
+  {
+   "id": "CONTROL-143028A2EA2F",
+   "desc": "Button at line 188",
+   "then": "          <EmptyState icon={KeyRound} title={t('passwords.noEntriesYet')}\n            description={t('passwordsModule.saveYourFamilyWiFi')}\n            action={<Button onClick={openAdd}><Plus className=\"h-4 w-4\" /> {t('passwords.addYourFirstEntry')}</Button>} />\n        ) : (\n          <EmptyState icon={Search} title={t('passwords.noMatches')} description={t('passwordsModule.tryADifferentSearchOr')} />\n        )"
+  },
+  {
+   "id": "CONTROL-57BFE35B703A",
+   "desc": "button at line 210",
+   "then": "                  </div>\n                  <div className=\"relative\">\n                    <button onClick={() => setMenuId(menuId === c.id ? null : c.id)} aria-label={`Actions for ${c.label}`} className=\"grid h-7 w-7 place-items-center rounded-lg text-muted/60 hover:bg-elevated\">\n                      <MoreHorizontal className=\"h-4 w-4\" />\n                    </button>\n                    {menuId === c.id && ("
+  },
+  {
+   "id": "CONTROL-F237ABD1DA18",
+   "desc": "button at line 215",
+   "then": "                    {menuId === c.id && (\n                      <>\n                        <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden tabIndex={-1} onClick={() => setMenuId(null)} />\n                        <div className=\"absolute right-0 z-20 mt-1 w-36 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                          <button onClick={() => { setMenuId(null); toggleFavorite(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Star className=\"h-3.5 w-3.5\" /> {c.is_favorite ? 'Unstar' : 'Star'}</button>\n                          <button onClick={() => { setMenuId(null); openEdit(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /> {t('passwords.edit')}</button>"
+  },
+  {
+   "id": "CONTROL-43754830AAA2",
+   "desc": "button at line 217",
+   "then": "                        <button className=\"fixed inset-0 z-10 cursor-default\" aria-hidden tabIndex={-1} onClick={() => setMenuId(null)} />\n                        <div className=\"absolute right-0 z-20 mt-1 w-36 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                          <button onClick={() => { setMenuId(null); toggleFavorite(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Star className=\"h-3.5 w-3.5\" /> {c.is_favorite ? 'Unstar' : 'Star'}</button>\n                          <button onClick={() => { setMenuId(null); openEdit(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /> {t('passwords.edit')}</button>\n                          <button onClick={() => { setMenuId(null); setConfirmDel(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('passwords.delete')}</button>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-20716AC33043",
+   "desc": "button at line 218",
+   "then": "                        <div className=\"absolute right-0 z-20 mt-1 w-36 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg\">\n                          <button onClick={() => { setMenuId(null); toggleFavorite(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Star className=\"h-3.5 w-3.5\" /> {c.is_favorite ? 'Unstar' : 'Star'}</button>\n                          <button onClick={() => { setMenuId(null); openEdit(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /> {t('passwords.edit')}</button>\n                          <button onClick={() => { setMenuId(null); setConfirmDel(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('passwords.delete')}</button>\n                        </div>\n                      </>"
+  },
+  {
+   "id": "CONTROL-EC63BC300F2C",
+   "desc": "button at line 219",
+   "then": "                          <button onClick={() => { setMenuId(null); toggleFavorite(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Star className=\"h-3.5 w-3.5\" /> {c.is_favorite ? 'Unstar' : 'Star'}</button>\n                          <button onClick={() => { setMenuId(null); openEdit(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated\"><Pencil className=\"h-3.5 w-3.5\" /> {t('passwords.edit')}</button>\n                          <button onClick={() => { setMenuId(null); setConfirmDel(c); }} className=\"flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-3.5 w-3.5\" /> {t('passwords.delete')}</button>\n                        </div>\n                      </>\n                    )}"
+  },
+  {
+   "id": "CONTROL-0D755FC7233D",
+   "desc": "Row at line 228",
+   "then": "                <div className=\"mt-3 space-y-2\">\n                  {c.username && (\n                    <Row label={c.category === 'wifi' ? 'Network' : c.category === 'card' ? 'Number' : 'Username'} value={c.username} onCopy={() => copy(c.username!, 'Username')} />\n                  )}\n                  <div className=\"flex items-center gap-2\">\n                    <span className=\"w-16 shrink-0 text-[11px] uppercase tracking-wide text-muted\">{c.category === 'wifi' ? 'Password' : c.category === 'pin' ? 'Code' : 'Secret'}</span>"
+  },
+  {
+   "id": "CONTROL-75C4F1BADC5A",
+   "desc": "button at line 233",
+   "then": "                    <span className=\"w-16 shrink-0 text-[11px] uppercase tracking-wide text-muted\">{c.category === 'wifi' ? 'Password' : c.category === 'pin' ? 'Code' : 'Secret'}</span>\n                    <code className=\"min-w-0 flex-1 truncate font-mono text-sm\">{isRevealed ? (c.secret || '\u2014') : '\u2022'.repeat(Math.min(Math.max(c.secret.length, 6), 12))}</code>\n                    <button onClick={() => toggleReveal(c.id)} aria-label={isRevealed ? 'Hide' : 'Reveal'} className=\"grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg\">\n                      {isRevealed ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n                    </button>\n                    <button onClick={() => copy(c.secret, 'Secret')} disabled={!c.secret} aria-label={t('passwords.copySecret')} className=\"grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg disabled:opacity-40\">"
+  },
+  {
+   "id": "CONTROL-668236EACF06",
+   "desc": "button at line 236",
+   "then": "                      {isRevealed ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n                    </button>\n                    <button onClick={() => copy(c.secret, 'Secret')} disabled={!c.secret} aria-label={t('passwords.copySecret')} className=\"grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg disabled:opacity-40\">\n                      <Copy className=\"h-4 w-4\" />\n                    </button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-DD20218C205E",
+   "desc": "a at line 241",
+   "then": "                  </div>\n                  {c.url && (\n                    <a href={/^https?:\\/\\//.test(c.url) ? c.url : `https://${c.url}`} target=\"_blank\" rel=\"noopener noreferrer\"\n                      className=\"flex items-center gap-1 truncate text-xs font-medium text-brand-text hover:underline\">\n                      <ExternalLink className=\"h-3 w-3 shrink-0\" /> {c.url}\n                    </a>"
+  },
+  {
+   "id": "CONTROL-3F3F80CB2A78",
+   "desc": "ExternalLink at line 243",
+   "then": "                    <a href={/^https?:\\/\\//.test(c.url) ? c.url : `https://${c.url}`} target=\"_blank\" rel=\"noopener noreferrer\"\n                      className=\"flex items-center gap-1 truncate text-xs font-medium text-brand-text hover:underline\">\n                      <ExternalLink className=\"h-3 w-3 shrink-0\" /> {c.url}\n                    </a>\n                  )}\n                  {c.notes && <p className=\"line-clamp-2 text-xs text-muted\">{c.notes}</p>}"
+  },
+  {
+   "id": "CONTROL-57065EA2AE19",
+   "desc": "Modal at line 255",
+   "then": "\n      {/* Add / Edit modal */}\n      <Modal open={editOpen} onClose={() => setEditOpen(false)} title={form.id ? 'Edit entry' : 'Add entry'}>\n        <form onSubmit={submit} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('passwords.category')}>{(id) => ("
+  },
+  {
+   "id": "CONTROL-A40C4D1EAA9F",
+   "desc": "form at line 256",
+   "then": "      {/* Add / Edit modal */}\n      <Modal open={editOpen} onClose={() => setEditOpen(false)} title={form.id ? 'Edit entry' : 'Add entry'}>\n        <form onSubmit={submit} className=\"space-y-4\">\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('passwords.category')}>{(id) => (\n              <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>"
+  },
+  {
+   "id": "CONTROL-1E56FE7FCD24",
+   "desc": "Select at line 259",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('passwords.category')}>{(id) => (\n              <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>\n                {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}\n              </Select>\n            )}</Field>"
+  },
+  {
+   "id": "CONTROL-FB63DE81098D",
+   "desc": "Input at line 263",
+   "then": "              </Select>\n            )}</Field>\n            <Field label={t('passwords.name')} required>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} placeholder={t('passwords.eGHomeWiFi')} required />}</Field>\n          </div>\n          <Field label={form.category === 'wifi' ? 'Network name' : form.category === 'card' ? 'Card number' : 'Username / email'}>\n            {(id) => <Input id={id} value={form.username} onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))} placeholder={t('passwords.optional')} autoComplete=\"off\" />}"
+  },
+  {
+   "id": "CONTROL-0249BDB3E040",
+   "desc": "Input at line 266",
+   "then": "          </div>\n          <Field label={form.category === 'wifi' ? 'Network name' : form.category === 'card' ? 'Card number' : 'Username / email'}>\n            {(id) => <Input id={id} value={form.username} onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))} placeholder={t('passwords.optional')} autoComplete=\"off\" />}\n          </Field>\n          <Field label={form.category === 'wifi' ? 'Password' : form.category === 'pin' ? 'Code' : 'Secret / password'}>\n            {(id) => ("
+  },
+  {
+   "id": "CONTROL-2F8044AEE890",
+   "desc": "Input at line 271",
+   "then": "            {(id) => (\n              <div className=\"relative\">\n                <Input id={id} type={formSecretShown ? 'text' : 'password'} value={form.secret} onChange={(e) => setForm((f) => ({ ...f, secret: e.target.value }))} placeholder=\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\" autoComplete=\"off\" className=\"pr-10\" />\n                <button type=\"button\" onClick={() => setFormSecretShown((v) => !v)} aria-label={formSecretShown ? 'Hide' : 'Show'} className=\"absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-muted hover:text-fg\">\n                  {formSecretShown ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n                </button>"
+  },
+  {
+   "id": "CONTROL-812FB9BA9C7D",
+   "desc": "button at line 272",
+   "then": "              <div className=\"relative\">\n                <Input id={id} type={formSecretShown ? 'text' : 'password'} value={form.secret} onChange={(e) => setForm((f) => ({ ...f, secret: e.target.value }))} placeholder=\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\" autoComplete=\"off\" className=\"pr-10\" />\n                <button type=\"button\" onClick={() => setFormSecretShown((v) => !v)} aria-label={formSecretShown ? 'Hide' : 'Show'} className=\"absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-muted hover:text-fg\">\n                  {formSecretShown ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}\n                </button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-EF46C67289EB",
+   "desc": "Input at line 278",
+   "then": "            )}\n          </Field>\n          <Field label={t('passwords.linkOptional')}>{(id) => <Input id={id} value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"netflix.com\" autoComplete=\"off\" />}</Field>\n          <Field label={t('passwords.belongsToOptional')}>{(id) => (\n            <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n              <option value=\"\">{t('passwords.wholeFamily')}</option>"
+  },
+  {
+   "id": "CONTROL-0796467A5130",
+   "desc": "Select at line 280",
+   "then": "          <Field label={t('passwords.linkOptional')}>{(id) => <Input id={id} value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"netflix.com\" autoComplete=\"off\" />}</Field>\n          <Field label={t('passwords.belongsToOptional')}>{(id) => (\n            <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n              <option value=\"\">{t('passwords.wholeFamily')}</option>\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </Select>"
+  },
+  {
+   "id": "CONTROL-59E09D3D5D04",
+   "desc": "Textarea at line 285",
+   "then": "            </Select>\n          )}</Field>\n          <Field label={t('passwords.notesOptional')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} rows={2} placeholder={t('passwords.eGGuestNetworkResetsMonthly')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={form.is_favorite} onChange={(e) => setForm((f) => ({ ...f, is_favorite: e.target.checked }))} className=\"h-4 w-4 rounded border-border\" />\n            {t('passwords.pinToTopFavorite')}"
+  },
+  {
+   "id": "CONTROL-0D08F274B31F",
+   "desc": "label at line 286",
+   "then": "          )}</Field>\n          <Field label={t('passwords.notesOptional')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} rows={2} placeholder={t('passwords.eGGuestNetworkResetsMonthly')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={form.is_favorite} onChange={(e) => setForm((f) => ({ ...f, is_favorite: e.target.checked }))} className=\"h-4 w-4 rounded border-border\" />\n            {t('passwords.pinToTopFavorite')}\n          </label>"
+  },
+  {
+   "id": "CONTROL-6BD043F08BE2",
+   "desc": "input at line 287",
+   "then": "          <Field label={t('passwords.notesOptional')}>{(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} rows={2} placeholder={t('passwords.eGGuestNetworkResetsMonthly')} />}</Field>\n          <label className=\"flex items-center gap-2 text-sm\">\n            <input type=\"checkbox\" checked={form.is_favorite} onChange={(e) => setForm((f) => ({ ...f, is_favorite: e.target.checked }))} className=\"h-4 w-4 rounded border-border\" />\n            {t('passwords.pinToTopFavorite')}\n          </label>\n          <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !form.label.trim()}>{form.id ? 'Save changes' : 'Save entry'}</Button>"
+  },
+  {
+   "id": "CONTROL-A4095A67B0C9",
+   "desc": "Button at line 290",
+   "then": "            {t('passwords.pinToTopFavorite')}\n          </label>\n          <Button type=\"submit\" className=\"w-full\" loading={saving} disabled={saving || !form.label.trim()}>{form.id ? 'Save changes' : 'Save entry'}</Button>\n        </form>\n      </Modal>\n"
+  },
+  {
+   "id": "CONTROL-E1AE1ECF8BB6",
+   "desc": "Modal at line 295",
+   "then": "\n      {/* Delete confirm */}\n      <Modal open={!!confirmDel} onClose={() => setConfirmDel(null)} title={t('passwords.deleteEntry')}>\n        <div className=\"space-y-4\">\n          <p className=\"text-sm text-muted\">{t('passwords.delete')} <span className=\"font-semibold text-fg\">{confirmDel?.label}</span>{t('passwords.thisRemovesItForTheWhole')}</p>\n          <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-1D9E32C9EC5D",
+   "desc": "Button at line 299",
+   "then": "          <p className=\"text-sm text-muted\">{t('passwords.delete')} <span className=\"font-semibold text-fg\">{confirmDel?.label}</span>{t('passwords.thisRemovesItForTheWhole')}</p>\n          <div className=\"flex justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setConfirmDel(null)}>{t('passwords.cancel')}</Button>\n            <Button variant=\"danger\" onClick={() => confirmDel && remove(confirmDel)}>{t('passwords.delete')}</Button>\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-F9BE5376A912",
+   "desc": "Button at line 300",
+   "then": "          <div className=\"flex justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setConfirmDel(null)}>{t('passwords.cancel')}</Button>\n            <Button variant=\"danger\" onClick={() => confirmDel && remove(confirmDel)}>{t('passwords.delete')}</Button>\n          </div>\n        </div>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-653AFD35FB2E",
+   "desc": "button at line 313",
+   "then": "      <span className=\"w-16 shrink-0 text-[11px] uppercase tracking-wide text-muted\">{label}</span>\n      <span className=\"min-w-0 flex-1 truncate text-sm\">{value}</span>\n      <button onClick={onCopy} aria-label={`Copy ${label}`} className=\"grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg\">\n        <Copy className=\"h-4 w-4\" />\n      </button>\n    </div>"
+  }
+ ]
+}

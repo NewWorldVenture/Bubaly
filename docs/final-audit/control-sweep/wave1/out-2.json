@@ -1,0 +1,474 @@
+{
+ "file": "components/modules/projects-module.tsx",
+ "test": "tests/the-home-projects-board-plans-each-project-through-materials-quotes-and-done.test.ts",
+ "tests_passed": 42,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-1508B3966B23",
+   "status": "covered",
+   "it": "CONTROL-1508B3966B23 a failed load shows the error and Try again re-reads all four lists",
+   "note": "The ErrorState stub keeps onRetry as a 'Try again' button so retry can be pressed."
+  },
+  {
+   "id": "CONTROL-BB9F3AB696FA",
+   "status": "covered",
+   "it": "CONTROL-BB9F3AB696FA CONTROL-96CFF2ADCD72 CONTROL-800F3194418C a project card opens its detail dialog and closing the dialog returns to the board",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-365822685745",
+   "status": "covered",
+   "it": "CONTROL-365822685745 the Contractors link goes to the home and maintenance page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7809AB5C73D",
+   "status": "covered",
+   "it": "CONTROL-E7809AB5C73D CONTROL-90B2B10F6AB5 New project opens an empty form that the dialog close dismisses without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-863F3B326946",
+   "status": "covered",
+   "it": "CONTROL-863F3B326946 an empty board offers First project, which opens the new-project form",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-80B68C2D5A31",
+   "status": "covered",
+   "it": "CONTROL-80B68C2D5A31 the Done column shows three projects until Show all expands it, and Show fewer folds it back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-751192F696CF",
+   "status": "covered",
+   "it": "CONTROL-751192F696CF CONTROL-B90DFA5D013B CONTROL-5F9762C733B6 CONTROL-A834DEDE2A3C CONTROL-70637B72DDA9 saving a typed project inserts it for the family and opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-96CFF2ADCD72",
+   "status": "covered",
+   "it": "CONTROL-BB9F3AB696FA CONTROL-96CFF2ADCD72 CONTROL-800F3194418C a project card opens its detail dialog and closing the dialog returns to the board",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-90B2B10F6AB5",
+   "status": "covered",
+   "it": "CONTROL-E7809AB5C73D CONTROL-90B2B10F6AB5 New project opens an empty form that the dialog close dismisses without writing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B90DFA5D013B",
+   "status": "covered",
+   "it": "CONTROL-751192F696CF CONTROL-B90DFA5D013B CONTROL-5F9762C733B6 CONTROL-A834DEDE2A3C CONTROL-70637B72DDA9 saving a typed project inserts it for the family and opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5F9762C733B6",
+   "status": "covered",
+   "it": "CONTROL-751192F696CF CONTROL-B90DFA5D013B CONTROL-5F9762C733B6 CONTROL-A834DEDE2A3C CONTROL-70637B72DDA9 saving a typed project inserts it for the family and opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A834DEDE2A3C",
+   "status": "covered",
+   "it": "CONTROL-751192F696CF CONTROL-B90DFA5D013B CONTROL-5F9762C733B6 CONTROL-A834DEDE2A3C CONTROL-70637B72DDA9 saving a typed project inserts it for the family and opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-261424400154",
+   "status": "covered",
+   "it": "CONTROL-261424400154 a starter scope chip sets the kind and DIY, shows its labour hint, and seeds its materials on save",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-41B4DA1ACF3B",
+   "status": "covered",
+   "it": "CONTROL-41B4DA1ACF3B CONTROL-248EECD24F8E the kind select and the room field are saved with the project",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-248EECD24F8E",
+   "status": "covered",
+   "it": "CONTROL-41B4DA1ACF3B CONTROL-248EECD24F8E the kind select and the room field are saved with the project",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E7DA8C02B696",
+   "status": "covered",
+   "it": "CONTROL-E7DA8C02B696 CONTROL-C9E76FF8487C CONTROL-8D44071EEF30 Hire a pro shows the contractor picker and We will do it hides it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9E76FF8487C",
+   "status": "covered",
+   "it": "CONTROL-E7DA8C02B696 CONTROL-C9E76FF8487C CONTROL-8D44071EEF30 Hire a pro shows the contractor picker and We will do it hides it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9906E40BD8B3",
+   "status": "covered",
+   "it": "CONTROL-9906E40BD8B3 CONTROL-DBD0C20FBB45 CONTROL-BFA9D222171E the priority, status and owner selects are saved as chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DBD0C20FBB45",
+   "status": "covered",
+   "it": "CONTROL-9906E40BD8B3 CONTROL-DBD0C20FBB45 CONTROL-BFA9D222171E the priority, status and owner selects are saved as chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BFA9D222171E",
+   "status": "covered",
+   "it": "CONTROL-9906E40BD8B3 CONTROL-DBD0C20FBB45 CONTROL-BFA9D222171E the priority, status and owner selects are saved as chosen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C031F255A03E",
+   "status": "covered",
+   "it": "CONTROL-C031F255A03E CONTROL-ABB62AAAEF8E the budget and labour fields are stored in cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ABB62AAAEF8E",
+   "status": "covered",
+   "it": "CONTROL-C031F255A03E CONTROL-ABB62AAAEF8E the budget and labour fields are stored in cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C271DE470229",
+   "status": "covered",
+   "it": "CONTROL-C271DE470229 CONTROL-9DE7B11DF834 the start and finish-by dates are saved as the family typed them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9DE7B11DF834",
+   "status": "covered",
+   "it": "CONTROL-C271DE470229 CONTROL-9DE7B11DF834 the start and finish-by dates are saved as the family typed them",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8D44071EEF30",
+   "status": "covered",
+   "it": "CONTROL-E7DA8C02B696 CONTROL-C9E76FF8487C CONTROL-8D44071EEF30 Hire a pro shows the contractor picker and We will do it hides it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0CBD8B508D10",
+   "status": "covered",
+   "it": "CONTROL-0CBD8B508D10 the project notes are saved trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A451B0D7F1D",
+   "status": "covered",
+   "it": "CONTROL-3A451B0D7F1D Cancel closes the project form and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-70637B72DDA9",
+   "status": "covered",
+   "it": "CONTROL-751192F696CF CONTROL-B90DFA5D013B CONTROL-5F9762C733B6 CONTROL-A834DEDE2A3C CONTROL-70637B72DDA9 saving a typed project inserts it for the family and opens it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-800F3194418C",
+   "status": "covered",
+   "it": "CONTROL-BB9F3AB696FA CONTROL-96CFF2ADCD72 CONTROL-800F3194418C a project card opens its detail dialog and closing the dialog returns to the board",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FB0F02A8CA18",
+   "status": "covered",
+   "it": "CONTROL-FB0F02A8CA18 a status button moves the project and says so; a failed move is reported, not claimed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4DE3F0921806",
+   "status": "covered",
+   "it": "CONTROL-4DE3F0921806 Edit project opens the form filled in and saves the change; a refused save is reported",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-91C7EBCACF33",
+   "status": "covered",
+   "it": "CONTROL-91C7EBCACF33 Delete project asks first, and only a yes deletes it and closes the detail",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9004DA53152",
+   "status": "defect",
+   "it": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel",
+   "note": "Tab's accessible name renders as 'materials \u00b7N)' (key projects.materials is 'materials \u00b7', and the code appends count + ')' with no opening paren). The test drives the tab switch but does not assert its name."
+  },
+  {
+   "id": "CONTROL-B4550E8F0696",
+   "status": "defect",
+   "it": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel",
+   "note": "Tab's accessible name renders as 'QuotesN)' (projects.quotes is 'Quotes', followed by the count and a stray ')'). The test drives the tab switch but does not assert its name."
+  },
+  {
+   "id": "CONTROL-A84E711BF19F",
+   "status": "covered",
+   "it": "CONTROL-A84E711BF19F Suggest adds the starter scope materials the project lacks, then says when there is nothing to add",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A23AE1343B69",
+   "status": "covered",
+   "it": "CONTROL-A23AE1343B69 CONTROL-C9DF0C3817D0 + Material opens the add-material form on the materials tab",
+   "note": "First Button on line 395: + Material."
+  },
+  {
+   "id": "CONTROL-2676DE62ACAE",
+   "status": "covered",
+   "it": "CONTROL-2676DE62ACAE CONTROL-247C1CECDE50 + Quote opens the log-a-quote form on the quotes tab",
+   "note": "Second Button on line 395: + Quote."
+  },
+  {
+   "id": "CONTROL-0D62A2FA24B0",
+   "status": "covered",
+   "it": "CONTROL-0D62A2FA24B0 the purchased check marks a material bought at its estimate; a refused toggle is reported",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B5CE2DE20BE8",
+   "status": "covered",
+   "it": "CONTROL-B5CE2DE20BE8 CONTROL-B3945553AB95 Open link opens a stored web link in a new tab, and never a script link",
+   "note": "Safe https link is covered. Minor: an unsafe stored URL still renders an 'Open link' <a> with no href (see defects)."
+  },
+  {
+   "id": "CONTROL-B3945553AB95",
+   "status": "covered",
+   "it": "CONTROL-B5CE2DE20BE8 CONTROL-B3945553AB95 Open link opens a stored web link in a new tab, and never a script link",
+   "note": "The icon inside the Open link anchor; asserted present in the safe link."
+  },
+  {
+   "id": "CONTROL-EEFF99BF89D7",
+   "status": "covered",
+   "it": "CONTROL-EEFF99BF89D7 Edit on a material opens its form filled in and saves the change",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1603EB606D79",
+   "status": "covered",
+   "it": "CONTROL-1603EB606D79 Delete on a material asks first and a yes removes it from the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1C24BD79989E",
+   "status": "covered",
+   "it": "CONTROL-1C24BD79989E Received on a requested quote opens it for its number and saves it as received",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C1DF95010129",
+   "status": "covered",
+   "it": "CONTROL-C1DF95010129 Accept takes the quote, declines the other accepted one, and schedules the project with that contractor",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-36A9A0B4ED3E",
+   "status": "covered",
+   "it": "CONTROL-36A9A0B4ED3E Decline quote marks a received quote declined",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4BC79C3D43F0",
+   "status": "covered",
+   "it": "CONTROL-4BC79C3D43F0 Undo on an accepted quote puts it back to received",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B42643473764",
+   "status": "covered",
+   "it": "CONTROL-B42643473764 Edit quote opens the quote filled in and saves the change",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B1572F674876",
+   "status": "covered",
+   "it": "CONTROL-B1572F674876 Delete quote asks first and a yes removes it from the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C9DF0C3817D0",
+   "status": "covered",
+   "it": "CONTROL-A23AE1343B69 CONTROL-C9DF0C3817D0 + Material opens the add-material form on the materials tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-247C1CECDE50",
+   "status": "covered",
+   "it": "CONTROL-2676DE62ACAE CONTROL-247C1CECDE50 + Quote opens the log-a-quote form on the quotes tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-76AED331A087",
+   "status": "covered",
+   "it": "CONTROL-76AED331A087 CONTROL-984DB8528F54 the material dialog closes from its close control and from Cancel without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FB60886531AA",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1A00868B6657",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-98FF6E443FF9",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A4FD560C1FC7",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AAAB1296D481",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E1F8C5462BB6",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-040BC36A6474",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9B74B3AF6969",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EE4F234B5C3A",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3E7053BB2AA7",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-984DB8528F54",
+   "status": "covered",
+   "it": "CONTROL-76AED331A087 CONTROL-984DB8528F54 the material dialog closes from its close control and from Cancel without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-19B4998C42FA",
+   "status": "covered",
+   "it": "CONTROL-FB60886531AA CONTROL-1A00868B6657 CONTROL-98FF6E443FF9 CONTROL-A4FD560C1FC7 CONTROL-AAAB1296D481 CONTROL-E1F8C5462BB6 CONTROL-040BC36A6474 CONTROL-9B74B3AF6969 CONTROL-EE4F234B5C3A CONTROL-3E7053BB2AA7 CONTROL-19B4998C42FA adding a material saves every field it was given",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B079D7F1DF73",
+   "status": "covered",
+   "it": "CONTROL-B079D7F1DF73 CONTROL-A5B5F31893FE the quote dialog closes from its close control and from Cancel without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A48FA324910D",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-36007C255EF9",
+   "status": "covered",
+   "it": "CONTROL-36007C255EF9 CONTROL-22519BB8C461 picking a contractor from the book names the quote after them; someone new must be named",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-22519BB8C461",
+   "status": "covered",
+   "it": "CONTROL-36007C255EF9 CONTROL-22519BB8C461 picking a contractor from the book names the quote after them; someone new must be named",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3961CFC48AF5",
+   "status": "covered",
+   "it": "CONTROL-3961CFC48AF5 CONTROL-3FEAA8E37E30 a received quote needs an amount, and a requested one is logged without one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3FEAA8E37E30",
+   "status": "covered",
+   "it": "CONTROL-3961CFC48AF5 CONTROL-3FEAA8E37E30 a received quote needs an amount, and a requested one is logged without one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EBB4046C1B5E",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D577C7CB8DE8",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E9FFAD810E9E",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32FCEF2052C5",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1922FB2DF157",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A5B5F31893FE",
+   "status": "covered",
+   "it": "CONTROL-B079D7F1DF73 CONTROL-A5B5F31893FE the quote dialog closes from its close control and from Cancel without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9F8FECC600E8",
+   "status": "covered",
+   "it": "CONTROL-A48FA324910D CONTROL-EBB4046C1B5E CONTROL-D577C7CB8DE8 CONTROL-E9FFAD810E9E CONTROL-32FCEF2052C5 CONTROL-1922FB2DF157 CONTROL-9F8FECC600E8 logging a quote saves its lead time, dates, materials flag and notes",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "ProjectDetail tab labels are broken: the Materials tab reads 'materials \u00b7N)' and the Quotes tab reads 'QuotesN)'.",
+   "evidence": "components/modules/projects-module.tsx:504-505 render {tr('projects.materials')}{mt.count}) and {tr('projects.quotes')}{quotes.length}). en-US.json has projects.materials='materials \u00b7' (a fragment shared with the starter-scope chip) and projects.quotes='Quotes'. The result is an unbalanced ')' with no '(' and, for Materials, a lowercase fragment ending in '\u00b7'. Existing tests match these tabs only with /^Quotes/."
+  },
+  {
+   "summary": "A material whose stored URL is not a web link still renders an 'Open link' anchor, with no href, instead of no anchor.",
+   "evidence": "projects-module.tsx:524 `{m.url && <a href={safeWebLink(m.url) ?? undefined} ... aria-label='Open link'>}`. lib/utils/safe-link.ts says callers should render no anchor when safeWebLink returns null. This is a dead, unfocusable control named 'Open link'. Minor; it does not open the script URL."
+  }
+ ]
+}

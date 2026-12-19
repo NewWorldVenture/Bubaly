@@ -1,0 +1,60 @@
+{
+ "file": "components/marketplace/auction-panel.tsx",
+ "test": "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-EFD9C4F7275B",
+   "status": "covered",
+   "it": "CONTROL-EFD9C4F7275B a quick-bid amount places a max bid of exactly that amount and the screen shows this family leading",
+   "note": "Clicks the second rung ($28.00, not the minimum); asserts placeBidAction({listingId, maxCents: 2800}), success toast, router.refresh, and after the panel's re-read the screen shows the new price, 'You're winning', 3 bids, 'You $26.00' atop the history and no more bid controls. Refusal path in 'a quick-bid amount the server refuses...'. The pending-disabled state cannot be observed in the harness (useTransition is modelled as never pending)."
+  },
+  {
+   "id": "CONTROL-B17FD935A0A6",
+   "status": "covered",
+   "it": "CONTROL-B17FD935A0A6 the max bid box is a decimal number field that names the minimum and keeps what is typed",
+   "note": "Located by its placeholder 'Max bid (min $26.00)'; asserts type=number, inputMode=decimal, min=26, step=0.01, the $ unit on the left; typing 47.25 is kept and enables Bid, clearing disables it. The field has no name and no label: its only accessible name is the placeholder (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-1D726D0D216C",
+   "status": "covered",
+   "it": "CONTROL-1D726D0D216C Bid places the typed max in cents, clears the box and shows the new lead",
+   "note": "Disabled with nothing typed; types 47.25 and clicks Bid; asserts placeBidAction maxCents 4725, the 'clock extended' toast, router.refresh and the leading screen. Not a form (no form element; Enter in the box does nothing). Outbid and refusal paths in two further its."
+  },
+  {
+   "id": "CONTROL-C64A43393399",
+   "status": "defect",
+   "it": "CONTROL-C64A43393399 Buy it now is offered before any bid, at the fixed price, and buys the listing",
+   "note": "Button named 'Buy it now for $50.00' calls buyNowAction(listingId) and toasts success; hidden once a bid lands. Defects: it buys on one tap with no confirmation, and after a successful purchase the panel keeps offering Buy it now and the bid controls (it never re-reads the listing)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Buy it now commits the household to an irreversible purchase on one tap, with no confirmation.",
+   "evidence": "components/marketplace/auction-panel.tsx buyNow(): startTransition -> buyNowAction(listingId) directly from onClick; no useConfirm. The action ends the auction and creates an order at once."
+  },
+  {
+   "summary": "After a successful Buy it now the panel still shows the live auction: the Buy it now button, the quick-bid amounts and the max-bid box stay on screen.",
+   "evidence": "buyNow() only toasts and calls router.refresh(); `a` is useState(initial) so new server props are ignored, and the realtime channel listens only to marketplace_bids, which a Buy-It-Now does not write. bid() calls refetch.current(), buyNow() does not."
+  },
+  {
+   "summary": "The max-bid input has no label or name; its accessible name is only the placeholder, which disappears once a value is typed (minor a11y).",
+   "evidence": "<input type=\"number\" ... placeholder={tr('auctionPanel.maxBidMin', ...)}> with no aria-label/label/name."
+  },
+  {
+   "summary": "Several panel strings are hard-coded English: 'Current bid'/'Starting bid', 'N bid(s)', 'Reserve met/not met', 'Closed'/'Time left'/'Ended', 'Bid', 'You'/'A bidder'/'(auto)'/'outbid', and all three bid toasts.",
+   "evidence": "auction-panel.tsx lines 107-109, 142-148, 154-156, 189, 225-226."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Buy it now asks first (title names the price, body says it ends the auction and cannot be undone), translated in all 7 catalogues.",
+   "commit": "5896bcedb340cd784b483a99b0dd458bb171accb"
+  },
+  {
+   "summary": "After Buy it now the panel re-reads the listing, so it stops offering Buy it now and the bid controls.",
+   "commit": "5896bcedb340cd784b483a99b0dd458bb171accb"
+  }
+ ]
+}

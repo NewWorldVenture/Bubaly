@@ -1,0 +1,50 @@
+{
+ "file": "app/(app)/admin/marketing/reviews/review-row.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-52ED6C0E9AF1",
+   "desc": "button at line 47",
+   "then": "\n      <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2 text-xs\">\n        {review.status !== 'approved' && <button onClick={() => moderate('approved')} disabled={pending} className=\"inline-flex items-center gap-1 text-success hover:underline\"><Check className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.approve')}</button>}\n        {review.status !== 'featured' && <button onClick={() => moderate('featured')} disabled={pending} className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><Sparkles className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.feature')}</button>}\n        {review.status !== 'rejected' && <button onClick={() => moderate('rejected')} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reject')}</button>}\n        <button onClick={() => setReplyOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Reply className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reply')}</button>"
+  },
+  {
+   "id": "CONTROL-8EDCE49499C5",
+   "desc": "button at line 48",
+   "then": "      <div className=\"mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2 text-xs\">\n        {review.status !== 'approved' && <button onClick={() => moderate('approved')} disabled={pending} className=\"inline-flex items-center gap-1 text-success hover:underline\"><Check className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.approve')}</button>}\n        {review.status !== 'featured' && <button onClick={() => moderate('featured')} disabled={pending} className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><Sparkles className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.feature')}</button>}\n        {review.status !== 'rejected' && <button onClick={() => moderate('rejected')} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reject')}</button>}\n        <button onClick={() => setReplyOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Reply className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reply')}</button>\n        {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}"
+  },
+  {
+   "id": "CONTROL-DA3EDD4C8E52",
+   "desc": "button at line 49",
+   "then": "        {review.status !== 'approved' && <button onClick={() => moderate('approved')} disabled={pending} className=\"inline-flex items-center gap-1 text-success hover:underline\"><Check className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.approve')}</button>}\n        {review.status !== 'featured' && <button onClick={() => moderate('featured')} disabled={pending} className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><Sparkles className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.feature')}</button>}\n        {review.status !== 'rejected' && <button onClick={() => moderate('rejected')} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reject')}</button>}\n        <button onClick={() => setReplyOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Reply className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reply')}</button>\n        {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}\n        <button onClick={() => start(async () => { await deleteReviewAction(review.id); })} className=\"ml-auto inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>"
+  },
+  {
+   "id": "CONTROL-48D9968A85AD",
+   "desc": "button at line 50",
+   "then": "        {review.status !== 'featured' && <button onClick={() => moderate('featured')} disabled={pending} className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><Sparkles className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.feature')}</button>}\n        {review.status !== 'rejected' && <button onClick={() => moderate('rejected')} disabled={pending} className=\"inline-flex items-center gap-1 text-muted hover:text-danger\"><X className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reject')}</button>}\n        <button onClick={() => setReplyOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Reply className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reply')}</button>\n        {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}\n        <button onClick={() => start(async () => { await deleteReviewAction(review.id); })} className=\"ml-auto inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n      </div>"
+  },
+  {
+   "id": "CONTROL-1B8C1C05FBB3",
+   "desc": "button at line 52",
+   "then": "        <button onClick={() => setReplyOpen((o) => !o)} className=\"inline-flex items-center gap-1 text-muted hover:text-fg\"><Reply className=\"h-3.5 w-3.5\" /> {t('adminMarketingReviewsReviewRow.reply')}</button>\n        {pending && <Loader2 className=\"h-3.5 w-3.5 animate-spin text-muted\" />}\n        <button onClick={() => start(async () => { await deleteReviewAction(review.id); })} className=\"ml-auto inline-flex items-center gap-1 text-muted hover:text-danger\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n      </div>\n\n      {replyOpen && ("
+  },
+  {
+   "id": "CONTROL-B5999F784999",
+   "desc": "form at line 56",
+   "then": "\n      {replyOpen && (\n        <form action={(fd) => start(async () => { await replyToReviewAction(fd); setReplyOpen(false); })} className=\"mt-2 space-y-2\">\n          <input type=\"hidden\" name=\"id\" value={review.id} />\n          <textarea name=\"reply\" defaultValue={review.reply ?? ''} rows={2} placeholder={t('adminMarketingReviewsReviewRow.writeAPublicReply')} className=\"w-full rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n          <button className=\"inline-flex h-8 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingReviewsReviewRow.saveReply')}</button>"
+  },
+  {
+   "id": "CONTROL-70FFFC044BB9",
+   "desc": "input at line 57",
+   "then": "      {replyOpen && (\n        <form action={(fd) => start(async () => { await replyToReviewAction(fd); setReplyOpen(false); })} className=\"mt-2 space-y-2\">\n          <input type=\"hidden\" name=\"id\" value={review.id} />\n          <textarea name=\"reply\" defaultValue={review.reply ?? ''} rows={2} placeholder={t('adminMarketingReviewsReviewRow.writeAPublicReply')} className=\"w-full rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n          <button className=\"inline-flex h-8 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingReviewsReviewRow.saveReply')}</button>\n        </form>"
+  },
+  {
+   "id": "CONTROL-EE1A2770DC6F",
+   "desc": "textarea at line 58",
+   "then": "        <form action={(fd) => start(async () => { await replyToReviewAction(fd); setReplyOpen(false); })} className=\"mt-2 space-y-2\">\n          <input type=\"hidden\" name=\"id\" value={review.id} />\n          <textarea name=\"reply\" defaultValue={review.reply ?? ''} rows={2} placeholder={t('adminMarketingReviewsReviewRow.writeAPublicReply')} className=\"w-full rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n          <button className=\"inline-flex h-8 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingReviewsReviewRow.saveReply')}</button>\n        </form>\n      )}"
+  },
+  {
+   "id": "CONTROL-18705B11DBCC",
+   "desc": "button at line 59",
+   "then": "          <input type=\"hidden\" name=\"id\" value={review.id} />\n          <textarea name=\"reply\" defaultValue={review.reply ?? ''} rows={2} placeholder={t('adminMarketingReviewsReviewRow.writeAPublicReply')} className=\"w-full rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm focus-ring\" />\n          <button className=\"inline-flex h-8 items-center rounded-lg bg-brand px-3 text-xs font-medium text-brand-fg\">{t('adminMarketingReviewsReviewRow.saveReply')}</button>\n        </form>\n      )}\n    </div>"
+  }
+ ]
+}

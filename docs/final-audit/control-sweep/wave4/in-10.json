@@ -1,0 +1,155 @@
+{
+ "file": "components/modules/trips-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E0584E397DEF",
+   "desc": "ErrorState at line 181",
+   "then": "  if (loading) return <SkeletonList count={5} />;\n  const loadError = error || itemsError;\n  if (loadError) return <ErrorState message={typeof loadError === 'string' ? loadError : 'Failed to load trips'} onRetry={() => { refreshTrips(); refreshItems(); }} />;\n\n  // \u2500\u2500 Trip detail view \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  if (selected) {"
+  },
+  {
+   "id": "CONTROL-16EC03487CEF",
+   "desc": "button at line 191",
+   "then": "    return (\n      <div>\n        <button onClick={() => setSelectedId(null)} className=\"inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg mb-4\">\n          <ArrowLeft className=\"h-4 w-4\" /> {tr('trips.allTrips')}\n        </button>\n"
+  },
+  {
+   "id": "CONTROL-2E575CF4E003",
+   "desc": "button at line 225",
+   "then": "            {canEdit && (\n              <div className=\"flex items-center gap-1 flex-shrink-0\">\n                <button onClick={() => openEditTrip(selected)} aria-label={tr('trips.editTrip')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                <button onClick={() => removeTrip(selected)} aria-label={tr('trips.deleteTrip')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            )}"
+  },
+  {
+   "id": "CONTROL-D5E0E052DE6B",
+   "desc": "button at line 226",
+   "then": "              <div className=\"flex items-center gap-1 flex-shrink-0\">\n                <button onClick={() => openEditTrip(selected)} aria-label={tr('trips.editTrip')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                <button onClick={() => removeTrip(selected)} aria-label={tr('trips.deleteTrip')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            )}\n          </div>"
+  },
+  {
+   "id": "CONTROL-72B2864CD446",
+   "desc": "button at line 256",
+   "then": "                  </h3>\n                  {canEdit && (\n                    <button onClick={() => openNewItem(kind)} className=\"text-xs font-medium text-brand-text hover:underline inline-flex items-center gap-1\">\n                      <Plus className=\"h-3.5 w-3.5\" /> Add\n                    </button>\n                  )}"
+  },
+  {
+   "id": "CONTROL-775140D39BD1",
+   "desc": "button at line 267",
+   "then": "                    {list.map((it) => (\n                      <li key={it.id} className=\"flex items-start gap-2.5 group\">\n                        <button onClick={() => toggleItem(it)} aria-label={it.is_done ? 'Mark not done' : 'Mark done'}\n                          className={cn('mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded border flex-shrink-0 transition',\n                            it.is_done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-border hover:border-emerald-500/50')}>\n                          {it.is_done && <Check className=\"h-3.5 w-3.5\" />}"
+  },
+  {
+   "id": "CONTROL-B8A863BE1F69",
+   "desc": "button at line 278",
+   "then": "                        </div>\n                        {canEdit && (\n                          <button onClick={() => removeItem(it)} aria-label={tr('trips.remove')} className=\"p-1 rounded text-muted opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 hover:text-rose-400 transition\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                        )}\n                      </li>\n                    ))}"
+  },
+  {
+   "id": "CONTROL-893EDE7E870F",
+   "desc": "Modal at line 290",
+   "then": "\n        {/* Item modal */}\n        <Modal open={itemModal} onClose={() => setItemModal(false)} title={`Add ${TRIP_ITEM_KIND_LABELS[itemForm.kind].toLowerCase()} item`}>\n          <form onSubmit={saveItem} className=\"space-y-4\">\n            <Field label={tr('trips.item')} required>\n              {(id) => <Input id={id} value={itemForm.label} onChange={(e) => setItemForm((f) => ({ ...f, label: e.target.value }))} placeholder={tr('trips.eGPassportsSunscreenHotelCheck')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-E52B288717CA",
+   "desc": "form at line 291",
+   "then": "        {/* Item modal */}\n        <Modal open={itemModal} onClose={() => setItemModal(false)} title={`Add ${TRIP_ITEM_KIND_LABELS[itemForm.kind].toLowerCase()} item`}>\n          <form onSubmit={saveItem} className=\"space-y-4\">\n            <Field label={tr('trips.item')} required>\n              {(id) => <Input id={id} value={itemForm.label} onChange={(e) => setItemForm((f) => ({ ...f, label: e.target.value }))} placeholder={tr('trips.eGPassportsSunscreenHotelCheck')} autoFocus />}\n            </Field>"
+  },
+  {
+   "id": "CONTROL-4DA8FB6E54D4",
+   "desc": "Input at line 293",
+   "then": "          <form onSubmit={saveItem} className=\"space-y-4\">\n            <Field label={tr('trips.item')} required>\n              {(id) => <Input id={id} value={itemForm.label} onChange={(e) => setItemForm((f) => ({ ...f, label: e.target.value }))} placeholder={tr('trips.eGPassportsSunscreenHotelCheck')} autoFocus />}\n            </Field>\n            <Field label={tr('trips.details')}>\n              {(id) => <Input id={id} value={itemForm.details} onChange={(e) => setItemForm((f) => ({ ...f, details: e.target.value }))} placeholder={tr('trips.confirmationNotes')} />}"
+  },
+  {
+   "id": "CONTROL-14163C060570",
+   "desc": "Input at line 296",
+   "then": "            </Field>\n            <Field label={tr('trips.details')}>\n              {(id) => <Input id={id} value={itemForm.details} onChange={(e) => setItemForm((f) => ({ ...f, details: e.target.value }))} placeholder={tr('trips.confirmationNotes')} />}\n            </Field>\n            <Field label={tr('trips.assignTo')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-A7561D0FC4E0",
+   "desc": "Select at line 300",
+   "then": "            <Field label={tr('trips.assignTo')}>\n              {(id) => (\n                <Select id={id} value={itemForm.assignee_id} onChange={(e) => setItemForm((f) => ({ ...f, assignee_id: e.target.value }))}>\n                  <option value=\"\">{tr('trips.anyone')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-2B1AE2912CEC",
+   "desc": "Button at line 307",
+   "then": "            </Field>\n            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"outline\" onClick={() => setItemModal(false)}>{tr('trips.cancel')}</Button>\n              <Button type=\"submit\" disabled={savingItem}>{savingItem ? 'Saving\u2026' : 'Add item'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-44E64DCCBB0D",
+   "desc": "Button at line 308",
+   "then": "            <div className=\"flex justify-end gap-2 pt-2\">\n              <Button type=\"button\" variant=\"outline\" onClick={() => setItemModal(false)}>{tr('trips.cancel')}</Button>\n              <Button type=\"submit\" disabled={savingItem}>{savingItem ? 'Saving\u2026' : 'Add item'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  },
+  {
+   "id": "CONTROL-8D3A0E69DBC8",
+   "desc": "Button at line 325",
+   "then": "          <div className=\"flex items-center gap-2\">\n            <AiInsight kind=\"trips\" />\n            {canEdit && <Button onClick={openNewTrip} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {tr('trips.newTrip')}</Button>}\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-AF88A61A45C5",
+   "desc": "button at line 331",
+   "then": "\n      <div className=\"flex items-center gap-1.5 mb-4\">\n        <button onClick={() => setShowPast(false)} className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', !showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>{tr('trips.upcoming')}</button>\n        <button onClick={() => setShowPast(true)} className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>{tr('trips.allTrips')}</button>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-535F1AFC3AC7",
+   "desc": "button at line 332",
+   "then": "      <div className=\"flex items-center gap-1.5 mb-4\">\n        <button onClick={() => setShowPast(false)} className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', !showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>{tr('trips.upcoming')}</button>\n        <button onClick={() => setShowPast(true)} className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', showPast ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>{tr('trips.allTrips')}</button>\n      </div>\n\n      {visibleTrips.length === 0 ? ("
+  },
+  {
+   "id": "CONTROL-EB3E2A2C33EC",
+   "desc": "Button at line 338",
+   "then": "        <EmptyState icon={Plane} title={showPast ? 'No trips yet' : 'No upcoming trips'}\n          description={canEdit ? 'Plan your next family getaway with packing lists, reservations, and a shared checklist.' : 'No trips are planned yet.'}\n          action={canEdit && <Button onClick={openNewTrip} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {tr('trips.newTrip')}</Button>} />\n      ) : (\n        <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n          {visibleTrips.map((t) => {"
+  },
+  {
+   "id": "CONTROL-695733238A81",
+   "desc": "button at line 346",
+   "then": "            const until = daysUntil(t as TripLike, tk);\n            return (\n              <button key={t.id} onClick={() => setSelectedId(t.id)}\n                className=\"text-left rounded-2xl bg-surface/50 border border-border p-5 hover:border-brand/40 transition group\">\n                <div className=\"flex items-start justify-between\">\n                  <div className=\"inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand-text\"><Plane className=\"h-5 w-5\" /></div>"
+  },
+  {
+   "id": "CONTROL-14920A21EAB7",
+   "desc": "Modal at line 376",
+   "then": "\n      {/* Trip modal */}\n      <Modal open={tripModal} onClose={() => setTripModal(false)} title={tripForm.id ? 'Edit trip' : 'New trip'}>\n        <form onSubmit={saveTrip} className=\"space-y-4\">\n          <Field label={tr('trips.tripName')} required>\n            {(id) => <Input id={id} value={tripForm.name} onChange={(e) => setTripForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr('trips.eGSummerAtTheLake')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-63210403BA0B",
+   "desc": "form at line 377",
+   "then": "      {/* Trip modal */}\n      <Modal open={tripModal} onClose={() => setTripModal(false)} title={tripForm.id ? 'Edit trip' : 'New trip'}>\n        <form onSubmit={saveTrip} className=\"space-y-4\">\n          <Field label={tr('trips.tripName')} required>\n            {(id) => <Input id={id} value={tripForm.name} onChange={(e) => setTripForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr('trips.eGSummerAtTheLake')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-2CED7323974A",
+   "desc": "Input at line 379",
+   "then": "        <form onSubmit={saveTrip} className=\"space-y-4\">\n          <Field label={tr('trips.tripName')} required>\n            {(id) => <Input id={id} value={tripForm.name} onChange={(e) => setTripForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr('trips.eGSummerAtTheLake')} autoFocus />}\n          </Field>\n          <Field label={tr('trips.destination')}>\n            {(id) => <Input id={id} value={tripForm.destination} onChange={(e) => setTripForm((f) => ({ ...f, destination: e.target.value }))} placeholder={tr('trips.lakeTahoeCa')} />}"
+  },
+  {
+   "id": "CONTROL-6B46054A19C1",
+   "desc": "Input at line 382",
+   "then": "          </Field>\n          <Field label={tr('trips.destination')}>\n            {(id) => <Input id={id} value={tripForm.destination} onChange={(e) => setTripForm((f) => ({ ...f, destination: e.target.value }))} placeholder={tr('trips.lakeTahoeCa')} />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('trips.startDate')}>"
+  },
+  {
+   "id": "CONTROL-17E5940BCCC4",
+   "desc": "Input at line 386",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={tr('trips.startDate')}>\n              {(id) => <Input id={id} type=\"date\" value={tripForm.start_date} onChange={(e) => setTripForm((f) => ({ ...f, start_date: e.target.value }))} />}\n            </Field>\n            <Field label={tr('trips.endDate')}>\n              {(id) => <Input id={id} type=\"date\" value={tripForm.end_date} onChange={(e) => setTripForm((f) => ({ ...f, end_date: e.target.value }))} />}"
+  },
+  {
+   "id": "CONTROL-EA3DFD77D471",
+   "desc": "Input at line 389",
+   "then": "            </Field>\n            <Field label={tr('trips.endDate')}>\n              {(id) => <Input id={id} type=\"date\" value={tripForm.end_date} onChange={(e) => setTripForm((f) => ({ ...f, end_date: e.target.value }))} />}\n            </Field>\n          </div>\n          <Field label={tr('trips.status')}>"
+  },
+  {
+   "id": "CONTROL-0BC8B8B463CF",
+   "desc": "Select at line 394",
+   "then": "          <Field label={tr('trips.status')}>\n            {(id) => (\n              <Select id={id} value={tripForm.status} onChange={(e) => setTripForm((f) => ({ ...f, status: e.target.value as TripStatus }))}>\n                {(Object.keys(TRIP_STATUS_LABELS) as TripStatus[]).map((s) => <option key={s} value={s}>{TRIP_STATUS_LABELS[s]}</option>)}\n              </Select>\n            )}"
+  },
+  {
+   "id": "CONTROL-634F4337E20A",
+   "desc": "button at line 403",
+   "then": "            <div className=\"flex flex-wrap gap-1.5\">\n              {members.map((m) => (\n                <button key={m.id} type=\"button\" onClick={() => toggleTraveler(m.id)}\n                  className={cn('inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition',\n                    tripForm.traveler_ids.includes(m.id) ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>\n                  <Avatar name={m.display_name} size={16} />{m.display_name}"
+  },
+  {
+   "id": "CONTROL-B0126AA85BCF",
+   "desc": "Textarea at line 412",
+   "then": "          </div>\n          <Field label={tr('trips.notes')}>\n            {(id) => <Textarea id={id} value={tripForm.notes} onChange={(e) => setTripForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('trips.flightsBudgetIdeas')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setTripModal(false)}>{tr('trips.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-4C705F944EAE",
+   "desc": "Button at line 415",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setTripModal(false)}>{tr('trips.cancel')}</Button>\n            <Button type=\"submit\" disabled={savingTrip}>{savingTrip ? 'Saving\u2026' : tripForm.id ? 'Save changes' : 'Create trip'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-4984EB852E93",
+   "desc": "Button at line 416",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setTripModal(false)}>{tr('trips.cancel')}</Button>\n            <Button type=\"submit\" disabled={savingTrip}>{savingTrip ? 'Saving\u2026' : tripForm.id ? 'Save changes' : 'Create trip'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

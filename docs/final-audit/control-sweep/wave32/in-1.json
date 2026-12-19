@@ -1,0 +1,10 @@
+{
+ "file": "components/auth/mfa-error-copy.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-CC405615E25A",
+   "desc": "button at line 44",
+   "then": "      {copy.detail && <p className=\"mt-1 break-words text-xs opacity-80\">{copy.detail}</p>}\n      {onRetry && (\n        <button type=\"button\" onClick={onRetry} className=\"mt-2 inline-flex items-center gap-1.5 rounded-lg border border-danger/40 px-3 py-1.5 text-xs font-medium hover:bg-danger/10\">\n          <RefreshCw className=\"h-3.5 w-3.5\" /> {t('securityPanel.tryAgain')}\n        </button>\n      )}"
+  }
+ ]
+}

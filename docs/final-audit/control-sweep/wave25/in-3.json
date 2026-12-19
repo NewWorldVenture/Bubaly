@@ -1,0 +1,20 @@
+{
+ "file": "components/marketing/ai-showcase.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B1D7553417BD",
+   "desc": "div at line 100",
+   "then": "    <div className=\"grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-stretch\">\n      {/* Prompt rail */}\n      <div\n        className=\"flex flex-col gap-2.5\"\n        onMouseEnter={() => setPaused(true)}\n        onFocusCapture={() => setPaused(true)}"
+  },
+  {
+   "id": "CONTROL-EB39FA1737BA",
+   "desc": "button at line 114",
+   "then": "          const on = i === active;\n          return (\n            <button\n              key={d.prompt}\n              type=\"button\"\n              onClick={() => setActive(i)}"
+  },
+  {
+   "id": "CONTROL-BE3CFDF5812E",
+   "desc": "div at line 143",
+   "then": "\n      {/* Chat + action panel */}\n      <div\n        className=\"ai-panel relative overflow-hidden rounded-3xl border border-brand/20 p-5 sm:p-6\"\n        onMouseEnter={() => setPaused(true)}\n      >"
+  }
+ ]
+}

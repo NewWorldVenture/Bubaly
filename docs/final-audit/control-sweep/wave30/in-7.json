@@ -1,0 +1,10 @@
+{
+ "file": "components/metric/time-saved-banner.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0CEB664B66FB",
+   "desc": "a at line 15",
+   "then": "      <section role=\"alert\" className=\"rounded-2xl border border-danger/30 bg-danger/5 p-4 text-sm sm:p-5\">\n        <p className=\"font-semibold text-danger\">{t('timeSaved.couldNotReadWhatBubalyHandled')}</p>\n        <a href={retryHref} className=\"mt-2 inline-block font-medium text-danger underline\">\n          {t('timeSaved.tryAgain')}\n        </a>\n      </section>"
+  }
+ ]
+}

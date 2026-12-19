@@ -1,0 +1,10 @@
+{
+ "file": "components/ui/otp-input.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8B4C0C14B72F",
+   "desc": "input at line 90",
+   "then": "    <div className=\"flex items-center justify-center gap-2 sm:gap-3\" role=\"group\" aria-label={ariaLabel}>\n      {Array.from({ length }, (_, i) => (\n        <input\n          key={i}\n          ref={(el) => { refs.current[i] = el; }}\n          value={digits[i] ?? ''}"
+  }
+ ]
+}

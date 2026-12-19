@@ -1,0 +1,292 @@
+{
+ "file": "components/modules/home-module.tsx",
+ "test": "tests/the-home-and-maintenance-page-tracks-assets-their-paperwork-and-open-tasks.test.ts",
+ "tests_passed": 44,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B724B756E80F",
+   "status": "covered",
+   "it": "CONTROL-B724B756E80F a failed assets read shows its error with a retry that re-reads the assets",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-60C96325CA76",
+   "status": "covered",
+   "it": "CONTROL-60C96325CA76 a failed tasks read shows its error with a retry that re-reads the tasks",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-512B4A065840",
+   "status": "covered",
+   "it": "CONTROL-512B4A065840 a failed documents read shows its error with a retry that re-reads the documents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-65025B1EF2D1",
+   "status": "covered",
+   "it": "CONTROL-65025B1EF2D1 the Add asset button opens the add-asset dialog, and only a manager is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A8F093B485E4",
+   "status": "covered",
+   "it": "CONTROL-A8F093B485E4 the Add task button opens the add-task dialog, and only a manager is offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CEDE5C31491C",
+   "status": "covered",
+   "it": "CONTROL-CEDE5C31491C a warranty row's View file button opens that warranty file in a new tab, and reports a file that cannot be opened",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1A382776C4D",
+   "status": "covered",
+   "it": "CONTROL-A1A382776C4D a warranty row's Manage button opens the files dialog of that asset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0160A6A7D98E",
+   "status": "covered",
+   "it": "CONTROL-0160A6A7D98E a task's Done button completes that task and takes it off the list, rolls a repeating one forward, and reports a change that was not saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-882F4E199F67",
+   "status": "covered",
+   "it": "CONTROL-882F4E199F67 an asset's Manuals and warranty button opens the files dialog of that asset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D987E5C07A76",
+   "status": "covered",
+   "it": "CONTROL-D987E5C07A76 an asset's View details link goes to that asset's own page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1616A5479AA5",
+   "status": "covered",
+   "it": "CONTROL-1616A5479AA5 an asset's Remove button deletes the asset and its files after a confirm, leaves it on a decline, and reports a refusal",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6743956B0821",
+   "status": "covered",
+   "it": "CONTROL-6743956B0821 the add-asset dialog closes when dismissed, and on a saved asset closes and puts the asset on the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B302167FB481",
+   "status": "covered",
+   "it": "CONTROL-B302167FB481 the add-task dialog is given the assets to link, closes when dismissed, and on a saved task closes and lists the task",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CD969660B2F3",
+   "status": "covered",
+   "it": "CONTROL-CD969660B2F3 the files dialog shows only its own asset's files, re-reads assets and documents after a change, and opens from an ?asset= link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1A92E93E4B91",
+   "status": "covered",
+   "it": "CONTROL-1A92E93E4B91 the dialog is titled with its asset's name and closing it takes it off the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-343D02558BDB",
+   "status": "covered",
+   "it": "CONTROL-343D02558BDB the Warranty expires date shows the saved date, takes a typed one, and is read-only for a non-manager",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-42AA8181951A",
+   "status": "covered",
+   "it": "CONTROL-42AA8181951A the Save button saves the typed warranty date, shows it in the warranties list, is busy while saving, and reports a date that was not saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6782C3C4435D",
+   "status": "covered",
+   "it": "CONTROL-6782C3C4435D a file's View file button opens that file in a new tab, and reports one that cannot be opened",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-74E966C7FF32",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative ExternalLink icon inside the View file button; the button itself is CONTROL-6782C3C4435D."
+  },
+  {
+   "id": "CONTROL-07410A1160A3",
+   "status": "covered",
+   "it": "CONTROL-07410A1160A3 a file's Remove file button deletes the object and its row after a confirm, is disabled meanwhile, and keeps the row when storage keeps the file",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2F08EE9B7D23",
+   "status": "covered",
+   "it": "CONTROL-2F08EE9B7D23 the File type select starts on Manual and picking Warranty files the next upload as a warranty with the typed expiry",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0A07606A5713",
+   "status": "covered",
+   "it": "CONTROL-0A07606A5713 the hidden file input uploads the chosen file as a manual of this asset and lists it, refuses one too large, and undoes an upload whose row was refused",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-221E4EFE7FA4",
+   "status": "covered",
+   "it": "CONTROL-221E4EFE7FA4 the upload button opens the file picker, is named for the kind being uploaded, and is busy while a file uploads",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7D0A4952A785",
+   "status": "not_exercisable",
+   "it": "",
+   "note": "Decorative Upload icon inside the upload button; the button itself is CONTROL-221E4EFE7FA4."
+  },
+  {
+   "id": "CONTROL-B84D2FF140C3",
+   "status": "covered",
+   "it": "CONTROL-B84D2FF140C3 the dialog's View details link goes to the open asset's own page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CF26C2850546",
+   "status": "covered",
+   "it": "CONTROL-CF26C2850546 the Close button closes the files dialog without writing anything",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1BB88F09087A",
+   "status": "covered",
+   "it": "CONTROL-1BB88F09087A the dialog is titled Add home asset and closing it takes it off the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AFE960762B1A",
+   "status": "covered",
+   "it": "CONTROL-AFE960762B1A submitting the form adds the asset to this family, refuses a blank name, and keeps the dialog open on a failed save",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F5B6AA8B7AB8",
+   "status": "covered",
+   "it": "CONTROL-F5B6AA8B7AB8 the Item name field names the asset, trimmed, and is what the page lists it by",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4754DFF44D44",
+   "status": "covered",
+   "it": "CONTROL-4754DFF44D44 the Category field is saved on the asset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BB341E006BA5",
+   "status": "covered",
+   "it": "CONTROL-BB341E006BA5 the Location field is saved on the asset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BB2C1C8A7AFE",
+   "status": "covered",
+   "it": "CONTROL-BB2C1C8A7AFE the Brand field is saved on the asset and shown on its card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-00C2AC4ADD15",
+   "status": "covered",
+   "it": "CONTROL-00C2AC4ADD15 the Model field is saved on the asset and shown on its card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1F54EA7520EA",
+   "status": "covered",
+   "it": "CONTROL-1F54EA7520EA the Warranty until date is saved on the asset and lists it under warranties",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-566C8AD98107",
+   "status": "covered",
+   "it": "CONTROL-566C8AD98107 the Cancel button closes the dialog and adds nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E41ACC1E34A",
+   "status": "covered",
+   "it": "CONTROL-6E41ACC1E34A the Add asset button is the form's submit and is busy while the asset is being saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4ACCFE0D62DE",
+   "status": "covered",
+   "it": "CONTROL-4ACCFE0D62DE the dialog is titled Add maintenance task and closing it takes it off the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C20782F7CDB0",
+   "status": "covered",
+   "it": "CONTROL-C20782F7CDB0 submitting the form adds an open one-off task to this family, refuses a blank title, and keeps the dialog open on a failed save",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-23E8430DCC7B",
+   "status": "covered",
+   "it": "CONTROL-23E8430DCC7B the Task field titles the task, trimmed, and is what the list shows",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-17E8A2D8DC46",
+   "status": "covered",
+   "it": "CONTROL-17E8A2D8DC46 the Priority select starts on medium, offers low, medium and high, and the picked one is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-54A6F5405B00",
+   "status": "defect",
+   "it": "CONTROL-54A6F5405B00 the Due date field is a date-and-time box named due_at, and a task saved without one has no due date",
+   "note": "The it locates the field by its label, asserts name=due_at/type=datetime-local and that a blank one saves null. A typed value is NOT asserted: the handler converts it with new Date(...) on the browser clock instead of the family zone (see defects[0])."
+  },
+  {
+   "id": "CONTROL-81F01628DCF4",
+   "status": "covered",
+   "it": "CONTROL-81F01628DCF4 the Related asset select offers None and each asset, and links the task to the picked asset",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DF3EE9C680E2",
+   "status": "covered",
+   "it": "CONTROL-DF3EE9C680E2 the Description box is saved on the task, trimmed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CB25DA862A21",
+   "status": "covered",
+   "it": "CONTROL-CB25DA862A21 the Cancel button closes the dialog and adds nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F4DEFF26E352",
+   "status": "covered",
+   "it": "CONTROL-F4DEFF26E352 the Create task button is the form's submit and is busy while the task is being saved",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "New maintenance task: the Due date (datetime-local) is converted on the BROWSER clock, not the family zone, so the same typed time is stored as a different instant depending on the device.",
+   "evidence": "components/modules/home-module.tsx NewTaskModal.onSubmit: `due_at: form.get('due_at') ? new Date(String(form.get('due_at'))).toISOString() : null`. Rendered probe, family zone America/Los_Angeles, typed 2026-11-20T09:00: process TZ=UTC stores 2026-11-20T09:00:00.000Z, TZ=America/Los_Angeles stores 2026-11-20T17:00:00.000Z, TZ=Asia/Tokyo stores 2026-11-20T00:00:00.000Z. The list then shows it with fmtRelative in the family zone (TIME-003), so a parent travelling or on a mis-zoned device sees a different time than typed. Sibling modules use datetimeLocalToInstant(value, clock.timeZone) (components/modules/homework-module.tsx:147)."
+  },
+  {
+   "summary": "Warranty badge treats the date-only warranty date as a UTC-midnight instant: the wording depends on the browser zone, a warranty reads Expired on the evening of its last day for a family west of UTC, and a time of day is shown for a date.",
+   "evidence": "expiryStatus(): `Math.ceil((new Date(dateStr).getTime() - Date.now()) / 86400000)` and `fmtRelative(dateStr)` on home_assets.warranty_until / documents.expires_at (date columns). Rendered probe with warranty_until 2026-10-10: family America/Los_Angeles at 20:00 on 2026-10-10 local shows 'Expired yesterday' (process TZ UTC/Tokyo) or 'Expired Today, 12:00 AM' (process TZ LA) although it is still the warranty's last day; family UTC at 15:00 on 2026-10-10 shows 'Expires Today, 12:00 AM' under TZ=UTC/LA but 'Expires yesterday' under TZ=Asia/Tokyo; family Asia/Tokyo on 2026-10-11 08:00 local (the day after) still shows 'Expires Today, 12:00 AM' / 'Expires yesterday'."
+  },
+  {
+   "summary": "Hard-coded English and an out-of-date instruction on the page (low severity).",
+   "evidence": "home-module.tsx: the warranty row file button is `{tr('home.view')}{files.length > 1 ? '' : ' file'}` (literal ' file'; with two or more warranty files every button is named just 'View', told apart only by a title attribute); `{tasks.length} open`; `<option value=\"low\">Low</option>` while medium/high are translated; the priority badge prints the raw enum (`{t.priority}`); viewFile falls back to the literal 'Could not open file'. The empty warranties state (homeModule.openAnyAssetBelowAnd) tells the reader to click \u201cManage warranty\u201d, but no control has that name: the asset button is 'Manuals and warranty' (homeAsset.manualsAndWarranty). The asset Remove button's accessible name is just 'Remove' for every asset (aria-label={tr('home.remove')}), so it does not say which asset."
+  }
+ ]
+}

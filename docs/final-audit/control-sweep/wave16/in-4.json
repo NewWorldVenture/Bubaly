@@ -1,0 +1,40 @@
+{
+ "file": "components/marketing/reference-showcases.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-26740B42DAD1",
+   "desc": "Link at line 95",
+   "then": "function PrimaryButton({ href = '/signup', children }: { href?: string; children: React.ReactNode }) {\n  return (\n    <Link href={href} className=\"inline-flex h-12 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#435df0] to-[#7834e9] px-6 text-[13px] font-semibold text-brand-fg shadow-[0_10px_32px_rgba(91,61,236,.24)] transition hover:brightness-110\">\n      {children}\n    </Link>\n  );"
+  },
+  {
+   "id": "CONTROL-EE270D61A3C9",
+   "desc": "Link at line 103",
+   "then": "function OutlineButton({ href = '/how-it-works', children }: { href?: string; children: React.ReactNode }) {\n  return (\n    <Link href={href} className=\"inline-flex h-12 items-center justify-center gap-3 rounded-xl border border-white/25 bg-white/[0.015] px-6 text-[13px] font-semibold transition hover:bg-white/[0.05]\">\n      <PlayCircle className=\"h-[18px] w-[18px]\" />\n      {children}\n    </Link>"
+  },
+  {
+   "id": "CONTROL-9BC6BF7398C0",
+   "desc": "PrimaryButton at line 316",
+   "then": "            </div>\n          </div>\n          <PrimaryButton>{t('referenceShowcases.getStartedFree')}</PrimaryButton>\n          <OutlineButton>{t('referenceShowcases.seeHowItWorks')}</OutlineButton>\n        </section>\n"
+  },
+  {
+   "id": "CONTROL-46ECF8C3FC5F",
+   "desc": "OutlineButton at line 317",
+   "then": "          </div>\n          <PrimaryButton>{t('referenceShowcases.getStartedFree')}</PrimaryButton>\n          <OutlineButton>{t('referenceShowcases.seeHowItWorks')}</OutlineButton>\n        </section>\n\n        <TrustStrip />"
+  },
+  {
+   "id": "CONTROL-057405F715D2",
+   "desc": "PrimaryButton at line 555",
+   "then": "            <p className=\"mt-[16px] max-w-[390px] text-balance text-[16px] leading-[26px] text-white/78\">{t('referenceShowcases.howBubalyBody')}</p>\n            <div className=\"mt-[20px] flex flex-wrap gap-[15px]\">\n              <PrimaryButton>{t('visualMocks.getStartedFree')} <ArrowRight className=\"h-4 w-4\" /></PrimaryButton>\n              <OutlineButton href=\"#steps\">{t('referenceShowcases.seeItInAction')}</OutlineButton>\n            </div>\n            <SocialProof />"
+  },
+  {
+   "id": "CONTROL-168DCBBEC4E4",
+   "desc": "OutlineButton at line 556",
+   "then": "            <div className=\"mt-[20px] flex flex-wrap gap-[15px]\">\n              <PrimaryButton>{t('visualMocks.getStartedFree')} <ArrowRight className=\"h-4 w-4\" /></PrimaryButton>\n              <OutlineButton href=\"#steps\">{t('referenceShowcases.seeItInAction')}</OutlineButton>\n            </div>\n            <SocialProof />\n          </div>"
+  },
+  {
+   "id": "CONTROL-BE65868BA328",
+   "desc": "Link at line 650",
+   "then": "        <div className=\"flex min-h-[66px] flex-col gap-4 rounded-[12px] border border-white/[0.08] bg-white/[0.035] px-7 py-3 sm:flex-row sm:items-center sm:justify-between\">\n          <div className=\"flex items-center gap-4\"><ShieldCheck className=\"h-9 w-9 text-violet-400\" /><div><h3 className=\"text-[13px] font-semibold\">{t('referenceShowcases.privateByDesign')}</h3><p className=\"mt-1 text-[11px] text-white/60\">{t('referenceShowcases.familyScopedAccess')}</p></div></div>\n          <Link href=\"/security\" className=\"flex items-center gap-3 text-[11px] text-violet-400\">{t('referenceShowcases.learnMoreAboutSecurity')} <ArrowRight className=\"h-4 w-4\" /></Link>\n        </div>\n      </div>\n    </section>"
+  }
+ ]
+}

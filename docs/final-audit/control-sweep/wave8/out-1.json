@@ -1,0 +1,150 @@
+{
+ "file": "components/modules/health-visits-module.tsx",
+ "test": "tests/the-visit-history-logs-edits-filters-and-deletes-a-familys-health-visits.test.ts",
+ "tests_passed": 34,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2E3E9E393AA9",
+   "status": "covered",
+   "it": "CONTROL-2E3E9E393AA9 the member filter narrows the list to one member and Everyone brings the rest back",
+   "note": "Filter select located by its aria-label; three members, two different narrowings and back to Everyone."
+  },
+  {
+   "id": "CONTROL-BFE18889811A",
+   "status": "covered",
+   "it": "CONTROL-BFE18889811A the Add visit button opens an empty form dated today in the family's zone",
+   "note": "Opens the dialog blank; default date proven to be the family zone day (Pacific/Kiritimati) not the device day. Now rendered only for a manager (parent/adult); a teen gets no button (separate it)."
+  },
+  {
+   "id": "CONTROL-B996B1C54A80",
+   "status": "covered",
+   "it": "CONTROL-B996B1C54A80 a failed read shows the error with a retry that re-reads the visits",
+   "note": "ErrorState rendered with its retry button; retry re-reads health_visits and the list recovers."
+  },
+  {
+   "id": "CONTROL-0911064291D5",
+   "status": "covered",
+   "it": "CONTROL-0911064291D5 the edit button opens that visit's details, and saving writes the change to that visit only",
+   "note": "Edit button located inside the visit card by aria-label; every field prefilled; update hits only that row. Accessible name is the generic \"Edit\" (does not name the visit)."
+  },
+  {
+   "id": "CONTROL-5E60B618DC16",
+   "status": "defect",
+   "it": "CONTROL-5E60B618DC16 the delete button asks first, leaves the visit on a decline and deletes only that visit on a yes",
+   "note": "Driven: asks (native window.confirm, translated), decline leaves the row, yes deletes only that row, refused/no-row deletes show the error. DEFECT: after a successful delete the visit stays on screen (no refresh; health_visits is not a realtime table)."
+  },
+  {
+   "id": "CONTROL-F657C9C0687E",
+   "status": "covered",
+   "it": "CONTROL-F657C9C0687E closing the dialog dismisses the form without writing, and reopening starts blank",
+   "note": "Modal's own onClose invoked; dialog gone, nothing written, reopening is blank."
+  },
+  {
+   "id": "CONTROL-7570C3E085B5",
+   "status": "defect",
+   "it": "CONTROL-7570C3E085B5 submitting the form saves the visit to this family under the signed-in user, says so and closes the dialog",
+   "note": "Driven through the form onSubmit: preventDefault called, row inserted with family_id/created_by, toast, dialog closed; failure and blank-title paths in neighbouring its. DEFECT: the saved/edited visit does not appear on screen after the write."
+  },
+  {
+   "id": "CONTROL-081C4FC7EB7D",
+   "status": "covered",
+   "it": "CONTROL-081C4FC7EB7D the Type picker offers every kind and the one picked is saved",
+   "note": "Field located by label \"Type\"; controlled select with no name attribute; non-default kind urgent_care saved. Hidden when lockKind (dental page), separate it. Option labels are English literals from lib/health/visits.ts."
+  },
+  {
+   "id": "CONTROL-D7E562DB666B",
+   "status": "covered",
+   "it": "CONTROL-D7E562DB666B the Family member picker lists the household and saves the member picked",
+   "note": "Field located by label; controlled, no name attribute; non-default member saved."
+  },
+  {
+   "id": "CONTROL-C99FD5C8F10B",
+   "status": "covered",
+   "it": "CONTROL-C99FD5C8F10B the Title field is required and what is typed is the saved title",
+   "note": "Title input located by label; required; controlled, no name attribute."
+  },
+  {
+   "id": "CONTROL-6BAA7374A89B",
+   "status": "covered",
+   "it": "CONTROL-6BAA7374A89B the Date field is a date input and the day picked is the saved visit date",
+   "note": "Date input located by label; non-default day saved as visit_date."
+  },
+  {
+   "id": "CONTROL-F2360A8BDF0C",
+   "status": "covered",
+   "it": "CONTROL-F2360A8BDF0C the Follow-up date field is a date input and the day picked is the saved follow-up",
+   "note": "Follow-up date input located by label; saved as follow_up_date."
+  },
+  {
+   "id": "CONTROL-E8F493D32846",
+   "status": "covered",
+   "it": "CONTROL-E8F493D32846 the Provider field saves the provider typed, trimmed",
+   "note": "Provider input located by label; saved trimmed."
+  },
+  {
+   "id": "CONTROL-2894C54F92E5",
+   "status": "covered",
+   "it": "CONTROL-2894C54F92E5 the Location field saves the place typed, trimmed",
+   "note": "Location input located by label; saved trimmed."
+  },
+  {
+   "id": "CONTROL-042006D29614",
+   "status": "covered",
+   "it": "CONTROL-042006D29614 the Reason field saves the reason typed, trimmed",
+   "note": "Reason input located by label; saved trimmed."
+  },
+  {
+   "id": "CONTROL-3E2C50D4BEE3",
+   "status": "covered",
+   "it": "CONTROL-3E2C50D4BEE3 the Outcome / notes box saves the notes typed, trimmed",
+   "note": "Outcome textarea located by label; saved trimmed."
+  },
+  {
+   "id": "CONTROL-B1E7DE54945C",
+   "status": "covered",
+   "it": "CONTROL-B1E7DE54945C the Cost field takes a non-negative amount to the cent and saves it in cents",
+   "note": "Cost input located by label; type/min/step asserted; 19.99 saved as 1999 cents."
+  },
+  {
+   "id": "CONTROL-F6B901E56013",
+   "status": "covered",
+   "it": "CONTROL-F6B901E56013 Cancel closes the dialog without saving what was typed",
+   "note": "Cancel located in the form, type=button; closes without writing."
+  },
+  {
+   "id": "CONTROL-64E2B2C81C6F",
+   "status": "covered",
+   "it": "CONTROL-64E2B2C81C6F the submit button is the form's submit, shows it is saving, and a second submit while it saves adds nothing",
+   "note": "Located as the form button with type=submit; disabled + loading while saving; a second submit while pending inserts nothing. Its label (\"Save\" / \"Add visit\") is a hard-coded English literal, see defects."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "After adding, editing or deleting a visit the list does not change until the page is reloaded.",
+   "evidence": "save() and remove() in components/modules/health-visits-module.tsx never call the query's refresh(); health_visits is absent from REALTIME_TABLES in lib/realtime/published-tables.ts, so no realtime event re-reads it. The toast says 'Visit added/updated/deleted' while the list still shows the old rows."
+  },
+  {
+   "summary": "The \"Upcoming follow-ups\" banner picks its rows by the DEVICE day while the day count beside each is by the FAMILY day.",
+   "evidence": "upcomingFollowUps(scoped, 90) is called without the today argument (defaults to new Date()), next to daysUntilFollowUp(v, familyToday). A follow-up 90 family-days out is dropped on a device that is a day behind the family zone."
+  },
+  {
+   "summary": "Hard-coded English in the module (not fixed: pure i18n).",
+   "evidence": "Submit button {form.id ? 'Save' : 'Add visit'}; follow-up phrases `${-d}d overdue` / 'today' / `in ${d}d`; 'Follow-up ' before the date on a card; default title 'Visits & History'; kind labels in lib/health/visits.ts VISIT_KINDS; 'Cost ($)' label assumes dollars."
+  },
+  {
+   "summary": "Minor a11y: the edit and delete buttons are named just \"Edit\" / \"Delete\" on every row, and the delete question (native window.confirm) does not name the visit.",
+   "evidence": "aria-label={t('a11y.edit')} / t('a11y.delete'); confirm(t('healthVisitsModule.deleteThisVisitRecord'))."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "After adding, editing or deleting a visit the list now re-reads before the toast, so the change is on screen without a reload.",
+   "commit": "322dcdf0f"
+  },
+  {
+   "summary": "The \"Upcoming follow-ups\" window is now counted from the family day, the same day as the count shown beside each follow-up.",
+   "commit": "322dcdf0f"
+  }
+ ]
+}

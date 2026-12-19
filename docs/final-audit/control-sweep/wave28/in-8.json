@@ -1,0 +1,10 @@
+{
+ "file": "mobile/src/components/Button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-116C78EC6138",
+   "desc": "Pressable at line 20",
+   "then": "  const isDisabled = disabled || loading;\n  return (\n    <Pressable\n      accessibilityRole=\"button\"\n      accessibilityState={{ disabled: !!isDisabled, busy: loading }}\n      disabled={isDisabled}"
+  }
+ ]
+}

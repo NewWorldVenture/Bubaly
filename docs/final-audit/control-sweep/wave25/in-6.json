@@ -1,0 +1,15 @@
+{
+ "file": "components/ui/toast.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C1753A0DCC1B",
+   "desc": "button at line 102",
+   "then": "              <span className=\"flex-1\">{t.message}</span>\n              {t.action && (\n                <button\n                  onClick={() => { t.action!.onClick(); setToasts((arr) => arr.filter((x) => x.id !== t.id)); }}\n                  className=\"shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold text-brand-text hover:bg-brand/10\"\n                >"
+  },
+  {
+   "id": "CONTROL-09234B201C13",
+   "desc": "button at line 109",
+   "then": "                </button>\n              )}\n              <button\n                onClick={() => setToasts((arr) => arr.filter((x) => x.id !== t.id))}\n                className=\"text-muted hover:text-fg\"\n                aria-label={tr('toast.dismiss')}"
+  }
+ ]
+}

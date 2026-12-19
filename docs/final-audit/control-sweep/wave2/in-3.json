@@ -1,0 +1,260 @@
+{
+ "file": "components/modules/chores-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-A9CEAD58FE0A",
+   "desc": "ErrorState at line 212",
+   "then": "\n  if (loading) return <SkeletonList count={6} />;\n  if (error) return <ErrorState message={typeof error === 'string' ? error : 'Failed to load chores'} onRetry={refresh} />;\n\n  const TABS: { key: Tab; label: string; count?: number }[] = [\n    { key: 'mine', label: 'My Chores' },"
+  },
+  {
+   "id": "CONTROL-A7A56DE174A2",
+   "desc": "div at line 223",
+   "then": "\n  return (\n    <div className=\"module-with-sidebar\" onClick={() => menuFor && setMenuFor(null)}>\n      <div className=\"module-main\">\n        <div className=\"module-page\">\n          <PageHeader"
+  },
+  {
+   "id": "CONTROL-2A2958FC1DE1",
+   "desc": "Button at line 231",
+   "then": "            action={manager ? (\n              <>\n                <Button onClick={() => { setPrefill(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {tr('chores.addChore')}</Button>\n                <Button variant=\"outline\" onClick={() => setTemplatesOpen(true)}><LayoutTemplate className=\"h-4 w-4\" /> {tr('chores.choreTemplates')}</Button>\n                <Link href=\"/dashboard/workload\"\n                  className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated\">"
+  },
+  {
+   "id": "CONTROL-D356524D08E9",
+   "desc": "Button at line 232",
+   "then": "              <>\n                <Button onClick={() => { setPrefill(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {tr('chores.addChore')}</Button>\n                <Button variant=\"outline\" onClick={() => setTemplatesOpen(true)}><LayoutTemplate className=\"h-4 w-4\" /> {tr('chores.choreTemplates')}</Button>\n                <Link href=\"/dashboard/workload\"\n                  className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated\">\n                  <Scale className=\"h-4 w-4\" /> {tr('chores.workloadBalance')}"
+  },
+  {
+   "id": "CONTROL-DFEC28F14AF5",
+   "desc": "Link at line 233",
+   "then": "                <Button onClick={() => { setPrefill(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {tr('chores.addChore')}</Button>\n                <Button variant=\"outline\" onClick={() => setTemplatesOpen(true)}><LayoutTemplate className=\"h-4 w-4\" /> {tr('chores.choreTemplates')}</Button>\n                <Link href=\"/dashboard/workload\"\n                  className=\"inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated\">\n                  <Scale className=\"h-4 w-4\" /> {tr('chores.workloadBalance')}\n                </Link>"
+  },
+  {
+   "id": "CONTROL-373079EFB1D0",
+   "desc": "button at line 244",
+   "then": "          <div className=\"tab-bar border-b border-border pb-px\">\n            {TABS.map((t) => (\n              <button key={t.key} onClick={() => setTab(t.key)}\n                className={cn('relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition',\n                  tab === t.key ? 'text-fg' : 'text-muted hover:text-fg')}>\n                {t.label}"
+  },
+  {
+   "id": "CONTROL-B2D3C82E3628",
+   "desc": "button at line 260",
+   "then": "          {(tab === 'mine' || tab === 'all' || tab === 'completed') && (\n            <div className=\"flex flex-wrap items-center gap-2\">\n              <button onClick={() => setChildFilter(null)}\n                className={cn('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition',\n                  childFilter === null ? 'border-brand bg-brand/10 text-fg' : 'border-border bg-surface/40 text-muted hover:text-fg')}>\n                <span className=\"flex h-7 w-7 items-center justify-center rounded-lg bg-elevated\"><Users className=\"h-3.5 w-3.5\" /></span>"
+  },
+  {
+   "id": "CONTROL-F69A9CB8F8EE",
+   "desc": "button at line 267",
+   "then": "              </button>\n              {memberChips.shown.map((m) => (\n                <button key={m.id} onClick={() => setChildFilter(m.id)}\n                  className={cn('flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition',\n                    childFilter === m.id ? 'border-brand bg-brand/10' : 'border-border bg-surface/40 hover:bg-elevated/40')}>\n                  <Avatar name={m.display_name} color={m.color} size={28} />"
+  },
+  {
+   "id": "CONTROL-76F452130AC9",
+   "desc": "ShowMoreChip at line 277",
+   "then": "                </button>\n              ))}\n              <ShowMoreChip overflow={memberChips.overflow} expanded={memberChips.expanded} onToggle={memberChips.toggle} />\n              {manager && (\n                <button onClick={() => router.push('/dashboard/settings#members')}\n                  className=\"flex items-center gap-2 rounded-xl border border-dashed border-border px-3 py-2 text-sm text-muted transition hover:text-fg hover:border-brand/50\">"
+  },
+  {
+   "id": "CONTROL-1690F646FE83",
+   "desc": "button at line 279",
+   "then": "              <ShowMoreChip overflow={memberChips.overflow} expanded={memberChips.expanded} onToggle={memberChips.toggle} />\n              {manager && (\n                <button onClick={() => router.push('/dashboard/settings#members')}\n                  className=\"flex items-center gap-2 rounded-xl border border-dashed border-border px-3 py-2 text-sm text-muted transition hover:text-fg hover:border-brand/50\">\n                  <span className=\"flex h-7 w-7 items-center justify-center rounded-lg bg-elevated\"><Plus className=\"h-4 w-4\" /></span>\n                  {tr('chores.addChild')}"
+  },
+  {
+   "id": "CONTROL-614575982C97",
+   "desc": "Button at line 299",
+   "then": "                <EmptyState icon={CheckCircle2} title={tr('chores.allCaughtUp')}\n                  description={tab === 'mine' ? 'You have no chores assigned right now.' : 'No active chores. Add one to get started.'}\n                  action={manager ? <Button onClick={() => { setPrefill(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {tr('chores.addChore')}</Button> : undefined} />\n              )}\n              <CompletedStrip rows={completedScoped} memberById={memberById} onViewAll={() => setTab('completed')} />\n            </div>"
+  },
+  {
+   "id": "CONTROL-BD9A2FA57393",
+   "desc": "CompletedStrip at line 301",
+   "then": "                  action={manager ? <Button onClick={() => { setPrefill(null); setAddOpen(true); }}><Plus className=\"h-4 w-4\" /> {tr('chores.addChore')}</Button> : undefined} />\n              )}\n              <CompletedStrip rows={completedScoped} memberById={memberById} onViewAll={() => setTab('completed')} />\n            </div>\n          )}\n"
+  },
+  {
+   "id": "CONTROL-E1A70C2845CD",
+   "desc": "Button at line 325",
+   "then": "                    {manager && (\n                      <div className=\"flex gap-2\">\n                        <Button size=\"sm\" variant=\"outline\" onClick={() => setStatus(a, 'rejected')} disabled={busy === a.id}>{tr('chores.redo')}</Button>\n                        <Button size=\"sm\" onClick={() => approve(a)} loading={busy === a.id}>{tr('chores.approve')}</Button>\n                      </div>\n                    )}"
+  },
+  {
+   "id": "CONTROL-7C34AEC6B435",
+   "desc": "Button at line 326",
+   "then": "                      <div className=\"flex gap-2\">\n                        <Button size=\"sm\" variant=\"outline\" onClick={() => setStatus(a, 'rejected')} disabled={busy === a.id}>{tr('chores.redo')}</Button>\n                        <Button size=\"sm\" onClick={() => approve(a)} loading={busy === a.id}>{tr('chores.approve')}</Button>\n                      </div>\n                    )}\n                  </div>"
+  },
+  {
+   "id": "CONTROL-7AAB0CA1F0DA",
+   "desc": "Button at line 340",
+   "then": "                <div className=\"col-span-full\"><EmptyState icon={Gift} title={tr('chores.noRewardsYet')}\n                  description={tr('choresModule.setUpRewardsYourFamily')}\n                  action={<Button variant=\"outline\" onClick={() => router.push('/dashboard/rewards')}>{tr('chores.manageRewards')}</Button>} /></div>\n              ) : (rewards ?? []).map((r) => {\n                const selfPts = selfMemberId ? pointsMap.get(selfMemberId) ?? 0 : 0;\n                const affordable = selfPts >= r.cost_points;"
+  },
+  {
+   "id": "CONTROL-CD4BCBA1F923",
+   "desc": "Button at line 352",
+   "then": "                    <div className=\"mt-2 text-sm font-semibold\">{r.title}</div>\n                    {r.description && <div className=\"text-xs text-muted line-clamp-2\">{r.description}</div>}\n                    <Button size=\"sm\" className=\"mt-3\" disabled={r.redeemed_at != null || (!manager && !affordable) || busy === r.id}\n                      loading={busy === r.id} onClick={() => redeem(r)}>\n                      {r.redeemed_at ? 'Redeemed' : affordable || manager ? 'Redeem' : `Need ${r.cost_points - selfPts} more`}\n                    </Button>"
+  },
+  {
+   "id": "CONTROL-94D49A1B7139",
+   "desc": "select at line 371",
+   "then": "            <p className=\"text-sm font-semibold\">{tr('chores.familyChorePoints')}</p>\n            <div className=\"relative\">\n              <select value={pointsWindow} onChange={(e) => setPointsWindow(e.target.value as typeof pointsWindow)}\n                className=\"appearance-none rounded-lg border border-border bg-surface/60 py-1 pl-2 pr-6 text-[11px] text-muted focus-ring\">\n                <option value=\"week\">{tr('chores.thisWeek')}</option>\n                <option value=\"month\">{tr('chores.thisMonth')}</option>"
+  },
+  {
+   "id": "CONTROL-75BFC2864801",
+   "desc": "button at line 387",
+   "then": "            <Trophy className=\"h-14 w-14 text-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]\" />\n          </div>\n          <button onClick={() => setTab('completed')} className=\"mt-3 text-xs font-medium text-brand-text hover:underline\">{tr('chores.viewLeaderboard')}</button>\n        </div>\n\n        {/* Top Earners */}"
+  },
+  {
+   "id": "CONTROL-433A3F1D9893",
+   "desc": "button at line 404",
+   "then": "            {earners.length === 0 && <p className=\"text-xs text-muted\">{tr('chores.noPointsEarnedYet')}</p>}\n          </div>\n          <button onClick={() => setTab('completed')} className=\"mt-3 flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\">\n            <ChevronRight className=\"h-3 w-3\" /> {tr('chores.viewFullLeaderboard')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-DAE888E7A763",
+   "desc": "button at line 423",
+   "then": "          </div>\n          {streaks.length > 0 && (\n            <button onClick={() => setTab('completed')} className=\"mt-3 flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\">\n              <ChevronRight className=\"h-3 w-3\" /> {tr('chores.viewAllStreaks')}\n            </button>\n          )}"
+  },
+  {
+   "id": "CONTROL-863E3065FAE2",
+   "desc": "button at line 433",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <p className=\"text-sm font-semibold\">{tr('chores.rewardsProgress')}</p>\n            <button onClick={() => router.push('/dashboard/rewards')} className=\"text-xs font-medium text-brand-text hover:underline\">{tr('chores.manageRewards')}</button>\n          </div>\n          {progress ? (\n            <>"
+  },
+  {
+   "id": "CONTROL-9D5BBFBE0531",
+   "desc": "button at line 451",
+   "then": "            </>\n          ) : (\n            <button onClick={() => router.push('/dashboard/rewards')} className=\"text-xs text-muted hover:text-fg\">\n              {tr('chores.addARewardToGiveChores')}\n            </button>\n          )}"
+  },
+  {
+   "id": "CONTROL-099F166BD387",
+   "desc": "button at line 474",
+   "then": "                  </div>\n                  {manager && (\n                    <button onClick={() => approve(a)} disabled={busy === a.id}\n                      className=\"shrink-0 rounded-lg border border-border px-2.5 py-1 text-[11px] font-medium hover:bg-elevated disabled:opacity-50\">{tr('chores.review')}</button>\n                  )}\n                </div>"
+  },
+  {
+   "id": "CONTROL-5BA555080737",
+   "desc": "button at line 483",
+   "then": "          </div>\n          {pendingApprovals.length > 0 && (\n            <button onClick={() => setTab('approvals')} className=\"mt-3 flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\">\n              <ChevronRight className=\"h-3 w-3\" /> {tr('chores.viewAllApprovals')}\n            </button>\n          )}"
+  },
+  {
+   "id": "CONTROL-D06CEB6E3499",
+   "desc": "NewChoreModal at line 491",
+   "then": "\n      {addOpen && manager && (\n        <NewChoreModal familyId={familyId} userId={userId} members={members} prefill={prefill}\n          onClose={() => setAddOpen(false)} onSaved={() => { setAddOpen(false); void refresh(); }} />\n      )}\n      {templatesOpen && ("
+  },
+  {
+   "id": "CONTROL-E0A124771658",
+   "desc": "TemplatesModal at line 495",
+   "then": "      )}\n      {templatesOpen && (\n        <TemplatesModal onClose={() => setTemplatesOpen(false)}\n          onPick={(t) => { setTemplatesOpen(false); setPrefill(t); setAddOpen(true); }} />\n      )}\n    </div>"
+  },
+  {
+   "id": "CONTROL-8F73B85351E1",
+   "desc": "button at line 578",
+   "then": "      {/* Status */}\n      <div>\n        <button\n          onClick={() => nextStatus && !done ? onStatus(a, nextStatus) : undefined}\n          disabled={!!busy || done || !nextStatus}\n          className={cn('inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition',"
+  },
+  {
+   "id": "CONTROL-187685F7094D",
+   "desc": "button at line 589",
+   "then": "      <div className=\"flex justify-end lg:justify-center\">\n        <div className=\"relative\">\n          <button onClick={(e) => { e.stopPropagation(); setMenuFor(menuFor === a.id ? null : a.id); }}\n            className=\"rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-fg\" aria-label={tr('chores.choreActions')}>\n            <MoreVertical className=\"h-4 w-4\" />\n          </button>"
+  },
+  {
+   "id": "CONTROL-655D070F2756",
+   "desc": "div at line 594",
+   "then": "          </button>\n          {menuFor === a.id && (\n            <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated shadow-lg\" onClick={(e) => e.stopPropagation()}>\n              {a.status === 'todo' && <MenuItem onClick={() => onStatus(a, 'in_progress')}><Clock className=\"h-3.5 w-3.5\" /> {tr('chores.startInProgress')}</MenuItem>}\n              {!done && a.status !== 'submitted' && <MenuItem onClick={() => onStatus(a, 'submitted')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('chores.submitForApproval')}</MenuItem>}\n              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}"
+  },
+  {
+   "id": "CONTROL-F7C684C377B0",
+   "desc": "MenuItem at line 595",
+   "then": "          {menuFor === a.id && (\n            <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated shadow-lg\" onClick={(e) => e.stopPropagation()}>\n              {a.status === 'todo' && <MenuItem onClick={() => onStatus(a, 'in_progress')}><Clock className=\"h-3.5 w-3.5\" /> {tr('chores.startInProgress')}</MenuItem>}\n              {!done && a.status !== 'submitted' && <MenuItem onClick={() => onStatus(a, 'submitted')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('chores.submitForApproval')}</MenuItem>}\n              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}\n              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}"
+  },
+  {
+   "id": "CONTROL-A6BF4A45FCFA",
+   "desc": "MenuItem at line 596",
+   "then": "            <div className=\"absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-border bg-elevated shadow-lg\" onClick={(e) => e.stopPropagation()}>\n              {a.status === 'todo' && <MenuItem onClick={() => onStatus(a, 'in_progress')}><Clock className=\"h-3.5 w-3.5\" /> {tr('chores.startInProgress')}</MenuItem>}\n              {!done && a.status !== 'submitted' && <MenuItem onClick={() => onStatus(a, 'submitted')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('chores.submitForApproval')}</MenuItem>}\n              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}\n              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}\n              {canPay && <MenuItem onClick={() => onPay(a)}><Sparkles className=\"h-3.5 w-3.5 text-amber-400\" /> {paying === a.id ? 'Paying\u2026' : `Pay ${formatCents(a.chore!.cash_cents!)}`}</MenuItem>}"
+  },
+  {
+   "id": "CONTROL-B0A1C0A74453",
+   "desc": "MenuItem at line 597",
+   "then": "              {a.status === 'todo' && <MenuItem onClick={() => onStatus(a, 'in_progress')}><Clock className=\"h-3.5 w-3.5\" /> {tr('chores.startInProgress')}</MenuItem>}\n              {!done && a.status !== 'submitted' && <MenuItem onClick={() => onStatus(a, 'submitted')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('chores.submitForApproval')}</MenuItem>}\n              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}\n              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}\n              {canPay && <MenuItem onClick={() => onPay(a)}><Sparkles className=\"h-3.5 w-3.5 text-amber-400\" /> {paying === a.id ? 'Paying\u2026' : `Pay ${formatCents(a.chore!.cash_cents!)}`}</MenuItem>}\n              {manager && <MenuItem danger onClick={() => onDelete(a)}><Trash2 className=\"h-3.5 w-3.5\" /> {tr('chores.delete')}</MenuItem>}"
+  },
+  {
+   "id": "CONTROL-6133549B53CD",
+   "desc": "MenuItem at line 598",
+   "then": "              {!done && a.status !== 'submitted' && <MenuItem onClick={() => onStatus(a, 'submitted')}><CheckCircle2 className=\"h-3.5 w-3.5\" /> {tr('chores.submitForApproval')}</MenuItem>}\n              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}\n              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}\n              {canPay && <MenuItem onClick={() => onPay(a)}><Sparkles className=\"h-3.5 w-3.5 text-amber-400\" /> {paying === a.id ? 'Paying\u2026' : `Pay ${formatCents(a.chore!.cash_cents!)}`}</MenuItem>}\n              {manager && <MenuItem danger onClick={() => onDelete(a)}><Trash2 className=\"h-3.5 w-3.5\" /> {tr('chores.delete')}</MenuItem>}\n            </div>"
+  },
+  {
+   "id": "CONTROL-5BF0FE55BA4E",
+   "desc": "MenuItem at line 599",
+   "then": "              {manager && a.status === 'submitted' && <MenuItem onClick={() => onApprove(a)}><CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-400\" /> {tr('chores.approve')}</MenuItem>}\n              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}\n              {canPay && <MenuItem onClick={() => onPay(a)}><Sparkles className=\"h-3.5 w-3.5 text-amber-400\" /> {paying === a.id ? 'Paying\u2026' : `Pay ${formatCents(a.chore!.cash_cents!)}`}</MenuItem>}\n              {manager && <MenuItem danger onClick={() => onDelete(a)}><Trash2 className=\"h-3.5 w-3.5\" /> {tr('chores.delete')}</MenuItem>}\n            </div>\n          )}"
+  },
+  {
+   "id": "CONTROL-5A3F2E48BEBF",
+   "desc": "MenuItem at line 600",
+   "then": "              {done && a.status !== 'todo' && <MenuItem onClick={() => onStatus(a, 'todo')}><Circle className=\"h-3.5 w-3.5\" /> {tr('chores.reopen')}</MenuItem>}\n              {canPay && <MenuItem onClick={() => onPay(a)}><Sparkles className=\"h-3.5 w-3.5 text-amber-400\" /> {paying === a.id ? 'Paying\u2026' : `Pay ${formatCents(a.chore!.cash_cents!)}`}</MenuItem>}\n              {manager && <MenuItem danger onClick={() => onDelete(a)}><Trash2 className=\"h-3.5 w-3.5\" /> {tr('chores.delete')}</MenuItem>}\n            </div>\n          )}\n        </div>"
+  },
+  {
+   "id": "CONTROL-14CD9322A16B",
+   "desc": "button at line 611",
+   "then": "function MenuItem({ children, onClick, danger }: { children: React.ReactNode; onClick: () => void; danger?: boolean }) {\n  return (\n    <button onClick={onClick}\n      className={cn('flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition hover:bg-surface',\n        danger ? 'text-rose-400' : 'text-fg')}>\n      {children}"
+  },
+  {
+   "id": "CONTROL-DB5222B8A80B",
+   "desc": "button at line 630",
+   "then": "          <span className=\"rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-400\">{rows.length}</span>\n        </div>\n        <button onClick={onViewAll} className=\"flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\">{tr('chores.viewAll')} <ChevronRight className=\"h-3 w-3\" /></button>\n      </div>\n      <div className=\"grid gap-2 sm:grid-cols-2\">\n        {rows.slice(0, 6).map((a) => <CompletedCard key={a.id} a={a} member={memberById.get(a.member_id)} />)}"
+  },
+  {
+   "id": "CONTROL-43C02E5F02A8",
+   "desc": "Modal at line 684",
+   "then": "  const tr = useTranslations();\n  return (\n    <Modal open title={tr('chores.choreTemplates')} onClose={onClose}>\n      <p className=\"mb-3 text-sm text-muted\">{tr('chores.pickAStartingPointYouCan')}</p>\n      <div className=\"grid max-h-[60vh] gap-2 overflow-y-auto sm:grid-cols-2\">\n        {CHORE_TEMPLATES.map((t) => ("
+  },
+  {
+   "id": "CONTROL-F49D70916EC0",
+   "desc": "button at line 688",
+   "then": "      <div className=\"grid max-h-[60vh] gap-2 overflow-y-auto sm:grid-cols-2\">\n        {CHORE_TEMPLATES.map((t) => (\n          <button key={t.title} onClick={() => onPick({ title: t.title, description: t.description, points: t.points, recurrence: t.recurrence, icon: t.icon })}\n            className=\"flex items-center gap-3 rounded-xl border border-border bg-surface/40 p-3 text-left transition hover:border-brand/50 hover:bg-elevated/40\">\n            <span className=\"text-2xl\">{t.icon}</span>\n            <span className=\"min-w-0\">"
+  },
+  {
+   "id": "CONTROL-CF90CB8FB008",
+   "desc": "Modal at line 755",
+   "then": "\n  return (\n    <Modal open title={tr('chores.addChore')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <input type=\"hidden\" name=\"icon\" defaultValue={prefill?.icon ?? ''} />\n        <Field label={tr('chores.title')} required>"
+  },
+  {
+   "id": "CONTROL-3DA2D9DDF28F",
+   "desc": "form at line 756",
+   "then": "  return (\n    <Modal open title={tr('chores.addChore')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <input type=\"hidden\" name=\"icon\" defaultValue={prefill?.icon ?? ''} />\n        <Field label={tr('chores.title')} required>\n          {(id) => <Input id={id} name=\"title\" autoFocus placeholder={tr('chores.makeTheBed')} defaultValue={prefill?.title ?? ''} />}"
+  },
+  {
+   "id": "CONTROL-D4393D3BA6C4",
+   "desc": "input at line 757",
+   "then": "    <Modal open title={tr('chores.addChore')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <input type=\"hidden\" name=\"icon\" defaultValue={prefill?.icon ?? ''} />\n        <Field label={tr('chores.title')} required>\n          {(id) => <Input id={id} name=\"title\" autoFocus placeholder={tr('chores.makeTheBed')} defaultValue={prefill?.title ?? ''} />}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-CE5B6BECEE42",
+   "desc": "Input at line 759",
+   "then": "        <input type=\"hidden\" name=\"icon\" defaultValue={prefill?.icon ?? ''} />\n        <Field label={tr('chores.title')} required>\n          {(id) => <Input id={id} name=\"title\" autoFocus placeholder={tr('chores.makeTheBed')} defaultValue={prefill?.title ?? ''} />}\n        </Field>\n        <Field label={tr('chores.description')}>\n          {(id) => <Textarea id={id} name=\"description\" rows={2} placeholder={tr('chores.whatNeedsToBeDone')} defaultValue={prefill?.description ?? ''} />}"
+  },
+  {
+   "id": "CONTROL-81004D39D779",
+   "desc": "Textarea at line 762",
+   "then": "        </Field>\n        <Field label={tr('chores.description')}>\n          {(id) => <Textarea id={id} name=\"description\" rows={2} placeholder={tr('chores.whatNeedsToBeDone')} defaultValue={prefill?.description ?? ''} />}\n        </Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('chores.assignTo')} required>"
+  },
+  {
+   "id": "CONTROL-0B338E5D7039",
+   "desc": "Select at line 766",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('chores.assignTo')} required>\n            {(id) => <Select id={id} name=\"member_id\"><option value=\"\">{tr('chores.pickMember')}</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}\n          </Field>\n          <Field label={tr('chores.priority')}>\n            {(id) => <Select id={id} name=\"priority\" defaultValue={prefill?.priority ?? 'medium'}><option value=\"low\">Low</option><option value=\"medium\">{tr('chores.medium')}</option><option value=\"high\">{tr('chores.high')}</option></Select>}"
+  },
+  {
+   "id": "CONTROL-6DB233A6FD3E",
+   "desc": "Select at line 769",
+   "then": "          </Field>\n          <Field label={tr('chores.priority')}>\n            {(id) => <Select id={id} name=\"priority\" defaultValue={prefill?.priority ?? 'medium'}><option value=\"low\">Low</option><option value=\"medium\">{tr('chores.medium')}</option><option value=\"high\">{tr('chores.high')}</option></Select>}\n          </Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C20AFD2B846E",
+   "desc": "Input at line 773",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('chores.rewardPoints')}>{(id) => <Input id={id} name=\"points\" type=\"number\" defaultValue={String(prefill?.points ?? 10)} min=\"0\" max=\"1000\" />}</Field>\n          <Field label={tr('chores.dueDate')}>{(id) => <Input id={id} name=\"due_at\" type=\"date\" />}</Field>\n        </div>\n        <Field label={tr('chores.repeat')}>"
+  },
+  {
+   "id": "CONTROL-0B158B2E21A6",
+   "desc": "Input at line 774",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('chores.rewardPoints')}>{(id) => <Input id={id} name=\"points\" type=\"number\" defaultValue={String(prefill?.points ?? 10)} min=\"0\" max=\"1000\" />}</Field>\n          <Field label={tr('chores.dueDate')}>{(id) => <Input id={id} name=\"due_at\" type=\"date\" />}</Field>\n        </div>\n        <Field label={tr('chores.repeat')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-3768D0F05F14",
+   "desc": "Select at line 778",
+   "then": "        <Field label={tr('chores.repeat')}>\n          {(id) => (\n            <Select id={id} name=\"recurrence\" defaultValue={prefill?.recurrence ?? 'none'}>\n              <option value=\"none\">{tr('chores.noRepeat')}</option>\n              <option value=\"daily\">{tr('chores.everyDay')}</option>\n              <option value=\"weekly\">{tr('chores.everyWeek')}</option>"
+  },
+  {
+   "id": "CONTROL-CF7649F18211",
+   "desc": "Button at line 788",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('chores.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{loading ? 'Saving\u2026' : 'Add Chore'}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-32E74456D820",
+   "desc": "Button at line 789",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('chores.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{loading ? 'Saving\u2026' : 'Add Chore'}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

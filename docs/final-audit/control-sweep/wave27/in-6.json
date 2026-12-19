@@ -1,0 +1,15 @@
+{
+ "file": "components/marketplace/marketplace-nav.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C24F3F77AC31",
+   "desc": "Link at line 81",
+   "then": "        const active = isActive(it);\n        return (\n          <Link\n            key={it.label}\n            href={it.href}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-00E65114B76D",
+   "desc": "Link at line 108",
+   "then": "      </div>\n      <div className=\"space-y-3 border-t border-border/60 px-3 py-3\">\n        <Link\n          href={`${BASE}/browse?post=1`}\n          className=\"inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90\"\n        >"
+  }
+ ]
+}

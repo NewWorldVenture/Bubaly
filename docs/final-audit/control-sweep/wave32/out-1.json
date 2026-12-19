@@ -1,0 +1,16 @@
+{
+ "file": "components/auth/mfa-error-copy.tsx",
+ "test": "tests/the-two-step-error-notice-words-each-supabase-refusal-and-offers-a-try-again.test.ts",
+ "tests_passed": 17,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CC405615E25A",
+   "status": "covered",
+   "it": "CONTROL-CC405615E25A the Try again button is the notice's one control, is named by its own words, and each press runs the caller's retry once",
+   "note": "Still at line 44 of the current file (only the detail line's opacity class changed since 2026-09-12). The real MfaErrorNotice is rendered for a real classifyMfaError result; the test locates the one button inside the role=alert notice, asserts its name is its visible text 'Try again' (no aria-label), type === 'button', not disabled, and that each click calls the caller's onRetry exactly once. Two further its in the same file mount the notice inside the real StepUpForm: a press re-reads the factors (listFactors called again), the notice and its button are gone while Supabase answers (so it cannot be pressed twice), the code boxes appear on success, and a second refusal replaces the first with a working Try again. Other its pin the sentence for each of the ten refusal kinds, the 'Supabase said:' quote for all but a wrong code, the no-button case when no onRetry is passed, and that the sentence, quote and button name come from the reader's own catalogue in de-DE, es-ES, fr-FR, it-IT, nl-NL and pt-PT. Mutation-checked with five temporary edits of the component, each reverted with git checkout (removed onClick, type=submit, hard-coded English label, wrong key, quote shown for a wrong code): each made a test fail. The RefreshCw icon in the button is decorative. Observation outside this component, not recorded as a defect: step-up-form.tsx and security-panel.tsx pass their own English `new Error('empty response')` when Supabase answers with neither data nor error, which this notice would then show as 'Supabase said: empty response'."
+  }
+ ],
+ "defects": [],
+ "fixed": []
+}

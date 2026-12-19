@@ -1,0 +1,130 @@
+{
+ "file": "components/modules/devices-module.tsx",
+ "test": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+ "tests_passed": 22,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2BF3165DD126",
+   "status": "covered",
+   "it": "CONTROL-2BF3165DD126 a failed read shows the error with a retry that re-reads the devices",
+   "note": "Read error shows the translated message; the retry re-reads smart_devices and the list comes back."
+  },
+  {
+   "id": "CONTROL-4CE60929B76C",
+   "status": "covered",
+   "it": "CONTROL-4CE60929B76C Add device opens an empty dialog with the defaults",
+   "note": "Opens the Add device dialog with blank fields and light/manual/unknown defaults; writes nothing."
+  },
+  {
+   "id": "CONTROL-57734C98BD7F",
+   "status": "covered",
+   "it": "CONTROL-57734C98BD7F the status button steps a device online → offline → unknown → online and the row and counts follow",
+   "note": "Found by its title on the named row; each step is asserted in the database, on the row colour and in the counts. A second it covers a failed and a zero-row update. Minor a11y: named only \"Cycle status\" (title), current status shown by icon and colour alone."
+  },
+  {
+   "id": "CONTROL-CDE6CDDA3E71",
+   "status": "covered",
+   "it": "CONTROL-CDE6CDDA3E71 the pencil opens the edit dialog filled with that device",
+   "note": "Two devices, two pencils; each opens its own device with every field prefilled."
+  },
+  {
+   "id": "CONTROL-FB98A1E69B4D",
+   "status": "covered",
+   "it": "CONTROL-FB98A1E69B4D the bin asks, then deletes that device only and takes it off the list",
+   "note": "Asks through window.confirm with translated text; declined writes nothing; accepted deletes that row only, list and count follow. A second it covers failed and refused deletes."
+  },
+  {
+   "id": "CONTROL-F736ABDAC79B",
+   "status": "covered",
+   "it": "CONTROL-F736ABDAC79B the dialog’s own close dismisses it and saves nothing",
+   "note": "The Modal onClose is invoked and the dialog is gone; reopening starts blank."
+  },
+  {
+   "id": "CONTROL-154EE0B973D0",
+   "status": "defect",
+   "it": "CONTROL-154EE0B973D0 submitting the form adds the device to this family, closes the dialog and shows it on the list",
+   "note": "Insert with family_id and created_by, every field trimmed, list updated; failures covered in a second it. DEFECT: submitting with a blank name did nothing and said nothing (fixed in the second commit)."
+  },
+  {
+   "id": "CONTROL-6DEB6D6571AC",
+   "status": "covered",
+   "it": "CONTROL-6DEB6D6571AC the Name field renames the device",
+   "note": "Located by its label (the field is controlled and has no name attribute); typed value saved and shown."
+  },
+  {
+   "id": "CONTROL-5B4A791FA390",
+   "status": "covered",
+   "it": "CONTROL-5B4A791FA390 the Type select offers every device type and saves the one picked",
+   "note": "All 11 options; thermostat saved and shown on the row. Option text is the raw English enum value (recorded)."
+  },
+  {
+   "id": "CONTROL-A199FCEB6583",
+   "status": "covered",
+   "it": "CONTROL-A199FCEB6583 the Room field moves the device to another room, and cleared leaves it unassigned",
+   "note": "Room heading follows; blank saves null and the device moves to Unassigned."
+  },
+  {
+   "id": "CONTROL-BC0C49B2E52C",
+   "status": "covered",
+   "it": "CONTROL-BC0C49B2E52C the Brand field saves the brand shown on the row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2FD6B28C99DD",
+   "status": "covered",
+   "it": "CONTROL-2FD6B28C99DD the Integration select offers every ecosystem by its name and saves the one picked",
+   "note": "7 options with their labels; smartthings saved and shown."
+  },
+  {
+   "id": "CONTROL-8FC44B67927B",
+   "status": "covered",
+   "it": "CONTROL-8FC44B67927B the Status select offers the three statuses and saves the one picked",
+   "note": "offline saved; row colour and counts follow."
+  },
+  {
+   "id": "CONTROL-290EC8A666F2",
+   "status": "covered",
+   "it": "CONTROL-290EC8A666F2 the Last state field saves the state shown on the row",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A2E399C57ED3",
+   "status": "covered",
+   "it": "CONTROL-A2E399C57ED3 the Note field saves the note and shows it when the device is opened again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-060D60FE221D",
+   "status": "covered",
+   "it": "CONTROL-060D60FE221D Cancel closes the dialog without saving the edit",
+   "note": "type=button; dialog gone, no write, old name still on screen."
+  },
+  {
+   "id": "CONTROL-E5F0FE031DFA",
+   "status": "covered",
+   "it": "CONTROL-E5F0FE031DFA the submit button is the form’s submit, goes busy while the save is in flight and a second submit then writes nothing more",
+   "note": "The only type=submit button in the form; disabled and loading mid-save; one row written. Its label (\"Save\"/\"Add\") is hard-coded English, so the literal is not asserted (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Submitting the device form with a blank (or spaces-only) name does nothing and says nothing: no message, no required marker, the dialog just stays open.",
+   "evidence": "components/modules/devices-module.tsx save(): `if (!form || !form.name.trim()) return;` with no toast; the Name Field/Input carry no `required`."
+  },
+  {
+   "summary": "Hard-coded English in the device screen: submit button \"Save\"/\"Add\", success toasts \"Updated\"/\"Added\", Type and Status option text and the row's type are raw enum values (light, online...), the \"Unassigned\" room heading and the integration labels \"Manual\"/\"Other\" come from lib/home/devices.ts untranslated. Not fixed (pure hard-coded English).",
+   "evidence": "devices-module.tsx: `{form.id ? 'Save' : 'Add'}`, `success(form.id ? 'Updated' : 'Added')`, `<option key={t} value={t}>{t}</option>`, `<option key={s} value={s}>{s}</option>`; lib/home/devices.ts groupByRoom 'Unassigned', INTEGRATION_LABELS."
+  },
+  {
+   "summary": "Minor a11y: the status button is named only by title (\"Cycle status\") and the current status is conveyed by icon and colour alone, so a screen-reader user cannot tell whether a device is online. Not fixed (minor a11y).",
+   "evidence": "devices-module.tsx row: `<button onClick={() => cycleStatus(d)} title={tr('devices.cycleStatus')} className={...text-success/text-danger/text-muted}><Icon/></button>`."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Submitting the device form with a blank or spaces-only name now shows \"Name is required.\" (actions.nameIsRequired, already in all catalogues) and the Name field is marked required; it used to do nothing silently.",
+   "commit": "f360c94ae"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{"file":"components/marketing/visual-mocks.tsx",
+ "test":"tests/the-marketing-call-to-action-links-send-a-visitor-to-signup-or-the-sample-day.test.ts",
+ "tests_passed":2,
+ "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-29AB98995048","status":"covered","it":"PrimaryLink takes the visitor to the page it names, under the words it is given","note":"PrimaryLink (now line 57) rendered with real next/link; asserts a single <a> with the caller's href (/display, /signup) and the given words as its name. Mounted in the homepage hero and several bands."},
+  {"id":"CONTROL-1635AA31759E","status":"covered","it":"WatchDemoLink jumps to the sample day on the homepage, named by its words and not its play icon","note":"WatchDemoLink (now line 68) rendered with real next/link; asserts href #a-day, name is the words (icon svg has no title), and the real DayWithBubaly section carries id=\"a-day\" so the jump lands."},
+  {"id":"CONTROL-1E82A3A39F34","status":"not_exercisable","it":"","note":"OutlineLink (now line 80) still exists but is not mounted anywhere: its only caller is SmallCtaBand, which nothing in app/ or components/ renders."},
+  {"id":"CONTROL-3C173648368B","status":"not_exercisable","it":"","note":"The /ai link (now line 414) sits in FamilyAiPanel, which is not mounted anywhere in app/ or components/."},
+  {"id":"CONTROL-2ABA4995F38F","status":"not_exercisable","it":"","note":"The PrimaryLink to /signup (now line 820) sits in SmallCtaBand, which is not mounted anywhere in app/ or components/."},
+  {"id":"CONTROL-3C94FC73BE62","status":"not_exercisable","it":"","note":"The OutlineLink to /how-it-works (now line 821) sits in SmallCtaBand, which is not mounted anywhere in app/ or components/."}
+ ],
+ "defects":[],
+ "fixed":[]
+}

@@ -1,0 +1,52 @@
+{
+ "file": "components/meals/fridge-chef.tsx",
+ "test": "tests/fridge-chef-reads-a-fridge-photo-suggests-dinners-plans-one-for-tonight-and-adds-the-missing-food-to-the-grocery-list.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-91A15D0AB6BF",
+   "status": "defect",
+   "it": "the photo input takes a camera image, sends it to the chef and shows the photo and the dinners it found",
+   "note": "Now line 138. Covered: accept/capture, POST body {data, mediaType}, preview img and recipe cards; also refusals of non-image / >5 MB files and server/no-food/network error toasts. Defect: the input's value is never cleared, so after a failed scan picking the same photo again fires no change event and nothing happens."
+  },
+  {
+   "id": "CONTROL-954335CE479F",
+   "status": "covered",
+   "it": "the Snap your fridge button opens the photo picker, says it is reading while a scan runs, then offers another photo",
+   "note": "Now line 146. Clicks open the input via its ref; disabled 'Reading your photo\u2026' during scan; 'Try another photo' after. Labels are hard-coded English (backlog, not fixed)."
+  },
+  {
+   "id": "CONTROL-CD24D19B8A2C",
+   "status": "covered",
+   "it": "Plan for dinner puts that card on tonight's plan, and planning another card moves tonight to it",
+   "note": "Now line 200. Asserts addToPlan body, success/replacing toast, 'On tonight's plan' disabled on the planned card only, all plan buttons disabled while saving; refusal toast tested separately. 'On tonight's plan' is hard-coded English."
+  },
+  {
+   "id": "CONTROL-A839F9B9DB0B",
+   "status": "defect",
+   "it": "Add to grocery sends that card's missing food to the grocery list and the card says it was added",
+   "note": "Now line 210. Covered: addToGrocery body, success toast, 'Added to grocery' disabled on that card only, no button on a card with nothing to buy, refusal toast. Defect: when the family's allergies keep every item off the list (added 0, skipped 0) the card still says 'Added to grocery' with a check and locks."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Add to grocery marks the card 'Added to grocery' even when nothing reached the list because every item was kept off for allergies",
+   "evidence": "components/meals/fridge-chef.tsx addToGrocery: setAdded(prev.add(index)) runs on any ok reply; route returns {added:0, skipped:0, swapped:[{from,to:null}...]} when safe.items is empty (app/api/ai/pantry-chef/route.ts:133)."
+  },
+  {
+   "summary": "Picking the same photo again after a failed scan does nothing",
+   "evidence": "components/meals/fridge-chef.tsx input onChange never resets e.target.value, so the browser fires no change event for the same file; the 'Try another photo' retry is silently lost."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Add to grocery no longer marks the card 'Added to grocery' when the family's allergies kept every item off the list (added 0, skipped 0)",
+   "commit": "124f08e1492dc74bf04a1d621fddfcd6b529484b"
+  },
+  {
+   "summary": "The photo input clears its value after each pick, so the same photo can be chosen again after a failed scan",
+   "commit": "124f08e1492dc74bf04a1d621fddfcd6b529484b"
+  }
+ ]
+}

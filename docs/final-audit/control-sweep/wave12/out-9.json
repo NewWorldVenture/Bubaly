@@ -1,0 +1,108 @@
+{
+ "file": "app/(app)/admin/marketing/experiments/experiments-client.tsx",
+ "test": "tests/the-ab-experiments-admin-creates-an-experiment-and-starts-pauses-or-declares-a-winner.test.ts",
+ "tests_passed": 15,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FF7F68CE1EEA",
+   "status": "covered",
+   "it": "CONTROL-FF7F68CE1EEA the New experiment button opens the form in its place",
+   "note": "Plus icon inside is decorative."
+  },
+  {
+   "id": "CONTROL-FA9DDE9A12C6",
+   "status": "defect",
+   "it": "CONTROL-FA9DDE9A12C6 a refused create shows the reason and keeps the form open",
+   "note": "Success and refusal paths covered. Defect: the form posts through React's <form action={fn}>, and React resets every uncontrolled field once that action returns, so a refused create (e.g. fewer than two variants) wipes the name, hypothesis, metric and variants the admin typed."
+  },
+  {
+   "id": "CONTROL-4EA263BE0FB0",
+   "status": "covered",
+   "it": "CONTROL-4EA263BE0FB0 the experiment name field is required and sends the typed name",
+   "note": "Named only by its placeholder (no label)."
+  },
+  {
+   "id": "CONTROL-CE8C83906D28",
+   "status": "covered",
+   "it": "CONTROL-CE8C83906D28 the hypothesis field sends the typed hypothesis",
+   "note": "Named only by its placeholder."
+  },
+  {
+   "id": "CONTROL-2983E3024024",
+   "status": "covered",
+   "it": "CONTROL-2983E3024024 the conversion metric field starts at signup and sends a changed metric",
+   "note": "Named only by its placeholder."
+  },
+  {
+   "id": "CONTROL-3610CBAFB79B",
+   "status": "covered",
+   "it": "CONTROL-3610CBAFB79B CONTROL-138E55133D13 the labelled variants box starts with two variants and sends the typed list",
+   "note": "Label wraps the variants textarea."
+  },
+  {
+   "id": "CONTROL-138E55133D13",
+   "status": "covered",
+   "it": "CONTROL-3610CBAFB79B CONTROL-138E55133D13 the labelled variants box starts with two variants and sends the typed list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F6F00F233E54",
+   "status": "covered",
+   "it": "CONTROL-F6F00F233E54 Cancel is a plain button that closes the form without creating anything",
+   "note": "Input desc 'button at line 37' is Cancel in the current source."
+  },
+  {
+   "id": "CONTROL-15699776F6DC",
+   "status": "covered",
+   "it": "CONTROL-15699776F6DC Create is the form submit, and reads Creating\u2026 and is disabled while the create runs",
+   "note": "'Creating\u2026'/'Create' and the 'Could not create' fallback are hard-coded English."
+  },
+  {
+   "id": "CONTROL-B2C30CFBB5D2",
+   "status": "covered",
+   "it": "CONTROL-B2C30CFBB5D2 Start sets a draft experiment running, and is disabled while it runs",
+   "note": "Refusal covered by 'CONTROL-B2C30CFBB5D2 Start reports a refused status change'. 'Failed' fallback is hard-coded English."
+  },
+  {
+   "id": "CONTROL-621B45A51854",
+   "status": "covered",
+   "it": "CONTROL-621B45A51854 Pause pauses a running experiment",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-850AF813A022",
+   "status": "defect",
+   "it": "CONTROL-850AF813A022 the Declare a winner select declares the picked variant of a running experiment",
+   "note": "Running case covered. Defect: the select is also offered on draft, paused and completed experiments, but setExperimentWinner only updates a running one and otherwise throws ('Experiment is not running or was not found'), so picking a winner there sends the admin to the section error page."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A refused create wipes the new-experiment form",
+   "evidence": "experiments-client.tsx line 22-27: <form action={(fd) => start(...)}>. React 19 resets uncontrolled fields after a form action returns without throwing; createExperiment returns {ok:false, error} for 'Add at least two variants' / 'Name is required', so the toast shows while everything typed reverts to defaults."
+  },
+  {
+   "summary": "Declare a winner is offered on experiments that are not running, and picking one throws to the error page",
+   "evidence": "experiments-client.tsx line 64 renders the select for every status; actions.ts setExperimentWinner filters .eq('status','running') and calls marketingActionFailure (throws) when no row updates."
+  },
+  {
+   "summary": "Hard-coded English in the form and controls (minor)",
+   "evidence": "'Creating\u2026', 'Create', 'Could not create', 'Failed' are literals, not t() keys."
+  },
+  {
+   "summary": "Name, hypothesis and metric inputs have no label, only placeholders (minor a11y)",
+   "evidence": "experiments-client.tsx lines 30-32."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A refused create wiped the new-experiment form: it now submits through onSubmit with preventDefault instead of a resetting React form action",
+   "commit": "a51635664"
+  },
+  {
+   "summary": "Declare a winner is offered only on a running experiment, the one state setExperimentWinner accepts",
+   "commit": "a51635664"
+  }
+ ]
+}

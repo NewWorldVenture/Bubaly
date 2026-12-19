@@ -1,0 +1,454 @@
+{
+ "close": [
+  [
+   "CONTROL-34AAF42E9380",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-C0E086F017F0",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-C91FB3371722",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-03195DDF3757",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-9C8BEC4C9D06",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-4A7B1A123C00",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-932952F9E04B",
+   "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts"
+  ],
+  [
+   "CONTROL-2E14D13A1068",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-EB51DFBBE611",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-5DC5135802C4",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-CB403FC51E79",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-53F64ED9EBCF",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-C4602A0B5E24",
+   "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts"
+  ],
+  [
+   "CONTROL-F406CA0D30ED",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-B553AD993762",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-834B73948889",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-6081DE964F0B",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-C5EBCD7675F1",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-34851EBDED44",
+   "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts"
+  ],
+  [
+   "CONTROL-3EC0584FBC22",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-9A68A4B158A1",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-D9CDEDCFC232",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-9AEAEC38420B",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-1EDC198FFBCD",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-7946F49E959D",
+   "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts"
+  ],
+  [
+   "CONTROL-57400A8246EC",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-7BB66E55FA48",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-7B8A7C88CAF5",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-58CE4059C47E",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-B4F59D050D61",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-259265B0ED71",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-BAEAAEFFD3A1",
+   "tests/the-needs-your-attention-list-links-each-waiting-item-to-where-a-person-decides-it.test.ts"
+  ],
+  [
+   "CONTROL-A49F8298AE93",
+   "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts"
+  ],
+  [
+   "CONTROL-5FB5C7F37995",
+   "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts"
+  ],
+  [
+   "CONTROL-04B9A4E4899E",
+   "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts"
+  ],
+  [
+   "CONTROL-792941B051B1",
+   "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts"
+  ],
+  [
+   "CONTROL-414472FBC2DB",
+   "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts"
+  ],
+  [
+   "CONTROL-B6E76255EF1A",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-B97CA9E526C4",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-3E520715382D",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-851D916CBB9F",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-6A7EE432009B",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-B64B856F5CCA",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-4D7C78AB02FD",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-6D6651CE3FBC",
+   "tests/the-login-form-signs-a-member-in-by-email-or-phone-and-links-to-sign-up-and-kid-login.test.ts"
+  ],
+  [
+   "CONTROL-112F500F5F11",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-B4C4904B5C6A",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-5469673ABC1D",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-10E4967474FF",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-D05BB7B2251A",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-6732C30AF870",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-DDC814A4FF8B",
+   "tests/the-access-and-sharing-section-hands-a-family-member-time-limited-authority-from-a-preset.test.ts"
+  ],
+  [
+   "CONTROL-C995E2971173",
+   "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts"
+  ],
+  [
+   "CONTROL-160502B47C1E",
+   "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts"
+  ],
+  [
+   "CONTROL-FFBF38CB830A",
+   "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts"
+  ],
+  [
+   "CONTROL-4D87B58999DE",
+   "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts"
+  ],
+  [
+   "CONTROL-D0C1CF212159",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-457447AA85EC",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-493E07CCDED4",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-D2D195DC2186",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-1A128B6B1B86",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-2AD21AEBDC8A",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-E41BAE03A270",
+   "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-B9E14D5DD34D",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-45034C39EFB0",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-853F14DEA435",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-162C166D8BBD",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-FCCAD2C11005",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-085320869DB6",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-9171FEBF7999",
+   "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts"
+  ],
+  [
+   "CONTROL-AB4C3496AED7",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ],
+  [
+   "CONTROL-439159E5CC37",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ],
+  [
+   "CONTROL-D9B6FCE7960A",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ],
+  [
+   "CONTROL-E78F82AD067A",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ],
+  [
+   "CONTROL-3A9E03B2A8F1",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ],
+  [
+   "CONTROL-0CBCA2A7311D",
+   "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-3E77F068D4F6",
+   {
+    "test": "tests/the-personal-dashboard-links-each-tile-and-panel-to-the-page-it-summarises.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The 'header' locator (first div with an h1 descendant) is actually the page's root div, so byName also reaches the quick-action Family Dashboard link with the same href, and the test would still pass if the header link were removed."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The 'header' lookup finds the first div with an h1 below it, which is the page's root div, so byName can match the quick-action 'Family Dashboard' link with the same href and the test would still pass if the header link were removed."
+    }
+   }
+  ],
+  [
+   "CONTROL-8FC81BE63801",
+   {
+    "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The 'closes' claim is unverified: after submit the test re-renders with status 'fulfilled', which hides the form regardless of open state, so deleting setOpen(false) from the action would still pass."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "Sending id, code and notes to the action is checked, but the 'closes' claim is vacuous: after the action the test re-renders with status 'fulfilled', which hides the form whatever setOpen does, so dropping setOpen(false) would stay green."
+    }
+   }
+  ],
+  [
+   "CONTROL-FE8754BB2A3F",
+   {
+    "test": "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The submit path (normalised 'emma.k'/'4821' to the action, token exchange, push /home, refresh) is driven and asserted, but the method=post the note names as the fix is never asserted (only noValidate is), so deleting it would leave the test green."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The named it exists and ran green with no skip; it submits through the component's own onSubmit with harness FormData and asserts exact action args, token exchange, push('/home') and one refresh, none of which a stub supplies."
+    }
+   }
+  ],
+  [
+   "CONTROL-5D018402685E",
+   {
+    "test": "tests/the-kid-login-form-signs-a-child-in-with-a-username-and-pin.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The reveal and hide toggle is driven and asserted, but the 'in the reader's language' claim runs only against en-US, where the catalogue strings equal 'Show PIN'/'Hide PIN', and 'Hide PIN' is matched as a literal, so a hardcoded English aria-label would still pass."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The toggle is a raw <button> rather than the stubbed Button, so the test calls the component's own onClick and asserts the pin type flips password, text, password along with the translated Show PIN and Hide PIN labels."
+    }
+   }
+  ],
+  [
+   "CONTROL-A315CE61EA89",
+   {
+    "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test asserts the hard-coded tel:911 and the 'call 911 first' text for every family, though the app ships de/fr/it/nl/pt/es and has no region-aware emergency number, so it enshrines a possibly wrong number for non-US families and would not catch it."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The real <a> is found by its name and href tel:911 is asserted with exactly one such link, so the test fails if the link is removed or changed."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-9E6CDDB07E19",
+   {
+    "test": "tests/the-linked-document-import-fetches-one-chosen-https-link-into-paperwork-for-review.test.ts",
+    "status": "defect",
+    "note": "typed link is sent and saved; but a typed link that is not a public HTTPS URL silently disables Import with no explanation"
+   }
+  ],
+  [
+   "CONTROL-BED192A743CF",
+   {
+    "test": "tests/the-capture-shortcuts-grid-jumps-to-a-members-chosen-pages-and-lets-them-customize-the-set.test.ts",
+    "status": "defect",
+    "note": "Remove works and is refused (with toast) when the layout could not be read; but a save the server refuses leaves the removal on screen and in the device cache while the toast says 'Could not save shortcuts. Please try again.' (same for pick). Single-tap removal of a navigation shortcut judged not destructive (no record lost, re-addable in two taps; repo's destructive-click guard targets records)."
+   }
+  ],
+  [
+   "CONTROL-EB30535AC69F",
+   {
+    "test": "tests/the-redemption-row-lets-an-admin-fulfil-or-cancel-and-refund-a-loyalty-reward-redemption.test.ts",
+    "status": "defect",
+    "note": "Cancel & refund (now line 45) calls cancelRedemptionAction(r.id), disables while in flight, errors reach the error boundary; but it cancels the redemption and refunds the points on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-E49835E0A8D1",
+   {
+    "test": "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts",
+    "status": "defect",
+    "note": "local number field covered (type tel, label, placeholder, E.164 reporting, clearing). Defect: a full international number typed/pasted (+44 7911 123456) with US selected became +1447911123456"
+   }
+  ],
+  [
+   "CONTROL-66A23A76642F",
+   {
+    "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+    "status": "defect",
+    "note": "Line 173. Confirm, refusal toast, success toast + reload covered. Defect: a rejected closeAccountAction leaves the paywall stuck busy with no error."
+   }
+  ],
+  [
+   "CONTROL-E6F46978EE9E",
+   {
+    "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+    "status": "defect",
+    "note": "PlanRow Button (line 198). disabled/aria-busy per row covered. Defect: 'Choose'/'Starting\u2026' are hard-coded English and both rows' buttons share the accessible name 'Choose' with no plan in it."
+   }
+  ],
+  [
+   "CONTROL-34B76897C094",
+   {
+    "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+    "status": "defect",
+    "note": "line 56; driven and asserted, but it has no maxLength while the route silently cuts the situation to 1500 characters (see defects)"
+   }
+  ],
+  [
+   "CONTROL-DF28FE1EBF0E",
+   {
+    "test": "tests/the-accident-page-offers-emergency-calls-and-asks-an-ai-assistant-for-next-steps.test.ts",
+    "status": "defect",
+    "note": "line 57; disabled/pending/answer/server error/fallback/network error all asserted; a non-JSON error reply is reported as a network error (see defects)"
+   }
+  ],
+  [
+   "CONTROL-BD000A60CC96",
+   {
+    "test": "tests/phone-sign-in-texts-a-code-and-signs-the-person-in-when-they-enter-it.test.ts",
+    "status": "defect",
+    "note": "Behaviour covered (hidden during 30 s countdown with fake intervals, then resends to the same number, 'Code sent' toast, countdown restarts). Defects: the label 'Resend code' is hard-coded English, and while sending its only content is a spinner with no accessible name."
+   }
+  ]
+ ]
+}

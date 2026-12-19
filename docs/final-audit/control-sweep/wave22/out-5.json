@@ -1,0 +1,8 @@
+{"file":"components/assistant/context-rail.tsx","test":"tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts","tests_passed":5,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-E34E9D2D3B69","status":"covered","it":"CONTROL-E34E9D2D3B69 a failed load shows its message with a named Try again that calls the retry once","note":"Real ErrorState: message shown, Try again button clicked, onRetry called once; absent when no error."},
+{"id":"CONTROL-D9A0FB19A33C","status":"covered","it":"CONTROL-D9A0FB19A33C the Calendar link in Coming up is named and goes to the calendar route","note":"Link named 'Calendar' (translated), href /dashboard/calendar, route exists."},
+{"id":"CONTROL-8FA8ED6C88B1","status":"covered","it":"CONTROL-8FA8ED6C88B1 each Try asking prompt is a named button that asks the assistant its own text","note":"Two prompts clicked in turn; onAsk receives each one's own text; type=button."},
+{"id":"CONTROL-A19ACF27310C","status":"defect","it":"CONTROL-A19ACF27310C the Recent activity link goes to the activity page","note":"href /dashboard/activity verified and route exists; its label is hard-coded English 'All' (not translated, vague accessible name)."}
+],
+"defects":[{"summary":"Recent activity 'All' link label is hard-coded English and a vague accessible name","evidence":"components/assistant/context-rail.tsx:105 renders <a href=\"/dashboard/activity\" ...>All</a> without t(); every other label in the rail uses t('contextRail.*'), so non-English readers see 'All' and screen readers hear only 'All'."}]}

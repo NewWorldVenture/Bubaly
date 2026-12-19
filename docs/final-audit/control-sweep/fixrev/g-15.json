@@ -1,0 +1,70 @@
+[
+ {
+  "file": "components/economy/economy-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-2FA02176ED19",
+    "file": "components/economy/economy-view.tsx",
+    "control": "button at line 146",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. Not treated as destructive-without-confirm: a decision, not a delete."
+   },
+   {
+    "id": "CONTROL-3F0483D7E2F5",
+    "file": "components/economy/economy-view.tsx",
+    "control": "button at line 150",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven and asserted by that it. Defect (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown."
+   },
+   {
+    "id": "CONTROL-5ACDD3E8519F",
+    "file": "components/economy/economy-view.tsx",
+    "control": "select at line 190",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defect (fixed): a pick no longer in the re-read list kept being sent while the select showed another child."
+   },
+   {
+    "id": "CONTROL-73D5D2429EBB",
+    "file": "components/economy/economy-view.tsx",
+    "control": "Button at line 194",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. And a reward with stock 0 was still offered as Redeem. Label Redeem/Not enough is hard-coded English (recorded only)."
+   },
+   {
+    "id": "CONTROL-AE74CBFC6276",
+    "file": "components/economy/economy-view.tsx",
+    "control": "Button at line 224",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. Label \"Add\" and toast are hard-coded English (recorded only)."
+   },
+   {
+    "id": "CONTROL-7A1344FC6B09",
+    "file": "components/economy/economy-view.tsx",
+    "control": "select at line 236",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defect (fixed): after the first currency was created the picker showed it but held \"\", so Award stayed disabled until the tab was left and reopened."
+   },
+   {
+    "id": "CONTROL-F50D730427F6",
+    "file": "components/economy/economy-view.tsx",
+    "control": "Button at line 240",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write. (a second tap awarded the same tokens again)."
+   },
+   {
+    "id": "CONTROL-FB0AE2A684EA",
+    "file": "components/economy/economy-view.tsx",
+    "control": "select at line 252",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defect (fixed): same stale \"\" pick as the award currency picker, so the first reward could not be added."
+   },
+   {
+    "id": "CONTROL-1354EE23D1C0",
+    "file": "components/economy/economy-view.tsx",
+    "control": "Button at line 255",
+    "test": "tests/the-family-economy-page-shows-token-balances-a-reward-store-requests-and-a-parents-manage-tab.test.ts",
+    "defect": "Driven by that it. Defects (fixed): A server action that rejects (dropped connection) was unhandled in run(): the button spun for good and no error was shown. After a successful save the box kept its values, so a second tap repeated the write."
+   }
+  ]
+ }
+]

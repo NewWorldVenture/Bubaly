@@ -1,0 +1,10 @@
+{
+ "file": "app/(app)/display/error.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F3E414CEDAC8",
+   "desc": "button at line 94",
+   "then": "          {t('display.refreshingIn')} <span className=\"tabular-nums font-bold text-white/80\">{countdown}s</span>\n        </p>\n        <button\n          onClick={() => { writeFails(0); window.location.reload(); }}\n          className=\"mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20\"\n        >"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{"file":"components/ai/cards/index.tsx",
+ "test":"tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts",
+ "tests_passed":4,"zones_ok":true,"commit":"d39e6607e",
+ "controls":[
+  {"id":"CONTROL-85899B2C44E4","status":"covered","it":"CONTROL-85899B2C44E4 the deep link in the card header opens the module that owns the data and is named for the card it belongs to","note":"CardFrame Link, line 69. Rendered through ResultCardView for meal_plan (/dashboard/meals, 'Meals: <title>') and calendar_conflict (/dashboard/calendar, 'Calendar: <title>'); absent when href is null."},
+  {"id":"CONTROL-2185ABEBB5A9","status":"covered","it":"CONTROL-2185ABEBB5A9 a meal plan card lists the week and its Swap button asks Bubaly to swap that day's dinner","note":"ResultCardView meal_plan dispatch, line 113. Clicks Tuesday and Friday Swap buttons and asserts distinct onAsk text; compact layout caps days, shows '+1 more', hides Swap."},
+  {"id":"CONTROL-1C6F307E480A","status":"covered","it":"CONTROL-1C6F307E480A a calendar conflict card names the overlap and its Move button asks Bubaly to move the one event it may change","note":"ResultCardView calendar_conflict dispatch, line 114 (AI card, not the Codex calendar module; nothing in calendar touched). Fixture parsed by CalendarConflictCardSchema; only the mutable subject gets a Move button, and clicking it sends the moveNativeRequest text."},
+  {"id":"CONTROL-6BF202331D42","status":"not_exercisable","it":"CONTROL-6BF202331D42 the card error shows its message and its Try again button calls the retry once","note":"CardError (line 149) is exported but nothing in app/ or components/ renders it, so no user can reach this button. The it still drives it directly: the click calls onRetry once, and no button renders without onRetry."}
+ ],
+ "defects":[
+  {"summary":"Hard-coded English in the shared card frame and the meal plan card (minor i18n, not fixed)","evidence":"components/ai/cards/index.tsx:56 hrefLabel default 'Open'; :97 '+{count} more'; :127 CardSkeleton label 'Bubaly is working on it…'; components/ai/cards/meal-plan.tsx hrefLabel=\"Meals\", 'meal(s) planned', 'N replaced', 'new dish(es)', 'open'. The calendar card already translates its label, which shows the intended pattern."},
+  {"summary":"Every Swap button in a meal plan card has the same accessible name 'Swap' (minor a11y, not fixed)","evidence":"components/ai/cards/meal-plan.tsx: the button text is t('mealPlan.swap') with no aria-label that names the day, so a screen reader hears 'Swap' five times in the test fixture (allByName(tree,'Swap','button') has length 5)."}
+ ],
+ "fixed":[]
+}

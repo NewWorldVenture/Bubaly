@@ -1,0 +1,30 @@
+{
+ "file": "components/services/service-tooltip.tsx",
+ "test": "tests/the-service-tooltip-describes-a-catalog-entry-on-hover-or-keyboard-focus-and-hides-when-you-leave.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-69CB32793DC1",
+   "status": "covered",
+   "it": "CONTROL-69CB32793DC1 pointing at the wrapped entry shows its name and description in a tooltip above it, and moving away hides it",
+   "note": "Wrapper div (now line 90). onMouseEnter/onMouseLeave driven with the ref attached; asserts the role=tooltip card's label and description, portal to document.body, fixed position, and removal on leave. Sibling its cover focus/blur, flip-below, edge clamping, empty description, and no extra tab stop. The defect recorded is in the useServiceDescriptions hook exported from the same file, not in this control."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "One failed read of the super-admin description overrides is cached as 'no overrides' for the rest of the page session, so every later All Services tooltip shows the built-in text even after the outage ends.",
+   "evidence": "components/services/service-tooltip.tsx fetchOverrides: a non-ok answer (the route deliberately answers 503 on a database error) resolves to { overrides: {} } and the .catch does the same, and both write overridesCache = {}; `if (overridesCache) return` then short-circuits every later call ({} is truthy), so fetch is never retried until a full reload. A test that fails a read twice and then succeeds saw fetch called 1 time instead of 3."
+  },
+  {
+   "summary": "Minor a11y (not fixed): the role=tooltip card is not tied to the wrapped control with aria-describedby and has no id, so a screen reader user who tabs to an entry is never told the description; it also cannot be dismissed with Escape.",
+   "evidence": "components/services/service-tooltip.tsx lines 98-112: the portalled <div role=\"tooltip\"> has no id and neither the wrapper nor the child receives aria-describedby; there is no key handler."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A failed read of the super-admin service description overrides (503 or network error) is no longer cached as 'no overrides' for the page session; the next catalog to mount retries, and the failure is logged. New test: 'a failed overrides read is tried again by the next catalog rather than remembered as \"no overrides\"' (failed before the fix: fetch called 1 time, not 3). File now has 9 passing tests.",
+   "commit": "78a7b263f"
+  }
+ ]
+}

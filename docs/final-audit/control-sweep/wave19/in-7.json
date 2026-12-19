@@ -1,0 +1,30 @@
+{
+ "file": "components/modules/money-timeline-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-31AD7003CB66",
+   "desc": "button at line 89",
+   "then": "          </p>\n        </div>\n        <button\n          onClick={refresh}\n          disabled={pending}\n          className=\"inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-semibold transition hover:bg-elevated disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-1FF545500BCF",
+   "desc": "Link at line 124",
+   "then": "\n      <p className=\"mt-3 text-xs text-muted\">\n        <Link href=\"/dashboard/family-cfo\" className=\"inline-flex items-center gap-1 font-medium text-brand-text hover:underline\">\n          {t('moneyTimelineModule.askCanWeAffordIt')} <ArrowRight className=\"h-3 w-3\" />\n        </Link>\n      </p>"
+  },
+  {
+   "id": "CONTROL-88A828476560",
+   "desc": "button at line 160",
+   "then": "                      <div className=\"mt-3 flex items-center gap-2\">\n                        {!acknowledged && (\n                          <button\n                            onClick={() => act(i, 'acknowledged')}\n                            disabled={pending}\n                            className=\"inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand/15 px-3 text-xs font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-CDF47709DF1A",
+   "desc": "button at line 168",
+   "then": "                          </button>\n                        )}\n                        <button\n                          onClick={() => act(i, 'dismissed')}\n                          disabled={pending}\n                          className=\"inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-F32FCE4B99ED",
+   "desc": "button at line 221",
+   "then": "          return (\n            <div key={w.weekStart} className={cn('border-b border-border/60 last:border-b-0', idx === 0 && 'bg-white/[0.02]')}>\n              <button\n                onClick={() => active && setExpanded(isOpen ? null : w.weekStart)}\n                className={cn('flex w-full items-center gap-3 px-4 py-3 text-left', active && 'hover:bg-elevated')}\n                aria-expanded={isOpen}"
+  }
+ ]
+}

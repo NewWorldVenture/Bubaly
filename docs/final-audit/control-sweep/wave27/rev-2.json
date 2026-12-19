@@ -1,0 +1,29 @@
+[
+ {
+  "component": "components/marketing/decisions-band.tsx",
+  "test": "tests/the-homepage-decisions-band-says-what-bubaly-does-alone-and-links-to-the-trust-center-and-the-ai-demo.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-6FA73F9BCE69",
+    "it": "\"Read the Trust Center\" takes the visitor to the AI trust section of /security, named by its text with a hidden icon",
+    "note": "Rendered real component; asserts href /security#ai-trust, that the security page has <section id=\"ai-trust\">, accessible name from catalogue, decorative icon aria-hidden, focus-ring and 44px target."
+   },
+   {
+    "id": "CONTROL-0BC2AA067DB0",
+    "it": "\"See it act\" takes the visitor to the /ai page, where the assistant demo runs, named by its text with a hidden icon",
+    "note": "Rendered real component; asserts href /ai, that the /ai page exists and renders AiActionDemo, accessible name, aria-hidden icon, focus-ring and 44px target."
+   }
+  ]
+ },
+ {
+  "component": "components/home/maintenance-client.tsx",
+  "test": "tests/the-home-maintenance-page-forecasts-the-homes-upkeep-and-schedules-each-assets-recommended-tasks.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-AE2149913E9E",
+    "it": "CONTROL-AE2149913E9E the Forecast my home button posts every asset to the forecast route and shows the outlook it returns",
+    "note": "Now line 77. Also driven by the busy/disabled, refusal, network-error and no-assets its."
+   }
+  ]
+ }
+]

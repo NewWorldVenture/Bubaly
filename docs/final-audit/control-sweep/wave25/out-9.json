@@ -1,0 +1,11 @@
+{"file":"components/social/posts-list.tsx","test":"tests/the-social-posts-list-links-each-post-to-its-detail-and-tabs-between-post-states.test.ts","tests_passed":4,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-AE10930C7CDC","status":"covered","it":"CONTROL-AE10930C7CDC each post title is a link that opens that post's detail page, named by its title or the start of its body","note":"Now at line 46, behind linkToDetail. Asserts per-post href /dashboard/social/posts/<id>, accessible name from title or first 60 chars of body, and that the detail route exists; a second it covers linkToDetail=false (no link, title still shown)."},
+{"id":"CONTROL-74ADC5EA0AC0","status":"covered","it":"CONTROL-74ADC5EA0AC0 each tab is a named link to its own post-state page, and only the current page's tab is highlighted","note":"Now at line 79. Asserts the four named links, their order and hrefs, that each target page exists, and that the highlight moves with the active prop (Scheduled vs Failed)."}
+],
+"defects":[
+{"summary":"Hard-coded English in PostsList/PostTabs: tab labels 'All/Scheduled/Published/Failed', fallback 'Untitled', default 'No posts yet', 'for …' / 'updated … ago', and raw status enum text.","evidence":"components/social/posts-list.tsx lines 28, 47, 49, 53, 57-58, 69-72. Pure hard-coded English, so not fixed in this wave."},
+{"summary":"The active post tab is shown only by colour; it carries no aria-current='page'.","evidence":"components/social/posts-list.tsx line 82. Minor a11y item, so not fixed."},
+{"summary":"A scheduled post's time renders in the server's zone, not the family's.","evidence":"components/social/posts-list.tsx line 57 calls new Date(p.scheduled_for).toLocaleString() in a server component, so on a UTC server a family in another zone sees the wrong hour. Not fixed: the fix needs the family timezone, which the four calling pages (app/(app)/dashboard/social/{posts,scheduled,published,failed}) would have to pass in. Step 7 allows only the component to be changed."}
+],
+"fixed":[]}

@@ -1,0 +1,60 @@
+{
+ "file": "components/settings/privacy-center.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-59E0E8D31B40",
+   "desc": "button at line 47",
+   "then": "    <div role=\"alert\" className=\"flex flex-wrap items-center gap-3 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger\">\n      <span className=\"min-w-0 flex-1\">{message}</span>\n      <button type=\"button\" onClick={onRetry} className=\"inline-flex items-center gap-1.5 rounded-lg border border-danger/40 px-3 py-1.5 font-medium hover:bg-danger/10\">\n        <RefreshCw className=\"h-3.5 w-3.5\" /> {t('privacyCenter.retry')}\n      </button>\n    </div>"
+  },
+  {
+   "id": "CONTROL-5CCF0C0ABA0B",
+   "desc": "RetryNotice at line 177",
+   "then": "          <p className=\"mt-1 text-xs text-muted\">{t('privacyCenter.exportHelp')}</p>\n          {exportError && (\n            <div className=\"mt-3\"><RetryNotice message={exportError} onRetry={downloadExport} /></div>\n          )}\n          <div className=\"mt-3\">\n            <Button size=\"sm\" onClick={downloadExport} loading={exporting} disabled={exporting}>"
+  },
+  {
+   "id": "CONTROL-1B15E4F8EE3F",
+   "desc": "Button at line 180",
+   "then": "          )}\n          <div className=\"mt-3\">\n            <Button size=\"sm\" onClick={downloadExport} loading={exporting} disabled={exporting}>\n              <Download className=\"h-4 w-4\" /> {exporting ? t('privacyCenter.exporting') : t('privacyCenter.exportButton')}\n            </Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-6B83368C978A",
+   "desc": "Download at line 181",
+   "then": "          <div className=\"mt-3\">\n            <Button size=\"sm\" onClick={downloadExport} loading={exporting} disabled={exporting}>\n              <Download className=\"h-4 w-4\" /> {exporting ? t('privacyCenter.exporting') : t('privacyCenter.exportButton')}\n            </Button>\n          </div>\n"
+  },
+  {
+   "id": "CONTROL-869EF89327F8",
+   "desc": "RetryNotice at line 192",
+   "then": "            <p className=\"mt-2 text-xs text-muted\">{t('privacyCenter.loading')}</p>\n          ) : audit.status === 'error' ? (\n            <div className=\"mt-2\"><RetryNotice message={t('privacyCenter.couldNotLoadExports')} onRetry={() => setAuditKey((k) => k + 1)} /></div>\n          ) : audit.data.exports.length === 0 ? (\n            <p className=\"mt-2 text-xs text-muted\">{t('privacyCenter.noExportsYet')}</p>\n          ) : ("
+  },
+  {
+   "id": "CONTROL-FB599FE3D566",
+   "desc": "RetryNotice at line 224",
+   "then": "            <p className=\"text-xs text-muted\">{t('privacyCenter.loading')}</p>\n          ) : audit.status === 'error' ? (\n            <RetryNotice message={t('privacyCenter.couldNotLoadAccess')} onRetry={() => setAuditKey((k) => k + 1)} />\n          ) : audit.data.recent.length === 0 ? (\n            <p className=\"text-xs text-muted\">{t('privacyCenter.noAccessYet')}</p>\n          ) : ("
+  },
+  {
+   "id": "CONTROL-104116995759",
+   "desc": "RetryNotice at line 259",
+   "then": "            <p className=\"text-xs text-muted\">{t('privacyCenter.loading')}</p>\n          ) : session.status === 'error' ? (\n            <RetryNotice message={t('privacyCenter.couldNotLoadSession')} onRetry={() => setSessionKey((k) => k + 1)} />\n          ) : (\n            <div className=\"flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface/40 px-3 py-2.5\">\n              <div className=\"min-w-0\">"
+  },
+  {
+   "id": "CONTROL-9C03DD87349B",
+   "desc": "form at line 270",
+   "then": "                </p>\n              </div>\n              <form action=\"/auth/signout\" method=\"post\">\n                <Button type=\"submit\" size=\"sm\" variant=\"outline\">{t('privacyCenter.signOutThisDevice')}</Button>\n              </form>\n            </div>"
+  },
+  {
+   "id": "CONTROL-A310BF3000AF",
+   "desc": "Button at line 271",
+   "then": "              </div>\n              <form action=\"/auth/signout\" method=\"post\">\n                <Button type=\"submit\" size=\"sm\" variant=\"outline\">{t('privacyCenter.signOutThisDevice')}</Button>\n              </form>\n            </div>\n          )}"
+  },
+  {
+   "id": "CONTROL-71E52CF34E0D",
+   "desc": "Link at line 285",
+   "then": "            <p className=\"mt-0.5 text-xs text-muted\">{t('privacyCenter.deletionHelp')}</p>\n            <div className=\"mt-3 flex flex-wrap gap-2\">\n              <Link href=\"/feedback\" className=\"inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-medium hover:bg-elevated\">\n                {t('privacyCenter.requestDeletion')}\n              </Link>\n              <Link href=\"/dashboard/billing\" className=\"inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm text-muted hover:text-fg\">"
+  },
+  {
+   "id": "CONTROL-57F6A97BF644",
+   "desc": "Link at line 288",
+   "then": "                {t('privacyCenter.requestDeletion')}\n              </Link>\n              <Link href=\"/dashboard/billing\" className=\"inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm text-muted hover:text-fg\">\n                {t('privacyCenter.closeInstead')}\n              </Link>\n            </div>"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "CONTROL-C0AB714C06A9": {
+  "test": "tests/the-insight-of-the-day-card-links-to-where-it-is-handled-and-can-be-dismissed.test.ts",
+  "status": "defect",
+  "note": "Now at line 85. Success path covered; on a refused dismiss the card silently reappears with the server's error dropped, and a thrown action leaves the card hidden though nothing was saved."
+ },
+ "CONTROL-116D7FCCDBAC": {
+  "test": "tests/the-dashboard-weather-tile-shows-current-conditions-where-you-are-and-links-to-the-weather-page.test.ts",
+  "status": "defect",
+  "note": "Fallback Weather link (line 58) is covered for no geolocation, refused location and a null forecast (three its). Defect: when the forecast or place request throws (offline, 15s fetch timeout, oversized body), the async geolocation callback rejects and the tile stays on the pulsing placeholder forever; this fallback link never appears."
+ },
+ "CONTROL-189FCB2E5F0E": {
+  "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+  "status": "defect",
+  "note": "Covered for success, refusal and pending state (also 'CONTROL-189FCB2E5F0E the Resend invite button shows the server refusal and frees the row again'). Defect: a rejected call (offline, new deploy) leaves both buttons disabled forever and shows no error."
+ },
+ "CONTROL-1425D26CE693": {
+  "test": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts",
+  "status": "defect",
+  "note": "Covered for translated confirm, cancel, success, refusal and pending state. Defect: a rejected call leaves both buttons disabled forever and shows no error."
+ },
+ "CONTROL-D2E3A2DF3EEF": {
+  "test": "tests/the-language-picker-opens-a-list-of-languages-and-saves-the-one-a-visitor-picks.test.ts",
+  "status": "defect",
+  "note": "Option buttons (current line 156) drive setLocale(code) + router.refresh and close the list; pending state, active-language no-op and refused-save retry are covered by sibling its. Defect: a save that fails (ok:false, or the server action throws) shows the visitor nothing, and a throw escapes as an unhandled rejection."
+ }
+}

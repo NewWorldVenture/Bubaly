@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/planning-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C55AE2C9F785",
+   "desc": "Button at line 91",
+   "then": "        title={t('planning.prepPlans')}\n        description={t('planningModule.theAiLooksAheadAnd')}\n        action={<Button onClick={generate} disabled={generating}><Sparkles className=\"size-4\" /> {generating ? 'Looking ahead\u2026' : 'Generate plans'}</Button>}\n      />\n\n      {loading ? ("
+  },
+  {
+   "id": "CONTROL-C0852EFEC06A",
+   "desc": "ErrorState at line 97",
+   "then": "        <SkeletonList count={4} />\n      ) : error ? (\n        <ErrorState message={t('planningModule.couldNotLoadPrepPlans')} onRetry={refresh} />\n      ) : (plans ?? []).length === 0 ? (\n        <div className=\"rounded-xl border border-dashed border-border p-10 text-center\">\n          <CalendarClock className=\"mx-auto mb-3 size-8 text-muted\" />"
+  },
+  {
+   "id": "CONTROL-3BB5912E2423",
+   "desc": "Button at line 103",
+   "then": "          <h3 className=\"mb-1 text-base font-semibold\">{t('planning.nothingToPrepYet')}</h3>\n          <p className=\"mx-auto mb-4 max-w-md text-sm text-muted\">{t('planningModule.addATripABirthday')}</p>\n          <Button onClick={generate} disabled={generating}><Sparkles className=\"size-4\" /> {generating ? 'Looking ahead\u2026' : 'Generate plans'}</Button>\n        </div>\n      ) : (\n        <div className=\"space-y-3\">"
+  },
+  {
+   "id": "CONTROL-4B5D1B113D5A",
+   "desc": "button at line 127",
+   "then": "                  <div className=\"flex items-center gap-2\">\n                    <span className={cn('rounded-full border px-2 py-0.5 text-[10px]', URGENCY_STYLE[p.urgency] ?? URGENCY_STYLE.later)}>{URGENCY_LABEL[p.urgency] ?? p.urgency}</span>\n                    <button onClick={() => dismiss(p.id)} className=\"rounded-full p-1 text-muted hover:bg-muted/10\" aria-label={t('planning.dismissPlan')}><X className=\"size-4\" /></button>\n                  </div>\n                </div>\n                {planSteps.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-6B618FEA71D1",
+   "desc": "button at line 134",
+   "then": "                    {planSteps.map((s) => (\n                      <li key={s.id} className=\"flex items-center gap-2.5 text-sm\">\n                        <button\n                          onClick={() => toggleStep(s)}\n                          className={cn('flex size-5 shrink-0 items-center justify-center rounded border', s.is_done ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-border')}\n                          aria-label={s.is_done ? 'Mark not done' : 'Mark done'}"
+  },
+  {
+   "id": "CONTROL-7409702763E4",
+   "desc": "a at line 141",
+   "then": "                          {s.is_done && <Check className=\"size-3.5\" />}\n                        </button>\n                        <a href={s.href ?? '#'} className={cn('flex-1 hover:underline', s.is_done && 'text-muted line-through')}>{s.label}</a>\n                        {s.due_date && <span className=\"text-[11px] text-muted\">by {s.due_date.slice(5)}</span>}\n                      </li>\n                    ))}"
+  }
+ ]
+}

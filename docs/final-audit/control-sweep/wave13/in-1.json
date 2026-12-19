@@ -1,0 +1,60 @@
+{
+ "file": "components/admin/stripe-setup-form.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-9B28CB623C45",
+   "desc": "form at line 79",
+   "then": "      <p className=\"mb-4 text-sm text-muted\">{t('stripeSetupForm.configureTheBubalyStripeAccount')}</p>\n\n      <form onSubmit={save} className=\"space-y-4\">\n        {/* Enable + service fee */}\n        <div className=\"flex flex-wrap items-end gap-4\">\n          <label className=\"flex items-center gap-2 text-sm font-medium\">"
+  },
+  {
+   "id": "CONTROL-A9A5614F8C7A",
+   "desc": "label at line 82",
+   "then": "        {/* Enable + service fee */}\n        <div className=\"flex flex-wrap items-end gap-4\">\n          <label className=\"flex items-center gap-2 text-sm font-medium\">\n            <input type=\"checkbox\" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n            {t('stripeSetup.chargeTheServiceFeeOnTransactions')}\n          </label>"
+  },
+  {
+   "id": "CONTROL-1DAC259EA4ED",
+   "desc": "input at line 83",
+   "then": "        <div className=\"flex flex-wrap items-end gap-4\">\n          <label className=\"flex items-center gap-2 text-sm font-medium\">\n            <input type=\"checkbox\" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n            {t('stripeSetup.chargeTheServiceFeeOnTransactions')}\n          </label>\n        </div>"
+  },
+  {
+   "id": "CONTROL-9D5EA5D31F54",
+   "desc": "Input at line 93",
+   "then": "              <div className=\"relative\">\n                <Percent className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n                <Input id={id} type=\"number\" min={0} step=\"0.01\" value={feeDollars}\n                  onChange={(e) => setFeeDollars(e.target.value)} className=\"pl-9\" placeholder=\"0.90\" />\n              </div>\n            )}"
+  },
+  {
+   "id": "CONTROL-ADDD8FC23E44",
+   "desc": "Input at line 99",
+   "then": "          </Field>\n          <Field label={t('stripeSetup.serviceFeeStripePriceId')} hint={t('stripeSetupForm.aOneTimePriceIn')}>\n            {(id) => <Input id={id} value={feePriceId} onChange={(e) => setFeePriceId(e.target.value)} placeholder=\"price_\u2026\" />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-51E9A3047B78",
+   "desc": "Input at line 106",
+   "then": "        <div className=\"grid gap-4 sm:grid-cols-2\">\n          <Field label={t('stripeSetup.publishableKey')}>\n            {(id) => <Input id={id} value={publishableKey} onChange={(e) => setPublishableKey(e.target.value)} placeholder=\"pk_live_\u2026\" />}\n          </Field>\n          <Field label={t('stripeSetup.connectPlatformAccountId')} hint={t('stripeSetupForm.bubalyPlatformAccountForRouting')}>\n            {(id) => <Input id={id} value={connectAccountId} onChange={(e) => setConnectAccountId(e.target.value)} placeholder=\"acct_\u2026\" />}"
+  },
+  {
+   "id": "CONTROL-ED009170B9AF",
+   "desc": "Input at line 109",
+   "then": "          </Field>\n          <Field label={t('stripeSetup.connectPlatformAccountId')} hint={t('stripeSetupForm.bubalyPlatformAccountForRouting')}>\n            {(id) => <Input id={id} value={connectAccountId} onChange={(e) => setConnectAccountId(e.target.value)} placeholder=\"acct_\u2026\" />}\n          </Field>\n          <Field label={t('stripeSetup.secretKey')} hint={initial.hasSecret ? 'Saved \u2014 leave blank to keep.' : initial.envSecretSet ? 'Using env STRIPE_SECRET_KEY \u2014 enter to override.' : 'Not set.'}>\n            {(id) => <Input id={id} type=\"password\" autoComplete=\"off\" value={secretKey} onChange={(e) => setSecretKey(e.target.value)} placeholder={initial.hasSecret ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved' : 'sk_live_\u2026'} />}"
+  },
+  {
+   "id": "CONTROL-FBCED31C048F",
+   "desc": "Input at line 112",
+   "then": "          </Field>\n          <Field label={t('stripeSetup.secretKey')} hint={initial.hasSecret ? 'Saved \u2014 leave blank to keep.' : initial.envSecretSet ? 'Using env STRIPE_SECRET_KEY \u2014 enter to override.' : 'Not set.'}>\n            {(id) => <Input id={id} type=\"password\" autoComplete=\"off\" value={secretKey} onChange={(e) => setSecretKey(e.target.value)} placeholder={initial.hasSecret ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved' : 'sk_live_\u2026'} />}\n          </Field>\n          <Field label={t('stripeSetup.webhookSigningSecret')} hint={initial.hasWebhook ? 'Saved \u2014 leave blank to keep.' : 'Not set.'}>\n            {(id) => <Input id={id} type=\"password\" autoComplete=\"off\" value={webhookSecret} onChange={(e) => setWebhookSecret(e.target.value)} placeholder={initial.hasWebhook ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved' : 'whsec_\u2026'} />}"
+  },
+  {
+   "id": "CONTROL-46059BBF1BDF",
+   "desc": "Input at line 115",
+   "then": "          </Field>\n          <Field label={t('stripeSetup.webhookSigningSecret')} hint={initial.hasWebhook ? 'Saved \u2014 leave blank to keep.' : 'Not set.'}>\n            {(id) => <Input id={id} type=\"password\" autoComplete=\"off\" value={webhookSecret} onChange={(e) => setWebhookSecret(e.target.value)} placeholder={initial.hasWebhook ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved' : 'whsec_\u2026'} />}\n          </Field>\n        </div>\n"
+  },
+  {
+   "id": "CONTROL-7DDB9BB9DCCC",
+   "desc": "Button at line 120",
+   "then": "\n        <div className=\"flex flex-wrap items-center gap-2 pt-1\">\n          <Button type=\"submit\" disabled={saving} className=\"gap-1.5\">\n            {saving ? 'Saving\u2026' : <><Save className=\"h-4 w-4\" /> {t('stripeSetup.saveStripeSetup')}</>}\n          </Button>\n          <Button type=\"button\" variant=\"outline\" onClick={testConnection} disabled={testing} className=\"gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-24C6AAAC4A2C",
+   "desc": "Button at line 123",
+   "then": "            {saving ? 'Saving\u2026' : <><Save className=\"h-4 w-4\" /> {t('stripeSetup.saveStripeSetup')}</>}\n          </Button>\n          <Button type=\"button\" variant=\"outline\" onClick={testConnection} disabled={testing} className=\"gap-1.5\">\n            {testing ? <Loader2 className=\"h-4 w-4 animate-spin\" /> : <Plug className=\"h-4 w-4\" />} {t('stripeSetup.testConnection')}\n          </Button>\n        </div>"
+  }
+ ]
+}

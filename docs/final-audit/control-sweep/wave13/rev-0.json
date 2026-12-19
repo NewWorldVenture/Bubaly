@@ -1,0 +1,160 @@
+[
+ {
+  "component": "components/modules/focus-module.tsx",
+  "test": "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-B7F9716AEE28",
+    "it": "the Try again button on a failed load re-reads the day and shows the first item",
+    "note": "Now line 201. A faulted calendar_events read shows the alert; clicking Try again re-reads and shows the to-do."
+   },
+   {
+    "id": "CONTROL-492E62180115",
+    "it": "the Refresh button on an empty day re-reads and picks up a to-do added since",
+    "note": "Now line 217. An empty day; after a to-do is seeded, Refresh shows it (1 of 1)."
+   },
+   {
+    "id": "CONTROL-11A11795F808",
+    "it": "Mark done completes the to-do through its action, shows Saving and disables the buttons while pending, then moves on",
+    "note": "Now line 250. completeTodoAction('todo-1', true); Saving status shown and buttons disabled while pending; toast; advances to the second item; the session counter shows 1. The failure path is covered by 'Mark done that the server refuses shows the reason and keeps the to-do on screen'."
+   },
+   {
+    "id": "CONTROL-43C85D2AC0E6",
+    "it": "Submit for approval sends the chore through its action and says it waits for approval; Next event reviews an event without saving",
+    "note": "Now line 254. Event: Next event advances with no action call. Chore: setChoreStatusAction('asg-1','submitted') runs, the toast appears and the review summary shows. The 'done' outcome is also covered. The label is hard-coded English (see defects)."
+   },
+   {
+    "id": "CONTROL-601E6F85FB5A",
+    "it": "Skip moves to the next item without saving anything, and the skipped to-do stays open",
+    "note": "Now line 258. Two distinct to-dos: Skip goes to the second, then to the finished summary, with no action call. Disabled while saving is asserted in the Mark done it."
+   },
+   {
+    "id": "CONTROL-26DB5FCE99F9",
+    "it": "the Focus timer label names the duration select",
+    "note": "Now line 288. label htmlFor matches the select id; the section aria-label is 'Focus timer'."
+   },
+   {
+    "id": "CONTROL-0DF398E90E78",
+    "it": "the duration select sets the timer length, and is locked during a session",
+    "note": "Now line 289. Choosing 45 shows 45:00; the select is disabled once the timer runs. Option text 'N minutes' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-C9E237070892",
+    "it": "Start timer counts down, and after expiry offers Start again without completing the task",
+    "note": "Now line 302. Counts down 5:00 to 03:59 to 00:00; expiry message; no completion call; Start again restarts at 05:00. Labels are hard-coded English."
+   },
+   {
+    "id": "CONTROL-F2638E8E2C16",
+    "it": "Pause timer freezes the remaining time",
+    "note": "Now line 304. Paused at 24:30 and still 24:30 ten minutes later; the Paused status is shown."
+   },
+   {
+    "id": "CONTROL-82FD92DE72C9",
+    "it": "Resume timer continues from where it was paused",
+    "note": "Now line 306. Resumed after a 10-minute pause, a tick 15s later shows 24:15."
+   },
+   {
+    "id": "CONTROL-E53E83675664",
+    "it": "Cancel timer resets to the chosen length and unlocks the duration",
+    "note": "Now line 308. From 13:30 of 15:00 it returns to 15:00, the select is enabled, Start timer is back and Cancel is gone."
+   }
+  ]
+ },
+ {
+  "component": "components/capture/document-capture.tsx",
+  "test": "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-77364917B44E",
+    "it": "CONTROL-77364917B44E the hidden file input is named, accepts documents and photos, and selecting a file shows it ready to capture",
+    "note": "Asserts aria-label, accept list, capture only in photo mode, value reset, file name and Capture button after selection; a second it covers the 4 MB refusal."
+   },
+   {
+    "id": "CONTROL-9D2B4CE0DFC4",
+    "it": "CONTROL-9D2B4CE0DFC4 the Choose a file button opens the hidden file picker",
+    "note": "Attaches a stand-in to the input's own ref and asserts the button's click opens it; type=button, enabled."
+   },
+   {
+    "id": "CONTROL-4189C021AE83",
+    "it": "CONTROL-4189C021AE83 CONTROL-70BD50A1D148 Take a photo opens the camera, closing it removes the dialog, and a captured photo becomes the selection",
+    "note": "Click opens the real CameraCapture dialog."
+   },
+   {
+    "id": "CONTROL-70BD50A1D148",
+    "it": "CONTROL-4189C021AE83 CONTROL-70BD50A1D148 Take a photo opens the camera, closing it removes the dialog, and a captured photo becomes the selection",
+    "note": "Real CameraCapture: its Close camera button runs onClose and the dialog is gone; its file fallback runs onCapture, the dialog closes and the photo is the selection."
+   },
+   {
+    "id": "CONTROL-7A272B66456B",
+    "it": "CONTROL-7A272B66456B CONTROL-5669AB2E9AEE the From field, named by its label, sends what the member typed with the upload",
+    "note": "The field is located through the label's text (implicit wrapping label)."
+   },
+   {
+    "id": "CONTROL-5669AB2E9AEE",
+    "it": "CONTROL-7A272B66456B CONTROL-5669AB2E9AEE the From field, named by its label, sends what the member typed with the upload",
+    "note": "Typed 'Lincoln Elementary' reaches the multipart upload's sender field; maxLength 200; disabled while pending (asserted in the Capture it). The field has no name attribute because it is not in a form; the value travels through state."
+   },
+   {
+    "id": "CONTROL-8509C87D6BAA",
+    "it": "CONTROL-8509C87D6BAA Capture paperwork uploads the selected file for this household, shows it is reading, then reports it saved",
+    "note": "type=button (not a form submit). Asserts probe+upload to /api/paperwork/capture with family/user context, the pending 'Reading document\u2026' disabled state, the saved status, partial warning and onSaved; a second it covers failure alert and Try again reusing the captureId."
+   },
+   {
+    "id": "CONTROL-8DF45487A644",
+    "it": "CONTROL-8DF45487A644 a capture that needs a fresh sign-in links to the step-up page the server named",
+    "note": "Alert text and the step-up link href from the server reply."
+   },
+   {
+    "id": "CONTROL-72F3597C83AE",
+    "it": "CONTROL-72F3597C83AE Review paperwork links to the item that was just saved",
+    "note": "href /dashboard/paperwork#paperwork-<id> inside the status region."
+   }
+  ]
+ },
+ {
+  "component": "components/settings/ai-settings.tsx",
+  "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-674097E5D7F0",
+    "it": "CONTROL-674097E5D7F0 each autonomy picker offers Recommend, Prepare and Execute as named radios with only the current level checked",
+    "note": "LevelPicker radio buttons (now line 56). Asserts type=button, role=radio, aria-checked only on current, titles; click Recommend saves {behavior:'recommend'} and screen shows it. Level labels/hints are hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-B9C8EE00219A",
+    "it": "CONTROL-B9C8EE00219A the Switch Bubaly off button saves enabled:false, holds while saving, then offers Switch Bubaly on with the off notice",
+    "note": "Now line 150. Pending-disabled, save args, toast, screen flip and off notice, and back on. Button text hard-coded English (recorded)."
+   },
+   {
+    "id": "CONTROL-0EF2E385FA1F",
+    "it": "CONTROL-0EF2E385FA1F the Default autonomy picker saves the family default and shows it as chosen",
+    "note": "Now line 171. Optimistic + disabled while saving, save({behavior:'execute'}), inheriting category follows on screen."
+   },
+   {
+    "id": "CONTROL-3753323A060A",
+    "it": "CONTROL-3753323A060A a category picker saves that category over the rest of the family map and shows it",
+    "note": "Now line 188. Saves the full merged map {finances:'recommend',calendar:'recommend'}; screen updates. Panel lists all AI_CATEGORIES regardless of plan features (recorded defect, not fixed)."
+   },
+   {
+    "id": "CONTROL-FC0694EE3634",
+    "it": "CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB the From select, named by its label, moves the start of quiet hours and keeps the end",
+    "note": "Now line 229. Label located by text 'From', htmlFor='quiet-start' resolves to the select."
+   },
+   {
+    "id": "CONTROL-8DACAA286CDB",
+    "it": "CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB the From select, named by its label, moves the start of quiet hours and keeps the end",
+    "note": "Now line 230. change to 22 saves {start:22,end:6}; screen shows 22 (10pm) and keeps end 6. Also with no quiet hours: picking 20 saves {start:20,end:7} in 'CONTROL-FC0694EE3634 CONTROL-8DACAA286CDB with no quiet hours yet, picking a start fills a 7am end'."
+   },
+   {
+    "id": "CONTROL-4C8C9E9664F7",
+    "it": "CONTROL-7E7CE4F83D2D CONTROL-4C8C9E9664F7 the until select, named by its label, moves the end of quiet hours and keeps the start",
+    "note": "Now line 246. change to 5 saves {start:21,end:5}; screen shows 5 and keeps 21. Refused save path also exercised in 'a refused save is reported and the screen goes back to what the server holds'."
+   },
+   {
+    "id": "CONTROL-1ABCF12B4005",
+    "it": "CONTROL-1ABCF12B4005 the Clear button removes quiet hours and the panel says none are set",
+    "note": "Now line 262. save({quietHours:null}); Clear button gone, 'No quiet hours set' shown, both selects back to ''. Not destructive (a single setting, re-settable), so no confirm needed."
+   }
+  ]
+ }
+]

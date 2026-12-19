@@ -1,0 +1,20 @@
+{
+ "file": "components/outcomes/outcomes-strip.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-57DAD7C99CAF",
+   "desc": "Link at line 13",
+   "then": "    <div className=\"flex flex-wrap items-center justify-between gap-2\">\n      <h2 className=\"flex items-center gap-2 font-semibold\"><Target className=\"h-4 w-4 text-brand-text\" />{t('outcomeDiscovery.title')}</h2>\n      <Link href=\"/dashboard/outcomes\" className=\"inline-flex min-h-11 items-center text-sm text-brand-text hover:underline\">{t('outcomeDiscovery.all')}</Link>\n    </div>\n    {unavailable && <p role=\"status\" className=\"text-sm text-muted\">{t('outcomeDiscovery.unavailable')}{' '}<Link href={href} className=\"underline\">{t('outcomeDiscovery.refresh')}</Link></p>}\n    <div className=\"grid gap-3 sm:grid-cols-3\">"
+  },
+  {
+   "id": "CONTROL-03BE9DEB47FC",
+   "desc": "Link at line 15",
+   "then": "      <Link href=\"/dashboard/outcomes\" className=\"inline-flex min-h-11 items-center text-sm text-brand-text hover:underline\">{t('outcomeDiscovery.all')}</Link>\n    </div>\n    {unavailable && <p role=\"status\" className=\"text-sm text-muted\">{t('outcomeDiscovery.unavailable')}{' '}<Link href={href} className=\"underline\">{t('outcomeDiscovery.refresh')}</Link></p>}\n    <div className=\"grid gap-3 sm:grid-cols-3\">\n      {suggestions.map(({ outcome, evidence, stepCount }) => <Link key={outcome.id} href={outcomePath(outcome.id)} className=\"group flex min-h-28 flex-col justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition hover:border-brand/50\">\n        <span className=\"font-semibold\">{t(outcome.titleKey)}</span>"
+  },
+  {
+   "id": "CONTROL-35C1DA9F7EDB",
+   "desc": "Link at line 17",
+   "then": "    {unavailable && <p role=\"status\" className=\"text-sm text-muted\">{t('outcomeDiscovery.unavailable')}{' '}<Link href={href} className=\"underline\">{t('outcomeDiscovery.refresh')}</Link></p>}\n    <div className=\"grid gap-3 sm:grid-cols-3\">\n      {suggestions.map(({ outcome, evidence, stepCount }) => <Link key={outcome.id} href={outcomePath(outcome.id)} className=\"group flex min-h-28 flex-col justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition hover:border-brand/50\">\n        <span className=\"font-semibold\">{t(outcome.titleKey)}</span>\n        {evidence.length > 0 && <span className=\"space-y-1 text-xs text-muted\">{evidence.map((item) => <span key={item.labelKey} className=\"block\">{t(item.labelKey, { count: item.count })}</span>)}</span>}\n        <span className=\"flex items-center justify-between gap-2 text-sm text-brand-text\">{t('outcomeDiscovery.viewSteps', { count: stepCount })}<ArrowRight className=\"h-4 w-4 shrink-0\" /></span>"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "CONTROL-6C5AE4EF1A90": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6E6060A0F6B0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-995B55B52D7C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-07E5A7E662E7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2F28CAAC34EC": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-EF1D48EB0214": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-0FF5F973EEA1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D16371B4697D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EF4540715C4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9676622FDF87": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FAE16F4288BF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1714E8BE85AB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A70970970E0B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DD5BF3BE1DAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-91A3A30DF6D9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FE57F52E85A0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3548A0B44CCB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-11B4A33EB569": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-76A9FB7AF64D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C3450BBA51B8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-40DFE117987F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AB22303CBDB7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AE6DAB20AA3D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B93900DB9052": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-441FB11D8839": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-29076BCE56C9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BAE7563FA626": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-43477B7A682B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37426330E919": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3A796F99E4B3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-74B83A177D94": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1F1803342968": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4C5C9A6EF853": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3C187B096EFF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D9DDF5748299": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-722462EE074A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D4DA31C90365": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5C743FBBFB66": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1B2C1C06BB72": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5DD9503B1A85": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-36E4A7E004C8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A7827959520B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B6D2C559D689": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-62BC3EDC19D1": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7CB38B265194": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FEE5152C9B67": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-551E95D6687C": {
+  "verdict": "concern",
+  "reason": "Lists and counts per tab are well asserted, but which tab is selected is read only from a CSS class (bg-brand/15): the tab buttons expose no aria-pressed/aria-selected, the same gap that was fixed and tested for the contact tabs."
+ },
+ "CONTROL-5F99E7352052": {
+  "verdict": "concern",
+  "reason": "The it asserts that a search with no match shows the 'All clear!' / 'No tasks here yet' empty state, pinning misleading copy for a failed search as correct (the contact book distinguishes an empty search); the narrowing itself is well asserted."
+ },
+ "CONTROL-99D6F7BA1447": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-18E9E559F533": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-19678D0A0C18": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-32A5367C11B5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-790B55799F74": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DDB1185D0C00": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7ACBCC5BE3D4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DB7EE1A3A397": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1EB46FD49BBA": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-DEA55FB8EE7D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-97C27E4EA2D0": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E5CCD841DC3A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A63AB340C49B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A074C8FFFCF3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A75FBDA2B1ED": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D2FA9B7B5B69": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-746C331E286A": {
+  "verdict": "concern",
+  "reason": "Pick, save and display are asserted, but the selected icon is verified only by a ring-2 CSS class: the icon buttons expose no aria-pressed (the colour swatches beside them do) and are named only by an emoji, so the test passes with the selection invisible to assistive technology."
+ },
+ "CONTROL-A009A2CA3362": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-44C2C02C3E6D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-84BCBDA51C93": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-1FB2A4AD91EE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A4497A505A30": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F3A75FCF705F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-37923AE5B56A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E7E673107EF4": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-94A6ED79E1BD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB0B350434DB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A51A0B0591B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D3A0D8D1FE65": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D750A8657F1C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-953074F92994": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

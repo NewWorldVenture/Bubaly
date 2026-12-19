@@ -1,0 +1,25 @@
+{
+ "file": "app/(marketing)/f/[id]/form-renderer.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8D02D3EA91C9",
+   "desc": "form at line 73",
+   "then": "\n  return (\n    <form onSubmit={onSubmit} className=\"glass-card space-y-5 p-7\" noValidate>\n      {fields.map((f) => (\n        <Field key={f.key} label={f.label} error={errors[f.key]} required={f.required}>\n          {(id) => f.type === 'textarea'"
+  },
+  {
+   "id": "CONTROL-0254A1A95911",
+   "desc": "Textarea at line 77",
+   "then": "        <Field key={f.key} label={f.label} error={errors[f.key]} required={f.required}>\n          {(id) => f.type === 'textarea'\n            ? <Textarea id={id} name={f.key} />\n            : <Input id={id} name={f.key} type={inputType(f.type)} autoComplete={fieldAutoComplete(f.type)} />}\n        </Field>\n      ))}"
+  },
+  {
+   "id": "CONTROL-1EEE738A793C",
+   "desc": "Input at line 78",
+   "then": "          {(id) => f.type === 'textarea'\n            ? <Textarea id={id} name={f.key} />\n            : <Input id={id} name={f.key} type={inputType(f.type)} autoComplete={fieldAutoComplete(f.type)} />}\n        </Field>\n      ))}\n      <Button type=\"submit\" loading={loading} className=\"w-full\">"
+  },
+  {
+   "id": "CONTROL-AC8FB13DE092",
+   "desc": "Button at line 81",
+   "then": "        </Field>\n      ))}\n      <Button type=\"submit\" loading={loading} className=\"w-full\">\n        {!loading && <Send className=\"h-4 w-4\" />} {submitLabel ?? 'Submit'}\n      </Button>\n    </form>"
+  }
+ ]
+}

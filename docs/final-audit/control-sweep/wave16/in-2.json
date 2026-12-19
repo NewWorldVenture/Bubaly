@@ -1,0 +1,40 @@
+{
+ "file": "components/marketplace/listing-questions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-AB086F0AB7FB",
+   "desc": "form at line 62",
+   "then": "\n      {!isOwner && meId && (\n        <form onSubmit={ask} className=\"mb-4 flex items-start gap-2\">\n          <textarea\n            value={asking} onChange={(e) => setAsking(e.target.value)}\n            placeholder={t('listingQuestions.askTheSellerAQuestionIs')}"
+  },
+  {
+   "id": "CONTROL-7496AD199FD3",
+   "desc": "textarea at line 63",
+   "then": "      {!isOwner && meId && (\n        <form onSubmit={ask} className=\"mb-4 flex items-start gap-2\">\n          <textarea\n            value={asking} onChange={(e) => setAsking(e.target.value)}\n            placeholder={t('listingQuestions.askTheSellerAQuestionIs')}\n            className=\"min-h-[2.5rem] flex-1 rounded-xl border border-border bg-surface/40 px-3 py-2 text-sm outline-none focus:border-brand\""
+  },
+  {
+   "id": "CONTROL-84854FB47B63",
+   "desc": "Button at line 69",
+   "then": "            rows={2}\n          />\n          <Button type=\"submit\" disabled={busy || !asking.trim()}><Send className=\"h-4 w-4\" /> Ask</Button>\n        </form>\n      )}\n"
+  },
+  {
+   "id": "CONTROL-F505139534DA",
+   "desc": "AnswerForm at line 93",
+   "then": "                </div>\n              ) : isOwner ? (\n                <AnswerForm question={q} onAnswered={() => success(t('listingQuestions.answerPosted'))} onError={toastError} answererId={meId} />\n              ) : (\n                <p className=\"mt-1.5 text-xs text-muted\">{t('listingQuestions.awaitingTheSellerSReply')}</p>\n              )}"
+  },
+  {
+   "id": "CONTROL-8D99060B8DAD",
+   "desc": "form at line 123",
+   "then": "  }\n  return (\n    <form onSubmit={submit} className=\"mt-2 flex items-start gap-2\">\n      <input\n        value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder=\"Answer\u2026\"\n        className=\"flex-1 rounded-lg border border-border bg-surface/40 px-3 py-1.5 text-sm outline-none focus:border-brand\""
+  },
+  {
+   "id": "CONTROL-C487BAFD2AFE",
+   "desc": "input at line 124",
+   "then": "  return (\n    <form onSubmit={submit} className=\"mt-2 flex items-start gap-2\">\n      <input\n        value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder=\"Answer\u2026\"\n        className=\"flex-1 rounded-lg border border-border bg-surface/40 px-3 py-1.5 text-sm outline-none focus:border-brand\"\n      />"
+  },
+  {
+   "id": "CONTROL-A84F93903620",
+   "desc": "Button at line 128",
+   "then": "        className=\"flex-1 rounded-lg border border-border bg-surface/40 px-3 py-1.5 text-sm outline-none focus:border-brand\"\n      />\n      <Button type=\"submit\" size=\"sm\" disabled={busy || !answer.trim()}>{t('listingQuestions.reply')}</Button>\n    </form>\n  );\n}"
+  }
+ ]
+}

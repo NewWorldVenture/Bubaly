@@ -1,0 +1,120 @@
+{
+ "file": "components/twin/decision-simulator.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-462385C3EF03",
+   "desc": "button at line 78",
+   "then": "\n      <div className=\"mb-3 inline-flex rounded-lg border border-border bg-surface/60 p-0.5 text-sm\">\n        <button\n          onClick={() => { setTab('commitment'); setResult(null); }}\n          className={cn('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition', tab === 'commitment' ? 'bg-brand text-white' : 'text-muted hover:text-fg')}\n        >"
+  },
+  {
+   "id": "CONTROL-56646AA116E5",
+   "desc": "button at line 84",
+   "then": "          <CalendarPlus className=\"h-3.5 w-3.5\" /> {t('decisionSimulator.addACommitment')}\n        </button>\n        <button\n          onClick={() => { setTab('spend'); setResult(null); }}\n          className={cn('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition', tab === 'spend' ? 'bg-brand text-white' : 'text-muted hover:text-fg')}\n        >"
+  },
+  {
+   "id": "CONTROL-0DFC23149914",
+   "desc": "label at line 94",
+   "then": "      {tab === 'commitment' ? (\n        <div className=\"grid gap-2.5 sm:grid-cols-2\">\n          <label className=\"text-xs font-medium text-muted\">Who\n            <select value={memberId} onChange={(e) => setMemberId(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\">\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </select>"
+  },
+  {
+   "id": "CONTROL-48F56C99EFD6",
+   "desc": "select at line 95",
+   "then": "        <div className=\"grid gap-2.5 sm:grid-cols-2\">\n          <label className=\"text-xs font-medium text-muted\">Who\n            <select value={memberId} onChange={(e) => setMemberId(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\">\n              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n            </select>\n          </label>"
+  },
+  {
+   "id": "CONTROL-A08976A42CAC",
+   "desc": "label at line 99",
+   "then": "            </select>\n          </label>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.what')}\n            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('decisionSimulator.soccerTournament')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted\">Day"
+  },
+  {
+   "id": "CONTROL-763F4FD03376",
+   "desc": "input at line 100",
+   "then": "          </label>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.what')}\n            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('decisionSimulator.soccerTournament')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted\">Day\n            <input type=\"date\" value={day} onChange={(e) => setDay(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />"
+  },
+  {
+   "id": "CONTROL-710A30BBE747",
+   "desc": "label at line 102",
+   "then": "            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('decisionSimulator.soccerTournament')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted\">Day\n            <input type=\"date\" value={day} onChange={(e) => setDay(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <div className=\"grid grid-cols-2 gap-2\">"
+  },
+  {
+   "id": "CONTROL-543FD6C1B692",
+   "desc": "input at line 103",
+   "then": "          </label>\n          <label className=\"text-xs font-medium text-muted\">Day\n            <input type=\"date\" value={day} onChange={(e) => setDay(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <div className=\"grid grid-cols-2 gap-2\">\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.start')}"
+  },
+  {
+   "id": "CONTROL-DFAF64A3AA0C",
+   "desc": "label at line 106",
+   "then": "          </label>\n          <div className=\"grid grid-cols-2 gap-2\">\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.start')}\n              <input type=\"time\" value={time} onChange={(e) => setTime(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            </label>\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.minutes')}"
+  },
+  {
+   "id": "CONTROL-078624866AA7",
+   "desc": "input at line 107",
+   "then": "          <div className=\"grid grid-cols-2 gap-2\">\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.start')}\n              <input type=\"time\" value={time} onChange={(e) => setTime(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            </label>\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.minutes')}\n              <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />"
+  },
+  {
+   "id": "CONTROL-8320489E80DB",
+   "desc": "label at line 109",
+   "then": "              <input type=\"time\" value={time} onChange={(e) => setTime(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            </label>\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.minutes')}\n              <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            </label>\n          </div>"
+  },
+  {
+   "id": "CONTROL-FBC977B317B6",
+   "desc": "input at line 110",
+   "then": "            </label>\n            <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.minutes')}\n              <input type=\"number\" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            </label>\n          </div>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.repeatForWeeks')}"
+  },
+  {
+   "id": "CONTROL-E0A4003FAE05",
+   "desc": "label at line 113",
+   "then": "            </label>\n          </div>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.repeatForWeeks')}\n            <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n        </div>"
+  },
+  {
+   "id": "CONTROL-E872CBDAD26F",
+   "desc": "input at line 114",
+   "then": "          </div>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.repeatForWeeks')}\n            <input type=\"number\" min={1} max={52} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n        </div>\n      ) : ("
+  },
+  {
+   "id": "CONTROL-8D05430E5B5B",
+   "desc": "label at line 119",
+   "then": "      ) : (\n        <div className=\"grid gap-2.5 sm:grid-cols-2\">\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.budget')}\n            {budgetCategories.length > 0 ? (\n              <select value={category} onChange={(e) => setCategory(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\">\n                {budgetCategories.map((c) => <option key={c} value={c}>{c}</option>)}"
+  },
+  {
+   "id": "CONTROL-5FEC51E4EA53",
+   "desc": "select at line 121",
+   "then": "          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.budget')}\n            {budgetCategories.length > 0 ? (\n              <select value={category} onChange={(e) => setCategory(e.target.value)} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\">\n                {budgetCategories.map((c) => <option key={c} value={c}>{c}</option>)}\n              </select>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-EA638819583A",
+   "desc": "input at line 125",
+   "then": "              </select>\n            ) : (\n              <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder={t('decisionSimulator.vacation')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n            )}\n          </label>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.amount')}"
+  },
+  {
+   "id": "CONTROL-596F8ABB3A39",
+   "desc": "label at line 128",
+   "then": "            )}\n          </label>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.amount')}\n            <input type=\"number\" min={0} step={1} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"400\" className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted sm:col-span-2\">{t('decisionSimulator.whatForOptional')}"
+  },
+  {
+   "id": "CONTROL-41FD7C2E3B41",
+   "desc": "input at line 129",
+   "then": "          </label>\n          <label className=\"text-xs font-medium text-muted\">{t('decisionSimulator.amount')}\n            <input type=\"number\" min={0} step={1} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"400\" className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted sm:col-span-2\">{t('decisionSimulator.whatForOptional')}\n            <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t('decisionSimulator.twoExtraNights')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />"
+  },
+  {
+   "id": "CONTROL-1CDCF7C77751",
+   "desc": "label at line 131",
+   "then": "            <input type=\"number\" min={0} step={1} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"400\" className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n          <label className=\"text-xs font-medium text-muted sm:col-span-2\">{t('decisionSimulator.whatForOptional')}\n            <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t('decisionSimulator.twoExtraNights')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n        </div>"
+  },
+  {
+   "id": "CONTROL-47FAFA20EA60",
+   "desc": "input at line 132",
+   "then": "          </label>\n          <label className=\"text-xs font-medium text-muted sm:col-span-2\">{t('decisionSimulator.whatForOptional')}\n            <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t('decisionSimulator.twoExtraNights')} className=\"mt-1 w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-sm text-fg\" />\n          </label>\n        </div>\n      )}"
+  },
+  {
+   "id": "CONTROL-F0420618EDBB",
+   "desc": "button at line 137",
+   "then": "      )}\n\n      <button\n        onClick={run}\n        disabled={pending}\n        className=\"mt-3 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:opacity-60\""
+  },
+  {
+   "id": "CONTROL-485FE6B41299",
+   "desc": "a at line 165",
+   "then": "          )}\n          {result.verdict === 'conflict' && (\n            <a href=\"/dashboard/calendar\" className=\"mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline\">\n              {t('decisionSimulator.openTheCalendarToRearrange')} <ArrowRight className=\"h-3 w-3\" />\n            </a>\n          )}"
+  }
+ ]
+}

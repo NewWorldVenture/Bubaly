@@ -1,0 +1,62 @@
+{
+ "file": "components/ui/phone-input.tsx",
+ "test": "tests/the-phone-input-builds-an-international-number-from-a-searchable-country-picker-and-a-local-number.test.ts",
+ "tests_passed": 7,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-AB4C3496AED7",
+   "status": "covered",
+   "it": "CONTROL-AB4C3496AED7 the hidden phone field carries the E.164 number the surrounding form submits",
+   "note": "hidden input name=phone located by name; value follows a non-default local number typed into the Phone number field"
+  },
+  {
+   "id": "CONTROL-439159E5CC37",
+   "status": "covered",
+   "it": "CONTROL-439159E5CC37 CONTROL-D9B6FCE7960A the hidden dial-code and country-code fields follow the chosen country",
+   "note": "hidden input name=dialCode changes +1 -> +49 after picking Germany"
+  },
+  {
+   "id": "CONTROL-D9B6FCE7960A",
+   "status": "covered",
+   "it": "CONTROL-439159E5CC37 CONTROL-D9B6FCE7960A the hidden dial-code and country-code fields follow the chosen country",
+   "note": "hidden input name=countryCode changes US -> DE -> CA (CA shares +1 with US)"
+  },
+  {
+   "id": "CONTROL-E78F82AD067A",
+   "status": "covered",
+   "it": "CONTROL-E78F82AD067A the dial-code button is named for the country and opens and closes the country list",
+   "note": "type=button, aria-label 'Country: United States', aria-expanded/aria-controls, toggle, Escape (stopPropagation + focus back), outside mousedown closes, inside/trigger mousedown does not"
+  },
+  {
+   "id": "CONTROL-E49835E0A8D1",
+   "status": "defect",
+   "it": "CONTROL-E49835E0A8D1 the Phone number field takes the local number and reports it as one E.164 value",
+   "note": "local number field covered (type tel, label, placeholder, E.164 reporting, clearing). Defect: a full international number typed/pasted (+44 7911 123456) with US selected became +1447911123456"
+  },
+  {
+   "id": "CONTROL-3A9E03B2A8F1",
+   "status": "covered",
+   "it": "CONTROL-3A9E03B2A8F1 the country search narrows the list by name, dial code or ISO code and says when nothing matches",
+   "note": "filters by name (ger), dial code (+44), ISO (jp); empty state text; Escape closes and clears the query"
+  },
+  {
+   "id": "CONTROL-0CBCA2A7311D",
+   "status": "covered",
+   "it": "CONTROL-0CBCA2A7311D a country option selects that country, marks it selected, closes the list and returns focus to the button",
+   "note": "picking Japan updates button name, placeholder, hidden fields, onChange; aria-selected moves; Escape on an option closes"
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Typing or pasting a full international number (+44 7911 123456) into the Phone number field while another country is selected prefixes the selected dial code again, producing a wrong E.164 number (+1447911123456) that phone sign-in sends an SMS to and settings saves as the contact phone.",
+   "evidence": "components/ui/phone-input.tsx: digits = localNumber.replace(/\\D/g, ''); e164 = `${country.dialCode}${digits}` \u2014 the leading + is discarded and the country never changes. Failing test before fix: 'a full international number typed or pasted into the Phone number field switches to its country instead of gaining a second dial code' (Received 'Country: United States')."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A full international number typed or pasted into the Phone number field (+44 7911 123456) now switches the picker to that country and keeps the rest as the local number, instead of producing +1447911123456; covered by 'a full international number typed or pasted into the Phone number field switches to its country instead of gaining a second dial code' (fails before, passes after).",
+   "commit": "39470df6e2c5864820c3065910601d7911784359"
+  }
+ ]
+}

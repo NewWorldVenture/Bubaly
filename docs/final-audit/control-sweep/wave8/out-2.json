@@ -1,0 +1,150 @@
+{
+ "file": "components/modules/dining-module.tsx",
+ "test": "tests/the-dining-out-page-saves-places-hearts-favorites-and-logs-restaurant-visits.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-2185EF9EF489",
+   "status": "covered",
+   "it": "the Log visit button opens the \"Log a visit\" dialog, dated today where the family is",
+   "note": "Header 'Log visit' button; dialog opens with an empty form dated the family's today."
+  },
+  {
+   "id": "CONTROL-611FB10E2219",
+   "status": "covered",
+   "it": "the Add place button opens the \"Add a place\" dialog with an empty form",
+   "note": "Header 'Add place' button."
+  },
+  {
+   "id": "CONTROL-FB0960F9C232",
+   "status": "covered",
+   "it": "the heart button favorites a place that is not one, then shows it filled when the page re-reads",
+   "note": "Also driven by the un-favorite, in-flight (spinner, disabled, other hearts free) and refusal (error toast, no refresh) cases. Its aria-label is hard-coded English (defect 3, not fixed)."
+  },
+  {
+   "id": "CONTROL-F06F17A02D46",
+   "status": "covered",
+   "it": "the dialog's own close (X, Escape, backdrop) closes \"Add a place\"",
+   "note": "Modal's own onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-754DCD7E0285",
+   "status": "covered",
+   "it": "the \"Add a place\" form saves every field, says so, closes, empties itself and asks the page to re-read",
+   "note": "onSubmit with a cancellable event: preventDefault, action args, toast, router.refresh, dialog closed, form reset; refusal case keeps dialog and values."
+  },
+  {
+   "id": "CONTROL-046209D28ECD",
+   "status": "covered",
+   "it": "the Name field is the place's name as typed",
+   "note": "Located by its label; the fields are controlled and carry no name attribute, so the value is typed through onChange and read back from the action's argument."
+  },
+  {
+   "id": "CONTROL-6072297EE01A",
+   "status": "covered",
+   "it": "the Cuisine field is saved with the place",
+   "note": "Located by label, typed 'Oaxacan'."
+  },
+  {
+   "id": "CONTROL-EB9680C619EC",
+   "status": "covered",
+   "it": "the Price select offers $ to $$$$ and saves the level picked",
+   "note": "Options asserted; non-default '4' picked."
+  },
+  {
+   "id": "CONTROL-CE8986EAABC6",
+   "status": "covered",
+   "it": "the Rating field takes a number from 0 to 5 in tenths and saves it as a number",
+   "note": "type/min/max/step asserted; '3.7' saved as 3.7."
+  },
+  {
+   "id": "CONTROL-5CCE82DA367D",
+   "status": "covered",
+   "it": "the Cancel button closes \"Add a place\" without saving",
+   "note": "type=button; dialog gone, no action, no refresh."
+  },
+  {
+   "id": "CONTROL-49E167EC0842",
+   "status": "covered",
+   "it": "the Save place button is the form's submit, and is busy and disabled while the save is in flight",
+   "note": "Located, type=submit and the only submit in the form; disabled + loading while the action is pending."
+  },
+  {
+   "id": "CONTROL-798F57B4817B",
+   "status": "covered",
+   "it": "the dialog's own close (X, Escape, backdrop) closes \"Log a visit\"",
+   "note": "Modal's own onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-E6B80A87D71F",
+   "status": "covered",
+   "it": "the \"Log a visit\" form saves every field, says so, closes, empties itself and asks the page to re-read",
+   "note": "preventDefault, action args (cents, count, 7 PM family time), toast, refresh, closed, reset; refusal case separate."
+  },
+  {
+   "id": "CONTROL-BBB2B44BA692",
+   "status": "covered",
+   "it": "the Restaurant field is the name the visit is logged under",
+   "note": "Located by label, typed 'Pho 88'."
+  },
+  {
+   "id": "CONTROL-E17552925814",
+   "status": "covered",
+   "it": "the Total field is dollars and cents, saved as whole cents",
+   "note": "'19.99' saved as 1999."
+  },
+  {
+   "id": "CONTROL-568DF7AA26C2",
+   "status": "covered",
+   "it": "the Items field is a whole count, saved as a number",
+   "note": "'7' saved as 7."
+  },
+  {
+   "id": "CONTROL-B96E13FBADA9",
+   "status": "covered",
+   "it": "the When field is a date, saved as 7 PM that day on the family's clock",
+   "note": "Non-default winter date in New York; cleared-field case separate."
+  },
+  {
+   "id": "CONTROL-89D373C78D84",
+   "status": "covered",
+   "it": "the Cancel button closes \"Log a visit\" without saving",
+   "note": "type=button; dialog gone, no action."
+  },
+  {
+   "id": "CONTROL-05DF5F0076CC",
+   "status": "covered",
+   "it": "the Log it button is the form's submit, and is busy and disabled while the save is in flight",
+   "note": "Located, type=submit, only submit in the form; disabled + loading while pending."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A saved place's distance is stored in kilometres (dining_out.distance_km) but was printed with the unit 'mi', so 3.2 km read as 3.2 miles.",
+   "evidence": "components/modules/dining-module.tsx (before fix) line 161: {r.distance_km} mi; supabase/migrations/0104_dining_out.sql: distance_km numeric(5,1)."
+  },
+  {
+   "summary": "A visit's item count was hard-coded English with no singular: one item read '1 items', in every language.",
+   "evidence": "components/modules/dining-module.tsx (before fix) line 193: `${v.item_count} items`."
+  },
+  {
+   "summary": "The heart button's accessible name is hard-coded English ('Favorite X' / 'Unfavorite X') in every locale. Not fixed (hard-coded English only).",
+   "evidence": "components/modules/dining-module.tsx: aria-label={r.is_favorite ? `Unfavorite ${r.name}` : `Favorite ${r.name}`}."
+  },
+  {
+   "summary": "Ratings (the Avg rating tile and each place's rating) are printed as raw numbers, so a de-DE reader sees 4.3 rather than 4,3. Not fixed (minor formatting).",
+   "evidence": "components/modules/dining-module.tsx: value: stats.avgRating ?? UNKNOWN and {r.rating}."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Distance is now formatted as kilometres in the reader's locale (Intl unit format), matching the stored unit.",
+   "commit": "82d9d1c87"
+  },
+  {
+   "summary": "A visit's item count now uses the plural catalogue key shoppingModule.itemCount (already in all 7 catalogues): '1 item', '5 items'.",
+   "commit": "82d9d1c87"
+  }
+ ]
+}

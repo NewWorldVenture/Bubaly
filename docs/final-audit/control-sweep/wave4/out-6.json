@@ -1,0 +1,230 @@
+{
+ "file": "components/modules/marketplace-module.tsx",
+ "test": "tests/the-family-marketplace-board-posts-filters-and-settles-its-listings-and-offers.test.ts",
+ "tests_passed": 40,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-222135F3FE50",
+   "status": "unmapped",
+   "it": "",
+   "note": "The seed-test-data link (canSeed) is no longer in the component."
+  },
+  {
+   "id": "CONTROL-BA8016D70FEC",
+   "status": "covered",
+   "it": "CONTROL-BA8016D70FEC the header Post a listing button opens a blank post dialog, and a guest is not offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F90AB96A51F5",
+   "status": "covered",
+   "it": "CONTROL-F90AB96A51F5 typing in the search box keeps only the listings whose title matches",
+   "note": "Search box has a placeholder but no accessible label (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-6AC2A4301DEF",
+   "status": "covered",
+   "it": "CONTROL-6AC2A4301DEF the All chip lifts the type filter and shows every listing again",
+   "note": "Label \"All\" is hard-coded English (minor, recorded)."
+  },
+  {
+   "id": "CONTROL-8A75F0F75240",
+   "status": "covered",
+   "it": "CONTROL-8A75F0F75240 each type chip keeps only the listings of that type",
+   "note": "Chip labels come from KIND_LABELS, hard-coded English (minor, recorded)."
+  },
+  {
+   "id": "CONTROL-E96B06F1932A",
+   "status": "covered",
+   "it": "CONTROL-E96B06F1932A the All categories chip lifts the category filter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-64FD384FEB36",
+   "status": "covered",
+   "it": "CONTROL-64FD384FEB36 each category chip keeps only the listings in that category, together with the type chip",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-13671027B450",
+   "status": "covered",
+   "it": "CONTROL-13671027B450 an empty board offers its own Post a listing button, which opens the post dialog, and a guest is not offered it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C3C12F39537B",
+   "status": "covered",
+   "it": "CONTROL-C3C12F39537B the picture is a link to that listing, named View and its title",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4A556F1221BE",
+   "status": "covered",
+   "it": "CONTROL-4A556F1221BE the title is a link to that listing, beside its price, category, condition, place and owner",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D0118823ECC5",
+   "status": "covered",
+   "it": "CONTROL-D0118823ECC5 the owner sees a count of open offers, and the button opens them in the offers dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B590F6EBE4FA",
+   "status": "unmapped",
+   "it": "",
+   "note": "Mark complete was removed from the board (orders are finished on the Orders page); markCompleted no longer exists."
+  },
+  {
+   "id": "CONTROL-06B94F173468",
+   "status": "defect",
+   "it": "CONTROL-06B94F173468 the Edit button opens that listing in the edit dialog, and saving writes the changes to that row only",
+   "note": "Driven and saved row asserted in the named it; the board did not show the edit until a reload (defect 1, fixed in the second commit)."
+  },
+  {
+   "id": "CONTROL-9C1F93313645",
+   "status": "defect",
+   "it": "CONTROL-9C1F93313645 the Withdraw button withdraws that listing, reports a refusal, and is not offered on an auction holding bids",
+   "note": "RPC arguments and toasts asserted in the named it; the withdrawn listing stayed on the board (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-6D46156D5DB4",
+   "status": "defect",
+   "it": "CONTROL-6D46156D5DB4 the Remove button deletes that listing and its photo after a confirm, and leaves both on a decline",
+   "note": "Delete, photo removal and confirm asserted in the named it; the removed listing stayed on the board (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-1C82E3ECFE01",
+   "status": "defect",
+   "it": "CONTROL-1C82E3ECFE01 the reach-out button sends interest at the price shown for a sale or rental and a claim for the rest, once",
+   "note": "Insert, pending state and toasts asserted in the named it; the button stayed and \"Interest sent\" never appeared (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-0B372D4661A6",
+   "status": "covered",
+   "it": "CONTROL-0B372D4661A6 closing the dialog takes it off the screen, posts nothing, and deletes a photo uploaded for the abandoned listing",
+   "note": "Modal's own onClose invoked; dialog gone and the abandoned upload deleted."
+  },
+  {
+   "id": "CONTROL-6B1E8FF8AB08",
+   "status": "defect",
+   "it": "CONTROL-6B1E8FF8AB08 submitting the form posts the listing for the member and family, and a blank title is refused before any write",
+   "note": "Insert and validation asserted in the named it; the posted listing did not appear on the board (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-F04E3A3A3EC2",
+   "status": "covered",
+   "it": "CONTROL-F04E3A3A3EC2 the What is it? box is the listing title that is saved",
+   "note": "Controlled input with no name attribute; located by its label and driven through onChange."
+  },
+  {
+   "id": "CONTROL-D807FA003C55",
+   "status": "covered",
+   "it": "CONTROL-D807FA003C55 the Type select offers the seven kinds and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-11E11A2F3D6B",
+   "status": "covered",
+   "it": "CONTROL-11E11A2F3D6B the Category select offers the ten categories and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A007E503EA8F",
+   "status": "covered",
+   "it": "CONTROL-A007E503EA8F the Price box saves dollars as cents, is the Rate for a rental, and is not asked for a kind with no price",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9A88358A58BF",
+   "status": "covered",
+   "it": "CONTROL-9A88358A58BF the Per select appears for a rental, offers the four periods and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7EA4BFB3E8CF",
+   "status": "covered",
+   "it": "CONTROL-7EA4BFB3E8CF the Condition select starts unset, offers the five conditions and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D013FE8AAB37",
+   "status": "covered",
+   "it": "CONTROL-D013FE8AAB37 the Where box saves where the item is",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FAE9082981B9",
+   "status": "covered",
+   "it": "CONTROL-FAE9082981B9 the Photo control uploads a picked image, shows it, and the listing is saved with its address",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D4E084523A55",
+   "status": "covered",
+   "it": "CONTROL-D4E084523A55 the Details box saves the description",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E1E9AA6AFF03",
+   "status": "covered",
+   "it": "CONTROL-E1E9AA6AFF03 the Cancel button closes the dialog without posting and is not a submit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E6ED3C3618A",
+   "status": "covered",
+   "it": "CONTROL-2E6ED3C3618A the submit button is the form’s submit, reads Post it or Save changes, is held while saving, and a failed save keeps the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D1B9E97A1461",
+   "status": "covered",
+   "it": "CONTROL-D1B9E97A1461 closing the offers dialog takes it off the screen and decides nothing",
+   "note": "Modal's own onClose invoked; dialog gone, nothing decided."
+  },
+  {
+   "id": "CONTROL-B9158280D96D",
+   "status": "defect",
+   "it": "CONTROL-B9158280D96D Accept hands the listing to that offer’s member, holds both decisions while it runs, and closes the dialog",
+   "note": "RPC, held state, toast and dialog close asserted in the named it; the card still read \"2 offers\" and not claimed (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-5426F2E46F41",
+   "status": "defect",
+   "it": "CONTROL-5426F2E46F41 Decline declines that offer only, holds both decisions while it runs, and reports a refusal",
+   "note": "RPC, held state and toasts asserted in the named it; the declined offer stayed in the dialog with live buttons (defect 1, fixed)."
+  },
+  {
+   "id": "CONTROL-9F6D01E456E4",
+   "status": "covered",
+   "it": "CONTROL-9F6D01E456E4 a filter chip is a button, and the chosen chip of each row is the one drawn as selected",
+   "note": "Selected chip is conveyed by class only (no aria-pressed) — minor a11y, recorded."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The board never shows its own writes: after posting, editing, removing or withdrawing a listing, sending interest/a claim, or accepting/declining an offer, the screen keeps the old rows until a reload.",
+   "evidence": "marketplace_listings and marketplace_offers are absent from REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel, and no handler in components/modules/marketplace-module.tsx called refresh/setData. The 7 tests under \"the board shows each write without a reload\" fail on the first commit (62941c766) and pass after the fix."
+  },
+  {
+   "summary": "Replacing the photo of an existing listing and then cancelling leaves the listing pointing at a deleted image (not fixed: it is in the shared components/marketplace/photo-upload.tsx, also used by quick-post).",
+   "evidence": "PhotoUpload.handleFile removes `ownedPath ?? marketplacePhotoPathFromUrl(value)` as soon as the new file uploads, i.e. the saved listing's object, before the form is saved; closeModal then deletes the new upload too, and the row still names the first URL. Read from source, not driven by a test."
+  },
+  {
+   "summary": "Hard-coded English on a translated screen (minor, not fixed).",
+   "evidence": "\"All\", KIND_LABELS/CATEGORY_LABELS/CONDITION_LABELS, \"Someone\", \"(you)\", \"offer(s)\", \"shown\", \"Interest sent\"/\"Claim sent\", \"I'm interested\"/\"I have this\"/\"Claim it\"/\"Sending…\", \"Price ($)\"/\"Rate ($)\"/\"Per\", \"Saving…\"/\"Save changes\"/\"Post it\", the two offer toasts, \"Failed to load the marketplace\"; the Per select shows raw values hour/day/week/month; the status fallback prints the raw status."
+  },
+  {
+   "summary": "Minor accessibility gaps (not fixed).",
+   "evidence": "The search input has only a placeholder, no label/aria-label; filter chips show selection by colour only (no aria-pressed); Edit/Withdraw/Remove/Decline icon buttons are named without the listing or offer they act on; Withdraw acts with no confirm."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The board re-reads its listings and offers after every write that lands (post, edit, remove, withdraw, reach out, accept, decline), before the toast.",
+   "commit": "53da20afe"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{"file":"components/assistant/workspace.tsx",
+ "test":"tests/the-assistant-workspace-shows-one-pane-at-a-time-on-a-phone-behind-a-chat-plan-context-tab-switcher.test.ts",
+ "tests_passed":3,
+ "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-3CC91E175C42","status":"defect","it":"CONTROL-3CC91E175C42 each Chat / Plan / Context tab is a named type=button tab that reports its own pane when tapped, and shows a new-count badge","note":"Tab button (SegmentedControl, current line 62) is driven: type=button, role=tab, aria-selected/aria-controls, click calls onChange with its own pane for all three tabs, '{count} new' badge only on non-zero counts. Defect: its visible label/accessible name comes from WORKSPACE_PANES label 'Chat'/'Plan'/'Context', hard-coded English, never passed through t(); the test asserts the name is present but not that English is correct. Not fixed (pure hard-coded-English)."},
+  {"id":"CONTROL-E83F6F1990BD","status":"covered","it":"CONTROL-E83F6F1990BD the phone tab switcher swaps which pane is on screen: the saved chats and hero first, then the plan, then the context","note":"SegmentedControl mounted in AssistantWorkspace (current line 120, inside lg:hidden). Clicking Plan / Context / Chat calls onPaneChange, and on re-render the matching tabpanel is un-hidden, the others hidden, aria-selected moves; first-visit Chat panel shows savedChats above hero; desktop columns asserted."}
+ ],
+ "defects":[
+  {"summary":"Workspace tab labels Chat / Plan / Context are hard-coded English","evidence":"components/assistant/workspace.tsx:18-22 WORKSPACE_PANES has label: 'Chat' | 'Plan' | 'Context' rendered as {label} at line 76 with no t() call; there is no i18n key for them (only workspace.assistantWorkspace/context/conversation/planAndResults and assistantWorkspace.newCount exist). A de-DE user sees English tab names. tests/assistant-workspace.test.ts:151 pins the English labels."},
+  {"summary":"Tablist lacks the arrow-key / roving-tabindex keyboard model of the ARIA tabs pattern","evidence":"components/assistant/workspace.tsx:57-84: role=tablist with role=tab buttons but no onKeyDown and no tabIndex=-1 on inactive tabs, so Left/Right/Home/End do nothing and every tab is a separate Tab stop. Minor a11y; not fixed."}
+ ],
+ "fixed":[]
+}

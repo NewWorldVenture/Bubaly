@@ -1,0 +1,108 @@
+{
+  "file": "components/modules/care-module.tsx",
+  "test": "tests/the-care-log-records-check-ins-visits-and-well-being-for-a-family-member.test.ts",
+  "tests_passed": 16,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-404044249A1B",
+      "status": "covered",
+      "it": "CONTROL-404044249A1B the header \"Log care\" button opens a new entry for the selected member",
+      "note": "Header button opens the dialog titled 'Log care · Ada' with type check_in and the When box prefilled."
+    },
+    {
+      "id": "CONTROL-5D81438C7A36",
+      "status": "covered",
+      "it": "CONTROL-5D81438C7A36 a recipient chip switches whose care the log shows",
+      "note": "Two members with different entries; clicking Ben's chip swaps the timeline and the new-entry title."
+    },
+    {
+      "id": "CONTROL-7CED5432EE73",
+      "status": "defect",
+      "it": "CONTROL-7CED5432EE73 a quick-log button records that kind of care for the selected member now",
+      "note": "Row inserted with the right member/type/author and a translated toast; refusal case covered too. Defect: the new entry never appears on the screen (no re-read; care_log is not in the realtime publication)."
+    },
+    {
+      "id": "CONTROL-111C7536044B",
+      "status": "covered",
+      "it": "CONTROL-111C7536044B the empty log's \"Log care\" button opens a new entry for that member",
+      "note": "Empty state for Ben carries its own Log care button, distinct from the header's; it opens 'Log care · Ben'."
+    },
+    {
+      "id": "CONTROL-3D22034ABA27",
+      "status": "defect",
+      "it": "CONTROL-3D22034ABA27 the edit button opens the entry with its own values and saves the change",
+      "note": "Edit opens 'Edit care entry' prefilled; changed note is saved and the dialog closes. Defect: the timeline keeps showing the old note (no re-read after the update)."
+    },
+    {
+      "id": "CONTROL-64940AFCCEA1",
+      "status": "defect",
+      "it": "CONTROL-64940AFCCEA1 the delete button asks first, keeps the entry on a decline and deletes it on a yes",
+      "note": "Asks the translated question via window.confirm; decline keeps the row, yes deletes it with a toast. Defect: the deleted entry stays on the screen."
+    },
+    {
+      "id": "CONTROL-3A1DE723488B",
+      "status": "covered",
+      "it": "CONTROL-3A1DE723488B closing the entry dialog dismisses it without saving",
+      "note": "Invokes the Modal's own onClose; dialog gone, nothing written."
+    },
+    {
+      "id": "CONTROL-548FEBCE19B6",
+      "status": "defect",
+      "it": "CONTROL-548FEBCE19B6 submitting the entry form saves a new entry for the selected member and closes",
+      "note": "Insert with member, type, author; toast; dialog closes. Failure case: error toast, dialog stays with the typed note. Defect: the saved entry does not appear on the screen."
+    },
+    {
+      "id": "CONTROL-2B543F08637F",
+      "status": "covered",
+      "it": "CONTROL-2B543F08637F the Type select sets what kind of care is saved",
+      "note": "Located by label; non-default 'appointment' saved. Fields are controlled (no name attribute; save() reads state, not FormData)."
+    },
+    {
+      "id": "CONTROL-FD792E86C7BE",
+      "status": "covered",
+      "it": "CONTROL-FD792E86C7BE the When box saves the reading on the family's clock",
+      "note": "datetime-local 15:00 for a New York family saved as 19:00Z in all three device zones."
+    },
+    {
+      "id": "CONTROL-62F36BEE4074",
+      "status": "covered",
+      "it": "CONTROL-62F36BEE4074 the Well-being select saves the rating as a number",
+      "note": "Default is '' (not rated); '2' saved as the number 2."
+    },
+    {
+      "id": "CONTROL-D4943DDD0ADF",
+      "status": "covered",
+      "it": "CONTROL-D4943DDD0ADF the Notes box saves the note, trimmed",
+      "note": "Padded note saved trimmed."
+    },
+    {
+      "id": "CONTROL-9759D24B3BA2",
+      "status": "covered",
+      "it": "CONTROL-9759D24B3BA2 Cancel closes the dialog and saves nothing",
+      "note": "Cancel is type=button; closes the dialog with no write."
+    },
+    {
+      "id": "CONTROL-EE77C37AD9AD",
+      "status": "defect",
+      "it": "CONTROL-EE77C37AD9AD the submit button is the form's submit and is disabled while the entry saves",
+      "note": "type=submit, disabled while saving, label switches for edit. Defect (minor i18n, not fixed): labels 'Saving…', 'Save changes', 'Log care' are hard-coded English literals instead of tr() keys."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Care log writes never reach the screen: a quick-log, a new entry, an edit and a delete all toast success but the timeline and status cards keep showing the old list until a reload.",
+      "evidence": "care-module.tsx save()/quickLog()/remove() never call the hook's refresh(), and care_log is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel and never re-reads on its own."
+    },
+    {
+      "summary": "Hard-coded English on the care screen: the submit button's 'Saving…' / 'Save changes' / 'Log care', the 'Well-being' status-card heading and the 'by {name}' author line.",
+      "evidence": "care-module.tsx lines 241, 303 and 356 use string literals instead of tr() keys."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Care log writes never reach the screen (quick-log, new entry, edit, delete now re-read the list after a successful write)",
+      "commit": "b4a3dcb17"
+    }
+  ]
+}

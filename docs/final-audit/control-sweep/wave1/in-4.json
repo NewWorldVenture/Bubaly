@@ -1,0 +1,370 @@
+{
+ "file": "components/modules/career-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-695B3A089BB2",
+   "desc": "ErrorState at line 131",
+   "then": "  const refresh = () => { void profiles.refresh(); void apps.refresh(); void resumes.refresh(); };\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={tr('careerModule.couldNotLoadTheCareer')} onRetry={refresh} />;\n\n  const AppRow = ({ a }: { a: Application }) => {\n  const tr = useTranslations();"
+  },
+  {
+   "id": "CONTROL-676B124B7BB9",
+   "desc": "Button at line 151",
+   "then": "          </div>\n          <div className=\"flex shrink-0 items-center gap-0.5\">\n            {next && OPEN_STAGES.includes(a.stage) && <Button size=\"sm\" variant=\"secondary\" onClick={() => moveStage(a, next.value)}><ArrowRight className=\"h-3.5 w-3.5\" /> {next.label}</Button>}\n            {a.url && <a href={a.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('career.openPosting')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n            <button onClick={() => setAppForm({ open: true, application: a })} aria-label={`Edit ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteApplication(a)} aria-label={`Delete ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-D15B997313BB",
+   "desc": "a at line 152",
+   "then": "          <div className=\"flex shrink-0 items-center gap-0.5\">\n            {next && OPEN_STAGES.includes(a.stage) && <Button size=\"sm\" variant=\"secondary\" onClick={() => moveStage(a, next.value)}><ArrowRight className=\"h-3.5 w-3.5\" /> {next.label}</Button>}\n            {a.url && <a href={a.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('career.openPosting')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n            <button onClick={() => setAppForm({ open: true, application: a })} aria-label={`Edit ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteApplication(a)} aria-label={`Delete ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-6635FD9CEED6",
+   "desc": "ExternalLink at line 152",
+   "then": "          <div className=\"flex shrink-0 items-center gap-0.5\">\n            {next && OPEN_STAGES.includes(a.stage) && <Button size=\"sm\" variant=\"secondary\" onClick={() => moveStage(a, next.value)}><ArrowRight className=\"h-3.5 w-3.5\" /> {next.label}</Button>}\n            {a.url && <a href={a.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('career.openPosting')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n            <button onClick={() => setAppForm({ open: true, application: a })} aria-label={`Edit ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteApplication(a)} aria-label={`Delete ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-F89C4581BBB6",
+   "desc": "button at line 153",
+   "then": "            {next && OPEN_STAGES.includes(a.stage) && <Button size=\"sm\" variant=\"secondary\" onClick={() => moveStage(a, next.value)}><ArrowRight className=\"h-3.5 w-3.5\" /> {next.label}</Button>}\n            {a.url && <a href={a.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('career.openPosting')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n            <button onClick={() => setAppForm({ open: true, application: a })} aria-label={`Edit ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteApplication(a)} aria-label={`Delete ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>\n        </div>"
+  },
+  {
+   "id": "CONTROL-CF33CBC55CF5",
+   "desc": "button at line 154",
+   "then": "            {a.url && <a href={a.url} target=\"_blank\" rel=\"noreferrer\" aria-label={tr('career.openPosting')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><ExternalLink className=\"h-4 w-4\" /></a>}\n            <button onClick={() => setAppForm({ open: true, application: a })} aria-label={`Edit ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n            <button onClick={() => deleteApplication(a)} aria-label={`Delete ${a.company}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n          </div>\n        </div>\n      </li>"
+  },
+  {
+   "id": "CONTROL-A99247676B4D",
+   "desc": "Button at line 169",
+   "then": "          <div className=\"flex flex-wrap items-center gap-2\">\n            <AiInsight kind=\"career\" iconOnly />\n            {profile && <Button variant=\"secondary\" onClick={() => setResumeForm({ open: true, resume: null })}><FileText className=\"h-4 w-4\" /> {tr('career.resume')}</Button>}\n            {profile && <Button onClick={() => setAppForm({ open: true, application: null })}><Plus className=\"h-4 w-4\" /> {tr('career.application')}</Button>}\n            <Button variant={profile ? 'ghost' : 'primary'} onClick={() => setProfileForm({ open: true, profile: null })}><Briefcase className=\"h-4 w-4\" /> {profile ? 'New search' : 'Start a search'}</Button>\n          </div>"
+  },
+  {
+   "id": "CONTROL-57D27C2E3D55",
+   "desc": "Button at line 170",
+   "then": "            <AiInsight kind=\"career\" iconOnly />\n            {profile && <Button variant=\"secondary\" onClick={() => setResumeForm({ open: true, resume: null })}><FileText className=\"h-4 w-4\" /> {tr('career.resume')}</Button>}\n            {profile && <Button onClick={() => setAppForm({ open: true, application: null })}><Plus className=\"h-4 w-4\" /> {tr('career.application')}</Button>}\n            <Button variant={profile ? 'ghost' : 'primary'} onClick={() => setProfileForm({ open: true, profile: null })}><Briefcase className=\"h-4 w-4\" /> {profile ? 'New search' : 'Start a search'}</Button>\n          </div>\n        }"
+  },
+  {
+   "id": "CONTROL-3C2AC13CE7BA",
+   "desc": "Button at line 171",
+   "then": "            {profile && <Button variant=\"secondary\" onClick={() => setResumeForm({ open: true, resume: null })}><FileText className=\"h-4 w-4\" /> {tr('career.resume')}</Button>}\n            {profile && <Button onClick={() => setAppForm({ open: true, application: null })}><Plus className=\"h-4 w-4\" /> {tr('career.application')}</Button>}\n            <Button variant={profile ? 'ghost' : 'primary'} onClick={() => setProfileForm({ open: true, profile: null })}><Briefcase className=\"h-4 w-4\" /> {profile ? 'New search' : 'Start a search'}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-4EA3A28C309B",
+   "desc": "Button at line 177",
+   "then": "\n      {profiles.data.length === 0 || !profile || !stats || !salary ? (\n        <EmptyState icon={Briefcase} title={tr('career.noCareerProfilesYet')} description={tr('careerModule.startWithWhoIsLooking')} action={<Button onClick={() => setProfileForm({ open: true, profile: null })}><Briefcase className=\"h-4 w-4\" /> {tr('career.startAProfile')}</Button>} />\n      ) : (\n        <>\n          {(profiles.data.length > 1) && ("
+  },
+  {
+   "id": "CONTROL-22A76700ABF0",
+   "desc": "button at line 183",
+   "then": "            <div className=\"flex flex-wrap items-center gap-2\" role=\"tablist\" aria-label={tr('career.jobSearch')}>\n              {visibleProfiles.map((p) => (\n                <button key={p.id} role=\"tab\" aria-selected={p.id === profileId} onClick={() => setProfileId(p.id)} className={cn('rounded-full border px-3 py-1.5 text-sm transition coarse:min-h-11', p.id === profileId ? 'border-brand bg-brand/15 text-brand-text' : 'border-border bg-surface/40 text-muted hover:text-fg', !p.is_active && 'opacity-60')}>\n                  {nameOf(p.member_id)} <span className=\"text-xs opacity-70\">\u00b7 {p.title}</span>\n                </button>\n              ))}"
+  },
+  {
+   "id": "CONTROL-18A8C37D1D8C",
+   "desc": "button at line 187",
+   "then": "                </button>\n              ))}\n              {profiles.data.some((p) => !p.is_active) && <button onClick={() => setShowArchived((v) => !v)} className=\"text-xs text-muted hover:text-fg\">{showArchived ? 'Hide' : 'Show'} {tr('career.pastSearches')}</button>}\n            </div>\n          )}\n"
+  },
+  {
+   "id": "CONTROL-3130BB95E47C",
+   "desc": "button at line 201",
+   "then": "              </div>\n              <div className=\"flex items-center gap-1\">\n                <button onClick={() => archiveProfile(profile, !profile.is_active)} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:text-fg\">{profile.is_active ? 'Archive search' : 'Reopen'}</button>\n                <button onClick={() => setProfileForm({ open: true, profile })} aria-label={tr('career.editProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                <button onClick={() => deleteProfile(profile)} aria-label={tr('career.deleteProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n              </div>"
+  },
+  {
+   "id": "CONTROL-31B0D5A12156",
+   "desc": "button at line 202",
+   "then": "              <div className=\"flex items-center gap-1\">\n                <button onClick={() => archiveProfile(profile, !profile.is_active)} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:text-fg\">{profile.is_active ? 'Archive search' : 'Reopen'}</button>\n                <button onClick={() => setProfileForm({ open: true, profile })} aria-label={tr('career.editProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                <button onClick={() => deleteProfile(profile)} aria-label={tr('career.deleteProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>"
+  },
+  {
+   "id": "CONTROL-70EDB59DF91E",
+   "desc": "button at line 203",
+   "then": "                <button onClick={() => archiveProfile(profile, !profile.is_active)} className=\"rounded-lg px-2 py-1 text-xs text-muted hover:text-fg\">{profile.is_active ? 'Archive search' : 'Reopen'}</button>\n                <button onClick={() => setProfileForm({ open: true, profile })} aria-label={tr('career.editProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                <button onClick={() => deleteProfile(profile)} aria-label={tr('career.deleteProfile')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n              </div>\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-B28160B78594",
+   "desc": "button at line 233",
+   "then": "          <div className=\"flex items-center gap-2 border-b border-border\" role=\"tablist\">\n            {([['pipeline', `Pipeline (${stats.total})`], ['resumes', `Resumes (${myResumes.length})`], ['map', 'Career map']] as const).map(([key, label]) => (\n              <button key={key} role=\"tab\" aria-selected={tab === key} onClick={() => setTab(key)} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === key ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{label}</button>\n            ))}\n            {tab === 'pipeline' && <label className=\"ml-auto flex items-center gap-1.5 pb-1 text-xs text-muted\"><input type=\"checkbox\" checked={showClosed} onChange={(e) => setShowClosed(e.target.checked)} className=\"accent-brand\" /> {tr('career.showClosed')}</label>}\n          </div>"
+  },
+  {
+   "id": "CONTROL-B7BB6757FADE",
+   "desc": "label at line 235",
+   "then": "              <button key={key} role=\"tab\" aria-selected={tab === key} onClick={() => setTab(key)} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === key ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{label}</button>\n            ))}\n            {tab === 'pipeline' && <label className=\"ml-auto flex items-center gap-1.5 pb-1 text-xs text-muted\"><input type=\"checkbox\" checked={showClosed} onChange={(e) => setShowClosed(e.target.checked)} className=\"accent-brand\" /> {tr('career.showClosed')}</label>}\n          </div>\n\n          {tab === 'pipeline' && ("
+  },
+  {
+   "id": "CONTROL-6D374A839F89",
+   "desc": "input at line 235",
+   "then": "              <button key={key} role=\"tab\" aria-selected={tab === key} onClick={() => setTab(key)} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === key ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{label}</button>\n            ))}\n            {tab === 'pipeline' && <label className=\"ml-auto flex items-center gap-1.5 pb-1 text-xs text-muted\"><input type=\"checkbox\" checked={showClosed} onChange={(e) => setShowClosed(e.target.checked)} className=\"accent-brand\" /> {tr('career.showClosed')}</label>}\n          </div>\n\n          {tab === 'pipeline' && ("
+  },
+  {
+   "id": "CONTROL-B32DF267AA07",
+   "desc": "Button at line 240",
+   "then": "          {tab === 'pipeline' && (\n            myApps.length === 0 ? (\n              <EmptyState icon={Briefcase} title={tr('career.nothingInThePipeline')} description={tr('careerModule.saveTheRolesWorthApplying')} action={<Button onClick={() => setAppForm({ open: true, application: null })}><Plus className=\"h-4 w-4\" /> {tr('career.firstApplication')}</Button>} />\n            ) : (\n              <div className=\"space-y-5\">\n                {nudges.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-032E3B0B05DD",
+   "desc": "Button at line 266",
+   "then": "          {tab === 'resumes' && (\n            myResumes.length === 0 ? (\n              <EmptyState icon={FileText} title={tr('career.noResumeVersions')} description={tr('careerModule.pasteTheResumeTextAnd')} action={<Button onClick={() => setResumeForm({ open: true, resume: null })}><FileText className=\"h-4 w-4\" /> {tr('career.addAResume')}</Button>} />\n            ) : (\n              <ul className=\"grid gap-3 md:grid-cols-2\">\n                {myResumes.map((r) => {"
+  },
+  {
+   "id": "CONTROL-4B4CF196F565",
+   "desc": "button at line 281",
+   "then": "                        </div>\n                        <div className=\"flex shrink-0 items-center gap-0.5\">\n                          {!r.is_primary && <button onClick={() => setPrimary(r)} aria-label={tr('career.makePrimary')} title={tr('career.makePrimary')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Star className=\"h-4 w-4\" /></button>}\n                          <button onClick={() => setResumeForm({ open: true, resume: r })} aria-label={`Edit ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                          <button onClick={() => deleteResume(r)} aria-label={`Delete ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-EC1782CEC20C",
+   "desc": "button at line 282",
+   "then": "                        <div className=\"flex shrink-0 items-center gap-0.5\">\n                          {!r.is_primary && <button onClick={() => setPrimary(r)} aria-label={tr('career.makePrimary')} title={tr('career.makePrimary')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Star className=\"h-4 w-4\" /></button>}\n                          <button onClick={() => setResumeForm({ open: true, resume: r })} aria-label={`Edit ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                          <button onClick={() => deleteResume(r)} aria-label={`Delete ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                        </div>\n                      </div>"
+  },
+  {
+   "id": "CONTROL-5383D7D9E5E7",
+   "desc": "button at line 283",
+   "then": "                          {!r.is_primary && <button onClick={() => setPrimary(r)} aria-label={tr('career.makePrimary')} title={tr('career.makePrimary')} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Star className=\"h-4 w-4\" /></button>}\n                          <button onClick={() => setResumeForm({ open: true, resume: r })} aria-label={`Edit ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-fg\"><Pencil className=\"h-4 w-4\" /></button>\n                          <button onClick={() => deleteResume(r)} aria-label={`Delete ${r.title}`} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><Trash2 className=\"h-4 w-4\" /></button>\n                        </div>\n                      </div>\n                    </li>"
+  },
+  {
+   "id": "CONTROL-50F51D10E639",
+   "desc": "ProfileForm at line 314",
+   "then": "\n      {profileForm.open && (\n        <ProfileForm familyId={familyId} userId={userId} members={members} profile={profileForm.profile} defaultMember={selfMember?.id ?? null} onClose={() => setProfileForm({ open: false, profile: null })} onSaved={(id) => { setProfileForm({ open: false, profile: null }); setProfileId(id); success(tr('careerModule.profileSaved')); }} />\n      )}\n      {appForm.open && profile && (\n        <ApplicationForm familyId={familyId} userId={userId} profile={profile} resumes={myResumes} application={appForm.application} onClose={() => setAppForm({ open: false, application: null })} onSaved={() => { setAppForm({ open: false, application: null }); success(tr('careerModule.applicationSaved')); }} />"
+  },
+  {
+   "id": "CONTROL-AF4881C84306",
+   "desc": "ApplicationForm at line 317",
+   "then": "      )}\n      {appForm.open && profile && (\n        <ApplicationForm familyId={familyId} userId={userId} profile={profile} resumes={myResumes} application={appForm.application} onClose={() => setAppForm({ open: false, application: null })} onSaved={() => { setAppForm({ open: false, application: null }); success(tr('careerModule.applicationSaved')); }} />\n      )}\n      {resumeForm.open && profile && (\n        <ResumeForm familyId={familyId} userId={userId} profile={profile} resume={resumeForm.resume} isFirst={myResumes.length === 0} onClose={() => setResumeForm({ open: false, resume: null })} onSaved={() => { setResumeForm({ open: false, resume: null }); success(tr('careerModule.resumeSaved')); }} />"
+  },
+  {
+   "id": "CONTROL-3EB6BF71C7F8",
+   "desc": "ResumeForm at line 320",
+   "then": "      )}\n      {resumeForm.open && profile && (\n        <ResumeForm familyId={familyId} userId={userId} profile={profile} resume={resumeForm.resume} isFirst={myResumes.length === 0} onClose={() => setResumeForm({ open: false, resume: null })} onSaved={() => { setResumeForm({ open: false, resume: null }); success(tr('careerModule.resumeSaved')); }} />\n      )}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-EC7EEEB9CE94",
+   "desc": "Modal at line 355",
+   "then": "\n  return (\n    <Modal open title={profile ? 'Edit job search' : 'Start a job search'} description={tr('careerModule.oneSearchPerGoalA')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={profile?.member_id ?? defaultMember ?? ''} disabled={!!profile}>{!profile && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-34418AB10C91",
+   "desc": "form at line 356",
+   "then": "  return (\n    <Modal open title={profile ? 'Edit job search' : 'Start a job search'} description={tr('careerModule.oneSearchPerGoalA')} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={profile?.member_id ?? defaultMember ?? ''} disabled={!!profile}>{!profile && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('career.searchName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={profile?.title ?? ''} placeholder={tr('career.nextOpsRoleSummerJob2026')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-FD09E2C17A6F",
+   "desc": "Select at line 358",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={profile?.member_id ?? defaultMember ?? ''} disabled={!!profile}>{!profile && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('career.searchName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={profile?.title ?? ''} placeholder={tr('career.nextOpsRoleSummerJob2026')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-51067E6020F5",
+   "desc": "Input at line 359",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label=\"Who\" required>{(id) => <Select id={id} name=\"member_id\" defaultValue={profile?.member_id ?? defaultMember ?? ''} disabled={!!profile}>{!profile && <option value=\"\">Choose\u2026</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={tr('career.searchName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={profile?.title ?? ''} placeholder={tr('career.nextOpsRoleSummerJob2026')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={profile?.status ?? 'exploring'}>{CAREER_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-045A652C2C65",
+   "desc": "Select at line 362",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={profile?.status ?? 'exploring'}>{CAREER_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.headline')}>{(id) => <Input id={id} name=\"headline\" defaultValue={profile?.headline ?? ''} placeholder={tr('career.operationsManager8YrsLogistics')} />}</Field>\n        </div>\n        <Field label={tr('career.targetRolesCommaSeparated')} hint={tr('careerModule.eGDataAnalystProject')}>{(id) => <Input id={id} name=\"target_roles\" defaultValue={profile?.target_roles.join(', ') ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-5E503AE8ADB5",
+   "desc": "Input at line 363",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.status')}>{(id) => <Select id={id} name=\"status\" defaultValue={profile?.status ?? 'exploring'}>{CAREER_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.headline')}>{(id) => <Input id={id} name=\"headline\" defaultValue={profile?.headline ?? ''} placeholder={tr('career.operationsManager8YrsLogistics')} />}</Field>\n        </div>\n        <Field label={tr('career.targetRolesCommaSeparated')} hint={tr('careerModule.eGDataAnalystProject')}>{(id) => <Input id={id} name=\"target_roles\" defaultValue={profile?.target_roles.join(', ') ?? ''} />}</Field>\n        <Field label={tr('career.skillsYouHaveCommaSeparated')}>{(id) => <Textarea id={id} name=\"skills\" rows={2} defaultValue={profile?.skills.join(', ') ?? ''} placeholder={tr('career.sqlExcelTeamLeadershipCpr')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-40C1925876E4",
+   "desc": "Input at line 365",
+   "then": "          <Field label={tr('career.headline')}>{(id) => <Input id={id} name=\"headline\" defaultValue={profile?.headline ?? ''} placeholder={tr('career.operationsManager8YrsLogistics')} />}</Field>\n        </div>\n        <Field label={tr('career.targetRolesCommaSeparated')} hint={tr('careerModule.eGDataAnalystProject')}>{(id) => <Input id={id} name=\"target_roles\" defaultValue={profile?.target_roles.join(', ') ?? ''} />}</Field>\n        <Field label={tr('career.skillsYouHaveCommaSeparated')}>{(id) => <Textarea id={id} name=\"skills\" rows={2} defaultValue={profile?.skills.join(', ') ?? ''} placeholder={tr('career.sqlExcelTeamLeadershipCpr')} />}</Field>\n        <Field label={tr('career.keywordsTheTargetRolesAskFor')} hint=\"Copy from real postings; resumes are scored against these\">{(id) => <Textarea id={id} name=\"target_keywords\" rows={2} defaultValue={profile?.target_keywords.join(', ') ?? ''} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-3A2CD6A6443D",
+   "desc": "Textarea at line 366",
+   "then": "        </div>\n        <Field label={tr('career.targetRolesCommaSeparated')} hint={tr('careerModule.eGDataAnalystProject')}>{(id) => <Input id={id} name=\"target_roles\" defaultValue={profile?.target_roles.join(', ') ?? ''} />}</Field>\n        <Field label={tr('career.skillsYouHaveCommaSeparated')}>{(id) => <Textarea id={id} name=\"skills\" rows={2} defaultValue={profile?.skills.join(', ') ?? ''} placeholder={tr('career.sqlExcelTeamLeadershipCpr')} />}</Field>\n        <Field label={tr('career.keywordsTheTargetRolesAskFor')} hint=\"Copy from real postings; resumes are scored against these\">{(id) => <Textarea id={id} name=\"target_keywords\" rows={2} defaultValue={profile?.target_keywords.join(', ') ?? ''} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.type')}>{(id) => <Select id={id} name=\"employment_type\" defaultValue={profile?.employment_type ?? 'full_time'}>{EMPLOYMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E71104A0CF09",
+   "desc": "Textarea at line 367",
+   "then": "        <Field label={tr('career.targetRolesCommaSeparated')} hint={tr('careerModule.eGDataAnalystProject')}>{(id) => <Input id={id} name=\"target_roles\" defaultValue={profile?.target_roles.join(', ') ?? ''} />}</Field>\n        <Field label={tr('career.skillsYouHaveCommaSeparated')}>{(id) => <Textarea id={id} name=\"skills\" rows={2} defaultValue={profile?.skills.join(', ') ?? ''} placeholder={tr('career.sqlExcelTeamLeadershipCpr')} />}</Field>\n        <Field label={tr('career.keywordsTheTargetRolesAskFor')} hint=\"Copy from real postings; resumes are scored against these\">{(id) => <Textarea id={id} name=\"target_keywords\" rows={2} defaultValue={profile?.target_keywords.join(', ') ?? ''} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.type')}>{(id) => <Select id={id} name=\"employment_type\" defaultValue={profile?.employment_type ?? 'full_time'}>{EMPLOYMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={profile?.work_mode ?? 'any'}>{WORK_MODES.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-E50A9ED4C7E9",
+   "desc": "Select at line 369",
+   "then": "        <Field label={tr('career.keywordsTheTargetRolesAskFor')} hint=\"Copy from real postings; resumes are scored against these\">{(id) => <Textarea id={id} name=\"target_keywords\" rows={2} defaultValue={profile?.target_keywords.join(', ') ?? ''} />}</Field>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.type')}>{(id) => <Select id={id} name=\"employment_type\" defaultValue={profile?.employment_type ?? 'full_time'}>{EMPLOYMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={profile?.work_mode ?? 'any'}>{WORK_MODES.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.targetPayYrOrHr')}>{(id) => <Input id={id} name=\"salary_target\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(profile?.salary_target_cents)} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-E3B022A4D9E1",
+   "desc": "Select at line 370",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.type')}>{(id) => <Select id={id} name=\"employment_type\" defaultValue={profile?.employment_type ?? 'full_time'}>{EMPLOYMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={profile?.work_mode ?? 'any'}>{WORK_MODES.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.targetPayYrOrHr')}>{(id) => <Input id={id} name=\"salary_target\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(profile?.salary_target_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-10317FE4A5DE",
+   "desc": "Input at line 371",
+   "then": "          <Field label={tr('career.type')}>{(id) => <Select id={id} name=\"employment_type\" defaultValue={profile?.employment_type ?? 'full_time'}>{EMPLOYMENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={profile?.work_mode ?? 'any'}>{WORK_MODES.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.targetPayYrOrHr')}>{(id) => <Input id={id} name=\"salary_target\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(profile?.salary_target_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={profile?.location ?? ''} placeholder={tr('career.austinTx')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-ADDB7FB46055",
+   "desc": "Input at line 374",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={profile?.location ?? ''} placeholder={tr('career.austinTx')} />}</Field>\n          <Field label={tr('career.applicationsPerWeekGoal')}>{(id) => <Input id={id} name=\"weekly_goal\" type=\"number\" min={0} max={100} defaultValue={profile?.weekly_goal ?? 5} />}</Field>\n        </div>\n        <Field label={tr('career.summaryNotes')}>{(id) => <Textarea id={id} name=\"summary\" rows={2} defaultValue={profile?.summary ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-BA4ABD6FA717",
+   "desc": "Input at line 375",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={profile?.location ?? ''} placeholder={tr('career.austinTx')} />}</Field>\n          <Field label={tr('career.applicationsPerWeekGoal')}>{(id) => <Input id={id} name=\"weekly_goal\" type=\"number\" min={0} max={100} defaultValue={profile?.weekly_goal ?? 5} />}</Field>\n        </div>\n        <Field label={tr('career.summaryNotes')}>{(id) => <Textarea id={id} name=\"summary\" rows={2} defaultValue={profile?.summary ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">"
+  },
+  {
+   "id": "CONTROL-1B816E28F5D0",
+   "desc": "Textarea at line 377",
+   "then": "          <Field label={tr('career.applicationsPerWeekGoal')}>{(id) => <Input id={id} name=\"weekly_goal\" type=\"number\" min={0} max={100} defaultValue={profile?.weekly_goal ?? 5} />}</Field>\n        </div>\n        <Field label={tr('career.summaryNotes')}>{(id) => <Textarea id={id} name=\"summary\" rows={2} defaultValue={profile?.summary ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveProfile')}</Button>"
+  },
+  {
+   "id": "CONTROL-4C7B491E56BA",
+   "desc": "Button at line 379",
+   "then": "        <Field label={tr('career.summaryNotes')}>{(id) => <Textarea id={id} name=\"summary\" rows={2} defaultValue={profile?.summary ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveProfile')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-85C63C2D5549",
+   "desc": "Button at line 380",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveProfile')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-9F64E6BA8E52",
+   "desc": "Modal at line 420",
+   "then": "\n  return (\n    <Modal open title={application ? 'Edit application' : 'Add an application'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.company')} required>{(id) => <Input id={id} name=\"company\" defaultValue={application?.company ?? ''} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-63D0E24D3D4A",
+   "desc": "form at line 421",
+   "then": "  return (\n    <Modal open title={application ? 'Edit application' : 'Add an application'} onClose={onClose}>\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.company')} required>{(id) => <Input id={id} name=\"company\" defaultValue={application?.company ?? ''} autoFocus />}</Field>\n          <Field label={tr('career.role')} required>{(id) => <Input id={id} name=\"role_title\" defaultValue={application?.role_title ?? profile.target_roles[0] ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-15A56AC449D9",
+   "desc": "Input at line 423",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.company')} required>{(id) => <Input id={id} name=\"company\" defaultValue={application?.company ?? ''} autoFocus />}</Field>\n          <Field label={tr('career.role')} required>{(id) => <Input id={id} name=\"role_title\" defaultValue={application?.role_title ?? profile.target_roles[0] ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C22C256FFB38",
+   "desc": "Input at line 424",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.company')} required>{(id) => <Input id={id} name=\"company\" defaultValue={application?.company ?? ''} autoFocus />}</Field>\n          <Field label={tr('career.role')} required>{(id) => <Input id={id} name=\"role_title\" defaultValue={application?.role_title ?? profile.target_roles[0] ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.stage')}>{(id) => <Select id={id} name=\"stage\" defaultValue={application?.stage ?? 'saved'}>{JOB_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-2B2746D547F3",
+   "desc": "Select at line 427",
+   "then": "        </div>\n        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.stage')}>{(id) => <Select id={id} name=\"stage\" defaultValue={application?.stage ?? 'saved'}>{JOB_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.appliedOn')}>{(id) => <Input id={id} name=\"applied_on\" type=\"date\" defaultValue={application?.applied_on ?? ''} />}</Field>\n          <Field label={tr('career.source')}>{(id) => <Input id={id} name=\"source\" defaultValue={application?.source ?? ''} placeholder={tr('career.linkedinReferral')} />}</Field>\n        </div>"
+  },
+  {
+   "id": "CONTROL-346DFF986AD9",
+   "desc": "Input at line 428",
+   "then": "        <div className=\"grid grid-cols-3 gap-3\">\n          <Field label={tr('career.stage')}>{(id) => <Select id={id} name=\"stage\" defaultValue={application?.stage ?? 'saved'}>{JOB_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.appliedOn')}>{(id) => <Input id={id} name=\"applied_on\" type=\"date\" defaultValue={application?.applied_on ?? ''} />}</Field>\n          <Field label={tr('career.source')}>{(id) => <Input id={id} name=\"source\" defaultValue={application?.source ?? ''} placeholder={tr('career.linkedinReferral')} />}</Field>\n        </div>\n        <Field label={tr('career.postingLink')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={application?.url ?? ''} placeholder=\"https://\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-9F367A2AB018",
+   "desc": "Input at line 429",
+   "then": "          <Field label={tr('career.stage')}>{(id) => <Select id={id} name=\"stage\" defaultValue={application?.stage ?? 'saved'}>{JOB_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</Select>}</Field>\n          <Field label={tr('career.appliedOn')}>{(id) => <Input id={id} name=\"applied_on\" type=\"date\" defaultValue={application?.applied_on ?? ''} />}</Field>\n          <Field label={tr('career.source')}>{(id) => <Input id={id} name=\"source\" defaultValue={application?.source ?? ''} placeholder={tr('career.linkedinReferral')} />}</Field>\n        </div>\n        <Field label={tr('career.postingLink')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={application?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-4E20407AA8DB",
+   "desc": "Input at line 431",
+   "then": "          <Field label={tr('career.source')}>{(id) => <Input id={id} name=\"source\" defaultValue={application?.source ?? ''} placeholder={tr('career.linkedinReferral')} />}</Field>\n        </div>\n        <Field label={tr('career.postingLink')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={application?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={application?.location ?? ''} />}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={application?.work_mode ?? ''}><option value=\"\">{tr('career.unknown')}</option><option value=\"remote\">{tr('career.remote')}</option><option value=\"hybrid\">{tr('career.hybrid')}</option><option value=\"onsite\">On-site</option></Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-BCC137D9D635",
+   "desc": "Input at line 433",
+   "then": "        <Field label={tr('career.postingLink')}>{(id) => <Input id={id} name=\"url\" type=\"url\" defaultValue={application?.url ?? ''} placeholder=\"https://\" />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={application?.location ?? ''} />}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={application?.work_mode ?? ''}><option value=\"\">{tr('career.unknown')}</option><option value=\"remote\">{tr('career.remote')}</option><option value=\"hybrid\">{tr('career.hybrid')}</option><option value=\"onsite\">On-site</option></Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-0D96E6C263F8",
+   "desc": "Select at line 434",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.location')}>{(id) => <Input id={id} name=\"location\" defaultValue={application?.location ?? ''} />}</Field>\n          <Field label={tr('career.workMode')}>{(id) => <Select id={id} name=\"work_mode\" defaultValue={application?.work_mode ?? ''}><option value=\"\">{tr('career.unknown')}</option><option value=\"remote\">{tr('career.remote')}</option><option value=\"hybrid\">{tr('career.hybrid')}</option><option value=\"onsite\">On-site</option></Select>}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.salaryFrom')}>{(id) => <Input id={id} name=\"salary_min\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(application?.salary_min_cents)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-63A18A42D26D",
+   "desc": "Input at line 437",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.salaryFrom')}>{(id) => <Input id={id} name=\"salary_min\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(application?.salary_min_cents)} />}</Field>\n          <Field label={tr('career.salaryTo')}>{(id) => <Input id={id} name=\"salary_max\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(application?.salary_max_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-C68028682260",
+   "desc": "Input at line 438",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.salaryFrom')}>{(id) => <Input id={id} name=\"salary_min\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(application?.salary_min_cents)} />}</Field>\n          <Field label={tr('career.salaryTo')}>{(id) => <Input id={id} name=\"salary_max\" type=\"number\" min={0} step={100} defaultValue={centsToDollars(application?.salary_max_cents)} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.nextStep')}>{(id) => <Input id={id} name=\"next_step\" defaultValue={application?.next_step ?? ''} placeholder={tr('career.followUpPhoneScreenSendPortfolio')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-D92CE88EF68A",
+   "desc": "Input at line 441",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.nextStep')}>{(id) => <Input id={id} name=\"next_step\" defaultValue={application?.next_step ?? ''} placeholder={tr('career.followUpPhoneScreenSendPortfolio')} />}</Field>\n          <Field label=\"Due\">{(id) => <Input id={id} name=\"next_step_on\" type=\"date\" defaultValue={application?.next_step_on ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-01541481C2F1",
+   "desc": "Input at line 442",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.nextStep')}>{(id) => <Input id={id} name=\"next_step\" defaultValue={application?.next_step ?? ''} placeholder={tr('career.followUpPhoneScreenSendPortfolio')} />}</Field>\n          <Field label=\"Due\">{(id) => <Input id={id} name=\"next_step_on\" type=\"date\" defaultValue={application?.next_step_on ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.contact')}>{(id) => <Input id={id} name=\"contact_name\" defaultValue={application?.contact_name ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-2187B6ECC2EC",
+   "desc": "Input at line 445",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.contact')}>{(id) => <Input id={id} name=\"contact_name\" defaultValue={application?.contact_name ?? ''} />}</Field>\n          <Field label={tr('career.contactEmail')}>{(id) => <Input id={id} name=\"contact_email\" type=\"email\" defaultValue={application?.contact_email ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-D42080BEEBC2",
+   "desc": "Input at line 446",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.contact')}>{(id) => <Input id={id} name=\"contact_name\" defaultValue={application?.contact_name ?? ''} />}</Field>\n          <Field label={tr('career.contactEmail')}>{(id) => <Input id={id} name=\"contact_email\" type=\"email\" defaultValue={application?.contact_email ?? ''} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.resumeUsed')}>{(id) => <Select id={id} name=\"resume_id\" defaultValue={application?.resume_id ?? resumes.find((r) => r.is_primary)?.id ?? ''}><option value=\"\">\u2014</option>{resumes.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-0DB4AA95B57C",
+   "desc": "Select at line 449",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.resumeUsed')}>{(id) => <Select id={id} name=\"resume_id\" defaultValue={application?.resume_id ?? resumes.find((r) => r.is_primary)?.id ?? ''}><option value=\"\">\u2014</option>{resumes.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}</Select>}</Field>\n          <div>\n            <p className=\"mb-1.5 text-xs font-medium text-muted\">{tr('career.excitement')}</p>\n            <div className=\"flex gap-1\" role=\"radiogroup\" aria-label={tr('career.excitement')}>{[1, 2, 3, 4, 5].map((n) => <button type=\"button\" key={n} role=\"radio\" aria-checked={excitement === n} onClick={() => setExcitement(excitement === n ? 0 : n)} className={cn('h-10 w-10 rounded-xl border text-sm coarse:min-h-11', excitement >= n ? 'border-amber-400 bg-amber-500/15 text-amber-200' : 'border-border text-muted')}>\u2605</button>)}</div>"
+  },
+  {
+   "id": "CONTROL-690DFD71FC66",
+   "desc": "button at line 452",
+   "then": "          <div>\n            <p className=\"mb-1.5 text-xs font-medium text-muted\">{tr('career.excitement')}</p>\n            <div className=\"flex gap-1\" role=\"radiogroup\" aria-label={tr('career.excitement')}>{[1, 2, 3, 4, 5].map((n) => <button type=\"button\" key={n} role=\"radio\" aria-checked={excitement === n} onClick={() => setExcitement(excitement === n ? 0 : n)} className={cn('h-10 w-10 rounded-xl border text-sm coarse:min-h-11', excitement >= n ? 'border-amber-400 bg-amber-500/15 text-amber-200' : 'border-border text-muted')}>\u2605</button>)}</div>\n          </div>\n        </div>\n        <Field label={tr('career.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={application?.notes ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-AF7E759D85CC",
+   "desc": "Textarea at line 455",
+   "then": "          </div>\n        </div>\n        <Field label={tr('career.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={application?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveApplication')}</Button>"
+  },
+  {
+   "id": "CONTROL-5AAD38D2C228",
+   "desc": "Button at line 457",
+   "then": "        <Field label={tr('career.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={application?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveApplication')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-F50AF214E793",
+   "desc": "Button at line 458",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveApplication')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-4AA381C0FE3F",
+   "desc": "Modal at line 496",
+   "then": "\n  return (\n    <Modal open title={resume ? 'Edit resume version' : 'New resume version'} description={tr('careerModule.oneVersionPerTargetRole')} onClose={onClose} className=\"max-w-3xl\">\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.versionName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={resume?.title ?? ''} placeholder={tr('career.opsManagerLogistics')} autoFocus />}</Field>"
+  },
+  {
+   "id": "CONTROL-5D6ED02DDDF3",
+   "desc": "form at line 497",
+   "then": "  return (\n    <Modal open title={resume ? 'Edit resume version' : 'New resume version'} description={tr('careerModule.oneVersionPerTargetRole')} onClose={onClose} className=\"max-w-3xl\">\n      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.versionName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={resume?.title ?? ''} placeholder={tr('career.opsManagerLogistics')} autoFocus />}</Field>\n          <Field label={tr('career.targetRole')}>{(id) => <Input id={id} name=\"target_role\" defaultValue={resume?.target_role ?? profile.target_roles[0] ?? ''} />}</Field>"
+  },
+  {
+   "id": "CONTROL-141D724AF7ED",
+   "desc": "Input at line 499",
+   "then": "      <form onSubmit={onSubmit} className=\"space-y-4\">\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.versionName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={resume?.title ?? ''} placeholder={tr('career.opsManagerLogistics')} autoFocus />}</Field>\n          <Field label={tr('career.targetRole')}>{(id) => <Input id={id} name=\"target_role\" defaultValue={resume?.target_role ?? profile.target_roles[0] ?? ''} />}</Field>\n        </div>\n        <Field label={tr('career.keywordsFromThePostingCommaSeparated')}>{(id) => <Textarea id={id} name=\"keywords\" rows={2} value={keywordsText} onChange={(e) => setKeywordsText(e.target.value)} />}</Field>"
+  },
+  {
+   "id": "CONTROL-622E29960983",
+   "desc": "Input at line 500",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={tr('career.versionName')} required>{(id) => <Input id={id} name=\"title\" defaultValue={resume?.title ?? ''} placeholder={tr('career.opsManagerLogistics')} autoFocus />}</Field>\n          <Field label={tr('career.targetRole')}>{(id) => <Input id={id} name=\"target_role\" defaultValue={resume?.target_role ?? profile.target_roles[0] ?? ''} />}</Field>\n        </div>\n        <Field label={tr('career.keywordsFromThePostingCommaSeparated')}>{(id) => <Textarea id={id} name=\"keywords\" rows={2} value={keywordsText} onChange={(e) => setKeywordsText(e.target.value)} />}</Field>\n        <Field label={tr('career.resumeText')} required>{(id) => <Textarea id={id} name=\"body\" rows={12} value={body} onChange={(e) => setBody(e.target.value)} placeholder={tr('career.pasteTheWholeResumeAsPlain')} className=\"font-mono text-xs\" />}</Field>"
+  },
+  {
+   "id": "CONTROL-65620A52561E",
+   "desc": "Textarea at line 502",
+   "then": "          <Field label={tr('career.targetRole')}>{(id) => <Input id={id} name=\"target_role\" defaultValue={resume?.target_role ?? profile.target_roles[0] ?? ''} />}</Field>\n        </div>\n        <Field label={tr('career.keywordsFromThePostingCommaSeparated')}>{(id) => <Textarea id={id} name=\"keywords\" rows={2} value={keywordsText} onChange={(e) => setKeywordsText(e.target.value)} />}</Field>\n        <Field label={tr('career.resumeText')} required>{(id) => <Textarea id={id} name=\"body\" rows={12} value={body} onChange={(e) => setBody(e.target.value)} placeholder={tr('career.pasteTheWholeResumeAsPlain')} className=\"font-mono text-xs\" />}</Field>\n        <div className={cn('rounded-xl border p-3 text-sm', live.score >= 75 ? 'border-emerald-500/30 bg-emerald-500/10' : live.score >= 50 ? 'border-amber-500/30 bg-amber-500/10' : 'border-border bg-surface/60')}>\n          <p className=\"font-semibold\">{tr('career.atsScore')} {live.score}/100 <span className=\"font-normal text-muted\">\u00b7 {live.matched.length}/{parseKeywords(keywordsText).length} {tr('career.keywords')} {live.wordCount} words</span></p>"
+  },
+  {
+   "id": "CONTROL-E54E1BF796FA",
+   "desc": "Textarea at line 503",
+   "then": "        </div>\n        <Field label={tr('career.keywordsFromThePostingCommaSeparated')}>{(id) => <Textarea id={id} name=\"keywords\" rows={2} value={keywordsText} onChange={(e) => setKeywordsText(e.target.value)} />}</Field>\n        <Field label={tr('career.resumeText')} required>{(id) => <Textarea id={id} name=\"body\" rows={12} value={body} onChange={(e) => setBody(e.target.value)} placeholder={tr('career.pasteTheWholeResumeAsPlain')} className=\"font-mono text-xs\" />}</Field>\n        <div className={cn('rounded-xl border p-3 text-sm', live.score >= 75 ? 'border-emerald-500/30 bg-emerald-500/10' : live.score >= 50 ? 'border-amber-500/30 bg-amber-500/10' : 'border-border bg-surface/60')}>\n          <p className=\"font-semibold\">{tr('career.atsScore')} {live.score}/100 <span className=\"font-normal text-muted\">\u00b7 {live.matched.length}/{parseKeywords(keywordsText).length} {tr('career.keywords')} {live.wordCount} words</span></p>\n          {live.hints.length > 0 && <ul className=\"mt-1 space-y-0.5 text-xs text-muted\">{live.hints.map((h) => <li key={h}>\u00b7 {h}</li>)}</ul>}"
+  },
+  {
+   "id": "CONTROL-740AAFF3422B",
+   "desc": "Textarea at line 508",
+   "then": "          {live.hints.length > 0 && <ul className=\"mt-1 space-y-0.5 text-xs text-muted\">{live.hints.map((h) => <li key={h}>\u00b7 {h}</li>)}</ul>}\n        </div>\n        <Field label={tr('career.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={resume?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveResume')}</Button>"
+  },
+  {
+   "id": "CONTROL-B952A91CC1B4",
+   "desc": "Button at line 510",
+   "then": "        <Field label={tr('career.notes')}>{(id) => <Textarea id={id} name=\"notes\" rows={2} defaultValue={resume?.notes ?? ''} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveResume')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-F2B73240C7EB",
+   "desc": "Button at line 511",
+   "then": "        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}>{tr('career.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Check className=\"h-4 w-4\" /> {tr('career.saveResume')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "file": "components/guardian/call-history.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4458DACB6925",
+   "desc": "input at line 92",
+   "then": "        <div className=\"relative flex-1\">\n          <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input\n            value={search}\n            onChange={e => setSearch(e.target.value)}\n            placeholder={t('callHistory.searchHistory')}"
+  },
+  {
+   "id": "CONTROL-2E296EB2ABEC",
+   "desc": "button at line 101",
+   "then": "        <div className=\"flex gap-1.5\">\n          {(['all', 'calls', 'sms', 'scams', 'blocked'] as const).map((f) => (\n            <button\n              key={f}\n              onClick={() => setFilter(f)}\n              className={cn("
+  },
+  {
+   "id": "CONTROL-EE566C07099A",
+   "desc": "button at line 131",
+   "then": "              {comms.map((comm) => (\n                <div key={comm.id}>\n                  <button\n                    className=\"flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-surface/60 transition\"\n                    onClick={() => setExpanded(expanded === comm.id ? null : comm.id)}\n                  >"
+  },
+  {
+   "id": "CONTROL-A52A0BC3D13A",
+   "desc": "a at line 197",
+   "then": "                      )}\n                      {comm.call_recording_url && (\n                        <a\n                          href={comm.call_recording_url}\n                          target=\"_blank\"\n                          rel=\"noopener noreferrer\""
+  }
+ ]
+}

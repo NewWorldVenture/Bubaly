@@ -1,0 +1,30 @@
+{
+ "file": "components/app/close-account-card.tsx",
+ "test": "tests/the-close-account-card-lets-a-parent-close-the-family-account-after-asking-first.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-7ED9762A6797",
+   "status": "defect",
+   "it": "CONTROL-7ED9762A6797 the Close my account button asks first, closes the account, says so and reloads into the closed account",
+   "note": "Now at line 43. Driven by click: confirm sentence, closeAccountAction called once with no arguments, success toast, reload; sibling its cover the declined confirm, the busy/disabled/aria-busy state, a server refusal, and the step-up redirect back to /dashboard/billing?view=manage. Held as defect because a rejected action (network failure) leaves the button disabled for good with no message; also its label is hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "When closeAccountAction rejects (request fails, e.g. offline or a deploy mid-flight), the Close my account button stays disabled and reading 'Closing…' until a reload, and the parent is told nothing.",
+   "evidence": "components/app/close-account-card.tsx:23-25: setBusy(true); const res = await closeAccountAction(); setBusy(false); with no try/catch/finally, so a throw skips setBusy(false) and both toasts."
+  },
+  {
+   "summary": "The button label is hard-coded English ('Close my account' / 'Closing…') although the rest of the card is translated, so every non-English family reads an English label on the card's only control.",
+   "evidence": "components/app/close-account-card.tsx:45: {busy ? 'Closing…' : 'Close my account'}. Not fixed this wave (pure hard-coded English)."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A rejected closeAccountAction now shows 'Could not close the account.' (account.couldNotCloseTheAccount, already in all 7 catalogues) and re-enables the button; the test file now has 7 passing cases.",
+   "commit": "5b29c9e34"
+  }
+ ]
+}

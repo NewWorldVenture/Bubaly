@@ -1,0 +1,185 @@
+{
+ "file": "components/app/app-shell.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-54A9EA7777E1",
+   "desc": "form at line 51",
+   "then": "\n  return (\n    <form\n      onSubmit={submit}\n      role=\"search\"\n      className=\"hidden h-10 w-full max-w-[320px] items-center gap-2 rounded-xl border border-border bg-surface/40 px-3 text-muted focus-within:border-brand md:flex lg:max-w-[360px] xl:h-12 xl:gap-3 xl:px-4\""
+  },
+  {
+   "id": "CONTROL-645547ADF56E",
+   "desc": "input at line 57",
+   "then": "    >\n      <Search className=\"h-4 w-4 shrink-0\" />\n      <input\n        value={q}\n        onChange={(e) => setQ(e.target.value)}\n        enterKeyHint=\"search\""
+  },
+  {
+   "id": "CONTROL-BCCF1ED34BFF",
+   "desc": "button at line 86",
+   "then": "  return (\n    <div className=\"relative\">\n      <button\n        onClick={() => setOpen((v) => !v)}\n        className=\"flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left hover:bg-elevated focus-ring\"\n        disabled={pending}"
+  },
+  {
+   "id": "CONTROL-725C17D6F0A2",
+   "desc": "div at line 100",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute left-0 right-0 top-full z-20 mt-1 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {families.map((f) => (\n              <button"
+  },
+  {
+   "id": "CONTROL-8FD8C3A1768D",
+   "desc": "button at line 103",
+   "then": "          <div className=\"absolute left-0 right-0 top-full z-20 mt-1 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            {families.map((f) => (\n              <button\n                key={f.familyId}\n                onClick={() => switchTo(f.familyId)}\n                className=\"flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-C7A3A7052534",
+   "desc": "Link at line 113",
+   "then": "              </button>\n            ))}\n            <Link\n              href=\"/dashboard/settings#families\"\n              onClick={() => setOpen(false)}\n              className=\"flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm text-muted hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-6287C8C7552F",
+   "desc": "button at line 152",
+   "then": "  return (\n    <div className=\"relative\">\n      <button\n        onClick={() => setOpen((v) => !v)}\n        className=\"inline-flex items-center rounded-full focus-ring\"\n        aria-label={t('nav.accountMenu')}"
+  },
+  {
+   "id": "CONTROL-AC9E85DE3440",
+   "desc": "div at line 161",
+   "then": "      {open && (\n        <>\n          <div className=\"fixed inset-0 z-10\" onClick={() => setOpen(false)} />\n          <div className=\"absolute right-0 top-full z-20 mt-2 w-60 rounded-xl popover-surface p-1 shadow-glass animate-fade-in\">\n            <div className=\"px-3 py-2\">\n              <p className=\"truncate text-sm font-medium\">{name}</p>"
+  },
+  {
+   "id": "CONTROL-E42E7676DD8B",
+   "desc": "Link at line 170",
+   "then": "            <p className=\"px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted\">{t('nav.dashboard')}</p>\n            {/* Home is the default post-login landing. */}\n            <Link\n              href=\"/home\"\n              onClick={() => setOpen(false)}\n              className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-elevated\""
+  },
+  {
+   "id": "CONTROL-D775E9B33824",
+   "desc": "Link at line 184",
+   "then": "              const active = onDashboard && currentView === view;\n              return (\n                <Link\n                  key={view}\n                  href={view === defaultDashboard ? '/dashboard' : `/dashboard?view=${view}`}\n                  onClick={() => setOpen(false)}"
+  },
+  {
+   "id": "CONTROL-70C7F8A102A5",
+   "desc": "button at line 201",
+   "then": "                <p className=\"px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted\">{t('nav.family')}</p>\n                {families.map((f) => (\n                  <button\n                    key={f.familyId}\n                    onClick={() => switchFamily(f.familyId)}\n                    disabled={switching}"
+  },
+  {
+   "id": "CONTROL-8AAA60F73887",
+   "desc": "Link at line 212",
+   "then": "                  </button>\n                ))}\n                <Link href=\"/dashboard/settings#families\" onClick={() => setOpen(false)} className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-elevated\">\n                  <Plus className=\"h-4 w-4\" /> {t('shell.newFamily')}\n                </Link>\n                <div className=\"my-1 h-px bg-border\" />"
+  },
+  {
+   "id": "CONTROL-5A49E56A2373",
+   "desc": "Link at line 219",
+   "then": "            )}\n            {isSuperAdmin && (\n              <Link href=\"/admin\" onClick={() => setOpen(false)} className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-brand-text hover:bg-elevated\">\n                <ShieldCheck className=\"h-4 w-4\" /> {t('shell.siteAdmin')}\n              </Link>\n            )}"
+  },
+  {
+   "id": "CONTROL-75A5CB9FDBC9",
+   "desc": "Link at line 223",
+   "then": "              </Link>\n            )}\n            <Link href=\"/dashboard/profile\" onClick={() => setOpen(false)} className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-elevated\">\n              <UserCog className=\"h-4 w-4\" /> {t('shell.profile')}\n            </Link>\n            <Link href=\"/dashboard/settings\" onClick={() => setOpen(false)} className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-elevated\">"
+  },
+  {
+   "id": "CONTROL-6FE1A0D4C00B",
+   "desc": "Link at line 226",
+   "then": "              <UserCog className=\"h-4 w-4\" /> {t('shell.profile')}\n            </Link>\n            <Link href=\"/dashboard/settings\" onClick={() => setOpen(false)} className=\"flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-elevated\">\n              <SettingsIcon className=\"h-4 w-4\" /> {t('shell.settings')}\n            </Link>\n            <div className=\"my-1 h-px bg-border\" />"
+  },
+  {
+   "id": "CONTROL-B4A3E966AA72",
+   "desc": "ThemeSwitch at line 232",
+   "then": "            <p className=\"px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted\">{t('shell.theme')}</p>\n            <div className=\"px-2 pb-1\">\n              <ThemeSwitch />\n            </div>\n            <div className=\"my-1 h-px bg-border\" />\n            <SignOutButton className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-elevated\">"
+  },
+  {
+   "id": "CONTROL-D2D636EBFDD7",
+   "desc": "SignOutButton at line 235",
+   "then": "            </div>\n            <div className=\"my-1 h-px bg-border\" />\n            <SignOutButton className=\"flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-elevated\">\n              <LogOut className=\"h-4 w-4\" /> {t('shell.signOut')}\n            </SignOutButton>\n          </div>"
+  },
+  {
+   "id": "CONTROL-61141C78B73C",
+   "desc": "Link at line 261",
+   "then": "        const active = onDashboard && currentView === view;\n        return (\n          <Link\n            key={view}\n            href={view === defaultDashboard ? '/dashboard' : `/dashboard?view=${view}`}\n            className={cn("
+  },
+  {
+   "id": "CONTROL-E1D32BCDEFD6",
+   "desc": "AiAssistantNavButton at line 285",
+   "then": "    <nav className=\"flex-1 space-y-5 overflow-y-auto px-3 pb-4 xl:px-4\">\n      {/* AI Assistant \u2014 pinned at the very top */}\n      <AiAssistantNavButton />\n      {APP_NAV_GROUPS.map((group) => {\n        const resolved = resolveItems(group.items, featureTiers, planLevel, isSuperAdmin, manager);\n        const isSuggested = group.title === 'Suggested';"
+  },
+  {
+   "id": "CONTROL-90A4739A27DE",
+   "desc": "NavEntry at line 301",
+   "then": "              <div className=\"grid grid-cols-2 gap-1\">\n                {resolved.map(({ item, locked }) => (\n                  <NavEntry key={item.href} item={item} variant=\"grid\" locked={locked} onLocked={onLocked} />\n                ))}\n              </div>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-FEE03E0A8DC5",
+   "desc": "NavEntry at line 307",
+   "then": "              <div className=\"space-y-0.5\">\n                {resolved.map(({ item, locked }) => (\n                  <NavEntry key={item.href} item={item} variant=\"list\" locked={locked} onLocked={onLocked} />\n                ))}\n              </div>\n            )}"
+  },
+  {
+   "id": "CONTROL-870E41BEFA26",
+   "desc": "FreeTierSidebar at line 323",
+   "then": " *  everyone (super-admins still reach /admin via the top-bar account menu). */\nfunction SidebarBody({ onLocked }: { onLocked: (item: NavItem) => void }) {\n  return <FreeTierSidebar onLocked={onLocked} />;\n}\n\nexport function AppShell({ children }: { children: React.ReactNode }) {"
+  },
+  {
+   "id": "CONTROL-0F0DD90DBAFC",
+   "desc": "SkipLink at line 349",
+   "then": "      <RoleDensity />\n    <div className=\"min-h-dvh bg-bg text-fg lg:flex\">\n      <SkipLink />\n      {/* Desktop sidebar \u2014 global nav, or the Marketplace rail on /marketplace */}\n      <aside className=\"hidden w-sidebar shrink-0 flex-col border-r border-border/60 bg-surface/30 lg:flex\">\n        <div className=\"px-5 py-5 xl:px-7 xl:py-7\">"
+  },
+  {
+   "id": "CONTROL-B39EC9E0A807",
+   "desc": "SidebarBody at line 355",
+   "then": "          <Logo href=\"/home\" markVariant=\"home\" />\n        </div>\n        {onMarketplace ? <MarketplaceNav /> : <SidebarBody onLocked={setUpgradeFor} />}\n      </aside>\n\n      {/* Main column */}"
+  },
+  {
+   "id": "CONTROL-E83531ED50E5",
+   "desc": "button at line 364",
+   "then": "            it never sits under the Dynamic Island / notch (black-translucent). */}\n        <header className=\"app-topbar sticky top-0 z-30 flex items-center gap-3 border-b border-border/60 bg-bg/85 backdrop-blur-xl sm:gap-5\">\n          <button\n            type=\"button\"\n            onClick={() => setMobileNavOpen(true)}\n            aria-label={t('nav.openMenu')}"
+  },
+  {
+   "id": "CONTROL-E835E177088A",
+   "desc": "Menu at line 370",
+   "then": "            className=\"grid h-10 w-10 shrink-0 place-items-center rounded-xl text-fg transition hover:bg-elevated lg:hidden\"\n          >\n            <Menu className=\"h-6 w-6\" />\n          </button>\n          <Link href=\"/home\" className=\"lg:hidden\">\n            <LogoMark className=\"h-8 w-14 sm:h-9 sm:w-16\" variant=\"home\" />"
+  },
+  {
+   "id": "CONTROL-BB22C2ED7A9A",
+   "desc": "Link at line 372",
+   "then": "            <Menu className=\"h-6 w-6\" />\n          </button>\n          <Link href=\"/home\" className=\"lg:hidden\">\n            <LogoMark className=\"h-8 w-14 sm:h-9 sm:w-16\" variant=\"home\" />\n          </Link>\n          <div className=\"flex-1\" />"
+  },
+  {
+   "id": "CONTROL-54C4D6CAD755",
+   "desc": "Link at line 380",
+   "then": "          <div className=\"hidden md:block md:w-4 lg:w-10\" aria-hidden />\n          <BlogLauncher />\n          <Link href=\"/feedback\" aria-label={t('shell.shareIdea')} title={t('shell.shareIdea')} className=\"hidden h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-elevated hover:text-fg md:inline-flex\">\n            <Gift className=\"h-5 w-5\" />\n          </Link>\n          <NotificationBell />"
+  },
+  {
+   "id": "CONTROL-F2B767678347",
+   "desc": "UserMenu at line 384",
+   "then": "          </Link>\n          <NotificationBell />\n          <UserMenu />\n        </header>\n\n        <main id=\"main-content\" className=\"app-main flex-1 pb-24 pt-4 sm:pt-6 lg:pb-8\">"
+  },
+  {
+   "id": "CONTROL-FC7F7D5B05E9",
+   "desc": "div at line 408",
+   "then": "      {mobileNavOpen && (\n        <div className=\"fixed inset-0 z-50 lg:hidden\">\n          <div className=\"overlay-scrim absolute inset-0 backdrop-blur-sm animate-fade-in\" onClick={() => setMobileNavOpen(false)} aria-hidden />\n          <div\n            className=\"absolute inset-y-0 left-0 flex w-[300px] max-w-[86%] flex-col border-r border-border/60 bg-surface animate-slide-in-left\"\n            style={{ paddingTop: 'var(--safe-top)', paddingLeft: 'var(--safe-left)', paddingBottom: 'var(--safe-bottom)' }}"
+  },
+  {
+   "id": "CONTROL-464B4BEE0022",
+   "desc": "button at line 418",
+   "then": "            <div className=\"flex items-center justify-between px-4 py-4\">\n              <Logo href=\"/home\" markVariant=\"home\" />\n              <button\n                type=\"button\"\n                onClick={() => setMobileNavOpen(false)}\n                aria-label={t('nav.closeMenu')}"
+  },
+  {
+   "id": "CONTROL-327211C13F30",
+   "desc": "SidebarBody at line 429",
+   "then": "            {onMarketplace\n              ? <MarketplaceNav />\n              : <SidebarBody onLocked={(item) => { setMobileNavOpen(false); setUpgradeFor(item); }} />}\n          </div>\n        </div>\n      )}"
+  },
+  {
+   "id": "CONTROL-EFFCB77BFAC4",
+   "desc": "Link at line 445",
+   "then": "              // Raised center FAB-style Capture button\n              return (\n                <Link\n                  key={item.href}\n                  href={item.href}\n                  aria-label={t('shell.capture')}"
+  },
+  {
+   "id": "CONTROL-49129E564734",
+   "desc": "button at line 468",
+   "then": "            );\n            return locked ? (\n              <button key={item.href} type=\"button\" onClick={() => setUpgradeFor(item)} className={tabClass}>\n                {inner}\n              </button>\n            ) : ("
+  },
+  {
+   "id": "CONTROL-649E3A600AB6",
+   "desc": "Link at line 472",
+   "then": "              </button>\n            ) : (\n              <Link key={item.href} href={item.href} className={tabClass}>\n                {inner}\n              </Link>\n            );"
+  },
+  {
+   "id": "CONTROL-02D3651E2C22",
+   "desc": "UpgradeModal at line 480",
+   "then": "      </nav>\n\n      <UpgradeModal\n        open={upgradeFor !== null}\n        onClose={() => setUpgradeFor(null)}\n        featureLabel={upgradeFor?.label}"
+  }
+ ]
+}

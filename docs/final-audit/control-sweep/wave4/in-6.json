@@ -1,0 +1,170 @@
+{
+ "file": "components/modules/marketplace-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-222135F3FE50",
+   "desc": "Link at line 241",
+   "then": "          <div className=\"flex items-center gap-2\">\n            {canSeed && (\n              <Link href=\"/marketplace/seed\"\n                className=\"inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg\">\n                <Database className=\"h-4 w-4\" /> {t('marketplace.seedTestData')}\n              </Link>"
+  },
+  {
+   "id": "CONTROL-BA8016D70FEC",
+   "desc": "Button at line 246",
+   "then": "              </Link>\n            )}\n            <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('marketplace.postAListing')}</Button>\n          </div>\n        }\n      />"
+  },
+  {
+   "id": "CONTROL-F90AB96A51F5",
+   "desc": "Input at line 255",
+   "then": "        <div className=\"relative\">\n          <Search className=\"absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <Input value={q} inputMode=\"search\" enterKeyHint=\"search\" onChange={(e) => setQ(e.target.value)} placeholder={t('marketplace.searchListings')} className=\"pl-9\" />\n        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <FilterChip active={kindFilter === 'all'} onClick={() => setKindFilter('all')}>All</FilterChip>"
+  },
+  {
+   "id": "CONTROL-6AC2A4301DEF",
+   "desc": "FilterChip at line 258",
+   "then": "        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <FilterChip active={kindFilter === 'all'} onClick={() => setKindFilter('all')}>All</FilterChip>\n          {KIND_ORDER.map((k) => (\n            <FilterChip key={k} active={kindFilter === k} onClick={() => setKindFilter(k)}>{KIND_LABELS[k]}</FilterChip>\n          ))}"
+  },
+  {
+   "id": "CONTROL-8A75F0F75240",
+   "desc": "FilterChip at line 260",
+   "then": "          <FilterChip active={kindFilter === 'all'} onClick={() => setKindFilter('all')}>All</FilterChip>\n          {KIND_ORDER.map((k) => (\n            <FilterChip key={k} active={kindFilter === k} onClick={() => setKindFilter(k)}>{KIND_LABELS[k]}</FilterChip>\n          ))}\n        </div>\n        <div className=\"flex flex-wrap gap-1.5\">"
+  },
+  {
+   "id": "CONTROL-E96B06F1932A",
+   "desc": "FilterChip at line 264",
+   "then": "        </div>\n        <div className=\"flex flex-wrap gap-1.5\">\n          <FilterChip active={catFilter === 'all'} onClick={() => setCatFilter('all')} subtle>{t('marketplace.allCategories')}</FilterChip>\n          {(Object.keys(CATEGORY_LABELS) as ListingCategory[]).map((c) => (\n            <FilterChip key={c} active={catFilter === c} onClick={() => setCatFilter(c)} subtle>{CATEGORY_LABELS[c]}</FilterChip>\n          ))}"
+  },
+  {
+   "id": "CONTROL-64FD384FEB36",
+   "desc": "FilterChip at line 266",
+   "then": "          <FilterChip active={catFilter === 'all'} onClick={() => setCatFilter('all')} subtle>{t('marketplace.allCategories')}</FilterChip>\n          {(Object.keys(CATEGORY_LABELS) as ListingCategory[]).map((c) => (\n            <FilterChip key={c} active={catFilter === c} onClick={() => setCatFilter(c)} subtle>{CATEGORY_LABELS[c]}</FilterChip>\n          ))}\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-13671027B450",
+   "desc": "Button at line 274",
+   "then": "        <EmptyState icon={Store} title={t('marketplace.nothingOnTheBoardYet')}\n          description={t('marketplaceModule.postTheFirstItemSell')}\n          action={<Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('marketplace.postAListing')}</Button>} />\n      ) : (\n        <>\n          <p className=\"mb-3 text-xs text-muted\">{availableCount(listings as ListingLike[])} {t('marketplace.available')} {visible.length} shown</p>"
+  },
+  {
+   "id": "CONTROL-C3C12F39537B",
+   "desc": "Link at line 290",
+   "then": "                <div key={l.id} className={cn('flex flex-col overflow-hidden rounded-2xl border border-border bg-surface/50',\n                  l.status === 'claimed' && 'opacity-80')}>\n                  <Link href={`/marketplace/item/${l.id}`} className=\"group block\" aria-label={`View ${l.title}`}>\n                  <ListingImage\n                    src={l.photo_url}\n                    alt={l.title}"
+  },
+  {
+   "id": "CONTROL-4A556F1221BE",
+   "desc": "Link at line 310",
+   "then": "                  </div>\n\n                  <Link href={`/marketplace/item/${l.id}`} className=\"mt-2 font-semibold text-fg hover:text-brand-text\">{l.title}</Link>\n                  {l.description && <p className=\"mt-0.5 line-clamp-2 text-sm text-muted\">{l.description}</p>}\n\n                  <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted\">"
+  },
+  {
+   "id": "CONTROL-D0118823ECC5",
+   "desc": "Button at line 332",
+   "then": "                      <>\n                        {offerN > 0 && l.status !== 'completed' && (\n                          <Button size=\"sm\" onClick={() => setOffersFor(l)} className=\"h-7 gap-1 text-xs\">\n                            <Inbox className=\"h-3.5 w-3.5\" /> {offerN} {offerN === 1 ? 'offer' : 'offers'}\n                          </Button>\n                        )}"
+  },
+  {
+   "id": "CONTROL-B590F6EBE4FA",
+   "desc": "Button at line 337",
+   "then": "                        )}\n                        {l.status === 'claimed' && (\n                          <Button size=\"sm\" variant=\"outline\" onClick={() => markCompleted(l)} className=\"h-7 gap-1 text-xs\">\n                            <Check className=\"h-3.5 w-3.5\" /> {t('marketplace.markComplete')}\n                          </Button>\n                        )}"
+  },
+  {
+   "id": "CONTROL-06B94F173468",
+   "desc": "button at line 341",
+   "then": "                          </Button>\n                        )}\n                        <button onClick={() => openEdit(l)} aria-label={t('marketplace.edit')} className=\"ml-auto rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                        {l.status !== 'withdrawn' && (\n                          <button onClick={() => withdraw(l)} aria-label={t('marketplace.withdraw')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-amber-300\"><X className=\"h-3.5 w-3.5\" /></button>\n                        )}"
+  },
+  {
+   "id": "CONTROL-9C1F93313645",
+   "desc": "button at line 343",
+   "then": "                        <button onClick={() => openEdit(l)} aria-label={t('marketplace.edit')} className=\"ml-auto rounded p-1 text-muted hover:bg-elevated hover:text-fg\"><Pencil className=\"h-3.5 w-3.5\" /></button>\n                        {l.status !== 'withdrawn' && (\n                          <button onClick={() => withdraw(l)} aria-label={t('marketplace.withdraw')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-amber-300\"><X className=\"h-3.5 w-3.5\" /></button>\n                        )}\n                        <button onClick={() => remove(l)} aria-label={t('marketplace.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                      </>"
+  },
+  {
+   "id": "CONTROL-6D46156D5DB4",
+   "desc": "button at line 345",
+   "then": "                          <button onClick={() => withdraw(l)} aria-label={t('marketplace.withdraw')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-amber-300\"><X className=\"h-3.5 w-3.5\" /></button>\n                        )}\n                        <button onClick={() => remove(l)} aria-label={t('marketplace.remove')} className=\"rounded p-1 text-muted hover:bg-elevated hover:text-rose-400\"><Trash2 className=\"h-3.5 w-3.5\" /></button>\n                      </>\n                    ) : alreadyOffered ? (\n                      <span className=\"inline-flex items-center gap-1 text-xs text-emerald-300\"><Check className=\"h-3.5 w-3.5\" /> {kind === 'sell' || kind === 'rent' ? 'Interest sent' : 'Claim sent'}</span>"
+  },
+  {
+   "id": "CONTROL-1C82E3ECFE01",
+   "desc": "Button at line 350",
+   "then": "                      <span className=\"inline-flex items-center gap-1 text-xs text-emerald-300\"><Check className=\"h-3.5 w-3.5\" /> {kind === 'sell' || kind === 'rent' ? 'Interest sent' : 'Claim sent'}</span>\n                    ) : offerable ? (\n                      <Button size=\"sm\" onClick={() => makeOffer(l)} disabled={busyId === l.id} aria-busy={busyId === l.id} className=\"h-7 gap-1 text-xs\">\n                        <HandHeart className=\"h-3.5 w-3.5\" /> {busyId === l.id ? 'Sending\u2026' : kind === 'sell' || kind === 'rent' ? \"I'm interested\" : kind === 'wanted' ? 'I have this' : 'Claim it'}\n                      </Button>\n                    ) : ("
+  },
+  {
+   "id": "CONTROL-0B372D4661A6",
+   "desc": "Modal at line 366",
+   "then": "\n      {/* Post / edit listing */}\n      <Modal open={modalOpen} onClose={closeModal} title={form.id ? 'Edit listing' : 'Post a listing'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('marketplace.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('marketplaceModule.eGKidsBalanceBike')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-6B1E8FF8AB08",
+   "desc": "form at line 367",
+   "then": "      {/* Post / edit listing */}\n      <Modal open={modalOpen} onClose={closeModal} title={form.id ? 'Edit listing' : 'Post a listing'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('marketplace.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('marketplaceModule.eGKidsBalanceBike')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-F04E3A3A3EC2",
+   "desc": "Input at line 369",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('marketplace.whatIsIt')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('marketplaceModule.eGKidsBalanceBike')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('marketplace.type')}>"
+  },
+  {
+   "id": "CONTROL-D807FA003C55",
+   "desc": "Select at line 374",
+   "then": "            <Field label={t('marketplace.type')}>\n              {(id) => (\n                <Select id={id} value={form.kind} onChange={(e) => setForm((f) => ({ ...f, kind: e.target.value as ListingKind }))}>\n                  {KIND_ORDER.map((k) => <option key={k} value={k}>{KIND_LABELS[k]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-11E11A2F3D6B",
+   "desc": "Select at line 381",
+   "then": "            <Field label={t('marketplace.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as ListingCategory }))}>\n                  {(Object.keys(CATEGORY_LABELS) as ListingCategory[]).map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-A007E503EA8F",
+   "desc": "Input at line 391",
+   "then": "            <div className=\"grid grid-cols-2 gap-3\">\n              <Field label={form.kind === 'rent' ? 'Rate ($)' : 'Price ($)'}>\n                {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder=\"0.00\" />}\n              </Field>\n              {form.kind === 'rent' && (\n                <Field label=\"Per\">"
+  },
+  {
+   "id": "CONTROL-9A88358A58BF",
+   "desc": "Select at line 396",
+   "then": "                <Field label=\"Per\">\n                  {(id) => (\n                    <Select id={id} value={form.rent_period} onChange={(e) => setForm((f) => ({ ...f, rent_period: e.target.value as RentPeriod }))}>\n                      {(Object.keys(RENT_PERIOD_LABELS) as RentPeriod[]).map((p) => <option key={p} value={p}>{p}</option>)}\n                    </Select>\n                  )}"
+  },
+  {
+   "id": "CONTROL-7EA4BFB3E8CF",
+   "desc": "Select at line 408",
+   "then": "            <Field label={t('marketplace.condition')}>\n              {(id) => (\n                <Select id={id} value={form.condition} onChange={(e) => setForm((f) => ({ ...f, condition: e.target.value as '' | ListingCondition }))}>\n                  <option value=\"\">\u2014</option>\n                  {(Object.keys(CONDITION_LABELS) as ListingCondition[]).map((c) => <option key={c} value={c}>{CONDITION_LABELS[c]}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-D013FE8AAB37",
+   "desc": "Input at line 415",
+   "then": "            </Field>\n            <Field label={t('marketplace.where')}>\n              {(id) => <Input id={id} value={form.location} onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))} placeholder={t('marketplace.eGGarageShelf')} />}\n            </Field>\n          </div>\n"
+  },
+  {
+   "id": "CONTROL-FAE9082981B9",
+   "desc": "PhotoUpload at line 420",
+   "then": "\n          <Field label={t('marketplace.photo')}>\n            {() => <PhotoUpload\n              value={form.photo_url}\n              onChange={(url) => setForm((f) => ({ ...f, photo_url: url }))}\n              onOwnedPathChange={setOwnedPhotoPath}"
+  },
+  {
+   "id": "CONTROL-D4E084523A55",
+   "desc": "Textarea at line 429",
+   "then": "\n          <Field label={t('marketplace.details')}>\n            {(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder={t('marketplaceModule.sizeAgeWhyYouRe')} />}\n          </Field>\n\n          <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-E1E9AA6AFF03",
+   "desc": "Button at line 433",
+   "then": "\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={closeModal}>{t('marketplace.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Post it'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-2E6ED3C3618A",
+   "desc": "Button at line 434",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={closeModal}>{t('marketplace.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Post it'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  },
+  {
+   "id": "CONTROL-D1B9E97A1461",
+   "desc": "Modal at line 440",
+   "then": "\n      {/* Review offers (owner) */}\n      <Modal open={!!offersFor} onClose={() => setOffersFor(null)} title={offersFor ? `Offers on \"${offersFor.title}\"` : 'Offers'}>\n        {dialogOffers.length === 0 ? (\n          <p className=\"py-6 text-center text-sm text-muted\">{t('marketplace.noOpenOffersRightNow')}</p>\n        ) : ("
+  },
+  {
+   "id": "CONTROL-B9158280D96D",
+   "desc": "Button at line 452",
+   "then": "                  {o.message && <p className=\"truncate text-xs text-muted\">{o.message}</p>}\n                </div>\n                <Button size=\"sm\" onClick={() => offersFor && acceptOffer(offersFor, o as Offer)} className=\"h-7 gap-1 text-xs\"><Check className=\"h-3.5 w-3.5\" /> {t('marketplace.accept')}</Button>\n                <button onClick={() => declineOffer(o as Offer)} aria-label={t('marketplace.decline')} className=\"rounded p-1 text-muted hover:text-rose-400\"><X className=\"h-4 w-4\" /></button>\n              </li>\n            ))}"
+  },
+  {
+   "id": "CONTROL-5426F2E46F41",
+   "desc": "button at line 453",
+   "then": "                </div>\n                <Button size=\"sm\" onClick={() => offersFor && acceptOffer(offersFor, o as Offer)} className=\"h-7 gap-1 text-xs\"><Check className=\"h-3.5 w-3.5\" /> {t('marketplace.accept')}</Button>\n                <button onClick={() => declineOffer(o as Offer)} aria-label={t('marketplace.decline')} className=\"rounded p-1 text-muted hover:text-rose-400\"><X className=\"h-4 w-4\" /></button>\n              </li>\n            ))}\n          </ul>"
+  },
+  {
+   "id": "CONTROL-9F6D01E456E4",
+   "desc": "button at line 465",
+   "then": "function FilterChip({ active, onClick, subtle, children }: { active: boolean; onClick: () => void; subtle?: boolean; children: React.ReactNode }) {\n  return (\n    <button onClick={onClick}\n      className={cn('rounded-lg border px-2.5 py-1 text-xs font-medium transition',\n        active\n          ? 'border-brand bg-brand text-white'"
+  }
+ ]
+}

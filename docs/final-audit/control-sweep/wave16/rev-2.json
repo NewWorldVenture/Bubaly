@@ -1,0 +1,90 @@
+[
+ {
+  "component": "components/family/child-access-manager.tsx",
+  "test": "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-65D52616BD06",
+    "it": "CONTROL-65D52616BD06 Create login opens the username and PIN row for a child with no login, prefilled with a suggested username",
+    "note": "Now line 43; opens the create row (username prefilled 'milo'), submit disabled until valid."
+   },
+   {
+    "id": "CONTROL-D4B6411773B6",
+    "it": "CONTROL-D4B6411773B6 the Username field takes what the parent types, and the login is created under it normalized",
+    "note": "Now line 51, aria-label 'Username'. Typed '  Milo_Star ' -> createChildLoginAction got 'milo_star'; invalid 'm' disables create. No name attr (not a form)."
+   },
+   {
+    "id": "CONTROL-2D46BFCED830",
+    "it": "CONTROL-2D46BFCED830 the PIN field keeps only four digits and enables the create button once it holds four",
+    "note": "Now line 55, aria-label '4-digit PIN', inputMode numeric; non-digits stripped, capped at 4, PIN 7391 reaches the action."
+   },
+   {
+    "id": "CONTROL-67B120CDC38F",
+    "it": "CONTROL-67B120CDC38F the named create button saves the login, shows pending, toasts, and refreshes the list; a refusal is shown",
+    "note": "Now line 60, named 'Create a login for Milo'. Not inside a form (onClick, type=button). Error toast on refusal, disabled while pending, success toast + router.refresh, re-rendered list shows @username."
+   },
+   {
+    "id": "CONTROL-5E27FA0E7028",
+    "it": "CONTROL-5E27FA0E7028 the new-PIN field keeps only digits, at most four",
+    "note": "Now line 101, aria-label 'New PIN for Zoe'; '98761' -> '9876' sent to resetChildPinAction."
+   },
+   {
+    "id": "CONTROL-7690ABE9BA73",
+    "it": "CONTROL-7690ABE9BA73 Save sets the child's new PIN, shows pending, toasts and closes the row; a refusal is shown and the row stays",
+    "note": "Now line 104, named \"Save Zoe's new PIN\", text from catalogue. Error toast on refusal, spinner+disabled while pending, success toast 'PIN reset', row closes."
+   }
+  ]
+ },
+ {
+  "component": "components/ui/camera-capture.tsx",
+  "test": "tests/the-camera-takes-photos-from-the-device-camera-and-falls-back-to-a-file-picker.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-7F213EC34377",
+    "it": "CONTROL-7F213EC34377 the Close camera button stops the stream and closes the camera",
+    "note": "Located by aria-label 'Close camera', type=button; click stops the stream's tracks and calls onClose once."
+   },
+   {
+    "id": "CONTROL-35868773AD09",
+    "it": "CONTROL-35868773AD09 Switch camera flips to the front camera and back, stopping the stream it replaces",
+    "note": "Two clicks: getUserMedia asked for facingMode 'user' then 'environment'; each replaced stream stopped and the new one attached to the video. Disabled state when the camera failed is asserted in the CONTROL-75F1488993FA test."
+   },
+   {
+    "id": "CONTROL-75F1488993FA",
+    "it": "CONTROL-75F1488993FA when camera access is blocked it says so and Upload a photo opens the native picker",
+    "note": "NotAllowedError shows the blocked message, hides the shutter, disables the flip; Upload a photo clicks the hidden file input."
+   },
+   {
+    "id": "CONTROL-5C5ECDEA1A4C",
+    "it": "CONTROL-5C5ECDEA1A4C the Done button appears after a photo and stops the stream and closes the camera, keeping the photo",
+    "note": "Absent before any shot (asserted in the shutter test); after one shot, Done stops tracks and calls onClose."
+   },
+   {
+    "id": "CONTROL-E0E35B220486",
+    "it": "CONTROL-E0E35B220486 the Take photo shutter hands a JPEG of the current frame to onCapture, flashes, and counts the photos on screen",
+    "note": "Disabled until the stream plays (separate it); click draws the 1280x720 frame, onCapture gets image/jpeg File photo-<ts>.jpg, flash shows then clears, screen reads '1 photo added' then '2 photos added'."
+   },
+   {
+    "id": "CONTROL-F2B23C6667F5",
+    "it": "CONTROL-F2B23C6667F5 the native file picker hands the chosen photo to onCapture, clears itself and closes the camera",
+    "note": "Hidden file input located by type=file, accept image/*, capture environment (it has no name or label); change with a file calls onCapture with that file, resets value, calls onClose."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/planning-module.tsx",
+  "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C0852EFEC06A",
+    "it": "CONTROL-C0852EFEC06A Try again on the load error re-reads plans and steps and shows the list",
+    "note": "ErrorState onRetry (now line 122); clicking Try again re-reads both tables and the list replaces the alert."
+   },
+   {
+    "id": "CONTROL-7409702763E4",
+    "it": "CONTROL-7409702763E4 a step\u2019s link opens its in-app page, and a link that leaves the app goes nowhere",
+    "note": "Step anchor (now line 166), href passes through inAppHref: an in-app path is kept, an external URL becomes '#'; a done step is struck through."
+   }
+  ]
+ }
+]

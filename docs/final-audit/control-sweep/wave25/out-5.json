@@ -1,0 +1,10 @@
+{"file":"components/vacations/vacations-reports.tsx","test":"tests/the-vacation-reports-page-totals-every-trip-and-links-each-to-its-budget.test.ts","tests_passed":5,"zones_ok":true,
+"controls":[
+{"id":"CONTROL-F00E0481B0B6","status":"covered","it":"CONTROL-F00E0481B0B6 a failed read shows the error instead of partial totals, and Try again re-reads all four lists and shows the report","note":"Real ErrorState rendered; its single 'Try again' button is clicked; all four lists re-read and the report replaces the error. A second it covers a retry that fails again (error stays)."},
+{"id":"CONTROL-AE2F8D1EECFE","status":"covered","it":"CONTROL-AE2F8D1EECFE each trip is a link to its own budget page showing spent against planned and its latest travel score","note":"Line moved to 111. Asserts one link per family trip, distinct hrefs /dashboard/vacations/<id>/budget, the route file exists, link text (title, spent/planned, latest score), and the progress bar width/over-budget tone."}
+],
+"defects":[
+{"summary":"Minor a11y (not fixed): the travel score in each budget link renders as a bare 'NN%' after a decorative Gauge icon with no text label, so a screen reader announces e.g. 'Rome in spring $250 / $1,000 82%' with nothing saying the 82% is a travel score.","evidence":"components/vacations/vacations-reports.tsx:113 <span className=\"ml-2\"><Gauge className=\"inline h-3 w-3\" /> {latestScore.get(t.id)}%</span>"},
+{"summary":"Hard-coded English (not fixed): 'Trips by type' labels come from VACATION_KINDS English labels instead of the translator.","evidence":"components/vacations/vacations-reports.tsx:96 lookup(VACATION_KINDS, kind).label; lib/vacations/meta.ts:9-19"}
+],
+"fixed":[]}

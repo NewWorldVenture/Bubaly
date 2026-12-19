@@ -1,0 +1,44 @@
+[
+ {
+  "component": "components/marketing/hero-outcomes.tsx",
+  "test": "tests/the-homepage-outcome-rail-deep-links-six-family-outcomes-into-their-features-cards.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-67FC6FFD47E6",
+    "it": "each outcome card is a link that deep-links into the /features card for that outcome, named by its title, body, sample proof and what it asks first",
+    "note": "Now line 44 (focus-visible:focus-ring became focus-ring). Async server component rendered for real via renderServerPage; asserts the nav's accessible name, exactly six links in order, each href fragment is a real id on the rendered /features page, and each link's accessible name (title, body, illustrative proof, Asks-first line; health trust chip stays a span inside its link)."
+   },
+   {
+    "id": "CONTROL-4ABF4020D3B8",
+    "it": "the \"when life gets bigger\" links name a trip, a celebration and the unexpected, and take the visitor to /features, outside the rail",
+    "note": "Now line 77. Asserts the three labels in order, href /features, 44px touch target, and that they sit outside the rail nav. All three go to the generic /features page (no trip/celebrate/unexpected card exists there to deep-link); noted, not treated as a defect."
+   },
+   {
+    "id": "CONTROL-629232FF9EAD",
+    "it": "the closing \"Everything Bubaly handles\" link takes the visitor to the whole /features page",
+    "note": "Now line 81. Asserts href /features, accessible name 'Everything Bubaly handles \u2192', touch target and focus ring, and that /features renders its outcome-first section."
+   }
+  ]
+ },
+ {
+  "component": "components/twin/graph-completeness-card.tsx",
+  "test": "tests/the-graph-completeness-card-scores-what-bubaly-knows-and-links-each-gap-to-the-page-that-fills-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-DF7E61153736",
+    "it": "CONTROL-DF7E61153736 the Try again link in the could-not-score alert reloads the page it was given",
+    "note": "Current line 29. Asserts the alert text, that no score is drawn, that the only link is 'Try again' inside the alert with the given retryHref, and that the mounted /dashboard/graph route exists."
+   },
+   {
+    "id": "CONTROL-6DFE662D3060",
+    "it": "CONTROL-6DFE662D3060 each missing-fact link is named for the fact (and member) and goes to the page that fills it",
+    "note": "Current line 66. Real graphCompleteness() fixture; asserts each link's accessible name (with member name, and without it for an unnamed member), href, and that every target route exists. Further its cover the five-link cap with household gaps first and guest omission."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/document-row-actions.tsx",
+  "test": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts",
+  "controls": []
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "file": "components/marketplace/alert-actions.tsx",
+ "test": "tests/a-marketplace-alert-can-be-marked-seen-or-deleted-from-its-card.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-ACB84FF39899",
+   "status": "covered",
+   "it": "CONTROL-ACB84FF39899 Mark seen is shown only while there are new matches, marks this alert seen and refreshes the page",
+   "note": "Also covered: error toast without refresh on failure, and disabled while in flight."
+  },
+  {
+   "id": "CONTROL-C7E800EC43A0",
+   "status": "defect",
+   "it": "CONTROL-C7E800EC43A0 the trash button is named Delete alert, deletes this alert and refreshes the page",
+   "note": "Named, calls deleteSavedSearchAction(id), refreshes, toasts errors, disabled while pending; but deletes on one tap with no confirmation."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Delete alert trash button deletes the saved search on a single tap with no confirmation.",
+   "evidence": "components/marketplace/alert-actions.tsx: onClick={() => run(() => deleteSavedSearchAction(id))} with no useConfirm/confirm on the path; the delete is irreversible."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The Delete alert trash button now asks for confirmation (useConfirm, translated) before deleting a saved search.",
+   "commit": "5768222f246120bb25fcfd6af28837934bc4d275"
+  }
+ ]
+}

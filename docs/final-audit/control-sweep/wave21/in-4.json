@@ -1,0 +1,25 @@
+{
+ "file": "components/ui/input.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8F2443973057",
+   "desc": "input at line 9",
+   "then": "export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(\n  ({ className, ...props }, ref) => (\n    <input ref={ref} className={cn(base, 'h-11', className)} {...props} />\n  ),\n);\nInput.displayName = 'Input';"
+  },
+  {
+   "id": "CONTROL-57CD06D405FC",
+   "desc": "textarea at line 18",
+   "then": "  React.TextareaHTMLAttributes<HTMLTextAreaElement>\n>(({ className, ...props }, ref) => (\n  <textarea ref={ref} className={cn(base, 'min-h-[6rem] py-3', className)} {...props} />\n));\nTextarea.displayName = 'Textarea';\n"
+  },
+  {
+   "id": "CONTROL-30F07B996D59",
+   "desc": "select at line 26",
+   "then": "  React.SelectHTMLAttributes<HTMLSelectElement>\n>(({ className, ...props }, ref) => (\n  <select ref={ref} className={cn(base, 'h-11 appearance-none pr-10', className)} {...props} />\n));\nSelect.displayName = 'Select';\n"
+  },
+  {
+   "id": "CONTROL-4458A110602C",
+   "desc": "label at line 47",
+   "then": "  return (\n    <div className=\"space-y-1.5\">\n      <label htmlFor={id} className=\"block text-sm font-medium text-fg\">\n        {label}\n        {required && <span className=\"ml-0.5 text-danger\">*</span>}\n      </label>"
+  }
+ ]
+}

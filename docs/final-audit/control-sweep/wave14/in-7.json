@@ -1,0 +1,50 @@
+{
+ "file": "components/concierge/ask-bubaly.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-67F4C2313837",
+   "desc": "form at line 149",
+   "then": "        <h2 className=\"mb-2 text-base font-semibold text-fg sm:text-lg\">{ASK_BUBALY_PLACEHOLDER}</h2>\n      )}\n      <form\n        onSubmit={(e) => { e.preventDefault(); void submit(text); }}\n        role=\"search\"\n        className=\"flex items-center gap-2 rounded-xl border border-border bg-bg px-3 focus-within:border-brand\""
+  },
+  {
+   "id": "CONTROL-3652943405A8",
+   "desc": "input at line 155",
+   "then": "      >\n        <Sparkles className=\"h-5 w-5 shrink-0 text-brand-text\" aria-hidden />\n        <input\n          ref={inputRef}\n          value={text}\n          onChange={(e) => setText(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-58A1A6029A1A",
+   "desc": "MicButton at line 166",
+   "then": "          className=\"h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted sm:h-11 sm:text-sm\"\n        />\n        <MicButton size=\"sm\" disabled={busy} onTranscript={onTranscript} onError={setMicError} />\n        <button\n          type=\"submit\"\n          disabled={!text.trim() || busy}"
+  },
+  {
+   "id": "CONTROL-FD20210EA198",
+   "desc": "button at line 167",
+   "then": "        />\n        <MicButton size=\"sm\" disabled={busy} onTranscript={onTranscript} onError={setMicError} />\n        <button\n          type=\"submit\"\n          disabled={!text.trim() || busy}\n          aria-label={t('askBubaly.askBubaly')}"
+  },
+  {
+   "id": "CONTROL-A7603487D8C9",
+   "desc": "form at line 185",
+   "then": "\n      {inline?.kind === 'clarification' && (\n        <form\n          onSubmit={(e) => { e.preventDefault(); void reply(); }}\n          className=\"mt-3 rounded-xl border border-brand/30 bg-brand/5 p-3\"\n          aria-label={t('askBubaly.bubalyHasAQuestion')}"
+  },
+  {
+   "id": "CONTROL-AE7FA96DC0C2",
+   "desc": "input at line 195",
+   "then": "          </p>\n          <div className=\"mt-2 flex items-center gap-2\">\n            <input\n              ref={answerRef}\n              value={answer}\n              onChange={(e) => setAnswer(e.target.value)}"
+  },
+  {
+   "id": "CONTROL-387540F5485E",
+   "desc": "button at line 205",
+   "then": "              className=\"h-12 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 text-base outline-none focus:border-brand placeholder:text-muted sm:h-11 sm:text-sm\"\n            />\n            <button\n              type=\"submit\"\n              disabled={!answer.trim() || busy}\n              className=\"inline-flex h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-fg transition hover:opacity-90 focus-ring disabled:opacity-40 coarse:min-h-11\""
+  },
+  {
+   "id": "CONTROL-069BEAED2B79",
+   "desc": "Link at line 223",
+   "then": "          </p>\n          {inline.kind === 'answer' && inline.href && (\n            <Link href={inline.href} className=\"focus-ring mt-2 inline-flex min-h-11 items-center text-brand-text underline underline-offset-4\">\n              {t('needsAttention.ctaView')}\n            </Link>\n          )}"
+  },
+  {
+   "id": "CONTROL-0E3AE7A59AAC",
+   "desc": "button at line 236",
+   "then": "        <div className=\"mt-2 flex flex-wrap gap-1.5\" aria-label={t('askBubaly.suggestedPrompts')}>\n          {suggestions.map((s) => (\n            <button\n              key={s.text}\n              type=\"button\"\n              disabled={busy}"
+  }
+ ]
+}

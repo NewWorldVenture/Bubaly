@@ -1,0 +1,52 @@
+{
+ "file": "components/family/conflict-resolver.tsx",
+ "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D64A096A1720",
+   "status": "covered",
+   "it": "CONTROL-D64A096A1720 shows one card per double-booking with both events, and drops a card once it is resolved or dismissed",
+   "note": "Renders two conflicts as two cards with both events, overlap, location, assignee and the quick-fix line; resolving one via Apply (onResolved) and dismissing the other (onDismiss) leaves 'All conflicts handled'."
+  },
+  {
+   "id": "CONTROL-D3887FEBD84C",
+   "status": "defect",
+   "it": "CONTROL-D3887FEBD84C Apply & reschedule moves the quick-fix event to its new time with the rendered times, and the card leaves the list",
+   "note": "Success path and refusal path (server reason and fallback) covered. Defect: a thrown/rejected rescheduleEventAction (network drop, expired session) is not caught inside the transition, so no inline error is shown and the error escapes to the route error boundary. Pending state cannot be observed (harness useTransition is always idle)."
+  },
+  {
+   "id": "CONTROL-87B7EC3BF5F9",
+   "status": "defect",
+   "it": "CONTROL-87B7EC3BF5F9 Ask AI for ideas posts the two events, is busy while it waits, and lists the ideas in place of the button",
+   "note": "POST body, busy/disabled state, ideas list, empty list and server-reason refusal covered. Defect: a non-JSON reply (proxy/gateway HTML page, empty 5xx) makes res.json() throw and the card blames the network ('Network error contacting AI.'); both fallback messages are hard-coded English."
+  },
+  {
+   "id": "CONTROL-55FDEFF95C64",
+   "status": "covered",
+   "it": "CONTROL-55FDEFF95C64 Dismiss hides only that card and writes nothing",
+   "note": "Named Dismiss button hides only its own card; no action or fetch call."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Apply & reschedule loses a thrown server-action error: no inline message, and the rejection escapes the transition to the route error boundary.",
+   "evidence": "components/family/conflict-resolver.tsx applyQuickFix: start(async () => { const r = await rescheduleEventAction(...); ... }) has no try/catch, so a rejected action never reaches setError."
+  },
+  {
+   "summary": "Ask AI for ideas reports a server reply that is not JSON as a network error, and its two fallback messages are hard-coded English.",
+   "evidence": "components/family/conflict-resolver.tsx askAi: `const data = await res.json()` sits inside the try whose catch sets 'Network error contacting AI.'; `setAiError(data.error ?? 'AI request failed.')` is untranslated."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Apply & reschedule now catches a rejected server action and shows 'Could not reschedule.' on the card, keeping it for a retry.",
+   "commit": "947ad8ca8a6065f324a2884f5721b1f56d8e391c"
+  },
+  {
+   "summary": "Ask AI for ideas treats a non-JSON server reply as a failed AI request (not a network error or 'no suggestions'), and its fallback messages are translated in all 7 catalogues.",
+   "commit": "947ad8ca8a6065f324a2884f5721b1f56d8e391c"
+  }
+ ]
+}

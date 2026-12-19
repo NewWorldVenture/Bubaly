@@ -1,0 +1,4 @@
+{"file":"components/home/front-door-hero.tsx","test":null,"tests_passed":0,"zones_ok":false,"dead_code":true,"controls":[
+{"id":"CONTROL-9E53F93490F0","status":"not_exercisable","it":"","note":"component is not mounted anywhere (FrontDoorHero is not imported by any file in app/ or components/; git grep finds it only in docs and finalaudit.md)"},
+{"id":"CONTROL-9B8D038474A6","status":"not_exercisable","it":"","note":"component is not mounted anywhere (FrontDoorHero is not imported by any file in app/ or components/; git grep finds it only in docs and finalaudit.md)"}
+],"defects":[]}

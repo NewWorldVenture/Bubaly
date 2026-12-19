@@ -1,0 +1,377 @@
+{
+ "close": {
+  "CONTROL-EE2C839F1B02": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-2DE8BDD26AF5": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-EC4619BC1BF8": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-F14191C660C8": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-4DF7DBA55AEE": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-08011A1A6FAD": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-0D6998B6CFD6": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-EE2C54F11564": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-5D72B7FDF5A6": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-0C9D39D2B860": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-6A12124E2E5D": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-BCBFCEB6D218": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-72F451C2091C": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-CAD5E90FFD53": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-FCD29F568B9D": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-4D1DCE8F4109": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+  "CONTROL-CDAB36DC8242": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-B1DAD80A5DB4": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-31E9D046744C": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-30F2935BAC46": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-1172C03522D7": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-4719CB32924A": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-80DE4282BEEC": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-D8E5296E2388": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-F5B8B80B6FBE": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-DADDEAB82F5F": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-94BE41886F94": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-AADFE7449658": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+  "CONTROL-DDE736C56022": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-EBC8401E9456": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-D9B6E844A92A": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-24162064B701": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-96D4BFDCF495": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-60E6362B3B51": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-E118478BCFDE": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-DC5382867AA4": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-876BC98A1C59": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-1D1338537652": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-A30AA804C330": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+  "CONTROL-DC7016178372": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-46597CC81E90": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-344F7CC5EC3F": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-6219ED1C910B": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-C8EFDF97AB9D": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-4B5300875AC0": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-1854A93B6668": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-DD5FD52FF750": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-FB8E1F3A3D37": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-5C10D96ECC62": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-B0D48572DA2E": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-027100B9B141": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-66D22605D694": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-BFCE616AF1FE": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+  "CONTROL-7C0036E7B918": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-160E18D4AB99": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-5CF84CF3FBA0": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-3B9A5F62FEA3": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-5D8F97CA39B4": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-4C7AD3B5A8DD": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-BF00D40B99CD": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-2ED740D2E82B": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-1E30F6EF6969": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-81251A7FCBA1": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-B508EC695749": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-6A390D0A2438": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+  "CONTROL-D775717F1D70": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-CF41C1C3A101": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-1EC42943CFE6": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-F87C7E538483": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-45D6B57A1898": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-945341176E78": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-A02DFD09DD77": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-337100CB8DD6": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-50C9550E2CA1": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-F6B1AADDC8FE": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-09D5E6D1F699": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-0F8EBFDF130D": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-2755E4AA05C3": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+  "CONTROL-2BF3165DD126": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-4CE60929B76C": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-57734C98BD7F": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-CDE6CDDA3E71": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-FB98A1E69B4D": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-F736ABDAC79B": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-6DEB6D6571AC": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-5B4A791FA390": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-A199FCEB6583": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-BC0C49B2E52C": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-2FD6B28C99DD": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-8FC44B67927B": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-290EC8A666F2": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-A2E399C57ED3": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-060D60FE221D": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-E5F0FE031DFA": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "CONTROL-CEE70B9AF7CA": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-8C49CB5B7108": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-93D4549D53FA": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-5FDBA326D012": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-19AA12358CF9": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-1F42E5CD9655": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-8A0377F468AE": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-AD6900CC3321": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-DEFAF64551BC": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-BD7C8A661887": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-BB7C137075C1": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-649557B55535": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-C945166AEBB3": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "CONTROL-30BC92731C14": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-9CE701C636CF": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-0BB03AA31B5F": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-E5AD5953DE8D": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-5154689EE678": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-E3B9B92A3C70": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-010133B579E6": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-6B032350D8CB": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-C0F469F69DAD": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-D238CFACFA6A": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-03EE24129EED": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-1646B781B184": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "CONTROL-6FBDD3F59083": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-1BE89D1D3CCD": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-2B37B21BF43F": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-62036E420ADE": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-7E9AB1CEB8DE": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-B6B7EE12270C": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-02B045D60B25": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-89C1F9BA7E51": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-EFA32C612787": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-1580E38CC77B": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-8D43CCED1A77": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-AFFB7EFA5609": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-ED0A53363D89": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-A645B0B99A01": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-4176D45C20EB": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+  "CONTROL-8AF629D95115": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-797AD5A962C1": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-A4CE19E57F02": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-BE44A5569258": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-BE369F3B499E": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-F4A6437E2E1B": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-CD11EB8D3934": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-3DA6DEF1BD72": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-14DAFA5CB05A": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-CF5C46B56FD2": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-5F0E3A74AF7B": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-15AA09E2289A": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-E14E95A5C892": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-640A1E2DACB8": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-826D88DF845A": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+  "CONTROL-C0CA65E5B422": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-E63D6D1DEC1A": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-1BDF55966F9F": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-031BF3DA6384": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-C22FA9416C0C": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-C508A00EF768": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-241582BBC4F5": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-F5C86BC6B0CC": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-A13938C90C6E": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+  "CONTROL-290571E24143": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts"
+ },
+ "hold": {
+  "CONTROL-700FA36A1BF1": {
+   "test": "tests/the-timetable-shows-each-students-weekly-classes-and-lets-the-family-add-edit-and-remove-them.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The click-closes-without-saving part is real, but the `type` assertion is vacuous: the harness Button stub defaults type to 'button' while the real Button has no default, so dropping type=\"button\" (which would make Cancel submit and save the form in a browser) leaves the test green."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-5DC5E195C849": {
+   "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The click-closes-without-saving part is real, but `toMatchObject({type:'button'})` cannot fail: the harness Button stub defaults type to 'button' and the real Button does not, so a Cancel that lost type=\"button\" (and would submit the edit in a browser) still passes."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-108EDB22405B": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The title claims 'Cancel is a plain button' but the type assertion is vacuous: the harness Button stub supplies type='button' by default, the real Button does not, so removing type=\"button\" (Cancel would then submit and log the trip) is not detected; only the onClick close is really tested."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": ""
+   }
+  },
+  "CONTROL-66736E4FB505": {
+   "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The test checks only the panels' hidden flags and the badge, so it passes while the phone Chat tab renders the welcome hero instead of the ConversationPane (workspace.tsx `hero ?? conversation`), leaving saved chats unreachable on a phone until a message is sent; that is the documented defect and nothing asserts against it."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-97FFB8A0591A": {
+   "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The 'Tasks due' count asserted as 3 comes from every todo/in_progress chore_assignment with no due_at filter, unlike 'Reminders due', which is cut off at the end of today; the seeded chores have no due_at, so the test cannot tell whether a chore due next month is wrongly counted as due, and it locks in that unfiltered count."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-DC4E48FB7319": {
+   "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The busy state is tested only on a request that resolves; in CreateLinkModal.submit, setLoading(false) is not in a finally block, so a createGiftLinkAction that throws (for example a network failure) leaves Create Link disabled and spinning for good with no message, and no test drives that path."
+   },
+   "B": {
+    "verdict": "sound"
+   }
+  },
+  "CONTROL-81972A770DD3": {
+   "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+   "A": {
+    "verdict": "concern",
+    "reason": "The it proves type=submit and busy/disabled in flight, but never sends a second submit while saving, and tax-vault save() has no `if (saving) return` guard (devices-module has one and its test asserts it), so a repeated submit that reaches the form would upload and insert twice and this test would stay green."
+   },
+   "B": {
+    "verdict": "sound",
+    "reason": "Sound for what it claims (type=submit, busy/disabled mid-save, recovers after failure); not empty-green. Outside lens B: tax-vault save() has no re-entrance guard, so an Enter-key second submit while saving is neither blocked nor tested (devices has one)."
+   }
+  }
+ },
+ "defects": {
+  "CONTROL-81E22083517D": {
+   "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+   "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+  },
+  "CONTROL-078883D1A8F0": {
+   "test": "tests/the-family-ai-page-holds-a-conversation-with-bubaly-and-shows-its-plans-and-household-context.test.ts",
+   "note": "DEFECT: Enter is treated as Send even while an IME composition is open (no isComposing / keyCode 229 check), so confirming a Japanese, Chinese or Korean candidate sends the half-typed request to the assistant. Typing, Shift+Enter and a plain Enter are driven by the named it."
+  },
+  "CONTROL-22B98F6D8298": {
+   "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+   "note": "The write, toast and aria-pressed are asserted; but the row stays as it was after the switch (button not pressed, bill still on the Auto Pay page). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  "CONTROL-DDB4DC854DC7": {
+   "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+   "note": "Asks through window.confirm with translated text; yes/no, failure and zero-row paths asserted. Defect: the deleted bill stays on screen. bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  "CONTROL-9885E16A82A2": {
+   "test": "tests/the-bill-manager-lists-bills-and-lets-a-manager-add-pay-autopay-and-delete-them.test.ts",
+   "note": "Insert arguments, toast, close, refusal and blank guard asserted. Defect: the new bill is not on the list after the dialog closes (the empty state even stays up). bills is not in the realtime publication and the handler never re-reads, so the list on screen does not change after this write."
+  },
+  "CONTROL-8891E92B94D6": {
+   "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+   "note": "Happy path and refused path covered and passing. Defects in onCreateUser: a thrown action leaves Send invite loading for good with no message; a failed answer never refreshes the list although the account may already exist."
+  },
+  "CONTROL-899B36BE73A2": {
+   "test": "tests/the-admin-users-toolbar-exports-the-list-invites-a-user-and-creates-a-family.test.ts",
+   "note": "Happy path and refused path covered and passing. Defect in onCreateFamily: a thrown action leaves Create Family loading for good with no message."
+  },
+  "CONTROL-1D06F0321836": {
+   "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+   "note": "Now at line 73. Driven and asserted (action args, toast, router.refresh, refusal path). Defect: no in-flight guard, so a double tap sends two approvals and the second shows an 'already applied' error after the success."
+  },
+  "CONTROL-61F917529F2A": {
+   "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+   "note": "Now at line 74. Driven and asserted. Defect: declining a relative's gift is irreversible and happens on one tap of a small X with no confirmation."
+  },
+  "CONTROL-7ED40012EE5E": {
+   "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+   "note": "Now at line 127. Driven and asserted (clipboard text, toast, Copied state, 1.5 s revert). Defect: a clipboard failure is swallowed, the user is told nothing. Labels 'Copy'/'Copied' are hard-coded English."
+  },
+  "CONTROL-D37CCC1E7D35": {
+   "test": "tests/the-wallet-gift-page-creates-gift-links-to-share-and-approves-or-declines-the-gifts-relatives-send.test.ts",
+   "note": "Now at line 141. Same handler as the card's Copy: a clipboard failure is swallowed. Labels 'Copy link'/'Copied!' are hard-coded English."
+  },
+  "CONTROL-24B0649E4A04": {
+   "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+   "note": "Toggle is driven open and shut. Defects: it was offered to a view-only guest (fixed, see the guest it); its two labels are hard-coded English (not fixed); no aria-expanded (minor, not fixed)."
+  },
+  "CONTROL-51AD11069174": {
+   "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+   "note": "onDone closes the form and returns focus (covered). Defect: pasted while another chip was open, the form closed onto a list the new letter was not in (fixed; it 'a letter pasted while another chip is open is shown: the inbox comes back to Needs action')."
+  },
+  "CONTROL-C237036DF7EA": {
+   "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+   "note": "Defect: a draft call that throws left the button reading Drafting\u2026, disabled, with nothing said (fixed; it 'a draft that fails outright is said, and the button comes back instead of reading \"Drafting\u2026\" for good'). Labels hard-coded English (not fixed)."
+  },
+  "CONTROL-CBBC6DDDD0B7": {
+   "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+   "note": "Name, arguments, toast, refresh and refusal are covered by this it. Defects: every failed step row spins while one is retried; the visible \"Try again\" is hard-coded English; a rejected action leaves the buttons held."
+  },
+  "CONTROL-5E35118F3FA4": {
+   "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+   "note": "onClose is driven and the dialog is asserted gone. Defect: the dialog description is a hard-coded English sentence (not translated)."
+  },
+  "CONTROL-CA7E52C8A713": {
+   "test": "tests/the-run-controls-let-a-person-pause-resume-cancel-retry-and-edit-a-bubaly-run.test.ts",
+   "note": "type=submit, pending state and the double-submit guard are covered. Defect: both labels (\"Save & continue\", \"Saving\u2026\") are hard-coded English."
+  },
+  "CONTROL-154EE0B973D0": {
+   "test": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+   "note": "Insert with family_id and created_by, every field trimmed, list updated; failures covered in a second it. DEFECT: submitting with a blank name did nothing and said nothing (fixed in the second commit)."
+  },
+  "CONTROL-5B50BEA2E98C": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "note": "Decline, database error, success and a delete that removed nothing are all driven and asserted on the database and toasts; manager-only rendering is asserted in the teen test. Defect: the deleted trip stays on screen (no re-read; driving_trips is not in the realtime publication). Also asks through window.confirm, not the app's confirm dialog."
+  },
+  "CONTROL-656BAE652879": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "note": "Every field typed with a non-default value, the inserted row asserted column by column, toast and close asserted. Defect: the new trip does not appear in the list or the summary after saving (no re-read; table not published)."
+  },
+  "CONTROL-F6615A1EB7E2": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "note": "Located by label; the field is controlled and has no name attribute. Options and saved member_id asserted. Defect: for a reader who sees only their own trips (teen, child) the default is nobody, so their trip saves, toasts \"Trip logged\" and can never be shown to them."
+  },
+  "CONTROL-D03F8399D21E": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "note": "Located by label (no name attribute; type datetime-local). Typed value saved as the family-zone instant. Defects: an emptied box makes submit throw (RangeError) with the button left busy and no message; and the list prints the saved time on the device clock, not the family clock the box was typed on."
+  },
+  "CONTROL-AF08DC67D699": {
+   "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+   "note": "Located by label (no name attribute); 12.6 saved. Defect: no minimum, so a negative distance is saved and lowers the Miles total (same for the other four number boxes)."
+  },
+  "CONTROL-F1194D1D1E8F": {
+   "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+   "note": "Driven and asserted (action called with the row id, refusal shown), but the delete runs on one tap with no confirmation. Its accessible name is a bare \"Delete\" on every row (minor a11y)."
+  },
+  "CONTROL-BECBBE731C8B": {
+   "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+   "note": "Save path driven and asserted with every field non-default. Defect: a refused save shows its reason on the page behind the open dialog, not in the dialog; and a stale delete refusal survives opening the dialog."
+  },
+  "CONTROL-DA0C83B74F4F": {
+   "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+   "note": "Located by label, name asserted, value saved. Defect: type=number with no step, so the browser rejects a cost with cents (e.g. 45.99); no min, so a negative cost is accepted; no decimal keypad on iOS."
+  },
+  "CONTROL-81FB8EECBBCD": {
+   "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+   "note": "Confirm, file removal, row removal and failures are driven and pass; but the deleted document stays on screen (tax_documents is not realtime-published and the handler never re-reads)."
+  },
+  "CONTROL-DBD4E750C6D3": {
+   "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+   "note": "Row, file, toast and dialog close are asserted and pass; but the saved document never appears on screen until a reload, and a blank name is dropped silently."
+  },
+  "CONTROL-16CA0DC35458": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  "CONTROL-7D9A05C92808": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Opens the form (driven and asserted). Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  "CONTROL-8CB56A7DB60F": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Click, Enter and Space open the edit form; Tab does not. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  "CONTROL-25847F5E69E6": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Deletes on one tap with no confirmation. Name, effect, pending state, failure and role gating are driven in the delete tests."
+  },
+  "CONTROL-0592569B06C9": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Steps save and show progress; 100% completes; pending and failure driven. Offered to a guest and a caregiver, whose every goal write the goals service refuses (assertGoalWriter)."
+  },
+  "CONTROL-1890F48C6F14": {
+   "test": "tests/the-family-goals-page-sets-goals-tracks-their-progress-and-keeps-finished-ones.test.ts",
+   "note": "Located by label, type=date, name=target_date, value saved. Defects: today's date is refused as past west of UTC (and the check uses the device's day, not the family's); the card shows the target day without its year."
+  }
+ }
+}

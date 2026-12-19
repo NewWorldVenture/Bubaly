@@ -1,0 +1,238 @@
+{
+ "close": [
+  [
+   "CONTROL-7D5305685812",
+   "tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts"
+  ],
+  [
+   "CONTROL-0D7B0F500ED2",
+   "tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts"
+  ],
+  [
+   "CONTROL-FB4D0AC3315F",
+   "tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts"
+  ],
+  [
+   "CONTROL-ECF4AFEB5D64",
+   "tests/the-calm-inbox-links-each-item-and-folds-quieter-items-behind-a-toggle.test.ts"
+  ],
+  [
+   "CONTROL-E371EF15DAB4",
+   "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts"
+  ],
+  [
+   "CONTROL-C5AD7C8E20C1",
+   "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts"
+  ],
+  [
+   "CONTROL-53FEF886BC16",
+   "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts"
+  ],
+  [
+   "CONTROL-E34E9D2D3B69",
+   "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts"
+  ],
+  [
+   "CONTROL-D9A0FB19A33C",
+   "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts"
+  ],
+  [
+   "CONTROL-8FA8ED6C88B1",
+   "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts"
+  ],
+  [
+   "CONTROL-4458DACB6925",
+   "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts"
+  ],
+  [
+   "CONTROL-EE566C07099A",
+   "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts"
+  ],
+  [
+   "CONTROL-A52A0BC3D13A",
+   "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts"
+  ],
+  [
+   "CONTROL-6F42D11DD670",
+   "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts"
+  ],
+  [
+   "CONTROL-5A389802F988",
+   "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts"
+  ],
+  [
+   "CONTROL-C8D52FCB0882",
+   "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts"
+  ],
+  [
+   "CONTROL-EFD9C4F7275B",
+   "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts"
+  ],
+  [
+   "CONTROL-B17FD935A0A6",
+   "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts"
+  ],
+  [
+   "CONTROL-1D726D0D216C",
+   "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts"
+  ],
+  [
+   "CONTROL-DC7BB45BD812",
+   "tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts"
+  ],
+  [
+   "CONTROL-DA4FE7535EC0",
+   "tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts"
+  ],
+  [
+   "CONTROL-56ACF45AF388",
+   "tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts"
+  ],
+  [
+   "CONTROL-80486B058F29",
+   "tests/the-exit-offer-shows-once-when-a-visitor-leaves-and-counts-its-show-and-its-click.test.ts"
+  ],
+  [
+   "CONTROL-7410A6BA6156",
+   "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts"
+  ],
+  [
+   "CONTROL-5F2CD79E7A14",
+   "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts"
+  ],
+  [
+   "CONTROL-D64A096A1720",
+   "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts"
+  ],
+  [
+   "CONTROL-55FDEFF95C64",
+   "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts"
+  ],
+  [
+   "CONTROL-AC46E9CAB57E",
+   "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts"
+  ],
+  [
+   "CONTROL-C1A432EC8433",
+   "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts"
+  ],
+  [
+   "CONTROL-A3D241781B1C",
+   "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts"
+  ],
+  [
+   "CONTROL-85899B2C44E4",
+   "tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts"
+  ],
+  [
+   "CONTROL-2185ABEBB5A9",
+   "tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts"
+  ],
+  [
+   "CONTROL-1C6F307E480A",
+   "tests/a-result-card-shows-the-assistants-outcome-with-a-link-to-its-module-and-one-tap-follow-ups.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-2E296EB2ABEC",
+   {
+    "test": "tests/the-guardian-call-history-lists-calls-and-texts-by-day-with-search-filters-and-expandable-details.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "Filtering is driven and asserted for all five chips plus search, but the test pins the chip labels to the untranslated raw ids ['all','calls','sms','scams','blocked'], which enshrines the i18n defect as expected behaviour, so a correct translated fix would fail it."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "It asserts the exact list of five chip labels, then clicks each real chip handler and asserts exact rowNames and the active style, so a missing or broken chip would fail."
+    }
+   }
+  ],
+  [
+   "CONTROL-3A173916550F",
+   {
+    "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test asserts as correct that a button showing 'Look at our money' has the accessible name 'AI finance insight', which locks in a WCAG 2.5.3 label-in-name mismatch (aria-label always meta.label) instead of flagging it."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "Button is the harness stub, but it passes through the component's own onClick (openModal), aria-label and children, and the named it asserts the name, the override text and the classes, then the opened modal's title, its empty state and that no fetch was sent; the other its cover icon-only, auto-generate and reopen-while-running (the label-in-name mismatch is a lens A matter, not an empty green)."
+    }
+   }
+  ],
+  [
+   "CONTROL-31805E9EA9E5",
+   {
+    "test": "tests/the-ledger-reconciliation-report-filters-its-anomalies-by-severity.test.ts",
+    "A": {
+     "verdict": "concern",
+     "reason": "The test checks that Info filters to the three low anomalies and that the filter switches to Critical, but never taps Info a second time, so a broken toggle-back branch on line 79 (filter === 'low' ? 'all' : 'low') would still pass."
+    },
+    "B": {
+     "verdict": "sound",
+     "reason": "The named it exists and passes; it clicks the real Info button, asserts exactly the three low details and active state, then switches straight to Critical and asserts the filter moved rather than cleared, with no loop or early exit that could pass empty."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-78AD273474FC",
+   {
+    "test": "tests/the-admin-account-menu-sends-a-password-reset-and-bans-or-lifts-a-ban.test.ts",
+    "status": "defect",
+    "note": "Now line 117. Ban/lift, decline, refusal and pending state covered; defects: a thrown ban action is lost and leaves the menu locked; the confirmation and success toasts are hard-coded English via window.confirm."
+   }
+  ],
+  [
+   "CONTROL-11A87454046D",
+   {
+    "test": "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts",
+    "status": "defect",
+    "note": "Reset button (now line 140). Behaviour covered (action called with '', screen shows default, badge and count update, failure restores the box). Defect: it deletes the custom description on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-3F1579B1B3E0",
+   {
+    "test": "tests/the-ai-assist-button-opens-a-modal-that-asks-the-grounded-insights-route-and-shows-its-answer.test.ts",
+    "status": "defect",
+    "note": "Pending/disabled, answer, Regenerate, route error and network error all covered. Defect: a non-JSON error reply (e.g. a 504 timeout page) is reported as 'Network error' instead of the unavailable message. 'Thinking\u2026', 'Generate', 'Regenerate' are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-A19ACF27310C",
+   {
+    "test": "tests/the-assistant-context-rail-shows-todays-glance-upcoming-events-and-activity-and-offers-prompts-to-ask.test.ts",
+    "status": "defect",
+    "note": "href /dashboard/activity verified and route exists; its label is hard-coded English 'All' (not translated, vague accessible name)."
+   }
+  ],
+  [
+   "CONTROL-D3887FEBD84C",
+   {
+    "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+    "status": "defect",
+    "note": "Success path and refusal path (server reason and fallback) covered. Defect: a thrown/rejected rescheduleEventAction (network drop, expired session) is not caught inside the transition, so no inline error is shown and the error escapes to the route error boundary. Pending state cannot be observed (harness useTransition is always idle)."
+   }
+  ],
+  [
+   "CONTROL-87B7EC3BF5F9",
+   {
+    "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+    "status": "defect",
+    "note": "POST body, busy/disabled state, ideas list, empty list and server-reason refusal covered. Defect: a non-JSON reply (proxy/gateway HTML page, empty 5xx) makes res.json() throw and the card blames the network ('Network error contacting AI.'); both fallback messages are hard-coded English."
+   }
+  ],
+  [
+   "CONTROL-C64A43393399",
+   {
+    "test": "tests/the-auction-box-lets-another-family-bid-a-quick-amount-or-a-max-and-buy-it-now.test.ts",
+    "status": "defect",
+    "note": "Button named 'Buy it now for $50.00' calls buyNowAction(listingId) and toasts success; hidden once a bid lands. Defects: it buys on one tap with no confirmation, and after a successful purchase the panel keeps offering Buy it now and the bid controls (it never re-reads the listing)."
+   }
+  ]
+ ]
+}

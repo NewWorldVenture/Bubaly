@@ -1,0 +1,105 @@
+{
+ "file": "components/family/play-dates-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0F792801D138",
+   "desc": "a at line 64",
+   "then": "                <span className=\"inline-flex items-center gap-1\"><Clock className=\"h-3.5 w-3.5\" /> {fmtDateTime(pd.starts_at)}</span>\n                {pd.location && <span className=\"inline-flex items-center gap-1\"><MapPin className=\"h-3.5 w-3.5\" /> {pd.location}</span>}\n                {pd.contact_phone && <a href={`tel:${pd.contact_phone}`} className=\"inline-flex items-center gap-1 text-brand-text\"><Phone className=\"h-3.5 w-3.5\" /> {pd.contact_name || pd.contact_phone}</a>}\n              </div>\n            </div>\n          </div>"
+  },
+  {
+   "id": "CONTROL-FF906B7ACD79",
+   "desc": "Button at line 72",
+   "then": "        {pd.notes && <p className=\"mt-2 text-sm text-muted\">{pd.notes}</p>}\n        <div className=\"mt-3 flex items-center gap-2\">\n          {next && <Button size=\"sm\" variant=\"outline\" onClick={() => setStatus(pd, next)}>{t('playDates.mark')} {PLAY_DATE_STATUS[next].label.toLowerCase()}</Button>}\n          {pd.status !== 'cancelled' && pd.status !== 'completed' && <Button size=\"sm\" variant=\"ghost\" onClick={() => setStatus(pd, 'cancelled')}>{t('playDates.cancel')}</Button>}\n          <button onClick={() => remove(pd.id)} className=\"ml-auto rounded-lg p-1.5 text-muted/50 transition hover:text-danger\" aria-label={t('playDates.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-C3140095C35E",
+   "desc": "Button at line 73",
+   "then": "        <div className=\"mt-3 flex items-center gap-2\">\n          {next && <Button size=\"sm\" variant=\"outline\" onClick={() => setStatus(pd, next)}>{t('playDates.mark')} {PLAY_DATE_STATUS[next].label.toLowerCase()}</Button>}\n          {pd.status !== 'cancelled' && pd.status !== 'completed' && <Button size=\"sm\" variant=\"ghost\" onClick={() => setStatus(pd, 'cancelled')}>{t('playDates.cancel')}</Button>}\n          <button onClick={() => remove(pd.id)} className=\"ml-auto rounded-lg p-1.5 text-muted/50 transition hover:text-danger\" aria-label={t('playDates.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-0A38D7819F7F",
+   "desc": "button at line 74",
+   "then": "          {next && <Button size=\"sm\" variant=\"outline\" onClick={() => setStatus(pd, next)}>{t('playDates.mark')} {PLAY_DATE_STATUS[next].label.toLowerCase()}</Button>}\n          {pd.status !== 'cancelled' && pd.status !== 'completed' && <Button size=\"sm\" variant=\"ghost\" onClick={() => setStatus(pd, 'cancelled')}>{t('playDates.cancel')}</Button>}\n          <button onClick={() => remove(pd.id)} className=\"ml-auto rounded-lg p-1.5 text-muted/50 transition hover:text-danger\" aria-label={t('playDates.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n        </div>\n      </div>\n    );"
+  },
+  {
+   "id": "CONTROL-CF58AE03C918",
+   "desc": "Button at line 83",
+   "then": "    <div className=\"module-page\">\n      <PageHeader title={t('playDates.playDates')} description={t('playDatesView.scheduleAndTrackTheKids')}\n        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('playDates.schedulePlayDate')}</Button>} />\n\n      {loading ? <SkeletonList /> : error ? <ErrorState message={t('playDatesView.couldNotLoadPlayDates')} onRetry={refresh} /> : (rows ?? []).length === 0 ? (\n        <EmptyState icon={Heart} title={t('playDates.noPlayDatesYet')} description={t('playDatesView.scheduleAPlayDateTo')}"
+  },
+  {
+   "id": "CONTROL-8887EE347EA8",
+   "desc": "ErrorState at line 85",
+   "then": "        action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('playDates.schedulePlayDate')}</Button>} />\n\n      {loading ? <SkeletonList /> : error ? <ErrorState message={t('playDatesView.couldNotLoadPlayDates')} onRetry={refresh} /> : (rows ?? []).length === 0 ? (\n        <EmptyState icon={Heart} title={t('playDates.noPlayDatesYet')} description={t('playDatesView.scheduleAPlayDateTo')}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('playDates.schedulePlayDate')}</Button>} />\n      ) : ("
+  },
+  {
+   "id": "CONTROL-4DEC164382B4",
+   "desc": "Button at line 87",
+   "then": "      {loading ? <SkeletonList /> : error ? <ErrorState message={t('playDatesView.couldNotLoadPlayDates')} onRetry={refresh} /> : (rows ?? []).length === 0 ? (\n        <EmptyState icon={Heart} title={t('playDates.noPlayDatesYet')} description={t('playDatesView.scheduleAPlayDateTo')}\n          action={<Button onClick={() => setForm(true)}><Plus className=\"h-4 w-4\" /> {t('playDates.schedulePlayDate')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          <section>"
+  },
+  {
+   "id": "CONTROL-15EB70B496A2",
+   "desc": "PlayDateModal at line 104",
+   "then": "      )}\n\n      {form && <PlayDateModal members={members} familyId={familyId} userId={userId} onClose={() => setForm(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-5093E9CAEEA7",
+   "desc": "Modal at line 132",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={t('playDates.schedulePlayDate')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('playDates.title')}>{(id) => <Input id={id} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('playDatesView.playdateAtThePark')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-3353DDB94E40",
+   "desc": "form at line 133",
+   "then": "  return (\n    <Modal open onClose={onClose} title={t('playDates.schedulePlayDate')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('playDates.title')}>{(id) => <Input id={id} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('playDatesView.playdateAtThePark')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.child')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>"
+  },
+  {
+   "id": "CONTROL-5AD8271B973A",
+   "desc": "Input at line 134",
+   "then": "    <Modal open onClose={onClose} title={t('playDates.schedulePlayDate')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={t('playDates.title')}>{(id) => <Input id={id} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('playDatesView.playdateAtThePark')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.child')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('playDates.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={v.starts_at} onChange={(e) => setV({ ...v, starts_at: e.target.value })} required />}</Field>"
+  },
+  {
+   "id": "CONTROL-5785BADD521A",
+   "desc": "Select at line 136",
+   "then": "        <Field label={t('playDates.title')}>{(id) => <Input id={id} value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} placeholder={t('playDatesView.playdateAtThePark')} required autoFocus />}</Field>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.child')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('playDates.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={v.starts_at} onChange={(e) => setV({ ...v, starts_at: e.target.value })} required />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-01958273FC01",
+   "desc": "Input at line 137",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.child')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value=\"\">\u2014</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>\n          <Field label={t('playDates.when')}>{(id) => <Input id={id} type=\"datetime-local\" value={v.starts_at} onChange={(e) => setV({ ...v, starts_at: e.target.value })} required />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.with')} hint={t('playDatesView.friends')}>{(id) => <Input id={id} value={v.with_kids} onChange={(e) => setV({ ...v, with_kids: e.target.value })} placeholder={t('playDatesView.emmaLiam')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-61316EFFBED3",
+   "desc": "Input at line 140",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.with')} hint={t('playDatesView.friends')}>{(id) => <Input id={id} value={v.with_kids} onChange={(e) => setV({ ...v, with_kids: e.target.value })} placeholder={t('playDatesView.emmaLiam')} />}</Field>\n          <Field label={t('playDates.location')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.location} onChange={(e) => setV({ ...v, location: e.target.value })} placeholder={t('playDatesView.riversidePark')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-56B4427DF7DA",
+   "desc": "Input at line 141",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.with')} hint={t('playDatesView.friends')}>{(id) => <Input id={id} value={v.with_kids} onChange={(e) => setV({ ...v, with_kids: e.target.value })} placeholder={t('playDatesView.emmaLiam')} />}</Field>\n          <Field label={t('playDates.location')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.location} onChange={(e) => setV({ ...v, location: e.target.value })} placeholder={t('playDatesView.riversidePark')} />}</Field>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.contactName')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_name} onChange={(e) => setV({ ...v, contact_name: e.target.value })} placeholder={t('playDatesView.sarahSMom')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-48E58F90F194",
+   "desc": "Input at line 144",
+   "then": "        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.contactName')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_name} onChange={(e) => setV({ ...v, contact_name: e.target.value })} placeholder={t('playDatesView.sarahSMom')} />}</Field>\n          <Field label={t('playDates.contactPhone')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_phone} onChange={(e) => setV({ ...v, contact_phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>\n        </div>\n        <Field label={t('playDates.notes')} hint={t('playDatesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('playDatesView.bringSunscreenAndASnack')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-11FB7642D5D0",
+   "desc": "Input at line 145",
+   "then": "        <div className=\"grid grid-cols-2 gap-3\">\n          <Field label={t('playDates.contactName')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_name} onChange={(e) => setV({ ...v, contact_name: e.target.value })} placeholder={t('playDatesView.sarahSMom')} />}</Field>\n          <Field label={t('playDates.contactPhone')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_phone} onChange={(e) => setV({ ...v, contact_phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>\n        </div>\n        <Field label={t('playDates.notes')} hint={t('playDatesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('playDatesView.bringSunscreenAndASnack')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">"
+  },
+  {
+   "id": "CONTROL-D88E95069A65",
+   "desc": "Textarea at line 147",
+   "then": "          <Field label={t('playDates.contactPhone')} hint={t('playDatesView.optional')}>{(id) => <Input id={id} value={v.contact_phone} onChange={(e) => setV({ ...v, contact_phone: e.target.value })} placeholder=\"(555) 123-4567\" />}</Field>\n        </div>\n        <Field label={t('playDates.notes')} hint={t('playDatesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('playDatesView.bringSunscreenAndASnack')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('playDates.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.title.trim() || !v.starts_at}>{t('playDates.schedule')}</Button>"
+  },
+  {
+   "id": "CONTROL-BA5FA88FE6BE",
+   "desc": "Button at line 149",
+   "then": "        <Field label={t('playDates.notes')} hint={t('playDatesView.optional')}>{(id) => <Textarea id={id} value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} rows={2} placeholder={t('playDatesView.bringSunscreenAndASnack')} />}</Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('playDates.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.title.trim() || !v.starts_at}>{t('playDates.schedule')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-05E69D604F73",
+   "desc": "Button at line 150",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"outline\" onClick={onClose}>{t('playDates.cancel')}</Button>\n          <Button type=\"submit\" loading={saving} disabled={!v.title.trim() || !v.starts_at}>{t('playDates.schedule')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

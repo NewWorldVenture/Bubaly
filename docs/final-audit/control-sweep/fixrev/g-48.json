@@ -1,0 +1,75 @@
+[
+ {
+  "file": "components/modules/pantry-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CB0DCDDE19CD",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "Button at line 133",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled. The grocery summary toast is hard-coded English (lib/groceries/add-summary.ts)."
+   },
+   {
+    "id": "CONTROL-CF5FC204A43B",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "button at line 147",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. The button's only name is a title attribute (no aria-label)."
+   },
+   {
+    "id": "CONTROL-EA90FABB7A6E",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "Button at line 164",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+   },
+   {
+    "id": "CONTROL-4FA60B97BC72",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "button at line 211",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+   },
+   {
+    "id": "CONTROL-091613672840",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "button at line 213",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Works when the action answers. Defect: if the server action rejects (no network), nothing is shown and the rejection is unhandled."
+   },
+   {
+    "id": "CONTROL-EFA655EA382D",
+    "file": "components/modules/pantry-module.tsx",
+    "control": "button at line 216",
+    "test": "tests/the-pantry-page-tracks-what-food-the-family-has-and-restocks-it.test.ts",
+    "defect": "Deletes the item on one tap with no confirmation; also, if the server action rejects (no network) the tap fails silently with an unhandled rejection. Its aria-label is a bare 'Remove' that does not name the item."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/paperwork-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-24B0649E4A04",
+    "file": "components/modules/paperwork-module.tsx",
+    "control": "button at line 129",
+    "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+    "defect": "Toggle is driven open and shut. Defects: it was offered to a view-only guest (fixed, see the guest it); its two labels are hard-coded English (not fixed); no aria-expanded (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-51AD11069174",
+    "file": "components/modules/paperwork-module.tsx",
+    "control": "Composer at line 142",
+    "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+    "defect": "onDone closes the form and returns focus (covered). Defect: pasted while another chip was open, the form closed onto a list the new letter was not in (fixed; it 'a letter pasted while another chip is open is shown: the inbox comes back to Needs action')."
+   },
+   {
+    "id": "CONTROL-C237036DF7EA",
+    "file": "components/modules/paperwork-module.tsx",
+    "control": "button at line 262",
+    "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+    "defect": "Defect: a draft call that throws left the button reading Drafting\u2026, disabled, with nothing said (fixed; it 'a draft that fails outright is said, and the button comes back instead of reading \"Drafting\u2026\" for good'). Labels hard-coded English (not fixed)."
+   }
+  ]
+ }
+]

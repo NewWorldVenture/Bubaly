@@ -1,0 +1,10 @@
+{
+ "file": "components/ui/button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-0BD8F245897C",
+   "desc": "button at line 33",
+   "then": "export const Button = forwardRef<HTMLButtonElement, ButtonProps>(\n  ({ className, variant = 'primary', size = 'md', loading, disabled, children, ...props }, ref) => (\n    <button\n      ref={ref}\n      disabled={disabled || loading}\n      className={cn("
+  }
+ ]
+}

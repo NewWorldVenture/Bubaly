@@ -1,0 +1,25 @@
+{
+ "file": "components/wallet/wallet-settings-view.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-670D6BAFB4B2",
+   "desc": "input at line 116",
+   "then": "              </div>\n              <div className=\"flex items-center gap-1\">\n                <input type=\"number\" min={0} max={100} value={split[b.key]} disabled={!canManage}\n                  onChange={(e) => setBucket(b.key, parseInt(e.target.value || '0', 10))}\n                  className=\"w-full rounded-lg border border-border bg-surface px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-60\" />\n                <span className=\"text-xs text-muted\">%</span>"
+  },
+  {
+   "id": "CONTROL-32569F087401",
+   "desc": "button at line 128",
+   "then": "      {/* Toggles */}\n      <div className=\"mt-4 space-y-2\">\n        <button type=\"button\" disabled={!canManage} onClick={() => setAutoAccept((v) => !v)}\n          className=\"flex w-full items-center gap-3 rounded-xl border border-border bg-background/40 px-3 py-2.5 text-left transition hover:bg-elevated disabled:opacity-60\">\n          <Gift className=\"h-4 w-4 flex-shrink-0 text-pink-400\" />\n          <div className=\"min-w-0 flex-1\">"
+  },
+  {
+   "id": "CONTROL-DBF68F93A1CE",
+   "desc": "input at line 148",
+   "then": "          <div className=\"flex items-center gap-1\">\n            <span className=\"text-xs text-muted\">$</span>\n            <input type=\"number\" min={0} step=\"5\" value={threshold} disabled={!canManage}\n              onChange={(e) => setThreshold(e.target.value)}\n              className=\"w-20 rounded-lg border border-border bg-surface px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-60\" />\n          </div>"
+  },
+  {
+   "id": "CONTROL-510358EAA10D",
+   "desc": "Button at line 158",
+   "then": "        <div className=\"mt-4 flex items-center justify-end gap-2\">\n          {sum !== 100 && <span className=\"text-[11px] text-amber-400\">{t('walletSettings.splitMustTotal100')}</span>}\n          <Button onClick={save} loading={saving} disabled={!dirty || sum !== 100}>\n            <Save className=\"h-3.5 w-3.5\" /> {saving ? 'Saving\u2026' : 'Save'}\n          </Button>\n        </div>"
+  }
+ ]
+}

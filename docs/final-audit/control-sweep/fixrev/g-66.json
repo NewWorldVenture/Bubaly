@@ -1,0 +1,73 @@
+[
+ {
+  "file": "components/wallet/allowance-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3AF056CE6382",
+    "file": "components/wallet/allowance-view.tsx",
+    "control": "Button at line 69",
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "defect": "Now line 77. Driven: pending/disabled state, action call, success toast, refresh, banner gone on the server's next render; refusal and manager/plan gating in sibling its. Defects: a run that paid some rules then failed (ok:false with ranCount>0) toasts only the error and never refreshes, so paid allowances keep showing as due; a rejected action (offline) leaves the button spinning forever with no message."
+   },
+   {
+    "id": "CONTROL-09CAFD15AC89",
+    "file": "components/wallet/allowance-view.tsx",
+    "control": "button at line 105",
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "defect": "Now line 114 (aria-label translated via uiText.pause/resume). Pause and Resume each call the action for their own row and the row reads the other way after refresh; refusal in a sibling it. Defect: a rejected action is an unhandled rejection with no message. Minor: the label does not name the child, so every row's button reads the same."
+   },
+   {
+    "id": "CONTROL-9370DF77A384",
+    "file": "components/wallet/allowance-view.tsx",
+    "control": "button at line 109",
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "defect": "Now line 118. 'Set' opens an empty dialog; the edit button opens the rule's amount and cadence. Defect: the edit (pencil-only) button has no accessible name. 'Set' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-EF8B8A4F9F53",
+    "file": "components/wallet/allowance-view.tsx",
+    "control": "form at line 147",
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "defect": "Now line 157. Submit sends id/childWalletId/amountCents/cadence, closes, toasts, refreshes; zero/blank and refused saves in a sibling it. The fields are controlled state (no name attributes), so the submit does not read FormData. Defect: a rejected save leaves Save spinning forever with no message."
+   },
+   {
+    "id": "CONTROL-73FFF69C3434",
+    "file": "components/wallet/allowance-view.tsx",
+    "control": "button at line 153",
+    "test": "tests/the-allowance-page-sets-pauses-and-pays-each-childs-recurring-allowance.test.ts",
+    "defect": "Now line 163. Picking biweekly (non-default) highlights it, does not submit, and is what is saved. Defect: the picked cadence is shown by colour only (no aria-pressed). Cadence words are hard-coded English."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/babysitters-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-04A25BD676A1",
+    "file": "components/wallet/babysitters-view.tsx",
+    "control": "button at line 116",
+    "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+    "defect": "Remove archives the sitter on a single tap with no confirmation. The it drives the button and asserts the action, toast, refresh and the refused case; the missing confirmation is recorded as a defect."
+   }
+  ]
+ },
+ {
+  "file": "components/wallet/child-detail-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AF0C9E134306",
+    "file": "components/wallet/child-detail-view.tsx",
+    "control": "button at line 774",
+    "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+    "defect": "Download is driven and passes (aria-label, blob type, filename, anchor click/append/remove, URL revoked, header and every row with the child name and running balance). Defect: the CSV Date/Time are the device zone while the screen lists the same rows in the family zone. The test asserts only the zone-independent columns."
+   },
+   {
+    "id": "CONTROL-483FD24B8040",
+    "file": "components/wallet/child-detail-view.tsx",
+    "control": "button at line 796",
+    "test": "tests/the-child-wallet-page-shows-one-childs-money-and-lets-the-family-add-request-and-send-it.test.ts",
+    "defect": "Expanding and folding are driven and pass (5 days: \"Show 2 more days\" / \"Show less\"; absent at 3 days). Defect: with exactly four days the label reads \"Show 1 more days\". The test does not encode that label."
+   }
+  ]
+ }
+]

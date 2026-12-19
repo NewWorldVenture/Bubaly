@@ -1,0 +1,96 @@
+{
+  "file": "components/settings/ai-memory.tsx",
+  "test": "tests/the-ai-memory-panel-lets-a-manager-review-confirm-and-take-back-what-bubaly-learned.test.ts",
+  "tests_passed": 16,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-740892817CE9",
+      "status": "covered",
+      "it": "CONTROL-740892817CE9 Try again re-reads after a failed load and shows what the second read returned",
+      "note": "Load fails, error shown (not the empty message), Try again re-calls loadAiMemoryAction and the facts appear."
+    },
+    {
+      "id": "CONTROL-209C3882B028",
+      "status": "covered",
+      "it": "CONTROL-209C3882B028 Yes, forget it all clears every learned fact and suggestion and the list empties on screen",
+      "note": "Also covered for the failure path by 'CONTROL-209C3882B028 a refused clear shows the error and keeps the list'."
+    },
+    {
+      "id": "CONTROL-E8F9EEAAFF5A",
+      "status": "covered",
+      "it": "CONTROL-E8F9EEAAFF5A Cancel closes the clear question and leaves everything as it was",
+      "note": "No clear call; Clear button back; items still on screen."
+    },
+    {
+      "id": "CONTROL-419E61F36F1A",
+      "status": "covered",
+      "it": "CONTROL-419E61F36F1A Clear does not clear on its own: it opens a yes/cancel question described by the hint",
+      "note": "Asserts aria-describedby points at the hint element and that the click opens the inline question without calling clear."
+    },
+    {
+      "id": "CONTROL-EFB9D6145EEB",
+      "status": "covered",
+      "it": "CONTROL-EFB9D6145EEB That’s right saves the named suggestion as a fact and it moves to the facts on screen",
+      "note": "Pending/disabled state and refused-write toast covered by 'CONTROL-EFB9D6145EEB every button waits while one write is in flight, and a refused confirm shows its error'."
+    },
+    {
+      "id": "CONTROL-879A8FD7FCF0",
+      "status": "covered",
+      "it": "CONTROL-879A8FD7FCF0 No dismisses the named suggestion and it leaves the screen",
+      "note": "forgetAiMemoryAction({id, kind:'suggestion'}); suggestion gone from screen."
+    },
+    {
+      "id": "CONTROL-1559DFCC4371",
+      "status": "defect",
+      "it": "CONTROL-1559DFCC4371 Forget takes back the named fact and it leaves the screen",
+      "note": "Works, but forgets a fact on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-E10E655377FF",
+      "status": "defect",
+      "it": "CONTROL-E10E655377FF Forget on a routine takes back that routine and it leaves the screen",
+      "note": "Works, but deletes a routine on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-F86A4CF22BF3",
+      "status": "defect",
+      "it": "CONTROL-F86A4CF22BF3 Reset clears what Bubaly learned about that member, named even when the member has no name",
+      "note": "Works, but resets a member's learned traits on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-A93295CBF35F",
+      "status": "covered",
+      "it": "CONTROL-A93295CBF35F Open Family Memory links to the family memory page",
+      "note": "href /dashboard/knowledge."
+    },
+    {
+      "id": "CONTROL-6E2CBDEA63B5",
+      "status": "covered",
+      "it": "CONTROL-6E2CBDEA63B5 Open the playbook links to the playbook page",
+      "note": "href /dashboard/playbook."
+    },
+    {
+      "id": "CONTROL-7F651A33B78B",
+      "status": "covered",
+      "it": "CONTROL-7F651A33B78B Open the calendar routines links to the calendar page",
+      "note": "href /dashboard/calendar."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Forget (fact), Forget (routine) and Reset (member traits) are destructive and act on one tap with no confirmation, unlike Clear, which asks first.",
+      "evidence": "components/settings/ai-memory.tsx lines 190-198, 237-245, 273-281: onClick calls act(...) directly with forgetAiMemoryAction / forgetRoutineAction / resetMemberTraitsAction; no useConfirm."
+    },
+    {
+      "summary": "Minor (not fixed): clearAiMemoryAction's catch-all error is a hard-coded English string, and the category and weekday labels on the panel (FACT_CATEGORY_LABELS, weekdayMaskLabel) are English-only.",
+      "evidence": "app/(app)/dashboard/settings/ai-actions.ts line 227 \"Could not clear Bubaly's memory.\"; lib/memory/facts.ts FACT_CATEGORY_LABELS; lib/routines/detect.ts weekdayMaskLabel."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Forget (fact), Forget (routine) and Reset (member traits) now ask first via useConfirm, naming the item, with translated text in all 7 catalogues (new keys aiMemory.forgetQuestion / aiMemory.resetQuestion, body confirm.cannotBeUndone); a no leaves the item on screen and calls no action.",
+      "commit": "bb5251388"
+    }
+  ]
+}

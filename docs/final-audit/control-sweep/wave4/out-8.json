@@ -1,0 +1,213 @@
+{
+ "file": "components/vacations/trip-confirmation-import.tsx",
+ "test": "tests/the-trip-confirmation-import-turns-a-pasted-confirmation-into-a-reviewed-reservation.test.ts",
+ "tests_passed": 28,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A4A51372102D",
+   "status": "not_exercisable",
+   "it": "CONTROL-A4A51372102D the \"Retained original source\" disclosure is titled with the source title and holds the saved text and its SHA-256",
+   "note": "Native <details>/<summary> toggle with no handler in the component; without a DOM it cannot be opened. The named test asserts its title and what it discloses."
+  },
+  {
+   "id": "CONTROL-C1E34550D488",
+   "status": "covered",
+   "it": "CONTROL-C1E34550D488 \"Start another import\" puts the empty form back without calling the route",
+   "note": "Click resets title, text, all six fields, booked and evidence; no request."
+  },
+  {
+   "id": "CONTROL-C58293D42B4A",
+   "status": "not_exercisable",
+   "it": "CONTROL-C58293D42B4A the panel is a closed disclosure titled \"Import a travel confirmation\" that holds the form",
+   "note": "Native <details>/<summary> toggle with no handler in the component; without a DOM it cannot be opened. The named test asserts its title and what it discloses."
+  },
+  {
+   "id": "CONTROL-16B48FF983E8",
+   "status": "defect",
+   "it": "CONTROL-16B48FF983E8 submitting the form asks the route for a preview of exactly what is on screen and shows the review",
+   "note": "Submit is driven and the preview request, review, 403, mismatched answer, network failure and offset validation are asserted. Defects: raw validator text shown for blank inputs, and a refused re-preview leaves the old review saveable."
+  },
+  {
+   "id": "CONTROL-1D7B9212671D",
+   "status": "covered",
+   "it": "CONTROL-1D7B9212671D CONTROL-33941AC47423 the \"Source title\" field starts as \"Travel confirmation\" and the title typed into it is the one previewed",
+   "note": "label for= matches the input id; text asserted."
+  },
+  {
+   "id": "CONTROL-33941AC47423",
+   "status": "covered",
+   "it": "CONTROL-1D7B9212671D CONTROL-33941AC47423 the \"Source title\" field starts as \"Travel confirmation\" and the title typed into it is the one previewed",
+   "note": "Located by label, name asserted, non-default title typed, trimmed title sent."
+  },
+  {
+   "id": "CONTROL-69F369C38B3B",
+   "status": "covered",
+   "it": "CONTROL-69F369C38B3B CONTROL-D8081AB06BEF the \"Original confirmation text\" box takes the pasted text, clears fields suggested from older text, and is sent unchanged",
+   "note": "label for= matches the textarea id."
+  },
+  {
+   "id": "CONTROL-D8081AB06BEF",
+   "status": "covered",
+   "it": "CONTROL-69F369C38B3B CONTROL-D8081AB06BEF the \"Original confirmation text\" box takes the pasted text, clears fields suggested from older text, and is sent unchanged",
+   "note": "Typed text shown, old suggestions cleared, sent byte for byte, shown in the review."
+  },
+  {
+   "id": "CONTROL-8F085F86AD2C",
+   "status": "defect",
+   "it": "CONTROL-8F085F86AD2C \"Suggest fields from this text\" fills the six fields from the labelled lines without calling the route, and never ticks \"booked\"",
+   "note": "Click fills the six fields and lists warnings; asserted. Defect: with an empty text box it shows the raw validator message \"Too small: expected string to have >=1 characters\"."
+  },
+  {
+   "id": "CONTROL-683608A62BA9",
+   "status": "not_exercisable",
+   "it": "CONTROL-683608A62BA9 the \"Suggested field evidence\" disclosure appears once fields were suggested and quotes the source line each came from",
+   "note": "Native <details>/<summary> toggle with no handler in the component; without a DOM it cannot be opened. The named test asserts its title and what it discloses."
+  },
+  {
+   "id": "CONTROL-299AFFB601E0",
+   "status": "covered",
+   "it": "CONTROL-299AFFB601E0 CONTROL-7C35A5DF2926 the required \"Reservation name\" field sends the typed name, and editing it after a preview withdraws the review",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-7C35A5DF2926",
+   "status": "covered",
+   "it": "CONTROL-299AFFB601E0 CONTROL-7C35A5DF2926 the required \"Reservation name\" field sends the typed name, and editing it after a preview withdraws the review",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-B521AE360FAA",
+   "status": "covered",
+   "it": "CONTROL-B521AE360FAA CONTROL-E9559C33651E the required \"Reservation type\" field starts as \"reservation\" and sends the typed type",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-E9559C33651E",
+   "status": "covered",
+   "it": "CONTROL-B521AE360FAA CONTROL-E9559C33651E the required \"Reservation type\" field starts as \"reservation\" and sends the typed type",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-B30AE80556CC",
+   "status": "covered",
+   "it": "CONTROL-B30AE80556CC CONTROL-AD666F9627F2 the optional \"Location, if known\" field sends the typed place, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-AD666F9627F2",
+   "status": "covered",
+   "it": "CONTROL-B30AE80556CC CONTROL-AD666F9627F2 the optional \"Location, if known\" field sends the typed place, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-BB327867A7F6",
+   "status": "covered",
+   "it": "CONTROL-BB327867A7F6 CONTROL-68E186EE76F1 the required \"Date and time with UTC offset\" field sends the typed instant and the review shows it in the trip’s own time zone",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-68E186EE76F1",
+   "status": "covered",
+   "it": "CONTROL-BB327867A7F6 CONTROL-68E186EE76F1 the required \"Date and time with UTC offset\" field sends the typed instant and the review shows it in the trip’s own time zone",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-12F254C7548B",
+   "status": "covered",
+   "it": "CONTROL-12F254C7548B CONTROL-762FDC88C8C1 the optional \"Party size, if known\" number field sends the typed count as a number, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-762FDC88C8C1",
+   "status": "covered",
+   "it": "CONTROL-12F254C7548B CONTROL-762FDC88C8C1 the optional \"Party size, if known\" number field sends the typed count as a number, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-9464463C8832",
+   "status": "covered",
+   "it": "CONTROL-9464463C8832 CONTROL-1B5A937EA4C3 the optional \"Confirmation code, if known\" field sends the typed code, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-1B5A937EA4C3",
+   "status": "covered",
+   "it": "CONTROL-9464463C8832 CONTROL-1B5A937EA4C3 the optional \"Confirmation code, if known\" field sends the typed code, and nothing when emptied",
+   "note": "Located by its label (for= matches id), name asserted, a non-default value typed, the value in the request body and in the review asserted."
+  },
+  {
+   "id": "CONTROL-CE3EE39D91C8",
+   "status": "covered",
+   "it": "CONTROL-CE3EE39D91C8 CONTROL-7A089210FD73 the \"already booked\" checkbox starts unticked and, once ticked, the reservation is previewed as confirmed by the user",
+   "note": "Wrapping label text asserted."
+  },
+  {
+   "id": "CONTROL-7A089210FD73",
+   "status": "covered",
+   "it": "CONTROL-CE3EE39D91C8 CONTROL-7A089210FD73 the \"already booked\" checkbox starts unticked and, once ticked, the reservation is previewed as confirmed by the user",
+   "note": "name=booked; ticked value sent as true and shown in the review; ticking withdraws the old review."
+  },
+  {
+   "id": "CONTROL-132C1F879798",
+   "status": "covered",
+   "it": "CONTROL-132C1F879798 \"Preview import\" is the form’s submit button, and it and every field are locked while the preview is loading",
+   "note": "type=submit, the only submit in the form; disabled+loading and fieldset disabled mid-request; second submit sends nothing."
+  },
+  {
+   "id": "CONTROL-51924F7F2103",
+   "status": "not_exercisable",
+   "it": "CONTROL-51924F7F2103 the \"Original source retained unchanged\" disclosure holds the source text and its SHA-256 as the route recorded them",
+   "note": "Native <details>/<summary> toggle with no handler in the component; without a DOM it cannot be opened. The named test asserts its title and what it discloses."
+  },
+  {
+   "id": "CONTROL-4465556C7C68",
+   "status": "covered",
+   "it": "CONTROL-4465556C7C68 CONTROL-487BF51E4F91 the \"I checked the source, time zone, and every field above\" checkbox is what unlocks saving",
+   "note": "Wrapping label text asserted."
+  },
+  {
+   "id": "CONTROL-487BF51E4F91",
+   "status": "covered",
+   "it": "CONTROL-4465556C7C68 CONTROL-487BF51E4F91 the \"I checked the source, time zone, and every field above\" checkbox is what unlocks saving",
+   "note": "name=acknowledged; ticking enables Save, unticking disables it; disabled mid-save."
+  },
+  {
+   "id": "CONTROL-A4B0C60AC072",
+   "status": "covered",
+   "it": "CONTROL-A4B0C60AC072 \"Save reservation and itinerary entry\" sends the reviewed preview back for saving and the receipt replaces the form",
+   "note": "Apply request, receipt on screen, pending lock, 503 retry with same requestId, 409 refusal, mismatched receipt."
+  },
+  {
+   "id": "CONTROL-E09FBF52DA1F",
+   "status": "covered",
+   "it": "CONTROL-E09FBF52DA1F \"Discard review\" removes the review without saving and keeps what was typed",
+   "note": "Review removed, nothing sent, typed values kept, next preview unacknowledged."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Blank or out-of-range input shows the validator's raw technical message instead of a sentence a person can act on.",
+   "evidence": "components/vacations/trip-confirmation-import.tsx lines 101 and 129 show error.issues[0].message. With an empty text box, pressing \"Suggest fields from this text\" or \"Preview import\" shows \"Too small: expected string to have >=1 characters\" (zod reports min(1) before the custom \"Paste a confirmation source.\" refinement). A blank title, a whitespace-only name or type show the same; party size 0 shows \"Too small: expected number to be >=1\", 5000 shows \"Too big: expected number to be <=1000\", and 4.5 shows \"Invalid input: expected number, received NaN\"."
+  },
+  {
+   "summary": "A preview the route refuses leaves the previous review, its tick and its Save button on screen.",
+   "evidence": "runRequest (line 155-160): on a non-OK answer only the apply branch clears the review. Preview once, tick the acknowledgement, press \"Preview import\" again and get 409/404/403: the alert says to request a fresh preview (or that the trip is unavailable) while the old review is still shown with Save enabled. The catch branch (line 193) does clear it, so the two failure paths disagree."
+  },
+  {
+   "summary": "Many user-facing strings are hard-coded English and bypass the catalogue.",
+   "evidence": "failureMessage() lines 23-30, the default title \"Travel confirmation\" (line 21), \"Retry saving this review\" / \"Save reservation and itinerary entry\" (line 298), \"Not supplied\" (285-287), \"Confirmed by you, not verified with provider\" / \"Not confirmed\" (288), the evidence line \"{field}, line {n}:\" which shows the raw field key e.g. reservedAt (261), the catch messages (191, 194), and the suggestion warnings from lib/vacations/confirmation-import.ts."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Blank text, title, name or type and an impossible party size now show a plain sentence (six new tripImport.* messages in all 7 catalogues) instead of the raw validator message.",
+   "commit": "6bb7cceac"
+  },
+  {
+   "summary": "A preview the route refuses now withdraws the earlier review, its acknowledgement and its Save button.",
+   "commit": "6bb7cceac"
+  }
+ ],
+ "tests_passed_after_fix": 30
+}

@@ -1,0 +1,42 @@
+{
+ "file": "components/marketing/social-proof-band.tsx",
+ "test": "tests/the-social-proof-band-shows-published-quotes-and-links-each-family-story-to-its-own-page.test.ts",
+ "tests_passed": 13,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C266BB00E829",
+   "status": "covered",
+   "it": "CONTROL-C266BB00E829 each published story title is a link to its own story page, and following it opens that story",
+   "note": "Now at components/marketing/social-proof-band.tsx:80 (the Link inside each story's h4). The component is a server component with no handlers, so the link is driven by following its href: the test renders the real band over the real readers and an in-memory database, finds each link by its accessible name (the stored title), asserts its href (/customers/<slug>), that the route file exists, that it is the only content of its card's heading and a plain same-tab underlined focus-ring text link, and then opens the REAL story page with the params Next's App Router hands it for that href and asserts the page's h1 and body are that story's. Two stories land on two different pages. Further CONTROL-C266BB00E829 cases cover: a punctuated slug is linked as one encoded path segment; a slug that is no page address ('.', '..', blank) shows a plain-text title with no link; an unpublished draft and a seeded placeholder get no card and no link and their addresses answer not found; the German band keeps the link named by its stored title. Four mutations of the component (wrong story, no slug guard, unencoded slug, no link) each turn these red. The link itself is correct; see defects 2 and 3 for two faults on its journey that sit outside this component (the story page and the list reader), and defect 1 for the one fault in the component, which is not about this control."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "In the component: once the registered-families count reaches 1,000, a visitor reading German (or any language that groups digits differently from US English) sees it grouped the US way under the band heading, '12,000+ registrierte Familien' instead of '12.000+ registrierte Familien'. The pricing page and the Handled band print the same line grouped for the visitor's language, so the homepage contradicts them.",
+   "evidence": "components/marketing/social-proof-band.tsx:42 calls familiesNote(t, families) with no locale, so lib/marketing/format.ts:26-34 falls back to DEFAULT_LOCALE (en-US); app/(marketing)/pricing/pricing-content.tsx:675 and components/marketing/handled-ledger.tsx:51 pass locale.code. lib/marketing/format.ts:8-11 says an un-localised grouping 'is legible as a different number' in German. Probe: real band, locale cookie de-DE, public_stats() families 12345 rendered the paragraph \"12,000+ registrierte Familien\". Counts under 1,000 are not grouped, so the fault is invisible until then."
+  },
+  {
+   "summary": "Outside this component (app/(marketing)/customers/[slug]/page.tsx), not fixed here: a published story whose slug needs percent-encoding (a space, an accent, '&', '/') is linked correctly by the band, but its own page answers not found. The page looks the story up by the still-encoded route param. Stories saved through the admin form are not affected, because that form slugifies to a-z, 0-9 and hyphens; a slug imported or written straight to the table is.",
+   "evidence": "Next 16.5.1 hands a page its dynamic param encoded again: getParamValue in node_modules/next/dist/shared/lib/router/utils/get-dynamic-param.js runs encodeURIComponent on the decoded match (getDynamicParam({slug:'café & co'},'slug','d',null).value === 'caf%C3%A9%20%26%20co'), and create-component-tree.js:260-268 passes that value as params. app/(marketing)/customers/[slug]/page.tsx:25-26 passes slug unchanged to getPublishedCaseStudy, and lib/marketing/case-study-server.ts:21-23 filters .eq('slug', slug). Probe through the real band and the real page: the band's link /customers/caf%C3%A9 (slug 'café') and /customers/smith%20%26%20sons%2F%C3%A9t%C3%A9%202026%3F both threw notFound(). lib/marketing/case-study.ts:7 documents that an imported slug may contain punctuation; app/(app)/admin/marketing/reputation/actions.ts:72 slugifies every admin-entered slug."
+  },
+  {
+   "summary": "Outside this component (lib/marketing/reputation-server.ts), not fixed here: the stories reader takes the three newest published rows and only then drops seeded placeholder rows, so three published seed rows newer than the real stories hide every real story, and with no quotes published the whole band disappears.",
+   "evidence": "lib/marketing/reputation-server.ts:97-108 applies .limit(CASE_STUDY_LIMIT = 3) in the query and publishedOnly() (which removes seed-<table>-<n> slugs, lib/marketing/reputation.ts:68-72) afterwards. Probe through the real band: one real published story dated 2026-08-03 plus seed-case_studies-450/-180/-90 dated 2026-10-01..03 made SocialProofBand() return null. lib/marketing/reputation.ts:22-38 records that production held exactly such published seed rows on 2026-09-13."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "The registered-families line in the social proof band now groups its count for the visitor's language (12.000+ in German, 12 000+ in French, 12,000+ in English): the band passes the request locale to familiesNote, as the pricing page and the Handled band do. New test 'the registered-families line groups a large count the way the visitor's language writes it' failed on the old component (it rendered '12,000+ registrierte Familien') and passes now.",
+   "commit": "886dce123"
+  }
+ ],
+ "not_fixed": [
+  "Defect 2 (story page looks a story up by the still-encoded route param) is in app/(marketing)/customers/[slug]/page.tsx, outside this component, so it was recorded and left alone.",
+  "Defect 3 (stories reader limits to three rows before dropping seeded rows) is in lib/marketing/reputation-server.ts, outside this component, so it was recorded and left alone."
+ ],
+ "notes": [
+  "Test commit c5e6d6093 (12 tests), fix commit 886dce123 (13 tests), both on claude/ctrl-sweep-w33-0. The file passes in TZ=UTC, America/Los_Angeles and Asia/Tokyo; eslint and the scoped tsc are clean.",
+  "tests/mobile-assistant-i18n.test.ts > 'is reproducibly generated and mirrors all seven source catalogues including placeholders' fails on this branch in all three zones. It already fails at the base commit e217484d9 (scripts/generate-mobile-assistant-messages.mjs --check on the base tree: 'Regenerate mobile assistant messages'), and neither commit here touches a catalogue or mobile/. The other 10 tests/*i18n* files pass."
+ ]
+}

@@ -1,0 +1,195 @@
+[
+ {
+  "component": "components/marketplace/handoff-panel.tsx",
+  "test": "tests/the-pickup-panel-lets-a-buyer-and-seller-arrange-confirm-and-complete-a-marketplace-hand-off.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-A3C99D1B1774",
+    "it": "CONTROL-A3C99D1B1774 the Arrange pickup button opens the propose form, also after a cancelled pickup",
+    "note": "Located by name, clicked, propose form shown; also for a cancelled pickup."
+   },
+   {
+    "id": "CONTROL-2966B6815AFA",
+    "it": "CONTROL-2966B6815AFA CONTROL-668E3CB72F3E the Propose pickup button sends the defaults (first slot, first safe spot), toasts, refreshes and closes the form",
+    "note": "ProposeForm onSubmit wiring: proposeHandoffAction called with orderId + form defaults, success toast, router.refresh, form closes, refreshed props show 'Pickup proposed'. onCancel covered by CONTROL-60D7052A445D."
+   },
+   {
+    "id": "CONTROL-0FD9A7962EA4",
+    "it": "CONTROL-0FD9A7962EA4 Confirm pickup is offered to the other party only and confirms the time and place shown",
+    "note": "Hidden from the proposer; confirmHandoffAction('order-1', {meetAt, locationLabel}); success toast + refresh; refusal path in a second it."
+   },
+   {
+    "id": "CONTROL-E50A62CF176E",
+    "it": "CONTROL-E50A62CF176E Reschedule reopens the propose form and its proposal goes to the same order",
+    "note": "Reschedule button (proposed state)."
+   },
+   {
+    "id": "CONTROL-0EF3221261D2",
+    "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+    "note": "CompleteForm now gated by canEnterHandoffCode (proposer only) and labelled per loan; loan variant in 'on a rent or borrow the code button says Confirm pickup and starts the loan'."
+   },
+   {
+    "id": "CONTROL-C27D0549028C",
+    "it": "CONTROL-C27D0549028C a meet-time chip picks that slot, is shown selected, and is what gets proposed",
+    "note": "Non-default slot clicked; selected style moves; its ISO is proposed."
+   },
+   {
+    "id": "CONTROL-19E43CD850B0",
+    "it": "CONTROL-19E43CD850B0 the When date-and-time field overrides the chips, and a chip clicked after clears it",
+    "note": "Located by aria-label 'When' (type datetime-local); typed value proposed as that local wall-clock time in all three zones."
+   },
+   {
+    "id": "CONTROL-F288E6FA5CCE",
+    "it": "CONTROL-F288E6FA5CCE a safe-spot chip carries its hint and proposes that public spot",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-F2A0FB3EE4AA",
+    "it": "CONTROL-F2A0FB3EE4AA the typed place is proposed trimmed as an \"other\" spot, and a chip clicked after replaces it",
+    "note": "Located by placeholder (it has no label or name)."
+   },
+   {
+    "id": "CONTROL-5A3F8305CD23",
+    "it": "CONTROL-5A3F8305CD23 the note field sends what was typed with the proposal",
+    "note": "Located by placeholder (it has no label or name)."
+   },
+   {
+    "id": "CONTROL-668E3CB72F3E",
+    "it": "CONTROL-2966B6815AFA CONTROL-668E3CB72F3E the Propose pickup button sends the defaults (first slot, first safe spot), toasts, refreshes and closes the form",
+    "note": "Not a form submit: an onClick button, no <form> exists. Refusal path in 'CONTROL-668E3CB72F3E a refused proposal shows the server\u2019s error and keeps the form open'. Pending is not observable in the harness (useTransition is synchronous); disabled=false asserted."
+   },
+   {
+    "id": "CONTROL-60D7052A445D",
+    "it": "CONTROL-60D7052A445D the form\u2019s Cancel closes it without proposing anything",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BF0F8C1C4163",
+    "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+    "note": "Located by placeholder (no label); typed code sent verbatim."
+   },
+   {
+    "id": "CONTROL-1BE8421BFB67",
+    "it": "CONTROL-0EF3221261D2 CONTROL-BF0F8C1C4163 CONTROL-1BE8421BFB67 the proposer types the code and Complete finishes the order",
+    "note": "Empty-code and wrong-code paths in 'CONTROL-1BE8421BFB67 Complete with no code asks for it and sends nothing; a wrong code shows the server\u2019s error'."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/binder-module.tsx",
+  "test": "tests/the-household-binder-keeps-a-familys-codes-and-key-info-with-sensitive-values-masked.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C7399DA5866F",
+    "it": "CONTROL-C7399DA5866F a failed read shows the error with a retry that re-reads the binder",
+    "note": "ErrorState renders on a failed read; its retry re-reads household_info and the entries appear."
+   },
+   {
+    "id": "CONTROL-0C147C1EA017",
+    "it": "CONTROL-0C147C1EA017 the Add entry button opens a blank Add entry dialog",
+    "note": "Opens a blank Add entry dialog (category wifi, empty fields, unticked)."
+   },
+   {
+    "id": "CONTROL-8731AB0F4805",
+    "it": "CONTROL-8731AB0F4805 the reveal button shows a sensitive value and masks it again, one entry at a time",
+    "note": "Reveal toggles one entry's mask on and off; only sensitive entries with a value get it. Minor: its accessible name stays 'Reveal' while the value is shown (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-443323990C45",
+    "it": "CONTROL-443323990C45 closing the dialog dismisses it without saving",
+    "note": "Modal onClose dismisses the dialog with no write; reopening starts blank."
+   },
+   {
+    "id": "CONTROL-A5FC52901D91",
+    "it": "CONTROL-A5FC52901D91 the category select offers every binder category by name and files the one picked",
+    "note": "Offers every BINDER_CATEGORIES option by name; the picked non-default category is filed."
+   },
+   {
+    "id": "CONTROL-953121F70F46",
+    "it": "CONTROL-953121F70F46 the Label field is a labelled text box with a hint, and what is typed is the entry's label",
+    "note": "Located by its label 'Label', placeholder asserted, typed value filed."
+   },
+   {
+    "id": "CONTROL-86E3F94F4EC0",
+    "it": "CONTROL-86E3F94F4EC0 the Value field is a labelled text box, and what is typed is the entry's value",
+    "note": "Located by its label 'Value', typed value filed."
+   },
+   {
+    "id": "CONTROL-435A70456048",
+    "it": "CONTROL-435A70456048 the Note field is a labelled text area with a hint, and what is typed is the entry's note",
+    "note": "Located by its label 'Note' (textarea), placeholder asserted, typed note filed."
+   },
+   {
+    "id": "CONTROL-93D0461D8854",
+    "it": "CONTROL-93D0461D8854 CONTROL-EC0BDFCB5CD0 the Sensitive checkbox is named by its label and files the entry masked",
+    "note": "The label names the checkbox 'Sensitive \u2014 mask by default'."
+   },
+   {
+    "id": "CONTROL-6C42BEFFC3B1",
+    "it": "CONTROL-6C42BEFFC3B1 the Cancel button closes the dialog without saving",
+    "note": "type=button; closes the dialog with no write and the row unchanged."
+   },
+   {
+    "id": "CONTROL-15F8272E4D19",
+    "it": "CONTROL-15F8272E4D19 the submit button is the form's submit, is named for adding or saving, and is pending (one write) while a save is in flight",
+    "note": "type=submit, pending/disabled while saving, Enter during flight makes no second insert. Minor: its text 'Add'/'Save' and the 'Saved'/'Updated' toasts are hard-coded English (recorded, not fixed)."
+   }
+  ]
+ },
+ {
+  "component": "components/settings/navigation-choices.tsx",
+  "test": "tests/navigation-choices-lets-a-member-order-prune-and-extend-their-sidebar-and-its-sub-pages.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-618CA13FA42C",
+    "it": "the outcome-first preset saves the preset and shows the layout the server returns",
+    "note": "Preset button (line 266): disabled until the read lands, saves {preset:\"outcomes\"}, screen shows the returned order, success toast; refusal path in \"the outcome-first preset keeps the layout and says why when the save is refused\"."
+   },
+   {
+    "id": "CONTROL-2FE821E9326A",
+    "it": "Refresh this page re-reads a layout that failed to load",
+    "note": "Refresh button inside the load-error alert (line 267): re-runs loadSidebarPrefs, alert gone, list shows the re-read layout."
+   },
+   {
+    "id": "CONTROL-8FD031D3A768",
+    "it": "Move up swaps a destination with the one above it, holds the list while it saves, and shows the result",
+    "note": "Line 303. First row disabled; save args, screen order, pending-disabled state; failure rollback in \"Move up puts the old order back and says so when the save fails\"."
+   },
+   {
+    "id": "CONTROL-EE6B765057A5",
+    "it": "Move down swaps a destination with the one below it",
+    "note": "Line 307. Last row disabled; lands on a different order from Move up."
+   },
+   {
+    "id": "CONTROL-AA401BD7E504",
+    "it": "Remove takes a destination off the sidebar, and the last one cannot be removed",
+    "note": "Line 311. One-tap removal is re-addable from the picker (or All Services), like removeCity in STILL_UNCONFIRMED, so not treated as destructive."
+   },
+   {
+    "id": "CONTROL-F49B30CC7854",
+    "it": "a sub-page\u2019s Move up swaps it with the sub-page above",
+    "note": "Line 329."
+   },
+   {
+    "id": "CONTROL-4B71BD77B71D",
+    "it": "a sub-page\u2019s Move down swaps it with the sub-page below",
+    "note": "Line 331."
+   },
+   {
+    "id": "CONTROL-00B98851BCB5",
+    "it": "a sub-page\u2019s Remove drops it from the group and offers it back to add",
+    "note": "Line 333."
+   },
+   {
+    "id": "CONTROL-1A2F277A9D10",
+    "it": "a removed sub-page\u2019s add chip puts it back at the end of the group",
+    "note": "Line 343."
+   },
+   {
+    "id": "CONTROL-D24644DCDEDB",
+    "it": "a destination in the picker is added to the end of the sidebar",
+    "note": "Line 379."
+   }
+  ]
+ }
+]

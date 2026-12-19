@@ -1,0 +1,15 @@
+{
+ "file": "components/display/handled-today-tile.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-573501FB9C27",
+   "desc": "button at line 53",
+   "then": "        <AlertTriangle className=\"h-7 w-7 text-amber-300/80\" aria-hidden />\n        <p className=\"text-sm font-medium text-white/80\">{t('displayHandled.couldNotLoad')}</p>\n        <button\n          type=\"button\"\n          onClick={() => (onRetry ? onRetry() : window.location.reload())}\n          className=\"inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white/80 transition hover:bg-white/10\""
+  },
+  {
+   "id": "CONTROL-0DF421A58843",
+   "desc": "Link at line 77",
+   "then": "            <li key={item.key} className=\"flex items-start gap-2\">\n              <CheckCircle2 className=\"mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300\" aria-hidden />\n              <Link href={item.href} className=\"min-w-0 flex-1 truncate text-white/85 hover:text-white\">\n                {item.title}\n              </Link>\n              <span className=\"shrink-0 text-[11px] tabular-nums text-white/40\">{fmtTime(item.at)}</span>"
+  }
+ ]
+}

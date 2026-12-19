@@ -1,0 +1,79 @@
+{
+ "file": "app/(app)/admin/marketing/referrals/settings-form.tsx",
+ "test": "tests/the-referral-settings-form-saves-the-program-switch-both-rewards-and-the-label.test.ts",
+ "tests_passed": 9,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E6737F2C69C2",
+   "status": "covered",
+   "it": "CONTROL-E6737F2C69C2 submitting the form posts every field to the save action and then says Saved for two seconds",
+   "note": "Form action called with real FormData of all four fields; button reads 'Saved ✓' then reverts after 2000ms. A refused save (separate it) rejects to the error boundary and never shows Saved."
+  },
+  {
+   "id": "CONTROL-8E9461BBCCA9",
+   "status": "covered",
+   "it": "CONTROL-8E9461BBCCA9 CONTROL-FF08B3F2C9CD the Program enabled checkbox is labelled and unticking it turns the program off",
+   "note": "Label located by caption 'Program enabled' wrapping the checkbox."
+  },
+  {
+   "id": "CONTROL-FF08B3F2C9CD",
+   "status": "covered",
+   "it": "CONTROL-8E9461BBCCA9 CONTROL-FF08B3F2C9CD the Program enabled checkbox is labelled and unticking it turns the program off",
+   "note": "name=enabled; unticking omits it from the post (off); a second it ticks it on for a paused program."
+  },
+  {
+   "id": "CONTROL-E89E9376E075",
+   "status": "covered",
+   "it": "CONTROL-E89E9376E075 CONTROL-32D007BCEA4F the Referrer reward field shows the current dollars and posts a new amount",
+   "note": "Label 'Referrer reward ($)' wraps the input."
+  },
+  {
+   "id": "CONTROL-32D007BCEA4F",
+   "status": "covered",
+   "it": "CONTROL-E89E9376E075 CONTROL-32D007BCEA4F the Referrer reward field shows the current dollars and posts a new amount",
+   "note": "name=referrerRewardDollars, default 12.5 from 1250 cents, max 100; typed 37.5 posts and parses to 3750 cents. No inputMode=decimal (see defects)."
+  },
+  {
+   "id": "CONTROL-C824D4BF5246",
+   "status": "covered",
+   "it": "CONTROL-C824D4BF5246 CONTROL-0B64FC6CC263 the Referred reward field shows the current dollars and posts a new amount",
+   "note": "Label 'Referred reward ($)' wraps the input."
+  },
+  {
+   "id": "CONTROL-0B64FC6CC263",
+   "status": "covered",
+   "it": "CONTROL-C824D4BF5246 CONTROL-0B64FC6CC263 the Referred reward field shows the current dollars and posts a new amount",
+   "note": "name=referredRewardDollars, default 5, typed 42 posts and parses to 4200 cents."
+  },
+  {
+   "id": "CONTROL-E3747417BA2F",
+   "status": "covered",
+   "it": "CONTROL-E3747417BA2F CONTROL-CE87104B0CF8 the Reward label field shows the current label and posts the edited one",
+   "note": "Label 'Reward label' wraps the input."
+  },
+  {
+   "id": "CONTROL-CE87104B0CF8",
+   "status": "covered",
+   "it": "CONTROL-E3747417BA2F CONTROL-CE87104B0CF8 the Reward label field shows the current label and posts the edited one",
+   "note": "name=rewardLabel, edited value posted."
+  },
+  {
+   "id": "CONTROL-C974A9F31DF2",
+   "status": "defect",
+   "it": "CONTROL-C974A9F31DF2 the Save settings button is the form submit and is disabled and busy while the save is in flight",
+   "note": "Now a SubmitButton (type=submit, disabled+aria-busy while pending; covered). Its labels 'Save settings' / 'Saved ✓' are hard-coded English, not from the catalogue."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Save button labels 'Save settings' and 'Saved ✓' are hard-coded English (minor, i18n only; not fixed this wave).",
+   "evidence": "settings-form.tsx:40 `{saved ? 'Saved ✓' : 'Save settings'}` while every other string uses t('adminMarketingReferralsSettingsForm.*')."
+  },
+  {
+   "summary": "Reward dollar inputs (type=number step=0.5) have no inputMode=\"decimal\", so iOS may show a keypad without a decimal point; the repo guard tests/mobile-numeric-inputmode.test.ts misses step=\"0.5\" (minor mobile, not fixed).",
+   "evidence": "settings-form.tsx:26 and :31; guard regex only matches step 0.01/0.1/any."
+  }
+ ],
+ "fixed": []
+}

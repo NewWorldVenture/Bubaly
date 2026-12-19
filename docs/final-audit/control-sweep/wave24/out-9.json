@@ -1,0 +1,42 @@
+{
+ "file": "components/modules/weekly-briefing-module.tsx",
+ "test": "tests/the-weekly-briefing-page-generates-a-briefing-on-demand-shows-it-and-refreshes-it.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-6B27F7391224",
+   "status": "defect",
+   "it": "CONTROL-6B27F7391224 the Generate button POSTs an empty request to the weekly briefing endpoint, is disabled while it runs, and caches the briefing for the day",
+   "note": "Now line 107. Driven: POST body {}, disabled + analyzing text while pending, briefing drawn and cached in sessionStorage, re-read on revisit; failure path in 'a failed Generate shows an error...'. Defect: its visible label and accessible name ('Generate Weekly Briefing' / 'Planning your week…') are hard-coded English, not translated; test locates the button structurally rather than asserting the English literal."
+  },
+  {
+   "id": "CONTROL-4FECAB2FFDA2",
+   "status": "covered",
+   "it": "CONTROL-4FECAB2FFDA2 the header Refresh button asks for a new briefing, is disabled while it runs, and replaces the one on screen",
+   "note": "Now line 397. Located by its translated name; disabled while pending; screen and Generated stamp replaced; cache updated. Failure path: 'a failed Refresh keeps the briefing already on screen and shows the error'."
+  },
+  {
+   "id": "CONTROL-E10A8B69E976",
+   "status": "defect",
+   "it": "CONTROL-E10A8B69E976 shows the generate call to action while there is no briefing, and swaps it for the briefing once one arrives",
+   "note": "Now line 410. CTA shown with no data, replaced by the rendered briefing after a successful generate. Defect: generate() discards the endpoint's translated error body (429 rate limit, 503 AI not configured, 404 feature off, 402 plan) and shows a hard-coded English 402 line or a generic 'Failed to generate' message."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Generate/Refresh discard the server's error message: every non-OK reply shows a generic 'Failed to generate weekly briefing' (or hard-coded English 'Weekly AI Briefing is a Family+ feature.' on 402), so a rate-limited (429), not-configured (503) or switched-off (404) member never learns why.",
+   "evidence": "components/modules/weekly-briefing-module.tsx:366-367 throws fixed strings without reading res.json(); app/api/ai/weekly-briefing/route.ts answers {error: t('weeklyBriefing.tooManyWeeklyBriefingRequests')} (429), {error: t('ai.theAiEngineIsnT')} (503) etc."
+  },
+  {
+   "summary": "Hard-coded English in the page: the Generate button label 'Generate Weekly Briefing' / 'Planning your week…', the 'Focus: ' label and the 'for ' prefix in the prep checklist are not translated.",
+   "evidence": "components/modules/weekly-briefing-module.tsx:110, 156, 306"
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Generate/Refresh now show the endpoint's translated refusal (429, 503, 404, 402) and fall back to translated text instead of hard-coded English",
+   "commit": "1559bacbc"
+  }
+ ]
+}

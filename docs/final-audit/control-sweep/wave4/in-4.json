@@ -1,0 +1,170 @@
+{
+ "file": "components/wallet/wallet-dashboard.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2CD7E70ED422",
+   "desc": "Button at line 119",
+   "then": "      <PageHeader title={tr('walletDashboard.familyWallet')} description={tr('walletDashboard.spendSaveGiveAndInvest')}\n        action={hasCoach ? (\n          <Button variant=\"ghost\" onClick={runCoach} loading={coachLoading}><Sparkles className=\"h-4 w-4\" /> {tr('walletDashboard.moneyCoach')}</Button>\n        ) : undefined}\n      />\n      <WalletSubnav />"
+  },
+  {
+   "id": "CONTROL-8D231D95F2ED",
+   "desc": "button at line 128",
+   "then": "          <div className=\"mb-2 flex items-center justify-between\">\n            <span className=\"flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-brand-text\"><Sparkles className=\"h-3.5 w-3.5\" /> {tr('walletDashboard.moneyCoach')}</span>\n            <button onClick={() => setCoach(null)} className=\"text-muted hover:text-fg\"><X className=\"h-3.5 w-3.5\" /></button>\n          </div>\n          {coach.headline && <p className=\"text-sm font-semibold leading-relaxed\">{coach.headline}</p>}\n          {coach.insights.length > 0 && ("
+  },
+  {
+   "id": "CONTROL-FEFF6AE0E46B",
+   "desc": "button at line 161",
+   "then": "      <div className=\"mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3\">\n        {canSend && (\n          <button onClick={() => setSendOpen(true)}\n            className=\"flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface/40 px-4 py-3 text-sm font-semibold transition hover:border-brand/40 hover:text-brand-text\">\n            <Send className=\"h-4 w-4\" /> {tr('walletDashboard.sendMoney')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-8D006A398515",
+   "desc": "button at line 166",
+   "then": "          </button>\n        )}\n        <button onClick={() => setRequestFor(childWallets[0] ?? null)} disabled={childWallets.length === 0}\n          className=\"flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface/40 px-4 py-3 text-sm font-semibold transition hover:border-brand/40 hover:text-brand-text disabled:opacity-50\">\n          <HandCoins className=\"h-4 w-4\" /> {tr('walletDashboard.requestToSpend')}\n        </button>"
+  },
+  {
+   "id": "CONTROL-EC20109295F8",
+   "desc": "button at line 171",
+   "then": "        </button>\n        {canManage && (\n          <button onClick={() => setAddFor(childWallets[0] ?? null)} disabled={childWallets.length === 0}\n            className=\"flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface/40 px-4 py-3 text-sm font-semibold transition hover:border-brand/40 hover:text-brand-text disabled:opacity-50\">\n            <Plus className=\"h-4 w-4\" /> {tr('walletDashboard.addFunds')}\n          </button>"
+  },
+  {
+   "id": "CONTROL-09F76C0B8304",
+   "desc": "button at line 222",
+   "then": "                </div>\n                <div className=\"flex items-center gap-1.5\">\n                  <button onClick={() => setRequestFor(c)}\n                    className=\"flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold transition hover:border-brand/40 hover:text-brand-text\">\n                    <HandCoins className=\"h-3.5 w-3.5\" />{' '}{tr('walletDashboard.spend')}</button>\n                  {canManage && ("
+  },
+  {
+   "id": "CONTROL-FBBC8ADD8F0C",
+   "desc": "button at line 226",
+   "then": "                    <HandCoins className=\"h-3.5 w-3.5\" />{' '}{tr('walletDashboard.spend')}</button>\n                  {canManage && (\n                    <button onClick={() => setAddFor(c)}\n                      className=\"flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-brand/90 transition\">\n                      <Plus className=\"h-3.5 w-3.5\" /> Add\n                    </button>"
+  },
+  {
+   "id": "CONTROL-FF04EC8C57B9",
+   "desc": "Link at line 242",
+   "then": "                ))}\n              </div>\n              <Link href={`/wallet/children/${c.id}`} className=\"mt-3 block text-center text-xs font-semibold text-brand-text hover:underline\">\n                View details &amp; history \u2192\n              </Link>\n            </div>"
+  },
+  {
+   "id": "CONTROL-4B546ABBB599",
+   "desc": "AddFundsModal at line 275",
+   "then": "      </div>\n\n      {addFor && <AddFundsModal child={addFor} onClose={() => setAddFor(null)} />}\n      {requestFor && <RequestSpendModal child={requestFor} onClose={() => setRequestFor(null)} />}\n      {sendOpen && <SendMoneyModal wallets={childWallets} onClose={() => setSendOpen(false)} />}\n    </div>"
+  },
+  {
+   "id": "CONTROL-66204E6F6556",
+   "desc": "RequestSpendModal at line 276",
+   "then": "\n      {addFor && <AddFundsModal child={addFor} onClose={() => setAddFor(null)} />}\n      {requestFor && <RequestSpendModal child={requestFor} onClose={() => setRequestFor(null)} />}\n      {sendOpen && <SendMoneyModal wallets={childWallets} onClose={() => setSendOpen(false)} />}\n    </div>\n  );"
+  },
+  {
+   "id": "CONTROL-9C3A8B54741B",
+   "desc": "SendMoneyModal at line 277",
+   "then": "      {addFor && <AddFundsModal child={addFor} onClose={() => setAddFor(null)} />}\n      {requestFor && <RequestSpendModal child={requestFor} onClose={() => setRequestFor(null)} />}\n      {sendOpen && <SendMoneyModal wallets={childWallets} onClose={() => setSendOpen(false)} />}\n    </div>\n  );\n}"
+  },
+  {
+   "id": "CONTROL-F0C07856C556",
+   "desc": "button at line 418",
+   "then": "      {canDecide && (\n        <div className=\"flex shrink-0 items-center gap-1\">\n          <button onClick={() => decide('approved')} disabled={busy !== null}\n            className=\"grid h-7 w-7 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 transition hover:bg-emerald-500/25 disabled:opacity-50\" aria-label={tr('walletDashboard.approve')}>\n            <Check className=\"h-4 w-4\" />\n          </button>"
+  },
+  {
+   "id": "CONTROL-6BA7D6F2201F",
+   "desc": "button at line 422",
+   "then": "            <Check className=\"h-4 w-4\" />\n          </button>\n          <button onClick={() => decide('rejected')} disabled={busy !== null}\n            className=\"grid h-7 w-7 place-items-center rounded-lg bg-rose-500/15 text-rose-500 transition hover:bg-rose-500/25 disabled:opacity-50\" aria-label={tr('walletDashboard.reject')}>\n            <X className=\"h-4 w-4\" />\n          </button>"
+  },
+  {
+   "id": "CONTROL-BB0E606D8FF9",
+   "desc": "Modal at line 458",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Request to spend \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"text-xs text-muted\">{formatCents(spendable)} {tr('walletDashboard.availableInSpendLargerAmountsNeed')}</p>\n        <Field label={tr('walletDashboard.whatFor')}>"
+  },
+  {
+   "id": "CONTROL-3425D74508E6",
+   "desc": "form at line 459",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Request to spend \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"text-xs text-muted\">{formatCents(spendable)} {tr('walletDashboard.availableInSpendLargerAmountsNeed')}</p>\n        <Field label={tr('walletDashboard.whatFor')}>\n          {(id) => <Input id={id} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t('walletDashboard.eGLegoSet')} autoFocus maxLength={120} />}"
+  },
+  {
+   "id": "CONTROL-6EE85B515D93",
+   "desc": "Input at line 462",
+   "then": "        <p className=\"text-xs text-muted\">{formatCents(spendable)} {tr('walletDashboard.availableInSpendLargerAmountsNeed')}</p>\n        <Field label={tr('walletDashboard.whatFor')}>\n          {(id) => <Input id={id} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t('walletDashboard.eGLegoSet')} autoFocus maxLength={120} />}\n        </Field>\n        <Field label={tr('walletDashboard.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"12.00\" />}"
+  },
+  {
+   "id": "CONTROL-364532BA2C71",
+   "desc": "Input at line 465",
+   "then": "        </Field>\n        <Field label={tr('walletDashboard.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"12.00\" />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-3F09ABED64F7",
+   "desc": "Button at line 468",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><HandCoins className=\"h-4 w-4\" /> {tr('walletDashboard.request')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-7AF2CE706DD3",
+   "desc": "Button at line 469",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><HandCoins className=\"h-4 w-4\" /> {tr('walletDashboard.request')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-39A7E42A7BD9",
+   "desc": "Modal at line 506",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={tr('walletDashboard.sendMoney')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('walletDashboard.from')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-0B0F4DD33234",
+   "desc": "form at line 507",
+   "then": "  return (\n    <Modal open onClose={onClose} title={tr('walletDashboard.sendMoney')}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <Field label={tr('walletDashboard.from')}>\n          {(id) => (\n            <select id={id} value={from} onChange={(e) => setFrom(e.target.value)} className={selectCls}>"
+  },
+  {
+   "id": "CONTROL-AD15E8A064D8",
+   "desc": "select at line 510",
+   "then": "        <Field label={tr('walletDashboard.from')}>\n          {(id) => (\n            <select id={id} value={from} onChange={(e) => setFrom(e.target.value)} className={selectCls}>\n              {wallets.map((w) => <option key={w.id} value={w.id}>{w.name} \u2014 {formatCents(w.buckets.spend ?? 0)} in Spend</option>)}\n            </select>\n          )}"
+  },
+  {
+   "id": "CONTROL-34552350AA19",
+   "desc": "select at line 517",
+   "then": "        <Field label=\"To\">\n          {(id) => (\n            <select id={id} value={to} onChange={(e) => setTo(e.target.value)} className={selectCls}>\n              {wallets.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}\n            </select>\n          )}"
+  },
+  {
+   "id": "CONTROL-60FDF28A42CE",
+   "desc": "Input at line 523",
+   "then": "        </Field>\n        <Field label={tr('walletDashboard.amountUsd')}>\n          {(id) => <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"10.00\" autoFocus />}\n        </Field>\n        {fromWallet && <p className=\"text-xs text-muted\">{formatCents(fromWallet.buckets.spend ?? 0)} {tr('walletDashboard.availableIn')} {fromWallet.name}{tr('walletDashboard.aposSSpendBucket')}</p>}\n        <Field label={tr('walletDashboard.noteOptional')}>"
+  },
+  {
+   "id": "CONTROL-C7E6BF00C9BA",
+   "desc": "Input at line 527",
+   "then": "        {fromWallet && <p className=\"text-xs text-muted\">{formatCents(fromWallet.buckets.spend ?? 0)} {tr('walletDashboard.availableIn')} {fromWallet.name}{tr('walletDashboard.aposSSpendBucket')}</p>}\n        <Field label={tr('walletDashboard.noteOptional')}>\n          {(id) => <Input id={id} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('walletDashboard.birthdayGift')} maxLength={120} />}\n        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-CC12FA6D5992",
+   "desc": "Button at line 530",
+   "then": "        </Field>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Send className=\"h-4 w-4\" /> {tr('walletDashboard.send')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-8EB4C1B937AE",
+   "desc": "Button at line 531",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}><Send className=\"h-4 w-4\" /> {tr('walletDashboard.send')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  },
+  {
+   "id": "CONTROL-E19BFF4006C4",
+   "desc": "Modal at line 559",
+   "then": "\n  return (\n    <Modal open onClose={onClose} title={`Add funds \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"text-xs text-muted\">{tr('walletDashboard.fundsAreSplitAcross')} {child.name}{tr('walletDashboard.aposSBucketsUsingYourAllocation')}</p>\n        <Field label={tr('walletDashboard.amountUsd')}>"
+  },
+  {
+   "id": "CONTROL-28F6D79E72C6",
+   "desc": "form at line 560",
+   "then": "  return (\n    <Modal open onClose={onClose} title={`Add funds \u2014 ${child.name}`}>\n      <form onSubmit={submit} className=\"space-y-4\">\n        <p className=\"text-xs text-muted\">{tr('walletDashboard.fundsAreSplitAcross')} {child.name}{tr('walletDashboard.aposSBucketsUsingYourAllocation')}</p>\n        <Field label={tr('walletDashboard.amountUsd')}>\n          {(id) => ("
+  },
+  {
+   "id": "CONTROL-7CE05618D8CD",
+   "desc": "Input at line 564",
+   "then": "        <Field label={tr('walletDashboard.amountUsd')}>\n          {(id) => (\n            <Input id={id} type=\"number\" min=\"0\" step=\"0.01\" inputMode=\"decimal\" autoFocus\n              value={amount} onChange={(e) => setAmount(e.target.value)} placeholder=\"20.00\" />\n          )}\n        </Field>"
+  },
+  {
+   "id": "CONTROL-7ED7C8CB0EFC",
+   "desc": "button at line 570",
+   "then": "        <div className=\"flex flex-wrap gap-2\">\n          {[5, 10, 20, 50].map((q) => (\n            <button key={q} type=\"button\" onClick={() => setAmount(String(q))}\n              className=\"rounded-lg border border-border px-3 py-1.5 text-sm hover:border-brand/40 hover:text-brand-text transition\">\n              ${q}\n            </button>"
+  },
+  {
+   "id": "CONTROL-EE34665929EB",
+   "desc": "Button at line 577",
+   "then": "        </div>\n        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('walletDashboard.addFunds')}</Button>\n        </div>\n      </form>"
+  },
+  {
+   "id": "CONTROL-5A8D4F37638F",
+   "desc": "Button at line 578",
+   "then": "        <div className=\"flex justify-end gap-2 pt-2\">\n          <Button type=\"button\" variant=\"ghost\" onClick={onClose}><X className=\"h-4 w-4\" /> {tr('walletDashboard.cancel')}</Button>\n          <Button type=\"submit\" loading={loading}>{tr('walletDashboard.addFunds')}</Button>\n        </div>\n      </form>\n    </Modal>"
+  }
+ ]
+}

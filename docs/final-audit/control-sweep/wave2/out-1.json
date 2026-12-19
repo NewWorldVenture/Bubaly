@@ -1,0 +1,352 @@
+{
+ "file": "components/modules/relationship-module.tsx",
+ "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+ "tests_passed": 57,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-E5BF794958A0",
+   "status": "covered",
+   "it": "CONTROL-E5BF794958A0 Preferences opens the partner preferences dialog with what is saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-932D2D2815DF",
+   "status": "covered",
+   "it": "CONTROL-932D2D2815DF AI suggestions asks the AI once, is disabled while it answers, and shows the digest",
+   "note": "Two its drive it; the named one covers the request, the pending/disabled state and the digest; the second covers the three failure toasts."
+  },
+  {
+   "id": "CONTROL-50FEB9216576",
+   "status": "not_exercisable",
+   "it": "CONTROL-50FEB9216576 the recorded outcomes disclosure is named and lists each recorded gift with how it matched",
+   "note": "Native <details>/<summary> with no handler; the harness has no DOM to toggle it. The named it asserts the summary is the first child of the details, carries its name, and that the details lists each recorded gift."
+  },
+  {
+   "id": "CONTROL-F8CDFBBEB332",
+   "status": "covered",
+   "it": "CONTROL-F8CDFBBEB332 the save button on an AI idea adds it to the gift ideas as an AI idea for the partner",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3166E0721659",
+   "status": "covered",
+   "it": "CONTROL-3166E0721659 Date night opens the add dialog as a one-off date night with a place, saved as planned",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-08D9E9B16F9A",
+   "status": "covered",
+   "it": "CONTROL-08D9E9B16F9A Add date opens the add dialog as a yearly anniversary, and the saved date joins the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D8CE663304C8",
+   "status": "covered",
+   "it": "CONTROL-D8CE663304C8 Add your first date is offered when there are no dates and opens the add dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2A31F5BAE647",
+   "status": "covered",
+   "it": "CONTROL-2A31F5BAE647 the calendar button puts a date on the family calendar, takes it off again, and reports a failure",
+   "note": "The server action is mocked (module boundary); its row change is applied by the fixture before the screen is re-read."
+  },
+  {
+   "id": "CONTROL-87A1304C1C65",
+   "status": "covered",
+   "it": "CONTROL-87A1304C1C65 the edit button opens that date in the edit dialog and saves the change to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-32B388119576",
+   "status": "defect",
+   "it": "CONTROL-32B388119576 the remove button asks first, removes the date through the server action, and reports a refusal",
+   "note": "Driven: confirm declined makes no call; confirmed calls removeRelationshipDateAction(id); a refusal is toasted. Defect: after a successful removal the card stays on screen (see defects[0]); the test asserts no screen outcome for it."
+  },
+  {
+   "id": "CONTROL-D43825A918BE",
+   "status": "covered",
+   "it": "CONTROL-D43825A918BE From wishlist is offered once a partner with open wishes is linked, and opens their wish list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6BC93D33532",
+   "status": "covered",
+   "it": "CONTROL-A6BC93D33532 Add idea opens the add dialog for the partner, and the saved idea joins the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31848134482B",
+   "status": "covered",
+   "it": "CONTROL-31848134482B Add a gift idea is offered when there are no ideas and opens the add dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6828B9E3AD3F",
+   "status": "covered",
+   "it": "CONTROL-6828B9E3AD3F the status filter buttons narrow the list to one status, say so when it is empty, and All restores it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-516ED2240B27",
+   "status": "covered",
+   "it": "CONTROL-516ED2240B27 the edit button opens that gift in the edit dialog and saves the change to it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-719F631CC6BD",
+   "status": "defect",
+   "it": "CONTROL-719F631CC6BD the remove button deletes that gift idea, and reports a failed or refused delete",
+   "note": "Driven: the row is deleted, a failed and a zero-row delete are toasted. Defect: after \"Removed\" the card stays on screen (see defects[0]); the test asserts no screen outcome for it. Also deletes with no confirm (already listed in STILL_UNCONFIRMED of tests/a-destructive-click-asks-first.test.ts)."
+  },
+  {
+   "id": "CONTROL-F40BA04ED950",
+   "status": "covered",
+   "it": "CONTROL-F40BA04ED950 CONTROL-A315E81EF4C9 the View link opens a gift’s safe web address in a new tab and carries no address for an unsafe one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A315E81EF4C9",
+   "status": "not_exercisable",
+   "it": "CONTROL-F40BA04ED950 CONTROL-A315E81EF4C9 the View link opens a gift’s safe web address in a new tab and carries no address for an unsafe one",
+   "note": "Decorative ExternalLink icon inside the View link; the link itself is CONTROL-F40BA04ED950."
+  },
+  {
+   "id": "CONTROL-9116FA59F1A3",
+   "status": "covered",
+   "it": "CONTROL-9116FA59F1A3 the Gift status select moves a gift to the status picked and reports a failed or refused change",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-974244544C37",
+   "status": "covered",
+   "it": "CONTROL-974244544C37 the date dialog closes from its own close control without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4F31443D234A",
+   "status": "covered",
+   "it": "CONTROL-4F31443D234A submitting the date form needs a title and a day, and reports a failed or refused save with the dialog still open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8F2FDF2CF2BA",
+   "status": "covered",
+   "it": "CONTROL-8F2FDF2CF2BA the Type select offers every kind, switches the yearly default and the place field with it, and saves the kind",
+   "note": "Covered. See defects[1]: picking the kind here does not set status the way the Date night button does."
+  },
+  {
+   "id": "CONTROL-D14190EE4116",
+   "status": "covered",
+   "it": "CONTROL-D14190EE4116 the Title field is required, is trimmed, and names the date on its card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC32E69105A9",
+   "status": "covered",
+   "it": "CONTROL-EC32E69105A9 the Date field is a date input whose day is saved and counted down to on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-EC5F848A2855",
+   "status": "covered",
+   "it": "CONTROL-EC5F848A2855 the reminder field is a 0–365 number that is saved and marks the card due inside its window",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-57141E1394E8",
+   "status": "covered",
+   "it": "CONTROL-57141E1394E8 CONTROL-0C7719F6FF25 the Repeats every year checkbox is named by its label and decides whether the date recurs",
+   "note": "The label wrapping the checkbox: asserted to contain the checkbox and give it its name; the checkbox it wraps is toggled in the same it."
+  },
+  {
+   "id": "CONTROL-0C7719F6FF25",
+   "status": "covered",
+   "it": "CONTROL-57141E1394E8 CONTROL-0C7719F6FF25 the Repeats every year checkbox is named by its label and decides whether the date recurs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E9BD7DDD690F",
+   "status": "covered",
+   "it": "CONTROL-E9BD7DDD690F the Where field of a date night is saved trimmed and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-36A5734039E3",
+   "status": "covered",
+   "it": "CONTROL-36A5734039E3 the Who it’s about select lists the family and saves the member picked",
+   "note": "The member is not shown on the date card by design; the screen outcome asserted is the re-opened edit dialog."
+  },
+  {
+   "id": "CONTROL-891E9F464511",
+   "status": "covered",
+   "it": "CONTROL-891E9F464511 the Notes field of a date is saved trimmed and comes back in the edit dialog",
+   "note": "Notes are not shown on the date card by design; the screen outcome asserted is the re-opened edit dialog."
+  },
+  {
+   "id": "CONTROL-358677E0D370",
+   "status": "covered",
+   "it": "CONTROL-358677E0D370 Cancel in the date dialog closes it without saving, and the next dialog starts blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B685DEE28665",
+   "status": "covered",
+   "it": "CONTROL-B685DEE28665 the date dialog’s submit button is the form’s submit, reads Saving… and is disabled while the save runs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DF8FCA4B690E",
+   "status": "covered",
+   "it": "CONTROL-DF8FCA4B690E the gift dialog closes from its own close control without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-33F631C8A240",
+   "status": "covered",
+   "it": "CONTROL-33F631C8A240 submitting the gift form needs a title, and reports a failed or refused save with the dialog still open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-7FBD3142B1AD",
+   "status": "covered",
+   "it": "CONTROL-7FBD3142B1AD the Gift field is required, is trimmed, and names the idea on its card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-79FC25783765",
+   "status": "covered",
+   "it": "CONTROL-79FC25783765 the Link field is a URL input whose address is saved and becomes the card’s View link",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4C62F1C902EB",
+   "status": "covered",
+   "it": "CONTROL-4C62F1C902EB the price field takes dollars and cents, is saved in cents, and is shown and totalled as money",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-18D494CE61C0",
+   "status": "covered",
+   "it": "CONTROL-18D494CE61C0 the For field is saved trimmed and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0C938DEC75F3",
+   "status": "covered",
+   "it": "CONTROL-0C938DEC75F3 the Occasion field is saved trimmed and shown beside who the gift is for",
+   "note": "Covered with a For name typed too. See defects[2]: without a For name the saved occasion is not shown on the card."
+  },
+  {
+   "id": "CONTROL-16A321351D6E",
+   "status": "covered",
+   "it": "CONTROL-16A321351D6E the Notes field of a gift is saved trimmed as the reason and shown on the card",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5A58A16322EE",
+   "status": "covered",
+   "it": "CONTROL-5A58A16322EE Cancel in the gift dialog closes it without saving, and the next dialog starts blank",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC003A8C0B5B",
+   "status": "covered",
+   "it": "CONTROL-AC003A8C0B5B the gift dialog’s submit button is the form’s submit, reads Saving… and is disabled while the save runs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D90652B65F32",
+   "status": "covered",
+   "it": "CONTROL-D90652B65F32 the preferences dialog closes from its own close control without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D29D80AF27E1",
+   "status": "covered",
+   "it": "CONTROL-D29D80AF27E1 submitting the preferences form creates the family’s profile the first time and updates it after",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3B352524ACC2",
+   "status": "covered",
+   "it": "CONTROL-3B352524ACC2 the Partner’s name field is saved trimmed and names the partner across the screen",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66974F779A5F",
+   "status": "covered",
+   "it": "CONTROL-66974F779A5F the Link to member select lists the family, saves the member picked, and unlinks when cleared",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A168AED83376",
+   "status": "covered",
+   "it": "CONTROL-A168AED83376 the Interests field is saved as a trimmed list and comes back joined",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-AC1D156B0A7B",
+   "status": "covered",
+   "it": "CONTROL-AC1D156B0A7B the Love languages field is saved as a trimmed list and comes back joined",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DEA6A8CE3B58",
+   "status": "covered",
+   "it": "CONTROL-DEA6A8CE3B58 the gift budget field is saved in cents and caps what the wish list offers",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8F78F6A4877",
+   "status": "covered",
+   "it": "CONTROL-C8F78F6A4877 the Notes field of the preferences is saved trimmed and comes back in the dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-98A926F4729D",
+   "status": "covered",
+   "it": "CONTROL-98A926F4729D Cancel in the preferences dialog closes it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-97AD0A2DE8F4",
+   "status": "covered",
+   "it": "CONTROL-97AD0A2DE8F4 the preferences dialog’s submit button is the form’s submit, reads Saving… and is disabled while the save runs",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-87B6EF294288",
+   "status": "covered",
+   "it": "CONTROL-87B6EF294288 the wish list dialog closes from its own close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-26C0EF50D3EF",
+   "status": "covered",
+   "it": "CONTROL-26C0EF50D3EF Add on a wish saves it as a gift idea for the partner and then reads Added",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A removed date or gift idea stays on screen after the \"Removed\" toast (until a reload or an unrelated realtime event).",
+   "evidence": "components/modules/relationship-module.tsx removeDate (l.240) and removeGift (l.294) toast success and never call setData/refresh; the component does not even destructure them from useRealtimeQuery. relationship_dates and relationship_gift_ideas are in DELETE_BLIND_ACCEPTED (lib/realtime/published-tables.ts), whose comment says a DELETE produces no realtime event and that \"a new delete path on any of these tables has to\" remove the row itself (H3) - the relationship module was not given that fix. removeDate goes through removeRelationshipDateAction, whose revalidatePath does not reset the client hook state. In the harness: after click Remove, db row is gone and toast says Removed, while screen() still shows the card (no deliver is legitimate after a DELETE)."
+  },
+  {
+   "summary": "Low: a date's stored status depends on how the kind was chosen. The \"Date night\" button stores status \"planned\"; choosing \"Date night\" in the Type select stores \"upcoming\", and clicking \"Date night\" then switching Type to Anniversary stores an anniversary as \"planned\".",
+   "evidence": "openNewDate sets status from kind (l.193-194); the Type select onChange (l.593-596) updates kind and recursAnnually only. Status is not displayed on this screen, so the effect is on stored data only."
+  },
+  {
+   "summary": "Low: a gift's saved Occasion is not shown on its card unless a For name is also set.",
+   "evidence": "l.565: {g.for_name && <p>For {g.for_name}{g.occasion ? ` · ${g.occasion}` : ''}</p>} - occasion is rendered only inside the for_name branch; a gift saved with occasion and no For shows it only in the edit dialog."
+  },
+  {
+   "summary": "Low (i18n/a11y): several visible strings bypass the catalogue, and every card's Edit/Remove button has the same accessible name.",
+   "evidence": "Hard-coded English: submit labels \"Saving…\", \"Save changes\", \"Add date\", \"Save idea\", \"Save preferences\"; toasts \"Date added\"/\"Date updated\"/\"Gift idea saved\"/\"Gift updated\"/\"Added to your family calendar\"/\"Removed from calendar\"; Field label=\"For\"; \"For {name}\"; \"{n} done\"; wish list \"Add\" and \"{priority} priority\"; digest \"Given\"/\"Purchased\"/\"recipient ID match\"/\"recorded name match\"; fallback \"your partner\". aria-label is t('relationship.edit') / t('relationship.remove') on every date and gift card, with no item name (career-module uses itemAction.edit with the name)."
+  }
+ ],
+ "commit": "d960515e7",
+ "branch": "claude/ctrl-sweep2-1"
+}

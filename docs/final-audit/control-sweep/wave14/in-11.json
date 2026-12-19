@@ -1,0 +1,45 @@
+{
+ "file": "components/display/kitchen-timers.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8B0D5F4BF0FC",
+   "desc": "button at line 110",
+   "then": "        <div className=\"grid flex-1 grid-cols-4 gap-1.5 overflow-y-auto\">\n          {TIMER_PRESETS.map((p) => (\n            <button key={p.label} onClick={() => start(p.label, p.emoji, p.seconds)}\n              className=\"flex flex-col items-center justify-center gap-0.5 rounded-xl bg-white/10 py-2 transition hover:bg-white/20\">\n              <span className=\"text-xl leading-none\">{p.emoji}</span>\n              <span className=\"text-[10px] font-semibold text-white\">{p.label}</span>"
+  },
+  {
+   "id": "CONTROL-0C4287C37889",
+   "desc": "form at line 118",
+   "then": "          ))}\n        </div>\n        <form\n          className=\"mt-2 flex items-center gap-1.5\"\n          onSubmit={(e) => {\n            e.preventDefault();"
+  },
+  {
+   "id": "CONTROL-1D5D83C299FF",
+   "desc": "input at line 126",
+   "then": "          }}\n        >\n          <input value={customMin} onChange={(e) => setCustomMin(e.target.value.replace(/\\D/g, ''))}\n            inputMode=\"numeric\" placeholder=\"Minutes\u2026\" aria-label={tr('kitchenTimers.customTimerMinutes')}\n            className=\"h-9 w-full min-w-0 flex-1 rounded-lg border border-white/15 bg-black/25 px-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-brand\" />\n          <button type=\"submit\" className=\"h-9 shrink-0 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:opacity-50\" disabled={!customMin}>{tr('kitchenTimers.start')}</button>"
+  },
+  {
+   "id": "CONTROL-D6B92FFECCCC",
+   "desc": "button at line 129",
+   "then": "            inputMode=\"numeric\" placeholder=\"Minutes\u2026\" aria-label={tr('kitchenTimers.customTimerMinutes')}\n            className=\"h-9 w-full min-w-0 flex-1 rounded-lg border border-white/15 bg-black/25 px-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-brand\" />\n          <button type=\"submit\" className=\"h-9 shrink-0 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:opacity-50\" disabled={!customMin}>{tr('kitchenTimers.start')}</button>\n          <button type=\"button\" onClick={() => setPicking(false)} className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white/70 hover:bg-white/20\"><X className=\"h-4 w-4\" /></button>\n        </form>\n      </div>"
+  },
+  {
+   "id": "CONTROL-3D87DBC72E41",
+   "desc": "button at line 130",
+   "then": "            className=\"h-9 w-full min-w-0 flex-1 rounded-lg border border-white/15 bg-black/25 px-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-brand\" />\n          <button type=\"submit\" className=\"h-9 shrink-0 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:opacity-50\" disabled={!customMin}>{tr('kitchenTimers.start')}</button>\n          <button type=\"button\" onClick={() => setPicking(false)} className=\"grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white/70 hover:bg-white/20\"><X className=\"h-4 w-4\" /></button>\n        </form>\n      </div>\n    );"
+  },
+  {
+   "id": "CONTROL-0FFB431F45AF",
+   "desc": "button at line 139",
+   "then": "    <div className=\"flex h-full flex-col\">\n      {active.length === 0 ? (\n        <button onClick={() => setPicking(true)}\n          className=\"flex flex-1 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/15 text-white/50 transition hover:border-white/30 hover:text-white\">\n          <TimerIcon className=\"h-8 w-8\" />\n          <span className=\"text-sm font-semibold\">{tr('kitchenTimers.startATimer')}</span>"
+  },
+  {
+   "id": "CONTROL-84F4087BA812",
+   "desc": "button at line 164",
+   "then": "                      </p>\n                    </div>\n                    <button onClick={() => dismiss(t.id)} aria-label={`Dismiss ${t.label} timer`}\n                      className=\"grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/25 text-white/70 hover:bg-black/45 hover:text-white\">\n                      <X className=\"h-4 w-4\" />\n                    </button>"
+  },
+  {
+   "id": "CONTROL-2A6102D89676",
+   "desc": "button at line 173",
+   "then": "            })}\n          </ul>\n          <button onClick={() => setPicking(true)}\n            className=\"mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 py-1.5 text-xs font-semibold text-white/80 transition hover:bg-white/20\">\n            <Plus className=\"h-3.5 w-3.5\" /> {tr('kitchenTimers.addTimer')}\n          </button>"
+  }
+ ]
+}

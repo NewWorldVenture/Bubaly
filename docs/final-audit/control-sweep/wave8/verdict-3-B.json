@@ -1,0 +1,194 @@
+{
+ "CONTROL-2E3E9E393AA9": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BFE18889811A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B996B1C54A80": {
+  "verdict": "sound",
+  "reason": "Named it exists and passes; the test-local ErrorState mirrors the real one (button only when onRetry is passed) and the click runs the component's own refresh."
+ },
+ "CONTROL-0911064291D5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F657C9C0687E": {
+  "verdict": "sound",
+  "reason": "Modal is stubbed, but the onClose invoked is the component's own handler and the dialog is asserted gone with no write."
+ },
+ "CONTROL-081C4FC7EB7D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D7E562DB666B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C99FD5C8F10B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6BAA7374A89B": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F2360A8BDF0C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E8F493D32846": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-2894C54F92E5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-042006D29614": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-3E2C50D4BEE3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B1E7DE54945C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-F6B901E56013": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-64E2B2C81C6F": {
+  "verdict": "sound",
+  "reason": "Second submit is made against a re-render while the first insert is pending, so the guard is really exercised; one row asserted."
+ },
+ "CONTROL-9F2A668E57AE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-5B72021927B6": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-4DD946B1A9FF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-45C7C605250F": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B5FF4D356959": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-552B2D363A99": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-AABC3DAA6ACD": {
+  "verdict": "sound",
+  "reason": "Default day comes from the component (family zone asserted); the picked day is the test's own FormData round trip."
+ },
+ "CONTROL-92251B3E0A74": {
+  "verdict": "sound",
+  "reason": "Field must exist once with name/type/step/min or the it fails; the typed value is a round trip of the test's own FormData, which is the limit of a no-DOM harness for an uncontrolled input."
+ },
+ "CONTROL-93A1A9B4E81D": {
+  "verdict": "sound",
+  "reason": "Field must exist once with its name or the it fails; typed value is the test's own FormData round trip (uncontrolled input, no handler to drive)."
+ },
+ "CONTROL-36C7C2A5E4E7": {
+  "verdict": "sound",
+  "reason": "Uses a test-local useTransition that is pending until the action settles; disabled is asserted true mid-flight and the composer closes after."
+ },
+ "CONTROL-1C57610C1DAB": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-6C5C31B9577C": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-9E88FC3D4E21": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-18EE655FCA4D": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-CD6623F73A08": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-245F42C331BE": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-7493F1865E5E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-BADD497F00D8": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-FB2B11901AAD": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-33C3C0C08B72": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-A6048CEC2A40": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-C0144BC78BE7": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-E10ED02250FC": {
+  "verdict": "sound",
+  "reason": "Modal is stubbed, but the onClose invoked is the component's own handler and the dialog is asserted gone."
+ },
+ "CONTROL-10BF7181A67A": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-277E2FB4BD62": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-D4C1D9D9FFF5": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-8D409330F4EF": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-520D1E02243E": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B2C7C3262F82": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-477DD4F5D2B3": {
+  "verdict": "sound",
+  "reason": ""
+ },
+ "CONTROL-B96C35711AFC": {
+  "verdict": "sound",
+  "reason": ""
+ }
+}

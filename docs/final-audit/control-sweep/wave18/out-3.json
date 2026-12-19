@@ -1,0 +1,64 @@
+{
+  "file": "components/guardian/guardian-dashboard.tsx",
+  "test": "tests/the-guardian-dashboard-acknowledges-alerts-sets-each-members-status-and-reviews-bubalys-suggestions.test.ts",
+  "tests_passed": 8,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-00E060160776",
+      "status": "covered",
+      "it": "CONTROL-00E060160776 Acknowledge on an open emergency alert acknowledges that alert and refreshes the page",
+      "note": "Now at line 217. Only the unacknowledged alert shows a button; click calls acknowledgeEscalationAction('esc-open'), success toast, router.refresh, refreshed props hide the alert. Failure/throw path covered in the sibling it."
+    },
+    {
+      "id": "CONTROL-1B496EED8DCB",
+      "status": "covered",
+      "it": "CONTROL-1B496EED8DCB a status button sets that member's context, locks only that member's row while saving, and refreshes",
+      "note": "Now at line 251. Asserts six translated labels, current context highlighted, updateContextAction('m-ben','driving'), only Ben's row disabled while pending, toast, refresh. Refused/throw path in sibling it. Minor a11y: the current context is shown by colour only (no aria-pressed)."
+    },
+    {
+      "id": "CONTROL-487F845FD98B",
+      "status": "covered",
+      "it": "CONTROL-487F845FD98B Scan for tips runs the scan, shows it is scanning, and refreshes only when it found something",
+      "note": "Now at line 279. Disabled with 'Scanning…' while pending; many/zero/throw outcomes. Label 'Scanning…'/'Scan for tips' is hard-coded English (recorded)."
+    },
+    {
+      "id": "CONTROL-0DB70ECAF7C6",
+      "status": "covered",
+      "it": "CONTROL-0DB70ECAF7C6 Apply approves that suggestion, locks only its card while saving, and refreshes",
+      "note": "Now at line 307. reviewSuggestionAction('s-block','approved'), only that card locked, refresh; refusal toast. Success toast text 'Applied!' is hard-coded English (recorded, not asserted)."
+    },
+    {
+      "id": "CONTROL-854ABB439278",
+      "status": "covered",
+      "it": "CONTROL-854ABB439278 Skip dismisses that suggestion and refreshes; a throw is reported and unlocks the card",
+      "note": "Now at line 312. reviewSuggestionAction('s-trust','dismissed'); throw reported, card unlocked. Success toast 'Dismissed' is hard-coded English (recorded)."
+    },
+    {
+      "id": "CONTROL-80149897FF6B",
+      "status": "covered",
+      "it": "CONTROL-80149897FF6B View all is one named link to the communication history page",
+      "note": "Now at line 328. href /guardian/history and the route exists."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Recent communications decide 'today' by the device's zone, not the family's: a call from earlier in the family's day shows a date, and one from the family's yesterday shows only a time, and server and browser renders disagree.",
+      "evidence": "components/guardian/guardian-dashboard.tsx CommRow: `const isToday = new Date().toDateString() === time.toDateString();` while fmtDate formats in the family zone (TIME-003; useFamilyClock exists for this)."
+    },
+    {
+      "summary": "Hard-coded English on the dashboard: the scan button label 'Scanning…' / 'Scan for tips' (a guardianDashboard.scanForTips key exists), the Apply/Skip success toasts 'Applied!' / 'Dismissed', and the alert heading 'Emergency Alert' and 'From'.",
+      "evidence": "guardian-dashboard.tsx lines 157, 204, 208, 285."
+    },
+    {
+      "summary": "The status (context) buttons convey the member's current context by colour only; no aria-pressed, so a screen reader cannot tell which status is active.",
+      "evidence": "guardian-dashboard.tsx lines 251-264: className switches on profile.current_context === opt.value, no aria-pressed."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Recent communications decide 'today' by the family's day (useFamilyClock), not the device's toDateString()",
+      "commit": "c1adf8e60121c7a3db3d0411e65b8ea577a25138"
+    }
+  ]
+}

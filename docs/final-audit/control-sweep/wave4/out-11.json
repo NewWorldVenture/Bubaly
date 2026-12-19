@@ -1,0 +1,224 @@
+{
+ "file": "components/modules/settings-module.tsx",
+ "test": "tests/the-settings-page-edits-a-profile-default-dashboard-family-name-and-members.test.ts",
+ "tests_passed": 44,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-4CE7518734D4",
+   "status": "covered",
+   "it": "CONTROL-4CE7518734D4 each tab button shows its own section, marks itself selected and keeps the tab in the URL hash",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B01A6B13A90F",
+   "status": "covered",
+   "it": "CONTROL-B01A6B13A90F a failed profile read says so, keeps the form shut, and Try again reads it again",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A644803C9084",
+   "status": "defect",
+   "it": "CONTROL-A644803C9084 submitting the profile form saves the loaded values, says so, and reports a refusal",
+   "note": "Save, success and refusal are driven by the named it. Defects: the save renames the member on the server but the Family tab roster keeps the old first name (no refreshMembers); and a rejected action leaves Save profile spinning for ever with no error."
+  },
+  {
+   "id": "CONTROL-ABDB4C5B59E8",
+   "status": "covered",
+   "it": "CONTROL-ABDB4C5B59E8 the photo picker starts from the saved photo and name, and the photo picked is the one saved",
+   "note": "AvatarPicker is placed as a named element; its onChange is called as the picker would and the saved avatarUrl asserted."
+  },
+  {
+   "id": "CONTROL-2D2FDB917C29",
+   "status": "covered",
+   "it": "CONTROL-2D2FDB917C29 typing in First name shows the new name, renames the photo initials, and saves it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-31744E6C7138",
+   "status": "covered",
+   "it": "CONTROL-31744E6C7138 typing in Last name shows the new name and saves it",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1D658EE2D93B",
+   "status": "covered",
+   "it": "CONTROL-1D658EE2D93B the phone field opens on the saved country and number, and the number entered is the one saved",
+   "note": "PhoneInput is placed as a named element; its defaults are asserted and its onChange value is the phone saved."
+  },
+  {
+   "id": "CONTROL-4693CB74DE0C",
+   "status": "covered",
+   "it": "CONTROL-4693CB74DE0C until the profile is read the phone field is a disabled, empty telephone box",
+   "note": "The disabled placeholder box shown before the profile is read: asserted disabled, type tel, no onChange. It cannot be typed in by design."
+  },
+  {
+   "id": "CONTROL-D96BE17A25BE",
+   "status": "covered",
+   "it": "CONTROL-D96BE17A25BE the email box shows the sign-in address read-only",
+   "note": "Read-only by design: asserted readOnly, the sign-in address as value, no onChange."
+  },
+  {
+   "id": "CONTROL-5F6C2101F288",
+   "status": "covered",
+   "it": "CONTROL-5F6C2101F288 Save profile is the form's submit button, and is busy and unclickable while the save is in flight",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0BC123ABD50",
+   "status": "defect",
+   "it": "CONTROL-E0BC123ABD50 choosing a dashboard saves it, moves the tick to it, and is locked while the save is in flight",
+   "note": "Choosing, the in-flight lock, the revert on refusal and both directions are driven by the named it. Defect: a rejected action (network) leaves the unsaved choice ticked, both buttons disabled for good and no error shown. Minor: selection is visual only (no aria-pressed)."
+  },
+  {
+   "id": "CONTROL-1B46D94302E1",
+   "status": "defect",
+   "it": "CONTROL-1B46D94302E1 submitting the family name form renames the family, and a refused or lost write is reported",
+   "note": "The write, its toasts and the refusals are driven by the named it. Defect: after a successful save nothing on screen takes the new name (family.name from app context is never refreshed), so the box shows the old name again on returning to the Family tab and the sidebar keeps the old name."
+  },
+  {
+   "id": "CONTROL-F93DC0DD2687",
+   "status": "covered",
+   "it": "CONTROL-F93DC0DD2687 the Family name box starts on the current name and a blank name is refused before any write",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-04B110FE1CEC",
+   "status": "covered",
+   "it": "CONTROL-04B110FE1CEC Save is the family name form's submit button and is busy while the write is in flight",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-117EE47C230F",
+   "status": "covered",
+   "it": "CONTROL-117EE47C230F Invite opens the invite dialog, and is offered only to a parent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CB572D425CBE",
+   "status": "covered",
+   "it": "CONTROL-CB572D425CBE the pencil on a member opens the editor on that member, and a non-parent gets no pencil",
+   "note": "Minor a11y, recorded: every pencil is named \"Edit member\" without the member name."
+  },
+  {
+   "id": "CONTROL-0016A3255C87",
+   "status": "covered",
+   "it": "CONTROL-0016A3255C87 the bin removes that member after a confirm, reloads the list, and is never offered on your own row",
+   "note": "Minor a11y, recorded: every bin is named \"Remove member\" without the member name."
+  },
+  {
+   "id": "CONTROL-4BAE4B75639B",
+   "status": "covered",
+   "it": "CONTROL-4BAE4B75639B after an invite, Refer a family links to the referrals page beside the amounts the program pays",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B8B18F45D2EF",
+   "status": "covered",
+   "it": "CONTROL-B8B18F45D2EF Dismiss takes the referral nudge away",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9C6F2AB7C2DF",
+   "status": "covered",
+   "it": "CONTROL-9C6F2AB7C2DF a sent invite closes the dialog, says so, refreshes the pending list and offers the referral",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A0A82EE21C0D",
+   "status": "covered",
+   "it": "CONTROL-A0A82EE21C0D the editor opens on the member picked and a saved edit closes it, says so and reloads the list",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2AC70C7D05DC",
+   "status": "defect",
+   "it": "CONTROL-2AC70C7D05DC the editor dialog is titled, and closing it (Escape, the X, the backdrop) takes it away without saving",
+   "note": "onClose is invoked and the dialog is gone. Defect (hard-coded English, not fixed): the self-edit description \"Changing your own role can affect your admin access.\" is not translated."
+  },
+  {
+   "id": "CONTROL-701F2D461206",
+   "status": "covered",
+   "it": "CONTROL-701F2D461206 submitting the editor reports a refusal or a lost answer and stays open, and warns when an invite stayed open",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8B2628D3337B",
+   "status": "covered",
+   "it": "CONTROL-8B2628D3337B the Name box starts on the member's name, saves the name typed, and refuses a blank one",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-151B75BA5172",
+   "status": "covered",
+   "it": "CONTROL-151B75BA5172 the Role box offers a parent every role, starts on the member's own, and saves the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D9A9761D418A",
+   "status": "covered",
+   "it": "CONTROL-D9A9761D418A the Birthday box is a date starting on the member's birthday, saves the date picked, and clears to none",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8008DFF74B9D",
+   "status": "covered",
+   "it": "CONTROL-8008DFF74B9D Cancel closes the editor and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F05E167371B4",
+   "status": "defect",
+   "it": "CONTROL-F05E167371B4 the editor's save button is the form's submit and cannot be pressed twice while the save is in flight",
+   "note": "Located as the form submit; disabled and relabelled while saving. Defect (hard-coded English, not fixed): the labels \"Save changes\" / \"Saving…\" are not translated, so the test does not assert their text."
+  },
+  {
+   "id": "CONTROL-DA499676E35A",
+   "status": "covered",
+   "it": "CONTROL-DA499676E35A the invite dialog is titled, and closing it (Escape, the X, the backdrop) takes it away",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3D58F291FBB7",
+   "status": "covered",
+   "it": "CONTROL-3D58F291FBB7 the invite form is given this family and this user, and its Cancel closes the dialog",
+   "note": "InviteForm itself is a separate component (placed as a named element here); the props this module hands it and its onCancel/onSent callbacks are driven."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Saving the family name does not update the screen: the Family name box goes back to the old name when the Family tab is reopened, and the sidebar keeps the old name until a manual reload.",
+   "evidence": "components/modules/settings-module.tsx saveFamilyName: after the families update it only toasts; the Input is defaultValue={family.name} from useApp(), which nothing refreshes (no reload, no router refresh), and the tab body is unmounted on tab change."
+  },
+  {
+   "summary": "Saving the profile renames the member on the server but the Family tab member list keeps the old first name.",
+   "evidence": "lib/server/profiles.ts saveUserProfile updates family_members.display_name; settings-module.tsx saveProfile never calls refreshMembers(), and AppProvider keeps members in state seeded once from initialMembers."
+  },
+  {
+   "summary": "A server action that rejects (network drop) is a lost error on the profile form and the default dashboard chooser: Save profile spins for ever; the dashboard chooser leaves the unsaved choice ticked with both buttons disabled; neither shows an error.",
+   "evidence": "settings-module.tsx chooseDashboard and saveProfile await setDefaultDashboardAction / updateMyProfileAction with no catch, unlike removeMember and the member editor in the same file (.catch(() => null))."
+  },
+  {
+   "summary": "Hard-coded English on the Family tab and member editor (not fixed).",
+   "evidence": "settings-module.tsx: EditMemberModal description 'Changing your own role can affect your admin access.', submit label 'Saving…' / 'Save changes', the <Badge>You</Badge> on the own row, and the fallbacks 'Could not update dashboard' / 'Could not update profile'."
+  },
+  {
+   "summary": "Minor a11y (not fixed): member row buttons are all named \"Edit member\" / \"Remove member\" without the member; dashboard choices expose the selection only visually; tabs have no tabpanel/aria-controls.",
+   "evidence": "settings-module.tsx aria-label={t('settings.editMember')} / t('settings.removeMember') inside activeMembers.map; dashboard buttons have no aria-pressed; role=\"tab\" buttons without aria-controls."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Saving the family name now reloads the page (as the member saves on the same screen do; the URL hash keeps the Family tab), so the box and the sidebar show the new name. A refused or lost write does not reload.",
+   "commit": "ea4371ed6"
+  },
+  {
+   "summary": "Saving the profile now re-reads the member roster, so the Family tab lists the new first name.",
+   "commit": "ea4371ed6"
+  },
+  {
+   "summary": "A rejected profile save or default-dashboard choice is now reported (\"That change wasn't saved…\"), the dashboard choice goes back, and the buttons are usable again.",
+   "commit": "ea4371ed6"
+  }
+ ]
+}

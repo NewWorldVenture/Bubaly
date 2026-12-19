@@ -1,0 +1,219 @@
+{
+ "file": "components/guardian/rules-editor.tsx",
+ "test": "tests/the-guardian-rules-editor-lists-call-routing-rules-and-lets-a-parent-add-switch-and-delete-them.test.ts",
+ "tests_passed": 47,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-670B006360F0",
+   "status": "covered",
+   "it": "CONTROL-670B006360F0 the New Rule button opens a dialog named by its heading",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E5BF55C63723",
+   "status": "covered",
+   "it": "CONTROL-E5BF55C63723 the expand button opens one rule's conditions, and collapses them again",
+   "note": "Named Expand/Collapse with aria-expanded; the name does not include the rule (minor a11y, not fixed)."
+  },
+  {
+   "id": "CONTROL-480651290836",
+   "status": "defect",
+   "it": "CONTROL-480651290836 the switch turns an active rule off on the server and on the screen",
+   "note": "Works on ok/refused answers; a rejected action (offline) was swallowed. Fixed in the second commit. Toast text 'Rule enabled/disabled' is hard-coded English (not fixed)."
+  },
+  {
+   "id": "CONTROL-90B978B38F68",
+   "status": "defect",
+   "it": "CONTROL-90B978B38F68 the delete button removes the rule on the server and from the screen once confirmed",
+   "note": "Already asks first (useConfirm). A rejected action (offline) was swallowed. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-6B536A624668",
+   "status": "covered",
+   "it": "CONTROL-6B536A624668 the dialog closes through its own onClose (Escape), saving nothing",
+   "note": "Hand-rolled dialog; its onClose is the one handed to useDialogBehavior."
+  },
+  {
+   "id": "CONTROL-07B7E2E3AA6B",
+   "status": "covered",
+   "it": "CONTROL-07B7E2E3AA6B a tap on the backdrop behind the dialog closes it, saving nothing",
+   "note": "The control at that line is the backdrop's onClick."
+  },
+  {
+   "id": "CONTROL-71CDAC140EA8",
+   "status": "defect",
+   "it": "CONTROL-71CDAC140EA8 the rule name field is saved as the rule's name and shown in the list",
+   "note": "Name was saved with surrounding spaces; fixed. The field has only a placeholder as its name and no name attribute (minor a11y, not fixed)."
+  },
+  {
+   "id": "CONTROL-6BD93A737826",
+   "status": "covered",
+   "it": "CONTROL-6BD93A737826 the description box is saved and shown when the new rule is expanded",
+   "note": "Placeholder is its only accessible name (minor a11y, not fixed)."
+  },
+  {
+   "id": "CONTROL-E9D2869847F1",
+   "status": "covered",
+   "it": "CONTROL-E9D2869847F1 the trust levels caption names the group of trust buttons",
+   "note": "Now a span whose id labels a role=group, no longer a label."
+  },
+  {
+   "id": "CONTROL-8AB290A54478",
+   "status": "covered",
+   "it": "CONTROL-8AB290A54478 the trust level buttons each switch one level on or off, and the chosen ones are saved",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D3D65A231E7C",
+   "status": "covered",
+   "it": "CONTROL-D3D65A231E7C the Time Start caption is the label of the start time input",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1EAAAC2B32E7",
+   "status": "defect",
+   "it": "CONTROL-1EAAAC2B32E7 the start time input is saved as the start of the rule's window",
+   "note": "A start without an end was saved, and the matcher ignores a one-sided window. Fixed."
+  },
+  {
+   "id": "CONTROL-277D91B8B9F8",
+   "status": "covered",
+   "it": "CONTROL-277D91B8B9F8 the Time End caption is the label of the end time input",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C22682C22628",
+   "status": "defect",
+   "it": "CONTROL-C22682C22628 the end time input is saved as the end of the rule's window",
+   "note": "An end without a start was saved and then shown nowhere; the matcher ignores it. Fixed."
+  },
+  {
+   "id": "CONTROL-2127C0E73DD3",
+   "status": "covered",
+   "it": "CONTROL-2127C0E73DD3 the Days of Week caption names the group of seven day buttons",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F5FFD6AD7B58",
+   "status": "covered",
+   "it": "CONTROL-F5FFD6AD7B58 the day buttons each switch one day on or off, and the chosen days are saved",
+   "note": "Driven by position: the buttons are named only S M T W T F S, so two pairs share a name, and day names are hard-coded English (recorded, not fixed)."
+  },
+  {
+   "id": "CONTROL-760B44D22729",
+   "status": "covered",
+   "it": "CONTROL-760B44D22729 the Context caption names the group of context buttons",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-25300473B893",
+   "status": "defect",
+   "it": "CONTROL-25300473B893 the context buttons each switch one context on or off, and the chosen ones are saved",
+   "note": "Saved correctly, but the expanded rule listed the stored slugs (do_not_disturb). Fixed; this it asserts the names only since the fix commit."
+  },
+  {
+   "id": "CONTROL-E37BF9CBF666",
+   "status": "covered",
+   "it": "CONTROL-E37BF9CBF666 the caller pattern field is saved and shown when the new rule is expanded",
+   "note": "Placeholder is its only accessible name (minor a11y, not fixed)."
+  },
+  {
+   "id": "CONTROL-0CD64B4AA0CD",
+   "status": "covered",
+   "it": "CONTROL-0CD64B4AA0CD the Action caption names the group of six routing choices",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A727D19C803D",
+   "status": "covered",
+   "it": "CONTROL-A727D19C803D the action buttons pick exactly one routing choice, which is saved and shown",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-BD64E8CB44D3",
+   "status": "covered",
+   "it": "CONTROL-BD64E8CB44D3 the Priority caption is the label of the priority input",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-62EC22717E0D",
+   "status": "defect",
+   "it": "CONTROL-62EC22717E0D the priority input is saved and decides where the new rule sits in the list",
+   "note": "In-range values work. 0 was saved as 100, and -5 or 5000 as typed, against the field's stated 1-999. Fixed."
+  },
+  {
+   "id": "CONTROL-88A33411E9CA",
+   "status": "covered",
+   "it": "CONTROL-88A33411E9CA the Cancel button closes the dialog and saves nothing",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D06AF7AF0A61",
+   "status": "defect",
+   "it": "CONTROL-D06AF7AF0A61 the Create Rule button saves a rule with only a name as an unconditional rule, closes the dialog and lists it",
+   "note": "Not a form submit: the dialog has no form, so there is no type=submit to assert and Enter does not save (recorded, not fixed). A rejected action left it on Creating… forever with no message. Fixed. Label 'Create Rule'/'Creating…' is hard-coded English (not fixed)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A server action that rejects (offline, deploy mid-tap) was swallowed by the switch, Delete and Create: no message, and Create stayed disabled on 'Creating…' for good.",
+   "evidence": "components/guardian/rules-editor.tsx handleToggle/handleDelete/handleCreate awaited the action with no try/catch; the modal's setSaving(false) came after an unguarded await."
+  },
+  {
+   "summary": "A rule could be saved with only a start or only an end time. The matcher applies a window only when both are set, so such a rule (for example Blocked) applied at every hour while the list showed '22:00–'.",
+   "evidence": "lib/guardian/rules.ts:72 `if (rule.condition_time_start && rule.condition_time_end)`; components/guardian/rules-editor.tsx sent either end alone and rendered `{start}–{end}` when only start was set."
+  },
+  {
+   "summary": "A rule whose condition arrays are empty rather than null rendered a literal 0 in its row and in its expanded details.",
+   "evidence": "components/guardian/rules-editor.tsx used `{rule.condition_trust_levels?.length && (…)}` (and the same for days and contexts)."
+  },
+  {
+   "summary": "Expanded details listed contexts by stored slug (do_not_disturb) instead of the names on the buttons that set them.",
+   "evidence": "components/guardian/rules-editor.tsx `rule.condition_contexts.join(', ')`."
+  },
+  {
+   "summary": "Priority outside the field's stated 1-999 was saved as typed (-5, 5000), and 0 became the default 100, which sorts last rather than first.",
+   "evidence": "components/guardian/rules-editor.tsx `parseInt(form.priority) || 100` in handleCreate."
+  },
+  {
+   "summary": "The rule name was saved and listed with the spaces typed around it.",
+   "evidence": "components/guardian/rules-editor.tsx handleCreate sent `form.name` although the button guard used `form.name.trim()`."
+  },
+  {
+   "summary": "Not fixed (hard-coded English): the 'Rule enabled'/'Rule disabled' toasts, the 'Create Rule'/'Creating…' button, the day names and initials, the context names and the 'AI' badge are not in the catalogue.",
+   "evidence": "components/guardian/rules-editor.tsx literals in handleToggle, DAYS, CONTEXTS and the Create button."
+  },
+  {
+   "summary": "Not fixed (minor a11y): the name, description and caller-pattern fields are named only by placeholder; the seven day buttons are named S M T W T F S so Sunday/Saturday and Tuesday/Thursday are indistinguishable; each row's Expand, Toggle and Delete buttons do not name their rule; the dialog has no form, so Enter does not create.",
+   "evidence": "components/guardian/rules-editor.tsx NewRuleModal inputs without label/aria-label; `{d[0]}`; aria-label a11y.expand / a11y.toggle / a11y.delete."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A server action that rejects (offline, deploy mid-tap) was swallowed by the switch, Delete and Create: no message, and Create stayed disabled on 'Creating…' for good.",
+   "commit": "250f99aa1"
+  },
+  {
+   "summary": "A rule could be saved with only a start or only an end time. The matcher applies a window only when both are set, so such a rule (for example Blocked) applied at every hour while the list showed '22:00–'.",
+   "commit": "250f99aa1"
+  },
+  {
+   "summary": "A rule whose condition arrays are empty rather than null rendered a literal 0 in its row and in its expanded details.",
+   "commit": "250f99aa1"
+  },
+  {
+   "summary": "Expanded details listed contexts by stored slug (do_not_disturb) instead of the names on the buttons that set them.",
+   "commit": "250f99aa1"
+  },
+  {
+   "summary": "Priority outside the field's stated 1-999 was saved as typed (-5, 5000), and 0 became the default 100, which sorts last rather than first.",
+   "commit": "250f99aa1"
+  },
+  {
+   "summary": "The rule name was saved and listed with the spaces typed around it.",
+   "commit": "250f99aa1"
+  }
+ ],
+ "notes": "34 tests passed at the test-only commit a2727b5a1; 47 after the fix commit. The new message rulesEditor.setBothTimes was added to all 7 catalogues."
+}

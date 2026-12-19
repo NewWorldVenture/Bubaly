@@ -1,0 +1,354 @@
+{
+ "file": "components/modules/health-module.tsx",
+ "test": "tests/the-health-page-logs-metrics-workouts-symptoms-goals-and-checkups-and-asks-the-coach.test.ts",
+ "tests_passed": 38,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D48394F2C07F",
+   "status": "covered",
+   "it": "CONTROL-D48394F2C07F a failed read shows the load error, and Try again re-reads every list and shows the page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3AD5A45EB0A4",
+   "status": "covered",
+   "it": "CONTROL-3AD5A45EB0A4 the header Log metric button opens the Log health metric dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-711DC8A602EE",
+   "status": "covered",
+   "it": "CONTROL-711DC8A602EE the header Log workout button opens the Log workout dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D878F382B2BF",
+   "status": "defect",
+   "it": "CONTROL-D878F382B2BF each tab is a named button and clicking one makes it the active tab",
+   "note": "The active styling moves (tested), but no tab changes what the page shows: see defect 2."
+  },
+  {
+   "id": "CONTROL-91DECA9AE2E2",
+   "status": "covered",
+   "it": "CONTROL-91DECA9AE2E2 the Set goals link in Activity summary opens the Set health goal dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A182F2634D88",
+   "status": "covered",
+   "it": "CONTROL-A182F2634D88 the empty Activity summary offers Log metric, which opens the metric dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D7FEFCA74BF0",
+   "status": "covered",
+   "it": "CONTROL-D7FEFCA74BF0 the empty Family health at a glance offers Log metric, which opens the metric dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A2869237A980",
+   "status": "covered",
+   "it": "CONTROL-A2869237A980 the Log workout link beside Recent workouts opens the workout dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-35A11668C1AF",
+   "status": "covered",
+   "it": "CONTROL-35A11668C1AF the empty Recent workouts offers Log workout, which opens the workout dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6522C4BF516F",
+   "status": "covered",
+   "it": "CONTROL-6522C4BF516F the Log symptom button on the Symptom journal opens the Log symptom dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-C8CF10FDDD56",
+   "status": "covered",
+   "it": "CONTROL-C8CF10FDDD56 the empty Symptom journal offers Log symptom, which opens the symptom dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D0F2E097A32B",
+   "status": "defect",
+   "it": "CONTROL-D0F2E097A32B Mark resolved resolves the active symptom in this family and says so",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-0FFA587F2CA1",
+   "status": "defect",
+   "it": "CONTROL-0FFA587F2CA1 Delete asks first, and a declined confirm deletes nothing",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-DAF740DE09C4",
+   "status": "covered",
+   "it": "CONTROL-DAF740DE09C4 the Add checkup button under Upcoming checkups opens the Add appointment dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-67AE1FE16BFD",
+   "status": "covered",
+   "it": "CONTROL-67AE1FE16BFD the Ask AI button opens the AI health coach dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E5DBE4BB98A3",
+   "status": "covered",
+   "it": "CONTROL-E5DBE4BB98A3 the Add appointment dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-85D033CD5A51",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DB22A8E520D4",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-37B09BCA7582",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E10914998E4F",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F109473CA2B1",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5EAE968B25A9",
+   "status": "covered",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-81586E68C8C6",
+   "status": "defect",
+   "it": "CONTROL-85D033CD5A51 CONTROL-DB22A8E520D4 CONTROL-37B09BCA7582 CONTROL-E10914998E4F CONTROL-F109473CA2B1 CONTROL-5EAE968B25A9 CONTROL-81586E68C8C6 title, member, date, provider, location and notes are saved as one appointment on the family clock",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-1E3F77CC4BAC",
+   "status": "covered",
+   "it": "CONTROL-1E3F77CC4BAC the Log health metric dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A3A001D59E8D",
+   "status": "covered",
+   "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E422392CC18F",
+   "status": "covered",
+   "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3E3F223F950C",
+   "status": "covered",
+   "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-646615AA9900",
+   "status": "covered",
+   "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8549ACD15891",
+   "status": "defect",
+   "it": "CONTROL-A3A001D59E8D CONTROL-E422392CC18F CONTROL-3E3F223F950C CONTROL-646615AA9900 CONTROL-8549ACD15891 member, type, value and time log one metric with its unit",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-4EC06DD857DD",
+   "status": "covered",
+   "it": "CONTROL-4EC06DD857DD the Log workout dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D19357155CBE",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-233BF321961F",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-ADCA727B6AE9",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B4C0EC68A2A1",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-474D0BFE27B2",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-115F2F4A404C",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-030F8898AF41",
+   "status": "covered",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4465890F6450",
+   "status": "defect",
+   "it": "CONTROL-D19357155CBE CONTROL-233BF321961F CONTROL-ADCA727B6AE9 CONTROL-B4C0EC68A2A1 CONTROL-474D0BFE27B2 CONTROL-115F2F4A404C CONTROL-030F8898AF41 CONTROL-4465890F6450 member, activity, duration, calories, distance, time and notes log one workout",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-A2867D367288",
+   "status": "covered",
+   "it": "CONTROL-A2867D367288 the Log symptom dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5114ED760698",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E0786A449436",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-33A4371F9A65",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-702BEF1E5928",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-769D6BEF7C3F",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D71A82A1B93D",
+   "status": "covered",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-FFBF2A32A6E8",
+   "status": "defect",
+   "it": "CONTROL-5114ED760698 CONTROL-E0786A449436 CONTROL-33A4371F9A65 CONTROL-702BEF1E5928 CONTROL-769D6BEF7C3F CONTROL-D71A82A1B93D CONTROL-FFBF2A32A6E8 member, symptom, severity, body area, start and notes log one trimmed symptom",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-CC73BEBACEED",
+   "status": "covered",
+   "it": "CONTROL-CC73BEBACEED the Set health goal dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-35557398B64D",
+   "status": "covered",
+   "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B68499029AC2",
+   "status": "covered",
+   "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F34A3B995CAC",
+   "status": "covered",
+   "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2E9EBB9804E0",
+   "status": "covered",
+   "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-87CB0014A34D",
+   "status": "defect",
+   "it": "CONTROL-35557398B64D CONTROL-B68499029AC2 CONTROL-F34A3B995CAC CONTROL-2E9EBB9804E0 CONTROL-87CB0014A34D member, metric, period and target save one goal per member, metric and period",
+   "note": "The write itself is tested and correct (arguments, toast, failure path), but the screen is never re-read afterwards: see defect 1."
+  },
+  {
+   "id": "CONTROL-3DAEF6BCC421",
+   "status": "covered",
+   "it": "CONTROL-3DAEF6BCC421 the AI health coach dialog closes from its close control",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3EA14E8A0DE2",
+   "status": "covered",
+   "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2458D82460F9",
+   "status": "covered",
+   "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-66AE26DA7C02",
+   "status": "covered",
+   "it": "CONTROL-3EA14E8A0DE2 CONTROL-2458D82460F9 CONTROL-66AE26DA7C02 a manager asks about one member, sees Thinking while it runs, then the answer",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The Health page never refreshes its lists after its own writes. Saving an appointment, metric, workout, symptom or goal, resolving a symptom or deleting one changes the database and toasts success, but the list on screen stays as it was until a reload.",
+   "evidence": "components/modules/health-module.tsx: saveAppointment/saveMetric/saveWorkout/saveSymptom/saveGoal (lines 394-545) and resolveSymptom/deleteSymptom (503-521) never call refresh*/setData; the refresh* functions are used only by ErrorState onRetry (line 579). None of appointments, health_metrics, workout_logs, symptom_logs, health_goals is in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery opens no channel (lib/hooks/use-realtime-query.ts:182-183). So after \"Marked resolved\" the row still shows as active with its Resolve button, and after \"Symptom removed\" the row is still listed; clicking its Delete again shows \"failed to delete\"."
+  },
+  {
+   "summary": "The 8-tab bar (Overview, Activity, Nutrition, Sleep, Checkups, Medications, Documents, Vitals) is dead: clicking a tab only moves the highlight, and the page shows the same Overview content for every tab. The tabs also have no role=\"tab\" or aria-selected.",
+   "evidence": "components/modules/health-module.tsx:114 `tab` state is read only by the className at line 601; no section is conditioned on `tab`."
+  }
+ ]
+}

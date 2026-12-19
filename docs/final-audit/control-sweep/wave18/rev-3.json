@@ -1,0 +1,75 @@
+[
+ {
+  "component": "components/ui/avatar-picker.tsx",
+  "test": "tests/the-avatar-picker-sets-a-profile-photo-from-a-colour-preset-or-an-upload.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1B48E8862CB6",
+    "it": "CONTROL-1B48E8862CB6 the hidden field submits the avatar the picker shows, under the name the form gave it",
+    "note": "Locates the single hidden input, asserts name (custom and default 'avatarUrl'), submits the enclosing form with no overrides before and after picking a preset; FormData carries the start URL then the Indigo data URI."
+   },
+   {
+    "id": "CONTROL-D5B0029D7585",
+    "it": "CONTROL-D5B0029D7585 Remove avatar clears the photo, falls back to the initials, and submits an empty avatar",
+    "note": "Clicks the named type=button; asserts onChange(''), hidden value '', preview replaced by initials 'AL' (or '?'), the remove button disappears, form submits ''. Clears only the form selection, nothing is saved, so no confirm is needed."
+   },
+   {
+    "id": "CONTROL-8785511D28E6",
+    "it": "CONTROL-8785511D28E6 a colour preset button selects that colour, marks only it pressed, and shows it as the preview",
+    "note": "All 12 presets named '<Colour> avatar', type=button, distinct URLs; Teal then Rose each become the only aria-pressed one, the preview src, the hidden value and the onChange value."
+   },
+   {
+    "id": "CONTROL-B260505D9ADE",
+    "it": "CONTROL-B260505D9ADE the upload button opens the file dialog, and is disabled and named Uploading while a photo uploads",
+    "note": "Click calls the file input's click() via its ref; with a held upload the button is disabled and named 'Uploading\u2026', re-enabled after."
+   },
+   {
+    "id": "CONTROL-E9D69122A434",
+    "it": "CONTROL-E9D69122A434 choosing an image uploads it to the user's own avatars folder and makes it the avatar; a refused or invalid upload shows why and keeps the old one",
+    "note": "Real uploadAvatar: uploads to avatars/user-1/<uuid>.png with content type, public URL becomes hidden value/preview/onChange, input value reset; oversize, RLS refusal and signed-out each show a role=alert and keep the previous avatar; cancel does nothing."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx",
+  "test": "tests/a-child-sends-photo-or-video-proof-and-a-note-for-a-chore.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-8B4789817BE5",
+    "it": "CONTROL-8B4789817BE5 submitting the form uploads each photo to the child\u2019s own proof folder, sends only the paths, shows Sent and returns to /kids",
+    "note": "Form at current line 97. Submit prevents default, uploads to chore-proof under <family>/<member>/<uuid>-name with the file's content type, sends assignment_id + media_path + typed note (never the files), shows the Sent panel and pushes /kids after 2200 ms. A second it covers the client-side refusals (more than 4 files, SVG, over 50 MB) with nothing uploaded."
+   },
+   {
+    "id": "CONTROL-CBA000DA4861",
+    "it": "CONTROL-CBA000DA4861 the proof picker is labelled Your proof, says photo or video by the chore\u2019s proof kind, and is absent when no proof is needed",
+    "note": "Label at current line 99 wraps the file input; caption 'Your proof', hint 'Tap to take a photo' vs '... or video' for video/before_after; not rendered for proofKind none."
+   },
+   {
+    "id": "CONTROL-C2012DD9DB88",
+    "it": "CONTROL-C2012DD9DB88 the note box is labelled Add a note (optional) and asks what to tell the grown-up",
+    "note": "Label at current line 118 wrapping the note textarea."
+   },
+   {
+    "id": "CONTROL-CE58825CFED7",
+    "it": "CONTROL-CE58825CFED7 what the child types in the note box reaches the action as the note, and a chore with no proof sends no paths",
+    "note": "Textarea name=note located by its label; a typed non-default note reaches submitProofAction."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/pay-handle-manager.tsx",
+  "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CABB7EBC9C5E",
+    "it": "CONTROL-CABB7EBC9C5E the Copy button copies that row's full Pay-ID link and briefly shows a tick on that row only",
+    "note": "Two rows with different handles; asserts clipboard URL per row, Check icon on that row only, reset after 1500ms; a refused clipboard toasts couldNotCopy (separate it)."
+   },
+   {
+    "id": "CONTROL-C887D1136BF5",
+    "it": "CONTROL-C887D1136BF5 the Recipient picker offers the whole family and each child, and the claim goes to the chosen child",
+    "note": "Located by aria-label Recipient; options asserted; picking cw-leo sends childWalletId cw-leo; resets to '' after claim. Default null in a sibling it."
+   }
+  ]
+ }
+]

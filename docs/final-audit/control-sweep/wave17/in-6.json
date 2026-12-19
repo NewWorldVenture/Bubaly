@@ -1,0 +1,35 @@
+{
+ "file": "components/modules/agents-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-06AEAB5A668E",
+   "desc": "Link at line 93",
+   "then": "              {chief.items.map((it, i) => (\n                <li key={i}>\n                  <Link href={it.href} className=\"flex items-center gap-2 rounded-xl border border-border bg-bg/40 px-3 py-2 text-xs transition hover:border-brand/40 hover:bg-elevated\">\n                    <CircleDot className={cn('h-3.5 w-3.5 shrink-0', SEV_STYLE[it.severity])} />\n                    <span className=\"min-w-0 flex-1 truncate text-fg\">{it.title}</span>\n                    <ArrowRight className=\"h-3.5 w-3.5 shrink-0 text-muted\" />"
+  },
+  {
+   "id": "CONTROL-C46D83919A07",
+   "desc": "button at line 114",
+   "then": "            const attn = (b?.items.filter((i) => i.severity !== 'info').length) ?? 0;\n            return (\n              <button key={a.id} onClick={() => setSelected(a.id)}\n                className={cn('relative flex flex-col gap-2 rounded-2xl border p-3 text-left transition',\n                  active ? 'border-brand bg-brand/5 ring-1 ring-brand/40' : 'border-border bg-surface/50 hover:bg-elevated')}>\n                <div className=\"flex items-center gap-2\">"
+  },
+  {
+   "id": "CONTROL-406956B5B148",
+   "desc": "Link at line 145",
+   "then": "                {selectedBriefing.items.map((it, i) => (\n                  <li key={i}>\n                    <Link href={it.href} className=\"group flex items-center gap-3 rounded-xl border border-border bg-bg/40 p-3 transition hover:border-brand/40 hover:bg-elevated\">\n                      <CircleDot className={cn('h-4 w-4 shrink-0', SEV_STYLE[it.severity])} />\n                      <div className=\"min-w-0 flex-1\">\n                        <p className=\"text-sm font-medium text-fg\">{it.title}</p>"
+  },
+  {
+   "id": "CONTROL-D3EA980AC829",
+   "desc": "Link at line 173",
+   "then": "                            {a.detail && <p className=\"truncate text-xs text-muted\">{a.detail}</p>}\n                          </div>\n                          {a.href && <Link href={a.href} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('agentsModule.open')}><ArrowRight className=\"h-4 w-4\" /></Link>}\n                          <button onClick={() => resolve(a, 'done')} aria-label={t('agentsModule.markDone')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-300\"><Check className=\"h-4 w-4\" /></button>\n                          <button onClick={() => resolve(a, 'dismissed')} aria-label={t('agentsModule.dismiss')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><X className=\"h-4 w-4\" /></button>\n                        </div>"
+  },
+  {
+   "id": "CONTROL-A6D916232D1B",
+   "desc": "button at line 174",
+   "then": "                          </div>\n                          {a.href && <Link href={a.href} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('agentsModule.open')}><ArrowRight className=\"h-4 w-4\" /></Link>}\n                          <button onClick={() => resolve(a, 'done')} aria-label={t('agentsModule.markDone')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-300\"><Check className=\"h-4 w-4\" /></button>\n                          <button onClick={() => resolve(a, 'dismissed')} aria-label={t('agentsModule.dismiss')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><X className=\"h-4 w-4\" /></button>\n                        </div>\n                        <div className=\"mt-1.5\">"
+  },
+  {
+   "id": "CONTROL-5E667B49954C",
+   "desc": "button at line 175",
+   "then": "                          {a.href && <Link href={a.href} className=\"rounded-lg p-1.5 text-muted hover:text-brand-text\" aria-label={t('agentsModule.open')}><ArrowRight className=\"h-4 w-4\" /></Link>}\n                          <button onClick={() => resolve(a, 'done')} aria-label={t('agentsModule.markDone')} className=\"rounded-lg p-1.5 text-muted hover:text-emerald-300\"><Check className=\"h-4 w-4\" /></button>\n                          <button onClick={() => resolve(a, 'dismissed')} aria-label={t('agentsModule.dismiss')} className=\"rounded-lg p-1.5 text-muted hover:text-rose-400\"><X className=\"h-4 w-4\" /></button>\n                        </div>\n                        <div className=\"mt-1.5\">\n                          <WhyThis"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "file": "components/ai/cards/approval.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-E1EC1409CD35",
+   "desc": "Link at line 31",
+   "then": "          <p className=\"text-xs text-muted\">{result.summary}</p>\n          {result.resumedRunId && (\n            <Link href={runHref(result.resumedRunId)} className=\"focus-ring coarse:min-h-11 mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-text\">\n              <ShieldCheck className=\"h-3.5 w-3.5\" aria-hidden /> {t('approval.followAlong')}\n            </Link>\n          )}"
+  },
+  {
+   "id": "CONTROL-0AE47F1EEC21",
+   "desc": "ApprovalCard at line 41",
+   "then": "\n  return (\n    <ApprovalCard\n      approval={card.approval}\n      canDecide={canDecide}\n      compact={compact}"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "file": "components/auth/join-invite.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-66BEF504F307",
+   "desc": "Link at line 77",
+   "then": "        </p>\n        <div className=\"mt-6 flex flex-col gap-3\">\n          <Link href={`/login?redirect=${encodeURIComponent(redirect)}`}>\n            <Button className=\"w-full\">{t('joinInvite.signIn')}</Button>\n          </Link>\n          <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`}>"
+  },
+  {
+   "id": "CONTROL-9178B65A9A14",
+   "desc": "Button at line 78",
+   "then": "        <div className=\"mt-6 flex flex-col gap-3\">\n          <Link href={`/login?redirect=${encodeURIComponent(redirect)}`}>\n            <Button className=\"w-full\">{t('joinInvite.signIn')}</Button>\n          </Link>\n          <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`}>\n            <Button variant=\"secondary\" className=\"w-full\">{t('joinInvite.createAccount')}</Button>"
+  },
+  {
+   "id": "CONTROL-6B3DFA67B0E9",
+   "desc": "Link at line 80",
+   "then": "            <Button className=\"w-full\">{t('joinInvite.signIn')}</Button>\n          </Link>\n          <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`}>\n            <Button variant=\"secondary\" className=\"w-full\">{t('joinInvite.createAccount')}</Button>\n          </Link>\n        </div>"
+  },
+  {
+   "id": "CONTROL-8FD0D9B86A95",
+   "desc": "Button at line 81",
+   "then": "          </Link>\n          <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`}>\n            <Button variant=\"secondary\" className=\"w-full\">{t('joinInvite.createAccount')}</Button>\n          </Link>\n        </div>\n      </div>"
+  },
+  {
+   "id": "CONTROL-42F3C6A2F30A",
+   "desc": "Link at line 103",
+   "then": "      <h1 className=\"mt-4 text-xl font-semibold\">{t('joinInvite.inviteProblem')}</h1>\n      <p className=\"mt-2 text-sm text-muted\">{state.message}</p>\n      <Link href=\"/dashboard\" className=\"mt-6 inline-block\">\n        <Button variant=\"secondary\">{t('joinInvite.goToDashboard')}</Button>\n      </Link>\n    </div>"
+  },
+  {
+   "id": "CONTROL-DD4A1C5AFFF1",
+   "desc": "Button at line 104",
+   "then": "      <p className=\"mt-2 text-sm text-muted\">{state.message}</p>\n      <Link href=\"/dashboard\" className=\"mt-6 inline-block\">\n        <Button variant=\"secondary\">{t('joinInvite.goToDashboard')}</Button>\n      </Link>\n    </div>\n  );"
+  }
+ ]
+}

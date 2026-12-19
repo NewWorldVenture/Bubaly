@@ -1,0 +1,10 @@
+{
+ "file": "components/marketing/kitchen-mode-band.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-16A13036F8B8",
+   "desc": "PrimaryLink at line 73",
+   "then": "            <p className=\"mt-5 text-xs font-semibold uppercase tracking-wider text-white/55\">{t('kitchenMode.tier')}</p>\n            <div className=\"mt-6\">\n              <PrimaryLink href=\"/display\">{t('kitchenMode.cta')}</PrimaryLink>\n            </div>\n          </div>\n"
+  }
+ ]
+}

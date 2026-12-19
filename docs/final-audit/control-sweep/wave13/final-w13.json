@@ -1,0 +1,600 @@
+{
+ "close": [
+  [
+   "CONTROL-B7F9716AEE28",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-492E62180115",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-11A11795F808",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-43C85D2AC0E6",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-601E6F85FB5A",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-26DB5FCE99F9",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-0DF398E90E78",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-C9E237070892",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-E53E83675664",
+   "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts"
+  ],
+  [
+   "CONTROL-77364917B44E",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-9D2B4CE0DFC4",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-4189C021AE83",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-70BD50A1D148",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-7A272B66456B",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-5669AB2E9AEE",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-8509C87D6BAA",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-8DF45487A644",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-72F3597C83AE",
+   "tests/document-capture-picks-a-file-or-photo-and-saves-it-to-paperwork-for-review.test.ts"
+  ],
+  [
+   "CONTROL-674097E5D7F0",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-B9C8EE00219A",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-0EF2E385FA1F",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-3753323A060A",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-FC0694EE3634",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-8DACAA286CDB",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-4C8C9E9664F7",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-1ABCF12B4005",
+   "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts"
+  ],
+  [
+   "CONTROL-06BD2F45B257",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-27EC2D78F9BE",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-7F1CD624FDC0",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-D5A487D8095B",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-C12F7302BF52",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-FCEC346D97AB",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-5BD53F45329C",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-AA59074A84C7",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-9C08DAF75566",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-47B75A3C542E",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-8C88578F89DD",
+   "tests/autopilot-scans-the-family-and-lets-a-member-save-or-dismiss-each-suggestion.test.ts"
+  ],
+  [
+   "CONTROL-F451262A5F17",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-FA3CD1D093C0",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-93BD30D24EA9",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-96F4D33BC987",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-F26F7935EB9A",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-80DD328BE811",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-419EC35A4012",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-0931F2DB062D",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-FE0079C4702B",
+   "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts"
+  ],
+  [
+   "CONTROL-1FC6A76EA667",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-631FE7B285CD",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-A2A77C5C41E8",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-F3BBB938B162",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-942FDFF9BC48",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-01066ACC22DD",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-29A454D9F5EC",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-7D4ECF1300EE",
+   "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts"
+  ],
+  [
+   "CONTROL-EA8C05AD98B0",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-E16A93B038A0",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-64F6D0A181CB",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-86A8B5905D82",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-0EBAC7C4D62C",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-6A16625C3448",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-95558D9B7672",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-AF52E1DE7367",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-5AD3B5FC5D7C",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-0B2F397BA1FE",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-2632817B34FE",
+   "tests/the-signup-form-creates-an-account-by-email-or-hands-off-to-phone-sign-up.test.ts"
+  ],
+  [
+   "CONTROL-4BAECBEA4551",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-87A94199CDD2",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-98FA549C517A",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-2291893F2E5D",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-0AD83785464E",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-FE89E71ADB9E",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-13707991EDC3",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-CB0D79016D7F",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-403FC90B0F74",
+   "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts"
+  ],
+  [
+   "CONTROL-676A3A125D62",
+   "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts"
+  ],
+  [
+   "CONTROL-78109F6C667F",
+   "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts"
+  ],
+  [
+   "CONTROL-EE8BEE933EA7",
+   "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts"
+  ],
+  [
+   "CONTROL-56AA610E2884",
+   "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts"
+  ],
+  [
+   "CONTROL-258490F36582",
+   "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts"
+  ],
+  [
+   "CONTROL-AAEAA404696A",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-07A2B19D6304",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-65EAFE0C4FFE",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-E80FD92005CF",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-8D27A114B538",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-9C4AD17BD214",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-A7578672549D",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-0AFB751B41B6",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-FA5F666288F5",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-EC628377C7B9",
+   "tests/the-marketing-header-links-every-public-page-and-opens-a-closable-menu-on-phones.test.ts"
+  ],
+  [
+   "CONTROL-75E558167364",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-D73699F03F39",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-241F2DA70B14",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-CD5C65952734",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-B7C184BB6633",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-7D25DE399D30",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-E7690CFBB180",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-5A8B185FD808",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-0F55CEF57314",
+   "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts"
+  ],
+  [
+   "CONTROL-9B28CB623C45",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-A9A5614F8C7A",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-1DAC259EA4ED",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-ADDD8FC23E44",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-51E9A3047B78",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-ED009170B9AF",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-FBCED31C048F",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ],
+  [
+   "CONTROL-46059BBF1BDF",
+   "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts"
+  ]
+ ],
+ "hold": [
+  [
+   "CONTROL-F2638E8E2C16",
+   {
+    "test": "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "After a 30s tick it clicks Pause and asserts the Paused status, 24:30 and the Pause button gone, so a no-op or wrong pause fails; the 'still 24:30 ten minutes later' check alone is weak because no tick fires after the clock moves, but the Resume test's 24:15 confirms the time was frozen."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The 'still 24:30 ten minutes later' freeze check is vacuous: after pausing the test only re-renders and never fires a tick, so a Pause that let ticks keep counting down would still pass (only the Paused text and the absent Pause button are really checked)."
+    }
+   }
+  ],
+  [
+   "CONTROL-82FD92DE72C9",
+   {
+    "test": "tests/focus-mode-walks-today-one-item-at-a-time-with-a-timer-that-saves-nothing.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "It pauses at 24:30, advances the clock ten minutes, clicks Resume, and asserts the Paused text is gone and a tick 15s later shows 24:15, which only holds if resume restarts the deadline from the remaining time."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "The hook-slots harness never runs effect cleanups, so the interval from the first Start is still in the map, and the 24:15 tick fires it too; a Resume that failed to restart ticking would still pass, and no tick is fired during the pause."
+    }
+   }
+  ],
+  [
+   "CONTROL-69A31C3B1F08",
+   {
+    "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "Finds the input by its 'Name' label and checks name, defaultValue and autoFocus; asserts a whitespace-only name toasts 'Name is required' with no save and the dialog kept open, and that a non-default name is saved."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "Field and Input are harness stubs that nest the input inside a <label>, so the 'is labelled' claim is satisfied by the stub: dropping id={id} from the component (which breaks the real Field's htmlFor association) would stay green, although the name/defaultValue/blank-refusal behaviour is genuinely exercised."
+    }
+   }
+  ],
+  [
+   "CONTROL-8FB91E20D924",
+   {
+    "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+    "A": {
+     "verdict": "sound",
+     "reason": "Asserts the labelled select is named role with defaultValue adult, that its option values and texts equal ROLE_ORDER and the translated labels, and that a submitted 'teen' is saved."
+    },
+    "B": {
+     "verdict": "concern",
+     "reason": "Field and Select are stubs that wrap the control in a <label>, so 'is labelled' is not checked against the real Field's htmlFor/id wiring (removing id={id} would still pass); the options and the saved role are genuinely asserted, but the role value is injected by the submit override, not picked through the select's own onChange."
+    }
+   }
+  ]
+ ],
+ "defects": [
+  [
+   "CONTROL-F9824AA4C6A7",
+   {
+    "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+    "status": "defect",
+    "note": "Override number input at line 124. Covered for points (37) and cash cents (325, see the cash it). Defect: no lower bound, so a negative amount is submitted and saved as the awarded reward."
+   }
+  ],
+  [
+   "CONTROL-6E8E72471E1C",
+   {
+    "test": "tests/a-parent-reviews-a-childs-chore-proof-and-approves-asks-for-a-redo-or-rejects-it.test.ts",
+    "status": "defect",
+    "note": "Toggle at line 130, outside both forms; toggles the override field and its label. Defect (not fixed, hard-coded English): its labels 'Adjust amount' / 'Use AI amount' are English literals in every locale."
+   }
+  ],
+  [
+   "CONTROL-9D5EA5D31F54",
+   {
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "status": "defect",
+    "note": "current line 93; located by its label (htmlFor=id), 1.25 -> 125 cents, negative refused. Defect: the required field left blank is saved as a $0 fee (Number('') === 0)"
+   }
+  ],
+  [
+   "CONTROL-7DDB9BB9DCCC",
+   {
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "status": "defect",
+    "note": "current line 120; type=submit inside the form, disabled while pending. Defect: if the server action rejects (offline/redeploy) the button stays on 'Saving\u2026' disabled forever with no error"
+   }
+  ],
+  [
+   "CONTROL-24C6AAAC4A2C",
+   {
+    "test": "tests/the-admin-stripe-setup-form-saves-the-bubaly-stripe-account-and-service-fee-and-tests-the-connection.test.ts",
+    "status": "defect",
+    "note": "current line 123; disabled while running, result line shown, refusal shown. Defect: if the action rejects the spinner never stops, the button stays disabled and nothing is shown"
+   }
+  ],
+  [
+   "CONTROL-B983110C8045",
+   {
+    "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+    "status": "defect",
+    "note": "Now line 211. Behaviour covered (save memoryEnabled false/true, text On/Off). Defect: accessible name is only 'On'/'Off' (hard-coded English, no aria-pressed), so it neither names what it toggles nor whether it is state or action. Minor a11y/i18n, not fixed."
+   }
+  ],
+  [
+   "CONTROL-7E7CE4F83D2D",
+   {
+    "test": "tests/the-bubaly-ai-panel-lets-a-parent-switch-bubaly-dial-its-autonomy-memory-and-quiet-hours.test.ts",
+    "status": "defect",
+    "note": "Now line 245. Label htmlFor='quiet-end' resolves to the select (covered). Defect: the label text 'until' is hard-coded English while its sibling 'From' is translated. i18n only, not fixed."
+   }
+  ],
+  [
+   "CONTROL-CFCC6BE0B3A6",
+   {
+    "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+    "status": "defect",
+    "note": "Covered for success (payload, pending spinner/disabled, toast, push /dashboard, refresh) and refusal (CONTROL-CFCC6BE0B3A6 a refused save says why and stays on the form). Defect: a save that rejects (offline / new deploy) leaves the button disabled with a spinner forever and says nothing."
+   }
+  ],
+  [
+   "CONTROL-5A702CC71AF6",
+   {
+    "test": "tests/the-complete-setup-form-re-answers-the-household-questionnaire-and-can-reset-onboarding.test.ts",
+    "status": "defect",
+    "note": "Covered for success (no-arg call, pending, toast, refresh) and refusal (CONTROL-5A702CC71AF6 a refused reset says so and does not refresh). Defect: a rejected reset leaves the button stuck and silent. No confirm added: the reset only clears the onboardingComplete flag and keeps every answer, so it is not destructive."
+   }
+  ],
+  [
+   "CONTROL-944F6627C742",
+   {
+    "test": "tests/the-weather-page-shows-the-forecast-for-the-familys-saved-cities-and-lets-them-add-pick-default-and-remove-one.test.ts",
+    "status": "defect",
+    "note": "Deletes and updates the screen correctly, but deletes a saved city on one tap with no confirmation."
+   }
+  ],
+  [
+   "CONTROL-C5A7319107A0",
+   {
+    "test": "tests/the-notifications-screen-opens-acts-on-and-dismisses-each-notice.test.ts",
+    "status": "defect",
+    "note": "Works: POST to /api/notifications/generate, disabled while running, toast, list re-read. Also driven by the refused/network-error it. Defect: its success toasts and the 'Could not scan.' fallback are hard-coded English (not fixed: pure i18n)."
+   }
+  ],
+  [
+   "CONTROL-1837407D5B9B",
+   {
+    "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+    "status": "defect",
+    "note": "Now line 68. Confirm (translated, native confirm()), decline writes nothing, accept calls adminRemoveMemberAction('member-7'), item disabled while running, success toast, router.refresh; refused/warning paths covered in the sibling it. Defect: a rejected server action (unreachable server) leaves no error and never clears busy, so the item stays disabled."
+   }
+  ],
+  [
+   "CONTROL-DE27F7AAE1CF",
+   {
+    "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+    "status": "defect",
+    "note": "Now line 77. Trimmed name and new role sent to adminUpdateMemberAction, success toast, refresh, dialog closes, reopened row shows saved values; refusal/warning in sibling it. Defect: a rejected server action leaves Save stuck on 'Saving\u2026' with no error."
+   }
+  ],
+  [
+   "CONTROL-4F0C40797800",
+   {
+    "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+    "status": "defect",
+    "note": "Now line 90; type=submit, disabled with 'Saving\u2026' while pending. Defect: its text 'Save changes'/'Saving\u2026' is hard-coded English, not from the catalogue."
+   }
+  ]
+ ]
+}

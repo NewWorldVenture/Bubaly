@@ -1,0 +1,175 @@
+{
+ "file": "components/family/driving-safety-view.tsx",
+ "test": "tests/the-driving-safety-page-logs-trips-scores-them-and-lets-a-parent-delete-one.test.ts",
+ "tests_passed": 20,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DDE736C56022",
+   "status": "covered",
+   "it": "CONTROL-DDE736C56022 the header's Log trip button opens the Log a Trip dialog",
+   "note": "Header button found by name, clicked; the Log a Trip dialog opens and nothing is written."
+  },
+  {
+   "id": "CONTROL-EBC8401E9456",
+   "status": "covered",
+   "it": "CONTROL-EBC8401E9456 a failed read shows the error with a retry that re-reads the trips",
+   "note": "Read error shows the translated alert, not the empty state; Try again re-reads driving_trips and the list returns."
+  },
+  {
+   "id": "CONTROL-D9B6E844A92A",
+   "status": "covered",
+   "it": "CONTROL-D9B6E844A92A with no trips, the empty state's own Log trip button opens the dialog",
+   "note": "The second Log trip button (the empty state's) is the one clicked."
+  },
+  {
+   "id": "CONTROL-5B50BEA2E98C",
+   "status": "defect",
+   "it": "CONTROL-5B50BEA2E98C asks first, deletes that trip for a parent, and reports a delete that failed or removed nothing",
+   "note": "Decline, database error, success and a delete that removed nothing are all driven and asserted on the database and toasts; manager-only rendering is asserted in the teen test. Defect: the deleted trip stays on screen (no re-read; driving_trips is not in the realtime publication). Also asks through window.confirm, not the app's confirm dialog."
+  },
+  {
+   "id": "CONTROL-24162064B701",
+   "status": "covered",
+   "it": "CONTROL-24162064B701 opens with an empty trip, timed now on the family's clock, scoring 100",
+   "note": "The dialog mounts from the header button with every field at its default and When prefilled on the family clock (Tokyo fixture)."
+  },
+  {
+   "id": "CONTROL-96D4BFDCF495",
+   "status": "covered",
+   "it": "CONTROL-96D4BFDCF495 the dialog's own close dismisses it and saves nothing",
+   "note": "The Modal's own onClose is invoked and the dialog is gone."
+  },
+  {
+   "id": "CONTROL-656BAE652879",
+   "status": "defect",
+   "it": "CONTROL-656BAE652879 submitting the form saves the whole trip for this family, by this user, and closes the dialog",
+   "note": "Every field typed with a non-default value, the inserted row asserted column by column, toast and close asserted. Defect: the new trip does not appear in the list or the summary after saving (no re-read; table not published)."
+  },
+  {
+   "id": "CONTROL-F6615A1EB7E2",
+   "status": "defect",
+   "it": "CONTROL-F6615A1EB7E2 the Driver select offers nobody or each member, and the one picked is saved as the trip's driver",
+   "note": "Located by label; the field is controlled and has no name attribute. Options and saved member_id asserted. Defect: for a reader who sees only their own trips (teen, child) the default is nobody, so their trip saves, toasts \"Trip logged\" and can never be shown to them."
+  },
+  {
+   "id": "CONTROL-D03F8399D21E",
+   "status": "defect",
+   "it": "CONTROL-D03F8399D21E the When box takes a date and time on the family's clock and saves that instant",
+   "note": "Located by label (no name attribute; type datetime-local). Typed value saved as the family-zone instant. Defects: an emptied box makes submit throw (RangeError) with the button left busy and no message; and the list prints the saved time on the device clock, not the family clock the box was typed on."
+  },
+  {
+   "id": "CONTROL-60E6362B3B51",
+   "status": "covered",
+   "it": "CONTROL-60E6362B3B51 the optional Label box names the trip, trimmed, and a blank one saves no label",
+   "note": "Located by label (no name attribute); trimmed value saved, whitespace-only saves null."
+  },
+  {
+   "id": "CONTROL-AF08DC67D699",
+   "status": "defect",
+   "it": "CONTROL-AF08DC67D699 the Distance box takes miles to a tenth and saves them",
+   "note": "Located by label (no name attribute); 12.6 saved. Defect: no minimum, so a negative distance is saved and lowers the Miles total (same for the other four number boxes)."
+  },
+  {
+   "id": "CONTROL-E118478BCFDE",
+   "status": "covered",
+   "it": "CONTROL-E118478BCFDE the Max speed box saves the top speed, and every mph over 75 costs a point and a half",
+   "note": "Located by label; 85 saved, preview and saved score 85."
+  },
+  {
+   "id": "CONTROL-DC5382867AA4",
+   "status": "covered",
+   "it": "CONTROL-DC5382867AA4 the Hard brakes box saves the count, and each costs four points",
+   "note": "Located by label; 3 saved, score 88, rapid accels untouched."
+  },
+  {
+   "id": "CONTROL-876BC98A1C59",
+   "status": "covered",
+   "it": "CONTROL-876BC98A1C59 the Rapid accels box saves the count, and each costs three points",
+   "note": "Located by label; 5 saved, score 85, hard brakes untouched."
+  },
+  {
+   "id": "CONTROL-1D1338537652",
+   "status": "covered",
+   "it": "CONTROL-1D1338537652 the Phone box saves the seconds of phone use, and every thirty cost two points",
+   "note": "Located by label; 90 saved, score 94."
+  },
+  {
+   "id": "CONTROL-108EDB22405B",
+   "status": "covered",
+   "it": "CONTROL-108EDB22405B Cancel is a plain button that closes the dialog without saving what was typed",
+   "note": "type === button; click closes the dialog, nothing inserted."
+  },
+  {
+   "id": "CONTROL-A30AA804C330",
+   "status": "covered",
+   "it": "CONTROL-A30AA804C330 Log trip is the form's submit button, busy while the save is in flight, and a failed save keeps the dialog and what was typed",
+   "note": "Button located inside the form, type === submit; disabled and loading while the insert is in flight; a failed insert shows the error, keeps the dialog and the typed label; a second submit saves."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A trip just logged does not appear in the list or the summary.",
+   "evidence": "TripModal.submit inserts, toasts \"Trip logged\" and closes; nothing calls refresh, and driving_trips is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery never re-reads."
+  },
+  {
+   "summary": "A deleted trip stays on screen after the \"Deleted\" toast.",
+   "evidence": "remove() deletes and toasts; no refresh, table not published."
+  },
+  {
+   "summary": "The trip list prints each trip's time on the device clock, while the dialog reads and writes the family clock.",
+   "evidence": "fmtDateTimeIn(iso, locale.code) in lib/family/safety.ts builds createFormat(locale) with no zone; TripModal uses useFamilyClock().timeZone for toLocalInput/fromLocalInput. A trip typed as 17:30 in a New York family reads 2:30 PM to a parent whose device is in Los Angeles."
+  },
+  {
+   "summary": "Submitting with the When box emptied throws, leaves Log trip spinning and shows no message.",
+   "evidence": "fromLocalInput(\"\") is undefined, so the fallback new Date(\"\").toISOString() throws RangeError after setSaving(true); the input is not required."
+  },
+  {
+   "summary": "A teen or child who logs a trip with the default driver never sees it.",
+   "evidence": "member_id defaults to \"\" (saved null); historyInScope and the fetcher show a restricted reader only rows whose member_id is their own. The select also lets them log a trip for another member, which is equally invisible to them."
+  },
+  {
+   "summary": "Negative distance, speed and counts are saved as typed.",
+   "evidence": "The five number inputs have no min and submit() saves num(v.x) unclamped; a negative distance lowers the Miles total."
+  },
+  {
+   "summary": "Delete asks through the browser's window.confirm instead of the app's confirm dialog.",
+   "evidence": "remove(): if (!confirm(tr('drivingSafetyView.deleteThisTrip'))) return; the sibling check-in view uses useConfirm with confirm.cannotBeUndone."
+  },
+  {
+   "summary": "The trip row is hard-coded English (not fixed).",
+   "evidence": "`${name ?? 'Driver'}'s trip`, \"mi · max … mph\", \"hard brakes\", \"rapid accels\", \"s phone\" and the band word (excellent/good/fair/poor) are literals in the JSX."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A trip just logged does not appear in the list or the summary.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "A deleted trip stays on screen after the \"Deleted\" toast.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "The trip list prints each trip's time on the device clock, while the dialog reads and writes the family clock.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "Submitting with the When box emptied throws, leaves Log trip spinning and shows no message.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "A teen or child who logs a trip with the default driver never sees it.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "Negative distance, speed and counts are saved as typed.",
+   "commit": "5276f8243"
+  },
+  {
+   "summary": "Delete asks through the browser's window.confirm instead of the app's confirm dialog.",
+   "commit": "5276f8243"
+  }
+ ],
+ "tests_passed_after_fix": 26
+}

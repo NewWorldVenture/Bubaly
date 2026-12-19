@@ -1,0 +1,29 @@
+[
+ {
+  "component": "app/(app)/admin/marketing/lead-scores/lead-scores-client.tsx",
+  "test": "tests/the-lead-scores-page-recomputes-every-contacts-score-and-opens-a-lead-to-show-why-it-scored.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-F0856AEEBC8B",
+    "it": "CONTROL-F0856AEEBC8B Recompute reruns every score through the action, is disabled and spinning while it runs, and toasts how many it scored",
+    "note": "RecomputeButton (current line 16). Located by name as the only button; click calls recomputeLeadScoresAction with no args; while pending it is disabled, relabelled 'Recomputing\u2026' and the icon spins; on success toasts 'Recomputed 42 lead scores' and re-enables. Singular toast and the refused-action error toast are covered by the two sibling its. The server re-render after revalidatePath is not observable in the harness."
+   },
+   {
+    "id": "CONTROL-B2B513F6D461",
+    "it": "CONTROL-B2B513F6D461 the lead row button opens the score breakdown with each factor and its points, and closes it again",
+    "note": "LeadRow toggle (current line 45). Click opens the breakdown (each factor label and +points, score bar at score%, sum note, chevron rotated); a second click closes it. Empty-factors message covered by a sibling it. Toggle has no aria-expanded (recorded as minor a11y)."
+   }
+  ]
+ },
+ {
+  "component": "components/wallet/wallet-subnav.tsx",
+  "test": "tests/the-wallet-subnav-links-every-wallet-page-and-marks-the-one-you-are-on.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-EC4FEE4271B5",
+    "it": "CONTROL-EC4FEE4271B5 each tab link is named, goes to its wallet route, and becomes the current page once followed",
+    "note": "The per-tab Link (now line 32, mapped by the TABS.map/active/className block). For all 11 tabs: located by its translated accessible name, href asserted and the route's page.tsx checked on disk, not current on another wallet page, then re-rendered at the followed href with aria-current=page and the brand look on that tab alone."
+   }
+  ]
+ }
+]

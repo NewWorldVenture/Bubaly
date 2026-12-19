@@ -1,0 +1,11 @@
+{"file":"components/concierge/completed-by-bubaly.tsx",
+ "test":"tests/completed-by-bubaly-lists-what-bubaly-finished-and-links-each-to-its-result.test.ts",
+ "tests_passed":4, "zones_ok":true,
+ "controls":[
+  {"id":"CONTROL-BECAF8A98F6A","status":"covered","it":"CONTROL-BECAF8A98F6A the All runs link in the header is named and opens the finished-run history","note":"Now line 53. Asserts accessible name 'All runs', href to the run history, chevron aria-hidden, and no link when historyHref is absent."},
+  {"id":"CONTROL-D6BA4E2F1CBC","status":"covered","it":"CONTROL-D6BA4E2F1CBC the Try again link under a failed read reloads the page the section sits on, and the failure is not called \"nothing finished\"","note":"Now line 62. Asserts the error message shows instead of the empty-state copy, 'Try again' links to the given page (/home, /dashboard), and is absent without retryHref."},
+  {"id":"CONTROL-07A7EDB98BFE","status":"defect","it":"CONTROL-07A7EDB98BFE each finished row is one link to where its result lives, named by what got done, who acted, why, and when","note":"Now line 75. Link href, name (title, detail, deduplicated 'Done with' sources, 'Why' reason), 'Partly done' label and date/Yesterday are covered; the row's time label is computed in the server host's zone (see defect), which the test does not encode."}
+ ],
+ "defects":[
+  {"summary":"The row's when-label ignores the family timezone: whenLabel() formats with toLocaleTimeString/toLocaleDateString and no timeZone, so the server host's zone (UTC on Vercel) is printed, and 'Yesterday' is a rolling 24h window rather than the family's calendar day.","evidence":"components/concierge/completed-by-bubaly.tsx lines 22-29: days = Math.floor((Date.now()-ms)/86_400_000); new Date(ms).toLocaleTimeString(locale, {hour,minute}) with no timeZone. A run finished 2026-12-17 18:00 in Los Angeles (02:00Z Dec 18), viewed at 04:00 PT Dec 18 on a UTC host, reads '2:00 AM' with no day, instead of 'Yesterday'. The callers (app/(app)/home/page.tsx:745, components/dashboard/ai-home-dashboard.tsx:800) hold the family tz but do not pass it, so a fix needs a timeZone prop wired from both pages; not fixed here because this wave allows changing only the component."}
+ ]}

@@ -1,0 +1,167 @@
+{
+ "file": "components/wallet/babysitters-view.tsx",
+ "test": "tests/the-babysitters-page-keeps-sitter-contacts-and-records-what-they-were-paid.test.ts",
+ "tests_passed": 27,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-BAAAF7336711",
+   "status": "covered",
+   "it": "CONTROL-BAAAF7336711 the header's Add Sitter button opens an empty Add babysitter dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-28F19AD90735",
+   "status": "covered",
+   "it": "CONTROL-28F19AD90735 with no sitters yet, the empty state's own Add Sitter button opens the Add babysitter dialog",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-4D2B13079472",
+   "status": "covered",
+   "it": "CONTROL-4D2B13079472 a sitter's Record payment button opens the Pay dialog for that sitter",
+   "note": "Icon-only; found by its title. Named by title alone and does not say which sitter (minor a11y, recorded)."
+  },
+  {
+   "id": "CONTROL-E82E8816ABE1",
+   "status": "covered",
+   "it": "CONTROL-E82E8816ABE1 a sitter's Edit button opens the Edit babysitter dialog holding that sitter's details",
+   "note": "Icon-only; found by its title. Same minor a11y note."
+  },
+  {
+   "id": "CONTROL-04A25BD676A1",
+   "status": "defect",
+   "it": "CONTROL-04A25BD676A1 a sitter's Remove button archives that sitter, says so and refreshes the list; a refusal is shown instead",
+   "note": "Remove archives the sitter on a single tap with no confirmation. The it drives the button and asserts the action, toast, refresh and the refused case; the missing confirmation is recorded as a defect."
+  },
+  {
+   "id": "CONTROL-EF74E7D2386D",
+   "status": "covered",
+   "it": "CONTROL-EF74E7D2386D a saved sitter closes the dialog and refreshes the list, for a new sitter and for an edited one",
+   "note": "onSaved closes and calls router.refresh() (the list is server-read props); onClose is driven in the Modal and Cancel rows."
+  },
+  {
+   "id": "CONTROL-EC04DB62CEFF",
+   "status": "covered",
+   "it": "CONTROL-EC04DB62CEFF a recorded payment closes the dialog and refreshes the list",
+   "note": "onSaved closes and calls router.refresh(); onClose is driven in the Modal and Cancel rows."
+  },
+  {
+   "id": "CONTROL-0BA1C56442B5",
+   "status": "covered",
+   "it": "CONTROL-0BA1C56442B5 closing the dialog (X, Escape or the scrim) dismisses it without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-78B5D24C5041",
+   "status": "covered",
+   "it": "CONTROL-78B5D24C5041 submitting the form saves an edit under the sitter's id, and a rate left blank is sent as no rate",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A1ED18F5E3EC",
+   "status": "covered",
+   "it": "CONTROL-A1ED18F5E3EC the Name field is saved trimmed, and a blank name is refused with a message before anything is sent",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-19EB67B21CA8",
+   "status": "covered",
+   "it": "CONTROL-19EB67B21CA8 the Phone field is saved with the sitter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D2BA856269F8",
+   "status": "covered",
+   "it": "CONTROL-D2BA856269F8 the Hourly rate field is a non-negative number saved in cents",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3A5B610E4A3F",
+   "status": "covered",
+   "it": "CONTROL-3A5B610E4A3F the Email field is an email input saved with the sitter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-B87D69886884",
+   "status": "covered",
+   "it": "CONTROL-B87D69886884 the Notes box is saved with the sitter",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-84665FE7D5AB",
+   "status": "covered",
+   "it": "CONTROL-84665FE7D5AB Cancel closes the dialog without saving",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-54A17D92506D",
+   "status": "covered",
+   "it": "CONTROL-54A17D92506D the submit button is busy while the save is in flight, and a refused save keeps the dialog open with the reason",
+   "note": "Located as the form's only type=submit button; its words (Saving…/Save Changes/Add Sitter) are hard-coded English (recorded)."
+  },
+  {
+   "id": "CONTROL-838745D6671C",
+   "status": "covered",
+   "it": "CONTROL-838745D6671C closing the dialog (X, Escape or the scrim) dismisses it without recording",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-8A683734D550",
+   "status": "covered",
+   "it": "CONTROL-8A683734D550 submitting with no hours, tip or amount is refused with a message and nothing is recorded",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-E9BDD832B074",
+   "status": "covered",
+   "it": "CONTROL-E9BDD832B074 typing Hours works out the pay at the sitter's rate and records those hours",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-5ED88EE5A0CF",
+   "status": "covered",
+   "it": "CONTROL-5ED88EE5A0CF typing a Tip adds it to the computed pay and records the tip",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-770D53B6F67D",
+   "status": "covered",
+   "it": "CONTROL-770D53B6F67D an exact amount overrides the computed pay, and suggests the computed figure until one is typed",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-51E94808ED50",
+   "status": "covered",
+   "it": "CONTROL-51E94808ED50 Cancel closes the dialog without recording",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6E2CC922D750",
+   "status": "covered",
+   "it": "CONTROL-6E2CC922D750 the submit button is busy while the payment is in flight, and a refused payment keeps the dialog open with the reason",
+   "note": "Located as the form's only type=submit button; its words (Recording…/Record Payment) are hard-coded English (recorded)."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Removing a babysitter happens on one tap with no confirmation.",
+   "evidence": "components/wallet/babysitters-view.tsx archive(): calls archiveBabysitterAction({id}) straight from the trash button's onClick; no useConfirm. The sitter disappears from the page and there is no restore control anywhere in the app."
+  },
+  {
+   "summary": "Hard-coded English on the page (not fixed: text only).",
+   "evidence": "Stat labels 'Sitters', 'Payments', 'Total Paid'; '/hr', ' paid', ' tip'; the 'Babysitter' fallback name on a payment whose sitter was removed; submit labels 'Saving…', 'Save Changes', 'Add Sitter', 'Recording…', 'Record Payment'; error fallbacks 'Could not remove', 'Could not save', 'Could not record payment'; and the sentence fragment t('babysitters.computed') = 'Computed (' glued to '{rate}/hr)'."
+  },
+  {
+   "summary": "The three icon-only row buttons are named by title only and do not say which sitter (minor a11y, not fixed).",
+   "evidence": "<button title={t('babysittersView.recordPayment'|'edit'|'remove')}> with only an icon inside; no aria-label; every row's buttons carry the same name."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Removing a babysitter now asks first (useConfirm: \"Remove “{name}”?\" / \"This can’t be undone.\" / Remove); declining removes nothing. New it: \"Remove asks first, naming the sitter, and a declined question removes nothing\" (failed before the fix). No new catalogue keys.",
+   "commit": "44182dfab"
+  }
+ ],
+ "notes": "tsc: scoped config covering the new test file and the component is clean; the one-line confirm mock added to tests/the-household-forecast-and-sitter-pay-are-the-parents.test.ts was verified by eslint and by running that test, because a scoped tsc that included it was OOM-killed on the shared machine."
+}

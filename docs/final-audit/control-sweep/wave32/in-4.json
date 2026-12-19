@@ -1,0 +1,10 @@
+{
+ "file": "components/marketplace/save-button.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-1B40CF2DB6F4",
+   "desc": "button at line 27",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={toggle}\n      disabled={pending}"
+  }
+ ]
+}

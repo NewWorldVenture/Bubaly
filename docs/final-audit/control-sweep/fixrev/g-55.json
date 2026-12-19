@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/modules/subscriptions-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-3F9C67C5879A",
+    "file": "components/modules/subscriptions-module.tsx",
+    "control": "button at line 170",
+    "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+    "defect": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Also the icon-only button is named only by `title` (no aria-label). Write, family-day date, toast, hidden-on-canceled and both failure paths are asserted."
+   },
+   {
+    "id": "CONTROL-35FA055BF685",
+    "file": "components/modules/subscriptions-module.tsx",
+    "control": "button at line 171",
+    "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+    "defect": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Cancel/Reactivate has no toast either, so a tap shows nothing at all. Labels 'Cancel'/'Reactivate' are hard-coded English. Status write per row and both failure paths are asserted."
+   },
+   {
+    "id": "CONTROL-F994D7B0BFEB",
+    "file": "components/modules/subscriptions-module.tsx",
+    "control": "button at line 173",
+    "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+    "defect": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. The deleted subscription stays on the list under a 'Deleted' toast. It does ask first (translated, via the browser confirm); decline, accept and both failure paths are asserted."
+   },
+   {
+    "id": "CONTROL-963029CD5E2C",
+    "file": "components/modules/subscriptions-module.tsx",
+    "control": "form at line 183",
+    "test": "tests/a-household-tracks-adds-edits-cancels-and-deletes-its-subscriptions.test.ts",
+    "defect": "The write lands and is toasted, but the list does not change: subscriptions_tracked is not in the realtime publication (lib/realtime/published-tables.ts) and the handler never calls refresh, so the screen stays stale until a reload. Separately, a blank or spaces-only name is dropped silently: no message, dialog just sits there. Insert/update arguments, toasts, close, and failed/refused saves are asserted."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/tax-vault-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-81FB8EECBBCD",
+    "file": "components/modules/tax-vault-module.tsx",
+    "control": "button at line 126",
+    "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+    "defect": "Confirm, file removal, row removal and failures are driven and pass; but the deleted document stays on screen (tax_documents is not realtime-published and the handler never re-reads)."
+   },
+   {
+    "id": "CONTROL-DBD4E750C6D3",
+    "file": "components/modules/tax-vault-module.tsx",
+    "control": "form at line 137",
+    "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+    "defect": "Row, file, toast and dialog close are asserted and pass; but the saved document never appears on screen until a reload, and a blank name is dropped silently."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/todos-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-6D0D7482DFAE",
+    "file": "components/modules/todos-module.tsx",
+    "control": "Button at line 331",
+    "test": "tests/the-tasks-page-lists-adds-edits-completes-and-deletes-the-familys-to-dos.test.ts",
+    "defect": "Header button labelled \"My Tasks\" (todos.myTasks) calls setTab('assigned') and so opens the \"Assigned to Me\" tab, not the tab that is itself named \"My Tasks\" (created by me). No test written, so the wrong target is not encoded."
+   }
+  ]
+ }
+]

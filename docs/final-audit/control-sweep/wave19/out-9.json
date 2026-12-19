@@ -1,0 +1,66 @@
+{
+ "file": "components/modules/independence-module.tsx",
+ "test": "tests/the-independence-ladder-lets-a-parent-start-achieve-and-skip-a-childs-age-matched-skills.test.ts",
+ "tests_passed": 10,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-B580CE079A61",
+   "status": "covered",
+   "it": "CONTROL-B580CE079A61 the kid switcher shows the tapped child's level, ladder and suggestions",
+   "note": "Kid switcher (now line 92). Tapping Ada moves the selected style, swaps the age header, in-progress list, achieved list and makes Start target Ada's member id. Minor a11y: the selected chip has no aria-pressed/aria-current, only a colour change."
+  },
+  {
+   "id": "CONTROL-12D1A6E664E8",
+   "status": "defect",
+   "it": "CONTROL-12D1A6E664E8 Achieved! marks that in-progress skill achieved, celebrates it, and the refreshed page moves it to Achieved",
+   "note": "Achieved! (now line 141) is driven for success (action args, pending spinner + disabled siblings, toast, refresh, screen moves rung to Achieved) and refusal. Defect: it is offered to a child/teen viewer, who can reach this page from Behavior, and every tap is refused by the server ('Only a parent can move the ladder'). Also every row's button is named just 'Achieved!' (no skill in the accessible name)."
+  },
+  {
+   "id": "CONTROL-0A1A60FC21C0",
+   "status": "defect",
+   "it": "CONTROL-0A1A60FC21C0 Skip is named for its skill, skips that one, and the refreshed page neither lists nor suggests it",
+   "note": "Skip (now line 147) named 'Skip <title>'; driven for success and refusal. Defects: one tap, no confirmation, and a skipped rung disappears from the page permanently (no list or undo); also offered to child/teen viewers whom the server refuses."
+  },
+  {
+   "id": "CONTROL-C281AA79D7F8",
+   "status": "defect",
+   "it": "CONTROL-C281AA79D7F8 Start adds that suggested skill to the selected child's ladder, and the refreshed page shows it in progress",
+   "note": "Start (now line 180) driven for success (startMilestoneAction(kid.id, title), pending, toast, refresh, screen shows rung in progress and drops the suggestion) and refusal. Defect: offered to child/teen viewers whom the server always refuses. Every suggestion's button is named only 'Start'."
+  },
+  {
+   "id": "CONTROL-DEA100F1E1DC",
+   "status": "covered",
+   "it": "CONTROL-DEA100F1E1DC Show all unfolds every suggestion and Show fewer folds back to six",
+   "note": "Toggle (now line 195): 6 -> 32 Start buttons and label 'Show all 32' -> 'Show fewer', and back."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "The ladder's write controls (Start, Achieved!, Skip) are shown to a child or teen viewer, and every tap ends in an error toast.",
+   "evidence": "components/modules/independence-module.tsx renders all three buttons unconditionally; app/(app)/dashboard/independence/actions.ts refuses every one with t('actions.onlyAParentCanMoveTheLadder') when !isManager(ctx.active.role); children and teens reach the page from the Behavior module's Independence link (components/modules/behavior-module.tsx:200), which is visible to them."
+  },
+  {
+   "summary": "Skip acts on one tap with no confirmation, and a skipped rung is gone from the page for good (not listed, never suggested again, no undo).",
+   "evidence": "independence-module.tsx line 148: onClick runs skipMilestoneAction(r.id) directly; trackedTitles includes skipped rows so suggestMilestones never offers it again, and no section renders status 'skipped'."
+  },
+  {
+   "summary": "Hard-coded English: 'Achieved!', 'Start', the success toasts, 'Something went wrong', '(age N)' and 'N of M'.",
+   "evidence": "independence-module.tsx lines 58, 120, 142, 145, 148, 164, 181, 184."
+  },
+  {
+   "summary": "Minor a11y: every in-progress row's button is named 'Achieved!' and every suggestion's button 'Start', with no skill in the accessible name; the selected kid chip has no aria-pressed.",
+   "evidence": "independence-module.tsx lines 92-96, 141-146, 180-185."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Start, Achieved! and Skip are now shown only to a parent or adult; a child or teen reading the ladder no longer gets buttons the server always refuses.",
+   "commit": "182686954"
+  },
+  {
+   "summary": "Skip now asks first (useConfirm, translated in all 7 catalogues) because a skipped rung leaves the page for good.",
+   "commit": "182686954"
+  }
+ ]
+}

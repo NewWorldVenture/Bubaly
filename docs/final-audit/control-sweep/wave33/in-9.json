@@ -1,0 +1,10 @@
+{
+ "file": "app/(app)/admin/marketing/marketing-subnav.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-85E9C52919B2",
+   "desc": "Link at line 106",
+   "then": "              const active = isActive(pathname, href);\n              return (\n                <Link\n                  key={href}\n                  href={href}\n                  aria-current={active ? 'page' : undefined}"
+  }
+ ]
+}

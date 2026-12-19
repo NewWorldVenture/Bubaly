@@ -1,0 +1,115 @@
+{
+ "file": "components/modules/renewals-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-EC168645E267",
+   "desc": "Button at line 147",
+   "then": "        title={t('renewals.renewalsExpirations')}\n        description={t('renewalsModule.trackIdsLicensesRegistrationsWarranties')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"renewals\" iconOnly />{canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('renewals.addRenewal')}</Button>}</div>}\n      />\n\n      {/* Stats */}"
+  },
+  {
+   "id": "CONTROL-A5880E9CF00C",
+   "desc": "label at line 167",
+   "then": "\n      <div className=\"flex items-center justify-end mb-4\">\n        <label className=\"flex items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('renewals.showRenewedClosed')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-EBE9F885309E",
+   "desc": "input at line 168",
+   "then": "      <div className=\"flex items-center justify-end mb-4\">\n        <label className=\"flex items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('renewals.showRenewedClosed')}\n        </label>\n      </div>"
+  },
+  {
+   "id": "CONTROL-89269F27BB9A",
+   "desc": "Button at line 176",
+   "then": "        <EmptyState icon={ShieldCheck} title={t('renewals.nothingTrackedYet')}\n          description={canEdit ? 'Add the documents, licenses, and warranties you want to be reminded about before they expire.' : 'No renewals have been added yet.'}\n          action={canEdit && <Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('renewals.addRenewal')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {buckets.map((bucket) => {"
+  },
+  {
+   "id": "CONTROL-624212AFB84B",
+   "desc": "a at line 206",
+   "then": "                              {r.member_id && <span className=\"inline-flex items-center gap-1\"><Avatar name={memberName(r.member_id) ?? '?'} size={14} />{memberName(r.member_id)}</span>}\n                              {r.cost != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{r.cost}</span>}\n                              {r.url && <a href={r.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('renewals.renew')}</a>}\n                            </div>\n                            {r.notes && <p className=\"mt-1.5 text-sm text-fg/80\">{r.notes}</p>}\n                          </div>"
+  },
+  {
+   "id": "CONTROL-E050D118FE4F",
+   "desc": "ExternalLink at line 206",
+   "then": "                              {r.member_id && <span className=\"inline-flex items-center gap-1\"><Avatar name={memberName(r.member_id) ?? '?'} size={14} />{memberName(r.member_id)}</span>}\n                              {r.cost != null && <span className=\"inline-flex items-center gap-0.5\"><DollarSign className=\"h-3.5 w-3.5\" />{r.cost}</span>}\n                              {r.url && <a href={r.url} target=\"_blank\" rel=\"noopener noreferrer\" className=\"inline-flex items-center gap-1 text-brand-text hover:underline\"><ExternalLink className=\"h-3.5 w-3.5\" />{t('renewals.renew')}</a>}\n                            </div>\n                            {r.notes && <p className=\"mt-1.5 text-sm text-fg/80\">{r.notes}</p>}\n                          </div>"
+  },
+  {
+   "id": "CONTROL-4F6373E2CAF2",
+   "desc": "button at line 213",
+   "then": "                            <div className=\"flex items-center gap-1 flex-shrink-0\">\n                              {r.status === 'active' && (\n                                <button onClick={() => markRenewed(r)} aria-label={t('renewals.markRenewed')} title={t('renewals.renewForAnotherYear')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><RotateCw className=\"h-4 w-4\" /></button>\n                              )}\n                              <button onClick={() => openEdit(r)} aria-label={t('renewals.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(r)} aria-label={t('renewals.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>"
+  },
+  {
+   "id": "CONTROL-A14B4F3C2CAC",
+   "desc": "button at line 215",
+   "then": "                                <button onClick={() => markRenewed(r)} aria-label={t('renewals.markRenewed')} title={t('renewals.renewForAnotherYear')} className=\"p-1.5 rounded-lg text-muted hover:text-emerald-400 hover:bg-elevated\"><RotateCw className=\"h-4 w-4\" /></button>\n                              )}\n                              <button onClick={() => openEdit(r)} aria-label={t('renewals.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(r)} aria-label={t('renewals.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                            </div>\n                          )}"
+  },
+  {
+   "id": "CONTROL-D644959289C0",
+   "desc": "button at line 216",
+   "then": "                              )}\n                              <button onClick={() => openEdit(r)} aria-label={t('renewals.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                              <button onClick={() => remove(r)} aria-label={t('renewals.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                            </div>\n                          )}\n                        </div>"
+  },
+  {
+   "id": "CONTROL-CF5D448E9607",
+   "desc": "Modal at line 231",
+   "then": "\n      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit renewal' : 'Add renewal'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('renewals.whatExpires')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('renewals.eGPassportMom')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-D5DA17AC1B82",
+   "desc": "form at line 232",
+   "then": "      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit renewal' : 'Add renewal'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('renewals.whatExpires')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('renewals.eGPassportMom')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-FA89879F62C2",
+   "desc": "Input at line 234",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('renewals.whatExpires')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('renewals.eGPassportMom')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('renewals.category')}>"
+  },
+  {
+   "id": "CONTROL-1CD92FE0BD45",
+   "desc": "Select at line 239",
+   "then": "            <Field label={t('renewals.category')}>\n              {(id) => (\n                <Select id={id} value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>\n                  {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-0302850372E0",
+   "desc": "Select at line 246",
+   "then": "            <Field label=\"For\">\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n                  <option value=\"\">{t('renewals.wholeFamily')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-EBE5753A7844",
+   "desc": "Input at line 255",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('renewals.expiresOn')} required>\n              {(id) => <Input id={id} type=\"date\" value={form.expires_at} onChange={(e) => setForm((f) => ({ ...f, expires_at: e.target.value }))} />}\n            </Field>\n            <Field label={t('renewals.remindMeDaysBefore')}>\n              {(id) => <Input id={id} type=\"number\" min={0} value={form.reminder_days} onChange={(e) => setForm((f) => ({ ...f, reminder_days: Number(e.target.value) }))} />}"
+  },
+  {
+   "id": "CONTROL-9A8894498FF5",
+   "desc": "Input at line 258",
+   "then": "            </Field>\n            <Field label={t('renewals.remindMeDaysBefore')}>\n              {(id) => <Input id={id} type=\"number\" min={0} value={form.reminder_days} onChange={(e) => setForm((f) => ({ ...f, reminder_days: Number(e.target.value) }))} />}\n            </Field>\n          </div>\n          <div className=\"grid grid-cols-2 gap-3\">"
+  },
+  {
+   "id": "CONTROL-CF102988DDE7",
+   "desc": "Input at line 263",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('renewals.renewalCost')}>\n              {(id) => <Input id={id} type=\"number\" inputMode=\"decimal\" min={0} step=\"0.01\" value={form.cost} onChange={(e) => setForm((f) => ({ ...f, cost: e.target.value }))} placeholder=\"0.00\" />}\n            </Field>\n            <Field label={t('renewals.status')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-8D11916523E2",
+   "desc": "Select at line 267",
+   "then": "            <Field label={t('renewals.status')}>\n              {(id) => (\n                <Select id={id} value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as RenewalStatus }))}>\n                  {(Object.keys(RENEWAL_STATUS_LABELS) as RenewalStatus[]).map((s) => <option key={s} value={s}>{RENEWAL_STATUS_LABELS[s]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-3A4B2725045B",
+   "desc": "Input at line 274",
+   "then": "          </div>\n          <Field label={t('renewals.renewalLink')}>\n            {(id) => <Input id={id} type=\"url\" value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder=\"https://\u2026\" />}\n          </Field>\n          <Field label={t('renewals.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('renewals.policyAccountWhereTheDocumentLives')} />}"
+  },
+  {
+   "id": "CONTROL-AAF6682B1F8A",
+   "desc": "Textarea at line 277",
+   "then": "          </Field>\n          <Field label={t('renewals.notes')}>\n            {(id) => <Textarea id={id} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} placeholder={t('renewals.policyAccountWhereTheDocumentLives')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('renewals.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-14680E4D1959",
+   "desc": "Button at line 280",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('renewals.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add renewal'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-C2AE1D14A015",
+   "desc": "Button at line 281",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('renewals.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add renewal'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

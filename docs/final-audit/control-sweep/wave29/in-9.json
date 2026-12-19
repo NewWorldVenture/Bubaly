@@ -1,0 +1,10 @@
+{
+ "file": "components/social/account-row.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-2EB230417231",
+   "desc": "button at line 33",
+   "then": "      </div>\n      <Badge tone={STATUS_TONE[status] ?? 'neutral'}>{status.replace(/_/g, ' ')}</Badge>\n      <button\n        type=\"button\"\n        disabled={pending}\n        onClick={() => start(async () => { await disconnectAccountAction(id); })}"
+  }
+ ]
+}

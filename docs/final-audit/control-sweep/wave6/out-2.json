@@ -1,0 +1,198 @@
+{
+ "file": "app/(app)/admin/marketing/loyalty/reward-editor.tsx",
+ "test": "tests/the-loyalty-reward-editor-adds-edits-and-deletes-catalogue-rewards.test.ts",
+ "tests_passed": 22,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-C750A67BFD48",
+   "status": "defect",
+   "it": "the reward form saves a new reward through saveRewardAction, closes, and the list shows it",
+   "note": "Save path covered (real saveRewardAction, row + screen asserted). Defect: a name of only spaces passed `required`, the action saved nothing, and the form closed as if saved. Fixed in the second commit."
+  },
+  {
+   "id": "CONTROL-0F5CC3C2979B",
+   "status": "covered",
+   "it": "the edit form carries the reward's id in a hidden field, so saving changes that reward and adds none",
+   "note": "hidden id field located, value asserted, update lands on that row only"
+  },
+  {
+   "id": "CONTROL-BB3D313A3228",
+   "status": "covered",
+   "it": "the Reward name field is required and its text becomes the reward's name",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-ADFDC465A57D",
+   "status": "covered",
+   "it": "the Reward name field is required and its text becomes the reward's name",
+   "note": "typed value saved trimmed and shown on the row"
+  },
+  {
+   "id": "CONTROL-4DA49EC5F82B",
+   "status": "covered",
+   "it": "the Description field is saved and shown under the reward's name",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-1AD14521CA23",
+   "status": "covered",
+   "it": "the Description field is saved and shown under the reward's name",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-1704E59F0C01",
+   "status": "covered",
+   "it": "the Cost (points) field is a required whole number from zero up, saved and shown on the row's badge",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-1CC4BD2E1998",
+   "status": "covered",
+   "it": "the Cost (points) field is a required whole number from zero up, saved and shown on the row's badge",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DCD49B1607D1",
+   "status": "covered",
+   "it": "the Kind select offers every reward kind and saves the one picked, which the row names",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-B3C658CD7D42",
+   "status": "covered",
+   "it": "the Kind select offers every reward kind and saves the one picked, which the row names",
+   "note": "options asserted, non-default kind saved and named on the row"
+  },
+  {
+   "id": "CONTROL-5C63DE0CB44D",
+   "status": "covered",
+   "it": "the Value (cents) field is optional, saved as a number, and shown again when the reward is edited",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-AA84EC4BFF8F",
+   "status": "covered",
+   "it": "the Value (cents) field is optional, saved as a number, and shown again when the reward is edited",
+   "note": "not shown on the row; read back from the edit form"
+  },
+  {
+   "id": "CONTROL-8FA1AFEA8590",
+   "status": "covered",
+   "it": "the Stock field saves a count the row shows, and left blank means unlimited",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-80F13C78B618",
+   "status": "covered",
+   "it": "the Stock field saves a count the row shows, and left blank means unlimited",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-381E9A8FE667",
+   "status": "covered",
+   "it": "the Image URL field is optional, saved, and shown again when the reward is edited",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-AE6B3F01071C",
+   "status": "covered",
+   "it": "the Image URL field is optional, saved, and shown again when the reward is edited",
+   "note": "not shown on the row; read back from the edit form"
+  },
+  {
+   "id": "CONTROL-4C1B7545323A",
+   "status": "covered",
+   "it": "the Sort order field is saved and places the reward in the list",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-F691DEA85EB9",
+   "status": "covered",
+   "it": "the Sort order field is saved and places the reward in the list",
+   "note": "saved value lands between two seeded rewards"
+  },
+  {
+   "id": "CONTROL-9D12A993E16A",
+   "status": "covered",
+   "it": "the Active checkbox starts ticked, and unticking it saves the reward as inactive with an Inactive badge",
+   "note": "label located by its caption; its single control is asserted by name"
+  },
+  {
+   "id": "CONTROL-8CCADF6845A0",
+   "status": "covered",
+   "it": "the Active checkbox starts ticked, and unticking it saves the reward as inactive with an Inactive badge",
+   "note": "unticked and ticked both driven"
+  },
+  {
+   "id": "CONTROL-C778CBB78281",
+   "status": "covered",
+   "it": "the Save reward button is the form's submit, and is disabled with a spinner while the save is in flight",
+   "note": "bare <button> (no type) is the form's only submit; pending state and a refused save are also driven ('a save the database refuses is thrown to the error page with its reason, and the form stays open')"
+  },
+  {
+   "id": "CONTROL-3818138E6A01",
+   "status": "covered",
+   "it": "the Cancel button closes the new-reward form without saving anything",
+   "note": "also 'the Cancel button on an edit returns to the row with the reward unchanged'"
+  },
+  {
+   "id": "CONTROL-A46C0617A20E",
+   "status": "covered",
+   "it": "the Edit button swaps that row, and only that row, for a form filled with the reward's values",
+   "note": "RewardForm mounted by RewardRow, prefilled with every value"
+  },
+  {
+   "id": "CONTROL-0087DBB9B034",
+   "status": "covered",
+   "it": "the Edit button swaps that row, and only that row, for a form filled with the reward's values",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-2B24F39AECB7",
+   "status": "defect",
+   "it": "the Delete button is named Delete, removes that reward from the catalogue, and the list drops it",
+   "note": "Delete, pending and refused-delete paths are driven, but the button deleted on one tap with no confirmation. Fixed in the second commit (useConfirm)."
+  },
+  {
+   "id": "CONTROL-061C8850369D",
+   "status": "covered",
+   "it": "the Add reward button opens a blank reward form in its place",
+   "note": "RewardForm mounted by AddReward, blank defaults asserted"
+  },
+  {
+   "id": "CONTROL-04F9E34F9754",
+   "status": "covered",
+   "it": "the Add reward button opens a blank reward form in its place",
+   "note": ""
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a reward acts on one tap with no confirmation.",
+   "evidence": "reward-editor.tsx RewardRow: onClick={() => start(async () => { await deleteRewardAction(reward.id); })} with no question asked; the trash icon sits next to Edit."
+  },
+  {
+   "summary": "A reward name of only spaces closes the form as if it saved, but nothing is saved.",
+   "evidence": "The name input's `required` accepts '   '; saveRewardAction trims and returns without writing when the name is blank; RewardForm then calls onDone() and the form closes with no message."
+  },
+  {
+   "summary": "Hard-coded English on the row and in the kind select (not fixed).",
+   "evidence": "RewardRow renders literal 'pts', 'in stock' and 'unlimited', and the kind names come from REWARD_KIND_LABELS (English only) in both the row and the <select> options; the stock count is not run through fmtNumber."
+  },
+  {
+   "summary": "Every row's delete button has the same accessible name, 'Delete' (minor a11y, not fixed).",
+   "evidence": "aria-label={t('a11y.delete')} with no reward name."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a reward now asks first through useConfirm (confirm.deleteNamed with the reward's name, confirm.cannotBeUndone); a declined question deletes nothing.",
+   "commit": "4d3547816"
+  },
+  {
+   "summary": "A reward name of only spaces no longer closes the form as if saved: the form stays open and shows actions.nameIsRequired.",
+   "commit": "4d3547816"
+  }
+ ]
+}

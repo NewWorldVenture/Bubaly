@@ -1,0 +1,10 @@
+{
+ "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-D067BF4BCE2C",
+   "desc": "button at line 24",
+   "then": "          const selected = t.id === current?.id;\n          return (\n            <button\n              key={t.id}\n              type=\"button\"\n              role=\"tab\""
+  }
+ ]
+}

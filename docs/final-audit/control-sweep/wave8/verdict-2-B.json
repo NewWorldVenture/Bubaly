@@ -1,0 +1,150 @@
+{
+ "CONTROL-EEDD6A475D13": {
+  "verdict": "sound"
+ },
+ "CONTROL-6E8DC2BC303D": {
+  "verdict": "sound"
+ },
+ "CONTROL-1083F8EADA11": {
+  "verdict": "sound",
+  "reason": "Sound as a display check; the card's onWrite is exercised only by the CONTROL-8E6C3B750F29 it."
+ },
+ "CONTROL-5238359AA215": {
+  "verdict": "sound"
+ },
+ "CONTROL-75D0039250A7": {
+  "verdict": "sound"
+ },
+ "CONTROL-FFE949726AEE": {
+  "verdict": "sound"
+ },
+ "CONTROL-76AF64B4F4D1": {
+  "verdict": "sound"
+ },
+ "CONTROL-8E6C3B750F29": {
+  "verdict": "sound"
+ },
+ "CONTROL-6348D20FC4BA": {
+  "verdict": "sound"
+ },
+ "CONTROL-8BCE1EC0CE88": {
+  "verdict": "sound"
+ },
+ "CONTROL-E13F1A719B97": {
+  "verdict": "sound"
+ },
+ "CONTROL-024C7EDE6977": {
+  "verdict": "sound"
+ },
+ "CONTROL-E620BD5B4B1D": {
+  "verdict": "sound"
+ },
+ "CONTROL-2C67E90059E1": {
+  "verdict": "sound"
+ },
+ "CONTROL-06712DB42177": {
+  "verdict": "sound"
+ },
+ "CONTROL-483327DBD9DB": {
+  "verdict": "sound"
+ },
+ "CONTROL-A06E8A8E18F2": {
+  "verdict": "sound"
+ },
+ "CONTROL-0DDE2C70CBF1": {
+  "verdict": "sound"
+ },
+ "CONTROL-B9F21BEDE828": {
+  "verdict": "sound"
+ },
+ "CONTROL-8D8187D70068": {
+  "verdict": "sound"
+ },
+ "CONTROL-297487CE2EB3": {
+  "verdict": "sound"
+ },
+ "CONTROL-4DF5B9FDABC7": {
+  "verdict": "sound"
+ },
+ "CONTROL-8BC2A7AAA16A": {
+  "verdict": "sound"
+ },
+ "CONTROL-CC0672346CF4": {
+  "verdict": "sound"
+ },
+ "CONTROL-A08547C85842": {
+  "verdict": "sound"
+ },
+ "CONTROL-519EEB14B54B": {
+  "verdict": "sound"
+ },
+ "CONTROL-77F662B8CC02": {
+  "verdict": "sound"
+ },
+ "CONTROL-96D74AAC0CC9": {
+  "verdict": "sound"
+ },
+ "CONTROL-B873CE115697": {
+  "verdict": "sound"
+ },
+ "CONTROL-856CE0279577": {
+  "verdict": "sound"
+ },
+ "CONTROL-0AC454B6C36F": {
+  "verdict": "sound"
+ },
+ "CONTROL-89B10668537F": {
+  "verdict": "sound"
+ },
+ "CONTROL-7B063518B5B5": {
+  "verdict": "sound"
+ },
+ "CONTROL-71DD0BD86B8D": {
+  "verdict": "sound"
+ },
+ "CONTROL-F0F0B870B656": {
+  "verdict": "sound",
+  "reason": "Sound: ErrorState is a test-local stub with a literal 'Try again' button, but the component's own onRetry={refresh} is what the click runs and the healed list is asserted."
+ },
+ "CONTROL-B309BF7F6244": {
+  "verdict": "sound"
+ },
+ "CONTROL-9BDFD9D90F4C": {
+  "verdict": "sound"
+ },
+ "CONTROL-CE966423DE47": {
+  "verdict": "sound"
+ },
+ "CONTROL-748C7B9C2999": {
+  "verdict": "sound"
+ },
+ "CONTROL-9CE6607F6C2E": {
+  "verdict": "sound"
+ },
+ "CONTROL-C49F1E85CCE2": {
+  "verdict": "sound",
+  "reason": "Sound for the component's onClose; Escape/scrim/X belong to the stubbed Modal and are not themselves driven."
+ },
+ "CONTROL-E12155D54FEC": {
+  "verdict": "sound",
+  "reason": "Sound for the submit itself; note the title's 'shows it first' is only asserted with toContain, so the order is not checked in this it."
+ },
+ "CONTROL-9675AA4F02D2": {
+  "verdict": "sound"
+ },
+ "CONTROL-A17605EBE270": {
+  "verdict": "sound"
+ },
+ "CONTROL-32BA23AC0709": {
+  "verdict": "sound"
+ },
+ "CONTROL-0B9B5E927391": {
+  "verdict": "sound"
+ },
+ "CONTROL-5BB4BB6C3503": {
+  "verdict": "sound"
+ },
+ "CONTROL-6B7C78E27BB1": {
+  "verdict": "sound"
+ }
+}

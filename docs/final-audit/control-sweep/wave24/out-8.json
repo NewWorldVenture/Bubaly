@@ -1,0 +1,54 @@
+{
+  "file": "components/ai/why-this.tsx",
+  "test": "tests/the-why-this-disclosure-explains-an-ai-suggestion-and-asks-if-it-helped.test.ts",
+  "tests_passed": 5,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-EF093A1543AB",
+      "status": "covered",
+      "it": "CONTROL-EF093A1543AB the Why this? toggle is named, opens the reason, factors and tip, and closes again",
+      "note": "Now at line 53. Clicks it open and closed, asserting aria-expanded and the reason/factors/tip on screen. The compact variant (icon only) has no accessible name, recorded as a defect; no caller passes compact today."
+    },
+    {
+      "id": "CONTROL-BFAE88377F89",
+      "status": "defect",
+      "it": "CONTROL-BFAE88377F89 the Helpful answer records a helpful signal for this suggestion and thanks the member",
+      "note": "Now at line 95. Happy path covered (action args, thanks on screen, answers gone). Defect: when the action refuses, the thanks silently reverts and res.error is never shown; when the action throws (network), the rejection is unhandled and the optimistic thanks stays although nothing was saved. Visible label is hard-coded English 'Yes' (aria-label is translated)."
+    },
+    {
+      "id": "CONTROL-7957C3BDFB30",
+      "status": "defect",
+      "it": "CONTROL-7957C3BDFB30 the Not helpful answer records a not_helpful signal for this suggestion and thanks the member",
+      "note": "Now at line 102. Same lost-error defect as Helpful (shared send()). Visible label is hard-coded English 'No'."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A refused Helpful / Not helpful answer loses its error: the thanks flashes and then the buttons return with no message.",
+      "evidence": "components/ai/why-this.tsx send(): `if (!res.ok) setVoted(null);` discards res.error; nothing renders an error."
+    },
+    {
+      "summary": "A thrown recordAiFeedbackAction (network failure) leaves 'Thanks — Bubaly will use that.' on screen although nothing was saved, and the rejection escapes the transition unhandled.",
+      "evidence": "components/ai/why-this.tsx send(): setVoted(signal) optimistically, then `await recordAiFeedbackAction(...)` with no try/catch inside startTransition."
+    },
+    {
+      "summary": "Compact trigger has no accessible name (icon-only button without aria-label).",
+      "evidence": "components/ai/why-this.tsx line 60: the 'Why this?' span is dropped when compact, and the button has no aria-label. No current caller passes compact."
+    },
+    {
+      "summary": "Visible answer labels 'Yes' / 'No' are hard-coded English.",
+      "evidence": "components/ai/why-this.tsx lines 100 and 107."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A refused Helpful / Not helpful answer now shows the server's reason in a role=alert message.",
+      "commit": "9d9e10e57"
+    },
+    {
+      "summary": "An answer whose request throws no longer leaves the optimistic thanks on screen: it reverts and shows a translated 'could not save' alert.",
+      "commit": "9d9e10e57"
+    }
+  ]
+}

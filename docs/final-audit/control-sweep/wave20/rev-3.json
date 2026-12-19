@@ -1,0 +1,75 @@
+[
+ {
+  "component": "components/marketing/legal.tsx",
+  "test": "tests/the-legal-page-lays-out-a-policy-with-jump-links-to-each-section-and-a-way-to-ask-about-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CEB01E3ABEA7",
+    "it": "CONTROL-CEB01E3ABEA7 the On this page summary is the toggle of a collapsed phone menu, named in the reader language",
+    "note": "Native <details>/<summary> with no handler (line 72); toggling is browser-native, so the test asserts the summary is the details' first child (its toggle), details starts collapsed, lg:hidden, named 'On this page' / German in de-DE, chevron aria-hidden, coarse touch target, and absent for a one-section document."
+   },
+   {
+    "id": "CONTROL-2AEB8B9EE5A0",
+    "it": "CONTROL-2AEB8B9EE5A0 each phone menu link jumps to its own section, in document order, named by that section heading",
+    "note": "Line 77. Each link located by its translated heading; href #id matches the rendered <section id> whose h2 is that heading."
+   },
+   {
+    "id": "CONTROL-7D74515F888B",
+    "it": "CONTROL-7D74515F888B each desktop sidebar link jumps to its own section, named by that section heading",
+    "note": "Line 96. Rendered in fr-FR; distinct links lead to distinct sections."
+   },
+   {
+    "id": "CONTROL-3668C5A799EC",
+    "it": "CONTROL-3668C5A799EC the support email link opens a mail to support, inside the translated question line",
+    "note": "Line 133. mailto:support@bubaly.com, placed inside the interpolated question line."
+   },
+   {
+    "id": "CONTROL-A96A6A5D4A6D",
+    "it": "CONTROL-A96A6A5D4A6D the contact page link goes to /contact and is named in the reader language",
+    "note": "Line 136. Checked in all 7 real catalogues: link named by legal.contactPage, href /contact, no raw placeholder left; /contact page exists."
+   }
+  ]
+ },
+ {
+  "component": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx",
+  "test": "tests/the-survey-controls-activate-close-or-redraft-a-survey-copy-its-share-link-and-delete-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-9C4F0B3D2C16",
+    "it": "CONTROL-9C4F0B3D2C16 the Activate button opens a draft or closed survey to responses",
+    "note": "Shown for draft and closed; click calls setSurveyStatusAction(id,'active'); separate its cover the pending spinner/disabled state and that a refusal propagates to the error boundary."
+   },
+   {
+    "id": "CONTROL-A82CBEC8FD3E",
+    "it": "CONTROL-A82CBEC8FD3E the Close button stops an active survey taking responses",
+    "note": "Only for active; calls setSurveyStatusAction(id,'closed'); disabled while pending."
+   },
+   {
+    "id": "CONTROL-9A4A7BD1B2D0",
+    "it": "CONTROL-9A4A7BD1B2D0 the Back to draft button returns an active or closed survey to draft",
+    "note": "Absent on draft; calls setSurveyStatusAction(id,'draft') from active and closed; disabled while pending."
+   },
+   {
+    "id": "CONTROL-90179AA3E3E3",
+    "it": "CONTROL-90179AA3E3E3 the Delete button asks first and deletes the survey only when the admin agrees",
+    "note": "Asks with the translated confirm text; cancel deletes nothing; agree calls deleteSurveyAction(id); disabled while pending."
+   }
+  ]
+ },
+ {
+  "component": "components/marketing/profile-nudge.tsx",
+  "test": "tests/the-profile-nudge-asks-one-profile-question-at-a-time-and-saves-or-skips-each-answer.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5F7FAE2F4DD8",
+    "it": "CONTROL-5F7FAE2F4DD8 the Dismiss for now button hides the card without saving or skipping anything",
+    "note": "Located by its aria-label (translated 'Dismiss for now'); click hides the card and calls no write action. The X icon is decorative."
+   },
+   {
+    "id": "CONTROL-2D6C4CA5D871",
+    "it": "CONTROL-2D6C4CA5D871 the question shows the next question that is neither answered nor skipped, with its help and its options",
+    "note": "Real Question subcomponent: fixture with role skipped and priority answered shows the household question and its five options, no Save for single choice, 20% progress; kids question shows its help text and 60%. Related defect: a failed initial state read renders the first question as if nothing were answered or skipped."
+   }
+  ]
+ }
+]

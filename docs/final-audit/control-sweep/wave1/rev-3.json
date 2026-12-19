@@ -1,0 +1,614 @@
+[
+ {
+  "component": "components/modules/medical-records-module.tsx",
+  "test": "tests/the-medical-records-page-keeps-a-familys-doctors-insurance-and-health-profiles.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-5F182E9C70AB",
+    "it": "CONTROL-5F182E9C70AB the At the Doctor button opens the check-in picker listing yourself and each member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-55C7D946F9D2",
+    "it": "CONTROL-55C7D946F9D2 the header Add Doctor button opens a blank Add Doctor form",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-BB1F169F00D5",
+    "it": "CONTROL-BB1F169F00D5 the section's + Add insurance link opens a blank Add insurance form",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-4E5750AD95B8",
+    "it": "CONTROL-4E5750AD95B8 the empty state's Add insurance button opens the same blank form",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-D5B4CAC57DEA",
+    "it": "CONTROL-D5B4CAC57DEA a card's Edit pencil opens Edit insurance filled from that policy",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-3A39B99760CB",
+    "it": "CONTROL-3A39B99760CB a card's Delete asks first, deletes on yes, keeps on no, and reports a failed delete",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-8B36C61BBEB0",
+    "it": "CONTROL-8B36C61BBEB0 the section's Add Doctor link opens a blank Add Doctor form",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-E71E037A381C",
+    "it": "CONTROL-E71E037A381C the empty state's Add Doctor button opens the form",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-393DBF32FB48",
+    "it": "CONTROL-393DBF32FB48 CONTROL-9D8C788706B5 a group's Info File opens that group's provider sheet, and its Close shuts it",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-56B44B5422B1",
+    "it": "CONTROL-56B44B5422B1 a doctor's phone number is a tel: link that dials it",
+    "note": "Anchor; asserted href tel:<phone> and its accessible name is the number."
+   },
+   {
+    "id": "CONTROL-626A19ECCE39",
+    "it": "CONTROL-626A19ECCE39 a doctor's Edit pencil opens Edit Doctor filled from that doctor, and Save Changes updates it",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-2A3A6CE85432",
+    "it": "CONTROL-2A3A6CE85432 a doctor's Delete asks first, deletes on yes, keeps on no, and reports a failed delete",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-CF87F7843175",
+    "it": "CONTROL-CF87F7843175 a member's Edit pencil opens the health profile form for that member, filled from their profile",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-BD6857A7E44E",
+    "it": "CONTROL-BD6857A7E44E the doctor dialog is titled Add Doctor and closes from its own close without saving",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-305499454DC4",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F1D6D1E1F034",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-923CBB319F56",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-425FBEAA3ABC",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-2CDC9BBFFF57",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-135561781119",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-5ADE96A62E99",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-CCBDF54C2151",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-1D31DCAFDC3A",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-81EE8D63BD5E",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Wrapping label of the primary-provider checkbox; label text names the checkbox."
+   },
+   {
+    "id": "CONTROL-F067E7D98ED0",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F92D54D6405E",
+    "it": "CONTROL-305499454DC4 CONTROL-F1D6D1E1F034 CONTROL-923CBB319F56 CONTROL-425FBEAA3ABC CONTROL-2CDC9BBFFF57 CONTROL-135561781119 CONTROL-5ADE96A62E99 CONTROL-CCBDF54C2151 CONTROL-1D31DCAFDC3A CONTROL-81EE8D63BD5E CONTROL-F067E7D98ED0 CONTROL-F92D54D6405E every doctor field typed in is what Add Doctor saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-8DA7DF35B5C7",
+    "it": "CONTROL-8DA7DF35B5C7 the insurance dialog is titled for add or edit and closes from its own close without saving",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-FE0635D9C270",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-09DE0B84EB94",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-CB7028B7A365",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F22B4D3BFBEF",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-D1D1365EAE74",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-0793428E46ED",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-5AE6D3AE3240",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F6BD84A3D658",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-5F5047B6B677",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F61EFF03912E",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-712AD949D668",
+    "it": "CONTROL-712AD949D668 CONTROL-8012781C5831 the Take photo / Upload control uploads the picked card photo, shows Uploading while it goes, and reports a refused file",
+    "note": "Card photo picker label; shows Uploading... while pending."
+   },
+   {
+    "id": "CONTROL-8012781C5831",
+    "it": "CONTROL-712AD949D668 CONTROL-8012781C5831 the Take photo / Upload control uploads the picked card photo, shows Uploading while it goes, and reports a refused file",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-5B73DE71B524",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Wrapping label of the primary-plan checkbox."
+   },
+   {
+    "id": "CONTROL-7DDF3A6CF503",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F62433AEA1E4",
+    "it": "CONTROL-FE0635D9C270 CONTROL-09DE0B84EB94 CONTROL-CB7028B7A365 CONTROL-F22B4D3BFBEF CONTROL-D1D1365EAE74 CONTROL-0793428E46ED CONTROL-5AE6D3AE3240 CONTROL-F6BD84A3D658 CONTROL-5F5047B6B677 CONTROL-F61EFF03912E CONTROL-5B73DE71B524 CONTROL-7DDF3A6CF503 CONTROL-F62433AEA1E4 every insurance field typed in is what Add Insurance saves",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F2DFF0BEAF67",
+    "it": "CONTROL-F2DFF0BEAF67 the health profile dialog closes from its own close without saving",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-02F605DD90FA",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-1F4905B7D9DB",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-7E2B02BACC9A",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-15192B170454",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-5F20BB7AA8FF",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-3E076D2FE74F",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-BE573F83A6CB",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Dental notes textarea, exercised with kind=dental."
+   },
+   {
+    "id": "CONTROL-293D7B49E566",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-DFA2C96922E5",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-F2EE818130BE",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-09CC791D2CA4",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-DD150F902435",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-0DA96258852A",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-B72E1EC9A0E2",
+    "it": "CONTROL-02F605DD90FA CONTROL-1F4905B7D9DB CONTROL-7E2B02BACC9A CONTROL-15192B170454 CONTROL-5F20BB7AA8FF CONTROL-3E076D2FE74F CONTROL-BE573F83A6CB CONTROL-293D7B49E566 CONTROL-DFA2C96922E5 CONTROL-F2EE818130BE CONTROL-09CC791D2CA4 CONTROL-DD150F902435 CONTROL-0DA96258852A CONTROL-B72E1EC9A0E2 every health profile field typed in is what Save Profile saves for that member",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-692D6C648744",
+    "it": "CONTROL-692D6C648744 the check-in picker dialog closes from its own close without opening a sheet",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-C5593D4DB6DB",
+    "it": "CONTROL-C5593D4DB6DB CONTROL-42854FDAA630 picking yourself opens your check-in sheet, with the family policy, and its Close shuts it",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-9D084022CB3D",
+    "it": "CONTROL-9D084022CB3D picking another member opens their check-in sheet with their own policy, providers and medications",
+    "note": "Mapped to current source by its `then` line."
+   },
+   {
+    "id": "CONTROL-9D8C788706B5",
+    "it": "CONTROL-393DBF32FB48 CONTROL-9D8C788706B5 a group's Info File opens that group's provider sheet, and its Close shuts it",
+    "note": "Real ProviderInfoSheet rendered; its Close button (onClose) asserted to remove the sheet."
+   },
+   {
+    "id": "CONTROL-42854FDAA630",
+    "it": "CONTROL-C5593D4DB6DB CONTROL-42854FDAA630 picking yourself opens your check-in sheet, with the family policy, and its Close shuts it",
+    "note": "Real CheckInSheet rendered; content (member, policy fallback, profile) and Close asserted."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/language-module.tsx",
+  "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-1E672165F15E",
+    "it": "CONTROL-1E672165F15E the error state names the failure and its Try again re-reads goals, sessions and cards",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-C3D8A5C3F2B8",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-0D67AC3A50D9",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-D596D84DE29A",
+    "it": "CONTROL-D596D84DE29A with no goal the empty state offers Start a language, which opens the new-goal form",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-453707466767",
+    "it": "CONTROL-453707466767 a goal tab selects that learner's goal and its deck",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-CFA2B14DFE83",
+    "it": "CONTROL-CFA2B14DFE83 with cards due, today's Review button brings the review tab forward",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-0C14A48E8698",
+    "it": "CONTROL-0C14A48E8698 Edit goal opens the goal form filled in and saving updates that goal",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-789FF9A462D9",
+    "it": "CONTROL-789FF9A462D9 Archive goal archives it, and once the change arrives the same button reopens it",
+    "note": "aria-label now translated; success toast 'Goal archived'/'Goal reopened' still hard-coded English (see defect)."
+   },
+   {
+    "id": "CONTROL-95D2F59B8143",
+    "it": "CONTROL-95D2F59B8143 Delete goal asks first, and a confirmed delete removes the goal and its deck from the screen",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-6B96AFD66EB6",
+    "it": "CONTROL-6B96AFD66EB6 the Review, Cards and Practice log tabs switch what is shown and mark the selected tab",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-006EE12E3435",
+    "it": "CONTROL-006EE12E3435 the Cards tab's Starter deck adds only the starter words not already in the deck, then says it is all in",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-E7B6392DC63A",
+    "it": "CONTROL-E7B6392DC63A a grade schedules the card with SM-2 on the family's day and holds the buttons while it saves",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-D075DBB86226",
+    "it": "CONTROL-D075DBB86226 Show answer turns the card over to its translation and example",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-EC27137E2265",
+    "it": "CONTROL-EC27137E2265 log it as practice writes one vocabulary session for the sitting",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-734CFB85C7C6",
+    "it": "CONTROL-734CFB85C7C6 once the deck is clear, Log N reviews as practice logs the sitting",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-051C6D0D9AAD",
+    "it": "CONTROL-051C6D0D9AAD an empty deck offers the starter deck for the language and adds it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-256B95BA9640",
+    "it": "CONTROL-256B95BA9640 a goal with no cards offers Add a card, which opens the new-card form",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-4A7FBB8A4C95",
+    "it": "CONTROL-4A7FBB8A4C95 Suspend card suspends it, and once the change arrives Resume card resumes it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-C86CAEDBA7BB",
+    "it": "CONTROL-C86CAEDBA7BB Edit <term> opens that card filled in and saving updates it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-0EE9B4E8B00B",
+    "it": "CONTROL-0EE9B4E8B00B Delete <term> asks first, and a confirmed delete removes the card from the deck and the screen",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-4F5AD0EA4D6B",
+    "it": "CONTROL-4F5AD0EA4D6B a goal with nothing logged offers Log practice in the practice log, which opens the form",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-C57243CE75F3",
+    "it": "CONTROL-C57243CE75F3 Delete session asks first, and a confirmed delete removes it from the log",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-F9087F5CD784",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-BCBE70B26292",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-0E400BC06BE6",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-626403D5B502",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-B713511E2CA1",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "GoalForm form (line 429)."
+   },
+   {
+    "id": "CONTROL-DFBA66E62F15",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-9B6F26096E1C",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-8FA82C108197",
+    "it": "CONTROL-8FA82C108197 choosing Other asks for the language name and refuses a blank one",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-300F0E9CF145",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-7231248E822D",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-C3BF189EA188",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-D8B3BDB5765F",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-18473DC66E2B",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-A513B6913CA5",
+    "it": "CONTROL-A513B6913CA5 Cancel closes the goal form without writing",
+    "note": "GoalForm Cancel (current line 443)."
+   },
+   {
+    "id": "CONTROL-9E2397A5FA8D",
+    "it": "CONTROL-F9087F5CD784 CONTROL-626403D5B502 CONTROL-B713511E2CA1 CONTROL-DFBA66E62F15 CONTROL-9B6F26096E1C CONTROL-300F0E9CF145 CONTROL-7231248E822D CONTROL-C3BF189EA188 CONTROL-D8B3BDB5765F CONTROL-18473DC66E2B CONTROL-9E2397A5FA8D saving the new-goal form creates the goal with its starter deck and selects it",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-5691405DB985",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-88E5A7DF31CD",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "CardForm form (line 477)."
+   },
+   {
+    "id": "CONTROL-BB7F3A629449",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-CBECC9572493",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-6EB7B70F9BC6",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-5DB38030912C",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-82DBB701C9D0",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-67E75D6C9CDB",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-6219FF1091CC",
+    "it": "CONTROL-6219FF1091CC Cancel closes the card form without writing",
+    "note": "CardForm Cancel (current line 489)."
+   },
+   {
+    "id": "CONTROL-41B59EA69E84",
+    "it": "CONTROL-0D67AC3A50D9 CONTROL-BCBE70B26292 CONTROL-5691405DB985 CONTROL-88E5A7DF31CD CONTROL-BB7F3A629449 CONTROL-CBECC9572493 CONTROL-6EB7B70F9BC6 CONTROL-5DB38030912C CONTROL-82DBB701C9D0 CONTROL-67E75D6C9CDB CONTROL-41B59EA69E84 Card opens the new-card form and Save card adds the card to this goal, due today",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-8F6B67A84725",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-C1380D9C55A1",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "SessionForm form (line 522)."
+   },
+   {
+    "id": "CONTROL-7759646F09B6",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-1AA5C85C05FB",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-AC8B2FF0A0CB",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Default date now clock.todayKey() (family day); asserted 2026-10-13 while a Tokyo device is on the 14th."
+   },
+   {
+    "id": "CONTROL-0135AE5EF242",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-39F061F9D971",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-8C037BFC4FD8",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-CA94E9A5B033",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   },
+   {
+    "id": "CONTROL-8A51F26EABEB",
+    "it": "CONTROL-8A51F26EABEB Cancel closes the practice form without logging",
+    "note": "SessionForm Cancel (current line 535)."
+   },
+   {
+    "id": "CONTROL-EF88C777DF0B",
+    "it": "CONTROL-C3D8A5C3F2B8 CONTROL-0E400BC06BE6 CONTROL-8F6B67A84725 CONTROL-C1380D9C55A1 CONTROL-7759646F09B6 CONTROL-1AA5C85C05FB CONTROL-AC8B2FF0A0CB CONTROL-0135AE5EF242 CONTROL-39F061F9D971 CONTROL-8C037BFC4FD8 CONTROL-CA94E9A5B033 CONTROL-EF88C777DF0B Log practice opens the practice form and Log it writes the session on the family's day",
+    "note": "Mapped by matching `then` to current source; driven and asserted."
+   }
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "file": "components/marketing/site-footer.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-501C67E138DF",
+   "desc": "a at line 101",
+   "then": "                const Icon = SOCIAL_ICONS[key];\n                return (\n                  <a\n                    key={key}\n                    href={social[key]}\n                    target=\"_blank\""
+  },
+  {
+   "id": "CONTROL-5B76E08A2C42",
+   "desc": "Link at line 122",
+   "then": "              {g.links.map((l) => (\n                <li key={l.href}>\n                  <Link href={l.href} className=\"text-[10px] text-muted transition hover:text-fg\">\n                    {t(l.labelKey)}\n                  </Link>\n                </li>"
+  },
+  {
+   "id": "CONTROL-EFD1CC233B80",
+   "desc": "Link at line 138",
+   "then": "\n          <nav aria-label={t('siteFooter.legalNavLabel')} className=\"flex flex-wrap items-center justify-center gap-x-5 gap-y-2\">\n            <Link href=\"/privacy\" className=\"transition hover:text-fg\">{t('siteFooter.privacy')}</Link>\n            <Link href=\"/terms\" className=\"transition hover:text-fg\">{t('siteFooter.terms')}</Link>\n            <Link href=\"/acceptable-use\" className=\"transition hover:text-fg\">{t('siteFooter.acceptableUse')}</Link>\n            <Link href=\"/cookies\" className=\"transition hover:text-fg\">{t('siteFooter.cookies')}</Link>"
+  },
+  {
+   "id": "CONTROL-D389C957DAA9",
+   "desc": "Link at line 139",
+   "then": "          <nav aria-label={t('siteFooter.legalNavLabel')} className=\"flex flex-wrap items-center justify-center gap-x-5 gap-y-2\">\n            <Link href=\"/privacy\" className=\"transition hover:text-fg\">{t('siteFooter.privacy')}</Link>\n            <Link href=\"/terms\" className=\"transition hover:text-fg\">{t('siteFooter.terms')}</Link>\n            <Link href=\"/acceptable-use\" className=\"transition hover:text-fg\">{t('siteFooter.acceptableUse')}</Link>\n            <Link href=\"/cookies\" className=\"transition hover:text-fg\">{t('siteFooter.cookies')}</Link>\n            <ConsentReopenLink />"
+  },
+  {
+   "id": "CONTROL-99ABB3C6948C",
+   "desc": "Link at line 140",
+   "then": "            <Link href=\"/privacy\" className=\"transition hover:text-fg\">{t('siteFooter.privacy')}</Link>\n            <Link href=\"/terms\" className=\"transition hover:text-fg\">{t('siteFooter.terms')}</Link>\n            <Link href=\"/acceptable-use\" className=\"transition hover:text-fg\">{t('siteFooter.acceptableUse')}</Link>\n            <Link href=\"/cookies\" className=\"transition hover:text-fg\">{t('siteFooter.cookies')}</Link>\n            <ConsentReopenLink />\n          </nav>"
+  },
+  {
+   "id": "CONTROL-6BC497513F9A",
+   "desc": "Link at line 141",
+   "then": "            <Link href=\"/terms\" className=\"transition hover:text-fg\">{t('siteFooter.terms')}</Link>\n            <Link href=\"/acceptable-use\" className=\"transition hover:text-fg\">{t('siteFooter.acceptableUse')}</Link>\n            <Link href=\"/cookies\" className=\"transition hover:text-fg\">{t('siteFooter.cookies')}</Link>\n            <ConsentReopenLink />\n          </nav>\n        </div>"
+  },
+  {
+   "id": "CONTROL-05E81AAF2142",
+   "desc": "ConsentReopenLink at line 142",
+   "then": "            <Link href=\"/acceptable-use\" className=\"transition hover:text-fg\">{t('siteFooter.acceptableUse')}</Link>\n            <Link href=\"/cookies\" className=\"transition hover:text-fg\">{t('siteFooter.cookies')}</Link>\n            <ConsentReopenLink />\n          </nav>\n        </div>\n      </div>"
+  }
+ ]
+}

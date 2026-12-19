@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/recipes-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-E6BA1B93603C",
+    "file": "components/modules/recipes-module.tsx",
+    "control": "Modal at line 361",
+    "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+    "defect": "Close resets servings correctly (asserted). Defects: the dialog is titled \"\" so the real Modal labels it with an empty h2 and it has no accessible name (defect 4), and leaving it any way other than onClose keeps the servings override (defect 2)."
+   },
+   {
+    "id": "CONTROL-D4083E75C000",
+    "file": "components/modules/recipes-module.tsx",
+    "control": "button at line 375",
+    "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+    "defect": "Saves the favourite, but the dialog keeps the stale snapshot: aria-pressed stays false and a second press writes true again, so a recipe cannot be unfavourited from the dialog (defect 1). The it asserts only the correct first write."
+   },
+   {
+    "id": "CONTROL-59D5A8943D3F",
+    "file": "components/modules/recipes-module.tsx",
+    "control": "form at line 515",
+    "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+    "defect": "Create-and-add works and a failed create is reported (asserted). If the item add fails after the list was created, the prompt stays open and a retry inserts a second list (defect 3)."
+   },
+   {
+    "id": "CONTROL-D8063A193788",
+    "file": "components/modules/recipes-module.tsx",
+    "control": "button at line 720",
+    "test": "tests/the-recipes-page-finds-cooks-edits-and-shops-the-familys-recipes.test.ts",
+    "defect": "Toggling works and is saved (asserted). The toggle buttons have no aria-pressed, so the selected state is shown only by colour and a check icon (defect 5)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/relationship-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-32B388119576",
+    "file": "components/modules/relationship-module.tsx",
+    "control": "button at line 407",
+    "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+    "defect": "Driven: confirm declined makes no call; confirmed calls removeRelationshipDateAction(id); a refusal is toasted. Defect: after a successful removal the card stays on screen (see defects[0]); the test asserts no screen outcome for it."
+   },
+   {
+    "id": "CONTROL-719F631CC6BD",
+    "file": "components/modules/relationship-module.tsx",
+    "control": "button at line 471",
+    "test": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts",
+    "defect": "Driven: the row is deleted, a failed and a zero-row delete are toasted. Defect: after \"Removed\" the card stays on screen (see defects[0]); the test asserts no screen outcome for it. Also deletes with no confirm (already listed in STILL_UNCONFIRMED of tests/a-destructive-click-asks-first.test.ts)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/renewals-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-4F6373E2CAF2",
+    "file": "components/modules/renewals-module.tsx",
+    "control": "button at line 213",
+    "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+    "defect": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. Also: a renewal that lapsed more than a year ago is rolled one year from its OLD date, so it stays under Expired while the toast says \"Renewed for another year\"."
+   },
+   {
+    "id": "CONTROL-D644959289C0",
+    "file": "components/modules/renewals-module.tsx",
+    "control": "button at line 216",
+    "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+    "defect": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The confirm question, decline, failure and refused-delete paths are asserted by the named it."
+   },
+   {
+    "id": "CONTROL-D5DA17AC1B82",
+    "file": "components/modules/renewals-module.tsx",
+    "control": "form at line 232",
+    "test": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts",
+    "defect": "DEFECT: `renewals` is not in the realtime publication and the module never re-reads its list, so the write lands in the database and the toast shows but the list on screen is unchanged until a reload. The insert/update arguments, toasts and dialog close are asserted by the named it."
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "file": "components/billing/family-delivered-value.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-4869EA82901B",
+   "desc": "button at line 21",
+   "then": "        <div role=\"alert\" className=\"mt-2 text-sm\">\n          <p>{t('timeSaved.couldNotReadWhatBubalyHandled')}</p>\n          <button type=\"button\" onClick={onRetry} className=\"focus-ring mt-1 inline-flex min-h-11 items-center text-brand-text underline underline-offset-4\">\n            {t('timeSaved.tryAgain')}\n          </button>\n        </div>"
+  },
+  {
+   "id": "CONTROL-1803168BD003",
+   "desc": "DeliveredValueSummary at line 64",
+   "then": "  }, [familyId, retry]);\n\n  return <DeliveredValueSummary result={snapshot?.familyId === familyId ? snapshot.result : null} onRetry={() => setRetry((value) => value + 1)} />;\n}\n"
+  }
+ ]
+}

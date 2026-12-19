@@ -1,0 +1,95 @@
+{
+ "file": "components/modules/homework-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-8F2B24D00838",
+   "desc": "Button at line 142",
+   "then": "        title={t('homework.homework')}\n        description={t('homeworkModule.keepEveryAssignmentOnTrack')}\n        action={<div className=\"flex items-center gap-2\"><AiInsight kind=\"homework\" /><Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('homework.addHomework')}</Button></div>}\n      />\n\n      {/* Stats */}"
+  },
+  {
+   "id": "CONTROL-2EB23339906B",
+   "desc": "button at line 164",
+   "then": "      <div className=\"flex flex-wrap items-center gap-1.5 mb-5\">\n        {[{ id: 'all', label: 'Everyone' }, ...students.map((s) => ({ id: s.id, label: s.display_name }))].map((opt) => (\n          <button key={opt.id} onClick={() => setMemberFilter(opt.id)}\n            className={cn('px-3 py-1.5 rounded-lg text-sm font-medium transition', memberFilter === opt.id ? 'bg-brand text-white' : 'bg-surface/50 text-muted hover:text-fg border border-border')}>\n            {opt.label}\n          </button>"
+  },
+  {
+   "id": "CONTROL-BF26E17C9BA7",
+   "desc": "label at line 169",
+   "then": "          </button>\n        ))}\n        <label className=\"ml-auto flex items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('homework.showCompleted')}\n        </label>"
+  },
+  {
+   "id": "CONTROL-929D5F166625",
+   "desc": "input at line 170",
+   "then": "        ))}\n        <label className=\"ml-auto flex items-center gap-2 text-sm text-muted\">\n          <input type=\"checkbox\" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className=\"h-4 w-4 rounded border-border\" />\n          {t('homework.showCompleted')}\n        </label>\n      </div>"
+  },
+  {
+   "id": "CONTROL-B4E6A760E1D3",
+   "desc": "Button at line 178",
+   "then": "        <EmptyState icon={BookOpen} title={t('homework.noHomeworkYet')}\n          description={t('homeworkModule.addAssignmentsToTrackDue')}\n          action={<Button onClick={openNew} className=\"gap-1.5\"><Plus className=\"h-4 w-4\" /> {t('homework.addHomework')}</Button>} />\n      ) : (\n        <div className=\"space-y-6\">\n          {buckets.map((bucket) => {"
+  },
+  {
+   "id": "CONTROL-1A0867FE1828",
+   "desc": "button at line 198",
+   "then": "                    return (\n                      <div key={h.id} className={cn('flex items-start gap-3 rounded-xl border p-3.5', overdue ? 'border-rose-500/30 bg-rose-500/[0.03]' : 'border-border bg-surface/50')}>\n                        <button onClick={() => cycleStatus(h)} aria-label={t('homework.cycleStatus')}\n                          className={cn('mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg border flex-shrink-0 transition',\n                            done ? 'bg-emerald-500 border-emerald-500 text-white'\n                              : h.status === 'in_progress' ? 'border-amber-500 text-amber-400'"
+  },
+  {
+   "id": "CONTROL-1BE83D010DAE",
+   "desc": "button at line 218",
+   "then": "                        </div>\n                        <div className=\"flex items-center gap-1 flex-shrink-0\">\n                          <button onClick={() => openEdit(h)} aria-label={t('homework.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                          <button onClick={() => remove(h)} aria-label={t('homework.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                        </div>\n                      </div>"
+  },
+  {
+   "id": "CONTROL-AF8B59C674A7",
+   "desc": "button at line 219",
+   "then": "                        <div className=\"flex items-center gap-1 flex-shrink-0\">\n                          <button onClick={() => openEdit(h)} aria-label={t('homework.edit')} className=\"p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated\"><Pencil className=\"h-4 w-4\" /></button>\n                          <button onClick={() => remove(h)} aria-label={t('homework.delete')} className=\"p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated\"><Trash2 className=\"h-4 w-4\" /></button>\n                        </div>\n                      </div>\n                    );"
+  },
+  {
+   "id": "CONTROL-B125242BF0A5",
+   "desc": "Modal at line 232",
+   "then": "\n      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit homework' : 'Add homework'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('homework.assignment')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('homework.eGChapter7Problems1')} autoFocus />}"
+  },
+  {
+   "id": "CONTROL-520E367D10A7",
+   "desc": "form at line 233",
+   "then": "      {/* Modal */}\n      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={form.id ? 'Edit homework' : 'Add homework'}>\n        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('homework.assignment')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('homework.eGChapter7Problems1')} autoFocus />}\n          </Field>"
+  },
+  {
+   "id": "CONTROL-75773BFF40DD",
+   "desc": "Input at line 235",
+   "then": "        <form onSubmit={save} className=\"space-y-4\">\n          <Field label={t('homework.assignment')} required>\n            {(id) => <Input id={id} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={t('homework.eGChapter7Problems1')} autoFocus />}\n          </Field>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('homework.subject')}>"
+  },
+  {
+   "id": "CONTROL-AF09D3BE6F20",
+   "desc": "Input at line 239",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label={t('homework.subject')}>\n              {(id) => <Input id={id} value={form.subject} onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))} placeholder={t('homework.math')} />}\n            </Field>\n            <Field label={t('homework.student')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-D6C47E685ECF",
+   "desc": "Select at line 243",
+   "then": "            <Field label={t('homework.student')}>\n              {(id) => (\n                <Select id={id} value={form.member_id} onChange={(e) => setForm((f) => ({ ...f, member_id: e.target.value }))}>\n                  <option value=\"\">{t('homework.unassigned')}</option>\n                  {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}\n                </Select>"
+  },
+  {
+   "id": "CONTROL-13849E83EB1E",
+   "desc": "Input at line 252",
+   "then": "          <div className=\"grid grid-cols-2 gap-3\">\n            <Field label=\"Due\">\n              {(id) => <Input id={id} type=\"datetime-local\" value={form.due_at} onChange={(e) => setForm((f) => ({ ...f, due_at: e.target.value }))} />}\n            </Field>\n            <Field label={t('homework.status')}>\n              {(id) => ("
+  },
+  {
+   "id": "CONTROL-E201D2556064",
+   "desc": "Select at line 256",
+   "then": "            <Field label={t('homework.status')}>\n              {(id) => (\n                <Select id={id} value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as HomeworkStatus }))}>\n                  {(Object.keys(HOMEWORK_STATUS_LABELS) as HomeworkStatus[]).map((s) => <option key={s} value={s}>{HOMEWORK_STATUS_LABELS[s]}</option>)}\n                </Select>\n              )}"
+  },
+  {
+   "id": "CONTROL-83DE4DF9263F",
+   "desc": "Textarea at line 263",
+   "then": "          </div>\n          <Field label={t('homework.details')}>\n            {(id) => <Textarea id={id} value={form.details} onChange={(e) => setForm((f) => ({ ...f, details: e.target.value }))} placeholder={t('homework.instructionsResourcesPageNumbers')} />}\n          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('homework.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-3B7D5FA9AE08",
+   "desc": "Button at line 266",
+   "then": "          </Field>\n          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('homework.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add homework'}</Button>\n          </div>\n        </form>"
+  },
+  {
+   "id": "CONTROL-5210A81B1B29",
+   "desc": "Button at line 267",
+   "then": "          <div className=\"flex justify-end gap-2 pt-2\">\n            <Button type=\"button\" variant=\"outline\" onClick={() => setModalOpen(false)}>{t('homework.cancel')}</Button>\n            <Button type=\"submit\" disabled={saving}>{saving ? 'Saving\u2026' : form.id ? 'Save changes' : 'Add homework'}</Button>\n          </div>\n        </form>\n      </Modal>"
+  }
+ ]
+}

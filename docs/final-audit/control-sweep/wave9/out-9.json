@@ -1,0 +1,144 @@
+{
+ "file": "components/auto/service-client.tsx",
+ "test": "tests/the-auto-service-log-lists-a-familys-car-maintenance-and-lets-a-service-be-logged-or-deleted.test.ts",
+ "tests_passed": 21,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-D775717F1D70",
+   "status": "covered",
+   "it": "CONTROL-D775717F1D70 the Log service button in the header opens a blank Log a service dialog",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-CF41C1C3A101",
+   "status": "covered",
+   "it": "CONTROL-CF41C1C3A101 the Log service button in the empty state opens the Log a service dialog when nothing is logged yet",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-F1194D1D1E8F",
+   "status": "defect",
+   "it": "CONTROL-F1194D1D1E8F the Delete button on a row deletes that service record, and shows the reason when the delete is refused",
+   "note": "Driven and asserted (action called with the row id, refusal shown), but the delete runs on one tap with no confirmation. Its accessible name is a bare \"Delete\" on every row (minor a11y)."
+  },
+  {
+   "id": "CONTROL-1EC42943CFE6",
+   "status": "covered",
+   "it": "CONTROL-1EC42943CFE6 the dialog closes through its own close control without saving anything",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-BECBBE731C8B",
+   "status": "defect",
+   "it": "CONTROL-BECBBE731C8B the form saves the service with every field as filled in and closes the dialog",
+   "note": "Save path driven and asserted with every field non-default. Defect: a refused save shows its reason on the page behind the open dialog, not in the dialog; and a stale delete refusal survives opening the dialog."
+  },
+  {
+   "id": "CONTROL-F87C7E538483",
+   "status": "covered",
+   "it": "CONTROL-F87C7E538483 the What was done field is required and is saved as the service title",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-45D6B57A1898",
+   "status": "covered",
+   "it": "CONTROL-45D6B57A1898 the Vehicle picker offers each of the family’s vehicles and saves the one picked",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-945341176E78",
+   "status": "covered",
+   "it": "CONTROL-945341176E78 the Date field starts on the family’s today and saves the date picked",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-A02DFD09DD77",
+   "status": "covered",
+   "it": "CONTROL-A02DFD09DD77 the Provider field is saved as the provider",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-DA0C83B74F4F",
+   "status": "defect",
+   "it": "CONTROL-DA0C83B74F4F the Cost field takes dollars and cents, never below zero, and is saved as the cost",
+   "note": "Located by label, name asserted, value saved. Defect: type=number with no step, so the browser rejects a cost with cents (e.g. 45.99); no min, so a negative cost is accepted; no decimal keypad on iOS."
+  },
+  {
+   "id": "CONTROL-337100CB8DD6",
+   "status": "covered",
+   "it": "CONTROL-337100CB8DD6 the Mileage field is a number that cannot go below zero, saved as the odometer reading",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-50C9550E2CA1",
+   "status": "covered",
+   "it": "CONTROL-50C9550E2CA1 the Next due (date) field is saved as the next due date",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-F6B1AADDC8FE",
+   "status": "covered",
+   "it": "CONTROL-F6B1AADDC8FE the Next due (mileage) field is a number that cannot go below zero, saved as the next due mileage",
+   "note": "Located by label, name asserted, non-default value saved. Minor: no min, a negative next-due mileage is accepted by the field."
+  },
+  {
+   "id": "CONTROL-09D5E6D1F699",
+   "status": "covered",
+   "it": "CONTROL-09D5E6D1F699 the Notes box is saved as the description",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-0F8EBFDF130D",
+   "status": "covered",
+   "it": "CONTROL-0F8EBFDF130D the Cancel button closes the dialog without saving",
+   "note": "Driven through the real component; outcome asserted."
+  },
+  {
+   "id": "CONTROL-2755E4AA05C3",
+   "status": "covered",
+   "it": "CONTROL-2755E4AA05C3 the Save button is the form’s submit, and is busy and disabled while a save is in flight",
+   "note": "Driven through the real component; outcome asserted."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Deleting a service record happens on one tap with no confirmation.",
+   "evidence": "components/auto/service-client.tsx:63 — the trash button calls start(() => run(() => deleteAutoServiceAction(r.id))) directly; every sibling auto screen asks with useConfirm first. The soft delete has no undo on this page."
+  },
+  {
+   "summary": "Service dates are shown without their year (\"Sun, Sep 20\").",
+   "evidence": "components/auto/service-client.tsx:60 — fmtDate(r.service_date) uses the default pattern; a service history spans years (a 2025-12-31 record reads \"Wed, Dec 31\"), so rows cannot be told apart by year."
+  },
+  {
+   "summary": "A refused save shows its reason behind the open dialog, and an old delete refusal stays on screen when the dialog is opened.",
+   "evidence": "components/auto/service-client.tsx:41 — the only <ActionError> sits at the top of the page, outside the Modal; nothing clears it on open/close. Siblings (rentals, vehicles, registration) render it inside the form and clear on open/close."
+  },
+  {
+   "summary": "The Cost field rejects cents and accepts negatives.",
+   "evidence": "components/auto/service-client.tsx:81 — <Input type=\"number\" name=\"cost\" /> has no step (browser default 1, so 45.99 fails validation), no min and no inputMode=\"decimal\"; rentals-client uses step=\"0.01\" min=\"0\" inputMode=\"decimal\". Next due (mileage) likewise has no min."
+  },
+  {
+   "summary": "Minor, not fixed: the odometer unit \"mi\" is hard-coded English/imperial, and every row's delete button has the same accessible name \"Delete\".",
+   "evidence": "components/auto/service-client.tsx:61 and :63."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Deleting a service record now asks first, naming the record (useConfirm, confirm.deleteNamed / confirm.cannotBeUndone).",
+   "commit": "ff89f452a"
+  },
+  {
+   "summary": "Service dates now carry their year (\"Sep 20, 2026\").",
+   "commit": "ff89f452a"
+  },
+  {
+   "summary": "A refused save is shown inside the dialog, and opening or leaving the dialog clears an earlier refusal.",
+   "commit": "ff89f452a"
+  },
+  {
+   "summary": "The Cost field takes cents (step 0.01, decimal keypad) and nothing below zero; next-due mileage has min 0.",
+   "commit": "ff89f452a"
+  }
+ ]
+}

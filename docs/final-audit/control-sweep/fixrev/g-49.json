@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/passwords-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0BFF4EB3CD80",
+    "file": "components/modules/passwords-module.tsx",
+    "control": "button at line 171",
+    "test": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts",
+    "defect": "The chip itself works and is driven by 'CONTROL-0BFF4EB3CD80 a category chip appears for each category in use, shows only that category, and a second click shows everything again'. Defect: a filter on a category whose last entry was deleted or re-filed stayed in force with no chip to clear it. Fixed in the second commit; the named it failed before the fix."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/pets-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F68F1D8F4FAB",
+    "file": "components/modules/pets-module.tsx",
+    "control": "PetForm at line 207",
+    "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+    "defect": "DEFECT: onSaved closes the form and toasts 'Pet added' but never refreshes the list; the new pet is not on screen. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it drives the form and asserts the saved row, toast, close and failure path only."
+   },
+   {
+    "id": "CONTROL-F01487B24763",
+    "file": "components/modules/pets-module.tsx",
+    "control": "CareForm at line 221",
+    "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+    "defect": "DEFECT: onSaved closes the form and toasts 'Care record added' but never refreshes; the record does not appear in Upcoming care, Care status or the pet's history. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts the saved row, toast, close and failure path only."
+   },
+   {
+    "id": "CONTROL-948C3DE476FC",
+    "file": "components/modules/pets-module.tsx",
+    "control": "button at line 404",
+    "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+    "defect": "DEFECT: a confirmed, successful delete removes the row from the database but the record stays listed in the open detail, with no success feedback at all. pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the deleted row, and the failed/zero-row error toasts only."
+   },
+   {
+    "id": "CONTROL-C79292DA31C2",
+    "file": "components/modules/pets-module.tsx",
+    "control": "Button at line 415",
+    "test": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts",
+    "defect": "DEFECT: a successful removal marks the pet inactive, toasts 'Pet removed' and closes the detail, but the pet's card stays in the grid (and can be reopened). pets and pet_care_records are not in the realtime publication and the module never re-reads after its own write, so the screen does not show the change until the page is reloaded. The it asserts confirm, the row, toasts and dialog state only."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/planning-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C55AE2C9F785",
+    "file": "components/modules/planning-module.tsx",
+    "control": "Button at line 91",
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "defect": "Header PageHeader action (now line 116). Drives the click; asserts action called with no args, busy label + disabled while pending, success toast. Defects: the new plans never reach the screen (prep_plans/prep_plan_steps are not in the realtime publication and generate does not re-read), and a rejected action leaves the button stuck on 'Looking ahead\u2026' with no error. Label text 'Generate plans'/'Looking ahead\u2026' is hard-coded English."
+   },
+   {
+    "id": "CONTROL-3BB5912E2423",
+    "file": "components/modules/planning-module.tsx",
+    "control": "Button at line 103",
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "defect": "Empty-state button (now line 128). Same generate handler and same defects as the header button: after a success toast the empty state stays on screen until reload; a rejected action leaves it stuck."
+   },
+   {
+    "id": "CONTROL-4B5D1B113D5A",
+    "file": "components/modules/planning-module.tsx",
+    "control": "button at line 127",
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "defect": "Dismiss X button (now line 152), named by planning.dismissPlan. Write and toast asserted. Defects: dismisses on one tap with no confirmation (a dismissed plan is never regenerated and has no undo), and the dismissed plan stays on screen after 'Plan dismissed'."
+   },
+   {
+    "id": "CONTROL-6B618FEA71D1",
+    "file": "components/modules/planning-module.tsx",
+    "control": "button at line 134",
+    "test": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts",
+    "defect": "Step checkbox (now line 159), aria-label now translated (uiText.markDone / markNotDone). Writes asserted both directions. Defect: the screen does not update after a successful toggle (checkbox, strike-through and 'n/m done' stay stale until reload)."
+   }
+  ]
+ }
+]

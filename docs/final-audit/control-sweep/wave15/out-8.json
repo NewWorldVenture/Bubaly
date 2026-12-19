@@ -1,0 +1,66 @@
+{
+ "file": "components/app/trial-paywall-gate.tsx",
+ "test": "tests/the-trial-paywall-offers-a-plan-checkout-pricing-log-out-and-closing-the-account.test.ts",
+ "tests_passed": 8,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A49F8298AE93",
+   "status": "covered",
+   "it": "CONTROL-A49F8298AE93 Choose on Family Basic starts the Basic annual checkout, shows it is starting, and sends the browser to Stripe",
+   "note": "Family Basic PlanRow (now line 153, translated name/tagline, perYear price). Click posts {plan:'basic_annual'} to /api/billing/checkout; busy state on screen; browser sent to the returned URL."
+  },
+  {
+   "id": "CONTROL-5FB5C7F37995",
+   "status": "covered",
+   "it": "CONTROL-5FB5C7F37995 Choose on Family+ starts the Plus annual checkout, and a refused checkout says why and lets the family try again",
+   "note": "Family+ PlanRow (now line 158). Click posts {plan:'plus_annual'}; server error and network failure toasts; button re-enabled."
+  },
+  {
+   "id": "CONTROL-04B9A4E4899E",
+   "status": "covered",
+   "it": "CONTROL-04B9A4E4899E the See all plans link goes to the public pricing page",
+   "note": "Link at line 167, href /pricing (marketing route exists)."
+  },
+  {
+   "id": "CONTROL-792941B051B1",
+   "status": "covered",
+   "it": "CONTROL-792941B051B1 the log-out form posts to the sign-out route and, once the browser session is cleared, goes to the login page",
+   "note": "The inline <form action=/auth/signout> is now the shared SignOutForm (line 169), rendered real; submit clears the browser session and router.replace('/login')."
+  },
+  {
+   "id": "CONTROL-414472FBC2DB",
+   "status": "covered",
+   "it": "CONTROL-414472FBC2DB the Log out button is the form's submit, named Log out, and is disabled while signing out",
+   "note": "Line 170, type=submit inside the sign-out form, disabled while signingOut."
+  },
+  {
+   "id": "CONTROL-66A23A76642F",
+   "status": "defect",
+   "it": "CONTROL-66A23A76642F Close account asks first, closes on yes and says so, does nothing on no, and shows a refusal",
+   "note": "Line 173. Confirm, refusal toast, success toast + reload covered. Defect: a rejected closeAccountAction leaves the paywall stuck busy with no error."
+  },
+  {
+   "id": "CONTROL-E6F46978EE9E",
+   "status": "defect",
+   "it": "CONTROL-E6F46978EE9E a plan row's button is disabled and marked busy only while its own checkout is starting",
+   "note": "PlanRow Button (line 198). disabled/aria-busy per row covered. Defect: 'Choose'/'Starting\u2026' are hard-coded English and both rows' buttons share the accessible name 'Choose' with no plan in it."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Closing the account from the paywall: if closeAccountAction rejects (network drop, server action error), the error is lost and the paywall is stuck: busy stays 'close', so Close account stays disabled and every Choose silently does nothing (checkout returns early while busy). The family has no way to subscribe without reloading.",
+   "evidence": "components/app/trial-paywall-gate.tsx closeConfirmed(): setBusy('close'); const res = await closeAccountAction(); setBusy(null); -- no try/finally and no catch, so a rejection skips setBusy(null) and any toast; checkout() begins with `if (busy) return;`."
+  },
+  {
+   "summary": "PlanRow's button text is hard-coded English ('Choose' / 'Starting\u2026') on a translated screen, and the two plan buttons have the same accessible name 'Choose' with no plan named in it.",
+   "evidence": "components/app/trial-paywall-gate.tsx PlanRow: <Check .../> {busy ? 'Starting\u2026' : 'Choose'}; no aria-label naming the plan."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A rejected closeAccountAction no longer leaves the paywall stuck busy: busy is cleared in finally and the family is told the account could not be closed (account.couldNotCloseTheAccount, present in all catalogues).",
+   "commit": "e8c5f8e28acea5070cf6ff66fe570c5500817773"
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "file": "components/modules/chores-module.tsx",
+ "test": "tests/the-chores-board-lets-a-family-add-move-approve-and-redeem-chores.test.ts",
+ "tests_passed": 51,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-A9CEAD58FE0A",
+   "status": "covered",
+   "it": "a failed read shows the error with a Try again button that re-reads both lists and brings the board back",
+   "note": "Real ErrorState rendered; its Try again button is clicked and both the board and the rewards list are re-read."
+  },
+  {
+   "id": "CONTROL-A7A56DE174A2",
+   "status": "unmapped",
+   "it": "",
+   "note": "The page wrapper no longer has an onClick. Menu dismissal moved to a scrim inside the row plus Escape, both driven by \"an open menu is dismissed by a click outside it and by Escape\"."
+  },
+  {
+   "id": "CONTROL-2A2958FC1DE1",
+   "status": "covered",
+   "it": "Add Chore opens an empty Add Chore form for a parent, and a child is offered no such button",
+   "note": "Header button; also asserts a child is not offered it."
+  },
+  {
+   "id": "CONTROL-D356524D08E9",
+   "status": "covered",
+   "it": "Chore Templates opens the templates dialog with its ten starting points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-DFEC28F14AF5",
+   "status": "covered",
+   "it": "Workload Balance is a link to the workload page",
+   "note": "Asserts accessible name and href /dashboard/workload."
+  },
+  {
+   "id": "CONTROL-373079EFB1D0",
+   "status": "covered",
+   "it": "each tab shows its own body: mine, all, completed, approvals and the store",
+   "note": "All five tabs clicked; body, counts and selected styling asserted."
+  },
+  {
+   "id": "CONTROL-B2D3C82E3628",
+   "status": "covered",
+   "it": "All clears the member filter and every chore is back",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-F69A9CB8F8EE",
+   "status": "covered",
+   "it": "a member chip narrows the board and the completed strip to that member and shows their points",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-76F452130AC9",
+   "status": "covered",
+   "it": "a family of ten shows eight chips, \"+2 more\" shows the rest and \"Show less\" folds them again",
+   "note": "Both directions: +2 more and Show less."
+  },
+  {
+   "id": "CONTROL-1690F646FE83",
+   "status": "covered",
+   "it": "Add Child takes a parent to the members settings, and a child has no such chip",
+   "note": "router.push(\"/dashboard/settings#members\"); hidden from a child."
+  },
+  {
+   "id": "CONTROL-614575982C97",
+   "status": "covered",
+   "it": "offers Add Chore in the empty state, which opens a blank form even after a template was picked and cancelled",
+   "note": "Proves the prefill reset: a template is picked and cancelled first, and this button still opens a blank form."
+  },
+  {
+   "id": "CONTROL-BD9A2FA57393",
+   "status": "covered",
+   "it": "the completed strip lists what is finished, follows the member filter, and its View all opens the Completed tab",
+   "note": "Strip content follows the member filter; its onViewAll lands on the Completed tab."
+  },
+  {
+   "id": "CONTROL-E1A70C2845CD",
+   "status": "covered",
+   "it": "Redo sends the chore back, says so, and takes it out of the queue",
+   "note": "Now calls rejectChoreAssignmentAction (not setStatus as on 2026-09-12). Pending/disabled state and the refusal are in \"Redo is disabled, and Approve shows it is busy, while the decision is on its way; a refusal is shown and nothing moves\"."
+  },
+  {
+   "id": "CONTROL-7C34AEC6B435",
+   "status": "covered",
+   "it": "Approve awards the chore its points in the member's name, says so, and moves it to Completed",
+   "note": "Direct database write asserted (status, points, approved_by, approved_at) plus screen. Recurring follow-up and database refusal have their own its; loading state is asserted in the Redo pending it."
+  },
+  {
+   "id": "CONTROL-7AAB0CA1F0DA",
+   "status": "covered",
+   "it": "with no rewards, Manage Rewards goes to the rewards page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CD4BCBA1F923",
+   "status": "defect",
+   "it": "Redeem asks for the reward in the member's own name and says what happened; a taken reward cannot be redeemed",
+   "note": "Defect: the button is enabled/disabled from the points earned in the side rail's selected period, not the member's spendable balance (see defects). The paths that are right either way are tested: the action arguments, both toasts, the Redeemed state, busy state and a refusal (also \"Redeem by a parent is taken at once, shows it is busy meanwhile, and a refusal is shown as the error\"). No test encodes the affordability gate."
+  },
+  {
+   "id": "CONTROL-94D49A1B7139",
+   "status": "covered",
+   "it": "the points period select is named, starts on this week, and re-totals the family and each member for the month and for all time",
+   "note": "aria-label \"Points period\"; week/month/all land on three different totals (40/60/90)."
+  },
+  {
+   "id": "CONTROL-75BFC2864801",
+   "status": "defect",
+   "it": "",
+   "note": "\"View Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested, so the wrong destination is not encoded."
+  },
+  {
+   "id": "CONTROL-433A3F1D9893",
+   "status": "defect",
+   "it": "",
+   "note": "\"View Full Leaderboard\" only switches to the Completed tab, which has no leaderboard. Not tested."
+  },
+  {
+   "id": "CONTROL-DAE888E7A763",
+   "status": "defect",
+   "it": "",
+   "note": "\"View All Streaks\" only switches to the Completed tab, which shows no streaks. Not tested."
+  },
+  {
+   "id": "CONTROL-863E3065FAE2",
+   "status": "covered",
+   "it": "Manage Rewards in the rewards progress card goes to the rewards page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-9D5BBFBE0531",
+   "status": "covered",
+   "it": "with no reward to aim for, the \"add a reward\" prompt goes to the rewards page",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-099F166BD387",
+   "status": "defect",
+   "it": "",
+   "note": "The rail button is labelled \"Review\" but approves the chore and awards its points on one click, with no confirmation. Not tested."
+  },
+  {
+   "id": "CONTROL-5BA555080737",
+   "status": "covered",
+   "it": "View All Approvals opens the Approvals tab",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-D06CEB6E3499",
+   "status": "covered",
+   "it": "the dialog closes through its own close, and a saved chore is read back onto the board",
+   "note": "Mount point of NewChoreModal: onClose removes the dialog, onSaved re-reads so the new chore is on the board. onSaved no longer closes the dialog itself; the modal closes itself after a save."
+  },
+  {
+   "id": "CONTROL-E0A124771658",
+   "status": "covered",
+   "it": "a picked template replaces the templates dialog with an Add Chore form that carries it",
+   "note": "Mount point of TemplatesModal: onPick closes it and opens Add Chore prefilled."
+  },
+  {
+   "id": "CONTROL-8F73B85351E1",
+   "status": "covered",
+   "it": "the status button starts a to-do chore, then submits it, and stops being a button once it waits for a parent",
+   "note": "todo -> in_progress -> submitted with the action arguments, toasts and screen; disabled once submitted. Busy lock and refusal are in \"the status button locks every row while one change is on its way, and shows a refusal without moving the chore\"."
+  },
+  {
+   "id": "CONTROL-187685F7094D",
+   "status": "covered",
+   "it": "the Chore actions button opens that row's menu and closes it again",
+   "note": "aria-label asserted; open, switch rows, close."
+  },
+  {
+   "id": "CONTROL-655D070F2756",
+   "status": "unmapped",
+   "it": "",
+   "note": "The menu panel no longer carries an onClick (the stopPropagation handler was removed with the page-wide click handler). It is a container, not a control."
+  },
+  {
+   "id": "CONTROL-F7C684C377B0",
+   "status": "covered",
+   "it": "Start (In Progress) in the menu starts the chore and closes the menu",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-A6BF4A45FCFA",
+   "status": "covered",
+   "it": "Submit for approval in the menu puts the chore in the approvals queue, or finishes it when no approval is needed",
+   "note": "Both settled outcomes: submitted, and done when the chore needs no approval."
+  },
+  {
+   "id": "CONTROL-B0A1C0A74453",
+   "status": "covered",
+   "it": "Approve in the menu of a submitted chore awards its points and takes the row off the board",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6133549B53CD",
+   "status": "defect",
+   "it": "",
+   "note": "Reopen is unreachable: it renders only for a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+  },
+  {
+   "id": "CONTROL-5BF0FE55BA4E",
+   "status": "defect",
+   "it": "",
+   "note": "Pay is unreachable for the same reason: canPay needs a completed row, and completed chores never get a board row (see defects). Cannot be driven."
+  },
+  {
+   "id": "CONTROL-5A3F2E48BEBF",
+   "status": "covered",
+   "it": "Delete in the menu asks by the chore's name, removes the chore and says so; declining removes nothing",
+   "note": "window.confirm declined and accepted; refusal in \"Delete that the server refuses shows the error and keeps the chore on the board\"."
+  },
+  {
+   "id": "CONTROL-14CD9322A16B",
+   "status": "covered",
+   "it": "a menu entry is a button named by its words; a child gets the two a member may use and no Delete",
+   "note": "The MenuItem button itself: element type, name, danger styling, and that choosing one runs its action and closes the menu."
+  },
+  {
+   "id": "CONTROL-DB5222B8A80B",
+   "status": "covered",
+   "it": "View all shows every finished chore where the strip stops at six",
+   "note": "Fixture has 8 finished chores so the strip (6) and the tab (8) differ."
+  },
+  {
+   "id": "CONTROL-43C02E5F02A8",
+   "status": "covered",
+   "it": "closes through its own close, and nothing else opens",
+   "note": "Modal's own onClose invoked; dialog gone."
+  },
+  {
+   "id": "CONTROL-F49D70916EC0",
+   "status": "covered",
+   "it": "each template button shows its title, description and points, and the one picked is the chore that gets saved",
+   "note": "All ten buttons asserted by text; the picked one is saved through the real action and shown on the board."
+  },
+  {
+   "id": "CONTROL-CF90CB8FB008",
+   "status": "covered",
+   "it": "the dialog closes through its own close, and a saved chore is read back onto the board",
+   "note": "Modal's own onClose invoked; dialog gone and nothing saved."
+  },
+  {
+   "id": "CONTROL-3DA2D9DDF28F",
+   "status": "covered",
+   "it": "the form refuses a missing title, a missing member and a reward out of range, each with its reason, and saves nothing",
+   "note": "Form onSubmit validation: five refusals, each with its message, no action call. Server refusal is in \"a save the server refuses shows its error and keeps the form open for another try\"."
+  },
+  {
+   "id": "CONTROL-D4393D3BA6C4",
+   "status": "covered",
+   "it": "the hidden icon field is empty for a chore typed from scratch and carries a template's emoji into the saved chore",
+   "note": "Located in the form, name asserted; empty -> icon null, template -> emoji saved and shown."
+  },
+  {
+   "id": "CONTROL-CE5B6BECEE42",
+   "status": "covered",
+   "it": "the Title field names the chore on the board",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-81004D39D779",
+   "status": "covered",
+   "it": "the Description field is shown under the chore's title",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0B338E5D7039",
+   "status": "covered",
+   "it": "the Assign to select offers every member and puts the chore on the one picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-6DB233A6FD3E",
+   "status": "covered",
+   "it": "the Priority select starts on medium and saves the priority picked",
+   "note": "Asserted on the action argument and the saved row only: no screen in the board shows a chore's priority (see defects, observation)."
+  },
+  {
+   "id": "CONTROL-C20AFD2B846E",
+   "status": "covered",
+   "it": "the Reward (points) field starts at 10, allows 0 to 1000, and is the reward the row shows",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-0B158B2E21A6",
+   "status": "covered",
+   "it": "the Due date field is a date, and the day picked is the day the row shows",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-3768D0F05F14",
+   "status": "covered",
+   "it": "the Repeat select starts on no repeat and files the chore under the cadence picked",
+   "note": ""
+  },
+  {
+   "id": "CONTROL-CF7649F18211",
+   "status": "covered",
+   "it": "Cancel closes the form without saving anything",
+   "note": "type=\"button\" asserted."
+  },
+  {
+   "id": "CONTROL-32E74456D820",
+   "status": "covered",
+   "it": "the Add Chore button is the form's submit, reads \"Saving…\" and is busy while the save runs, and a second press adds nothing",
+   "note": "Located in the form, type === submit, the only submit; Saving… / busy while pending; second press adds nothing."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Chore Store: whether a child may press Redeem is decided from the points earned in the side rail's selected period (This Week by default), not from the child's spendable balance.",
+   "evidence": "chores-module.tsx:422-434: selfPts = pointsMap.get(selfMemberId), and pointsMap (line 156) is pointsByMember(windowed), filtered by the rail's pointsWindow select (line 142-151). It also never subtracts points already spent. The database's rule (migration 0439, lib/rewards/points.ts) is all-time earned minus spent. Probe: child Cy with 50 points all-time, 0 in the last 7 days, reward costing 30 -> button reads \"Need 30 more\" and is disabled; changing the rail select to All Time turns it into an enabled \"Redeem\". On a phone the rail (hidden lg:flex) is not shown, so the child cannot change the period at all. After a successful redemption nothing on the screen changes either (no re-read, points not reduced)."
+  },
+  {
+   "summary": "Reopen and Pay in the row menu can never be reached; a parent cannot pay a chore's cash reward or reopen a finished chore from the board.",
+   "evidence": "chores-module.tsx:699-700 render Reopen when `done` and Pay when `canPay` (manager && done && cash_cents > 0). ChoreRow is only rendered by ChoreTable (line 618), whose rows are groups.daily/weekly/other from groupByRecurrence (lib/chores/dashboard.ts), which skips every completed assignment. Completed chores render only as CompletedCard, which has no menu. In the passing tests the three approved fixtures never appear in rowTitles(). payChore() and the `paying` state are dead code as a result."
+  },
+  {
+   "summary": "The rail's \"Review\" button approves the chore and awards its points immediately.",
+   "evidence": "chores-module.tsx:554: <button onClick={() => approve(a)}>{tr('chores.review')}</button>. Probe: one click on Review -> assignment status approved, points_awarded 15, toast \"Approved! +15 pts\". No confirmation and, because Reopen is unreachable, no way back from the board. Either the label or the action is wrong."
+  },
+  {
+   "summary": "\"View Leaderboard\", \"View Full Leaderboard\" and \"View All Streaks\" open the Completed tab, which has neither a leaderboard nor streaks.",
+   "evidence": "chores-module.tsx:467, 484, 503 all call setTab('completed'). The Completed tab is CompletedGrid (line 741): a flat list of finished chores. Probe after clicking View Full Leaderboard: the page body is the tab bar, member chips and four completed-chore cards, with no ranking. No leaderboard or streak view exists anywhere in the module."
+  },
+  {
+   "summary": "Observation (low): a chore's Priority is collected and saved but shown nowhere on the board; several labels are hard-coded English.",
+   "evidence": "Priority: createChoreAction receives it and chores.priority is written, but chores-module.tsx never reads it (only lib/ai/insights.ts does). Hard-coded strings in an otherwise translated module: \"All\", \"Low\", \"Due\", \"Redeem\"/\"Redeemed\"/\"Need N more\", \"Add Chore\"/\"Saving…\" on the submit button, the toasts \"Marked in progress\", \"Submitted for approval!\", \"Done — no approval needed!\", \"Reward redeemed!\", \"Redemption requested\", the two empty-state descriptions, and \"+N more\"/\"Show less\". Every row's menu button also has the same accessible name (\"Chore actions\") with no chore title."
+  }
+ ]
+}

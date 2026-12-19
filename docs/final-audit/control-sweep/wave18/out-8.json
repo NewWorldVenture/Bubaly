@@ -1,0 +1,66 @@
+{
+ "file": "components/wallet/pay-handle-manager.tsx",
+ "test": "tests/the-pay-id-manager-claims-copies-and-releases-a-familys-short-gift-links.test.ts",
+ "tests_passed": 17,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-CABB7EBC9C5E",
+   "status": "covered",
+   "it": "CONTROL-CABB7EBC9C5E the Copy button copies that row's full Pay-ID link and briefly shows a tick on that row only",
+   "note": "Two rows with different handles; asserts clipboard URL per row, Check icon on that row only, reset after 1500ms; a refused clipboard toasts couldNotCopy (separate it)."
+  },
+  {
+   "id": "CONTROL-EB92C4862C0A",
+   "status": "defect",
+   "it": "CONTROL-EB92C4862C0A the Release button asks first, then releases that row's Pay-ID, says so and refreshes the list",
+   "note": "Covered: translated window.confirm, releasePayHandleAction({id}) per row, success toast, router.refresh; cancel and refused paths and the canManage gate in sibling its. Defect: a release action that throws is not caught (no toast, unhandled rejection)."
+  },
+  {
+   "id": "CONTROL-C887D1136BF5",
+   "status": "covered",
+   "it": "CONTROL-C887D1136BF5 the Recipient picker offers the whole family and each child, and the claim goes to the chosen child",
+   "note": "Located by aria-label Recipient; options asserted; picking cw-leo sends childWalletId cw-leo; resets to '' after claim. Default null in a sibling it."
+  },
+  {
+   "id": "CONTROL-2A5671499A27",
+   "status": "defect",
+   "it": "CONTROL-2A5671499A27 the handle box normalizes what is typed, previews the link, and sends the normalized handle",
+   "note": "Behaviour covered: '@Ruby-Rose_7' previews and sends 'rubyrose_7'; short/reserved handles show the reason and disable Claim. Defect: the input has no accessible name (only placeholder 'mia' and a decorative '@'), so it is located as the only text input rather than by label."
+  },
+  {
+   "id": "CONTROL-6D891420DF16",
+   "status": "defect",
+   "it": "CONTROL-6D891420DF16 the Claim button is off until a handle is typed, shows progress while saving, then says so, clears the form and refreshes",
+   "note": "Covered: type=button (no form), disabled until valid, loading+disabled while pending, claim args, success toast, fields cleared, router.refresh; refused path keeps input. Defect: a claim action that throws leaves saving=true forever (button stuck loading) with no error shown."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "Claim that throws (dropped connection, refused session) leaves the Claim button stuck in its loading state forever and shows no error.",
+   "evidence": "components/wallet/pay-handle-manager.tsx claim(): setSaving(true); const res = await claimPayHandleAction(...); setSaving(false) \u2014 no try/finally, so a rejection skips setSaving(false) and toastError."
+  },
+  {
+   "summary": "Release that throws shows no error; the rejection escapes the onClick handler unhandled.",
+   "evidence": "components/wallet/pay-handle-manager.tsx release(): const res = await releasePayHandleAction({ id }) with no try/catch."
+  },
+  {
+   "summary": "The Pay-ID handle input has no accessible name (placeholder only).",
+   "evidence": "<input value={handle} ... placeholder=\"mia\" /> with no aria-label or label; minor a11y, not fixed."
+  },
+  {
+   "summary": "Hard-coded English in the list row ('Whole family') and error fallbacks; handleError's inline validation messages are English-only.",
+   "evidence": "line 71 `h.childName ?? 'Whole family'` although payHandleManager.wholeFamily exists; lib/wallet/pay-handle.ts handleError returns English strings rendered at line 109. Hard-coded English, not fixed."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Claim that throws no longer leaves the Claim button stuck loading with no error; it toasts the error and keeps the typed handle.",
+   "commit": "778a795b61488432dd906f3684bf87437859b655"
+  },
+  {
+   "summary": "Release that throws now toasts the error instead of escaping the click handler unhandled.",
+   "commit": "778a795b61488432dd906f3684bf87437859b655"
+  }
+ ]
+}

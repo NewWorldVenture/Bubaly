@@ -1,0 +1,230 @@
+[
+ {
+  "component": "components/modules/devices-module.tsx",
+  "test": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-2BF3165DD126",
+    "it": "CONTROL-2BF3165DD126 a failed read shows the error with a retry that re-reads the devices",
+    "note": "Read error shows the translated message; the retry re-reads smart_devices and the list comes back."
+   },
+   {
+    "id": "CONTROL-4CE60929B76C",
+    "it": "CONTROL-4CE60929B76C Add device opens an empty dialog with the defaults",
+    "note": "Opens the Add device dialog with blank fields and light/manual/unknown defaults; writes nothing."
+   },
+   {
+    "id": "CONTROL-57734C98BD7F",
+    "it": "CONTROL-57734C98BD7F the status button steps a device online \u2192 offline \u2192 unknown \u2192 online and the row and counts follow",
+    "note": "Found by its title on the named row; each step is asserted in the database, on the row colour and in the counts. A second it covers a failed and a zero-row update. Minor a11y: named only \"Cycle status\" (title), current status shown by icon and colour alone."
+   },
+   {
+    "id": "CONTROL-CDE6CDDA3E71",
+    "it": "CONTROL-CDE6CDDA3E71 the pencil opens the edit dialog filled with that device",
+    "note": "Two devices, two pencils; each opens its own device with every field prefilled."
+   },
+   {
+    "id": "CONTROL-FB98A1E69B4D",
+    "it": "CONTROL-FB98A1E69B4D the bin asks, then deletes that device only and takes it off the list",
+    "note": "Asks through window.confirm with translated text; declined writes nothing; accepted deletes that row only, list and count follow. A second it covers failed and refused deletes."
+   },
+   {
+    "id": "CONTROL-F736ABDAC79B",
+    "it": "CONTROL-F736ABDAC79B the dialog\u2019s own close dismisses it and saves nothing",
+    "note": "The Modal onClose is invoked and the dialog is gone; reopening starts blank."
+   },
+   {
+    "id": "CONTROL-6DEB6D6571AC",
+    "it": "CONTROL-6DEB6D6571AC the Name field renames the device",
+    "note": "Located by its label (the field is controlled and has no name attribute); typed value saved and shown."
+   },
+   {
+    "id": "CONTROL-5B4A791FA390",
+    "it": "CONTROL-5B4A791FA390 the Type select offers every device type and saves the one picked",
+    "note": "All 11 options; thermostat saved and shown on the row. Option text is the raw English enum value (recorded)."
+   },
+   {
+    "id": "CONTROL-A199FCEB6583",
+    "it": "CONTROL-A199FCEB6583 the Room field moves the device to another room, and cleared leaves it unassigned",
+    "note": "Room heading follows; blank saves null and the device moves to Unassigned."
+   },
+   {
+    "id": "CONTROL-BC0C49B2E52C",
+    "it": "CONTROL-BC0C49B2E52C the Brand field saves the brand shown on the row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-2FD6B28C99DD",
+    "it": "CONTROL-2FD6B28C99DD the Integration select offers every ecosystem by its name and saves the one picked",
+    "note": "7 options with their labels; smartthings saved and shown."
+   },
+   {
+    "id": "CONTROL-8FC44B67927B",
+    "it": "CONTROL-8FC44B67927B the Status select offers the three statuses and saves the one picked",
+    "note": "offline saved; row colour and counts follow."
+   },
+   {
+    "id": "CONTROL-290EC8A666F2",
+    "it": "CONTROL-290EC8A666F2 the Last state field saves the state shown on the row",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-A2E399C57ED3",
+    "it": "CONTROL-A2E399C57ED3 the Note field saves the note and shows it when the device is opened again",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-060D60FE221D",
+    "it": "CONTROL-060D60FE221D Cancel closes the dialog without saving the edit",
+    "note": "type=button; dialog gone, no write, old name still on screen."
+   },
+   {
+    "id": "CONTROL-E5F0FE031DFA",
+    "it": "CONTROL-E5F0FE031DFA the submit button is the form\u2019s submit, goes busy while the save is in flight and a second submit then writes nothing more",
+    "note": "The only type=submit button in the form; disabled and loading mid-save; one row written. Its label (\"Save\"/\"Add\") is hard-coded English, so the literal is not asserted (recorded)."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/paperwork-module.tsx",
+  "test": "tests/the-paperwork-inbox-triages-pasted-and-captured-paperwork-into-actions-replies-and-statuses.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-CEE70B9AF7CA",
+    "it": "CONTROL-CEE70B9AF7CA a captured file is uploaded with who it is from, and the inbox comes back to Needs action and re-reads",
+    "note": "Real DocumentCapture; only the upload fetch is mocked. A failing capture has its own it."
+   },
+   {
+    "id": "CONTROL-8C49CB5B7108",
+    "it": "CONTROL-8C49CB5B7108 \"Import linked document\" is a link to the link-capture page",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-93D4549D53FA",
+    "it": "CONTROL-93D4549D53FA each status chip lists only the paperwork in that status, and an empty status says so",
+    "note": "Selected chip is shown by colour only (no aria-pressed): minor a11y, recorded, not fixed."
+   },
+   {
+    "id": "CONTROL-5FDBA326D012",
+    "it": "CONTROL-5FDBA326D012 \"Add to calendar\" and \"Remind me\" each send their own action of the slip, and the line then reads On calendar or Reminder set",
+    "note": "Also pending/disabled and refused/thrown/step-up its. Button and stamp labels are hard-coded English (recorded, not fixed)."
+   },
+   {
+    "id": "CONTROL-19AA12358CF9",
+    "it": "CONTROL-19AA12358CF9 \"Copy reply\" puts the open draft on the clipboard and says Copied, or says it could not",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1F42E5CD9655",
+    "it": "CONTROL-1F42E5CD9655 \"Mark done\" sends that slip as done, and it leaves Needs action for Done",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-8A0377F468AE",
+    "it": "CONTROL-8A0377F468AE \"Archive\" sends that slip as archived, and it moves under Archived with its actions put away",
+    "note": "Reversible by Reopen, so no confirmation is expected."
+   },
+   {
+    "id": "CONTROL-AD6900CC3321",
+    "it": "CONTROL-AD6900CC3321 \"Reopen\" sends an archived notice back to Needs action",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-DEFAF64551BC",
+    "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+    "note": "Now an onSubmit form, not action=. Refused, step-up and thrown saves have their own its."
+   },
+   {
+    "id": "CONTROL-BD7C8A661887",
+    "it": "CONTROL-BD7C8A661887 the paste box is named by its label, \"Paste the paperwork text\"",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-BB7C137075C1",
+    "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+    "note": "Located by tag inside the form with name asserted; value sent under the field's own name. Blank paste has its own it."
+   },
+   {
+    "id": "CONTROL-649557B55535",
+    "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+    "note": "Named only by its placeholder (no label): minor a11y, recorded, not fixed."
+   },
+   {
+    "id": "CONTROL-C945166AEBB3",
+    "it": "CONTROL-DEFAF64551BC CONTROL-BB7C137075C1 CONTROL-649557B55535 CONTROL-C945166AEBB3 CONTROL-51AD11069174 a pasted letter and who it is from are saved by \"Triage it\"; the form closes, focus returns to \"Add paperwork\", and the letter is in the inbox",
+    "note": "type=submit asserted; aria-disabled while pending and the double-submit guard in '\"Triage it\" goes aria-disabled, not disabled, while the save runs, and a second press sends nothing more'."
+   }
+  ]
+ },
+ {
+  "component": "components/modules/tax-vault-module.tsx",
+  "test": "tests/the-tax-vault-keeps-a-familys-tax-documents-by-year-with-their-files.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-30BC92731C14",
+    "it": "CONTROL-30BC92731C14 a failed read shows the error with a retry that re-reads the documents",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-9CE701C636CF",
+    "it": "CONTROL-9CE701C636CF the Add document button opens a blank dialog on the family's current tax year",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-0BB03AA31B5F",
+    "it": "CONTROL-0BB03AA31B5F the download button opens the stored file in the tab it pre-opened, and reports a file that cannot be opened",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-E5AD5953DE8D",
+    "it": "CONTROL-E5AD5953DE8D closing the dialog dismisses it without saving",
+    "note": "Modal's own onClose invoked; dialog gone."
+   },
+   {
+    "id": "CONTROL-5154689EE678",
+    "it": "CONTROL-5154689EE678 the name field takes what is typed and is saved trimmed",
+    "note": "Controlled field with no name attribute; located by its label."
+   },
+   {
+    "id": "CONTROL-E3B9B92A3C70",
+    "it": "CONTROL-E3B9B92A3C70 the tax year field files the document under the year typed and refuses a year outside 1900 to next year",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-010133B579E6",
+    "it": "CONTROL-010133B579E6 the category select offers every tax category and saves the one picked",
+    "note": "Option labels come from a hard-coded English table (lib/finance/tax.ts)."
+   },
+   {
+    "id": "CONTROL-6B032350D8CB",
+    "it": "CONTROL-6B032350D8CB the amount field takes dollars and cents, saves them as cents, and refuses more than the column holds",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-C0F469F69DAD",
+    "it": "CONTROL-C0F469F69DAD the member select offers nobody and each family member and saves the one picked",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-D238CFACFA6A",
+    "it": "CONTROL-D238CFACFA6A the file field uploads the chosen file under the tax year and stores its path, and a file too large is refused",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-03EE24129EED",
+    "it": "CONTROL-03EE24129EED the note field takes what is typed and is saved trimmed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-1646B781B184",
+    "it": "CONTROL-1646B781B184 the Cancel button closes the dialog, saves nothing and forgets what was typed",
+    "note": ""
+   },
+   {
+    "id": "CONTROL-81972A770DD3",
+    "it": "CONTROL-81972A770DD3 the Save button is the form's submit and is busy and disabled while the document is being saved",
+    "note": ""
+   }
+  ]
+ }
+]

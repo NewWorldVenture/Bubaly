@@ -1,0 +1,66 @@
+[
+ {
+  "file": "components/family/check-in-view.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-CA54E568C05E",
+    "file": "components/family/check-in-view.tsx",
+    "control": "Input at line 74",
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "defect": "Place input located by its placeholder, typed and posted; the field works. Defect: it has no label or aria-label (placeholder only), so it has no lasting accessible name."
+   },
+   {
+    "id": "CONTROL-62B3147D2AEC",
+    "file": "components/family/check-in-view.tsx",
+    "control": "Input at line 75",
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "defect": "Note input located by placeholder, typed and posted; works. Defect: placeholder-only, no label/aria-label."
+   },
+   {
+    "id": "CONTROL-B2DF36E1C40F",
+    "file": "components/family/check-in-view.tsx",
+    "control": "button at line 81",
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "defect": "All four status buttons covered (insert args, coordinates, toast, pending/disabled, error path in sibling its). Defect: safety_check_ins is not realtime-published and the component never refreshes, so the new check-in does not appear on screen until reload."
+   },
+   {
+    "id": "CONTROL-8522F5E9116A",
+    "file": "components/family/check-in-view.tsx",
+    "control": "button at line 114",
+    "test": "tests/the-check-in-page-posts-a-members-safety-status-and-lists-the-familys-check-ins.test.ts",
+    "defect": "Asks first (useConfirm with translated text), deletes the row, only on own check-ins, error and RLS-filtered paths toast. Defect: the deleted check-in stays on screen because the component never refreshes a non-published table."
+   }
+  ]
+ },
+ {
+  "file": "components/family/child-access-manager.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-4ACE6EE8163E",
+    "file": "components/family/child-access-manager.tsx",
+    "control": "button at line 91",
+    "test": "tests/the-kid-logins-page-gives-a-child-a-username-and-pin-and-resets-it.test.ts",
+    "defect": "Now line 110; opens the new-PIN row for that child only (covered). Defect: once open there is no way to close it without saving a new PIN, and the Remove login control is hidden meanwhile."
+   }
+  ]
+ },
+ {
+  "file": "components/family/conflict-resolver.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D3887FEBD84C",
+    "file": "components/family/conflict-resolver.tsx",
+    "control": "button at line 140",
+    "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+    "defect": "Success path and refusal path (server reason and fallback) covered. Defect: a thrown/rejected rescheduleEventAction (network drop, expired session) is not caught inside the transition, so no inline error is shown and the error escapes to the route error boundary. Pending state cannot be observed (harness useTransition is always idle)."
+   },
+   {
+    "id": "CONTROL-87B7EC3BF5F9",
+    "file": "components/family/conflict-resolver.tsx",
+    "control": "button at line 163",
+    "test": "tests/the-conflicts-screen-lets-a-family-reschedule-ask-ai-about-or-dismiss-each-double-booking.test.ts",
+    "defect": "POST body, busy/disabled state, ideas list, empty list and server-reason refusal covered. Defect: a non-JSON reply (proxy/gateway HTML page, empty 5xx) makes res.json() throw and the card blames the network ('Network error contacting AI.'); both fallback messages are hard-coded English."
+   }
+  ]
+ }
+]

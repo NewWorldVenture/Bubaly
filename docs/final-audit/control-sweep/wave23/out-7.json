@@ -1,0 +1,50 @@
+{
+  "file": "components/sync/provider-controls.tsx",
+  "test": "tests/the-sync-provider-controls-run-a-sync-now-and-disconnect-the-account.test.ts",
+  "tests_passed": 10,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-D700B6379039",
+      "status": "defect",
+      "it": "CONTROL-D700B6379039 Sync now posts this provider to the generic sync route, shows it is running, then shows the counts",
+      "note": "Works: POSTs {provider} to /api/sync/run, disables and reads 'Syncing…' while in flight, shows counts, route error, status fallback and network error (5 its). Defect: after a sync the page's account badge (sync_status) and 'Last synced' line stay stale because the component never refreshes the server-rendered page, although the route writes sync_accounts.sync_status/last_synced_at. Also hard-coded English: 'Sync now', 'Syncing…', ', N conflict(s) need review'."
+    },
+    {
+      "id": "CONTROL-04293D5189DE",
+      "status": "defect",
+      "it": "CONTROL-04293D5189DE the Disconnect form posts to this provider's disconnect route",
+      "note": "Form posts to /api/sync/{provider}/disconnect (route exists). Defect: one tap deletes every sync_accounts row for the provider (cascading tokens, connections and mappings) and revokes the grant, with no confirmation."
+    },
+    {
+      "id": "CONTROL-0F571B368CDC",
+      "status": "covered",
+      "it": "CONTROL-0F571B368CDC the Disconnect button is the form's named submit and locks while the form is in flight",
+      "note": "SubmitButton: type=submit, named 'Disconnect', disabled + aria-busy while useFormStatus is pending."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Disconnect acts on one tap with no confirmation",
+      "evidence": "components/sync/provider-controls.tsx: <form action={`/api/sync/${provider}/disconnect`} method=\"post\"> with a bare SubmitButton; app/api/sync/[provider]/disconnect/route.ts deletes every matching sync_accounts row (cascading tokens, connections, external mappings) and revokes the provider grant."
+    },
+    {
+      "summary": "After Sync now the page's connection badge and 'Last synced' time stay stale",
+      "evidence": "syncNow() only sets local state; no router.refresh(). The run route updates sync_accounts.sync_status/last_synced_at (lib/sync/engine/generic.ts:92,96) which app/(app)/dashboard/sync/accounts/[provider]/page.tsx renders in the Badge and 'Last synced' line."
+    },
+    {
+      "summary": "Hard-coded English in the sync button and result (not fixed: pure i18n)",
+      "evidence": "provider-controls.tsx: {busy ? 'Syncing…' : 'Sync now'} and `, ${result.conflicts} conflict(s) need review`."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Disconnect acts on one tap with no confirmation: now asks (providerControls.disconnectQ/disconnectBody, 7 catalogues) and posts only on a yes",
+      "commit": "299b66dab"
+    },
+    {
+      "summary": "After Sync now the page's connection badge and 'Last synced' time stay stale: now router.refresh() once the sync route answers",
+      "commit": "299b66dab"
+    }
+  ]
+}

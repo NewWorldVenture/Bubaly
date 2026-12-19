@@ -1,0 +1,79 @@
+[
+ {
+  "component": "components/admin/ticket-row-actions.tsx",
+  "test": "tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-45C0952F9C27",
+    "it": "CONTROL-45C0952F9C27 the More actions button opens and closes the panel it controls, and Escape closes it back onto the button",
+    "note": "Now line 39. Asserts name 'More actions', aria-expanded/aria-controls tied to the panel id, toggle open/closed, real useDismissOnEscape closes on Escape (not on Tab) and refocuses the button. The isPending disabled state is not observable: the hook-slot harness's useTransition always reports false."
+   },
+   {
+    "id": "CONTROL-4B493675E398",
+    "it": "CONTROL-4B493675E398 a click outside the panel closes it without touching the ticket",
+    "note": "Now line 51, aria-hidden click-away backdrop; clicking it closes the panel, no action called, row unchanged."
+   },
+   {
+    "id": "CONTROL-244042C33861",
+    "it": "CONTROL-244042C33861 Mark Resolved resolves this ticket, says so, closes the menu, and the refreshed row offers Reopen instead",
+    "note": "Now line 54. Real resolveTicketAction against InMemorySupabase: status resolved + resolved_at, revalidatePath('/admin/support-tickets'), success toast, panel closes; re-render with saved status shows Close/Reopen/Assign. Failure path (gate forbidden -> 'Not authorized.' toast, menu stays open) in the following it."
+   },
+   {
+    "id": "CONTROL-341BC7E947DF",
+    "it": "CONTROL-341BC7E947DF Close Ticket closes a resolved ticket, and the refreshed row offers only Reopen and Assign to me",
+    "note": "Now line 62. Status closed + closed_at, revalidate, toast; thrown action -> generic error toast in a second it."
+   },
+   {
+    "id": "CONTROL-E6D20602CDFF",
+    "it": "CONTROL-E6D20602CDFF Reopen puts a closed ticket back to open, clears its resolved and closed stamps, and the refreshed row offers Resolve and Close again",
+    "note": "Now line 70. Status open, resolved_at/closed_at null; missing ticket -> 'Ticket not found.' in a second it."
+   },
+   {
+    "id": "CONTROL-AD1B4B649C10",
+    "it": "CONTROL-AD1B4B649C10 Assign to me assigns the ticket to the admin who pressed it, by id and name",
+    "note": "Was the handlerless 'Assign Agent' button; now line 77 'Assign to me' wired to assignTicketToMeAction. Asserts assigned_agent_id/name from the gate user; ok:false with no error -> generic message in a second it."
+   }
+  ]
+ },
+ {
+  "component": "components/marketplace/alert-composer.tsx",
+  "test": "tests/the-alert-composer-saves-a-marketplace-alert-from-a-keyword-type-category-and-max-price.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C868C09FF8AC",
+    "it": "CONTROL-C868C09FF8AC the Keyword box, under its label, sends what the member types as the query",
+    "note": "Controlled input with no name (form does not read FormData); located by label, changed via onChange, value asserted in the action args."
+   },
+   {
+    "id": "CONTROL-DE5C187E6D8B",
+    "it": "CONTROL-DE5C187E6D8B the Type picker offers Any type plus every listing kind and sends the chosen kind",
+    "note": "Options and labels asserted; 'swap' chosen and sent."
+   },
+   {
+    "id": "CONTROL-17C33A1E5B92",
+    "it": "CONTROL-17C33A1E5B92 the Category picker offers Any category plus every category and sends the chosen one",
+    "note": "Options and labels asserted; 'electronics' chosen and sent."
+   },
+   {
+    "id": "CONTROL-AB1122AFDF30",
+    "it": "CONTROL-AB1122AFDF30 the Max price box is a whole-dollar number field and sends the typed cap",
+    "note": "type=number min=0 step=1; '120' sent. Placeholder \"any\" is hard-coded English (minor, recorded)."
+   },
+   {
+    "id": "CONTROL-4219F9A067E2",
+    "it": "CONTROL-4219F9A067E2 the Create alert button is the form's named, enabled submit button",
+    "note": "type=submit, named, enabled, inside the form. Harness useTransition never reports pending, so the pending-disabled state is not observable here; BellPlus icon is decorative."
+   }
+  ]
+ },
+ {
+  "component": "components/admin/reports-toolbar.tsx",
+  "test": null,
+  "controls": []
+ },
+ {
+  "component": "components/modules/event-detail-modal.tsx",
+  "test": null,
+  "controls": []
+ }
+]

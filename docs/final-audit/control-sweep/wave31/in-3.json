@@ -1,0 +1,10 @@
+{
+ "file": "components/admin/super-admin-toggle.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F0B5EDC71B35",
+   "desc": "button at line 49",
+   "then": "\n  return (\n    <button\n      type=\"button\"\n      onClick={toggle}\n      disabled={pending}"
+  }
+ ]
+}

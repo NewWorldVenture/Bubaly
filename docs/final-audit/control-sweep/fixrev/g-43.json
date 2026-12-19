@@ -1,0 +1,80 @@
+[
+ {
+  "file": "components/modules/kitchen-dashboard.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-67EF0C861C12",
+    "file": "components/modules/kitchen-dashboard.tsx",
+    "control": "LeftoverSection at line 159",
+    "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+    "defect": "The card is rendered and its four states asserted, but each row was titled `sourceMeal // name`, so the required name was hidden whenever a source meal was given. Fixed in the second commit."
+   },
+   {
+    "id": "CONTROL-AA9300F0B63F",
+    "file": "components/modules/kitchen-dashboard.tsx",
+    "control": "button at line 305",
+    "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+    "defect": "Deleted on one tap with no confirmation. The first-commit it drives the delete, the screen and the refused case; the fix commit adds the ask-first assertions and a decline case."
+   },
+   {
+    "id": "CONTROL-DC0E52536A66",
+    "file": "components/modules/kitchen-dashboard.tsx",
+    "control": "textarea at line 427",
+    "test": "tests/the-smart-kitchen-shows-tonights-food-logs-leftovers-saves-the-food-score-and-asks-the-chef.test.ts",
+    "defect": "Typing and Cmd/Ctrl+Enter are driven and asserted. Cmd/Ctrl+Enter while a request was out sent it again (ask() had no loading guard); fixed in the second commit. The textarea has only a placeholder for an accessible name (not fixed)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/knowledge-base-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-4C07F6A5737E",
+    "file": "components/modules/knowledge-base-module.tsx",
+    "control": "button at line 183",
+    "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+    "defect": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result."
+   },
+   {
+    "id": "CONTROL-2846D92540C2",
+    "file": "components/modules/knowledge-base-module.tsx",
+    "control": "button at line 187",
+    "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+    "defect": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Confirmation is asked first (useConfirm, translated)."
+   },
+   {
+    "id": "CONTROL-BF765BB39E06",
+    "file": "components/modules/knowledge-base-module.tsx",
+    "control": "form at line 199",
+    "test": "tests/the-family-knowledge-base-keeps-searchable-facts-the-family-can-add-pin-edit-and-forget.test.ts",
+    "defect": "Works and is tested up to the action call and toast, but the list is never re-read afterwards (see defect 1), so the screen does not show the result. Validation and server-refusal paths are covered."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/language-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-45B4BAA1D837",
+    "file": "components/modules/language-module.tsx",
+    "control": "Button at line 158",
+    "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+    "defect": "Header button label is hard-coded English ('New goal' / 'Start a language') although language.startALanguage exists; behaviour (opens blank goal form) is tested in en-US."
+   },
+   {
+    "id": "CONTROL-345861313A6E",
+    "file": "components/modules/language-module.tsx",
+    "control": "button at line 174",
+    "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+    "defect": "Toggle label is hard-coded English ('Show'/'Hide' + ' archived'); behaviour tested in en-US."
+   },
+   {
+    "id": "CONTROL-1797920EC887",
+    "file": "components/modules/language-module.tsx",
+    "control": "Button at line 210",
+    "test": "tests/the-language-module-sets-goals-reviews-cards-and-logs-practice.test.ts",
+    "defect": "Button label 'Log {n} min' is hard-coded English; behaviour tested in en-US."
+   }
+  ]
+ }
+]

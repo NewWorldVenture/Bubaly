@@ -1,0 +1,15 @@
+{
+ "file": "app/(app)/admin/marketing/lead-scores/lead-scores-client.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-F0856AEEBC8B",
+   "desc": "button at line 16",
+   "then": "  const { success, error } = useToast();\n  return (\n    <button\n      onClick={() => startTransition(async () => {\n        try { const { scored } = await recomputeLeadScoresAction(); success(`Recomputed ${scored} lead score${scored === 1 ? '' : 's'}`); }\n        catch { error(t('leadScoresClient.couldNotRecomputeScores')); }"
+  },
+  {
+   "id": "CONTROL-B2B513F6D461",
+   "desc": "button at line 45",
+   "then": "  return (\n    <li>\n      <button onClick={() => setOpen((v) => !v)} className=\"flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-elevated/50\">\n        <span className=\"grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.04] text-sm font-black tabular-nums ring-1 ring-white/10\">\n          {score}\n        </span>"
+  }
+ ]
+}

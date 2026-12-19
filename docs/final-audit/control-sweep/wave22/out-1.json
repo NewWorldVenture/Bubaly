@@ -1,0 +1,48 @@
+{
+  "file": "components/admin/service-descriptions-editor.tsx",
+  "test": "tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts",
+  "tests_passed": 7,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-6F42D11DD670",
+      "status": "covered",
+      "it": "CONTROL-6F42D11DD670 the search box filters the services live by name, route or description",
+      "note": "Search input (now line 90). Types name (case-insensitive), route, description text, a no-match query and clear; asserts visible rows, empty groups hidden, placeholder 'Search services…' (its only accessible name)."
+    },
+    {
+      "id": "CONTROL-5A389802F988",
+      "status": "covered",
+      "it": "CONTROL-5A389802F988 each description box is labelled by its service and typing into it makes the row dirty",
+      "note": "Textarea (now line 128), located via its <label htmlFor>; asserts unique id, maxLength 400, starts from override/default, typing updates value, counter and enables only that row's Save; whitespace-only edit stays clean."
+    },
+    {
+      "id": "CONTROL-11A87454046D",
+      "status": "defect",
+      "it": "CONTROL-11A87454046D Reset drops the override and the row shows the shipped default again",
+      "note": "Reset button (now line 140). Behaviour covered (action called with '', screen shows default, badge and count update, failure restores the box). Defect: it deletes the custom description on one tap with no confirmation."
+    },
+    {
+      "id": "CONTROL-C8D52FCB0882",
+      "status": "covered",
+      "it": "CONTROL-C8D52FCB0882 Save stores the typed description and the row shows it as the custom one",
+      "note": "Save button (now line 147), type=button. Also covered: pending-disabled state and refused-save error toast in sibling its. Label 'Save'/'Saved' is hard-coded English (recorded, not fixed)."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "Reset deletes a service's custom description on one tap with no confirmation.",
+      "evidence": "components/admin/service-descriptions-editor.tsx resetToDefault() calls persist(key, '', 'reset') directly; the server action DELETEs the service_descriptions row for '' and the custom copy is gone for every member with no undo."
+    },
+    {
+      "summary": "Hard-coded English in the editor: the Save/Saved button labels and the header 'N customized' / 'All using defaults' / 'N services'.",
+      "evidence": "components/admin/service-descriptions-editor.tsx lines 98 and 156 render English literals instead of t() lookups, so every locale sees English there."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "Reset now asks (translated, naming the service) before deleting a service's custom description; a declined ask writes nothing.",
+      "commit": "0188a49bfbc60c25221e3ebd5a799426eb22aa89"
+    }
+  ]
+}

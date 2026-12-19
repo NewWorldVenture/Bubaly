@@ -1,0 +1,25 @@
+{
+ "file": "components/admin/service-descriptions-editor.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-6F42D11DD670",
+   "desc": "input at line 66",
+   "then": "        <div className=\"relative w-full sm:max-w-xs\">\n          <Search className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted\" />\n          <input\n            value={query}\n            onChange={(e) => setQuery(e.target.value)}\n            placeholder={t('serviceDescriptionsEditor.searchServices')}"
+  },
+  {
+   "id": "CONTROL-5A389802F988",
+   "desc": "textarea at line 101",
+   "then": "                      <code className=\"hidden text-[11px] text-muted/60 sm:block\">{it.key}</code>\n                    </div>\n                    <textarea\n                      value={value}\n                      onChange={(e) => setValues((v) => ({ ...v, [it.key]: e.target.value }))}\n                      rows={2}"
+  },
+  {
+   "id": "CONTROL-11A87454046D",
+   "desc": "button at line 112",
+   "then": "                      <div className=\"flex items-center gap-2\">\n                        {isOverride && (\n                          <button\n                            type=\"button\" disabled={isBusy}\n                            onClick={() => resetToDefault(it.key)}\n                            className=\"inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50\""
+  },
+  {
+   "id": "CONTROL-C8D52FCB0882",
+   "desc": "button at line 119",
+   "then": "                            <RotateCcw className=\"h-3 w-3\" />{' '}{t('serviceDescriptionsEditor.reset')}</button>\n                        )}\n                        <button\n                          type=\"button\" disabled={!dirty || isBusy}\n                          onClick={() => persist(it.key, value)}\n                          className={cn("
+  }
+ ]
+}

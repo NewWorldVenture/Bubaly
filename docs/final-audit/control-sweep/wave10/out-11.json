@@ -1,0 +1,112 @@
+{
+  "file": "components/modules/expenses-module.tsx",
+  "test": "tests/the-expenses-page-splits-a-shared-cost-settles-each-share-and-removes-a-split.test.ts",
+  "tests_passed": 20,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-E1D4629586B4",
+      "status": "covered",
+      "it": "CONTROL-E1D4629586B4 a failed read shows the error with a retry that re-reads both the splits and the shares",
+      "note": "ErrorState with onRetry=refresh; retry re-reads expense_splits and expense_split_shares and the list heals"
+    },
+    {
+      "id": "CONTROL-F31AA67B61C0",
+      "status": "covered",
+      "it": "CONTROL-F31AA67B61C0 \"Split an expense\" opens a blank dialog dated today in the family's zone",
+      "note": "now hidden from a caregiver (writesShares); date defaults to todayInZone(family tz), checked with Auckland ahead of UTC"
+    },
+    {
+      "id": "CONTROL-22050C3B1B85",
+      "status": "defect",
+      "it": "CONTROL-22050C3B1B85 the Trash asks first, then deletes the split, and does nothing when the user says no",
+      "note": "asks via window.confirm, deletes, toasts; a refused delete toasts the error. DEFECT: the deleted split stays on screen (expense_splits is not in the realtime publication and the handler never re-reads)"
+    },
+    {
+      "id": "CONTROL-53E9A158407B",
+      "status": "defect",
+      "it": "CONTROL-53E9A158407B a share toggle settles an open share and unsettles a settled one",
+      "note": "settle and unsettle land in the database with settled_at; a refused update toasts. DEFECT: the chip, Outstanding and Settle up do not change on screen (expense_split_shares is unpublished; no re-read)"
+    },
+    {
+      "id": "CONTROL-E482F69646C7",
+      "status": "covered",
+      "it": "CONTROL-E482F69646C7 the dialog's own close dismisses it and writes nothing",
+      "note": "Modal onClose invoked directly; dialog gone"
+    },
+    {
+      "id": "CONTROL-8BC3B91F0F7D",
+      "status": "defect",
+      "it": "CONTROL-8BC3B91F0F7D submitting the form splits the cost evenly between everyone and starts the payer's share settled",
+      "note": "insert of split plus even shares, payer share settled, success toast, dialog closes; refused share insert rolls the split back and toasts. DEFECT: the new split never appears on screen (no re-read, tables unpublished)"
+    },
+    {
+      "id": "CONTROL-F580FB9056B5",
+      "status": "covered",
+      "it": "CONTROL-F580FB9056B5 the description field names the split, and a blank or too long one is refused",
+      "note": "located by label; the controlled input has no name attribute (form is state-driven, not FormData); typed value saved trimmed; blank and >120 refused"
+    },
+    {
+      "id": "CONTROL-EDBA2F8876FC",
+      "status": "covered",
+      "it": "CONTROL-EDBA2F8876FC the amount field takes a decimal amount in cents and refuses zero",
+      "note": "type=number, inputMode=decimal, step 0.01; 12.34 -> 1234 cents, shares sum to total; 0 refused"
+    },
+    {
+      "id": "CONTROL-3F0F173C8076",
+      "status": "covered",
+      "it": "CONTROL-3F0F173C8076 the date field sets the day the money was spent",
+      "note": "type=date; 2026-09-30 saved as spent_on"
+    },
+    {
+      "id": "CONTROL-148C44856225",
+      "status": "covered",
+      "it": "CONTROL-148C44856225 the category picker offers every category and files the split under the one picked",
+      "note": "8 options; Travel saved (default Groceries)"
+    },
+    {
+      "id": "CONTROL-16FBBB3095C6",
+      "status": "covered",
+      "it": "CONTROL-16FBBB3095C6 the paid-by picker offers every member and records who paid",
+      "note": "options blank+members; m-cy saved as paid_by and only Cy's share starts settled"
+    },
+    {
+      "id": "CONTROL-57A5F1EBA740",
+      "status": "covered",
+      "it": "CONTROL-57A5F1EBA740 a member chip adds them to the split, and a second tap takes them out again",
+      "note": "chips are type=button; Ben+Cy selected, Ada toggled on and off; shares only for Ben and Cy. Minor a11y: no aria-pressed (recorded, not fixed)"
+    },
+    {
+      "id": "CONTROL-D5C50C22A48A",
+      "status": "covered",
+      "it": "CONTROL-D5C50C22A48A Cancel closes the dialog without saving what was typed",
+      "note": "type=button; dialog gone, no writes"
+    },
+    {
+      "id": "CONTROL-6622B7F55071",
+      "status": "covered",
+      "it": "CONTROL-6622B7F55071 \"Split it\" is the form's submit button and is not busy before a save",
+      "note": "type=submit, not disabled/loading at rest; submitting saves"
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A new split, a settle and a delete do not show on the Expenses page until a reload: the module never re-reads after a write, and expense_splits / expense_split_shares are not in the realtime publication (lib/realtime/published-tables.ts REALTIME_TABLES), so no event ever arrives.",
+      "evidence": "components/modules/expenses-module.tsx save(), toggleSettled(), removeSplit() succeed and toast but call no refresh/setData; useRealtimeQuery opens no channel for an unpublished table. Driven in the test: the database changes, the screen list does not."
+    },
+    {
+      "summary": "Split-between member chips are toggles with no aria-pressed, so a screen reader cannot tell who is in the split (minor a11y, not fixed).",
+      "evidence": "expenses-module.tsx participant <button type=\"button\"> only changes className on selection."
+    },
+    {
+      "summary": "memberName falls back to hard-coded English 'Member' (minor, not fixed).",
+      "evidence": "expenses-module.tsx: memberById.get(id)?.display_name ?? 'Member'"
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A saved split, a settled share and a deleted split now show on the Expenses page at once (each write re-reads what it changed; neither table is realtime-published).",
+      "commit": "d748d9308a235cfbc6abd234f7a9f2c689dcaaae"
+    }
+  ]
+}

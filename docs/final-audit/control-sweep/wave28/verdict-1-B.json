@@ -1,0 +1,5 @@
+{
+  "CONTROL-23B8E5FA8D76": {"verdict": "concern", "reason": "The click really reaches the component's own onClick={reset}, but the type='button' and disabled=false checks only test the harness Button stub, which adds both itself; the real components/ui/button.tsx sets no type, so those two checks pass whatever AppError does."},
+  "CONTROL-81B87A7069F7": {"verdict": "sound", "reason": "The Link stub only passes the component's own href and children through, the named it exists and passes, and removing the link or changing its href or label would fail the exactly-one-link, byName and href '/dashboard' assertions."},
+  "CONTROL-116C78EC6138": {"verdict": "sound", "reason": "The real Button and AppText render with only the react-native hosts and useTheme mocked, the test finds exactly one Pressable, and press() calls the onPress the component passes through, with no skip, early return or zero-run loop on the enabled path; it passes, and toHaveBeenCalledTimes(1) would fail if the press wiring broke."}
+}

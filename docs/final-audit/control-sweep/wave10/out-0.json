@@ -1,0 +1,128 @@
+{
+ "file": "components/modules/behavior-module.tsx",
+ "test": "tests/the-behavior-log-keeps-notes-on-how-each-child-is-doing-and-coaches-the-parents.test.ts",
+ "tests_passed": 21,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-0EA2A8E63CFE",
+   "status": "covered",
+   "it": "CONTROL-0EA2A8E63CFE a failed read shows the error with a retry that re-reads the log",
+   "note": "ErrorState now at line 172; retry re-reads behavior_logs and the list returns."
+  },
+  {
+   "id": "CONTROL-BFE01DB67751",
+   "status": "covered",
+   "it": "CONTROL-BFE01DB67751 the child filter narrows the list to one child and back to all kids",
+   "note": "Now carries aria-label 'Child'; filter narrows to Dan and back to all."
+  },
+  {
+   "id": "CONTROL-0579FDE0D36B",
+   "status": "covered",
+   "it": "CONTROL-0579FDE0D36B the Independence link goes to the independence page",
+   "note": "Link named 'Independence', href /dashboard/independence."
+  },
+  {
+   "id": "CONTROL-8840C4EE2393",
+   "status": "covered",
+   "it": "CONTROL-8840C4EE2393 Log behavior opens a blank dialog prefilled with the family clock, and only a manager is offered it",
+   "note": "Now manager-only (canEdit); teen/child/caregiver are not offered it."
+  },
+  {
+   "id": "CONTROL-C06EE9440D21",
+   "status": "defect",
+   "it": "CONTROL-C06EE9440D21 Generate asks for an insight about the filtered child, shows it pending, then shows the insight and tips",
+   "note": "Request body, pending state, insight and tips covered. Defect: a non-OK reply (403/429/400 with {error}) is shown as an empty insight, the server's message is lost; the network-failure text is hard-coded English."
+  },
+  {
+   "id": "CONTROL-D932E3FFCAB1",
+   "status": "defect",
+   "it": "CONTROL-D932E3FFCAB1 Delete asks first, then deletes the entry; a refused or failed delete is reported",
+   "note": "Asks via confirm, deletes, reports failed and filtered deletes. Defect: behavior_logs is not realtime-published and the handler never re-reads, so the deleted entry stays on screen."
+  },
+  {
+   "id": "CONTROL-A53A0BE0616E",
+   "status": "covered",
+   "it": "CONTROL-A53A0BE0616E closing the dialog dismisses it without writing",
+   "note": "Modal's own onClose invoked; dialog gone, nothing written."
+  },
+  {
+   "id": "CONTROL-B07DDCD6E9C5",
+   "status": "defect",
+   "it": "CONTROL-B07DDCD6E9C5 submitting the form logs the entry by the signed-in adult in this family and closes the dialog",
+   "note": "Insert row, toast and closing covered. Defect: the new entry does not appear on screen after logging (no re-read, table not realtime-published). Fields are controlled and carry no name attribute; save reads React state, not FormData, so each field is driven through its own onChange."
+  },
+  {
+   "id": "CONTROL-F99E9A3CDF76",
+   "status": "covered",
+   "it": "CONTROL-F99E9A3CDF76 the Child picker names whom the entry is about",
+   "note": "Located by label 'Child'; Dan saved as member_id."
+  },
+  {
+   "id": "CONTROL-1DF025D50D46",
+   "status": "covered",
+   "it": "CONTROL-1DF025D50D46 the Kind picker records a concern",
+   "note": "Option labels Positive/Concern/Neutral are hard-coded English in lib/behavior/insights.ts kindMeta."
+  },
+  {
+   "id": "CONTROL-2A5413B5558B",
+   "status": "covered",
+   "it": "CONTROL-2A5413B5558B the Category picker records the category",
+   "note": "Category option labels are raw English keys."
+  },
+  {
+   "id": "CONTROL-A8B93220FFAD",
+   "status": "covered",
+   "it": "CONTROL-A8B93220FFAD the Points box records negative points as a number",
+   "note": "-3 saved as integer -3."
+  },
+  {
+   "id": "CONTROL-9D54D0F8C83A",
+   "status": "covered",
+   "it": "CONTROL-9D54D0F8C83A the When box reads the family clock and saves that instant",
+   "note": "Family zone America/New_York; 18:30 saved as 22:30Z in all three device zones."
+  },
+  {
+   "id": "CONTROL-C160290A06E1",
+   "status": "covered",
+   "it": "CONTROL-C160290A06E1 the Note box records what happened, trimmed",
+   "note": "Placeholder translated; note trimmed."
+  },
+  {
+   "id": "CONTROL-68CC7EEEF38B",
+   "status": "covered",
+   "it": "CONTROL-68CC7EEEF38B Cancel closes the dialog without writing",
+   "note": "type=button; closes, no write."
+  },
+  {
+   "id": "CONTROL-2F9EC0F067C0",
+   "status": "covered",
+   "it": "CONTROL-2F9EC0F067C0 Log it is the form submit, shows pending while saving, and keeps the dialog open on a failed write",
+   "note": "type=submit, disabled while saving, failure toasted and dialog kept. Label 'Log it'/'Save' is hard-coded English."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A logged or deleted behavior entry does not show on screen until the page is reloaded",
+   "evidence": "behavior_logs is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery never re-reads on a change, and save()/remove() in components/modules/behavior-module.tsx toast success without calling refresh()."
+  },
+  {
+   "summary": "A refused AI insight request loses its error and shows a blank insight",
+   "evidence": "getInsight() never checks res.ok; /api/behavior/insight answers 403/429/400 with {error}, which renders as insight '' (behavior-module.tsx getInsight). The catch-path text 'Could not generate an insight right now.' is hard-coded English."
+  },
+  {
+   "summary": "Hard-coded English labels",
+   "evidence": "Submit button 'Save'/'Log it' (behavior-module.tsx), kind labels from kindMeta and the '{n} positive'/'{n} concern' card text are not translated."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A logged or deleted behavior entry does not show on screen until the page is reloaded",
+   "commit": "4e6427a73"
+  },
+  {
+   "summary": "A refused AI insight request loses its error and shows a blank insight",
+   "commit": "4e6427a73"
+  }
+ ]
+}

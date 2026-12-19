@@ -1,0 +1,84 @@
+{
+ "file": "components/admin/member-row-actions.tsx",
+ "test": "tests/the-admin-member-row-menu-edits-a-members-name-and-role-and-removes-them-from-the-family.test.ts",
+ "tests_passed": 12,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-676A3A125D62",
+   "status": "covered",
+   "it": "CONTROL-676A3A125D62 the Row actions button is named and toggles the menu open and shut",
+   "note": "Now line 55; aria-label 'Row actions' asserted, click opens and a second click closes the menu."
+  },
+  {
+   "id": "CONTROL-78109F6C667F",
+   "status": "covered",
+   "it": "CONTROL-78109F6C667F a click on the backdrop behind the open menu closes it, and so does Escape",
+   "note": "Now line 63 (aria-hidden backdrop). Click closes the menu without removing anything; Escape via the real useDismissOnEscape closes it too."
+  },
+  {
+   "id": "CONTROL-EE8BEE933EA7",
+   "status": "covered",
+   "it": "CONTROL-EE8BEE933EA7 Edit member closes the menu and opens the edit dialog filled with the member as they are",
+   "note": "Now line 65."
+  },
+  {
+   "id": "CONTROL-1837407D5B9B",
+   "status": "defect",
+   "it": "CONTROL-1837407D5B9B asks first, then removes this member, closes the menu, says so and refreshes the page",
+   "note": "Now line 68. Confirm (translated, native confirm()), decline writes nothing, accept calls adminRemoveMemberAction('member-7'), item disabled while running, success toast, router.refresh; refused/warning paths covered in the sibling it. Defect: a rejected server action (unreachable server) leaves no error and never clears busy, so the item stays disabled."
+  },
+  {
+   "id": "CONTROL-56AA610E2884",
+   "status": "covered",
+   "it": "CONTROL-56AA610E2884 the dialog is titled Edit member and its own close dismisses it without saving",
+   "note": "Now line 76; Modal onClose invoked, dialog gone, nothing saved."
+  },
+  {
+   "id": "CONTROL-DE27F7AAE1CF",
+   "status": "defect",
+   "it": "CONTROL-DE27F7AAE1CF submitting the form saves the new name and role for this member, closes the dialog, says so and refreshes",
+   "note": "Now line 77. Trimmed name and new role sent to adminUpdateMemberAction, success toast, refresh, dialog closes, reopened row shows saved values; refusal/warning in sibling it. Defect: a rejected server action leaves Save stuck on 'Saving…' with no error."
+  },
+  {
+   "id": "CONTROL-69A31C3B1F08",
+   "status": "covered",
+   "it": "CONTROL-69A31C3B1F08 the Name field is labelled, named display_name, holds the current name, and a blank name is refused before any save",
+   "note": "Now line 79; located by label 'Name', name=display_name, blank refused with 'Name is required', non-default name 'Augusta Ada King' saved."
+  },
+  {
+   "id": "CONTROL-8FB91E20D924",
+   "status": "covered",
+   "it": "CONTROL-8FB91E20D924 the Role select is labelled, named role, offers every role by its translated label, and the picked role is saved",
+   "note": "Now line 83; options come from ROLE_ORDER with translated trustRole.* labels; non-default 'teen' saved."
+  },
+  {
+   "id": "CONTROL-258490F36582",
+   "status": "covered",
+   "it": "CONTROL-258490F36582 Cancel is a plain button that closes the dialog without saving",
+   "note": "Now line 89; type=button asserted."
+  },
+  {
+   "id": "CONTROL-4F0C40797800",
+   "status": "defect",
+   "it": "CONTROL-4F0C40797800 Save changes is the form submit, and is disabled while the save is in flight",
+   "note": "Now line 90; type=submit, disabled with 'Saving…' while pending. Defect: its text 'Save changes'/'Saving…' is hard-coded English, not from the catalogue."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A server action that rejects (server unreachable, new deploy) is not caught in removeFromFamily or saveEdit: busy is never cleared and no error is shown, so Save stays disabled on 'Saving…' and Remove from family stays disabled with nothing said.",
+   "evidence": "components/admin/member-row-actions.tsx lines 27-30 and 43-45: setBusy(true); const res = await admin...Action(...); setBusy(false); with no try/catch/finally."
+  },
+  {
+   "summary": "The edit dialog's submit button text is hard-coded English ('Save changes' / 'Saving…') instead of translated.",
+   "evidence": "components/admin/member-row-actions.tsx line 90: {busy ? 'Saving…' : 'Save changes'}."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A rejected adminRemoveMemberAction / adminUpdateMemberAction (server unreachable) now shows 'Could not remove/update that member.' and clears busy, so Remove and Save are not left stuck disabled.",
+   "commit": "5a364afb6"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "file": "components/modules/trip-memories-module.tsx",
+  "test": "tests/the-trip-memories-page-keeps-a-familys-dated-trip-moments-with-a-photo-and-lets-a-parent-delete-one.test.ts",
+  "tests_passed": 22,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-1DAD0DD7B78D",
+      "status": "covered",
+      "it": "CONTROL-1DAD0DD7B78D a failed read shows the error with a retry that re-reads the memories and the trips",
+      "note": "Now line 128. Retry re-reads trip_memories and vacations; list shows after."
+    },
+    {
+      "id": "CONTROL-E3F55C62E0D6",
+      "status": "covered",
+      "it": "CONTROL-E3F55C62E0D6 the Add memory button opens a blank dialog dated today on the family's calendar",
+      "note": "Now line 136; blank() takes the family zone. Defect: also offered to a guest, whom trip_memories_insert (0481) refuses."
+    },
+    {
+      "id": "CONTROL-D9DA10C89D94",
+      "status": "defect",
+      "it": "CONTROL-D9DA10C89D94 a parent's delete asks first, then removes the memory and its photo and says so",
+      "note": "Now line 163, manager-only, asks via translated window.confirm. Defect: the deleted memory stays on screen (trip_memories is not in the realtime publication and remove() never re-reads)."
+    },
+    {
+      "id": "CONTROL-5066FB2564D4",
+      "status": "covered",
+      "it": "CONTROL-5066FB2564D4 closing the dialog dismisses it and saves nothing",
+      "note": "Modal onClose invoked; dialog gone, no write."
+    },
+    {
+      "id": "CONTROL-C5ACE7C0F3BB",
+      "status": "defect",
+      "it": "CONTROL-C5ACE7C0F3BB submitting the form saves the memory with everything entered, closes the dialog and says so",
+      "note": "Defects: the saved memory does not appear on screen until reload (no re-read, table not realtime); a photo uploaded before a refused insert is left in the bucket with nothing pointing at it; a blank title makes Save do nothing, silently."
+    },
+    {
+      "id": "CONTROL-99EE07424591",
+      "status": "covered",
+      "it": "CONTROL-99EE07424591 the title field takes what is typed and is saved trimmed",
+      "note": "Located by label (controlled input, no name attribute; component reads state, not FormData)."
+    },
+    {
+      "id": "CONTROL-97AE812D01A7",
+      "status": "covered",
+      "it": "CONTROL-97AE812D01A7 the date field is a date picker and saves the day picked",
+      "note": "Located by label; non-default day 2024-07-04 saved. Defect elsewhere: the card shows the day without its year."
+    },
+    {
+      "id": "CONTROL-42D84E8BC5E7",
+      "status": "covered",
+      "it": "CONTROL-42D84E8BC5E7 the location field takes a place and saves it trimmed",
+      "note": "Located by label."
+    },
+    {
+      "id": "CONTROL-024189F6AD06",
+      "status": "covered",
+      "it": "CONTROL-024189F6AD06 the trip select offers none and each of the family's trips and saves the one picked",
+      "note": "Located by label; hidden when the family has no trips (separate it)."
+    },
+    {
+      "id": "CONTROL-64596AB25EAC",
+      "status": "covered",
+      "it": "CONTROL-64596AB25EAC the member select offers none and each family member and saves the one picked",
+      "note": "Located by label."
+    },
+    {
+      "id": "CONTROL-BF8B83C539BA",
+      "status": "covered",
+      "it": "CONTROL-BF8B83C539BA the note field takes what is typed and is saved trimmed",
+      "note": "Located by label."
+    },
+    {
+      "id": "CONTROL-837E7BA71025",
+      "status": "covered",
+      "it": "CONTROL-837E7BA71025 the photo field takes an image, uploads it with the memory, and refuses one too large out loud",
+      "note": "Too-large toast is now translated (modules.fileTooLargeNamed); picker cleared."
+    },
+    {
+      "id": "CONTROL-B6BD4DC47227",
+      "status": "covered",
+      "it": "CONTROL-B6BD4DC47227 Cancel closes the dialog and saves nothing",
+      "note": "type=button asserted."
+    },
+    {
+      "id": "CONTROL-451B23AFFB02",
+      "status": "covered",
+      "it": "CONTROL-451B23AFFB02 Save memory is the form's submit button and shows it is busy while the memory is saved",
+      "note": "type=submit asserted; loading/disabled while the insert is held."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "A saved memory does not appear on the page until a reload.",
+      "evidence": "save() never re-reads; trip_memories is not in REALTIME_TABLES (lib/realtime/published-tables.ts), so useRealtimeQuery never refreshes on its own."
+    },
+    {
+      "summary": "A deleted memory stays on the page until a reload.",
+      "evidence": "remove() never re-reads; same publication gap."
+    },
+    {
+      "summary": "A photo uploaded ahead of a refused or failed insert is left orphaned in the documents bucket.",
+      "evidence": "save(): uploadFamilyDocument runs first; on insert error it only toasts, never removeFamilyDocument (tax-vault-module has discardUpload for exactly this)."
+    },
+    {
+      "summary": "A guest is offered Add memory, which the database refuses.",
+      "evidence": "0481 trip_memories_insert requires family_role <> 'guest'; the button has no role check, so a guest fills the form, uploads a photo, and gets an RLS error (photo orphaned)."
+    },
+    {
+      "summary": "A memory's day is shown without its year.",
+      "evidence": "fmtDate(m.memory_date) uses the default 'EEE, MMM d'; memories span years (2025 vs 2026 trips look the same)."
+    },
+    {
+      "summary": "Saving with a blank title does nothing, silently.",
+      "evidence": "save(): `if (!form || !form.title.trim()) return;` with no message."
+    },
+    {
+      "summary": "Hard-coded English: the 'Other memories' heading and the 'Trip' fallback name.",
+      "evidence": "Lines 54 and 145 (minor; not fixed)."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "A saved memory now appears on the page at once (re-read after save).",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    },
+    {
+      "summary": "A deleted memory now leaves the page at once (re-read after delete).",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    },
+    {
+      "summary": "A photo uploaded ahead of a refused or failed insert is removed again.",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    },
+    {
+      "summary": "A guest is no longer offered Add memory, which the database refuses.",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    },
+    {
+      "summary": "A memory's day is shown with its year.",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    },
+    {
+      "summary": "A blank title is refused out loud (actions.aTitleIsRequired).",
+      "commit": "06db4a62026e7545a8ebbb0d2629d2f7a2c373dd"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "file": "components/modules/savings-coach-card.tsx",
+ "test": "tests/the-savings-coach-card-asks-for-savings-suggestions-and-shows-the-answer-or-why-there-is-none.test.ts",
+ "tests_passed": 5,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-DF0428458B64",
+   "status": "defect",
+   "it": "CONTROL-DF0428458B64 the Analyze my finances button asks the savings route once and shows its summary and suggestions",
+   "note": "The button itself is driven and asserted (name, type=button, one POST to /api/ai/savings, summary and list shown, busy/disabled while waiting, refusal and failure shown as alerts). Defect: a 200 answer that carries nothing readable leaves the card blank after the press."
+  }
+ ],
+ "defects": [
+  {
+   "summary": "A successful (200) savings answer with no readable summary and no suggestions (for example a body that is not JSON) stops the spinner and shows nothing at all: no result and no error.",
+   "evidence": "components/modules/savings-coach-card.tsx run(): `res.json().catch(() => null)` then readSavingsAnswer(true, null, fallback) returns { summary:'', suggestions:[], error:null }, so the result block renders an empty list and no alert."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "A 200 savings answer with no readable summary and no suggestions now shows 'Recommendations are temporarily unavailable.' as an alert instead of a blank card.",
+   "commit": "ca9b6797a"
+  }
+ ],
+ "tests_passed_after_fix": 6,
+ "notes": "tests/mobile-assistant-i18n.test.ts 'is reproducibly generated' fails on this branch before and after this work (stale generated mobile catalogue; no catalogue touched here). The card is offered to non-adults on /dashboard/subscriptions, who get the route's refusal as an alert: an already-audited choice (P-37), not changed."
+}

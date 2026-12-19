@@ -1,0 +1,75 @@
+[
+ {
+  "component": "components/assistant/conversation-pane.tsx",
+  "test": "tests/the-assistant-conversation-pane-switches-renames-and-deletes-saved-chats.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-E3C050D81ED6",
+    "it": "CONTROL-E3C050D81ED6 the header button opens and closes the saved-chat list and names the active chat",
+    "note": "Disclosure toggle (now line 47). Clicks twice; asserts aria-expanded and the list's hidden flip, and the active title shown. Its visible count '{n} saved' is hard-coded English (recorded as a minor defect, not fixed)."
+   },
+   {
+    "id": "CONTROL-4C03FC2EA6B2",
+    "it": "CONTROL-4C03FC2EA6B2 the New chat button is named and starts a new conversation",
+    "note": "Now line 59. Accessible name 'New chat' (translated); click calls onNew once. The visible 'New' span is hard-coded English (minor, not fixed)."
+   },
+   {
+    "id": "CONTROL-F6537D4361BC",
+    "it": "CONTROL-F6537D4361BC a failed list load shows the error in place of the list, and Try again retries it",
+    "note": "Now line 68. Real ErrorState: message shown, Load more hidden, Try again calls onRetry; a later load replaces the error with the list."
+   },
+   {
+    "id": "CONTROL-381D92819C5E",
+    "it": "CONTROL-381D92819C5E tapping a saved chat opens that chat and folds the list away",
+    "note": "Now line 75. Click on the second chat calls onSelect('c2') and closes the disclosure; aria-current moves to it on re-render."
+   },
+   {
+    "id": "CONTROL-35601EF17F82",
+    "it": "CONTROL-35601EF17F82 each chat has a named Rename button that hands the module its id and current title",
+    "note": "Now line 84. Named 'Rename: <title>' via itemAction.renameTitled; calls onRename(id, title), and ('c3','') for an untitled chat."
+   },
+   {
+    "id": "CONTROL-AB17ED2CE934",
+    "it": "CONTROL-AB17ED2CE934 each chat has a named Delete button that reports that chat, and the module drops it from the list",
+    "note": "Now line 87. Calls onDelete('c2'); the pane is presentational and the mounted handler (components/modules/assistant-module.tsx deleteConversation, line 425) asks confirm() before deleting, so not a one-tap delete. Re-render with the shorter list drops the row and the count."
+   }
+  ]
+ },
+ {
+  "component": "components/auth/join-invite.tsx",
+  "test": "tests/the-join-page-sends-a-signed-out-invitee-to-sign-in-or-sign-up-and-back-to-the-invite.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-66BEF504F307",
+    "it": "CONTROL-66BEF504F307 CONTROL-9178B65A9A14 \"Sign in\" is a named link to the login page that returns to this invite",
+    "note": "href /login?redirect=<encoded /join?token=...>, token round-trips through double encoding; login route exists"
+   },
+   {
+    "id": "CONTROL-6B3DFA67B0E9",
+    "it": "CONTROL-6B3DFA67B0E9 CONTROL-8FD0D9B86A95 \"Create account\" is a named link to the signup page that returns to this invite",
+    "note": "href /signup?redirect=<encoded invite path>; signup route exists"
+   },
+   {
+    "id": "CONTROL-42F3C6A2F30A",
+    "it": "CONTROL-42F3C6A2F30A CONTROL-DD4A1C5AFFF1 \"Go to dashboard\" is a named link to the dashboard, under the reason",
+    "note": "href /dashboard under missing-token reason; also under an invalid-invite preview"
+   }
+  ]
+ },
+ {
+  "component": "components/admin/report-moderation.tsx",
+  "test": "tests/a-super-admin-starts-a-review-of-a-marketplace-report-then-actions-or-dismisses-it.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4CB5C5253934",
+    "it": "CONTROL-4CB5C5253934 CONTROL-6C3903C29416 the withdraw tick is labelled, on by default, and unticking it keeps the listing up when actioning",
+    "note": "Label wraps the checkbox with its text."
+   },
+   {
+    "id": "CONTROL-6C3903C29416",
+    "it": "CONTROL-4CB5C5253934 CONTROL-6C3903C29416 the withdraw tick is labelled, on by default, and unticking it keeps the listing up when actioning",
+    "note": "Default true; untick sends withdrawListing:false, re-tick sends true."
+   }
+  ]
+ }
+]

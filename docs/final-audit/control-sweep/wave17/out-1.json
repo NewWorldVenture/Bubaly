@@ -1,0 +1,12 @@
+{"file":"components/admin/ticket-row-actions.tsx",
+ "test":"tests/the-ticket-row-menu-lets-an-admin-resolve-close-reopen-or-take-a-support-ticket.test.ts",
+ "tests_passed":10, "zones_ok":true, "commit":"1462ed836",
+ "controls":[
+  {"id":"CONTROL-45C0952F9C27","status":"covered","it":"CONTROL-45C0952F9C27 the More actions button opens and closes the panel it controls, and Escape closes it back onto the button","note":"Now line 39. Asserts name 'More actions', aria-expanded/aria-controls tied to the panel id, toggle open/closed, real useDismissOnEscape closes on Escape (not on Tab) and refocuses the button. The isPending disabled state is not observable: the hook-slot harness's useTransition always reports false."},
+  {"id":"CONTROL-4B493675E398","status":"covered","it":"CONTROL-4B493675E398 a click outside the panel closes it without touching the ticket","note":"Now line 51, aria-hidden click-away backdrop; clicking it closes the panel, no action called, row unchanged."},
+  {"id":"CONTROL-244042C33861","status":"covered","it":"CONTROL-244042C33861 Mark Resolved resolves this ticket, says so, closes the menu, and the refreshed row offers Reopen instead","note":"Now line 54. Real resolveTicketAction against InMemorySupabase: status resolved + resolved_at, revalidatePath('/admin/support-tickets'), success toast, panel closes; re-render with saved status shows Close/Reopen/Assign. Failure path (gate forbidden -> 'Not authorized.' toast, menu stays open) in the following it."},
+  {"id":"CONTROL-341BC7E947DF","status":"covered","it":"CONTROL-341BC7E947DF Close Ticket closes a resolved ticket, and the refreshed row offers only Reopen and Assign to me","note":"Now line 62. Status closed + closed_at, revalidate, toast; thrown action -> generic error toast in a second it."},
+  {"id":"CONTROL-E6D20602CDFF","status":"covered","it":"CONTROL-E6D20602CDFF Reopen puts a closed ticket back to open, clears its resolved and closed stamps, and the refreshed row offers Resolve and Close again","note":"Now line 70. Status open, resolved_at/closed_at null; missing ticket -> 'Ticket not found.' in a second it."},
+  {"id":"CONTROL-AD1B4B649C10","status":"covered","it":"CONTROL-AD1B4B649C10 Assign to me assigns the ticket to the admin who pressed it, by id and name","note":"Was the handlerless 'Assign Agent' button; now line 77 'Assign to me' wired to assignTicketToMeAction. Asserts assigned_agent_id/name from the gate user; ok:false with no error -> generic message in a second it."}
+ ],
+ "defects":[]}

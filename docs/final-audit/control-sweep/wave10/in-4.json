@@ -1,0 +1,80 @@
+{
+ "file": "components/modules/binder-module.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-C7399DA5866F",
+   "desc": "ErrorState at line 61",
+   "then": "\n  if (loading) return <SkeletonList />;\n  if (error) return <ErrorState message={t('binderModule.couldNotLoadHouseholdBinder')} onRetry={refresh} />;\n\n  return (\n    <div className=\"space-y-5\">"
+  },
+  {
+   "id": "CONTROL-0C147C1EA017",
+   "desc": "Button at line 72",
+   "then": "        <div className=\"flex items-center gap-2\">\n          <AiInsight kind=\"binder\" iconOnly />\n          <Button onClick={() => setForm(blank())}><Plus className=\"h-4 w-4\" /> {t('binder.addEntry')}</Button>\n        </div>\n      </div>\n"
+  },
+  {
+   "id": "CONTROL-8731AB0F4805",
+   "desc": "button at line 92",
+   "then": "                  </div>\n                  <div className=\"flex shrink-0 items-center gap-2\">\n                    {i.is_sensitive && i.value && <button onClick={() => toggleReveal(i.id)} className=\"text-muted hover:text-fg\" aria-label={t('binder.reveal')}>{show ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}</button>}\n                    <button onClick={() => edit(i)} className=\"text-muted hover:text-fg\" aria-label={t('binder.edit')}><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(i.id)} className=\"text-muted hover:text-danger\" aria-label={t('binder.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>"
+  },
+  {
+   "id": "CONTROL-CEF72F9B2681",
+   "desc": "button at line 93",
+   "then": "                  <div className=\"flex shrink-0 items-center gap-2\">\n                    {i.is_sensitive && i.value && <button onClick={() => toggleReveal(i.id)} className=\"text-muted hover:text-fg\" aria-label={t('binder.reveal')}>{show ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}</button>}\n                    <button onClick={() => edit(i)} className=\"text-muted hover:text-fg\" aria-label={t('binder.edit')}><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(i.id)} className=\"text-muted hover:text-danger\" aria-label={t('binder.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>"
+  },
+  {
+   "id": "CONTROL-5E1C4503E1BE",
+   "desc": "button at line 94",
+   "then": "                    {i.is_sensitive && i.value && <button onClick={() => toggleReveal(i.id)} className=\"text-muted hover:text-fg\" aria-label={t('binder.reveal')}>{show ? <EyeOff className=\"h-4 w-4\" /> : <Eye className=\"h-4 w-4\" />}</button>}\n                    <button onClick={() => edit(i)} className=\"text-muted hover:text-fg\" aria-label={t('binder.edit')}><Pencil className=\"h-4 w-4\" /></button>\n                    <button onClick={() => remove(i.id)} className=\"text-muted hover:text-danger\" aria-label={t('binder.delete')}><Trash2 className=\"h-4 w-4\" /></button>\n                  </div>\n                </div>\n              );"
+  },
+  {
+   "id": "CONTROL-443323990C45",
+   "desc": "Modal at line 104",
+   "then": "\n      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit entry' : 'Add entry'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('binder.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{BINDER_CATEGORIES.map((c) => <option key={c} value={c}>{binderCategoryLabel(c)}</option>)}</Select>}</Field>\n            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-00031900EA73",
+   "desc": "form at line 105",
+   "then": "      {form && (\n        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit entry' : 'Add entry'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('binder.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{BINDER_CATEGORIES.map((c) => <option key={c} value={c}>{binderCategoryLabel(c)}</option>)}</Select>}</Field>\n            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>\n            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>"
+  },
+  {
+   "id": "CONTROL-A5FC52901D91",
+   "desc": "Select at line 106",
+   "then": "        <Modal open onClose={() => setForm(null)} title={form.id ? 'Edit entry' : 'Add entry'}>\n          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('binder.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{BINDER_CATEGORIES.map((c) => <option key={c} value={c}>{binderCategoryLabel(c)}</option>)}</Select>}</Field>\n            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>\n            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>"
+  },
+  {
+   "id": "CONTROL-953121F70F46",
+   "desc": "Input at line 107",
+   "then": "          <form onSubmit={save} className=\"space-y-3\">\n            <Field label={t('binder.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{BINDER_CATEGORIES.map((c) => <option key={c} value={c}>{binderCategoryLabel(c)}</option>)}</Select>}</Field>\n            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>\n            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>"
+  },
+  {
+   "id": "CONTROL-86E3F94F4EC0",
+   "desc": "Input at line 108",
+   "then": "            <Field label={t('binder.category')}>{(id) => <Select id={id} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{BINDER_CATEGORIES.map((c) => <option key={c} value={c}>{binderCategoryLabel(c)}</option>)}</Select>}</Field>\n            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>\n            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>\n            <div className=\"flex justify-end gap-2\">"
+  },
+  {
+   "id": "CONTROL-435A70456048",
+   "desc": "Textarea at line 109",
+   "then": "            <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>\n            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>"
+  },
+  {
+   "id": "CONTROL-93D0461D8854",
+   "desc": "label at line 110",
+   "then": "            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-EC0BDFCB5CD0",
+   "desc": "input at line 110",
+   "then": "            <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>\n            <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>\n            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>"
+  },
+  {
+   "id": "CONTROL-6C42BEFFC3B1",
+   "desc": "Button at line 112",
+   "then": "            <label className=\"flex items-center gap-2 text-sm text-muted\"><input type=\"checkbox\" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className=\"h-4 w-4 accent-[var(--brand)]\" /> {t('binder.sensitiveMaskByDefault')}</label>\n            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>"
+  },
+  {
+   "id": "CONTROL-15F8272E4D19",
+   "desc": "Button at line 113",
+   "then": "            <div className=\"flex justify-end gap-2\">\n              <Button type=\"button\" variant=\"secondary\" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>\n              <Button type=\"submit\">{form.id ? 'Save' : 'Add'}</Button>\n            </div>\n          </form>\n        </Modal>"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "CONTROL-D464CA682485": {
+  "verdict": "sound",
+  "reason": "ErrorState is a test-local stub, but its button calls the component own onRetry and the extra families read plus healed screen are asserted."
+ },
+ "CONTROL-5AE7593F8273": {
+  "verdict": "sound"
+ },
+ "CONTROL-7B61693E3397": {
+  "verdict": "sound"
+ },
+ "CONTROL-E429F4A67DE9": {
+  "verdict": "sound"
+ },
+ "CONTROL-05703FFE79AE": {
+  "verdict": "sound",
+  "reason": "State changes asserted through scrim count; Escape goes through the component own keydown listener (asserted to be registered)."
+ },
+ "CONTROL-2EC1F9785B8E": {
+  "verdict": "sound"
+ },
+ "CONTROL-71BBEEB796C7": {
+  "verdict": "sound"
+ },
+ "CONTROL-1292EDB821A6": {
+  "verdict": "sound"
+ },
+ "CONTROL-9B9005CDE107": {
+  "verdict": "sound"
+ },
+ "CONTROL-24C7EA92E552": {
+  "verdict": "sound"
+ },
+ "CONTROL-E0AA949A7AFD": {
+  "verdict": "sound"
+ },
+ "CONTROL-CF53AC8088A5": {
+  "verdict": "sound"
+ },
+ "CONTROL-5E1688204A8B": {
+  "verdict": "sound"
+ },
+ "CONTROL-72A01EFAD5D0": {
+  "verdict": "sound"
+ },
+ "CONTROL-E8416717E977": {
+  "verdict": "sound"
+ },
+ "CONTROL-B4D355581E6F": {
+  "verdict": "sound"
+ },
+ "CONTROL-D2DEAACA904F": {
+  "verdict": "sound",
+  "reason": "Card list compared with toEqual against five exact rows, so the filter cannot match zero and pass."
+ },
+ "CONTROL-1AE1CF5E2533": {
+  "verdict": "sound"
+ },
+ "CONTROL-C7CA4EBF1D03": {
+  "verdict": "sound"
+ },
+ "CONTROL-149587AA0127": {
+  "verdict": "sound"
+ },
+ "CONTROL-D7CC06764FBE": {
+  "verdict": "sound"
+ },
+ "CONTROL-E5539D5FBEAA": {
+  "verdict": "sound"
+ },
+ "CONTROL-A6FC1A211CD7": {
+  "verdict": "sound"
+ },
+ "CONTROL-30B14F38E5C5": {
+  "verdict": "sound"
+ },
+ "CONTROL-D525B0679E14": {
+  "verdict": "sound"
+ },
+ "CONTROL-8BFD1C22C904": {
+  "verdict": "sound"
+ },
+ "CONTROL-9E6F3459BFAE": {
+  "verdict": "sound"
+ },
+ "CONTROL-D95314F6C141": {
+  "verdict": "sound"
+ },
+ "CONTROL-04E96E8BB351": {
+  "verdict": "sound"
+ },
+ "CONTROL-451DEAA15FED": {
+  "verdict": "sound"
+ },
+ "CONTROL-017E9E6C38BD": {
+  "verdict": "sound"
+ },
+ "CONTROL-4968FB0A171B": {
+  "verdict": "sound"
+ },
+ "CONTROL-0A96DCECA287": {
+  "verdict": "sound"
+ },
+ "CONTROL-1DF3ADC50414": {
+  "verdict": "sound"
+ },
+ "CONTROL-90A299E1A612": {
+  "verdict": "sound"
+ },
+ "CONTROL-8B7B99F24F87": {
+  "verdict": "sound"
+ },
+ "CONTROL-3E8CC9293022": {
+  "verdict": "sound"
+ },
+ "CONTROL-97FFC5BFF3C0": {
+  "verdict": "sound"
+ },
+ "CONTROL-22685339A9AE": {
+  "verdict": "sound"
+ },
+ "CONTROL-2B59C2E2388D": {
+  "verdict": "sound"
+ },
+ "CONTROL-2879BF7D74D5": {
+  "verdict": "sound"
+ },
+ "CONTROL-246181907C29": {
+  "verdict": "sound"
+ },
+ "CONTROL-DBA525218212": {
+  "verdict": "sound"
+ },
+ "CONTROL-26CC1A10AF3D": {
+  "verdict": "sound"
+ },
+ "CONTROL-EEAF54B5328E": {
+  "verdict": "sound"
+ },
+ "CONTROL-E94C4BD07A83": {
+  "verdict": "sound"
+ },
+ "CONTROL-968529FC5EED": {
+  "verdict": "sound"
+ },
+ "CONTROL-43D764CEE4FD": {
+  "verdict": "sound"
+ },
+ "CONTROL-5B6BCF972077": {
+  "verdict": "sound"
+ }
+}

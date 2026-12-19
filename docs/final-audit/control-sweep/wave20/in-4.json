@@ -1,0 +1,30 @@
+{
+ "file": "components/family/record-actions.tsx",
+ "controls": [
+  {
+   "id": "CONTROL-B40BA5E4F3A0",
+   "desc": "button at line 19",
+   "then": "  const [pending, start] = useTransition();\n  return (\n    <button\n      type=\"button\"\n      aria-label={label}\n      disabled={pending}"
+  },
+  {
+   "id": "CONTROL-6AA6223923E2",
+   "desc": "button at line 39",
+   "then": "  return (\n    <div className=\"flex items-center gap-2\">\n      <button\n        type=\"button\" disabled={pending} onClick={() => act('accepted')}\n        className=\"inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50\"\n      >"
+  },
+  {
+   "id": "CONTROL-47CEF8F631CE",
+   "desc": "button at line 45",
+   "then": "        <Check className=\"h-3.5 w-3.5\" /> {t('recordActions.accept')}\n      </button>\n      <button\n        type=\"button\" disabled={pending} onClick={() => act('dismissed')}\n        className=\"inline-flex items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-semibold text-muted hover:bg-white/10 disabled:opacity-50\"\n      >"
+  },
+  {
+   "id": "CONTROL-1CDA1725C09E",
+   "desc": "button at line 63",
+   "then": "  return (\n    <div className=\"flex items-center gap-2\">\n      <button\n        type=\"button\" disabled={pending} onClick={() => act('approved')}\n        className={cn('inline-flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50')}\n      >"
+  },
+  {
+   "id": "CONTROL-CB8447A76FE8",
+   "desc": "button at line 69",
+   "then": "        {pending ? <Loader2 className=\"h-3.5 w-3.5 animate-spin\" /> : <Check className=\"h-3.5 w-3.5\" />} {t('recordActions.approve')}\n      </button>\n      <button\n        type=\"button\" disabled={pending} onClick={() => act('skipped')}\n        className=\"inline-flex items-center gap-1 rounded-lg bg-white/5 px-3 py-1.5 text-xs font-semibold text-muted hover:bg-white/10 disabled:opacity-50\"\n      >"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "file": "components/modules/contact-timeline-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0E3B13079452",
+    "file": "components/modules/contact-timeline-module.tsx",
+    "control": "form at line 124",
+    "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+    "defect": "Form drives logInteractionAction with the real FormData and closes; refusal shown inline. Defect: an earlier failure's error stayed on screen after a later successful log. Fixed in second commit; regression it: 'CONTROL-0E3B13079452 a log that succeeds on the second try takes the first try\u2019s error off the screen'. The new timeline row arrives by the action's revalidatePath (server props), not client state."
+   },
+   {
+    "id": "CONTROL-34366635601F",
+    "file": "components/modules/contact-timeline-module.tsx",
+    "control": "input at line 139",
+    "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+    "defect": "Defect: a title of only spaces passes `required`, the action returns without saving, and the composer closed as if saved. Fixed in second commit; regression it: 'CONTROL-34366635601F a title of only spaces is refused on the screen instead of closing the composer with nothing saved'. Minor a11y, not fixed: named by placeholder only."
+   },
+   {
+    "id": "CONTROL-4E3492FFF496",
+    "file": "components/modules/contact-timeline-module.tsx",
+    "control": "button at line 240",
+    "test": "tests/a-contacts-timeline-logs-a-touch-deletes-an-entry-and-drafts-a-reconnect-message.test.ts",
+    "defect": "Defect: a rejected draft request (offline/dropped) was uncaught in the transition, which sends the user to the route error page. Fixed in second commit; regression it: 'CONTROL-4E3492FFF496 a draft request that never reaches the server shows an error with Try again, not the route\u2019s error page'."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/contacts-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-C2499179A8FC",
+    "file": "components/modules/contacts-module.tsx",
+    "control": "button at line 300",
+    "test": "tests/the-contact-book-lists-searches-filters-opens-saves-and-deletes-a-familys-contacts.test.ts",
+    "defect": "DEFECT: the test proves the phone number reaches the clipboard, but the button gives no confirmation and its promise is neither awaited nor caught (see defects)."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/decisions-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-AD4ADF5BAED8",
+    "file": "components/modules/decisions-module.tsx",
+    "control": "AddDecisionModal at line 215",
+    "test": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+    "defect": "Mount wiring is driven (save closes the dialog and toasts Decision created; onError toasts), but onSaved never re-reads family_decisions, so the new decision is not on screen. See defects[0]."
+   },
+   {
+    "id": "CONTROL-D4E903D33C6A",
+    "file": "components/modules/decisions-module.tsx",
+    "control": "AddOptionModal at line 221",
+    "test": "tests/the-decision-engine-scores-a-familys-options-and-records-the-choice.test.ts",
+    "defect": "Mount wiring is driven (option is saved against the selected decision, dialog closes, toast), but onSaved never re-reads decision_options, so the new option is not on screen. See defects[0]."
+   }
+  ]
+ },
+ {
+  "file": "components/modules/devices-module.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-154EE0B973D0",
+    "file": "components/modules/devices-module.tsx",
+    "control": "form at line 108",
+    "test": "tests/the-smart-home-registry-lists-a-familys-devices-by-room-and-lets-them-add-edit-recheck-and-delete-one.test.ts",
+    "defect": "Insert with family_id and created_by, every field trimmed, list updated; failures covered in a second it. DEFECT: submitting with a blank name did nothing and said nothing (fixed in the second commit)."
+   }
+  ]
+ }
+]
