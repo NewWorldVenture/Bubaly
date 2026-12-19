@@ -1,0 +1,38 @@
+{
+ "CONTROL-6F9F62DF7F35": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/playbook-module.tsx:95-98 `} catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyId(null); }`",
+  "test_case": "the Dismiss button reports an action that throws without a message in words the reader can read, and releases the card",
+  "reason": "The stuck card is fixed (finally clears busyId) and that test drives the real handler and would fail on the old code, but what the catch now says is the thrown error's raw message: dismissSuggestionAction's requireUserContext() redirect (lib/supabase/auth.ts:196) rejects on the client as Error('NEXT_REDIRECT') (next 16.5.1 server-action-reducer.js:258-268), so a signed-out press now raises a 'NEXT_REDIRECT' error toast, and a server throw in a production build shows React's redaction text, which the repo keeps from the reader elsewhere with refusalForThrown (components/ui/action-error.tsx:39-46, paperwork-module.tsx:419-422) and unstable_rethrow (app/(app)/feedback/feedback-board.tsx:67). The test only rejects with Error(''), so it sees neither."
+ },
+ "CONTROL-1F6BD0A1E8B1": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/playbook-module.tsx:82-86 `} catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyId(null); }`",
+  "test_case": "the Save button reports an action that throws and releases the card",
+  "reason": "The card is released on a throw and the test drives the real Save handler and would fail on the old code, but the catch toasts the raw thrown message: acceptSuggestionAction's requireUserContext() redirect rejects on the client as Error('NEXT_REDIRECT') (next 16.5.1 server-action-reducer.js:258-268) and is now shown as an error toast, and a server throw in production shows React's redaction text, which refusalForThrown exists to keep from the reader (lib/actions/refusal.ts:55-72) and this handler does not use. The test pins the browser's raw 'Failed to fetch' as the toast and never throws a redirect or a redacted error."
+ },
+ "CONTROL-64C5B194FCCE": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/profile-module.tsx:160-162 `{isSuperAdmin && (<Row icon={Sparkles} label={t('profile.aiEngine')} href=\"/admin/ai\" />)}`",
+  "test_case": "CONTROL-64C5B194FCCE the AI Engine row, which opens the site admin console, is offered only to a site admin",
+  "reason": "The /admin/ai row now renders only when useApp().isSuperAdmin is true, the same isSuperAdmin() the admin layout redirects on (app/(app)/admin/layout.tsx:16-17), and it is the only link to /admin/ai outside the console. The test renders the real module and Row, would fail on the old unconditional link, and the sibling case 'each account and family row is a named link to its existing settings page' still checks every row link's name, href and route."
+ },
+ "CONTROL-66F2FC3B4F17": {
+  "verdict": "not_fixed",
+  "code": "components/modules/profile-module.tsx:167 `<span className=\"flex-1 text-sm font-medium\">{isDark ? 'Dark Mode' : 'Light Mode'}</span>`",
+  "test_case": "CONTROL-66F2FC3B4F17 the Dark mode switch shows a saved light theme as off, and one tap turns the app dark",
+  "reason": "The first half is fixed and tested: isDark is derived from useTheme's theme and the device (line 92, `resolveTheme(theme, prefersLight) === 'dark'`), with the real useTheme, and the saved-light and system-on-a-light-device cases would fail on the old seeded copy. The second recorded half remains: the visible 'Dark Mode'/'Light Mode' label is still hard-coded English, and the test pins those literals."
+ },
+ "CONTROL-C9004DA53152": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/projects-module.tsx:508 `{tr('projects.materialsTab', { count: mt.count })}`; lib/i18n/messages/en-US.json:12675 `\"projects.materialsTab\": \"Materials ({count})\"`",
+  "test_case": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel",
+  "reason": "The tab's name is now one whole message with the count in matched brackets, in every catalogue, and this is the only place the tab is rendered. The test renders the real ProjectDetail with the real en-US catalogue, asserts the literal 'Materials (1)' (the old code gave 'materials ·1)'), and still clicks back to the materials tab and checks its panel."
+ },
+ "CONTROL-B4550E8F0696": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/projects-module.tsx:509 `{tr('projects.quotesTab', { count: quotes.length })}`; lib/i18n/messages/en-US.json:12693 `\"projects.quotesTab\": \"Quotes ({count})\"`",
+  "test_case": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel",
+  "reason": "The tab's name is now one whole message with the count in matched brackets, in every catalogue. The test renders the real component with the real en-US catalogue, asserts the literal 'Quotes (2)' (the old code gave 'Quotes2)'), and still clicks the tab and checks aria-selected and the quotes panel."
+ }
+}

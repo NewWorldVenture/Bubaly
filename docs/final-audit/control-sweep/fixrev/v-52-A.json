@@ -1,0 +1,56 @@
+{
+ "CONTROL-BBFE22447AFC": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/rides-module.tsx:167-168 setStatus(): \"// The completed ride leaves Upcoming; that is the only sign the tap worked.\" / \"await refresh();\" (after the error and wroteNoRows returns at 165-166)",
+  "test_case": "the list after a write > a ride marked completed leaves Upcoming at once, and is shown as completed under All rides",
+  "reason": "Mark completed now re-reads the list after a write that landed. The harness list changes only on the module's own refresh (rows are cloned from the database), so expect(has(upcoming, 'Soccer practice')).toBe(false) and cards(upcoming) toHaveLength(1) fail if the refresh is removed; a failed or refused change still toasts in the member's language and leaves the list as it was."
+ },
+ "CONTROL-8BC9B1C20806": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/rides-module.tsx:158-159 remove(): \"await refresh();\" / \"success(tr('ridesModule.rideDeleted'));\"",
+  "test_case": "the list after a write > a deleted ride is gone from the list at once, and a ride whose delete was declined or refused stays",
+  "reason": "Delete re-reads the list before it says deleted. expect(has(after, 'Soccer practice')).toBe(false) and expect(days(after)).toEqual(['Monday, Oct 12']) fail without the refresh, and the same case holds the declined and refused paths at two cards."
+ },
+ "CONTROL-94CAD53AE386": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/rides-module.tsx:143-149 save(): \"// `rides` is not in the realtime publication, so nothing re-reads the list for us\" / \"await refresh();\" / \"setSaving(false);\" / \"success(form.id ? 'Ride updated' : 'Ride added');\"",
+  "test_case": "the list after a write > a ride that was just added is on the list at once, without a reload (also: an edited ride shows its new details at once; the submit button stays disabled until the saved ride is on the list)",
+  "reason": "The form re-reads the list after the insert or update and keeps the button busy until it has. expect(days(after)).toEqual(['Saturday, Oct 10', 'Wednesday, Oct 14']) and card(after, 'Choir pickup') fail without the refresh, as does text(card(after, 'Piano recital')) containing 'Driver:Ben' for an edit. Outside the recorded defect: the success toast 'Ride added' / 'Ride updated' (line 148) and the button labels (line 357) are still hard-coded English."
+ },
+ "CONTROL-3C780B06D7F2": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/rides-module.tsx:120 \"if (!form.ride_date) { toastError(tr('ridesModule.dateIsRequired')); return; }\" (before setSaving and any write); lib/i18n/messages/en-US.json:13683 \"ridesModule.dateIsRequired\": \"Date is required\", present in all 7 base locales",
+  "test_case": "the list after a write > a ride with its date emptied is not sent: the form says a date is required and stays open",
+  "reason": "An emptied date is refused before anything is sent, with a translated 'Date is required', and the dialog stays open with what was typed. expect(h.toasts).toEqual({ success: [], error: ['Date is required'] }) and expect(writes()).toHaveLength(0) fail if the check is removed, for an add and for an edit."
+ },
+ "CONTROL-199C34291B11": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/scan-module.tsx:191 Discard: \"onClick={() => { setEvents(null); setSelected(new Set()); setPreview(null); setFileName(null); }}\"; components/modules/scan-module.tsx:114-119 file input: \"const file = e.target.files?.[0] ?? null;\" / \"e.target.value = '';\" / \"onFile(file);\"",
+  "test_case": "CONTROL-199C34291B11 Discard throws the found events away without saving anything; CONTROL-199C34291B11 after Discard the same flyer can be picked again and is scanned again",
+  "reason": "Both halves are gone: Discard clears the name and preview, and the input is emptied once its file is taken (the File is read before the value is cleared). The first case fails without the Discard change on expect(text(dropZone(after))).not.toContain('picnic.png') and the no-img check; the second fails without the input change on expect(target.value).toBe('')."
+ },
+ "CONTROL-0CE1E3187CD9": {
+  "verdict": "not_fixed",
+  "code": "components/modules/school-module.tsx:589 \"<Button onClick={() => setEventOpen(true)}>... {tr('school.addAssignment')}</Button>\"; :755 Add Announcement \"setEventForm((f) => ({ ...f, event_type: 'announcement' })); setEventOpen(true);\"; :865 \"<Modal open={eventOpen} ... onClose={() => setEventOpen(false)}>\"",
+  "test_case": null,
+  "reason": "Add Assignment still only opens the dialog and never sets the type, and closing the dialog does not reset the form (only a successful save does, line 414), so after Add Announcement is opened and closed it opens preselected to 'announcement'. The named case still drives the button from a fresh page only and would not catch it."
+ },
+ "CONTROL-2FA13722D792": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/screen-time-module.tsx:129-132 remove(): \"else {\" / \"success(t('screenTimeModule.deleted'));\" / \"await refreshEntries();\"",
+  "test_case": "what the screen shows after a write > a deleted entry leaves the list and the member's total at once",
+  "reason": "A delete that removed a row now re-reads the entries. expect(nodes(tree).filter((node) => node.key === 'entry-kit')).toHaveLength(0) and expect(has(keyed(tree, 'kit'), '2h 40m')).toBe(false) fail without the refresh, since the harness list changes only when the page re-reads."
+ },
+ "CONTROL-D265E2D90A4B": {
+  "verdict": "not_fixed",
+  "code": "components/modules/screen-time-module.tsx:114 \"success(form.id ? 'Updated' : 'Logged');\" (still hard-coded English); fixed parts: :98 \"if (!form.member_id) return toastError(t('screenTimeModule.pickWhoItIsFor'));\" and :118 \"await refreshEntries();\"",
+  "test_case": "what the screen shows after a write > a logged entry is on the list and in the member's total at once; time cannot be logged for no one: the Child select is required, and a blank one is refused with the reason",
+  "reason": "Two of the three recorded defects are fixed and tested: the new entry shows at once and a blank Child is refused with a translated reason. The third remains: the success toast 'Logged' / 'Updated' is still hard-coded English at line 114, and the tests pin the English string (expect(h.toasts).toEqual({ success: ['Logged'], error: [] }))."
+ },
+ "CONTROL-E992731DAA06": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/screen-time-module.tsx:153-155 saveLimit(): \"success(t('screenTimeModule.dailyLimitSaved'));\" / \"setLimitFor(null);\" / \"await refreshLimits();\"",
+  "test_case": "what the screen shows after a write > a saved limit is on the member's card at once, and 0 takes it off again",
+  "reason": "A saved limit now re-reads the limits, so the card shows it at once. expect(has(limited, '/ 3h')).toBe(true), the 'time left 20m' line and the single progressbar fail without the refresh, and the 0 case checks the bar comes off again; a failed upsert still toasts and keeps the dialog open with the typed value."
+ }
+}

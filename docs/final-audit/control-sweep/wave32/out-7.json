@@ -1,7 +1,7 @@
 {
  "file": "components/home/time-of-day-focus.tsx",
  "test": "tests/the-home-focus-strip-offers-the-shortcuts-that-fit-the-familys-time-of-day.test.ts",
- "tests_passed": 6,
+ "tests_passed": 10,
  "zones_ok": true,
  "controls": [
   {
@@ -16,5 +16,16 @@
    "summary": "The Home focus strip offers a chip to a feature the site has switched Off, which opens a 404 page",
    "evidence": "components/home/time-of-day-focus.tsx:32 maps focusForPhase(...) straight to links and never reads the feature tiers. The sidebar drops an Off feature (components/app/nav-shared.tsx resolveItems: `if (access === 'hidden') continue`) and the page refuses it (lib/supabase/auth.ts requireFeature: `if (entitlement.reason === 'off') notFound()`, called by app/(app)/dashboard/journal/page.tsx:12, school/page.tsx:13, grocery/page.tsx:17, meals/page.tsx:13). With app_settings.feature_tiers = {journal:'off'} the night strip still shows 'Reflect' -> /dashboard/journal, a 404. Same class as the Services hub Quick Actions fixed in e081fd5b1."
   }
+ ],
+ "fixed": [
+  {
+   "summary": "The Home focus strip now reads the site's Tier & Features switches and leaves out a chip whose feature is Off (and draws nothing when none is left); a paid-plan feature keeps its chip and a failed settings read keeps them all. Four new tests fail before the fix.",
+   "commit": "c7d4e081f"
+  }
+ ],
+ "notes": [
+  "tests/mobile-assistant-i18n.test.ts fails on this branch (checked after both commits): mobile/src/lib/assistant-messages.json is stale against the catalogues. Its script reads only lib/i18n/messages and that file, and neither commit touches them, so it is not caused by this work.",
+  "Not recorded as defects: roleSurface().focusMax (4-6) never trims the strip because no phase lists more than four shortcuts, so every role reads the same chips; 'Tomorrow’s plan' opens /dashboard/calendar with no date (the href lives in lib/home/time-of-day.ts and the calendar is Codex-owned); lucide 0.453 icons carry no aria-hidden (repo-wide, minor a11y).",
+  "The fix adds one app_settings read per Home render (the same read the app frame makes for the sidebar), and it hides an Off chip from a super administrator too, who still previews Off features from the sidebar."
  ]
 }

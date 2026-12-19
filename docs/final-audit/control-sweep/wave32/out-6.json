@@ -1,9 +1,9 @@
 {
  "file": "components/marketplace/interest-button.tsx",
  "test": "tests/the-interest-button-sends-a-members-interest-or-claim-on-a-listing-and-then-reads-sent.test.ts",
- "tests_passed": 9,
+ "tests_passed": 16,
  "zones_ok": true,
- "test_commit": "14a468a44",
+ "test_commit": "14a468a44e5021025033fd14e7f730f218a3cf88",
  "controls": [
   {
    "id": "CONTROL-2780309CF434",
@@ -25,5 +25,21 @@
    "summary": "Hard-coded English: the in-flight label 'Sending...' is a literal in the component, and the three button labels and two sent labels it is handed are English literals in the page, so a German, French, Spanish, Italian, Dutch or Portuguese reader sees English on this control. Not fixed here (pure hard-coded English; the labels belong to the page and should be translated together).",
    "evidence": "components/marketplace/interest-button.tsx:44: {pending ? 'Sending…' : label}. app/(app)/marketplace/item/[id]/page.tsx:169-170: claimLabel = \"I'm interested\" / 'I have this' / 'Claim it'; sentLabel = 'Interest sent' / 'Claim sent'."
   }
+ ],
+ "fixed": [
+  {
+   "summary": "A press whose call rejects (connection dropped, session gone) is now caught inside the transition: a toast says 'Could not send the offer.' (marketplace.couldNotSendTheOffer, the sentence the server already uses, in the reader's language; no new catalogue key), nothing escapes to the route error boundary, and the button is left enabled so the next press sends the interest. Two new its ('says the interest could not be sent, saves nothing, and leaves the button to press again'; 'says so in the reader's own language', de-DE and fr-FR) fail before the fix and pass after.",
+   "commit": "33de395ac66bf45ee56faab3dac74dd2f7b7b843"
+  },
+  {
+   "summary": "The button now follows the page: it keeps what it shows beside the page answer it was last matched to, so a press holds until the page answers and a new answer from the page wins. After the seller declines the interest and the page re-renders, 'I'm interested' is back and sends a new interest; an interest sent from another tab reads 'Interest sent' once the page says so; a press refused with 'You already reached out about this' gives way to 'Interest sent' on the page's re-render. Four new its fail before the fix and pass after; a fifth (a press still in flight keeps reading 'Sending...' across a re-render) passes both before and after and guards the fix.",
+   "commit": "33de395ac66bf45ee56faab3dac74dd2f7b7b843"
+  }
+ ],
+ "notes": [
+  "tests_passed is the final count: 9 in the test commit 14a468a44, 16 after the fix commit 33de395ac. All 16 pass in TZ=UTC, America/Los_Angeles and Asia/Tokyo; eslint clean on the test and the component; scoped tsc (scratch tsconfig outside the repo, test + component) clean.",
+  "The third defect (hard-coded English 'Sending...' in the component and the English labels the page passes in) is not fixed: pure hard-coded English, and the labels are the page's, outside this component.",
+  "After the fix: tests/*i18n* run in all three zones, 11 of 12 files pass. The one failure is unrelated and pre-existing on the branch base: tests/mobile-assistant-i18n.test.ts 'is reproducibly generated and mirrors all seven source catalogues including placeholders' (scripts/generate-mobile-assistant-messages.mjs --check says mobile/src/lib/assistant-messages.json is stale against lib/i18n/messages). No catalogue or mobile file is touched here.",
+  "Also green after the fix: the three named guards (a-control-revealed-on-hover..., mobile-numeric-inputmode, medications-fixture-module-graph), a-destructive-click-asks-first, the 12 other tests that touch the listing page or the marketplace actions, and all 129 test files that scan the components tree (1,399 tests). No other test renders or pins InterestButton. No useConfirm was added (the control is not destructive)."
  ]
 }

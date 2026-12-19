@@ -1,0 +1,44 @@
+{
+ "CONTROL-91A15D0AB6BF": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/fridge-chef.tsx:147-153 `const file = e.target.files?.[0] ?? null; ... e.target.value = ''; void onFile(file);` (the file is read before the value is cleared)",
+  "test_case": "the photo input clears its pick, so the same photo can be chosen again after a failed scan (tests/fridge-chef-...test.ts:142; `expect(target.value).toBe('')` at :153)",
+  "reason": "The input's value is now cleared on every pick, so the same photo fires change again after a failed or refused scan. Without the clearing line the event target keeps 'C:\\fakepath\\fridge.jpg' and the assertion fails."
+ },
+ "CONTROL-A839F9B9DB0B": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/fridge-chef.tsx:84-87 `const skipped = Number.isInteger(json.skipped) ? ... : 0; if (count + skipped > 0) setAdded((prev) => new Set(prev).add(index));`; the route answers that case with app/api/ai/pantry-chef/route.ts:133 `return NextResponse.json({ added: 0, skipped: 0, swapped })`",
+  "test_case": "Add to grocery does not say Added when the family's allergies kept every item off the list (tests/fridge-chef-...test.ts:272; `expect(allByName(card(after, 'Herb omelette'), t('fridgeChef.addedToGrocery'))).toHaveLength(0)` and the 'Add 1 to grocery' button `disabled` false, :280-281)",
+  "reason": "With added 0 and skipped 0 the card keeps its enabled 'Add 1 to grocery' button and the member gets the translated 'left off for allergies' toast naming the food; items already on the list still mark the card. Not part of this row's note: the button's own label `Add {recipe.need.length} to grocery` (line 227) is still a hard-coded English string."
+ },
+ "CONTROL-D2A4A3539B47": {
+  "verdict": "fix_wrong",
+  "code": "components/meals/nutrition-view.tsx:176 `const choices = members.filter((m) => m.is_active || m.id === defaultMember);` and :79 `if (entry.member_id) setMember(entry.member_id);` are the fix, but :204 still has `{!defaultMember && <option value=\"\">—</option>}` with :172 `member_id: defaultMember` and :187 `member_id: v.member_id || null`; `member` is '' whenever the view mounts with no roster (:38 `useState<string>(selfMember?.id ?? members[0]?.id ?? '')`; components/app/app-frame.tsx:111-112 passes `initialMembers={members ?? []}` with `rosterReadFailed` and the roster is refilled later)",
+  "test_case": "CONTROL-D2A4A3539B47 Member offers the members who have a tab, and the screen moves to the one the entry was logged for (tests/the-nutrition-tracker-...test.ts:441; `expect(options(member)).toEqual([['member-1', 'Ada'], ['member-2', 'Ben']])` :447 and `expect(pressed(after)).toEqual([false, true])` :457)",
+  "reason": "In the usual session the fix holds and that test would fail without it: no blank, no inactive member, and the screen moves to the member logged for. The blank choice is still offered, and is the preselected one, when the view mounted before the roster arrived (server roster read failed), so an entry for nobody is still saved and toasted Logged and is gone from the screen at the first tab click or reload; no test renders that state."
+ },
+ "CONTROL-1F48B5D4CD7A": {
+  "verdict": "fix_wrong",
+  "code": "components/meals/nutrition-view.tsx:43-44 `const [picked, setPicked] = useState<string | null>(null); const day = picked ?? today;`, :80 `setPicked(entry.logged_on === today ? null : entry.logged_on);` and the page's day field :102-103 are the fix, but the list is still :51 `sb.from('nutrition_logs').select('*').eq('family_id', familyId).order('created_at', { ascending: false }).limit(400)` (deps `[familyId]`, not the day) filtered in memory at :59 `logs.filter((l) => l.logged_on === day)`",
+  "test_case": "CONTROL-1F48B5D4CD7A Date is a date field, the entry is saved on the day picked, and the screen moves to that day to show it (tests/the-nutrition-tracker-...test.ts:476; `expect(dayField(after).props.value).toBe('2026-10-08')` and `expect(items(after)).toEqual(['Leftover pasta'])` :489-490)",
+  "reason": "An entry logged for another day is now shown, and removable, on that day, and the test would fail without it. But the day field reaches any date while the screen still holds only the family's newest 400 rows by created_at: a day older than that window reads 'Nothing logged on <date>' with zero totals, or shows a partial day around a back-dated entry, though entries exist, and those entries still cannot be seen or removed here."
+ },
+ "CONTROL-735A5EBA2C16": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/nutrition-view.tsx:212 `<Field label={t('nutrition.fat')}>`; lib/i18n/messages/de-DE.json:18462 `\"nutrition.fat\": \"Fett\"` (es Grasas, fr Lipides, it Grassi, nl Vet, pt Gordura)",
+  "test_case": "%s has the dialog's Fat label and Log button and the other-day empty state in its own words (it.each over seven locales, tests/the-nutrition-tracker-...test.ts:296; `expect(source).toContain(\"<Field label={t('nutrition.fat')}>\")` :304 and the key differs from English in every other locale :302)",
+  "reason": "The label is now the translated key and each locale has its own word, so the field is named in the member's language. The guard is a source-text check plus the catalogue check: it does fail if the literal comes back, but the rendered case 'CONTROL-735A5EBA2C16 Fat, after Carbs...' would not by itself, since the harness renders English and finds the field by 'Fat' either way."
+ },
+ "CONTROL-7FA808F9DB49": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/nutrition-view.tsx:217 `<Button type=\"submit\" loading={saving} disabled={!v.item.trim()}>{t('nutritionView.log')}</Button>`; lib/i18n/messages/de-DE.json:18463 `\"nutritionView.log\": \"Erfassen\"` (es Registrar, fr Enregistrer, it Registra, nl Vastleggen, pt Registar)",
+  "test_case": "%s has the dialog's Fat label and Log button and the other-day empty state in its own words (it.each over seven locales, tests/the-nutrition-tracker-...test.ts:296; `expect(source).toContain(\"{t('nutritionView.log')}</Button>\")` :305 and the key differs from English in every other locale :302)",
+  "reason": "The submit button's name is now the translated key with a word in each locale; type, disabled and pending states are unchanged. As with Fat, the guard that fails on a revert is the source-text and catalogue check; the rendered case's `expect(text(idle)).toBe(t('nutritionView.log'))` passes in English with or without the fix."
+ },
+ "CONTROL-F99B239F654B": {
+  "verdict": "not_fixed",
+  "code": "components/memories/create-memory.tsx:168 `if (!(await confirm({ title: t('confirm.deleteNamed', { name: title.trim() }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;` fixes the first half; :265 `{undoing ? 'Undoing…' : 'Undo — remove this memory'}` is still the hard-coded English label",
+  "test_case": "CONTROL-F99B239F654B Undo asks first, and saying no keeps the memory, its files and the Created screen (tests/create-memory-...test.ts:353) covers the confirmation half only; the tests find the button by the English literal 'Undo — remove this memory' (:325, :343, :358)",
+  "reason": "The note records two defects. Undo now asks first, in the reader's language, and a test would fail without that; the label half remains: the button still reads 'Undo — remove this memory' / 'Undoing…' in every locale and no message key exists for it."
+ }
+}

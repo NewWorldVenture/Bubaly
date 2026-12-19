@@ -1,0 +1,56 @@
+{
+ "CONTROL-9605561B2287": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/report-button.tsx:64 `<span className=\"font-medium\">{r.label}</span> <span className=\"text-muted\">— {r.hint}</span>`; lib/marketplace/reports.ts:11 `{ value: 'prohibited', label: 'Prohibited item', hint: 'Weapons, alcohol, recalled, or otherwise not allowed.' }`",
+  "test_case": null,
+  "reason": "Each reason's title and hint are still read straight from REPORT_REASONS, which is still hard-coded English, so a non-English member reads them in English. The test asserts those English strings (text(labels[i]) contains r.label and r.hint)."
+ },
+ "CONTROL-A55C2F1441C5": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/report-button.tsx:68-70 `<textarea value={details} onChange={...} rows={2} maxLength={1000} placeholder={t('reportButton.anythingElseWeShouldKnowOptional')} className=... />`",
+  "test_case": null,
+  "reason": "The details box still has only a placeholder: no label, no aria-label, no aria-labelledby and no name attribute, so it still has no accessible name. The test finds it by element type and checks only placeholder, maxLength and value."
+ },
+ "CONTROL-165E8225C517": {
+  "verdict": "fix_wrong",
+  "code": "components/marketplace/report-button.tsx:43-48 `try { res = await reportListingAction({ listingId, reason, details }); } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); return; }`",
+  "test_case": "CONTROL-165E8225C517 a report whose action throws is reported and keeps the panel with what was picked and typed (expects x.escaped to be [] and h.toasts.error to equal ['Failed to fetch']; both fail without the catch)",
+  "reason": "The throw no longer escapes and the panel keeps the picked reason and typed details, but the toast shows the raw thrown message, which is not a sentence in the member's language in any real case: a server-side throw reaches the browser in production as \"Minified React error #441; visit https://react.dev/errors/441 ...\" (the app's own lib/actions/refusal.ts:54-72 and components/ui/action-error.tsx:38-46 exist so that redacted text is never shown, and this catch does not use them), a dropped connection toasts the browser's \"Failed to fetch\", and an expired session (requireUserContext redirects, and Next 16.5.1 rejects the action promise with Error('NEXT_REDIRECT')) toasts \"NEXT_REDIRECT\". The translated fallback is reached only for an Error with an empty message, and the test pins the raw-message behaviour."
+ },
+ "CONTROL-DE77AC9191DE": {
+  "verdict": "fix_wrong",
+  "code": "components/marketplace/store-form.tsx:29-34 `try { res = await upsertStoreAction(form); } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); return; }`",
+  "test_case": "CONTROL-DE77AC9191DE a save that throws is reported, keeps what was typed and leaves the button usable (expects h.toasts.error to equal ['Failed to fetch']; fails without the catch)",
+  "reason": "The throw is now caught and the typed store is kept with the button usable, but the toast shows the raw thrown message rather than a sentence in the member's language: a server-side throw arrives in production as \"Minified React error #441; visit https://react.dev/errors/441 ...\" (the app's own refusalForThrown in lib/actions/refusal.ts:54-72, used by components/ui/action-error.tsx:43, exists to keep that off the screen and is not used here), a dropped connection toasts the browser's \"Failed to fetch\", and a session redirect from requireUserContext (app/(app)/marketplace/actions.ts:127) is caught too and toasts \"NEXT_REDIRECT\". The translated fallback only applies to an Error with an empty message."
+ },
+ "CONTROL-E8F9BD455655": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/store-form.tsx:61 `{initial ? 'Save changes' : 'Create store'}`; :44 `{initial ? 'Your store' : 'Open your store'}`; :35 `success(initial ? 'Store updated' : 'Your store is live 🎉')`",
+  "test_case": null,
+  "reason": "The button label, the heading and both success toasts are still hard-coded English literals, not catalogue keys. The tests assert those literals ('Create store', 'Save changes', 'Store updated', 'Your store is live')."
+ },
+ "CONTROL-80927D316688": {
+  "verdict": "not_fixed",
+  "code": "Fixed half: components/meals/favorites-view.tsx:63 `const filter = chosen !== 'all' && !counts[chosen] ? 'all' : chosen;`. Remaining half: :89 `{FAVORITE_KIND_META[k].emoji} {FAVORITE_KIND_META[k].label} ({counts[k]})` with lib/meals/tracker.ts:77 `recipe: { label: 'Recipe', emoji: '📖' }`",
+  "test_case": "removing the last favorite of the kind being filtered brings the rest of the grid back, with All selected (covers the filter half only)",
+  "reason": "The blank-grid half is fixed and tested: the filter falls back to All when its kind has no favorites left, and that test's shown(tree) and All-chip assertions fail without line 63. The other half remains: the chip (and card, and Kind select) labels still come from FAVORITE_KIND_META, which is still hard-coded English."
+ },
+ "CONTROL-5544EDB82105": {
+  "verdict": "not_fixed",
+  "code": "Fixed half: components/meals/favorites-view.tsx:68 `askConfirm({ title: t('confirm.removeNamed', { name: f.name }), body: t('confirm.cannotBeUndone') })`. Remaining half: :111 `aria-label={t('favoritesView.remove')}` with lib/i18n/messages/en-US.json:7428 `\"favoritesView.remove\": \"Remove\"`",
+  "test_case": "CONTROL-5544EDB82105 the remove button asks first, removes only that favorite, and takes it off the screen (covers the dialog half only)",
+  "reason": "The confirm half is fixed and tested: it now asks in the app dialog naming the favorite, the test expects asked to equal the removeNamed title and stubs window.confirm to throw. The other half remains: every card's remove button still has the same accessible name \"Remove\" with no favorite name in it, and the test pins that aria-label."
+ },
+ "CONTROL-DD25F9CC0041": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/favorites-view.tsx:100 `const link = safeWebLink(f.ref_url);` and :120-122 `{f.ref_url && (link ? <a href={link} target=\"_blank\" rel=\"noreferrer\" ...>{t('favoritesView.open')}</a> : <p className=\"mt-2 break-all text-xs text-muted\">{f.ref_url}</p>)}`",
+  "test_case": "a stored link that is not a web address is shown as plain text, never as an Open link that goes nowhere (expects zero <a> nodes, no Open text, and the stored text on each card for 'ask grandma for the card' and 'javascript:alert(1)')",
+  "reason": "A stored value that is not a safe http(s) URL no longer renders an Open anchor at all; it is shown as the plain text it is, and a real web link still opens in a new tab. The named test fails if the anchor is rendered for a non-web value again."
+ },
+ "CONTROL-5951D9643661": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/favorites-view.tsx:155-157 `const typedLink = v.ref_url.trim(); const link = typedLink ? webLinkFrom(typedLink) : null; if (typedLink && !link) return toastError(t('favoritesView.linkMustBeWeb'));` and :162 `ref_url: link`; helper at :31-36",
+  "test_case": "a link that is not a web address (%s) is refused with a reason, before anything is written (expects the linkMustBeWeb toast, writes() to equal [], the dialog still open with the typed value and Add enabled); and a link typed without https:// is saved as a web link the card can open (expects ref_url 'https://www.luigis.example/menu')",
+  "reason": "The Link field now refuses free text, script links and links with credentials before any write, with a translated reason (present in all seven filled catalogues) and the dialog left as typed, and a bare 'www.' address is saved with https:// so the card's Open link works. Both tests fail if the value is saved as typed again."
+ }
+}

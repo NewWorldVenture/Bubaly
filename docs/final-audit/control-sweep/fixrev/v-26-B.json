@@ -1,0 +1,56 @@
+{
+ "CONTROL-9605561B2287": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/report-button.tsx:64 `<span className=\"font-medium\">{r.label}</span> <span className=\"text-muted\">— {r.hint}</span>`; lib/marketplace/reports.ts:10-18 `{ value: 'prohibited', label: 'Prohibited item', hint: 'Weapons, alcohol, recalled, or otherwise not allowed.' }`",
+  "test_case": null,
+  "reason": "The reason titles and hints are still read straight from REPORT_REASONS, which is still hard-coded English with no catalogue keys (the strings exist only in reports.ts and tests). The tagged test (line 130) asserts the English label and hint from REPORT_REASONS, so it pins the defect rather than a fix."
+ },
+ "CONTROL-A55C2F1441C5": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/report-button.tsx:68-70 `<textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={2} maxLength={1000} placeholder={t('reportButton.anythingElseWeShouldKnowOptional')} className=... />`",
+  "test_case": null,
+  "reason": "The details textarea still has no aria-label, no id/label pairing and no name: the placeholder is its only text, so it still has no accessible name. The tagged test (line 171) finds it by element type and checks placeholder, maxLength and value only; nothing asserts an accessible name."
+ },
+ "CONTROL-165E8225C517": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/report-button.tsx:43-48 `try { res = await reportListingAction({ listingId, reason, details }); } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); return; }`",
+  "test_case": "CONTROL-165E8225C517 a report whose action throws is reported and keeps the panel with what was picked and typed",
+  "reason": "submit() is the only path to the action and the throw is now caught and toasted; the test renders the real ReportButton, clicks the real Submit button with the action mocked to throw, and asserts x.escaped is empty and the error toast is ['Failed to fetch'], both of which fail without the catch (its useTransition stand-in records a rejection as escaped). Success, pending and refused cases still cover the button itself. Caveat, not part of the recorded defect: the toast shows the raw err.message (house pattern in 17 places), which in a production build is Next's generic English server-action text."
+ },
+ "CONTROL-DE77AC9191DE": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/store-form.tsx:29-34 `try { res = await upsertStoreAction(form); } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); return; }`",
+  "test_case": "CONTROL-DE77AC9191DE a save that throws is reported, keeps what was typed and leaves the button usable",
+  "reason": "Create and edit share the one submit handler, and a throwing action is now caught and toasted there. The test submits the real form with the action mocked to throw and expects the error toast ['Failed to fetch'], which is empty on the old code (the rejection was dropped); a second case covers edit mode and the translated fallback. Its 'button usable' assertion is vacuous (the shared harness useTransition is never pending), but the toast assertion alone catches a regression."
+ },
+ "CONTROL-E8F9BD455655": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/store-form.tsx:61 `{initial ? 'Save changes' : 'Create store'}`; :44 `{initial ? 'Your store' : 'Open your store'}`; :35 `success(initial ? 'Store updated' : 'Your store is live 🎉')`",
+  "test_case": null,
+  "reason": "The button label, the heading and both success toasts are still string literals in the component, not catalogue keys. The tests find the button by the literal 'Create store'/'Save changes' and assert the literal toasts, so they pin the English."
+ },
+ "CONTROL-80927D316688": {
+  "verdict": "not_fixed",
+  "code": "fixed half: components/meals/favorites-view.tsx:63 `const filter = chosen !== 'all' && !counts[chosen] ? 'all' : chosen;`. Remaining half: :89 `{FAVORITE_KIND_META[k].emoji} {FAVORITE_KIND_META[k].label} ({counts[k]})` with lib/meals/tracker.ts:76-83 `recipe: { label: 'Recipe', emoji: '📖' }`",
+  "test_case": "removing the last favorite of the kind being filtered brings the rest of the grid back, with All selected",
+  "reason": "The blank-grid half is fixed and that test would fail on the old code, but the second recorded defect remains: chip (and card, and Kind option) labels still come from FAVORITE_KIND_META as hard-coded English, and the tests assert '📖 Recipe (2)' literally. Also note the fix only masks the stale choice: `chosen` stays on the removed kind, so adding a favorite of that kind later silently re-narrows the grid while All had been shown as selected."
+ },
+ "CONTROL-5544EDB82105": {
+  "verdict": "not_fixed",
+  "code": "fixed half: components/meals/favorites-view.tsx:68 `await askConfirm({ title: t('confirm.removeNamed', { name: f.name }), body: t('confirm.cannotBeUndone') })`. Remaining half: :111 `<button onClick={() => remove(f)} ... aria-label={t('favoritesView.remove')}>`",
+  "test_case": "CONTROL-5544EDB82105 the remove button asks first, removes only that favorite, and takes it off the screen",
+  "reason": "The confirm half is fixed and tested (the app dialog is asked 'Remove “Luigi’s”?' and a stubbed native confirm() throws if used). The other recorded defect remains: every card's remove button still carries the identical accessible name 'Remove', and the test asserts exactly that aria-label (line 287)."
+ },
+ "CONTROL-DD25F9CC0041": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/favorites-view.tsx:100 `const link = safeWebLink(f.ref_url);` and :120-122 `{f.ref_url && (link ? <a href={link} target=\"_blank\" rel=\"noreferrer\" ...> : <p className=\"mt-2 break-all text-xs text-muted\">{f.ref_url}</p>)}`",
+  "test_case": "a stored link that is not a web address is shown as plain text, never as an Open link that goes nowhere",
+  "reason": "The anchor is now rendered only when the real safeWebLink accepts the stored value, and this is the only place ref_url is rendered. The test seeds rows holding free text and a javascript: link into the real view and asserts zero <a> nodes and no 'Open' text, which fails on the old code that always drew the anchor; the tagged case still checks href, target and rel for a real web link."
+ },
+ "CONTROL-5951D9643661": {
+  "verdict": "fixed_and_tested",
+  "code": "components/meals/favorites-view.tsx:155-157 `const typedLink = v.ref_url.trim(); const link = typedLink ? webLinkFrom(typedLink) : null; if (typedLink && !link) return toastError(t('favoritesView.linkMustBeWeb'));` and :162 `ref_url: link`; webLinkFrom at :31-36",
+  "test_case": "a link typed without https:// is saved as a web link the card can open; and it.each: a link that is not a web address (%s) is refused with a reason, before anything is written",
+  "reason": "The Add dialog is the only writer of ref_url, and it now saves only a value safeWebLink accepts (https:// prefixed for a bare host with a dot) or refuses with a toast before any write. The tests type into the real Link input and submit the real form against the in-memory database: 'www.luigis.example/menu' must be stored as 'https://www.luigis.example/menu' and four non-web inputs must produce the refusal toast and no write, all of which fail on the old save-as-typed code; the tagged case still covers the field with a normal link."
+ }
+}

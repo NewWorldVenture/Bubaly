@@ -1,0 +1,44 @@
+{
+  "CONTROL-D5B399C9B177": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(marketing)/pricing/pricing-content.tsx:550-554 `<button type=\"button\" onClick={() => setPeriod('monthly')} aria-pressed={period === 'monthly'}`",
+    "test_case": "the billing toggle tells assistive technology which period is selected, not only by colour",
+    "reason": "The Monthly button now carries aria-pressed tied to the chosen period, so the selection is exposed as state and not only by colour. The test asserts props['aria-pressed'] is false on open and true after clicking Monthly (test lines 187 and 193); with the attribute removed it would be undefined and both assertions fail."
+  },
+  "CONTROL-7CF42EEE4DDB": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(marketing)/pricing/pricing-content.tsx:558-562 `<button type=\"button\" onClick={() => setPeriod('yearly')} aria-pressed={period === 'yearly'}`",
+    "test_case": "the billing toggle tells assistive technology which period is selected, not only by colour",
+    "reason": "The Yearly button now carries aria-pressed tied to the chosen period. The same test asserts it is true on open (yearly is the default) and false after Monthly is clicked (test lines 186 and 194), so removing the attribute or hard-coding it fails the test."
+  },
+  "CONTROL-D667F2FD7B12": {
+    "verdict": "fixed_and_tested",
+    "code": "app/reviews/new/review-form.tsx:44-49 `try { r = await submitReviewAction({ rating, title, body, name, email, website }); } catch { setError(t('reviewForm.somethingWentWrong')); return; }`",
+    "test_case": "Submit review that cannot reach the server says so on the form and lets the reviewer try again",
+    "reason": "A thrown action call is now caught inside the transition and shown on the form through a translated key (present in all seven catalogues and inside PUBLIC_LINK_SCOPE), with the typed fields kept and the button enabled again. The test rejects the action with TypeError('Failed to fetch') and asserts boundary.errors is empty, the text contains 'Something went wrong.', the title is kept and a retry reaches the thank-you; without the try/catch the rejection lands in boundary.errors and no error text is set."
+  },
+  "CONTROL-C38050D8C8F7": {
+    "verdict": "fixed_and_tested",
+    "code": "app/s/[slug]/survey-form.tsx:39-44 `try { r = await submitResponseAction({ slug: p.slug, score, comment, email }); } catch { setError(t('surveyForm.couldNotSendYourFeedback')); return; }`",
+    "test_case": "CONTROL-C38050D8C8F7 Submit feedback that cannot reach the server says so in the form and keeps the answers",
+    "reason": "A rejected action is now caught and reported in the form with a translated sentence (key present in all seven catalogues and covered by SURVEY_SCOPE), leaving the score, comment and email in place and the button usable. The test rejects the action and asserts x.escaped is empty and the form shows surveyForm.couldNotSendYourFeedback with the answers kept; without the try/catch the rejection is pushed to x.escaped and the message never appears."
+  },
+  "CONTROL-6EA4BB6E9550": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/admin-notification-bell.tsx:131 `{plural('adminNotificationBell.pendingInvites', pendingInviteCount)}`; lib/i18n/messages/de-DE.json:9374-9375 `pendingInvites.one` / `pendingInvites.other` (same pair in all seven catalogues)",
+    "test_case": "CONTROL-6EA4BB6E9550 the pending invites item says its count in the reader's own language, singular and plural",
+    "reason": "The label no longer appends a literal 's': it goes through usePlural with .one/.other forms in every shipped catalogue, so each language supplies its own plural word. The test renders the link in de-DE, fr-FR and es-ES and asserts '3 ausstehende Einladungen', '3 invitations en attente' and '2 invitaciones pendientes', none of which a singular-plus-'s' label can produce."
+  },
+  "CONTROL-A3109C5D3CCE": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/admin-notifications-list.tsx:80-85 `try { result = await markAdminNotesReadAction(ids); } catch { setError(t('notificationsActions.couldNotUpdateNotifications')); return; }`; line 141 `onClick={() => markRead()}`",
+    "test_case": "a mark-read that throws is reported in the list, and the next one that succeeds clears it",
+    "reason": "Mark all read goes through the shared markRead, which now catches a thrown action and shows a translated role=alert message while the list and the button stay usable; the next success clears it. The test rejects the action on a Mark all read click and asserts the alert text, then that a succeeding click refreshes and removes the alert; without the try/catch no alert is ever set and the first alert assertion fails. Note the alert at the Mark all read step is already on screen from the row step before it, so that step alone leans on the shared code path."
+  },
+  "CONTROL-AF1CD7464757": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/admin-notifications-list.tsx:80-85 `try { result = await markAdminNotesReadAction(ids); } catch { setError(t('notificationsActions.couldNotUpdateNotifications')); return; }`; line 196 `onClick={() => markRead([n.id])}`",
+    "test_case": "a mark-read that throws is reported in the list, and the next one that succeeds clears it",
+    "reason": "The row's Mark read now catches a thrown action and reports it in the list's role=alert line in the admin's language, with all rows still shown and the buttons enabled. The test rejects the action on row n1's Mark read and asserts router.refresh was not called, the alert equals notificationsActions.couldNotUpdateNotifications and four rows remain; without the try/catch setError is never reached and the alert assertion fails."
+  }
+}

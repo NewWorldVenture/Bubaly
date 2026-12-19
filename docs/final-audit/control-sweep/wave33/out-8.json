@@ -1,7 +1,7 @@
 {
  "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
  "test": "tests/the-seo-console-tabs-switch-between-indexable-pages-the-page-registry-and-tracked-keywords.test.ts",
- "tests_passed": 6,
+ "tests_passed": 9,
  "zones_ok": true,
  "controls": [
   {
@@ -14,11 +14,11 @@
  "defects": [
   {
    "summary": "Leaving a tab throws away what was typed in it. The registry and keyword panels are uncontrolled server-action forms inside <details>; SeoTabs renders only the open tab's panel, so pressing another tab unmounts the one being left. Coming back, the audit title, meta description, score or keyword that was typed but not yet saved is gone and the row is collapsed again, with no warning.",
-   "evidence": "app/(app)/admin/marketing/seo/seo-tabs.tsx:47-49 renders one <div role=\"tabpanel\"> holding {current?.panel}; the other panels are not in the tree. The forms it drops are page.tsx:125-133 and 144-151 (page audit: path, title, meta_description, score, status, all defaultValue/uncontrolled), 187-194 (keyword edit) and 211-216 (track a keyword). The file's own header says it 'only toggles which one is visible'. Before the fix the it 'leaving a tab keeps what was typed there...' fails: one tabpanel in the tree, not three."
+   "evidence": "At the test commit b38b4c2a4, app/(app)/admin/marketing/seo/seo-tabs.tsx:47-49 renders one <div role=\"tabpanel\"> holding {current?.panel}; the other panels are not in the tree. The forms it drops are page.tsx:125-133 and 144-151 (page audit: path, title, meta_description, score, status, all defaultValue/uncontrolled), 187-194 (keyword edit) and 211-216 (track a keyword). The file's own header says it 'only toggles which one is visible'. Before the fix the it 'leaving a tab keeps what was typed there...' fails: one tabpanel in the tree, not three."
   },
   {
    "summary": "Minor a11y: a tab does not say which panel it controls and the panel has no name. The tab buttons have no id and no aria-controls, and the tabpanel has no aria-labelledby, unlike the house tab switcher (components/assistant/workspace.tsx).",
-   "evidence": "seo-tabs.tsx:26-31 (role=\"tab\" with aria-selected only) and :47 (role=\"tabpanel\" with a class only)."
+   "evidence": "At the test commit b38b4c2a4, seo-tabs.tsx:26-31 (role=\"tab\" with aria-selected only) and :47 (role=\"tabpanel\" with a class only)."
   },
   {
    "summary": "Hard-coded English (not fixed, and in the page, not the component): the three tab names are English literals in every locale, while the heading inside each panel is translated, so a German operator reads the tab 'Indexable pages' above the heading 'Indexierbare Seiten'. The catalogue keys already exist.",
@@ -27,6 +27,16 @@
   {
    "summary": "Minor a11y (not fixed): the tab list has no arrow-key movement and no roving tabindex, so every tab is its own Tab stop. All three are still reachable and operable from the keyboard; the house tab switcher in components/assistant/workspace.tsx is the same.",
    "evidence": "seo-tabs.tsx:26-43: the tab buttons have onClick only, no onKeyDown and no tabIndex."
+  }
+ ],
+ "fixed": [
+  {
+   "summary": "Every tab's panel now stays in the page and only the open one is shown (the others are hidden), so what was typed in a registry or keyword form, and which rows were opened, is still there after a visit to another tab. Limit: all three panels are now in the first HTML rather than only the open one.",
+   "commit": "b5c782be1"
+  },
+  {
+   "summary": "Each tab now names the panel it controls (aria-controls) and each panel is named by its tab (aria-labelledby), with ids from useId so they are unique per tab list.",
+   "commit": "b5c782be1"
   }
  ]
 }

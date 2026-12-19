@@ -1,0 +1,44 @@
+{
+  "CONTROL-91A15D0AB6BF": {
+    "verdict": "fixed_and_tested",
+    "code": "components/meals/fridge-chef.tsx:147-153 `const file = e.target.files?.[0] ?? null; ... e.target.value = ''; void onFile(file);` (was `onChange={(e) => onFile(e.target.files?.[0] ?? null)}` before 8490cd23e)",
+    "test_case": "the photo input clears its pick, so the same photo can be chosen again after a failed scan",
+    "reason": "The pick is cleared first thing in the input's own onChange, before the non-image and over-5-MB refusals and before any scan outcome, so every failure path leaves the input empty. The test calls the rendered input's real onChange with a target object, fails the scan, and asserts `target.value` is '' (test line 153), which the old handler never did; the harness has no DOM, so that assertion is the regression catch and the second pick is invoked by the test itself. The other three cases in the same describe still cover accept/capture, the POST body, the preview and the error toasts."
+  },
+  "CONTROL-A839F9B9DB0B": {
+    "verdict": "fixed_and_tested",
+    "code": "components/meals/fridge-chef.tsx:83-87 `const skipped = Number.isInteger(json.skipped) ? ... : 0; ... if (count + skipped > 0) setAdded((prev) => new Set(prev).add(index));` (the unconditional `setAdded` after `res.ok` was removed in 8490cd23e)",
+    "test_case": "Add to grocery does not say Added when the family's allergies kept every item off the list",
+    "reason": "The card is marked added only when something was added or was already on the list; the refused (:82) and thrown (:102) paths never reach it. The test clicks the real button with the reply the route really gives when allergies remove everything (app/api/ai/pantry-chef/route.ts:133 `{ added: 0, skipped: 0, swapped }`) and asserts no 'Added to grocery' on that card and the 'Add 1 to grocery' button still enabled, which fails on the old unconditional setAdded; only fetch is stubbed. The first and third cases still cover the body, the success toast, the per-card lock and the refusal."
+  },
+  "CONTROL-D2A4A3539B47": {
+    "verdict": "fix_wrong",
+    "code": "components/meals/nutrition-view.tsx:204 `{!defaultMember && <option value=\"\">—</option>}{choices.map(...)}` with :38 `useState<string>(selfMember?.id ?? members[0]?.id ?? '')`, :187 `member_id: v.member_id || null` and :79 `if (entry.member_id) setMember(entry.member_id);`",
+    "test_case": "CONTROL-D2A4A3539B47 Member offers the members who have a tab, and the screen moves to the one the entry was logged for",
+    "reason": "On the usual path the fix holds and this case would fail on the old code (options are exactly Ada and Ben with an inactive Cy in the roster, and the pressed tab and list move to Ben). But the blank option is still offered, and is the pre-selected value, whenever the screen has no selected member: `member` is set once at mount and is '' when the roster is empty then, which is what a failed server roster read gives (components/app/app-frame.tsx:111-112 `initialMembers={members ?? []}`, refilled in the browser by components/app/app-context.tsx:116-118 with nothing re-setting `member`). An untouched submit there saves member_id null and toasts Logged, and after a reload no tab shows it (lib/health/record-scope.ts rowsInScope needs `r.member_id === memberId`): the recorded blank-option half, still reachable, and no test renders that branch."
+  },
+  "CONTROL-1F48B5D4CD7A": {
+    "verdict": "fix_wrong",
+    "code": "components/meals/nutrition-view.tsx:102-103 `<Input type=\"date\" aria-label={t('nutrition.date')} value={day} ... onChange={(e) => setPicked(...)} />`, :77-81 showLogged `setPicked(entry.logged_on === today ? null : entry.logged_on)`; but the read is unchanged at :51 `.order('created_at', { ascending: false }).limit(400)` with `deps: [familyId]`, filtered by day only in the browser (:59), and :122 says `t('nutritionView.nothingLoggedOn', { date: fmtDate(day) })`",
+    "test_case": "CONTROL-1F48B5D4CD7A Date is a date field, the entry is saved on the day picked, and the screen moves to that day to show it",
+    "reason": "The recorded path is fixed and tested: an entry logged for another day is now shown (the screen moves to its day) and that case, plus 'an entry logged on another day can be found there and removed', drive the real dialog and page and fail on the old code, which had no day field. The change introduces a problem, though: the new day field reaches any date with no bound while the list is still the family's 400 newest rows across all members and days, so a day whose rows fell past that cap reads 'Nothing logged on <date>' with zero totals (or part-day totals), and an entry there again cannot be seen or removed. Before the change the page never made a statement about another day. No test seeds more than a handful of rows."
+  },
+  "CONTROL-735A5EBA2C16": {
+    "verdict": "fixed_not_tested",
+    "code": "components/meals/nutrition-view.tsx:212 `<Field label={t('nutrition.fat')}>` (was `<Field label=\"Fat\">`); 'nutrition.fat' is present and non-English in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT (line 18462 of each catalogue), and the four empty overlays inherit through lib/i18n/messages.ts FALLBACK_CHAIN",
+    "test_case": "CONTROL-735A5EBA2C16 Fat, after Carbs, takes tenths of a gram, saved as typed and added to the day's fat",
+    "reason": "The defect is gone, but the rendered case cannot tell: the harness translates with the English catalogue only (tests/helpers/module-harness.tsx:371), so `field(open, t('nutrition.fat'))` finds a hard-coded \"Fat\" just the same and every assertion in it passes on the old code. The only assertion that fails on the old code is in the unlabelled `it.each` '%s has the dialog's Fat label and Log button and the other-day empty state in its own words' (test lines 303-304), and that is a `readFileSync` text match on the component source plus a catalogue check, not a render of the control in another language. The rendered case does still cover the field itself (position, step, saved fat_g, totals)."
+  },
+  "CONTROL-7FA808F9DB49": {
+    "verdict": "fixed_not_tested",
+    "code": "components/meals/nutrition-view.tsx:217 `<Button type=\"submit\" loading={saving} disabled={!v.item.trim()}>{t('nutritionView.log')}</Button>` (was `>Log</Button>`); 'nutritionView.log' is present and non-English in the six translated catalogues (line 18463 of each)",
+    "test_case": "CONTROL-7FA808F9DB49 the form's submit button is off until a food item is typed, and off again while the entry is being saved",
+    "reason": "The defect is gone, but the rendered case asserts `text(idle)` equals `t('nutritionView.log')`, which is 'Log' in the English-only harness, so it passes on the old hard-coded 'Log' too. What fails on the old code is only the source-text match `source.toContain(\"{t('nutritionView.log')}</Button>\")` in the unlabelled `it.each` at test lines 296-306, which reads the file rather than rendering the button in another language. The rendered case still covers type=submit, disabled and the pending state."
+  },
+  "CONTROL-F99B239F654B": {
+    "verdict": "not_fixed",
+    "code": "components/memories/create-memory.tsx:265 `{undoing ? 'Undoing…' : 'Undo — remove this memory'}` (still English literals); the confirmation was added at :168 `if (!(await confirm({ title: t('confirm.deleteNamed', { name: title.trim() }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;`",
+    "test_case": "CONTROL-F99B239F654B Undo asks first, and saying no keeps the memory, its files and the Created screen",
+    "reason": "The note records two defects and only one is fixed. The confirmation half is gone and tested: the named case answers no through the real button and asserts the question, the surviving row and the surviving file, and the first Undo case asserts the question was asked, both of which fail on the old one-tap delete. The label half remains: the button's text and its busy text are still hard-coded English with no message key (2f7eb070d changed only the confirmation), and all three cases find the button by the literal 'Undo — remove this memory'."
+  }
+}

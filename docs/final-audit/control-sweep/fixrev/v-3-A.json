@@ -1,0 +1,56 @@
+{
+  "CONTROL-F88179FAB1A0": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx:124 `<input className={INPUT} type=\"number\" min={5} step={5} value={delay} ...>` (default at :34 `useState('60')`); server at app/(app)/dashboard/vacations/[id]/actions.ts:99-100 accepts any positive whole minute",
+    "test_case": "CONTROL-8C4A25D415D1 the How late in minutes field lets the browser submit its default and round delays",
+    "reason": "The label's only recorded defect is the wrapped input's min/step, and min is now 5 so the step grid is 5, 10, 15... and the default 60 sits on it. The test's `expect(browserAccepts(minutes, value)).toBe(true)` for 60, 15, 30, 90 and 135 fails with the old min={1} (base 1 puts 60 off the grid); note the case that carries this row's own id only checks type, value and the reported number, so the guard is the sibling case named here."
+  },
+  "CONTROL-8C4A25D415D1": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/vacations/[id]/travel/disruption-form.tsx:124 `type=\"number\" min={5} step={5} value={delay}`; :62 `delayMinutes: outcome === 'delayed' ? Number(delay) : 0`",
+    "test_case": "CONTROL-8C4A25D415D1 the How late in minutes field lets the browser submit its default and round delays",
+    "reason": "min={5} with step={5} makes the step base 5, so 60, 90, 135 and every other multiple of 5 pass constraint validation and the form submits; nothing new is broken (the server takes any positive minute count). The assertion `expect(browserAccepts(minutes, value), `${value} minutes`).toBe(true)` over ['60','15','30','90','135'] models the HTML step base from min and would fail if min went back to 1."
+  },
+  "CONTROL-E23644B1ABA5": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx:104 `<input type=\"file\" name=\"media\" accept={accept} capture=\"environment\" multiple={proofKind === 'before_after'} onChange={onFiles} className=\"sr-only\" />`; :101 wrapper `... hover:border-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/40`",
+    "test_case": "CONTROL-E23644B1ABA5 the proof picker can be reached from the keyboard and shows where focus is",
+    "reason": "The file input is now visually hidden (sr-only, a Tailwind 3 core utility) instead of display:none, so it stays in the tab order inside its label, and the visible drop zone shows a focus ring through focus-within. `expect(classes).not.toContain('hidden')` and `expect(classes).toContain('sr-only')` both fail if the class goes back to 'hidden', and the zone's `focus-within:ring-2` is asserted too."
+  },
+  "CONTROL-95EDDB568DF9": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/kids/submit/[assignmentId]/submit-form.tsx:126 `{pending ? <Loader2 ... /> : <Send ... />} {pending ? 'Sending…' : 'Submit my work'}`",
+    "test_case": null,
+    "reason": "Both button labels are still English literals in the JSX, not t() keys, so every locale reads 'Submit my work' / 'Sending…'. The test pins the English text (`toBe('Submit my work')`, `toBe('Sending…')`) rather than a translated one."
+  },
+  "CONTROL-F9824AA4C6A7": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/missions/review-card.tsx:126 `<input type=\"number\" min={0} step={1} inputMode=\"numeric\" name={isCash ? 'cash_cents' : 'points'} ...>`; the form (:120) has no noValidate. Server unchanged: app/(app)/missions/actions.ts:392-393 `const points = args.pointsOverride ?? reward.points; const cashCents = args.cashOverride ?? reward.cashCents;`",
+    "test_case": "CONTROL-F9824AA4C6A7 the adjusted amount field refuses a negative reward, in points and in cents",
+    "reason": "The override field now has min={0} step={1}, so a browser refuses to submit a negative points or cents amount and the parent gets the native range message; `expect(field.props.min).toBe(0)` (run for ai_points and fixed_cash) fails if the bound is removed. Residual, outside the control: approveSubmissionAction still writes whatever override reaches it (no clamp in intVal/finalizeApproval, no DB check), so the bound is browser-only and a manager's hand-made request could still save a negative."
+  },
+  "CONTROL-6E8E72471E1C": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/missions/review-card.tsx:132 `<button onClick={() => setOverride((o) => !o)} ...>{override ? 'Use AI amount' : 'Adjust amount'}</button>`",
+    "test_case": null,
+    "reason": "The toggle's two labels are still English string literals, while its neighbours use t('missionsReviewCard.…'); the test matches them as /^(Adjust amount|Use AI amount)$/. Nothing changed for this row."
+  },
+  "CONTROL-3FE56D83165C": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/missions/new/plan-generator.tsx:60-64 `<input value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')} className=\"h-10 flex-1 ...\" />`",
+    "test_case": null,
+    "reason": "The request input still has no <label>, aria-label, aria-labelledby or name; the placeholder example sentence is its only accessible name. The test still locates it by that placeholder."
+  },
+  "CONTROL-B1E04ADBCE6C": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/missions/new/plan-generator.tsx:86 `{added.has(idx) ? 'Added ✓' : <><Plus ... /> Add</>}`; :79 `{item.suggested_points} pts`; :80 `'Parent' : 'Caution'`; :83 `· {item.est_minutes} min · proof: {item.proof_required}... age ~${item.assignee_age}`; :58 `` ` Kids: ${members.map((m) => m.name).join(', ')}.` ``",
+    "test_case": null,
+    "reason": "Every literal the row lists is still hard-coded English: the button's 'Add' / 'Added ✓', and the row's 'pts', 'Parent', 'Caution', 'min', 'proof:', 'age ~' and the ' Kids: ' prefix. The add behaviour itself is still correct, but the recorded defect is untouched."
+  },
+  "CONTROL-9C02DE13EDE5": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/missions/new/plan-generator.tsx:60-64 `<input value={prompt} onChange={...} placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')} className=... />` (no label, aria-label or name)",
+    "test_case": null,
+    "reason": "Duplicate of CONTROL-3FE56D83165C and in the same state: the request input is still named only by its placeholder."
+  }
+}

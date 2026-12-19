@@ -1,0 +1,41 @@
+{
+  "file": "app/(app)/admin/marketing/marketing-subnav.tsx",
+  "test": "tests/the-admin-marketing-menu-links-every-marketing-console-page-and-marks-the-one-you-are-on.test.ts",
+  "tests_passed": 58,
+  "zones_ok": true,
+  "controls": [
+    {
+      "id": "CONTROL-85E9C52919B2",
+      "status": "defect",
+      "it": "CONTROL-85E9C52919B2 the Recurring chip goes to the recurring posts page, where it is marked current and the Social chip above it is not",
+      "note": "The Link is now at line 125 at the test commit (one per chip, 44 chips in 8 rows). The real MarketingSubnav is rendered with next/navigation's usePathname, next/link and the locale provider mocked at the module boundary. Every chip is driven: its name, row and order; its href resolving to a real page under the layout that mounts the menu; every console section having a chip; and (it.each over the chips) following it marks that chip and only that chip with aria-current=page and the brand fill; plus pages inside a section, look-alike addresses, an address outside the console and a null pathname. Defect found: on /admin/marketing/social/recurring the Social chip was marked current as well as Recurring. The test commit (cf26e43c8, 55 tests) asserted that page for the Recurring chip alone; the fix commit (4d3a18b00, 58 tests) fixes it and asserts it for all 44 chips. The `it` named here was renamed in the fix commit; the other `it`s for this control all start with CONTROL-85E9C52919B2. The component checks no role itself; app/(app)/admin/layout.tsx gates the console to a stepped-up site admin. Not a Codex area: this is the menu of the admin marketing console, not the CRM page it links to."
+    }
+  ],
+  "defects": [
+    {
+      "summary": "On the recurring posts page two chips are marked as the current page: Social and Recurring both carry aria-current=\"page\" and the brand fill.",
+      "evidence": "app/(app)/admin/marketing/marketing-subnav.tsx:90-93 isActive() is true for href /admin/marketing/social when the pathname is /admin/marketing/social/recurring (pathname.startsWith(`${href}/`)), and line 123 uses it unguarded for every row but the bots row. The same nesting is special-cased for Bots vs Drafts to review at lines 98-101, so the bots row marks one chip and the Channels row marks two. Rendering the real component at /admin/marketing/social/recurring gives current chips ['Social', 'Recurring']."
+    },
+    {
+      "summary": "The menu's <nav> landmark has no accessible name, on a page that already has another unnamed <nav> (minor accessibility).",
+      "evidence": "app/(app)/admin/marketing/marketing-subnav.tsx:115 renders <nav className=\"space-y-2 ...\"> with no aria-label; components/admin/admin-shell.tsx:80 renders the sidebar <nav> on the same page, also unnamed, so a screen reader lists two indistinguishable 'navigation' landmarks. Every other sub-menu in the repo names its landmark (autoSubnav.autoSections, adminSubnav.adminSocialSections, walletSubnav.label)."
+    },
+    {
+      "summary": "42 of the 44 chip names and 7 of the 8 row headings are hard-coded English, so a site admin in another language reads one translated row above seven English ones (hard-coded English only; known backlog). Not fixed.",
+      "evidence": "app/(app)/admin/marketing/marketing-subnav.tsx:10-88 GROUPS holds literal English titles and labels; only the bots row (lines 104-111) goes through t(). The component says so itself at line 103: 'The marketing bots row is translated; the older rows below are not yet.' docs/i18n.md tracks the remaining hardcoded strings."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "On the recurring posts page only the Recurring chip is marked as the current page; Social no longer carries aria-current and the brand fill as well. The current chip is the longest matching address for every row (this replaces the bots-only special case). Tests that failed before the fix: 'the Recurring chip goes to /admin/marketing/social/recurring and, once followed, is the only chip marked as the current page' and 'the Recurring chip goes to the recurring posts page, where it is marked current and the Social chip above it is not'.",
+      "commit": "4d3a18b00"
+    },
+    {
+      "summary": "The menu's <nav> landmark is named 'Marketing' from the existing marketing.marketing string (no new catalogue text). Test that failed before the fix: 'is a navigation landmark named Marketing, from the catalogue'.",
+      "commit": "4d3a18b00"
+    }
+  ],
+  "notes": [
+    "tests/mobile-assistant-i18n.test.ts ('is reproducibly generated and mirrors all seven source catalogues') fails on this branch before and after these commits: mobile/src/lib/assistant-messages.json is out of date against lib/i18n/messages, and neither commit touches either. The other 10 tests/*i18n* files pass in all three zones."
+  ]
+}

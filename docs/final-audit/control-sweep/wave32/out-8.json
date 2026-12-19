@@ -1,0 +1,15 @@
+{
+ "file": "components/home/field.tsx",
+ "test": "tests/the-home-form-field-shows-a-caption-above-one-control-and-names-that-control.test.ts",
+ "tests_passed": 6,
+ "zones_ok": true,
+ "controls": [
+  {
+   "id": "CONTROL-FE8E8F3648FC",
+   "status": "covered",
+   "it": "CONTROL-FE8E8F3648FC the label shows its caption above the control it wraps, and that caption is the name the control is reached by",
+   "note": "Current source line 6, unchanged from 2026-09-12. The named it renders the real Field, finds the one <label> (no htmlFor), asserts the caption span comes before the wrapped control, that the control is the element handed in (name policy_number, defaultValue intact), that its computed accessible name is the caption, and that typing into the control reached by its caption calls the form's own onChange with the typed value. Five more its carry the same id: neighbouring fields name their own controls and dropdown options are not part of the name; react-dom server markup around the REAL UI-kit Input/Select/Textarea nests each control inside the label with no for attribute; a caption with & and < is escaped; on the real Repair Help page (DiagnoseClient, only fetch mocked) the three controls are named by their captions and what is picked and typed under them is the POST body; a source scan shows all 113 uses in 11 files hand the field a label and exactly one input/select/textarea. Limit: there is no DOM in this suite, so the browser moving focus to the control on a caption click is not driven; the markup case pins the nesting that behaviour depends on. Mutation-checked: label->div, htmlFor pointing elsewhere, control outside the label, caption dropped, and control before caption each fail the named it. Observations, not recorded as defects of this file: the field has no visible required marker (callers rely on the native required attribute); three Auto callers pass hard-coded English captions (NAIC in insurance-client, Fee in registration-client, VIN in vehicles-client), which belong to those callers."
+  }
+ ],
+ "defects": []
+}

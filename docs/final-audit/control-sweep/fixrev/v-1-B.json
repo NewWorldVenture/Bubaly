@@ -1,0 +1,26 @@
+{
+  "CONTROL-699D8A885113": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx:25-28 `} catch { setCopied(false); setCopyFailed(true); }`; :51 `{copyFailed && <span role=\"alert\" ...>{t('adminMarketingSurveysSurveyControls.copyFailed')}</span>}`; :49 `copied ? t('adminMarketingSurveysSurveyControls.copied') : t('adminMarketingSurveysSurveyControls.copyShareLink')`",
+    "test_case": "CONTROL-699D8A885113 when the clipboard refuses, Copy share link says it could not copy instead of doing nothing; CONTROL-699D8A885113 the Copy share link and Copied labels come from the translated catalogues",
+    "reason": "Both halves are gone: a rejected (or missing) navigator.clipboard lands in the catch and renders a translated role=alert, and both labels come from keys present in en-US and all six base catalogues (the four regional files are declared empty overlays). The refusal test drives the real button's onClick with only the browser clipboard stubbed and needs the alert node, which the old `catch { /* ignore */ }` never rendered; the labels test needs the catalogue keys and the absence of the old quoted literals, both of which fail on the old code. The original copy-and-Copied-for-1.5s case is still there."
+  },
+  "CONTROL-2EE7D91111F5": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/settings/social-links/social-links-form.tsx:82-83 `const labels = res.rejected.map((k) => SOCIAL_PLATFORMS.find((p) => p.key === k)?.label ?? k); toastError(t('socialLinksForm.savedButRejected', { fields: labels.join(', ') }));`",
+    "test_case": "CONTROL-2EE7D91111F5 a field the server rejects is marked on screen and named by its platform label in the toast; CONTROL-2EE7D91111F5 two rejected fields are both named by their platform labels, X included",
+    "reason": "The toast is built in one place only (this form is the action's sole caller) and now maps each rejected key to its platform label. The tests run the real form's action handler; the mocked server action only supplies `rejected: ['facebook']` / `['x','tiktok']`, the same keys the real action returns, and the exact-string assertions ('Saved, but Facebook was...', 'Saved, but X, TikTok was...') fail on the old `res.rejected.join(', ')`. Submit, stale refusal and transient failure cases are still covered. Not part of the recorded defect: with two fields the sentence still reads 'X, TikTok was'."
+  },
+  "CONTROL-EE23D0871AEC": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/tier-features/tier-features-client.tsx:48 `if (res.ok) { window.location.reload(); } else { error(res.error || t('tierFeaturesClient.couldNotReset')); }`",
+    "test_case": "CONTROL-EE23D0871AEC a failed reset shows the reason the server gave",
+    "reason": "The returned error is now shown (the action always returns a user-safe string from guard() or describeActionError), and the test clicks the real Reset button and requires the toast to equal the server's string, which the old `error(t('tierFeaturesClient.couldNotReset'))` fails. Caveat for whoever closes the row: the note's other sentence still holds, `disabled={pending}` on line 58 is never driven because this test leaves the harness useTransition at pending=false (the survey-controls test shows it can be overridden); that is a coverage gap, not a product defect."
+  },
+  "CONTROL-209B9B8433CD": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/admin/tier-features/tier-features-client.tsx:81-83 `<button key={tier} onClick={() => choose(f.key, tier)} disabled={pending && busyKey === f.key} className={cn(..., active ? on : 'text-muted hover:text-fg')}>` (no aria-pressed; the file has no aria-* attribute at all); :37 `error(res.error || t('tierFeaturesClient.couldNotUpdateAdminOnly'));`",
+    "test_case": "CONTROL-209B9B8433CD a refused tier change shows the reason the server gave, not a blanket admin-only message",
+    "reason": "Only one of the two recorded defects is fixed. The error half is gone and proven (the test requires the server's own string in the toast, which the old blanket message fails), but the a11y half remains: the selected tier button still has no aria-pressed, so the selection is shown by colour alone, and no test asserts it."
+  }
+}

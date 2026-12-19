@@ -1,0 +1,56 @@
+{
+ "CONTROL-E6BA1B93603C": {
+  "verdict": "not_fixed",
+  "code": "components/modules/recipes-module.tsx:430 `<Modal open onClose={() => { setViewing(null); setServingsOverride(null); }} title=\"\">`; components/ui/modal.tsx:66,80 `aria-labelledby={titleId}` on `<h2 id={titleId}>{title}</h2>`; other exits keep the override: :448 `setEditing(viewing); setViewing(null);`, :223 (deleteRecipe) and :189 (remix) `setViewing(null);`",
+  "test_case": null,
+  "reason": "Both halves are still there: the detail dialog is still titled \"\" so the real Modal names it from an empty h2, and only onClose clears servingsOverride, so leaving through Edit, Delete or an AI remix carries the scaled servings into the next recipe opened. The file has no fix commit and the only test for this row asserts the onClose reset."
+ },
+ "CONTROL-D4083E75C000": {
+  "verdict": "not_fixed",
+  "code": "components/modules/recipes-module.tsx:444 `aria-pressed={Boolean(viewing.is_favorite)} onClick={() => toggleFavorite(viewing)}`; :165-172 toggleFavorite writes `update({ is_favorite: !r.is_favorite })` then only `void refresh();` and never updates `viewing` (markMade at :212 does `setViewing(...)`, this does not)",
+  "test_case": null,
+  "reason": "The dialog still reads the `viewing` snapshot it opened with, so after the first press aria-pressed and the heart stay as they were and a second press writes true again: the recipe still cannot be unfavourited from the dialog. The test still asserts only the first write."
+ },
+ "CONTROL-59D5A8943D3F": {
+  "verdict": "not_fixed",
+  "code": "components/modules/recipes-module.tsx:277-284 `.from('grocery_lists').insert({ family_id: familyId, name, created_by: userId })` ... `const ok = await addItemsToList(groceryPrompt, created.id); setCreatingList(false); if (ok) setGroceryPrompt(null);`",
+  "test_case": null,
+  "reason": "When the item add fails after the list was created the prompt still stays open with nothing remembering the new list, and submitting again runs the insert again, leaving a second list. No test drives a failed add after a successful create."
+ },
+ "CONTROL-D8063A193788": {
+  "verdict": "not_fixed",
+  "code": "components/modules/recipes-module.tsx:806-811 `<button key={f} type=\"button\" onClick={() => toggleFlag(f)} className={cn(... selectedFlags.includes(f) ? 'border-success/60 bg-success/10 text-success' : ...)}>` with no aria-pressed",
+  "test_case": null,
+  "reason": "The dietary flag buttons still carry no aria-pressed, so the chosen state is only a colour and a check icon. The test reads the state from the className, not from a pressed state."
+ },
+ "CONTROL-32B388119576": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/relationship-module.tsx:245-251 `const result = await removeRelationshipDateAction(d.id); if (!result.ok) { toastError(result.error); return; }` ... `setDates((rows) => rows.filter((row) => row.id !== d.id)); success(t('relationshipModule.removed'));`",
+  "test_case": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts:521 'a removed date leaves the screen at once, and a refused removal leaves it there' (the case after the CONTROL-named one, which itself still asserts no screen outcome): `expect(has(screen(), 'Our anniversary')).toBe(false)` after the confirmed removal, `toBe(true)` after the refused one, and the other card stays",
+  "reason": "A confirmed removal now drops that date from the list the screen is drawn from before the Removed toast, and a refusal from the server action (which answers ok only when a row was deleted) toasts its error and leaves the card. In the harness the screen changes only on refresh or setData and nothing is delivered after the delete, so the assertion fails if the setDates line is taken out."
+ },
+ "CONTROL-719F631CC6BD": {
+  "verdict": "not_fixed",
+  "code": "components/modules/relationship-module.tsx:298-305 `async function removeGift(g: Gift_) { const { data: removed2, error: err } = await createClient().from('relationship_gift_ideas').delete().eq('id', g.id).select('id');` (no question asked first) ... `setGifts((rows) => rows.filter((row) => row.id !== g.id));`; tests/a-destructive-click-asks-first.test.ts:138-140 still lists `'components/modules/relationship-module.tsx::removeGift'` in STILL_UNCONFIRMED",
+  "test_case": "tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts:957 'CONTROL-719F631CC6BD the remove button deletes that gift idea, and reports a failed or refused delete': `expect(has(screen(), 'Film camera')).toBe(false)` and `expect(has(screen(), 'Spa day')).toBe(true)` (covers the on-screen half only)",
+  "reason": "The first half is fixed and asserted: a confirmed delete now takes that card off the screen and the test fails without setGifts. The second half the note records remains: one tap on the bin still deletes a gift idea with its link, price, occasion and notes without asking. That is pinned as deliberate in STILL_UNCONFIRMED ('a row a person re-enters in one tap'), so the row closes only if that exception is accepted for a hand-typed gift idea."
+ },
+ "CONTROL-4F6373E2CAF2": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/renewals-module.tsx:122-123 `let next = rollForward(r.expires_at, 12); while (next < tk) next = rollForward(next, 12);` and :130 `await refresh();` before the toast",
+  "test_case": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:658 'a renewal marked renewed shows next year\\'s date and leaves Expiring soon at once' (`expect(headings(tree)).toEqual(['Upcoming (2)'])`, fails without the re-read) and :684 'moves it on to its next anniversary still ahead, so it is not left under Expired with a toast saying it was renewed' (`expect(stored('ren-old')).toMatchObject({ expires_at: '2027-08-10', status: 'active' })`, fails without the loop)",
+  "reason": "Both recorded halves are fixed for the ordinary case and each has an assertion that would catch it coming back. The roll-forward is off by one at its boundary: the loop stops ON today, so a renewal that lapsed exactly one or more years ago to the day (expires 2024-10-10, today 2026-10-10) is 'Renewed for another year' with an expiry of today and is under Expired tomorrow; `<=` is what the comment 'next anniversary still ahead' describes, and no test covers the anniversary day."
+ },
+ "CONTROL-D644959289C0": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/renewals-module.tsx:135-141 `if (!(await askConfirm({ title: t('confirm.deleteNamed', { name: r.title }), body: t('confirm.cannotBeUndone') }))) return;` ... `if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; } await refresh(); success(t('renewalsModule.renewalDeleted'));`",
+  "test_case": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:670 'a deleted renewal is gone from the list when the toast says it was deleted': `expect(has(tree, 'Driving licence')).toBe(false)`, `expect(has(tree, 'Boiler warranty')).toBe(true)` and one Delete button left",
+  "reason": "A confirmed delete now re-reads the list before it says Renewal deleted, so the row is gone when the toast shows; a failed or zero-row delete still toasts and leaves the list alone. The harness list changes only when the module re-reads it, so the assertion fails if the refresh is removed."
+ },
+ "CONTROL-D5DA17AC1B82": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/renewals-module.tsx:108 `setSaving(false);` ... :113-115 `await refresh(); success(form.id ? 'Renewal updated' : 'Renewal added'); setModalOpen(false);` with the submit at :297 `<Button type=\"submit\" disabled={saving}>`",
+  "test_case": "tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:632 'an added renewal is in the list, under its urgency, as soon as it is saved' (`expect(has(tree, 'Passport — Ada')).toBe(true)`, headings and stats) and :644 'an edited renewal shows its new name and date as soon as it is saved' (`expect(headings(tree)).toEqual(['Expired (1)'])`); both fail without the re-read",
+  "reason": "The recorded defect is gone and asserted: a saved renewal is on the list when the toast shows. But the re-read was put after `setSaving(false)` and before the dialog closes, so for the length of that read the dialog sits open, still filled, with Add renewal enabled again and no toast yet; on a slow connection that looks like a save that did nothing, and a second tap inserts the renewal twice. Before the fix the dialog closed in the same tick; no test holds the button busy through the re-read."
+ }
+}

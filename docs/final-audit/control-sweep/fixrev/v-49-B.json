@@ -1,0 +1,56 @@
+{
+ "CONTROL-0BFF4EB3CD80": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/passwords-module.tsx:99 `const activeCat = catFilter !== null && counts[catFilter] ? catFilter : null;` used by the list filter (:104 `if (activeCat && c.category !== activeCat) return false;`) and by both chips (:206 All highlight, :210-211 category chip toggle and highlight)",
+  "test_case": "CONTROL-0BFF4EB3CD80 when the last entry of the filtered category is deleted or moved to another category, the vault shows everything again instead of \"No matches\"",
+  "reason": "The filter in force is now derived from the categories that still have entries, so both ways a category empties (the delete confirm, and re-filing in the edit form) fall back to All; the test drives the real chip, delete and edit form against the in-memory database, and its 'No matches' and card-title assertions fail on the old `catFilter` code. Residual, not the recorded defect: the stale catFilter state is never cleared, so the filter silently comes back (with its chip shown) if that category later gets an entry again."
+ },
+ "CONTROL-F68F1D8F4FAB": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:294-299 insert `.select('*')` ... `if (wroteNoRows(saved)) return toastError(...)` ... `onSaved(saved[0]);`; :109 `pets.setData((rows) => [...rows.filter((row) => row.id !== pet.id), pet]);` wired at :245 `onSaved={petSaved}`",
+  "test_case": "a pet just added is on the screen, with the pets that were already there",
+  "reason": "PetForm is add-only (no edit path) and now reads back the inserted row, which petSaved puts in the list; the harness list changes only through the module's own refresh/setData, so the new card, '3 pets' and its detail would be missing on the old code. The proving case is in the 'shows its own writes' block and does not carry the row id; the id-tagged case (CONTROL-17EFB35F0764 CONTROL-F68F1D8F4FAB) still covers save, toast, close and the failed save."
+ },
+ "CONTROL-F01487B24763": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:355-360 insert `.select('*')` ... `onSaved(saved[0]);`; :115 `allRecords.setData((rows) => [record, ...rows.filter((row) => row.id !== record.id)]);` wired at :263 `onSaved={careSaved}`",
+  "test_case": "a care record just added shows in Upcoming care, on the pet's card and in its history",
+  "reason": "CareForm (the only care form) reads back the saved record and careSaved prepends it to the one list that Upcoming care, Care needs, Care status, the card badge and the detail history are all derived from; the test submits the real form and its 'Miso: Flea drops', 'Due Oct 20, 2026' and history assertions fail on the old code. Care status text itself is not asserted, and 'Miso: Flea drops' would also be satisfied by the Care needs box, but both come from the same records list."
+ },
+ "CONTROL-948C3DE476FC": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:408 `else onRecordDeleted(id);` -> :121-122 `allRecords.setData((rows) => rows.filter((row) => row.id !== id)); success(t('petsModule.careRecordDeleted'));` wired at :255 `onRecordDeleted={careDeleted}`",
+  "test_case": "a deleted care record leaves the open detail, and the delete says so",
+  "reason": "Both halves are fixed on the only delete path: a confirmed delete that returned a row drops the record from the list and toasts 'Care record deleted', while the declined, failed and zero-row paths leave it listed with no success. The test clicks the real Delete record button and asserts the row gone from the open detail, one delete button left and the success toast, all of which fail on the old code."
+ },
+ "CONTROL-C79292DA31C2": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:103 `pets.setData((rows) => rows.filter((row) => row.id !== id));` after the zero-row check at :100, before `setSelected(null)` and the 'Pet removed' toast",
+  "test_case": "a removed pet leaves the grid and takes its upcoming care off the screen; a refused removal leaves it there",
+  "reason": "A confirmed removal now drops the pet from the list, so its card (and with it the way to reopen it) and its care lines leave the screen; the failed and zero-row paths return before the list is touched. The test clicks the real Remove pet button and asserts 'Rex' and 'Rabies shot' gone and '1 pet', which fail on the old code where the card stayed."
+ },
+ "CONTROL-C55AE2C9F785": {
+  "verdict": "not_fixed",
+  "code": "components/modules/planning-module.tsx:138 `{generating ? 'Looking ahead…' : 'Generate plans'}` (same literal at :150) is still hard-coded English; fixed parts: :95-103 `try { res = await generatePrepPlansAction(); } catch { toastError(t('planningModule.couldNotGenerate')); return; } finally { setGenerating(false); }` and :105 `await Promise.all([refreshPlans(), refreshSteps()]);`",
+  "test_case": "a generate request that fails outright gives the button back and says so",
+  "reason": "Two of the three recorded items are fixed (a rejected action now toasts and re-enables the button, proven through this header button; a successful generate re-reads both lists, proven only through the empty-state button on the shared handler), but the third remains: the label is still the English literals 'Generate plans'/'Looking ahead…', and the tests assert those literals. Also, the re-read runs only after ok: a returned error after runPrepGeneration has already written plans, or a dropped response, still leaves the screen as it was."
+ },
+ "CONTROL-3BB5912E2423": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:150 `<Button onClick={generate} disabled={generating}>` -> :95-103 try/catch/finally around `generatePrepPlansAction()` and :105 `await Promise.all([refreshPlans(), refreshSteps()]);` before the toasts",
+  "test_case": "plans the assistant just generated appear on the page without a reload",
+  "reason": "Both enumerated defects are gone in the shared generate handler: the test clicks this empty-state button (the second Generate plans) and asserts the empty state is replaced by the new cards, which fails on the old code with no re-read. The rejected-action recovery is proven by 'a generate request that fails outright gives the button back and says so', but through the header button only (plans are seeded there, so this button is not on screen); and this button carries the same hard-coded English label the header row records, which this row's own note does not list."
+ },
+ "CONTROL-4B5D1B113D5A": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:120-124 `if (!(await askConfirm({ title: t('planningModule.dismissPlanQ', { name: plan.title }), body: t('planningModule.dismissPlanBody'), confirmLabel: t('planning.dismissPlan') }))) return;` and :129 `await refreshPlans();` before the 'Plan dismissed' toast",
+  "test_case": "dismissing a plan asks first, keeps it when the person cancels, and takes it off the page when they confirm",
+  "reason": "Both halves are fixed on the only dismiss path: it asks through useConfirm and writes nothing on a decline, and a confirmed dismiss re-reads the active plans so the card and its steps leave the page. The test clicks the real X button; the recorded question, the plan staying active on cancel and 'Lisbon trip' being off the page all fail on the old code (useConfirm is stubbed at the module boundary, which is the dialog, not the missing call)."
+ },
+ "CONTROL-6B618FEA71D1": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:116 `else await refreshSteps();` after the error and zero-row branches of toggleStep (:113-115)",
+  "test_case": "ticking a step off shows it done on the page, and unticking shows it open again",
+  "reason": "A toggle that the database confirmed now re-reads the steps, in both directions; the failed and zero-row paths toast and leave the screen alone. The test clicks the real checkbox and asserts the flipped aria-label, the strike-through and '2/2 done' then '1/2 done', none of which change on the old code because the harness list only moves when the module re-reads."
+ }
+}

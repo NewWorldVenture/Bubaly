@@ -1,0 +1,56 @@
+{
+  "CONTROL-50BAF0FD2DD4": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:38 `const canWrite = role !== 'guest';` and :69 `{canWrite && <Button onClick={() => setCreateOpen(true)}>`",
+    "test_case": "CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them",
+    "reason": "The New vote button is the only way to open the create dialog and is now rendered only when the context role is not guest, which is the one role the 0481 meal_votes insert policy refuses. The guest case renders the real component with role 'guest' and asserts no button at all (it fails on the old code, which never read role); the original case still clicks the button and sees the dialog open."
+  },
+  "CONTROL-F62472407C5F": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:88 `{canWrite && <div className=\"flex gap-1.5\">` wrapping :91 `<button onClick={() => addToGrocery(v.id)}`",
+    "test_case": "CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them",
+    "reason": "The Grocery button sits inside the header action group that is now rendered only for a non-guest, and there is no other caller of addWinnerToGrocery. The guest case asserts zero buttons and that 'Grocery' cannot be found, which fails on the old code; three other cases still click the real button for success, already-listed and refusal."
+  },
+  "CONTROL-EFEED10FD68C": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:88 `{canWrite && <div className=\"flex gap-1.5\">` wrapping :92 `<button onClick={() => act(() => reopenMealVote(v.id))}`",
+    "test_case": "CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them",
+    "reason": "Reopen is inside the same action group now hidden from a guest (the only role the meal_votes update policy refuses), and nothing else calls reopenMealVote. The guest case fails on the old code; the two Reopen cases still click the real button and check the call and the refusal."
+  },
+  "CONTROL-B8A6255E1F97": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:95 `<button onClick={() => act(() => closeMealVote(v.id), 'Vote closed')}` (guest gate is at :88 `{canWrite && <div`)",
+    "test_case": "CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them",
+    "reason": "The labelled defect is fixed and tested: the Close button is hidden from a guest and the guest case fails on the old code. But the same note flags the 'Vote closed' toast as hard-coded English and it is still a literal at line 95 (no voteClient key for it exists), and the close case asserts toEqual(['Vote closed']), which passes on the literal either way; the fix commit did not touch it."
+  },
+  "CONTROL-E2D8EE88E3BF": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:114-116 `<button key={c.v} onClick={() => act(() => castBallot({ voteId: v.id, optionId: o.id, choice: c.v }))} disabled={pending} className=...> <c.icon .../> {c.v}` (guest gate at :111 `{!closed && canWrite && (`)",
+    "test_case": "CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them",
+    "reason": "Only the guest half is fixed (and tested: the guest case fails on the old code). The second half remains: the labels are still the raw 'yes'/'maybe'/'no' values, every option's buttons still share those names with no aria-label, and the held choice is still colour only with no aria-pressed; the ballot case asserts the raw labels and the colour class, so it holds the defect in place."
+  },
+  "CONTROL-6BF344902109": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:176 `<Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('dashboardRecipesVoteVoteClient.eGFridayDinner')} />`",
+    "test_case": null,
+    "reason": "The title field still has no label, aria-label or name, only a placeholder; components/ui/input.tsx:9-12 passes props straight to <input> and adds none. The fix commit did not touch it and the test still finds the field by its placeholder (the Date field beside it has an aria-label, this one does not)."
+  },
+  "CONTROL-57288B1D832E": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:180 `<Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('dashboardRecipesVoteVoteClient.searchYourRecipes')} />`",
+    "test_case": null,
+    "reason": "The recipe search field still has only a placeholder: no label, aria-label or name, and the <p> heading above it at :179 is not associated. Nothing changed here in the fix commit and the test still locates it by placeholder."
+  },
+  "CONTROL-085301B2D7BF": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:193 `<textarea value={extra} onChange={(e) => setExtra(e.target.value)} rows={2} placeholder={'Pizza night\\nTacos'} className=... />`",
+    "test_case": null,
+    "reason": "Both halves remain: the textarea has no label or aria-label (the <p> at :192 is still unassociated) and its placeholder is still the hard-coded English 'Pizza night\\nTacos'. The test finds the box by that English placeholder, so it holds the defect in place."
+  },
+  "CONTROL-22EF72DD8334": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:159 `if (options.length > MAX_OPTIONS) return toastError(tr('voteClient.pickAtMostOptions', { count: MAX_OPTIONS }));` and :162-169 `try { res = await createMealVote(...) } catch { return toastError(tr('voteClient.couldNotConfirmTheVoteWasCreated')); } finally { setSaving(false); }`",
+    "test_case": "CONTROL-22EF72DD8334 more options than a vote can hold are refused out loud, not cut off after \"Vote created\"; CONTROL-22EF72DD8334 a create that never answers frees the button and says what is known",
+    "reason": "Both defects are gone on the one path that reaches createMealVote (submit is its only caller): 13 options are refused before the call and a rejection frees the button and toasts. Both cases click the real Create vote button and fail on the old code (the action would be called with 13; the rejection would escape the click). Caveat: the action is mocked, so nothing ties MAX_OPTIONS = 12 to actions.ts:30 `.slice(0, 12)`; I read them as equal today, but a change to the action's limit would not be caught."
+  }
+}

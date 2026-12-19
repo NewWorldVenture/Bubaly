@@ -1,0 +1,38 @@
+{
+ "CONTROL-6F9F62DF7F35": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/playbook-module.tsx:95-98 `} catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyId(null); }`",
+  "test_case": "the Dismiss button reports an action that throws without a message in words the reader can read, and releases the card (covers only an Error with an empty message: toast equals t('globalError.somethingWentWrong'), Dismiss and Save not disabled)",
+  "reason": "The card is released now (finally { setBusyId(null) }), but what the family is told is the raw thrown text: a dropped connection shows the browser's English 'Failed to fetch', and a server throw in a production build shows React's redaction text ('An error occurred in the Server Components render...'), which lib/actions/refusal.ts:54-72 (refusalForThrown) and components/ui/action-error.tsx:38-46 exist to keep from the reader and which this catch does not use. So the two cases the defect names (network/server error) are not answered in the member's language. The Dismiss test would catch the release coming back, but it only throws new Error(''), so it never exercises a throw that carries text."
+ },
+ "CONTROL-1F6BD0A1E8B1": {
+  "verdict": "fix_wrong",
+  "code": "components/modules/playbook-module.tsx:82-86 `} catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyId(null); }`",
+  "test_case": "the Save button reports an action that throws and releases the card (asserts h.toasts.error equals ['Failed to fetch'] and Save/Dismiss not disabled)",
+  "reason": "The card is released now (finally { setBusyId(null) }), but what the family is told is the raw thrown text: a dropped connection shows the browser's English 'Failed to fetch', and a server throw in a production build shows React's redaction text ('An error occurred in the Server Components render...'), which lib/actions/refusal.ts:54-72 (refusalForThrown) and components/ui/action-error.tsx:38-46 exist to keep from the reader and which this catch does not use. So the two cases the defect names (network/server error) are not answered in the member's language. The Save test pins the raw string as the expected toast (expect(h.toasts.error).toEqual(['Failed to fetch'])), so it holds the wrong wording in place while it does guard the release."
+ },
+ "CONTROL-64C5B194FCCE": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/profile-module.tsx:159-162 `{/* The site admin console: its layout sends anyone else to /dashboard. */} {isSuperAdmin && (<Row icon={Sparkles} label={t('profile.aiEngine')} href=\"/admin/ai\" />)}`; the flag is the same isSuperAdmin() the admin layout checks (components/app/app-frame.tsx:50,105; app/(app)/admin/layout.tsx:16-17)",
+  "test_case": "CONTROL-64C5B194FCCE the AI Engine row, which opens the site admin console, is offered only to a site admin: expect(links(page()).some((a) => a.props.href === '/admin/ai')).toBe(false) and expect(text(page())).not.toContain('AI Engine') for a member, then the link is present for a site admin",
+  "reason": "The AI Engine row is now rendered only for a site admin, so a member is no longer offered a link that bounces to /dashboard. Removing the isSuperAdmin gate would put the /admin/ai link back for a member and fail the first assertion."
+ },
+ "CONTROL-66F2FC3B4F17": {
+  "verdict": "not_fixed",
+  "code": "components/modules/profile-module.tsx:167 `<span className=\"flex-1 text-sm font-medium\">{isDark ? 'Dark Mode' : 'Light Mode'}</span>` (still hard-coded English); the state half is fixed at profile-module.tsx:84-92 `const isDark = resolveTheme(theme, prefersLight) === 'dark';`",
+  "test_case": "CONTROL-66F2FC3B4F17 the Dark mode switch shows a saved light theme as off, and one tap turns the app dark; CONTROL-66F2FC3B4F17 the Dark mode switch follows the system theme on a light device, and a tap picks dark (both cover the state half only)",
+  "reason": "The note records two defects. The switch now shows the theme in force (derived from useTheme and the device preference, not a copy from the first render) and two tests would catch that coming back, but the visible 'Dark Mode'/'Light Mode' label is still a hard-coded English literal: only the aria-label goes through t('profile.darkMode') and the catalogue has no light-mode key."
+ },
+ "CONTROL-C9004DA53152": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/projects-module.tsx:508 `<button role=\"tab\" aria-selected={tab === 'materials'} ...>{tr('projects.materialsTab', { count: mt.count })}</button>`; lib/i18n/messages/en-US.json:12675 `\"projects.materialsTab\": \"Materials ({count})\"` (same key with matched brackets in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT)",
+  "test_case": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel: expect(text(materials)).toBe('Materials (1)')",
+  "reason": "The tab's name is now one whole catalogue sentence with the count inside a matched pair of brackets, in every full locale. Going back to the old key plus count plus ')' would render 'materials ·1)' and fail the exact-text assertion."
+ },
+ "CONTROL-B4550E8F0696": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/projects-module.tsx:509 `<button role=\"tab\" aria-selected={tab === 'quotes'} ...>{tr('projects.quotesTab', { count: quotes.length })}</button>`; lib/i18n/messages/en-US.json:12693 `\"projects.quotesTab\": \"Quotes ({count})\"` (same key with matched brackets in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT)",
+  "test_case": "CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel: expect(text(quotes)).toBe('Quotes (2)')",
+  "reason": "The tab's name is now one whole catalogue sentence with the count in matched brackets, in every full locale. Going back to 'Quotes' plus count plus a stray ')' would render 'Quotes2)' and fail the exact-text assertion."
+ }
+}

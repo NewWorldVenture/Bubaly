@@ -1,7 +1,7 @@
 {
   "file": "app/(app)/display/error.tsx",
   "test": "tests/the-kitchen-display-error-screen-refreshes-itself-and-offers-refresh-now.test.ts",
-  "tests_passed": 9,
+  "tests_passed": 17,
   "zones_ok": true,
   "controls": [
     {
@@ -27,6 +27,16 @@
     {
       "summary": "Minor, no production effect (not fixed): the countdown's state updater has a side effect. recover() is called inside setCountdown's updater function, which React may invoke twice under StrictMode in development, so reset() or the reload can fire twice there.",
       "evidence": "app/(app)/display/error.tsx:66-70 `setCountdown((c) => { if (c <= 1) { recover(); return RETRY_SECONDS; } return c - 1; })`. Production calls an updater once, so the kiosk is unaffected; the tests here drive it through the real interval and see one recover per countdown."
+    }
+  ],
+  "fixed": [
+    {
+      "summary": "While the browser reports no network (navigator.onLine === false) the boundary no longer reloads the page, on its countdown or from Refresh now: it stays up, shows a new translated line (display.noConnectionTheDisplayWill, 7 catalogues) in place of the countdown, offers no Refresh now, spends no soft reset, and resumes the reset-then-reload policy on the online event or on the next tick that finds the network back. Six tests in the file failed before the fix. Not covered: an outage the browser cannot see (Wi-Fi up, internet down) still reloads onto the offline page.",
+      "commit": "57ca55a32"
+    },
+    {
+      "summary": "display.build is now the word for a software version in the six translated catalogues (de-DE Version, es-ES versión, fr-FR version, it-IT versione, nl-NL versie, pt-PT versão) instead of the word for construction. One test in the file failed before the fix.",
+      "commit": "57ca55a32"
     }
   ]
 }
