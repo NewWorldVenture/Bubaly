@@ -1,6 +1,6 @@
 // Storage port for linked families, plus the in-memory adapter tests and the
 // demo use. The Supabase tables are in
-// supabase/migrations/20261218190000_linked_families_plan_together.sql.
+// supabase/migrations/20261218155756_linked_families_plan_together.sql.
 //
 // A link is the only record two families share. Everything else belongs to
 // exactly one family and every read names that family: a host's shared event,

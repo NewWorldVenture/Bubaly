@@ -1,6 +1,6 @@
 // Linked families on Supabase-shaped storage: SupabaseKinStore and
 // supabaseCareSource over the in-memory PostgREST stand-in, against the tables
-// of 20261218190000_linked_families_plan_together.sql. The store must behave
+// of 20261218155756_linked_families_plan_together.sql. The store must behave
 // as InMemoryKinStore does (lib/family-os/kin/store.ts): family-scoped reads,
 // compare-and-set link updates, a retried message stored once, and a shared
 // event whose gift claims and outside guests live in their own tables.

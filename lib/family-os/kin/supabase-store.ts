@@ -1,6 +1,6 @@
 // The linked-families store over Supabase: the KinStore port (store.ts) on
 // the ten tables of
-// supabase/migrations/20261218190000_linked_families_plan_together.sql, plus
+// supabase/migrations/20261218155756_linked_families_plan_together.sql, plus
 // the CareSource that reads a family's own medicine log.
 //
 // The client handed in is the SERVICE client: members may not write any

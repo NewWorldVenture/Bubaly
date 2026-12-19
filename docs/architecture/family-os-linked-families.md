@@ -6,7 +6,7 @@ date, invitations, RSVPs, a potluck, a wish list and carpools without a round
 of emails and calls. The same wire carries one narrow health fact, a daily
 "did Dad take his medicine?", only when the person it is about turns it on.
 
-Code: `lib/family-os/kin/`. Tables: `supabase/migrations/20261218190000_linked_families_plan_together.sql`.
+Code: `lib/family-os/kin/`. Tables: `supabase/migrations/20261218155756_linked_families_plan_together.sql`.
 Demo: `lib/family-os/kin/demo.ts` (three made-up families).
 
 ## Rules

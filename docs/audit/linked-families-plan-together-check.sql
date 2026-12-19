@@ -1,6 +1,6 @@
--- ── Linked families plan together (20261218190000) ──────────────────────────
+-- ── Linked families plan together (20261218155756) ──────────────────────────
 --
--- Companion to 20261218190000_linked_families_plan_together. Three families:
+-- Companion to 20261218155756_linked_families_plan_together. Three families:
 -- A hosts a birthday party, B is linked to A (and holds the care subject,
 -- "Dad"), C is linked to no one live (its link with B was revoked). Asserts,
 -- as each member's own session under RLS (`role authenticated` and the JWT
