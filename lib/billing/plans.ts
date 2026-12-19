@@ -15,7 +15,7 @@ export type StripePlan = 'basic_monthly' | 'basic_annual' | 'plus_monthly' | 'pl
 
 /**
  * Whether a stored provider_ref can be a Stripe subscription id. Stripe ids
- * never hold whitespace; seeded rows do ("Seed data 1"). One family carried 500
+ * never hold whitespace; seeded rows do (Seed data 1, Seed data 2, ...). One family carried 500
  * such rows marked trialing, so checkout answered "already subscribed" and
  * change-plan tried to update a Stripe subscription that does not exist: the
  * family could not pay at all.
