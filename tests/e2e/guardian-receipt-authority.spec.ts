@@ -238,8 +238,9 @@ test.describe('Guardian receipt authority against disposable GoTrue and PostgRES
         });
         expect(Number.isFinite(Date.parse(receipt.finished_at ?? ''))).toBe(true);
         expect(receipt.outputs).toEqual({
-          version: 1, revision: expect.stringMatching(/^[0-9a-f-]{36}$/i), phase: 'completed',
-          completedAt: expect.any(String),
+          // Version 2: who is told about the text is frozen with the decision (lib/guardian/sms-routing.ts).
+          version: 2, revision: expect.stringMatching(/^[0-9a-f-]{36}$/i), phase: 'completed',
+          completedAt: expect.any(String), routing: expect.objectContaining({ seed: expect.stringMatching(/^[0-9a-f-]{36}$/i) }),
           decision: {
             status: decision.status, contact_id: decision.contact_id, from_name: decision.from_name,
             trust_level_at_time: decision.trust_level_at_time, routing_mode_used: decision.routing_mode_used,
@@ -252,7 +253,9 @@ test.describe('Guardian receipt authority against disposable GoTrue and PostgRES
         expect(event).toMatchObject({ event_id: sid, callback_type: 'inbound_sms', status: 'processed', error: null });
         expect(Number.isFinite(Date.parse(event.processed_at ?? ''))).toBe(true);
         expect(savedNotifications.data).toHaveLength(scenario.notifications);
-        if (scenario.notifications) expect(savedNotifications.data![0]).toMatchObject({ user_id: null, body: params.Body, sent_at: null, pushed_at: null });
+        // Call screening (#1291) tells the member themselves when they have a
+        // login, rather than the whole family.
+        if (scenario.notifications) expect(savedNotifications.data![0]).toMatchObject({ user_id: account.userId, body: params.Body, sent_at: null, pushed_at: null });
 
         // Change the real policy, then make only this processed event claimable.
         // Leaving it processed would exercise only the outer idempotency shortcut.

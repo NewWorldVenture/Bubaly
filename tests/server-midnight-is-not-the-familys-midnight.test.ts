@@ -177,7 +177,9 @@ const TRACKED_TODAY_KEY = new Set([
 // sixteen server-side sites and is NOT uniformly a defect, which is why it is
 // written down here rather than added to a list:
 //
-//   lib/journal/prompts.ts:dayOfYear   rotates the prompt of the day
+//   lib/journal/prompts.ts:dayOfYear   indexes the prompt of the day (it is
+//                                      handed the FAMILY's day key, so the
+//                                      prompt turns over at their midnight)
 //   lib/school/timetable.ts:weekParity picks the A or B week
 //
 // Both want a STABLE INDEX that every member of the household agrees on, and

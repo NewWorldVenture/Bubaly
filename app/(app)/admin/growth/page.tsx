@@ -104,7 +104,7 @@ export default async function AdminGrowthPage() {
         <Card className="border-warning/40 p-4 text-sm">{t('serviceGrowth.needsDatabaseUpdateLong')}</Card>
       ) : null}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {ordered.map((card) => <ServiceCard key={card.serviceId} {...card} />)}
       </div>
 

@@ -47,6 +47,7 @@ vi.mock('@/lib/i18n/server', async () => {
 });
 vi.mock('@/lib/finance/timeline-load', () => ({ loadMoneyTimeline: harness.load }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => {}, error: () => {} }) }));
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 vi.mock('@/components/i18n/locale-provider', async () => {
   const { SOURCE_MESSAGES, translate } = await import('@/lib/i18n/messages');
   return {

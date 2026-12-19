@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/utils/cn';
 import { toggleFavoriteAction, addRestaurantAction, logVisitAction } from '@/app/(app)/dashboard/dining/actions';
-import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useLocale, usePlural, useTranslations } from '@/components/i18n/locale-provider';
 import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
 import { wallFromKey } from '@/lib/time/wall-clock';
 import { formatCents } from '@/lib/wallet/ledger';
@@ -52,7 +52,12 @@ export function DiningModule({ restaurants, visits, stats }: { restaurants: Dini
   const fmtDay = (d: string | null) => (d ? fmtDate(d, 'MMM d, yyyy') : '');
   const clock = useFamilyClock();
   const money = (cents: number) => formatCents(cents, CURRENCY, locale.code);
+  // dining_out.distance_km is kilometres, so that is the unit it is shown in;
+  // the reader's locale decides the digits and the abbreviation.
+  const distance = (km: number) =>
+    new Intl.NumberFormat(locale.code, { style: 'unit', unit: 'kilometer', unitDisplay: 'short', maximumFractionDigits: 1 }).format(km);
   const t = useTranslations();
+  const plural = usePlural();
   const router = useRouter();
   const { success, error: toastError } = useToast();
   const [pending, startTransition] = useTransition();
@@ -158,7 +163,7 @@ export function DiningModule({ restaurants, visits, stats }: { restaurants: Dini
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3 text-xs text-muted">
-                  {r.distance_km != null && <span className="hidden sm:inline">{r.distance_km} mi</span>}
+                  {r.distance_km != null && <span className="hidden sm:inline">{distance(r.distance_km)}</span>}
                   {r.rating != null && <span className="flex items-center gap-1 text-amber-400"><Star className="h-3.5 w-3.5 fill-current" />{r.rating}</span>}
                   <button onClick={() => toggleFav(r)} disabled={pending && busyId === r.id}
                     aria-label={r.is_favorite ? `Unfavorite ${r.name}` : `Favorite ${r.name}`}
@@ -190,7 +195,7 @@ export function DiningModule({ restaurants, visits, stats }: { restaurants: Dini
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{v.name}</p>
                   <p className="truncate text-xs text-muted">
-                    {[fmtDay(v.visited_at), v.item_count != null ? `${v.item_count} items` : null].filter(Boolean).join(' · ')}
+                    {[fmtDay(v.visited_at), v.item_count != null ? plural('shoppingModule.itemCount', v.item_count) : null].filter(Boolean).join(' · ')}
                   </p>
                 </div>
                 {v.amount_cents != null && <span className="shrink-0 text-sm font-semibold">{money(v.amount_cents)}</span>}

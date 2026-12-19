@@ -8,7 +8,13 @@ import { formatPhone } from './phone';
 import { shouldRingImmediately } from './trust';
 import { claimGuardianSms, finishGuardianSms, releaseGuardianSms, type GuardianSmsLease } from './sms-intake';
 import { captureGuardianSmsReceipt, readGuardianSmsReceipt, readGuardianSmsReceiptById, saveGuardianSmsDecision,
-  markGuardianSmsCompleted, guardianSmsReceiptId, type GuardianSmsReceipt, type GuardianSmsReceiptInput, type GuardianSmsDecision } from './sms-receipt';
+  markGuardianSmsCompleted, guardianSmsReceiptId, guardianSmsDeliveries, type GuardianSmsReceipt, type GuardianSmsReceiptInput,
+  type GuardianSmsDecision } from './sms-receipt';
+import { classifyInboundMessageWithAI } from './message-classify-ai';
+import type { MessageClassification } from './message-screen';
+import { MAX_ROUTING_GUARDIANS, memberStage, needsClassification, planGuardianSmsRouting, routingMemberName,
+  type SmsRoutingContext, type SmsRoutingPerson } from './sms-routing';
+import type { MemberRole } from '@/lib/constants/roles';
 import { guardianSmsScope, notifyGuardianSms } from './sms-notification';
 import { smsStep } from './sms-deadline';
 import { escalateGuardianEmergency } from './escalate';
@@ -92,6 +98,62 @@ async function ownsDestination(client: Client, input: GuardianSmsReceiptInput, s
   if (member.error || !Array.isArray(member.data) || member.count !== 1 || member.data.length !== 1
     || member.data[0].id !== input.memberId || member.data[0].family_id !== input.familyId || member.data[0].is_active !== true) return unavailable();
 }
+const MEMBER_ROLES: readonly MemberRole[] = ['parent', 'adult', 'teen', 'child', 'caregiver', 'guest'];
+/** How many active members one family may have before routing refuses to reason about it. Fails closed past this. */
+const MAX_ROUTING_MEMBERS = 50;
+const validUserId = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.length <= 64
+  && !/[\x00-\x1f\x7f]/.test(value);
+
+/**
+ * Who this text may be told to, read once when the lane decides and then
+ * frozen in the receipt: the member's role and login, the family's active
+ * parents (and adults, the stand-ins when no parent has a login), and the two
+ * profile settings. Every read is bounded, counted and checked; a read that
+ * fails or does not check out is `unavailable` (the delivery is retried), never
+ * "no parents", which would hide a minor's text from everyone.
+ */
+async function readRoutingContext(client: Client, input: GuardianSmsReceiptInput, signal: AbortSignal): Promise<SmsRoutingContext> {
+  const [members, profiles] = await Promise.all([
+    smsStep(signal, current => client.from('family_members').select('id,family_id,user_id,role,display_name,is_active', { count: 'exact' })
+      .eq('family_id', input.familyId).eq('is_active', true).limit(MAX_ROUTING_MEMBERS + 1).retry(false).abortSignal(current)),
+    // `*`, as the pipeline reads the profile: on a database the 20261218160000
+    // migration has not reached, the two settings are absent and read as their
+    // defaults (known contacts reach directly on; unknown senders to a teen off).
+    smsStep(signal, current => table(client, 'guardian_member_profiles').select('*', { count: 'exact' })
+      .eq('family_id', input.familyId).eq('member_id', input.memberId).eq('is_active', true).limit(2).retry(false).abortSignal(current)),
+  ]);
+  const read = resultEnvelope(members);
+  if (read.error || !Array.isArray(read.data) || read.count !== read.data.length || read.data.length > MAX_ROUTING_MEMBERS) return unavailable();
+  const rows = read.data as Array<Record<string, unknown>>;
+  if (rows.some(row => !row || typeof row !== 'object' || !validId(row.id) || row.family_id !== input.familyId || row.is_active !== true
+    || !MEMBER_ROLES.includes(row.role as MemberRole) || (row.user_id !== null && !validUserId(row.user_id)))
+    || new Set(rows.map(row => row.id)).size !== rows.length) return unavailable();
+  const member = rows.filter(row => row.id === input.memberId);
+  if (member.length !== 1) return unavailable();
+  const people = (role: MemberRole): SmsRoutingPerson[] => rows
+    .filter(row => row.role === role && row.id !== input.memberId && row.user_id !== null)
+    .map(row => ({ memberId: row.id as string, userId: row.user_id as string }))
+    .sort((a, b) => (a.memberId < b.memberId ? -1 : a.memberId > b.memberId ? 1 : 0))
+    .slice(0, MAX_ROUTING_GUARDIANS);
+  const profile = resultEnvelope(profiles);
+  if (profile.error || !Array.isArray(profile.data) || profile.count !== 1 || profile.data.length !== 1) return unavailable();
+  const settings = profile.data[0] as Record<string, unknown>;
+  const setting = (key: string, fallback: boolean): boolean => {
+    const value = settings[key];
+    if (value === undefined) return fallback;
+    if (typeof value !== 'boolean') return unavailable();
+    return value;
+  };
+  if (settings.family_id !== input.familyId || settings.member_id !== input.memberId || settings.is_active !== true) return unavailable();
+  return {
+    stage: memberStage(member[0].role as MemberRole), memberId: input.memberId,
+    memberUserId: member[0].user_id as string | null, memberName: routingMemberName(member[0].display_name),
+    parents: people('parent'), adults: people('adult'),
+    knownReachDirectly: setting('known_contacts_reach_directly', true),
+    teenUnknownMayConnect: setting('teen_unknown_callers_may_connect', false),
+  };
+}
+
 async function ownsLease(client: Client, lease: GuardianSmsLease, signal: AbortSignal): Promise<void> {
   const result = await smsStep(signal, current => client.from('guardian_callback_events')
     .select('event_id,callback_type,status,error,processed_at', { count: 'exact' }).eq('event_id', lease.eventId)
@@ -209,6 +271,10 @@ async function processOwned(client: Client, input: GuardianSmsReceiptInput, leas
       callerPhone: input.from, callerName: null, familyId: input.familyId, memberId: input.memberId, initialTranscript: input.body,
     }));
     await fence();
+    // Who this text may be told to, read before any model call: whether the
+    // classifier is worth asking depends on it.
+    const routingContext = await readRoutingContext(client, input, signal);
+    await fence();
     // No model call where the answer cannot change anything: the family has
     // already blocked this sender, or the pattern detector is already sure.
     // And none past the rolling cap, which is what kept a blocked or spamming
@@ -224,17 +290,32 @@ async function processOwned(client: Client, input: GuardianSmsReceiptInput, leas
     // flood cap holds for everyone; an unreadable count holds nobody.
     const modelCapped = cap.sender || cap.family || cap.unreadable;
     const throttled = cap.family || (cap.sender && !shouldRingImmediately(decision.trustLevel));
-    const scam = settled || modelCapped
-      ? { isScam: decision.scamDetected === true, scamType: decision.scamType ?? null,
-        confidence: decision.scamDetected === true && Number.isFinite(decision.spamScore) ? Math.min(100, Math.max(0, decision.spamScore)) : 0 }
-      : await smsStep(signal, current => detectScamWithAI(input.body, input.from, `Family ID: ${input.familyId}`, current), 15_000);
+    // What the text is about matters only for a teen or a child the bot
+    // screens (a school or doctor's text goes to a parent). That classifier
+    // call sits under exactly the same conditions as the scam call (never for a
+    // settled sender, never past or without a readable cap) and never for an
+    // emergency, which is escalated whatever it says; it runs beside the scam
+    // call, not after it. Without an answer (not asked, no key, failed, slow)
+    // the screen fails safe: a minor's unknown sender is kept and parents told.
+    const classify = !settled && !modelCapped && decision.shouldEscalate !== true && TRUST_LEVELS.includes(decision.trustLevel)
+      && needsClassification({ stage: routingContext.stage, trust: decision.trustLevel, knownReachDirectly: routingContext.knownReachDirectly });
+    const [scam, classification] = await Promise.all([
+      settled || modelCapped
+        ? { isScam: decision.scamDetected === true, scamType: decision.scamType ?? null,
+          confidence: decision.scamDetected === true && Number.isFinite(decision.spamScore) ? Math.min(100, Math.max(0, decision.spamScore)) : 0 }
+        : smsStep(signal, current => detectScamWithAI(input.body, input.from, `Family ID: ${input.familyId}`, current), 15_000),
+      classify
+        ? smsStep(signal, current => classifyInboundMessageWithAI({ channel: 'text', from: input.from, body: input.body, stage: routingContext.stage }, current), 15_000)
+          .catch((): MessageClassification | null => { signal.throwIfAborted(); return null; })
+        : null,
+    ]);
     if (!ROUTING_MODES.includes(decision.routingMode) || !TRUST_LEVELS.includes(decision.trustLevel)
       || (decision.contactId !== null && !validId(decision.contactId)) || (decision.ruleId !== null && !validId(decision.ruleId))
       || (decision.contactName !== null && typeof decision.contactName !== 'string') || typeof decision.reason !== 'string'
       || typeof scam.isScam !== 'boolean' || typeof scam.confidence !== 'number' || !Number.isFinite(scam.confidence)
       || scam.confidence < 0 || scam.confidence > 100 || (scam.scamType !== null && typeof scam.scamType !== 'string')) return unavailable();
     const confidence = Math.floor(scam.confidence);
-    const fields: GuardianSmsDecision = {
+    const preliminary: GuardianSmsDecision = {
       contact_id: decision.contactId, from_name: decision.contactName, trust_level_at_time: decision.trustLevel,
       routing_mode_used: decision.routingMode, routing_rule_id: decision.ruleId,
       // A routine message past the cap is held as `blocked`, and the record
@@ -247,8 +328,24 @@ async function processOwned(client: Client, input: GuardianSmsReceiptInput, leas
       // discarded on a scam score: a real "help me" can read like a scam.
       status: decision.shouldEscalate === true ? 'escalated' : (scam.isScam && confidence >= 80) || throttled ? 'blocked' : 'received',
     };
+    // Who is told, decided once and frozen with the decision (version 2), so
+    // a retry or the recovery job writes and verifies the same rows.
+    const plan = planGuardianSmsRouting({ decision: preliminary, from: input.from, body: input.body, context: routingContext, classification });
+    const fields: GuardianSmsDecision = plan.stoppedAsScam
+      ? { ...preliminary, status: plan.status, ai_decision_reason: `${preliminary.ai_decision_reason} Held as a likely scam.` }
+      : preliminary;
+    if (plan.unreachable) {
+      console.error('[guardian-sms] nobody the routing rules allow has a login to be told of this text; it stays in the Guardian log', {
+        familyId: input.familyId, communicationId: receipt.communicationId, handoff: plan.handoff,
+      });
+    }
     await fence();
-    receipt = await saveGuardianSmsDecision(client, receipt, fields, { signal });
+    receipt = await saveGuardianSmsDecision(client, receipt, fields, { signal, routing: {
+      seed: randomUUID(), stage: routingContext.stage, memberUserId: routingContext.memberUserId, memberName: routingContext.memberName,
+      parents: routingContext.parents, adults: routingContext.adults, knownContact: plan.knownContact,
+      knownReachDirectly: routingContext.knownReachDirectly, teenUnknownMayConnect: routingContext.teenUnknownMayConnect,
+      classification, handoff: plan.handoff, deliveries: plan.deliveries,
+    } });
   }
   const fields = receipt.decision;
   if (!fields) return unavailable();
@@ -283,21 +380,34 @@ async function processOwned(client: Client, input: GuardianSmsReceiptInput, leas
   }
   const emergency = fields.status === 'escalated';
   const blocked = !emergency && (fields.status === 'blocked' || fields.routing_mode_used === 'blocked' || fields.scam_detected && fields.scam_confidence >= 80);
-  if (!blocked) {
+  // Exactly the rows the saved decision owes: a version 1 receipt's one
+  // family-wide notice (none when blocked), or a version 2 receipt's frozen
+  // routing (the member, a parent, or a minor's parents told of a stopped scam).
+  const deliveries = guardianSmsDeliveries(receipt);
+  if (deliveries.length) {
     const scope = await smsStep(signal, current => guardianSmsScope(client, input.familyId, current));
     if (!scope || scope.familyId !== input.familyId) return unavailable();
-    await fence();
-    const sender = fields.from_name ?? formatPhone(input.from);
-    const notified = await smsStep(signal, current => notifyGuardianSms(scope, {
-      recipients: 'family', type: 'system', title: emergency ? `🚨 Emergency text from ${sender}` : `💬 Text from ${sender}`,
-      body: input.body.length > 100 ? `${input.body.slice(0, 100)}…` : input.body,
-      relatedType: 'guardian_communications', relatedId: receipt.communicationId, once: true,
-      // Quiet hours hold a routine text until morning; they must not hold this.
-      ...(emergency ? { urgent: true } : {}),
-    }, { receiptId: receipt.id, signal: current, beforeWrite: async () => { await fence(); await exactDecision(); } }), 15_000);
-    if (!notified.ok || !Number.isInteger(notified.data.created) || !Number.isInteger(notified.data.duplicates)
-      || notified.data.created < 0 || notified.data.duplicates < 0 || notified.data.created + notified.data.duplicates !== 1
-      || !Array.isArray(notified.data.ids) || notified.data.ids.length !== notified.data.created || !notified.data.ids.every(validId)) return unavailable();
+    for (const delivery of deliveries) {
+      await fence();
+      if (delivery.userId !== null && (delivery.memberId === null || !validId(delivery.memberId))) return unavailable();
+      const notified = await smsStep(signal, current => notifyGuardianSms(scope, {
+        recipients: delivery.userId === null ? 'family' : [delivery.memberId as string], type: 'system', title: delivery.title,
+        body: delivery.body, relatedType: 'guardian_communications', relatedId: receipt.communicationId, once: true,
+        // Quiet hours hold a routine text until morning; they must not hold an
+        // emergency. Every row of an escalated text is urgent (delivery.urgent
+        // says the same), and no row of any other text is.
+        ...(emergency ? { urgent: true } : {}),
+      }, {
+        receiptId: receipt.id, signal: current, beforeWrite: async () => { await fence(); await exactDecision(); },
+        ...(receipt.version === 2 ? { notificationId: delivery.id } : {}),
+        ...(delivery.userId === null ? {} : { userId: delivery.userId }),
+      }), 15_000);
+      if (!notified.ok || !Number.isInteger(notified.data.created) || !Number.isInteger(notified.data.duplicates)
+        || notified.data.created < 0 || notified.data.duplicates < 0 || notified.data.created + notified.data.duplicates !== 1
+        || !Array.isArray(notified.data.ids) || notified.data.ids.length !== notified.data.created || !notified.data.ids.every(validId)) return unavailable();
+    }
+  }
+  if (!blocked) {
     // Preserve the existing optional suggestion for repeated unknown callers.
     if (fields.trust_level_at_time === 'unknown' && input.from) {
       try {
