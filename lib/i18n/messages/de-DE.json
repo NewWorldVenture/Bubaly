@@ -90,6 +90,8 @@
   "accountClosedGate.yourOtherFamiliesAreOpen": "Ihre anderen Familien sind weiterhin geöffnet:",
   "accountClosedGate.yourAccountIsClosed": "Ihr Konto ist geschlossen",
   "accountRow.disconnect": "Trennen",
+  "accountRow.disconnectQ": "Verbindung zu {name} trennen?",
+  "accountRow.disconnectBody": "Bubaly entfernt dieses Konto und löscht die dafür gespeicherte Anmeldung. Sie können es später wieder verbinden.",
   "accounts.connectASocialAccountTo": "Verbinden Sie ein Social-Konto, um zu beginnen.",
   "accounts.connected": "Verbunden",
   "accounts.couldNotLoadThisProvider": "Fehler beim Laden: dieses Anbieterkonto aus Supabase. Bitte aktualisieren und erneut versuchen.",

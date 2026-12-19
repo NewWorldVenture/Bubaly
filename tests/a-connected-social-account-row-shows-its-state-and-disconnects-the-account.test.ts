@@ -94,6 +94,18 @@ describe('a connected social account row', () => {
     const tree = row({ status: 'pending', lastError: 'Credentials present. Complete the OAuth authorization to finish connecting.' });
     expect(has(tree, 'Credentials present. Complete the OAuth authorization to finish connecting.')).toBe(true);
   });
+
+  it('tells the family to reconnect X in words, not as a translation key', () => {
+    // lib/social/account-tokens.ts stores the KEY when X's refresh token is spent.
+    const tree = row({ lastError: 'socialX.reconnectRequired' });
+    expect(has(tree, 'Reconnect this X account before publishing.')).toBe(true);
+    expect(has(tree, 'socialX.reconnectRequired')).toBe(false);
+  });
+
+  it('keeps showing what went wrong on an account that has synced before', () => {
+    const tree = row({ status: 'error', lastSyncedAt: '2026-10-05T03:30:00.000Z', lastError: 'The provider rejected the stored sign-in.' });
+    expect(has(tree, 'The provider rejected the stored sign-in.')).toBe(true);
+  });
 });
 
 describe('the Disconnect button on a social account row', () => {
@@ -105,6 +117,27 @@ describe('the Disconnect button on a social account row', () => {
     await click(button);
     expect(io.calls).toEqual([ACCOUNT]);
     expect(h.toasts.error).toEqual([]);
+  });
+
+  it('Disconnect asks first, naming the account and what is deleted', async () => {
+    await click(disconnect(row({ name: 'Okafor bakery on X' })));
+    expect(io.asked).toEqual([{
+      title: 'Disconnect Okafor bakery on X?',
+      body: 'Bubaly removes this account and deletes the sign-in it keeps for it. You can connect it again later.',
+      confirmLabel: 'Disconnect',
+    }]);
+    expect(io.calls).toEqual([ACCOUNT]);
+  });
+
+  it('Disconnect leaves the account connected when the family says no', async () => {
+    io.proceed = false;
+    await click(disconnect(row()));
+    expect(io.asked).toHaveLength(1);
+    expect(io.calls).toEqual([]);
+    expect(h.toasts.error).toEqual([]);
+    const after = disconnect(row());
+    expect(after.props.disabled).toBe(false);
+    expect(icons(after)).toEqual([Unplug]);
   });
 
   it('Disconnect is disabled and spins while the account is being disconnected, then settles', async () => {

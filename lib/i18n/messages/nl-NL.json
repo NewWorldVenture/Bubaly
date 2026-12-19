@@ -90,6 +90,8 @@
   "accountClosedGate.yourOtherFamiliesAreOpen": "Je andere gezinnen zijn nog open:",
   "accountClosedGate.yourAccountIsClosed": "Je account is gesloten",
   "accountRow.disconnect": "Loskoppelen",
+  "accountRow.disconnectQ": "Verbinding met {name} verbreken?",
+  "accountRow.disconnectBody": "Bubaly verwijdert dit account en wist de aanmelding die het ervoor bewaart. U kunt het later opnieuw verbinden.",
   "accounts.connectASocialAccountTo": "Koppel een sociaal account om te beginnen.",
   "accounts.connected": "Verbonden",
   "accounts.couldNotLoadThisProvider": "Kon dit provideraccount uit Supabase niet laden. Ververs en probeer het opnieuw.",

@@ -90,6 +90,8 @@
   "accountClosedGate.yourOtherFamiliesAreOpen": "Vos autres familles sont toujours ouvertes :",
   "accountClosedGate.yourAccountIsClosed": "Votre compte est fermé",
   "accountRow.disconnect": "Déconnecter",
+  "accountRow.disconnectQ": "Déconnecter {name} ?",
+  "accountRow.disconnectBody": "Bubaly retire ce compte et supprime la connexion qu’il conserve pour lui. Vous pourrez le reconnecter plus tard.",
   "accounts.connectASocialAccountTo": "Connectez un compte social pour commencer.",
   "accounts.connected": "Connecté",
   "accounts.couldNotLoadThisProvider": "Impossible de charger ce compte fournisseur depuis Supabase. Actualisez et réessayez.",
