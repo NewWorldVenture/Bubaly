@@ -9,6 +9,13 @@
 //   • anything else → two soft resets (covers true transients), then hard reload.
 // The screen also prints the error digest/message + the running build id in
 // small type, so a photo of a stuck kiosk is a diagnosis, not a mystery.
+//
+// With NO network it does neither, and offers no "Refresh now". A reload then
+// cannot load the display: the service worker answers it with the static
+// offline page (public/sw.js → app/offline), which asks for a manual reload and
+// has no listener of its own, so an unattended kiosk would sit on "You're
+// offline" long after the network returned. The boundary stays up, says there
+// is no connection, and resumes the policy when the network is back.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RotateCw } from 'lucide-react';
 import { isStaleBundleError, shouldHardReload } from '@/lib/display/recover';
@@ -28,6 +35,12 @@ function readFails(): number {
 function writeFails(n: number): void {
   try { sessionStorage.setItem(FAILS_KEY, String(n)); } catch { /* storage blocked */ }
 }
+/** `onLine === false` is the one network answer a browser is sure of: there is
+ *  no interface to send on. `true` only means there is one, so nothing weaker
+ *  than `false` holds a recovery back. */
+function isOffline(): boolean {
+  return typeof navigator !== 'undefined' && navigator.onLine === false;
+}
 
 export default function DisplayError({
   error,
@@ -38,11 +51,16 @@ export default function DisplayError({
 }) {
   const t = useTranslations();
   const [countdown, setCountdown] = useState(RETRY_SECONDS);
+  const [offline, setOffline] = useState(false);
   // Count consecutive boundary hits across soft resets (sessionStorage survives
   // them; a hard reload clears the session count naturally on success paths).
   const failsRef = useRef<number>(0);
 
   const recover = useCallback(() => {
+    // Neither step can work without a network, and the reload would trade this
+    // screen for the offline page. Hold: the tick and the `online` listener
+    // below both call this again.
+    if (isOffline()) return;
     if (shouldHardReload(failsRef.current, error?.message)) {
       writeFails(0); // the reload gets a clean slate
       window.location.reload();
@@ -63,13 +81,17 @@ export default function DisplayError({
   // Auto-recover: tick down, then escalate per the policy. Also recover the
   // moment the network comes back.
   useEffect(() => {
+    setOffline(isOffline());
     const tick = setInterval(() => {
+      // Read each second rather than trusted to an event: a tab that slept
+      // through the `online` event still finds out here.
+      setOffline(isOffline());
       setCountdown((c) => {
         if (c <= 1) { recover(); return RETRY_SECONDS; }
         return c - 1;
       });
     }, 1000);
-    const onOnline = () => recover();
+    const onOnline = () => { setOffline(isOffline()); recover(); };
     window.addEventListener('online', onOnline);
     return () => { clearInterval(tick); window.removeEventListener('online', onOnline); };
   }, [recover]);
@@ -89,14 +111,23 @@ export default function DisplayError({
           {t('display.theDisplayHitABriefHiccup')}
         </p>
         <p className="mt-6 text-sm text-white/70">
-          {t('display.refreshingIn')} <span className="tabular-nums font-bold text-white/80">{countdown}s</span>
+          {offline
+            ? t('display.noConnectionTheDisplayWill')
+            : <>{t('display.refreshingIn')} <span className="tabular-nums font-bold text-white/80">{countdown}s</span></>}
         </p>
-        <button
-          onClick={() => { writeFails(0); window.location.reload(); }}
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
-        >
-          <RotateCw className="h-4 w-4" /> {t('display.refreshNow')}
-        </button>
+        {!offline && (
+          <button
+            onClick={() => {
+              // The network can drop in the second before the tick notices.
+              if (isOffline()) { setOffline(true); return; }
+              writeFails(0);
+              window.location.reload();
+            }}
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+          >
+            <RotateCw className="h-4 w-4" /> {t('display.refreshNow')}
+          </button>
+        )}
         {/* Diagnostic line — small, but turns a photo of this screen into a bug report. */}
         <p className="mx-auto mt-8 max-w-md break-all font-mono text-[10px] leading-relaxed text-white/70">
           {(error?.digest ? `digest ${error.digest}` : (error?.message ?? 'unknown error').slice(0, 160))} {t('display.build')} {BUILD_ID}

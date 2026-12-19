@@ -6085,6 +6085,7 @@
   "discoverClient.someSourcesUnavailable": "Some recipe sources didn’t answer, so these results may be incomplete.",
   "display.bubalyKitchen": "Bubaly Kitchen",
   "display.build": "· build",
+  "display.noConnectionTheDisplayWill": "No connection. The display will refresh as soon as it is back.",
   "display.oneMoment": "One moment…",
   "display.reconnectingToYourFamilySpace": "Reconnecting to your family space — the display will come right back.",
   "display.refreshNow": "Refresh now",
