@@ -343,6 +343,14 @@ export const EXPORT_AREAS: readonly ExportArea[] = [
       { table: 'family_tree_nodes' },
       { table: 'play_dates' },
       { table: 'wishlist_items' },
+      // Helper passes (a babysitter, a grandparent, a tutor, a house sitter)
+      // are a parent's or adult's to make and to read, with what the helper
+      // asked and what happened on the visit. The link itself is stored only
+      // as a hash, which never leaves; the family's code word stays in the
+      // app, whose own page tells a parent only that one was set.
+      { table: 'helper_passes', access: 'manager', drop: ['code_word'] },
+      { table: 'helper_pass_events', access: 'manager' },
+      { table: 'helper_pass_questions', access: 'manager' },
     ],
   },
   {
@@ -368,6 +376,9 @@ export const EXPORT_AREAS: readonly ExportArea[] = [
     key: 'messages', access: 'family', tables: [
       { table: 'family_conversations' },
       { table: 'family_messages' },
+      // What a member's bot did in a conversation (the note it left is a chat
+      // message above). The people in the conversation see these in the thread.
+      { table: 'family_chat_bot_actions' },
     ],
   },
   {
@@ -415,6 +426,8 @@ export const EXPORT_AREAS: readonly ExportArea[] = [
       { table: 'ai_feedback', owner: MEMBER },
       { table: 'family_os_member_bots', owner: MEMBER },
       { table: 'family_os_messages', owner: MEMBER },
+      // Where they muted their bot or switched it off in the family chat.
+      { table: 'family_chat_bot_settings', owner: MEMBER },
       // What their digital twin remembers that they own; the search vector is
       // recomputed, so it stays out.
       { table: 'member_memories', owner: own('owner_member_id'), drop: ['embedding'] },

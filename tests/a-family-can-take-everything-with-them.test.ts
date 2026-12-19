@@ -338,6 +338,42 @@ describe('health and the other private areas follow the app\'s own rule', () => 
       else expect(raw, role).not.toContain('BILL_FOR_MANAGERS');
     }
   });
+
+  it('a helper pass reaches a parent or adult without its link or the family\'s code word, and nobody else at all', async () => {
+    const withPass = () => {
+      const db = household();
+      db.seed('helper_passes', [{ id: 'pass-1', family_id: FAMILY, template: 'babysitter', helper_name: 'HELPER_ON_THE_PASS', token_hash: 'HELPER_LINK_HASH', code_word: 'FAMILY_CODE_WORD' }]);
+      db.seed('helper_pass_questions', [{ id: 'ask-1', family_id: FAMILY, pass_id: 'pass-1', question: 'QUESTION_FROM_THE_HELPER' }]);
+      return db;
+    };
+    for (const role of ['parent', 'adult'] as Role[]) {
+      const { raw } = await exportFor(role, withPass());
+      for (const kept of ['HELPER_ON_THE_PASS', 'QUESTION_FROM_THE_HELPER']) expect(raw, `${role} ${kept}`).toContain(kept);
+      for (const held of ['HELPER_LINK_HASH', 'FAMILY_CODE_WORD']) expect(raw, `${role} ${held}`).not.toContain(held);
+    }
+    for (const role of ['teen', 'child', 'guest'] as Role[]) {
+      const { raw, db } = await exportFor(role, withPass());
+      for (const held of ['HELPER_ON_THE_PASS', 'QUESTION_FROM_THE_HELPER', 'FAMILY_CODE_WORD']) expect(raw, `${role} ${held}`).not.toContain(held);
+      expect(db.log.some((entry) => entry.table.startsWith('helper_pass')), role).toBe(false);
+    }
+  });
+
+  it('a member\'s switch for their own bot in the family chat goes to that member only, and what the bots did goes with the chat', async () => {
+    const withBots = () => {
+      const db = household();
+      db.seed('family_chat_bot_settings', [
+        { id: 'switch-teen', family_id: FAMILY, member_id: MEMBERS.teen, conversation_id: null, mode: 'muted' },
+        { id: 'switch-parent', family_id: FAMILY, member_id: MEMBERS.parent, conversation_id: null, mode: 'off' },
+      ]);
+      db.seed('family_chat_bot_actions', [{ id: 'act-1', family_id: FAMILY, conversation_id: 'conv-1', member_id: MEMBERS.parent, kind: 'reminder', status: 'done', summary: 'BOT_ACTION_IN_THE_CHAT' }]);
+      return db;
+    };
+    for (const role of ['parent', 'teen'] as Role[]) {
+      const { file } = await exportFor(role, withBots());
+      expect(tableRows(file, 'assistant', 'family_chat_bot_settings').map((r) => r.id), role).toEqual([`switch-${role}`]);
+      expect(tableRows(file, 'messages', 'family_chat_bot_actions').map((r) => r.summary), role).toEqual(['BOT_ACTION_IN_THE_CHAT']);
+    }
+  });
 });
 
 describe('no secret leaves Bubaly', () => {
