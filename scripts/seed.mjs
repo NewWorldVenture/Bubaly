@@ -477,7 +477,7 @@ await ins('documents', docDefs.map(d => ({
 console.log('\n── Notes ──');
 await ins('notes', [
   { id: uuid(), family_id: FAMILY_ID, title: 'Emergency Contacts', body: 'Police: 911\nPoison Control: 1-800-222-1222\nDr. Patel: (555) 234-5678\nNeighbor Jim: (555) 987-3210\nGrandma Ruth: (555) 876-5432', is_pinned: true, created_by: CB },
-  { id: uuid(), family_id: FAMILY_ID, title: 'WiFi Passwords', body: 'Main: HughenHome2024\nGuest: WelcomeGuests!\nNAS: HughenNAS2023', is_pinned: true, created_by: CB },
+  { id: uuid(), family_id: FAMILY_ID, title: 'WiFi Networks', body: 'Main: see the sticker on the router\nGuest: printed card on the fridge\nNAS: in the password manager', is_pinned: true, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: 'Summer Camp Packing List', body: 'Emma: 7 t-shirts, 3 shorts, sleeping bag, pillow, bug spray, sunscreen SPF 50, flashlight, toothbrush, journal', is_pinned: false, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: 'House Rules', body: '1. Phones off at dinner\n2. Homework before screens\n3. Bedtime: Lily 8pm, Jackson 9pm, Emma 10pm\n4. Chores done before weekends\n5. Be kind to each other', is_pinned: true, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: 'Contractor Contacts', body: 'Plumber: Mikes Plumbing (555) 432-1000\nElectrician: ProElectric (555) 543-2000\nHVAC: Cool Air (555) 654-3000\nLandscaping: Green Thumb (555) 765-4000', is_pinned: false, created_by: CB },
@@ -486,7 +486,7 @@ await ins('notes', [
   { id: uuid(), family_id: FAMILY_ID, title: 'Family Budget Goals 2026', body: 'Emergency Fund: $25,000 target (currently $18,400)\nVacation Fund: $8,000 by December\nCollege Fund Emma: +$500/month\nHome Improvements: $15,000 kitchen remodel', is_pinned: false, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: "Emma College List", body: 'Reach: Stanford, MIT, Duke\nTarget: UCLA, USC, Michigan\nSafety: Arizona State, Utah, Colorado\nEssay: robotics club, volunteering, overcoming anxiety', is_pinned: false, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: 'Meal Prep Sunday Tips', body: 'Batch cook rice and quinoa\nGrill 4 chicken breasts\nCut veggies for the week\nPrepare overnight oats x3\nMake one pot soup for lunches', is_pinned: false, created_by: CB },
-  { id: uuid(), family_id: FAMILY_ID, title: 'Security Codes', body: 'Alarm: 8492\nGarage: 3817\nSafe: [kept in safe deposit box]', is_pinned: true, created_by: CB },
+  { id: uuid(), family_id: FAMILY_ID, title: 'Security Codes', body: 'Alarm: ask a parent\nGarage: in the password manager\nSafe: [kept in safe deposit box]', is_pinned: true, created_by: CB },
   { id: uuid(), family_id: FAMILY_ID, title: 'Library Card Numbers', body: 'Daniel: 21050001234567\nSarah: 21050002345678\nEmma: 21050003456789\nJackson: 21050004567890\nLily: 21050005678901', is_pinned: false, created_by: CB },
 ]);
 

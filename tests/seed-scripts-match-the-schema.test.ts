@@ -69,3 +69,13 @@ describe('seed client sends the service key only where it should', () => {
     expect(() => assertSeedUrl('https://abc.supabase.co', 'LOCAL')).toThrow(/not this machine/);
   });
 });
+
+describe('seed data holds no credential-shaped values', () => {
+  // Seed rows end up in demo households and screenshots. A password or
+  // door code written into one reads as a real secret whatever its origin.
+  it('no seed note stores a password, PIN or door code', () => {
+    const source = read('scripts/seed.mjs');
+    expect(source).not.toMatch(/Hughen(Home|NAS)\d{4}/);
+    expect(source).not.toMatch(/(Alarm|Garage):\s*\d{4}/);
+  });
+});
