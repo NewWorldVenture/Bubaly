@@ -186,6 +186,8 @@ const CLASSIC_VIEW = 'classic';
  * classic page and still describe it, so a bare call answers with it rather
  * than with a page they never meant to test.
  */
+function HomeRoute(): Promise<React.JSX.Element>;
+function HomeRoute(props: HomePageProps): Promise<React.JSX.Element>;
 async function HomeRoute(props?: Partial<HomePageProps>): Promise<React.JSX.Element> {
   if (!props?.searchParams) return HomePage();
   const { view } = await props.searchParams;
