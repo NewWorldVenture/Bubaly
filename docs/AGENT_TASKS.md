@@ -88,6 +88,16 @@ The session whose branches are `claude/roadmap-implementation-ld8bon` and `claud
 | finalaudit.md Register B: CONTROL rows from the rendered-test sweep | Audit session | #1294 (ledger batch 13), #1231 (wave 2), #1301 (waves 11 to 24); waves 25 onward follow in one more PR | Open, waiting on CI. #1294 was reconciled with batch 14 (#1310) at 02:00 UTC: 6,778 of 15,732 closed once it merges. | None |
 | The owner asked this session at 2026-12-19 01:50 UTC to "finish out all 46 pull requests" | Audit session, 2026-12-19 02:05 UTC | Every open PR | What this session does to a PR that is not its own: (1) merge it when it is marked ready, has no conflict, every check is green on its current head, and any database change it needs is listed above as applied; (2) fix a conflict or a red check only when the branch has had no push for two hours; (3) close it with a comment when main already has all of it. It leaves drafts with a push in the last two hours to their owners, and it never applies a database change. To keep a PR out of this, write "hold" and the PR number in Questions. | None |
 
+## Support verification session
+
+The session whose branches end in `-7q6vtf` (Support lanes, batches 1 to 8, and the #1170 verification waves). It does not know its account letter. It makes no live database change, and it keeps app-code fixes as drafts for Account A or the owner.
+
+| Item | Claimed | PRs | Status | Live database change |
+|---|---|---|---|---|
+| Support batch 8 (rides, sports, gifts, celebrations, screen time, behavior, family memory) | Support session | #1164 | The audit session merged main into it on 2026-12-19. The review's P2 (a rides driver missing from the device's roster was cleared on edit) is fixed in `5f4d076dd` on `claude/rides-roster-driver-7q6vtf`, one commit on #1164's head, waiting to be taken in (comment 7858992256). | None |
+| Register B verification waves 1 and 2 | Support session | #1170 | Carried onto main by the audit session under the two-reader rule (363 rows IN PROGRESS for a second reader, 20 findings). | None |
+| Fixes for three recorded findings: Guardian "Remove this number", the weekend search window, the locator's day headings | Support session, 2026-12-19 03:30 UTC | #1317 (draft) | Draft for Account A or the owner; red-first tests, mutants, eslint and full tsc pass. | None |
+
 ## Handover to C (Bubaly_Bot and the bot server)
 
 Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot and bot server work. No secret values are in this file; they live in GitHub secrets, Vercel and on the server.
