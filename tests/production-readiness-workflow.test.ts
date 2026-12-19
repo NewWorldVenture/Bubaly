@@ -171,7 +171,21 @@ function requireReadOnlyProductionGraph(candidate: Workflow) {
   expect(credentials.if).toBeUndefined(); expect(credentials.run).toContain('set -euo pipefail');
   for (const key of ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_PROJECT_REF', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY']) {
     expect(credentials.run).toContain(`test -n "$${key}"`);
-    expect(job.env?.[key]).toBe(`\${{ secrets.${key} }}`);
+  }
+  // The project ref is job-wide; the token and keys reach only the steps whose
+  // scripts read them, never the install or the static audits.
+  expect(job.env?.SUPABASE_PROJECT_REF).toBe('${{ secrets.SUPABASE_PROJECT_REF }}');
+  for (const key of ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY']) {
+    expect(job.env?.[key]).toBeUndefined();
+    expect(credentials.env?.[key]).toBe(`\${{ secrets.${key} }}`);
+  }
+  const tokenHolders = steps.filter(step => step.env?.SUPABASE_ACCESS_TOKEN !== undefined).map(step => step.name ?? step.run);
+  expect(tokenHolders.sort()).toEqual([
+    'Apply ordered migrations', 'Link production project', 'Validate production credentials', 'Verify remote migration ledger',
+  ]);
+  for (const command of ['npm ci --ignore-scripts', 'npm run db:audit:migrations', 'npm run db:audit:queries']) {
+    const step = steps.find(s => s.run === command)!;
+    expect(Object.keys(step.env ?? {}).filter(k => /TOKEN|KEY/.test(k))).toEqual([]);
   }
   const required = [
     'npm run db:audit:migrations', 'npm run db:audit:queries', metadataHistoryCommand, 'npm run db:audit:schema',
@@ -208,6 +222,8 @@ describe('automatic production verification cannot initialize a remote CLI login
     ['omitted schema check', (copy: Workflow) => { copy.jobs['migrate-and-verify'].steps = copy.jobs['migrate-and-verify'].steps!.filter(step => step.run !== 'npm run db:audit:schema'); }],
     ['missing required credential', (copy: Workflow) => { copy.jobs['migrate-and-verify'].steps!.find(step => step.name === 'Validate production credentials')!.run = 'echo skipped'; }],
     ['CLI telemetry opt-in', (copy: Workflow) => { delete copy.jobs['migrate-and-verify'].env!.SUPABASE_TELEMETRY_DISABLED; }],
+    ['an access token every step holds', (copy: Workflow) => { copy.jobs['migrate-and-verify'].env!.SUPABASE_ACCESS_TOKEN = '${{ secrets.SUPABASE_ACCESS_TOKEN }}'; }],
+    ['a service key in the install step', (copy: Workflow) => { copy.jobs['migrate-and-verify'].steps!.find(step => step.run === 'npm ci --ignore-scripts')!.env = { SUPABASE_SERVICE_ROLE_KEY: '${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}' }; }],
   ] as const)('the parsed production graph rejects %s', (_name, mutate) => {
     const copy = structuredClone(load(productionSource)); mutate(copy);
     expect(() => requireReadOnlyProductionGraph(copy)).toThrow();
