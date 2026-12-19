@@ -88,6 +88,8 @@ export const GATED_SURFACES = {
   // The super-admin services and growth screen: usage meters, upgrade
   // buttons and the early-warning banner shown on every admin page.
   'admin-service-growth': ['app/(app)/admin/growth', 'components/admin/service-growth'],
+  // Recipes: import a recipe from a pasted link (preview, paste fallback, save).
+  'recipe-link-import': ['components/modules/recipe-link-import.tsx', 'app/(app)/dashboard/recipes/link-actions.ts'],
 };
 
 // NOT gated: `everything` — ['app', 'components'].

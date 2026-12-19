@@ -24,7 +24,7 @@ export default async function SocialPostsPage() {
       <div className="flex items-center justify-between">
         <PostTabs active="/dashboard/social/posts" />
         {canCompose && (
-          <Link href="/dashboard/social/content-studio/new" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg">
+          <Link href="/dashboard/social/content-studio/new" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
             <PenSquare className="h-4 w-4" /> {t('dashboardSocialPosts.newPost')}
           </Link>
         )}

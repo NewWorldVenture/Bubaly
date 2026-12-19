@@ -71,9 +71,10 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   db.seed('families', [
     { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: null, closed_at: null },
-    { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: '2026-01-01T00:00:00Z', closed_at: null },
   ]);
-  // A pays for Plus; B is on Free, below Behavior Tracking's Basic.
+  // A pays for Plus; B's trial ended unpaid. One plan (Dec 2026): no tier
+  // refuses a family that may use Bubaly, so B is locked out instead.
   db.seed('subscriptions', [{ family_id: FAMILY_A, plan: 'plus', status: 'active' }]);
   db.seed('behavior_logs', [
     { family_id: FAMILY_A, member_id: CHILD_A, kind: 'positive', category: 'kindness', note: NOTE_A, points: 1, occurred_at: daysAgo(1), logged_by: PARENT_A },
@@ -157,11 +158,11 @@ describe('another household\'s ids', () => {
 });
 
 describe('household B\'s plan', () => {
-  it(`${ID} a parent whose active household is on Free is refused 403 with the plan level, reading no note and calling no model`, async () => {
+  it(`${ID} a parent whose active household's trial ended unpaid is refused 403 with the plan level, reading no note and calling no model`, async () => {
     signIn('parent', FAMILY_B);
     const res = await ask({ memberId: CHILD_B });
     expect(res.status).toBe(403);
-    expect(await res.json()).toMatchObject({ needLevel: 1 });
+    expect(await res.json()).toMatchObject({ needLevel: 1, code: 'trial_expired' });
     expect(db.log.some((e) => e.table === 'behavior_logs')).toBe(false);
     expect(db.table('rate_limits')).toEqual([]);
     expect(h.complete).not.toHaveBeenCalled();

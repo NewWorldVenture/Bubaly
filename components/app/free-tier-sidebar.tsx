@@ -10,7 +10,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Star, ListPlus, ListX, Lock, RotateCcw } from 'lucide-react';
+import { Star, ListPlus, ListX, RotateCcw, ChevronDown, Ellipsis } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import {
   SIDEBAR_FOOTER_NAV, ALL_SERVICES_ICON, APP_NAV_GROUPS,
@@ -18,7 +19,7 @@ import {
   NAV_CHILD_KEYS_BY_PARENT, isNavItemVisibleToRole, type NavItem,
 } from '@/lib/constants/navigation';
 import { isManager } from '@/lib/constants/roles';
-import { featureAccessByTier } from '@/lib/features/tiers';
+import { isHiddenInNav } from '@/lib/features/tiers';
 import {
   resolveNavKeys, sanitizeNavKeys, resolveChildKeys, sanitizeChildMap,
   addNavKeys, removeNavKeys,
@@ -31,7 +32,8 @@ import { ServiceTooltip, useServiceDescriptions } from '@/components/services/se
 import { cn } from '@/lib/utils/cn';
 import { loadSidebarPrefs, saveSidebarNavAction } from '@/app/(app)/dashboard/navigation-actions';
 import { useApp } from './app-context';
-import { resolveItems, NavEntry, AiAssistantNavButton } from './nav-shared';
+import { resolveItems, NavEntry, BubalyNavButton, isActive } from './nav-shared';
+import { composeShellSidebar, shellLabel } from '@/lib/navigation/shell-nav';
 import { SidebarAccount } from './sidebar-account';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { navLabel } from '@/lib/i18n/nav-label';
@@ -223,27 +225,28 @@ function useSidebarNav() {
 
 /** Full catalog of every module, grouped + plan-gated, with ⭐ pin toggles and a
  *  "Pin all in my plan" / "Unpin all" header for the member's tier. */
-function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinAll, onUnpinAll, onReset, isDefault, busy }: {
-  open: boolean; onClose: () => void; onLocked: (item: NavItem) => void;
+function AllServicesModal({ open, onClose, pinned, onTogglePin, onPinAll, onUnpinAll, onReset, isDefault, busy }: {
+  open: boolean; onClose: () => void;
   pinned: Set<string>; onTogglePin: (href: string) => void;
   onPinAll: (hrefs: string[]) => void; onUnpinAll: (hrefs: string[]) => void;
   onReset: () => void; isDefault: boolean; busy: boolean;
 }) {
   const t = useTranslations();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
   const descriptions = useServiceDescriptions();
 
-  // Every service the member's plan unlocks, across all groups (deduped).
+  // Every service the member can open, across all groups (deduped). One plan
+  // includes everything, so only Off features and role rules leave one out.
   const inTierHrefs = useMemo(() => {
     const set = new Set<string>();
     for (const group of APP_NAV_GROUPS) {
-      for (const { item, locked } of resolveItems(group.items, featureTiers, planLevel, isSuperAdmin, manager, role === 'guest')) {
-        if (!locked && ALL_SERVICES_BY_HREF.has(item.href)) set.add(item.href);
+      for (const { item } of resolveItems(group.items, featureTiers, isSuperAdmin, manager, role === 'guest')) {
+        if (ALL_SERVICES_BY_HREF.has(item.href)) set.add(item.href);
       }
     }
     return [...set];
-  }, [featureTiers, planLevel, isSuperAdmin, manager, role]);
+  }, [featureTiers, isSuperAdmin, manager, role]);
 
   const allPinned = inTierHrefs.length > 0 && inTierHrefs.every((h) => pinned.has(h));
 
@@ -282,7 +285,7 @@ function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinA
 
       <div className="max-h-[68vh] space-y-6 overflow-y-auto pr-0.5">
         {APP_NAV_GROUPS.map((group) => {
-          const resolved = resolveItems(group.items, featureTiers, planLevel, isSuperAdmin, manager, role === 'guest');
+          const resolved = resolveItems(group.items, featureTiers, isSuperAdmin, manager, role === 'guest');
           if (resolved.length === 0) return null;
           return (
             <section key={group.title} className="space-y-2">
@@ -295,39 +298,22 @@ function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinA
                   (no more cut-off names); the pin star sits in a reserved lane so
                   it never overlaps the label. */}
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {resolved.map(({ item, locked }) => {
-                  const pinnable = !locked && ALL_SERVICES_BY_HREF.has(item.href);
+                {resolved.map(({ item }) => {
+                  const pinnable = ALL_SERVICES_BY_HREF.has(item.href);
                   const isPinned = pinnable && pinned.has(item.href);
-                  const inner = (
-                    <>
-                      <item.icon className={cn('h-5 w-5 shrink-0', locked ? 'text-muted' : 'text-fg/80')} />
-                      <span className={cn('min-w-0 flex-1 text-left text-[13px] font-medium leading-tight line-clamp-2',
-                        locked ? 'text-muted' : 'text-fg')}>{navLabel(t, item.label)}</span>
-                      {locked && <Lock className="h-3.5 w-3.5 shrink-0 text-muted" />}
-                    </>
-                  );
                   return (
                     <ServiceTooltip key={item.href} label={navLabel(t, item.label)} description={descriptions[item.href] ?? ''}>
                       <div className={cn(
                         'group relative flex items-stretch rounded-xl border border-transparent transition',
                         'hover:border-border hover:bg-elevated/50',
                       )}>
-                        {locked ? (
-                          <button
-                            type="button" onClick={() => onLocked(item)}
-                            title={t('nav.upgradeToUnlock', { label: navLabel(t, item.label) })}
-                            className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left', pinnable && 'pr-8')}
-                          >
-                            {inner}
-                          </button>
-                        ) : (
-                          <Link
-                            href={item.href} onClick={onClose}
-                            className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2', pinnable && 'pr-8')}
-                          >
-                            {inner}
-                          </Link>
-                        )}
+                        <Link
+                          href={item.href} onClick={onClose}
+                          className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2', pinnable && 'pr-8')}
+                        >
+                          <item.icon className="h-5 w-5 shrink-0 text-fg/80" />
+                          <span className="min-w-0 flex-1 text-left text-[13px] font-medium leading-tight line-clamp-2 text-fg">{navLabel(t, item.label)}</span>
+                        </Link>
                         {pinnable && (
                           <button
                             type="button"
@@ -336,7 +322,7 @@ function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinA
                             aria-label={t(isPinned ? 'nav.unpinFromSidebar' : 'nav.pinToSidebar', { label: navLabel(t, item.label) })}
                             aria-pressed={isPinned}
                             title={t(isPinned ? 'nav.unpinTitle' : 'nav.pinTitle')}
-                            className="absolute right-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-brand-text disabled:opacity-50"
+                            className="absolute right-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-brand-text disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
                           >
                             <Star className={cn('h-4 w-4', isPinned && 'fill-brand text-brand-text')} />
                           </button>
@@ -354,9 +340,17 @@ function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinA
   );
 }
 
-export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => void }) {
+/** Remembers whether the member left "More" open, per browser. */
+const MORE_OPEN_STORAGE_KEY = 'bubaly.sidebar.moreOpen';
+
+export function FreeTierSidebar({ moreDefaultOpen = false }: {
+  /** Open "More" from the start (the phone drawer, which the More tab opens). */
+  moreDefaultOpen?: boolean;
+}) {
   const t = useTranslations();
-  const { familyId, userId, unreadMessages, role, isSuperAdmin, planLevel, featureTiers } = useApp();
+  const pathname = usePathname() ?? '';
+  const moreId = useId();
+  const { familyId, userId, unreadMessages, role, isSuperAdmin, featureTiers } = useApp();
   const { error: toastError, success } = useToast();
   const [allOpen, setAllOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -372,20 +366,47 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
     [keys, childMap],
   );
 
-  // Render list: role-visible, payment-tier-gated (a pinned above-plan module
-  // renders locked with the upgrade prompt, never as a dead link). Hidden/off
-  // modules are dropped entirely.
-  const primaryNav = useMemo(
-    () => sidebarNav
-      .filter((item) => isNavItemVisibleToRole(item, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' }))
-      .map((item) => {
-        const access = featureAccessByTier(featureTiers[item.href], planLevel, isSuperAdmin);
-        const children = item.children?.filter((c) => isNavItemVisibleToRole(c, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' }));
-        return { item: children ? { ...item, children } : item, locked: access === 'locked', hidden: access === 'hidden' };
-      })
-      .filter((x) => !x.hidden),
-    [sidebarNav, manager, role, isSuperAdmin, planLevel, featureTiers],
+  // Render list: role-visible, and Off modules dropped entirely. There are no
+  // plan locks: one plan includes every module (lib/server/entitlement.ts).
+  //
+  // Bubaly first (lib/navigation/shell-nav.ts): a short fixed primary set, then
+  // the member's other pins and a few shortcuts under "More". The gating is the
+  // same for all three.
+  const gate = useCallback((items: readonly NavItem[]) => items
+    .filter((item) => isNavItemVisibleToRole(item, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' }))
+    .filter((item) => !isHiddenInNav(featureTiers[item.href], isSuperAdmin))
+    .map((item) => {
+      const children = item.children?.filter((c) => isNavItemVisibleToRole(c, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' }));
+      return { item: children ? { ...item, children } : item };
+    }), [manager, role, isSuperAdmin, featureTiers]);
+
+  const layout = useMemo(() => composeShellSidebar(sidebarNav), [sidebarNav]);
+  const primaryNav = useMemo(() => gate(layout.primary), [gate, layout]);
+  const pinnedNav = useMemo(() => gate(layout.pinnedRest), [gate, layout]);
+  const shortcutNav = useMemo(() => gate(layout.shortcuts), [gate, layout]);
+
+  // "More" opens by itself when the page on screen is one of its entries, so
+  // the highlighted row is never hidden; otherwise it stays as the member left it.
+  const [moreOpen, setMoreOpen] = useState(moreDefaultOpen);
+  const insideMore = useMemo(
+    () => [...pinnedNav, ...shortcutNav].some(({ item }) =>
+      isActive(pathname, item.href) || (item.children ?? []).some((c) => isActive(pathname, c.href))),
+    [pinnedNav, shortcutNav, pathname],
   );
+  useEffect(() => {
+    if (moreDefaultOpen) return;
+    try { if (window.localStorage.getItem(MORE_OPEN_STORAGE_KEY) === '1') setMoreOpen(true); } catch { /* ignore */ }
+  }, [moreDefaultOpen]);
+  useEffect(() => { if (insideMore) setMoreOpen(true); }, [insideMore]);
+  const toggleMore = useCallback(() => {
+    setMoreOpen((was) => {
+      const next = !was;
+      if (!moreDefaultOpen) {
+        try { window.localStorage.setItem(MORE_OPEN_STORAGE_KEY, next ? '1' : '0'); } catch { /* ignore */ }
+      }
+      return next;
+    });
+  }, [moreDefaultOpen]);
 
   const pinnedSet = useMemo(() => new Set(keys), [keys]);
 
@@ -423,30 +444,61 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
   return (
     <>
       <nav className="flex flex-1 flex-col overflow-y-auto px-3 pb-4 xl:px-4">
-        {/* AI Assistant — pinned at the very top */}
-        <div className="mb-2">
-          <AiAssistantNavButton />
+        {/* Bubaly — first, and the way in to everything else */}
+        <div className="mb-3">
+          <BubalyNavButton />
         </div>
 
-        {/* Primary destinations — the member's pinned services */}
+        {/* The short everyday set */}
         <div className="space-y-0.5">
-          {primaryNav.map(({ item, locked }) => (
+          {primaryNav.map(({ item }) => (
             <NavEntry
               key={item.href}
               item={item}
               variant="list"
-              locked={locked}
-              onLocked={onLocked}
+              displayLabel={shellLabel(t, item)}
               badge={item.href === '/dashboard/messages' ? liveUnread : undefined}
             />
           ))}
         </div>
 
-        {/* Divider, then the All Services launcher */}
         <div className="my-3 border-t border-border/50" />
+
+        {/* More: the member's other pins, then shortcuts. Collapsible. */}
+        <button
+          type="button"
+          onClick={toggleMore}
+          aria-expanded={moreOpen}
+          aria-controls={moreId}
+          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg focus-ring coarse:min-h-11 xl:px-4 xl:py-3 xl:text-base"
+        >
+          <Ellipsis className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 flex-1 truncate text-left">{t('bubalyShell.nav.more')}</span>
+          <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform motion-reduce:transition-none', moreOpen && 'rotate-180')} />
+        </button>
+        <div id={moreId} hidden={!moreOpen} className="mt-1 space-y-3 pl-1">
+          {pinnedNav.length > 0 && (
+            <div className="space-y-0.5">
+              <p className="px-3 pb-0.5 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted xl:px-4">{t('bubalyShell.more.pinned')}</p>
+              {pinnedNav.map(({ item }) => (
+                <NavEntry key={item.href} item={item} variant="list" />
+              ))}
+            </div>
+          )}
+          {shortcutNav.length > 0 && (
+            <div className="space-y-0.5">
+              <p className="px-3 pb-0.5 pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted xl:px-4">{t('bubalyShell.more.shortcuts')}</p>
+              {shortcutNav.map(({ item }) => (
+                <NavEntry key={item.href} item={item} variant="list" displayLabel={shellLabel(t, item)} />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* The full catalogue, where any service in the plan can be pinned */}
         <button
           onClick={() => setAllOpen(true)}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg xl:px-4 xl:py-3 xl:text-base"
+          className="mt-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 xl:px-4 xl:py-3 xl:text-base"
         >
           <ALL_SERVICES_ICON className="h-5 w-5 shrink-0" />
           {t('freeTierSidebar.allServices')}
@@ -470,7 +522,7 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
         {/* Settings + Help, always reachable */}
         <div className="space-y-0.5 border-t border-border/50 pt-3">
           {SIDEBAR_FOOTER_NAV.map((item) => (
-            <NavEntry key={item.href} item={item} variant="list" locked={false} onLocked={onLocked} />
+            <NavEntry key={item.href} item={item} variant="list" />
           ))}
         </div>
 
@@ -483,7 +535,6 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
       <AllServicesModal
         open={allOpen}
         onClose={() => setAllOpen(false)}
-        onLocked={(i) => { setAllOpen(false); onLocked(i); }}
         pinned={pinnedSet}
         onTogglePin={togglePin}
         onPinAll={pinAll}

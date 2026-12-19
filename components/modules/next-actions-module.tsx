@@ -185,12 +185,12 @@ export function NextActionsModule() {
                           </div>
                           {isTask && (
                             <button onClick={() => completeTask(a.id.replace('task:', ''))} aria-label={tr('nextActions.markDone')} title={tr('nextActions.markDone')}
-                              className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:border-emerald-500/40 hover:text-emerald-300">
+                              className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:border-emerald-500/40 hover:text-emerald-300 coarse:min-h-11 coarse:min-w-11">
                               <Check className="h-4 w-4" />
                             </button>
                           )}
                           <Link href={a.href} aria-label={tr('nextActions.open')} title={tr('nextActions.open')}
-                            className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-brand-text">
+                            className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-brand-text coarse:min-h-11 coarse:min-w-11">
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         </li>

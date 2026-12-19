@@ -29,7 +29,7 @@ import { createInMemorySupabase } from './helpers/in-memory-supabase';
 type DB = SupabaseClient<Database>;
 type Row = Record<string, unknown>;
 
-const FREE = 'family-free';
+const FREE = 'family-lapsed';
 const PLUS = 'family-plus';
 
 const state = vi.hoisted(() => ({
@@ -123,9 +123,9 @@ beforeEach(() => {
   // for. (An active trial grants Basic, which is still short of Plus, but
   // leaving it out keeps the assertion about one variable.)
   db.seed('families', [
-    // Grandfathered Free (no trial), so the refusal is the plan tier's. A trial
-    // that ended unpaid is refused as trial_expired instead (locked-family test).
-    { id: FREE, name: 'Free household', timezone: 'Europe/Berlin', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): no tier refuses a family that may use Bubaly, so
+    // the household left out is one whose trial ended unpaid (no subscription).
+    { id: FREE, name: 'Lapsed household', timezone: 'Europe/Berlin', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
     { id: PLUS, name: 'Plus household', timezone: 'Asia/Tokyo', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
   ]);
   db.seed('subscriptions', [{ family_id: PLUS, plan: 'plus', status: 'active' }]);
@@ -140,7 +140,7 @@ const scannedFamilies = () => scan.run.mock.calls.map((call) => (call as unknown
 const scannedZones = () => scan.run.mock.calls.map((call) => (call as unknown[])[3]);
 
 describe('the Autopilot cron runs only for entitled families', () => {
-  it('scans a Family+ household and skips a Free one', async () => {
+  it('scans a Family+ household and skips one whose trial ended unpaid', async () => {
     const response = await cron(cronRequest() as never);
     const body = await response.json();
 
@@ -275,13 +275,13 @@ describe('the Autopilot cron runs only for entitled families', () => {
 });
 
 describe('the on-demand Autopilot scan runs only for entitled families', () => {
-  it('refuses a Free family with 403 and runs nothing', async () => {
+  it('refuses a family whose trial ended unpaid with 403 and runs nothing', async () => {
     state.activeFamilyId = FREE;
 
     const response = await onDemand();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ needLevel: 2 });
+    expect(await response.json()).toMatchObject({ needLevel: 1 });
     expect(scan.run).not.toHaveBeenCalled();
   });
 

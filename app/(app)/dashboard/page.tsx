@@ -6,6 +6,8 @@ import { isDashboardView, type DashboardView } from '@/lib/constants/dashboards'
 import { FamilyDashboard } from '@/components/dashboard/family-dashboard';
 import { PersonalDashboard } from '@/components/dashboard/personal-dashboard';
 import { AiHomeDashboard } from '@/components/dashboard/ai-home-dashboard';
+import { LinkAccountsPrompt } from '@/components/linked-accounts/link-accounts-prompt';
+import { WidgetBoundary } from '@/components/ui/widget-boundary';
 
 import { BotFirstHome } from '@/components/dashboard/bot-first-home';
 import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
@@ -64,6 +66,16 @@ export default async function DashboardPage({
       (await resolveFeatureEntitlement(supabase, ctx.active.familyId, BOT_FIRST_ASSISTANT_ROUTE)).allowed,
   })) return <BotFirstHome legacyBase="/dashboard" />;
 
-  // Default and fallback: unchanged AI-first overview
-  return <AiHomeDashboard ctx={ctx} />;
+  // Default and fallback: unchanged AI-first overview, with the one-tap
+  // calendar and email linking card above it until something is linked.
+  return (
+    <>
+      {ctx.active.role !== 'guest' && (
+        <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6">
+          <WidgetBoundary label="link-accounts"><LinkAccountsPrompt userId={ctx.user.id} familyId={ctx.active.familyId} email={ctx.user.email} /></WidgetBoundary>
+        </div>
+      )}
+      <AiHomeDashboard ctx={ctx} />
+    </>
+  );
 }

@@ -128,7 +128,7 @@ function BotNumberRow({ member, purchasesEnabled, releasesEnabled }: {
             type="button"
             onClick={getNumber}
             disabled={busy}
-            className="h-9 rounded-lg bg-brand px-3 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50 transition"
+            className="h-9 rounded-lg bg-brand px-3 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50 transition coarse:min-h-11"
           >
             {busy ? t('guardianBotNumber.getting') : t('guardianBotNumber.getRealNumber')}
           </button>

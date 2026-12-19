@@ -279,8 +279,11 @@ describe('runDueAllowancesAction (ACTION-14F1D3BFB97A)', () => {
     expect(db.log).toHaveLength(0);
   });
 
-  it('a family without Basic is told so, and nothing is paid or claimed', async () => {
+  it('a family whose trial ended unpaid is told so, and nothing is paid or claimed', async () => {
+    // One plan (Dec 2026): every family that may use Bubaly has allowances;
+    // only a family locked out of Bubaly is refused.
     db.replace('subscriptions', []);
+    Object.assign(db.table('families')[0], { trial_ends_at: '2026-01-01T00:00:00.000Z' });
     const before = structuredClone(db.table('allowance_rules'));
 
     expect(await runDueAllowancesAction()).toEqual({ ok: false, error: t('actions.automatedAllowancesAreABasic') });

@@ -104,6 +104,20 @@ const exchangeCode = (code: string, redirectUri: string) =>
 export const exchangeMicrosoftCalendarReadCode = (code: string, redirectUri: string) =>
   tokenRequest({ code, redirect_uri: redirectUri, grant_type: 'authorization_code', scope: CALENDAR_READ_SCOPES });
 
+/**
+ * Read-only linked accounts (lib/linked-accounts) ask for exactly the scopes
+ * the person ticked, so both legs name them: the consent screen and the code
+ * redemption. Never the default write scopes.
+ */
+export function microsoftAuthUrlWithScopes(redirectUri: string, state: string, scopes: string): string {
+  const url = new URL(authUrl(redirectUri, state));
+  url.searchParams.set('scope', scopes);
+  url.searchParams.set('prompt', 'select_account');
+  return url.toString();
+}
+export const exchangeMicrosoftCodeWithScopes = (code: string, redirectUri: string, scopes: string) =>
+  tokenRequest({ code, redirect_uri: redirectUri, grant_type: 'authorization_code', scope: scopes });
+
 async function refreshAccessToken(refreshToken: string): Promise<OAuthTokens> {
   const t = await tokenRequest({ refresh_token: refreshToken, grant_type: 'refresh_token' });
   // Graph may or may not re-issue a refresh token; preserve the old one if not.

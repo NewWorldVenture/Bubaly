@@ -370,14 +370,16 @@ export type SenderCheck = { ok: true; sender: InboundSender | null } | { ok: fal
 /**
  * Who an inbound message is FROM, when — and only when — the code can prove it.
  *
- * One case is provable: a text message whose `From` is a number an active
- * member of THIS family confirmed with a one-time code when they signed in by
- * phone (`auth.users.phone_confirmed_at`). Twilio signs the webhook, so `From`
- * is the number the carrier delivered, and the code proves the member holds
- * it. `family_members.phone` and `profiles.phone` are free text the member
- * typed and prove nothing, so they are never read here.
- *
- * Nothing else is provable, so nothing else is anyone:
+ * Today nothing that arrives on a Contact Center line proves who sent it, so
+ * this names no one:
+ *   - a text: `From` is the number the carrier PRESENTED. Twilio signs the
+ *     webhook, which proves Twilio posted it, not who held the phone. Sender
+ *     numbers can be spoofed, so a `From` equal to the phone a member
+ *     confirmed by one-time code is a CLAIM to be that member, not proof.
+ *     It used to be taken as proof: the text was planned as the member's own
+ *     request, with their role, so anyone who knew a parent's number and the
+ *     family's line could read the household back and change it as that
+ *     parent, with no PIN and nobody asked (security checklist item 9);
  *   - email: `From` is a header the sender writes. The webhook secret proves
  *     the PROVIDER posted it, not who wrote it. Even the receiving side's
  *     DMARC pass (inbound-mail.ts `inboundSenderVerified`) proves only the
@@ -385,39 +387,22 @@ export type SenderCheck = { ok: true; sender: InboundSender | null } | { ok: fal
  *     plans as a member;
  *   - a voicemail: caller ID is whatever the caller's network presents.
  *
- * Two members on one confirmed number prove neither of them. A read that fails
- * is `ok: false`, so the webhook answers 503 rather than deciding on a guess.
+ * So every inbound message stays an inbox item. The step that confirms it is
+ * the one the app already has: a parent or adult, signed in, reads it and
+ * presses "Handle it" (app/(app)/dashboard/inbox/actions.ts), which files it
+ * fenced as untrusted words, with every change the plan would make waiting for
+ * a parent's or adult's approval. A harmless acknowledgement still goes back
+ * by text (the concierge reply), and it reads nothing of the family's.
+ *
+ * Kept as the injectable seam of `routeInboundToPlanner`: a future proof that
+ * does not rest on the sender's number (a code the app shows the member, typed
+ * back in the reply) belongs here, and must not be a phone-number match.
  */
 export async function verifiedInboundSender(
-  admin: Admin,
-  input: { familyId: string; channel: InboundChannel; from?: string | null },
+  _admin: Admin,
+  _input: { familyId: string; channel: InboundChannel; from?: string | null },
 ): Promise<SenderCheck> {
-  if (input.channel !== 'sms') return { ok: true, sender: null };
-  const from = (input.from ?? '').trim();
-  if (!/^\+[1-9]\d{6,14}$/.test(from)) return { ok: true, sender: null };
-  const digits = from.slice(1);
-
-  const { data: members, error } = await admin.from('family_members')
-    .select('id, user_id, role, is_active, family_id')
-    .eq('family_id', input.familyId)
-    .eq('is_active', true)
-    .not('user_id', 'is', null);
-  if (error || !Array.isArray(members)) {
-    console.error('[contact-center] inbound sender roster read failed', { familyId: input.familyId, error });
-    return { ok: false };
-  }
-
-  const matches: InboundSender[] = [];
-  for (const member of members) {
-    if (member.family_id !== input.familyId || member.is_active !== true || !member.user_id) continue;
-    const { data, error: userError } = await admin.auth.admin.getUserById(member.user_id);
-    // An account that cannot be read proves nothing about this message; the
-    // safe reading is "not them", which leaves the text in the inbox.
-    if (userError || !data?.user) continue;
-    const confirmed = data.user.phone && data.user.phone_confirmed_at ? data.user.phone.replace(/\D/g, '') : null;
-    if (confirmed && confirmed === digits) matches.push({ memberId: member.id, userId: member.user_id, role: member.role });
-  }
-  return { ok: true, sender: matches.length === 1 ? matches[0] : null };
+  return { ok: true, sender: null };
 }
 
 /**
@@ -433,8 +418,10 @@ export async function verifiedInboundSender(
  *
  *   - a sender `verifiedInboundSender` can prove is an active member of this
  *     family files the text as THEIR OWN request, under their own member
- *     scope and role, exactly as if they had typed it into the Ask bar;
- *   - anyone else's message stays where `recordInboundMessage` put it: in the
+ *     scope and role, exactly as if they had typed it into the Ask bar. No
+ *     channel proves that today: a text from a member's own number is a
+ *     claim, not proof, because sender numbers can be spoofed;
+ *   - every message therefore stays where `recordInboundMessage` put it: in the
  *     inbox, unhandled, for a person to read. A member who wants Bubaly to act
  *     on it presses "Handle it", which fences the text as untrusted content
  *     and holds every write the plan makes for a parent or adult.

@@ -42,11 +42,11 @@ export function HomeApprovalActions({ approvalId, kind }: { approvalId: string; 
   return (
     <div className="flex shrink-0 items-center gap-1.5">
       <button onClick={() => decide('approved')} disabled={busy !== null} aria-label={t('homeApprovalActions.approve')}
-        className="grid h-8 w-8 place-items-center rounded-lg bg-success/15 text-success transition hover:bg-success/25 disabled:opacity-50">
+        className="grid h-8 w-8 place-items-center rounded-lg bg-success/15 text-success transition hover:bg-success/25 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
         {busy === 'approved' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
       </button>
       <button onClick={() => decide('rejected')} disabled={busy !== null} aria-label={t('homeApprovalActions.decline')}
-        className="grid h-8 w-8 place-items-center rounded-lg bg-danger/10 text-danger transition hover:bg-danger/20 disabled:opacity-50">
+        className="grid h-8 w-8 place-items-center rounded-lg bg-danger/10 text-danger transition hover:bg-danger/20 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
         {busy === 'rejected' ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
       </button>
     </div>

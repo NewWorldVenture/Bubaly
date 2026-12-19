@@ -147,8 +147,9 @@ describe('a due routine', () => {
 });
 
 describe('a due routine of a family without Ask Bubaly', () => {
+  // One plan (Dec 2026): a grandfathered Free family has Ask Bubaly too, so
+  // "on Free" is no longer a family without it.
   const lapses = [
-    ['on Free', () => { db.replace('subscriptions', []); }],
     ['whose trial ended unpaid', () => {
       db.replace('subscriptions', []);
       Object.assign(db.table('families')[0], { trial_ends_at: new Date(NOW.getTime() - 86_400_000).toISOString() });

@@ -37,7 +37,8 @@ describe('the shell prefetches a link on intent, not on sight', () => {
     // The top bar's logo and share-an-idea links, and the phone's tab bar.
     expect(shell).toContain('<IntentLink href="/home" aria-label={t(\'nav.home\')} className="lg:hidden">');
     expect(shell).toContain('<IntentLink href="/feedback" aria-label={t(\'shell.shareIdea\')}');
-    expect(shell).toContain('<IntentLink key={item.href} href={item.href} className={tabClass}>');
+    // (The tab link also says which tab is the page on screen.)
+    expect(shell).toContain('<IntentLink key={item.href} href={item.href} aria-current={active ? \'page\' : undefined} className={tabClass}>');
   });
 
   it('an IntentLink waits for a hover, focus or touch, and then prefetches as a Link does', () => {

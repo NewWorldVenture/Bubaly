@@ -200,7 +200,7 @@ export default async function SupportTicketsPage({ searchParams }: Params) {
         </div>
         <div className="flex items-center gap-2">
           {/* Both were buttons with no handler. Audit C1-S9-105. */}
-          <a href="/api/admin/support-tickets/export" download className="flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm font-medium hover:bg-elevated">
+          <a href="/api/admin/support-tickets/export" download className="flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm font-medium hover:bg-elevated coarse:min-h-11">
             <ArrowDownToLine className="h-4 w-4" /> {tr('adminSupportTickets.export')}
           </a>
           <NewTicketButton />
@@ -248,7 +248,7 @@ export default async function SupportTicketsPage({ searchParams }: Params) {
                 { value: '', label: 'All Agents' },
                 ...agentNames.map((n) => ({ value: n, label: n })),
               ]} />
-              <button type="submit" className="flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm hover:bg-elevated">
+              <button type="submit" className="flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm hover:bg-elevated coarse:min-h-11">
                 <Filter className="h-4 w-4" /> {tr('adminSupportTickets.filters')}
               </button>
             </FilterForm>
@@ -344,7 +344,7 @@ export default async function SupportTicketsPage({ searchParams }: Params) {
               <div className="flex items-center gap-1">
                 {pageSafe > 1 && (
                   <a href={`/admin/support-tickets?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe - 1) })}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">‹</a>
+                    className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">‹</a>
                 )}
                 {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
                   const p = totalPages <= 7 ? i + 1 : pageSafe <= 4 ? i + 1 : Math.max(1, pageSafe - 3) + i;
@@ -360,14 +360,14 @@ export default async function SupportTicketsPage({ searchParams }: Params) {
                   <>
                     <span className="px-1">…</span>
                     <a href={`/admin/support-tickets?${new URLSearchParams({ ...hiddenParams, page: String(totalPages) })}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium hover:bg-elevated">
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium hover:bg-elevated coarse:min-h-11 coarse:min-w-11">
                       {totalPages}
                     </a>
                   </>
                 )}
                 {pageSafe < totalPages && (
                   <a href={`/admin/support-tickets?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe + 1) })}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">›</a>
+                    className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">›</a>
                 )}
               </div>
             </div>

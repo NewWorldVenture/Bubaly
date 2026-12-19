@@ -144,7 +144,8 @@ export function NeedsAttention({ items, more, headline, approvals, moneyApproval
                     <Icon className="h-5 w-5" aria-hidden />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-fg">{item.title}</p>
+                    {/* Two lines before an ellipsis: on a phone, one line cut "Sam asked to spend $18…" before the amount. */}
+                    <p className="line-clamp-2 break-words text-sm font-semibold text-fg">{item.title}</p>
                     {subtitle && <p className="mt-0.5 truncate text-xs text-muted">{subtitle}</p>}
                   </div>
                 </>

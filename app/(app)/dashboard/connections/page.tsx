@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CalendarDays, Mail } from 'lucide-react';
+import { CalendarDays, Link2, Mail } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from '@/lib/i18n/server';
 import { requireUserContext } from '@/lib/supabase/auth';
@@ -14,6 +14,7 @@ export default async function ConnectionsPage() {
   const ctx = await requireUserContext();
   const t = await getTranslations();
   const choices = [
+    { href: '/dashboard/linked-accounts', label: t('linkedAccounts.navLabel'), Icon: Link2 },
     { href: '/dashboard/sync/accounts', label: t('dashboardSync.sync'), Icon: CalendarDays },
     ...(ctx.active.role !== 'guest'
       ? [{ href: '/dashboard/contact-center', label: t('contactCenter.familyEmailAddress'), Icon: Mail }]

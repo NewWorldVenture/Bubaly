@@ -62,10 +62,10 @@ export function planLevel(plan: string | null | undefined): number {
  */
 export const FAMILY_EMAIL_MIN_PLAN_LEVEL = 2;
 
-// Short tier labels by plan level (0/1/2) — used in the account widget etc.
-export const TIER_LABEL_BY_LEVEL = ['Free Tier', 'Basic Tier', 'Plus Tier'] as const;
-export const tierLabelForLevel = (level: number): string =>
-  TIER_LABEL_BY_LEVEL[level] ?? 'Free Tier';
+// The account widget's plan label. Bubaly sells one plan and every family that
+// may use the app gets every feature (lib/server/entitlement.ts), so there is no
+// per-tier label ("Free Tier" / "Basic Tier" / "Plus Tier") any more.
+export const ONE_PLAN_LABEL = 'All features';
 
 export const PLAN_NAMES: Record<string, string> = {
   free: 'Bubaly Free',

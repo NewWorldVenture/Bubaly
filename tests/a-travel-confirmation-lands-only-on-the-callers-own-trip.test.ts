@@ -123,7 +123,8 @@ function build(userId: string | null, opts: { plan?: string | null; superAdmin?:
     }
   };
   db.seed('families', [
-    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): 'lapsed' is a trial that ended unpaid, the only family a tier gate now refuses.
+    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: opts.plan === 'lapsed' ? '2026-01-01T00:00:00Z' : null, closed_at: null },
     { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('family_members', [
@@ -234,13 +235,13 @@ describe('POST /api/vacations/confirmation-import over a two-household database'
     expect(bRows(db)).toBe(before);
   });
 
-  it('API-FCD111ED9432 a family below the trip tier is refused 403 before the import', async () => {
-    const db = build(userOf('parent'), { plan: null });
+  it('API-FCD111ED9432 a family whose trial ended unpaid is refused 403 before the import', async () => {
+    const db = build(userOf('parent'), { plan: 'lapsed' });
     const before = writes(db);
     const response = await post(body('parent'));
     expect(response.status).toBe(403);
     // The route's feature gate (refuseUnlessEntitled), ahead of the service's own plan check.
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
+    expect(await response.json()).toMatchObject({ code: 'trial_expired', needLevel: 1 });
     expect(h.rpcCalls).toEqual([]);
     expect(writes(db)).toBe(before);
   });

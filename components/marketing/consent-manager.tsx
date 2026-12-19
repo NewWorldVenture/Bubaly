@@ -132,10 +132,10 @@ export function ConsentManager() {
           data-consent-banner
           role="dialog"
           aria-label={t('consentManager.cookieConsent')}
-          className="animate-fade-in-up fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-border bg-surface/95 p-4 shadow-glass backdrop-blur sm:inset-x-auto sm:right-4 sm:bottom-4 sm:p-5"
+          className="animate-fade-in-up fixed inset-x-[max(0.75rem,var(--safe-left))] bottom-[calc(0.75rem+var(--safe-bottom))] z-50 mx-auto max-w-2xl rounded-2xl border border-border bg-surface/95 p-3.5 shadow-glass backdrop-blur sm:inset-x-auto sm:right-4 sm:bottom-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text">
+            <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text sm:grid">
               <Cookie className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
@@ -151,19 +151,19 @@ export function ConsentManager() {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => void commit(presetAcceptAll(), 'banner_accept_all')}
-                  className="rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-fg transition hover:brightness-95"
+                  className="flex-1 rounded-lg coarse:min-h-11 sm:flex-none bg-brand px-4 py-2 text-xs font-semibold text-brand-fg transition hover:brightness-95"
                 >
                   {t('consentManager.acceptAll')}
                 </button>
                 <button
                   onClick={() => void commit(presetRejectNonEssential(), 'banner_reject')}
-                  className="rounded-lg border border-border px-4 py-2 text-xs font-semibold transition hover:bg-elevated"
+                  className="flex-1 rounded-lg coarse:min-h-11 sm:flex-none border border-border px-4 py-2 text-xs font-semibold transition hover:bg-elevated"
                 >
                   {t('consentManager.rejectNonEssential')}
                 </button>
                 <button
                   onClick={() => setPrefsOpen(true)}
-                  className="rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:text-fg"
+                  className="rounded-lg coarse:min-h-11 px-3 py-2 text-xs font-semibold text-muted transition hover:text-fg"
                 >
                   {t('consentManager.managePreferences')}
                 </button>
@@ -246,7 +246,7 @@ function PreferenceCenter({
                   disabled={c.locked}
                   onClick={() => !c.locked && toggle(c.key)}
                   className={
-                    'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ' +
+                    'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition touch-hit-44 ' +
                     (on ? 'bg-brand' : 'bg-border') + (c.locked ? ' cursor-not-allowed opacity-70' : '')
                   }
                 >
@@ -260,13 +260,13 @@ function PreferenceCenter({
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-          <button onClick={onReject} className="rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:text-fg">
+          <button onClick={onReject} className="rounded-lg coarse:min-h-11 px-3 py-2 text-xs font-semibold text-muted transition hover:text-fg">
             {t('consentManager.rejectNonEssential')}
           </button>
-          <button onClick={onAcceptAll} className="rounded-lg border border-border px-4 py-2 text-xs font-semibold transition hover:bg-elevated">
+          <button onClick={onAcceptAll} className="rounded-lg coarse:min-h-11 border border-border px-4 py-2 text-xs font-semibold transition hover:bg-elevated">
             {t('consentManager.acceptAll')}
           </button>
-          <button onClick={() => onSave({ ...state, necessary: true })} className="rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-fg transition hover:brightness-95">
+          <button onClick={() => onSave({ ...state, necessary: true })} className="rounded-lg coarse:min-h-11 bg-brand px-4 py-2 text-xs font-semibold text-brand-fg transition hover:brightness-95">
             {t('consentManager.saveChoices')}
           </button>
         </div>
@@ -282,7 +282,7 @@ export function ConsentReopenLink({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_CONSENT_EVENT))}
-      className={className ?? 'transition hover:text-fg'}
+      className={className ?? 'inline-flex items-center transition hover:text-fg coarse:min-h-11'}
     >
       {t('consentManager.privacyChoices')}
     </button>

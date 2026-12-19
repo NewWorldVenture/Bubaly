@@ -3,7 +3,7 @@ import {
   planMonthlyCents,
   planName,
   planById,
-  tierLabelForLevel,
+  ONE_PLAN_LABEL,
   FAMILY_MONTHLY_CENTS,
   FAMILY_ANNUAL_CENTS,
   BASIC_MONTHLY_CENTS,
@@ -89,10 +89,9 @@ describe('plan pricing source of truth', () => {
     expect(planById('family_plus')).toBeUndefined(); // never a real tier
   });
 
-  it('maps plan level to a tier label for the account widget', () => {
-    expect(tierLabelForLevel(0)).toBe('Free Tier');
-    expect(tierLabelForLevel(1)).toBe('Basic Tier');
-    expect(tierLabelForLevel(2)).toBe('Plus Tier');
-    expect(tierLabelForLevel(99)).toBe('Free Tier'); // safe fallback
+  it('labels the account widget with the one plan, never a tier', () => {
+    // One plan (Dec 2026): every family has every feature, so no "Free Tier".
+    expect(ONE_PLAN_LABEL).toBe('All features');
+    expect(ONE_PLAN_LABEL).not.toMatch(/tier/i);
   });
 });

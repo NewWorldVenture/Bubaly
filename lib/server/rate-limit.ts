@@ -75,14 +75,27 @@ function limitSubject(address: string): string {
   return `${groups.slice(0, 4).map(group => group.toString(16)).join(':')}::/64`;
 }
 
+/** The right-most entry of a forwarded-for list: the hop the nearest proxy added. */
+function lastHop(value: string | null): string | undefined {
+  return value?.split(',').at(-1);
+}
+
 /**
  * Best-effort client identity from proxy headers, for rate-limit keys only: an
  * IPv4 address, or the /64 an IPv6 address belongs to (see `limitSubject`).
+ *
+ * The left-most X-Forwarded-For entry is whatever the client wrote, so keyed on
+ * it, one client could pick a fresh "address" per request and never meet a
+ * limit (SECURITY_CHECKLIST item 14). Vercel's edge sets `x-real-ip` and
+ * `x-vercel-forwarded-for` itself; those come first. Without them, only the
+ * right-most X-Forwarded-For entry is used: it is the one the nearest proxy
+ * appended, not one the client supplied.
  */
 export function clientIp(headers: Headers): string {
   const candidates = [
-    headers.get('x-forwarded-for')?.split(',')[0],
     headers.get('x-real-ip'),
+    lastHop(headers.get('x-vercel-forwarded-for')),
+    lastHop(headers.get('x-forwarded-for')),
   ];
   for (const candidate of candidates) {
     const value = candidate?.trim();

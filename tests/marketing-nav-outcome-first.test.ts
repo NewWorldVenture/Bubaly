@@ -257,10 +257,8 @@ describe('the app sidebar exports are byte-for-byte what memory.md protects', ()
       /dashboard?view=family | Family Dashboard | UsersRound
       --
       /home | Home | House | L0
-      /dashboard/assistant | Assistant | Sparkles | L0
-      /capture | Capture | Plus | L0
-      /dashboard/inbox | Inbox | Inbox | L0
-      /services | Services | LayoutGrid | L0"
+      /dashboard/calendar | Calendar | Calendar | L0
+      /dashboard/todos | Tasks | ListChecks | L0"
     `);
   });
 
