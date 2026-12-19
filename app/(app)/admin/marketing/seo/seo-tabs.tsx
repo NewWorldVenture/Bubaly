@@ -4,7 +4,11 @@
 // rendered on the server (they contain server-action forms) and passed in as
 // React nodes — this component only toggles which one is visible, so switching
 // is instant with no refetch.
-import { useState, type ReactNode } from 'react';
+//
+// Every panel stays mounted and the ones not open are `hidden`. Rendering only
+// the open panel unmounted the forms being left, so a page audit or a keyword
+// typed but not yet saved was gone after a look at another tab.
+import { useId, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useFormat } from '@/components/i18n/use-format';
@@ -14,6 +18,7 @@ export type SeoTab = { id: string; label: string; count?: number; panel: ReactNo
 export function SeoTabs({ tabs }: { tabs: SeoTab[] }) {
   const tr = useTranslations();
   const { fmtNumber } = useFormat();
+  const baseId = useId();
   const [active, setActive] = useState(tabs[0]?.id ?? '');
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
 
@@ -27,7 +32,9 @@ export function SeoTabs({ tabs }: { tabs: SeoTab[] }) {
               key={t.id}
               type="button"
               role="tab"
+              id={`${baseId}-tab-${t.id}`}
               aria-selected={selected}
+              aria-controls={`${baseId}-panel-${t.id}`}
               onClick={() => setActive(t.id)}
               className={cn(
                 'rounded-t-xl px-4 py-2.5 text-sm font-medium transition',
@@ -44,9 +51,18 @@ export function SeoTabs({ tabs }: { tabs: SeoTab[] }) {
           );
         })}
       </div>
-      <div role="tabpanel" className="pt-5">
-        {current?.panel}
-      </div>
+      {tabs.map((t) => (
+        <div
+          key={t.id}
+          role="tabpanel"
+          id={`${baseId}-panel-${t.id}`}
+          aria-labelledby={`${baseId}-tab-${t.id}`}
+          hidden={t.id !== current?.id}
+          className="pt-5"
+        >
+          {t.panel}
+        </div>
+      ))}
     </div>
   );
 }
