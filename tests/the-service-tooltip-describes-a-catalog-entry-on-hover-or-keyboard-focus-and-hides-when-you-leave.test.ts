@@ -184,4 +184,34 @@ describe('the service descriptions the tooltip is fed', () => {
     await settle();
     expect(read()).toBe(SERVICE_DESCRIPTIONS[ROUTE]);
   });
+
+  it('a failed overrides read is tried again by the next catalog rather than remembered as "no overrides"', async () => {
+    const fetched = vi.fn()
+      .mockImplementationOnce(async () => answer(false, {}))
+      .mockImplementationOnce(async () => { throw new Error('offline'); })
+      .mockImplementation(async () => answer(true, { [ROUTE]: OVERRIDE }));
+    vi.stubGlobal('fetch', fetched);
+    const mod = await load();
+
+    // The route answers 503 while the database is down.
+    const first = consumer(mod);
+    first();
+    await settle();
+    expect(first()).toBe(SERVICE_DESCRIPTIONS[ROUTE]);
+
+    // The catalog is reopened while the network is down.
+    resetHookSlots(h.hooks);
+    const second = consumer(mod);
+    second();
+    await settle();
+    expect(second()).toBe(SERVICE_DESCRIPTIONS[ROUTE]);
+
+    // Reopened once more after the outage: the override is on screen.
+    resetHookSlots(h.hooks);
+    const third = consumer(mod);
+    third();
+    await settle();
+    expect(fetched).toHaveBeenCalledTimes(3);
+    expect(third()).toBe(OVERRIDE);
+  });
 });

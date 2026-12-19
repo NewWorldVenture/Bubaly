@@ -15,6 +15,12 @@ import { SERVICE_DESCRIPTIONS, mergeServiceDescriptions } from '@/lib/services/d
 import { cn } from '@/lib/utils/cn';
 
 // One shared, cached overrides fetch across every hook consumer.
+//
+// Only an ANSWER is cached. A read that failed — the route answers 503 while
+// the database is down, or the request never got out — resolves to "no
+// overrides" for the consumers already waiting on it, and is then forgotten, so
+// the next catalog to open asks again. Remembered as `{}`, one transient failure
+// hid every super-admin description until the page was reloaded.
 let overridesCache: Record<string, string> | null = null;
 let overridesPromise: Promise<Record<string, string>> | null = null;
 
@@ -22,14 +28,18 @@ function fetchOverrides(): Promise<Record<string, string>> {
   if (overridesCache) return Promise.resolve(overridesCache);
   if (!overridesPromise) {
     overridesPromise = fetch('/api/services/descriptions', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : { overrides: {} }))
-      .then((d: { overrides?: Record<string, string> }) => {
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`overrides read answered ${r.status}`);
+        const d = (await r.json()) as { overrides?: Record<string, string> };
         overridesCache = d.overrides ?? {};
         return overridesCache;
       })
-      .catch(() => {
-        overridesCache = {};
-        return overridesCache;
+      .catch((err: unknown) => {
+        // Cosmetic: the built-in descriptions still render. Logged so a failing
+        // override read is findable rather than invisible.
+        console.error('[service-tooltip] overrides read failed', err);
+        overridesPromise = null;
+        return {};
       });
   }
   return overridesPromise;
