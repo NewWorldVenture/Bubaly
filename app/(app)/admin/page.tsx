@@ -291,6 +291,9 @@ export default async function AdminDashboardPage() {
     'Family Basic (Annual)': '#6d28d9',
     'Family+': '#22c55e',
     'Family+ (Annual)': '#16a34a',
+    // One plan: every paid slug is named "Bubaly" (lib/constants/plans.ts PLAN_NAMES).
+    Bubaly: '#22c55e',
+    'Bubaly (Annual)': '#16a34a',
   };
   const activeSubByFamily = new Map(activeSubs.map((s) => [s.family_id, s.plan]));
   const planBuckets = new Map<string, number>();

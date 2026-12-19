@@ -215,7 +215,7 @@ export async function assertAIAccess(
   if (planLevel < need) {
     return {
       ok: false, status: 403, code: 'plan_required', needLevel: need,
-      error: need >= 2 ? `${label} is part of Family+. Upgrade to let Bubaly plan and act for your family.` : `${label} is part of Family Basic. Upgrade to let Bubaly plan and act for your family.`,
+      error: `${label} is part of the Bubaly plan. Start or renew your Bubaly plan to let Bubaly plan and act for your family.`,
     };
   }
 
@@ -274,7 +274,7 @@ async function familyPlanLevel(
         ok: false, status: 403, code: locked, needLevel: 1,
         error: locked === 'account_closed'
           ? ACCOUNT_CLOSED_MESSAGE
-          : 'Your free trial has ended. Choose Family Basic or Family+ to keep using Bubaly.',
+          : 'Your free trial has ended. Start your Bubaly plan to keep using Bubaly.',
       };
     }
     return { ok: true, planLevel: entitlement.effectiveLevel };

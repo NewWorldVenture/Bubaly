@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Gauge, TrendingUp, TrendingDown, Sparkles, ArrowRight } from 'lucide-react';
-import { requireFeature, requireUserContext, effectivePlanLevel } from '@/lib/supabase/auth';
+import { Gauge, TrendingUp, TrendingDown } from 'lucide-react';
+import { requireFeature, requireUserContext } from '@/lib/supabase/auth';
 import { settle } from '@/lib/supabase/settle';
 import { createServer } from '@/lib/supabase/server';
 import { computeReadiness, BAND_LABEL, type ReadinessInput } from '@/lib/readiness/score';
@@ -11,7 +10,6 @@ import { readCalendarOccurrences } from '@/lib/calendar/occurrences';
 import { briefingCalendarBounds } from '@/lib/briefing/calendar-window';
 import type { Evidence, ReadinessCoverage } from '@/lib/readiness/assess';
 import { ReadinessHorizons } from '@/components/modules/readiness-module';
-import { resolveFamilyPlanLevel } from '@/lib/server/plan';
 import { ErrorState } from '@/components/ui/states';
 import { getTranslations } from '@/lib/i18n/server';
 import { addDaysToDayKey, dayKeyInTz } from '@/lib/services/scope';
@@ -50,14 +48,12 @@ export default async function ReadinessPage() {
     mealsRes,
     eventsUpcomingRes,
     activeMembersRes,
-    famPlanLevel,
   ] = await Promise.all([
     settle(supabase.from('chore_assignments').select('id', { count: 'exact', head: true }).eq('family_id', familyId).in('status', ['todo', 'in_progress']).lt('due_at', now.toISOString())),
     settle(supabase.from('reminders').select('id', { count: 'exact', head: true }).eq('family_id', familyId).eq('is_done', false).lt('remind_at', now.toISOString())),
     settle(supabase.from('meal_plans').select('plan_date').eq('family_id', familyId).gte('plan_date', todayStr).lte('plan_date', weekEndStr)),
     settle(supabase.from('calendar_events').select('id', { count: 'exact', head: true }).eq('family_id', familyId).gte('starts_at', now.toISOString()).lt('starts_at', weekEnd.toISOString())),
     settle(supabase.from('family_members').select('id', { count: 'exact' }).eq('family_id', familyId).eq('is_active', true).order('id').limit(200)),
-    resolveFamilyPlanLevel(supabase, familyId),
   ]);
 
   // The headline readiness SCORE is source-of-truth: if any of its six inputs
@@ -84,7 +80,6 @@ export default async function ReadinessPage() {
     activeMembers: activeMembersRes.count ?? 0,
   };
   const { score, band, factors } = computeReadiness(input);
-  const isPlus = (await effectivePlanLevel(famPlanLevel)) >= 2;
 
   // Legacy non-calendar horizon counts remain best-effort. Calendar coverage
   // is explicit: a failed or capped read cannot establish that a week is clear.
@@ -234,17 +229,6 @@ export default async function ReadinessPage() {
           )}
         </div>
       </div>
-
-      {!isPlus && (
-        <Link href="/dashboard/billing?upgrade=1&need=2" className="group flex items-center gap-4 rounded-3xl border border-brand/30 bg-gradient-to-br from-violet-600/10 to-blue-900/10 p-5 transition hover:border-brand/50">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand/15"><Sparkles className="h-5 w-5 text-brand-text" /></div>
-          <div className="flex-1">
-            <p className="font-semibold">{t('dashboardReadiness.wantTheFullPicture')}</p>
-            <p className="text-sm text-muted">{t('dashboardReadiness.familyAddsLiveStressAmpOperations')}</p>
-          </div>
-          <ArrowRight className="h-5 w-5 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand-text" />
-        </Link>
-      )}
     </div>
   );
 }

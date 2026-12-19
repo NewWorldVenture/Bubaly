@@ -7,9 +7,8 @@
 import { useEffect, useState } from 'react';
 import { IntentLink } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
-import { Lock, Sparkles, ChevronDown } from 'lucide-react';
+import { Sparkles, ChevronDown } from 'lucide-react';
 import { type NavItem, isNavItemVisibleToRole } from '@/lib/constants/navigation';
-import { featureAccessByTier } from '@/lib/features/tiers';
 import type { FeatureTier } from '@/lib/constants/feature-catalog';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -47,43 +46,42 @@ export function AiAssistantNavButton({ onNavigate }: { onNavigate?: () => void }
   );
 }
 
-/** Visible nav items for a group given the family's plan + admin tier settings.
- *  Items whose feature is Off are dropped; the rest carry a `locked` flag (tier
- *  above the family's plan) + the level required to unlock. `isManager` gates
- *  manager-only (`manage`) destinations out for kids/teens/guests. */
+/** Visible nav items for a group given the admin's per-feature switches.
+ *  There is one plan, so every family sees every destination: nothing is
+ *  locked. Items whose feature is switched Off are dropped (a super admin still
+ *  sees them). `isManager` gates manager-only (`manage`) destinations out for
+ *  kids/teens/guests. `planLevel` is kept in the signature for callers but no
+ *  longer decides what is shown. */
 export function resolveItems(
   items: readonly NavItem[],
   featureTiers: Record<string, FeatureTier>,
-  planLevel: number,
+  _planLevel: number,
   isSuperAdmin: boolean,
   isManager = true,
   isGuest = false,
-): { item: NavItem; locked: boolean; requiredLevel: 1 | 2 }[] {
-  const out: { item: NavItem; locked: boolean; requiredLevel: 1 | 2 }[] = [];
+): { item: NavItem }[] {
+  const out: { item: NavItem }[] = [];
   for (const item of items) {
     if (!isNavItemVisibleToRole(item, { isManager, isSuperAdmin, isGuest })) continue; // manager-only, or withheld from a guest
-    const tier = featureTiers[item.href];
-    const access = featureAccessByTier(tier, planLevel, isSuperAdmin);
-    if (access === 'hidden') continue; // Off → not shown at all
-    out.push({ item, locked: access === 'locked', requiredLevel: (tier === 'plus' ? 2 : 1) });
+    if (featureTiers[item.href] === 'off' && !isSuperAdmin) continue; // Off → not shown at all
+    out.push({ item });
   }
   return out;
 }
 
-/** A single sidebar destination. Free items navigate; items above the family's
- *  plan render greyed-out with a lock and open the upgrade prompt on click.
- *  `badge` shows a small unread count (e.g. Messages). */
-export function NavEntry({ item, variant, locked, onLocked, badge }: {
-  item: NavItem; variant: 'list' | 'grid'; locked: boolean; onLocked: (item: NavItem) => void; badge?: number;
+/** A single sidebar destination. Every destination navigates (one plan, no
+ *  locks). `badge` shows a small unread count (e.g. Messages). */
+export function NavEntry({ item, variant, badge }: {
+  item: NavItem; variant: 'list' | 'grid'; badge?: number;
 }) {
   const t = useTranslations();
   const pathname = usePathname();
-  const active = !locked && isActive(pathname, item.href);
+  const active = isActive(pathname, item.href);
   const label = navLabel(t, item.label);
 
   // Expandable group (list variant only): navigates to its own page AND
   // exposes a chevron to reveal its sub-destinations.
-  if (item.children && item.children.length > 0 && variant === 'list' && !locked) {
+  if (item.children && item.children.length > 0 && variant === 'list') {
     return <ExpandableNavEntry item={item} />;
   }
 
@@ -94,21 +92,6 @@ export function NavEntry({ item, variant, locked, onLocked, badge }: {
   const Badge = badge && badge > 0
     ? <span className="ml-auto grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-danger-fg">{badge > 99 ? '99+' : badge}</span>
     : null;
-
-  if (locked) {
-    return (
-      <button
-        type="button"
-        onClick={() => onLocked(item)}
-        title={t('nav.upgradeToUnlock', { label })}
-        className={cn(base, 'text-muted hover:bg-elevated/60 hover:text-fg')}
-      >
-        <item.icon className="h-5 w-5 shrink-0" />
-        <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-        <Lock className="h-3.5 w-3.5 shrink-0 opacity-70" />
-      </button>
-    );
-  }
 
   return (
     <IntentLink

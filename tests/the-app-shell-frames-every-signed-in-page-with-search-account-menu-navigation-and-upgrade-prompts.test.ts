@@ -1,12 +1,13 @@
 // components/app/app-shell.tsx — the frame around every signed-in page: the
 // skip link, the desktop sidebar, the top bar (menu button, logo, "Ask
-// anything" search, feedback link, account menu), the mobile drawer, the five
-// bottom tabs and the upgrade prompt a locked destination opens.
+// anything" search, feedback link, account menu), the mobile drawer and the five
+// bottom tabs. There is one plan, so nothing in the frame is locked and no
+// destination opens an upgrade prompt.
 //
 // The REAL AppShell, rendered with tests/helpers/module-harness.tsx. Its own
 // sub-components (HeaderSearch, UserMenu) and the pieces it composes directly
 // (IntentLink, Logo, SkipLink, ThemeSwitch, SignOutButton and its form,
-// UpgradeModal, ActionError, useDismissOnEscape, useTheme) are real too. Only
+// ActionError, useDismissOnEscape, useTheme) are real too. Only
 // boundaries are replaced: the server action, the router, app context, the
 // locale provider, the browser's sign-out and storage, the UI primitives, and
 // the neighbouring widgets the shell merely places (the sidebar body, the
@@ -18,8 +19,6 @@ import { Check } from 'lucide-react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
-import { navLabel } from '@/lib/i18n/nav-label';
-import { PLANS } from '@/lib/constants/plans';
 import { ASSISTANT_HANDOFF_KEY } from '@/lib/ai/prefill';
 import { THEME_KEY } from '@/components/theme/theme-core';
 import { change, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
@@ -74,10 +73,6 @@ const env = vi.hoisted(() => {
     signOut: vi.fn(),
     /** What the mobile drawer last told the dialog hook. */
     drawer: { open: false, onClose: undefined as (() => void) | undefined },
-    // Two destinations the sidebar body reports as locked: one on Family+,
-    // one on Family Basic.
-    lockedPlus: { href: '/dashboard/budgets', label: 'Budget Planner', icon: () => null },
-    lockedBasic: { href: '/dashboard/todos', label: 'Tasks', icon: () => null },
   };
 });
 
@@ -112,13 +107,11 @@ vi.mock('@/lib/a11y/use-dialog-behavior', () => ({
     env.drawer.onClose = options.onClose;
   },
 }));
-// The sidebar body: the shell gives it one thing, `onLocked`.
+// The sidebar body: the shell places it and gives it nothing (one plan, no locks).
 vi.mock('@/components/app/free-tier-sidebar', async () => {
   const { createElement: el } = await import('react');
   return {
-    FreeTierSidebar: ({ onLocked }: { onLocked: (item: unknown) => void }) => el('nav', { 'data-stub': 'sidebar-body' },
-      el('button', { type: 'button', onClick: () => onLocked(env.lockedPlus) }, 'locked: Budget Planner'),
-      el('button', { type: 'button', onClick: () => onLocked(env.lockedBasic) }, 'locked: Tasks')),
+    FreeTierSidebar: () => el('nav', { 'data-stub': 'sidebar-body' }),
   };
 });
 vi.mock('@/components/marketplace/marketplace-nav', async () => {
@@ -147,8 +140,6 @@ function t(key: string, params?: Record<string, string | number>): string {
 
 const HOME_FAMILY = { familyId: h.app.familyId, name: 'Fixture family' };
 const OTHER_FAMILY = { familyId: 'family-2', name: 'Second home' };
-const BASIC = PLANS.find((plan) => plan.id === 'basic')!;
-const PLUS = PLANS.find((plan) => plan.id === 'plus')!;
 
 function setApp(patch: Record<string, unknown>) { Object.assign(h.app, patch); }
 
@@ -207,9 +198,6 @@ async function follow(link: Node): Promise<ReactNode> {
   await click(link);
   return screen();
 }
-const upgradeTitle = (label: string) => t('upgradeModal.unlockFeature', { feature: navLabel(t, label) });
-/** The plan the open upgrade prompt is selling. */
-const promptPlan = (prompt: Node) => text(one(ofType(prompt, 'p').filter((node) => cls(node) === 'font-semibold'), 'plan name'));
 /** Close the dialog through the Modal's own onClose (Escape, the X, the backdrop). */
 function closeModal(prompt: Node): void {
   (prompt.props.onClose as () => void)();
@@ -242,7 +230,7 @@ describe('the app shell', () => {
       expect(existsSync('app/(app)/feedback/page.tsx')).toBe(true);
     });
 
-    it('CONTROL-870E41BEFA26 CONTROL-B39EC9E0A807 the desktop sidebar holds the navigation body, whose locked entry opens the upgrade prompt for that feature and its plan; on the marketplace it holds the marketplace rail', async () => {
+    it('CONTROL-870E41BEFA26 CONTROL-B39EC9E0A807 the desktop sidebar holds the navigation body and no upgrade prompt, whatever the feature tiers say; on the marketplace it holds the marketplace rail', async () => {
       setApp({ featureTiers: { '/dashboard/budgets': 'plus', '/dashboard/todos': 'basic' } });
       const tree = screen();
       const rail = aside(tree);
@@ -250,18 +238,6 @@ describe('the app shell', () => {
       expect(nodes(rail).filter((node) => node.props['data-stub'] === 'marketplace-rail')).toHaveLength(0);
       expect(labelled(rail, t('logo.bubalyHome'), 'a').props.href).toBe('/home');
       expect(dialogs(tree)).toHaveLength(0);
-
-      await click(withText(rail, 'button', 'locked: Budget Planner'));
-      const plus = dialog(screen(), upgradeTitle('Budget Planner'));
-      expect(plus.props['aria-label']).toBe('Unlock Budget Planner');
-      expect(promptPlan(plus)).toBe(PLUS.name);
-
-      closeModal(plus);
-      expect(dialogs(screen())).toHaveLength(0);
-      await click(withText(aside(screen()), 'button', 'locked: Tasks'));
-      const basic = dialog(screen(), upgradeTitle('Tasks'));
-      expect(promptPlan(basic)).toBe(BASIC.name);
-      expect(BASIC.name).not.toBe(PLUS.name);
 
       resetHookSlots(h.hooks);
       env.nav.pathname = '/marketplace/listing-1';
@@ -591,16 +567,11 @@ describe('the app shell', () => {
       expect(dialogs(screen())).toHaveLength(0);
     });
 
-    it('CONTROL-327211C13F30 a locked entry in the drawer closes the drawer and opens the upgrade prompt for it; on the marketplace the drawer holds the marketplace rail', async () => {
+    it('CONTROL-327211C13F30 the drawer holds the navigation body and opens nothing else, whatever the feature tiers say; on the marketplace the drawer holds the marketplace rail', async () => {
       setApp({ featureTiers: { '/dashboard/budgets': 'plus', '/dashboard/todos': 'basic' } });
-      await click(withText(await withDrawerOpen(), 'button', 'locked: Tasks'));
-      expect(dialogNames(screen())).toEqual([upgradeTitle('Tasks')]);
-      expect(promptPlan(dialog(screen(), 'Unlock Tasks'))).toBe(BASIC.name);
-
-      closeModal(dialog(screen(), 'Unlock Tasks'));
-      await click(withText(await withDrawerOpen(), 'button', 'locked: Budget Planner'));
-      expect(dialogNames(screen())).toEqual(['Unlock Budget Planner']);
-      expect(promptPlan(dialog(screen(), 'Unlock Budget Planner'))).toBe(PLUS.name);
+      const drawer = await withDrawerOpen();
+      expect(nodes(drawer).filter((node) => node.props['data-stub'] === 'sidebar-body')).toHaveLength(1);
+      expect(dialogNames(screen())).toEqual([drawerName()]);
 
       resetHookSlots(h.hooks);
       env.nav.pathname = '/marketplace';
@@ -639,10 +610,10 @@ describe('the app shell', () => {
       expect(ofType(bar, 'a').indexOf(capture)).toBe(2);
     });
 
-    it('CONTROL-EFFCB77BFAC4 with the Assistant switched off the raised tab is still Capture, and Inbox stays an ordinary tab that is locked when the plan says so', async () => {
+    it('CONTROL-EFFCB77BFAC4 with the Assistant switched off the raised tab is still Capture, and Inbox stays an ordinary link whatever its tier (one plan)', async () => {
       setApp({ featureTiers: { '/dashboard/assistant': 'off', '/dashboard/inbox': 'basic' } });
       const bar = tabBar(screen());
-      expect(ofType(bar, 'a').map((node) => node.props.href)).toEqual(['/home', '/capture', '/services']);
+      expect(ofType(bar, 'a').map((node) => node.props.href)).toEqual(['/home', '/capture', '/dashboard/inbox', '/services']);
       const capture = labelled(bar, t('shell.capture'), 'a');
       expect(capture.props.href).toBe('/capture');
       expect(cls(capture)).toContain('rounded-full');
@@ -650,55 +621,23 @@ describe('the app shell', () => {
       expect(nodes(bar).filter((node) => node.props['aria-label'] === 'Capture')).toHaveLength(1);
       expect(nodes(bar).filter((node) => cls(node).includes('rounded-full'))).toEqual([capture]);
 
-      const inbox = withText(bar, 'button', 'Inbox');
-      await click(inbox);
-      expect(dialogNames(screen())).toEqual(['Unlock Inbox']);
+      expect(ofType(bar, 'button')).toHaveLength(0);
+      expect(withText(bar, 'a', 'Inbox').props.href).toBe('/dashboard/inbox');
     });
 
-    it('CONTROL-49129E564734 a tab above the family plan is a button that opens the upgrade prompt for that tab and its plan; a super administrator gets the link', async () => {
+    it('CONTROL-49129E564734 CONTROL-02D3651E2C22 a tab on any tier is a link for every family, the same as for a super administrator, and nothing opens an upgrade prompt', async () => {
       setApp({ featureTiers: { '/dashboard/inbox': 'basic', '/services': 'plus' } });
+      const all = ['/home', '/dashboard/assistant', '/capture', '/dashboard/inbox', '/services'];
       const tree = screen();
-      const locked = ofType(tabBar(tree), 'button');
-      expect(locked.map((node) => text(node))).toEqual(['Inbox', 'Services']);
-      expect(locked.map((node) => node.props.type)).toEqual(['button', 'button']);
-      expect(ofType(tabBar(tree), 'a').map((node) => node.props.href)).toEqual(['/home', '/dashboard/assistant', '/capture']);
-
-      await click(locked[0]);
-      expect(dialogNames(screen())).toEqual([upgradeTitle('Inbox')]);
-      expect(promptPlan(dialog(screen(), 'Unlock Inbox'))).toBe(BASIC.name);
-      closeModal(dialog(screen(), 'Unlock Inbox'));
-
-      await click(withText(tabBar(screen()), 'button', 'Services'));
-      expect(dialogNames(screen())).toEqual(['Unlock Services']);
-      expect(promptPlan(dialog(screen(), 'Unlock Services'))).toBe(PLUS.name);
+      expect(ofType(tabBar(tree), 'button')).toHaveLength(0);
+      expect(ofType(tabBar(tree), 'a').map((node) => node.props.href)).toEqual(all);
+      expect(nodes(tabBar(tree)).some((node) => text(node).includes('Unlock'))).toBe(false);
+      expect(dialogs(tree)).toHaveLength(0);
 
       resetHookSlots(h.hooks);
       setApp({ isSuperAdmin: true });
       expect(ofType(tabBar(screen()), 'button')).toHaveLength(0);
-      expect(ofType(tabBar(screen()), 'a').map((node) => node.props.href)).toEqual(['/home', '/dashboard/assistant', '/capture', '/dashboard/inbox', '/services']);
-    });
-  });
-
-  describe('the upgrade prompt', () => {
-    it('CONTROL-02D3651E2C22 the upgrade prompt is closed until a locked destination is chosen, and its own close and Maybe later both dismiss it', async () => {
-      setApp({ featureTiers: { '/services': 'plus' } });
-      expect(dialogs(screen())).toHaveLength(0);
-
-      await click(withText(tabBar(screen()), 'button', 'Services'));
-      const prompt = dialog(screen(), 'Unlock Services');
-      expect(typeof prompt.props.onClose).toBe('function');
-      closeModal(prompt);
-      expect(dialogs(screen())).toHaveLength(0);
-
-      await click(withText(tabBar(screen()), 'button', 'Services'));
-      await click(withText(dialog(screen(), 'Unlock Services'), 'button', t('upgradeModal.maybeLater')));
-      expect(dialogs(screen())).toHaveLength(0);
-
-      // "Compare all plans" leaves for the pricing page and closes the prompt.
-      await click(withText(tabBar(screen()), 'button', 'Services'));
-      const compare = byHref(dialog(screen(), 'Unlock Services'), '/pricing');
-      await click(compare);
-      expect(dialogs(screen())).toHaveLength(0);
+      expect(ofType(tabBar(screen()), 'a').map((node) => node.props.href)).toEqual(all);
     });
   });
 });

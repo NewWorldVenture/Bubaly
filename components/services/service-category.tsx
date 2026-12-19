@@ -1,32 +1,25 @@
 'use client';
 
-// A single "All Services" category page: the category's features, plan-gated.
-// Available features link straight through; above-plan features render locked and
-// open the upgrade prompt (never a dead end). Off features are hidden entirely.
-import { useState } from 'react';
+// A single "All Services" category page: the category's features. There is one
+// plan, so every feature links straight through; Off features are hidden entirely.
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { resolveItems, NavEntry } from '@/components/app/nav-shared';
-import { UpgradeModal } from '@/components/app/upgrade-modal';
 import { SERVICE_CATEGORY_BY_ID, navItemsForHrefs } from '@/lib/constants/service-categories';
-import type { NavItem } from '@/lib/constants/navigation';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
-import { navLabel } from '@/lib/i18n/nav-label';
 
 export function ServiceCategoryView({ categoryId }: { categoryId: string }) {
   const t = useTranslations();
   const { planLevel, isSuperAdmin, featureTiers } = useApp();
-  const [upgradeFor, setUpgradeFor] = useState<NavItem | null>(null);
 
   const category = SERVICE_CATEGORY_BY_ID[categoryId];
   if (!category) return notFound();
 
   const items = resolveItems(navItemsForHrefs(category.hrefs), featureTiers, planLevel, isSuperAdmin);
   const Icon = category.icon;
-  const upgradeLevel: 1 | 2 = upgradeFor ? (featureTiers[upgradeFor.href] === 'plus' ? 2 : 1) : 1;
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -54,18 +47,11 @@ export function ServiceCategoryView({ categoryId }: { categoryId: string }) {
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-          {items.map(({ item, locked }) => (
-            <NavEntry key={item.href} item={item} variant="grid" locked={locked} onLocked={setUpgradeFor} />
+          {items.map(({ item }) => (
+            <NavEntry key={item.href} item={item} variant="grid" />
           ))}
         </div>
       )}
-
-      <UpgradeModal
-        open={upgradeFor !== null}
-        onClose={() => setUpgradeFor(null)}
-        featureLabel={upgradeFor ? navLabel(t, upgradeFor.label) : undefined}
-        requiredLevel={upgradeLevel}
-      />
     </div>
   );
 }

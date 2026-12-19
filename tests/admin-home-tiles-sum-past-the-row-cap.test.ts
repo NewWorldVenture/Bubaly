@@ -162,7 +162,7 @@ describe('/admin adds up its tiles over every row, not the first thousand', () =
     const html = await render();
     const donut = card(html, SOURCE_MESSAGES['admin.planDistribution']);
     expect(donut).toContain(`font-weight="bold">${FAMILIES}</text>`);
-    expect(textOf(donut)).toContain(`Family+ ${ACTIVE_PLUS}`);
+    expect(textOf(donut)).toContain(`Bubaly ${ACTIVE_PLUS}`); // one plan: every paid slug is named "Bubaly"
     expect(textOf(donut)).toContain(`Bubaly Free ${FAMILIES - ACTIVE_PLUS}`);
   });
 

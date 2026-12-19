@@ -5,10 +5,10 @@ import { IntentLink } from '@/components/ui/intent-link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, useTransition, useRef, useCallback } from 'react';
 import { useDismissOnEscape } from '@/lib/hooks/use-dismiss-on-escape';
-import { ChevronDown, Check, Gift, Home, Lock, LogOut, Menu, Plus, Search, Settings as SettingsIcon, ShieldCheck, UserCog, X } from 'lucide-react';
+import { ChevronDown, Check, Gift, Home, LogOut, Menu, Plus, Search, Settings as SettingsIcon, ShieldCheck, UserCog, X } from 'lucide-react';
 import { Logo, LogoMark } from '@/components/brand/logo';
 import { Avatar } from '@/components/ui/avatar';
-import { APP_NAV_GROUPS, MOBILE_TABS, CAPTURE_TAB_INDEX, type NavItem } from '@/lib/constants/navigation';
+import { APP_NAV_GROUPS, MOBILE_TABS, CAPTURE_TAB_INDEX } from '@/lib/constants/navigation';
 import { isManager, roleLabel } from '@/lib/constants/roles';
 import { tierLabelForLevel } from '@/lib/constants/plans';
 import { DASHBOARD_VIEWS, dashboardLabel, dashboardIcon, isDashboardView, type DashboardView } from '@/lib/constants/dashboards';
@@ -24,7 +24,6 @@ import { FreeTierSidebar } from './free-tier-sidebar';
 import { LanguageBar } from '@/components/i18n/language-picker';
 import { NotificationBell } from './notification-bell';
 import { BlogLauncher } from './blog-launcher';
-import { UpgradeModal } from './upgrade-modal';
 import { QuickCapture } from './quick-capture';
 import { OfflineBanner } from './offline-banner';
 import { SignOutButton } from '@/components/auth/sign-out-button';
@@ -309,8 +308,8 @@ function SidebarDashboardLinks() {
   );
 }
 
-/** Grouped, plan-gated sidebar navigation. */
-function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
+/** Grouped sidebar navigation (one plan: nothing is locked). */
+function SidebarNav() {
   const t = useTranslations();
   const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
@@ -332,14 +331,14 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
             {isSuggested && <SidebarDashboardLinks />}
             {group.layout === 'grid' ? (
               <div className="grid grid-cols-2 gap-1">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="grid" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="grid" />
                 ))}
               </div>
             ) : (
               <div className="space-y-0.5">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="list" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="list" />
                 ))}
               </div>
             )}
@@ -354,24 +353,20 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
  *  Every account — free, paid, and super-admin — gets the SAME curated,
  *  customizable accordion sidebar so the left navigation is identical for
  *  everyone (super-admins still reach /admin via the top-bar account menu). */
-function SidebarBody({ onLocked }: { onLocked: (item: NavItem) => void }) {
-  return <FreeTierSidebar onLocked={onLocked} />;
+function SidebarBody() {
+  return <FreeTierSidebar />;
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
   const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
-  const [upgradeFor, setUpgradeFor] = useState<NavItem | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   // On marketplace routes the left rail becomes the Marketplace rail (the design's
   // AI-first marketplace), replacing the global nav BODY — the Bubaly logo + top
   // header stay, so there's ONE rail, not two.
   const onMarketplace = pathname === '/marketplace' || pathname.startsWith('/marketplace/');
   const mobileTabs = resolveItems(MOBILE_TABS, featureTiers, planLevel, isSuperAdmin, isManager(role), role === 'guest');
-  const upgradeLevel: 1 | 2 = upgradeFor
-    ? (featureTiers[upgradeFor.href] === 'plus' ? 2 : 1)
-    : 1;
 
   // Close the mobile nav drawer whenever the route changes.
   useEffect(() => { setMobileNavOpen(false); }, [pathname]);
@@ -394,7 +389,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="px-5 py-5 xl:px-7 xl:py-7">
           <Logo href="/home" markVariant="home" />
         </div>
-        {onMarketplace ? <MarketplaceNav /> : <SidebarBody onLocked={setUpgradeFor} />}
+        {onMarketplace ? <MarketplaceNav /> : <SidebarBody />}
       </aside>
 
       {/* Main column */}
@@ -470,7 +465,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             {onMarketplace
               ? <MarketplaceNav />
-              : <SidebarBody onLocked={(item) => { setMobileNavOpen(false); setUpgradeFor(item); }} />}
+              : <SidebarBody />}
           </div>
         </div>
       )}
@@ -479,12 +474,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           indicator; safe-x keeps the end tabs off a landscape notch. */}
       <nav className="safe-bottom safe-x fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-bg/90 backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-lg items-end justify-around px-1">
-          {mobileTabs.map(({ item, locked }) => {
+          {mobileTabs.map(({ item }) => {
             // By destination, not position: a tab before it that is switched Off
             // shifts every index, and the next tab along would be drawn (and
             // announced) as Capture.
             const isCapture = item.href === MOBILE_TABS[CAPTURE_TAB_INDEX].href;
-            const active = !locked && isActive(pathname, item.href);
+            const active = isActive(pathname, item.href);
 
             if (isCapture) {
               // Raised center FAB-style Capture button
@@ -502,34 +497,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             const tabClass = cn(
               'relative flex flex-1 flex-col items-center gap-0.5 pb-1 pt-2 text-[11px] font-medium transition',
-              locked ? 'text-muted' : active ? 'text-brand-text' : 'text-muted',
+              active ? 'text-brand-text' : 'text-muted',
             );
-            const inner = (
-              <>
+            return (
+              <IntentLink key={item.href} href={item.href} className={tabClass}>
                 <item.icon className={cn('h-6 w-6', active && 'scale-110')} />
                 {navLabel(t, item.label)}
-                {locked && <Lock className="absolute right-1/2 top-1.5 h-3 w-3 translate-x-3" />}
-              </>
-            );
-            return locked ? (
-              <button key={item.href} type="button" onClick={() => setUpgradeFor(item)} className={tabClass}>
-                {inner}
-              </button>
-            ) : (
-              <IntentLink key={item.href} href={item.href} className={tabClass}>
-                {inner}
               </IntentLink>
             );
           })}
         </div>
       </nav>
-
-      <UpgradeModal
-        open={upgradeFor !== null}
-        onClose={() => setUpgradeFor(null)}
-        featureLabel={upgradeFor ? navLabel(t, upgradeFor.label) : undefined}
-        requiredLevel={upgradeLevel}
-      />
     </div>
     </>
   );

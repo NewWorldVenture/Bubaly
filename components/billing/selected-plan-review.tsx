@@ -7,6 +7,11 @@ import { Button } from '@/components/ui/button';
 import { PLAN_META, annualSavingsPct, slugToStripePlan, stripePlanFor } from '@/lib/billing/plans';
 import type { ReviewPlan } from '@/lib/billing/review-selection';
 import { cn } from '@/lib/utils/cn';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
+
+// One plan (lib/constants/single-plan.ts): every paid level is "Bubaly", and
+// there is no Basic/Plus choice to offer.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
 
 /** A URL selection is a review hint. Only the explicit confirmation can pay. */
 export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLiveSubscription, canceling, pending, syncPending, onRefresh, onConfirm }: {
@@ -29,7 +34,7 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
   const isCurrent = selected === current && !canceling;
   const ref = useRef<HTMLElement>(null);
   const money = (cents: number) => new Intl.NumberFormat(locale.code, { style: 'currency', currency: 'USD' }).format(cents / 100);
-  const name = (level: number) => level === 2 ? 'Family+' : 'Family Basic';
+  const name = (level: number) => SINGLE_PLAN_MODE ? SINGLE_PLAN.name : level === 2 ? 'Family+' : 'Family Basic';
   const cadence = (annual: boolean) => tr(annual ? 'billing.yearly' : 'billing.monthly');
 
   useEffect(() => { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, []);
@@ -41,7 +46,7 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
       <p className="text-sm text-muted">{tr('billingReview.current', {
         plan: currentMeta ? `${name(currentMeta.level)} · ${cadence(currentMeta.interval === 'annual')}` : 'Bubaly Free',
       })}</p>
-      <fieldset disabled={pending || syncPending} className="space-y-2">
+      {!SINGLE_PLAN_MODE && <fieldset disabled={pending || syncPending} className="space-y-2">
         <legend className="mb-2 text-sm font-semibold">{tr('billingReview.plan')}</legend>
         <div className="grid grid-cols-2 gap-2">
           {([1, 2] as const).map(level => (
@@ -52,7 +57,7 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
             </button>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
       <fieldset disabled={pending || syncPending} className="space-y-2">
         <legend className="mb-2 text-sm font-semibold">{tr('billingReview.interval')}</legend>
         <div className="grid grid-cols-2 gap-2">

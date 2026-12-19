@@ -69,8 +69,14 @@ export const MAX_DASH_BUTTONS = 8;
 
 export const TIER_RANK: Record<DashTier, number> = { free: 0, basic: 1, plus: 2 };
 
-export function tierForPlanLevel(level: number): DashTier {
-  return level >= 2 ? 'plus' : level === 1 ? 'basic' : 'free';
+/**
+ * The dashboard tier for a family. There is one plan and every family gets
+ * every feature (owner's rule), so this is always 'plus' — the full button set,
+ * nothing locked — whatever plan level is passed. The tiers above stay as data
+ * so saved layouts and the registry keep their shape.
+ */
+export function tierForPlanLevel(_level: number): DashTier {
+  return 'plus';
 }
 
 /** Tier-correct default layouts (free defaults are free-only, etc.). */

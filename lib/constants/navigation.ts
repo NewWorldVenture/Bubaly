@@ -11,8 +11,10 @@ import {
 import { AllServicesIcon } from '@/components/app/icons/all-services-icon';
 import { isWithheldFromGuest } from '@/lib/auth/guest-scope';
 
-/** A single nav destination. `minLevel` is the lowest plan that can use it:
- *  0 = Free (everyone), 1 = Family Basic+, 2 = Family+. Omitted = 0 (free).
+/** A single nav destination. `minLevel` records the old tier the item sat at
+ *  (0/1/2). Nothing renders from it any more: there is one plan and every
+ *  family sees and opens every destination (see `resolveItems`). It only
+ *  decides which items seed the Settings picker's starter list (NAV_CATALOG).
  *  `manage: true` marks a manager-only destination (parent/adult) — hidden from
  *  kids/teens/guests, who a `isManager` page guard would redirect away anyway.
  *  `children` makes the item an expandable group whose sub-items navigate. */
@@ -56,11 +58,9 @@ export const MARKETING_NAV = [
 ] as const;
 
 /**
- * Authenticated app sidebar nav, grouped into sections. `minLevel` gates each
- * item by subscription plan — items above the family's plan render greyed-out
- * and open an upgrade prompt instead of navigating. The Free tier (level 0)
- * mirrors the published Free plan: calendar, lists, recipes, messenger,
- * contacts, notes, photos, documents, reminders, and the (metered) AI assistant.
+ * Authenticated app sidebar nav, grouped into sections. There is one plan, so
+ * no item is locked or greyed out for any family; only a feature the admin
+ * switches Off is left out. `minLevel` is kept as a record of the old tiers.
  *
  * The two dashboard entries (personal + family) are rendered separately and
  * role-aware at the top of the SUGGESTED group — see SidebarDashboardLinks.
@@ -386,8 +386,8 @@ export const NAV_CATALOG_KEYS: string[] = NAV_CATALOG.map((i) => i.href);
  * (superset of NAV_CATALOG, which is free-only). Powers "pin any service in your
  * plan to the sidebar" — a member can pin higher-tier modules their plan
  * unlocks. Built exactly like NAV_CATALOG (PRIMARY_NAV keeps its expandable
- * children; group items are leaves) but WITHOUT the free-only filter. Payment-
- * tier gating happens at render time, so a pinned above-plan item shows locked.
+ * children; group items are leaves) but WITHOUT the free-only filter. Nothing
+ * is locked at render time (one plan); an item switched Off is hidden.
  */
 export const ALL_SERVICES_CATALOG: NavItem[] = (() => {
   const out: NavItem[] = [];
