@@ -17,7 +17,7 @@
 // 2026-09-18, run numbers contiguous) it fired 95 times against 3,922
 // requested ticks, with a minimum gap of 104 minutes and a median of 209 — so
 // every route below runs at roughly 2% of the rate it names, plus whatever
-// vercel.json guarantees. For the seventeen routes whose cadence here is
+// vercel.json guarantees. For the eighteen routes whose cadence here is
 // sub-daily, vercel.json guarantees only a single daily firing, and the
 // shortfall runs from 2x to 288x. Measured per route in
 // tests/a-cron-cadence-is-a-promise-nothing-keeps.test.ts.
@@ -40,7 +40,7 @@
 
 import { pathToFileURL } from 'node:url';
 
-/** Route → real cadence (5-field cron, UTC). Keep in sync with the comment block in vercel.json. */
+/** Route → real cadence (5-field cron, UTC). vercel.json's `crons` holds each route's guaranteed daily firing. */
 export const SCHEDULES = {
   '/api/cron/social-publish': '*/5 * * * *',
   '/api/cron/contact-center-urgent': '*/5 * * * *',
