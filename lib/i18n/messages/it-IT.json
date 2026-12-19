@@ -2409,6 +2409,7 @@
   "aiShowcase.vacationFund20403": "Fondo vacanze · 2.040 $ / 3.000 $",
   "aiShowcase.youRe68ThereAnd": "Sei al 68% e, se mantieni il versamento settimanale attuale, arrivi in tempo per luglio.",
   "alertActions.deleteAlert": "Elimina avviso",
+  "alertActions.deleteConfirm": "Eliminare questo avviso?",
   "alertActions.markSeen": "Segna come visto",
   "alertComposer.alertSavedWeLlMatch": "Avviso salvato: cercheremo nuovi annunci per te",
   "alertComposer.anyCategory": "Tutte le categorie",

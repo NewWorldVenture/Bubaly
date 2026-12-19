@@ -33,6 +33,10 @@ vi.mock('react', async (original) => {
 });
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+const asked = vi.hoisted(() => [] as { title?: string; body?: string; confirmLabel?: string }[]);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (question: { title?: string; body?: string; confirmLabel?: string }) => { asked.push(question); return h.confirmAnswer; },
+}));
 const router = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 const actions = vi.hoisted(() => ({
@@ -59,6 +63,7 @@ beforeEach(() => {
   h.toasts.success = [];
   h.toasts.error = [];
   h.confirmAnswer = true;
+  asked.length = 0;
   router.refresh.mockReset();
   actions.markSearchSeenAction.mockReset().mockResolvedValue({ ok: true });
   actions.deleteSavedSearchAction.mockReset().mockResolvedValue({ ok: true });
@@ -145,5 +150,32 @@ describe('the alert card controls', () => {
     await settle();
     expect(byName(card(2), 'Delete alert', 'button').props.disabled).toBe(false);
     expect(h.toasts.error).toEqual(['Could not delete the saved search.']);
+  });
+
+  it('CONTROL-C7E800EC43A0 the trash button asks first, in the reader\'s language, and declining keeps the alert', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(1), 'Delete alert', 'button'));
+    expect(asked).toEqual([{ title: 'Delete this alert?', body: 'This can’t be undone.', confirmLabel: 'Delete alert' }]);
+    expect(actions.deleteSavedSearchAction).not.toHaveBeenCalled();
+    expect(router.refresh).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual([]);
+    // Nothing started: both buttons stay usable.
+    const after = card(1);
+    expect(byName(after, 'Delete alert', 'button').props.disabled).toBe(false);
+    expect(byName(after, 'Mark seen', 'button').props.disabled).toBe(false);
+
+    h.confirmAnswer = true;
+    await click(byName(after, 'Delete alert', 'button'));
+    expect(asked).toHaveLength(2);
+    expect(actions.deleteSavedSearchAction).toHaveBeenCalledTimes(1);
+    expect(actions.deleteSavedSearchAction).toHaveBeenCalledWith(ID);
+    expect(router.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-ACB84FF39899 Mark seen does not ask for confirmation', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(1), 'Mark seen', 'button'));
+    expect(asked).toEqual([]);
+    expect(actions.markSearchSeenAction).toHaveBeenCalledWith(ID);
   });
 });

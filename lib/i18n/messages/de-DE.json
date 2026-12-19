@@ -2409,6 +2409,7 @@
   "aiShowcase.vacationFund20403": "Urlaubskasse · 2.040 $ / 3.000 $",
   "aiShowcase.youRe68ThereAnd": "Sie sind bei 68 % und liegen auf Kurs für Juli, wenn Sie den wöchentlichen Betrag beibehalten.",
   "alertActions.deleteAlert": "Warnung löschen",
+  "alertActions.deleteConfirm": "Diese Warnung löschen?",
   "alertActions.markSeen": "Als gesehen markieren",
   "alertComposer.alertSavedWeLlMatch": "Alarm gespeichert – wir gleichen neue Anzeigen für Sie ab",
   "alertComposer.anyCategory": "Alle Kategorien",

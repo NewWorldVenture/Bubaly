@@ -2409,6 +2409,7 @@
   "aiShowcase.vacationFund20403": "Cagnotte vacances · 2 040 $ / 3 000 $",
   "aiShowcase.youRe68ThereAnd": "Vous êtes à 68 % et dans les temps pour juillet si vous maintenez le virement hebdomadaire actuel.",
   "alertActions.deleteAlert": "Supprimer l'alerte",
+  "alertActions.deleteConfirm": "Supprimer cette alerte ?",
   "alertActions.markSeen": "Marquer comme vu",
   "alertComposer.alertSavedWeLlMatch": "Alerte enregistrée — nous chercherons les nouvelles annonces pour vous",
   "alertComposer.anyCategory": "Toutes catégories",

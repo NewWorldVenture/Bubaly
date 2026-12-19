@@ -2464,6 +2464,7 @@
   "aiShowcase.vacationFund20403": "Vacation fund · $2,040 / $3,000",
   "aiShowcase.youRe68ThereAnd": "You’re 68% there and on pace for July if you keep the current weekly transfer.",
   "alertActions.deleteAlert": "Delete alert",
+  "alertActions.deleteConfirm": "Delete this alert?",
   "alertActions.markSeen": "Mark seen",
   "alertComposer.alertSavedWeLlMatch": "Alert saved — we’ll match new listings for you",
   "alertComposer.anyCategory": "Any category",
